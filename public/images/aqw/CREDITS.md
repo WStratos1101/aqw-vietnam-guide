@@ -153,3 +153,25 @@ Unmodified in-game screenshots, AdventureQuest Worlds © Artix Entertainment LLC
 Class portraits and skill artwork © Artix Entertainment LLC. Used unmodified for this noncommercial fan discussion guide under [Artix Brand and IP Use](https://www.artix.com/community/brand-and-assets-usage/). This guide is independent and is not endorsed by Artix Entertainment. Visit [Artix Entertainment](https://www.artix.com/) and [AdventureQuest Worlds](https://www.aq.com/).
 
 Image identities and named skill-to-image evidence are recorded in `src/content/classes/skill-registry.json` and `src/content/classes/portrait-registry.json`. Every Class Detail links its exact source pages. Wiki-derived explanatory text is attributed to [AQWorlds Wiki](https://aqwwiki.wikidot.com/classes) under its CC BY-SA 3.0 text terms; that text licence is not claimed for game artwork. Legacy source records without a current match remain quarantined, with no runtime icon.
+
+## BATCH-001 Farm item artwork
+
+Unmodified AQW item illustrations, © Artix Entertainment LLC. Images are linked from the exact AQWorlds Wiki item pages and credited there to their contributors. Used on this noncommercial, independent fan guide under the [Artix Brand and Assets Usage Guidelines](https://www.artix.com/community/brand-and-assets-usage/). The guide links to [Artix Entertainment](https://www.artix.com/) and [AdventureQuest Worlds](https://www.aq.com/) and does not imply endorsement. The Wiki page text has CC BY-SA 3.0 terms; those terms are not applied to the underlying game artwork.
+
+- Nightmare Carnax's Guardians: https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians · Original image: https://i.imgur.com/Gbk6nhG.png · Wiki credit: GuardMice · Local: `/images/aqw/equipment/farm-nightmare-carnax-guardians.png` · SHA256: a79cf3e7473cc52c2fc7c021dbbdaa61b4e781c225f6a9171360ae4a5aa3141f
+- Hollowborn Reaper's Scythe: https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe · Original image: https://i.imgur.com/t4w4UMV.png · Wiki credit: Apus · Local: `/images/aqw/equipment/farm-hollowborn-reaper-s-scythe.png` · SHA256: 78e9f6e0237c612def7e36ece316ca3741935b7365cd5fee0118a605a7e890d8
+- Void Avenger Scythe: https://aqwwiki.wikidot.com/void-avenger-scythe · Original image: https://i.imgur.com/cLxJY4u.png · Wiki credit: Tendou no Mazo · Local: `/images/aqw/equipment/farm-void-avenger-scythe.png` · SHA256: 1dc4ee6a700e4d23e079fc67a8de26f93b5c33d911094217b5dc382b74e9a26b
+- Taro's Prismatic Manslayer: https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer · Original image: https://i.imgur.com/nziL7EC.png · Wiki credit: Menace · Local: `/images/aqw/equipment/farm-taro-prismatic-manslayer.png` · SHA256: fd8926c9e38353cef58ab74e61bc846647637d78cbd392c9428ea4793b0b982d
+- Ultimate Lich King (Permanent): https://aqwwiki.wikidot.com/ultimate-lich-king-permanent · Original image: https://i.imgur.com/5bRL1cx.png · Wiki credit: Didaak and masterfighter9000 · Local: `/images/aqw/equipment/farm-ultimate-lich-king-permanent.png` · SHA256: 9ff59c51cb435cd526482b7a6aa9d10b01cd1fc68e50db897b916f8352fc8c58
+- Burning Blade of Abezeth: https://aqwwiki.wikidot.com/burning-blade-of-abezeth · Original image: https://i.imgur.com/j8fNWKt.png · Wiki credit: Nguy99, Nicres and rruurruu77 · Local: `/images/aqw/equipment/farm-burning-blade-of-abezeth.png` · SHA256: fb6861cbb03234925d7ee135211d8b8d6de3b81f99c90e1bb0eb3c965ebfa30c
+
+## BATCH-002 Farm item artwork
+
+Unmodified gameplay screenshots, © Artix Entertainment LLC. AQWorlds Wiki contributor credit follows each link. Used by this independent noncommercial fan guide under the [Artix asset guidelines](https://www.aq.com/lore/guides/assetusageguidelines).
+
+- ArchFiend Baby Dragon Pet · https://aqwwiki.wikidot.com/archfiend-baby-dragon-pet · https://i.imgur.com/uSGq0rR.png · Indisturb · `/images/aqw/equipment/farm-archfiend-baby-dragon.png` · SHA-256 `e946cd4fe1448653d640873db55bc21a397add8578fed80534a4289de8caf55d`.
+- Burning Blade (2) · https://aqwwiki.wikidot.com/burning-blade · https://i.imgur.com/TNNwR7f.png · rickyb20 · `/images/aqw/equipment/farm-burning-blade.png` · SHA-256 `43569c06dce27b7e80aac8d94abf4f53aea2ac526770df346593632c9f4ea8c5`.
+- Prismatic Floating Sigil · https://aqwwiki.wikidot.com/prismatic-floating-sigil · https://i.imgur.com/mdkT73m.png · Apus · `/images/aqw/equipment/farm-prismatic-floating-sigil.png` · SHA-256 `0ae558d318fcdf7515737b69572464d1c5190125fe58018b6e2d8e753b16f382`.
+- Sheathed Providence · https://aqwwiki.wikidot.com/sheathed-providence · https://i.imgur.com/6wM4NXY.png · Apus · `/images/aqw/equipment/farm-sheathed-providence.png` · SHA-256 `0b7621849bcd6dfcb3ae083f7943826bd16bf568b175e4a603d9365ded721880`.
+- Prismatic Sigil · https://aqwwiki.wikidot.com/prismatic-sigil · https://i.imgur.com/2z0eyJ7.png · Apus · `/images/aqw/equipment/farm-prismatic-sigil.png` · SHA-256 `1023a37508a4fdca62744716c7a43b3bae1a9358fd44f6d76f2fb419699c1a14`.
+- Providence · https://aqwwiki.wikidot.com/providence · https://i.imgur.com/NSyVXo9.png · Apus · `/images/aqw/equipment/farm-providence.png` · SHA-256 `ea0e04bfe9d91ecd9311f511e9c454bed80375d72e72b537ac6c5b5e41bec04f`.

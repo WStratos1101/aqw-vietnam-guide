@@ -1,3 +1,4 @@
+import { getEnhancementFarmV9, EnhancementFarmPanelV9, EnhancementStatsV9 } from "./EnhancementFarmPanel"; // AQWVN-ENHANCEMENT-V9
 import { farmTimeLabel } from "../../lib/farm-workflows.mjs";
 import classRoleOptions from "../../data/class-roles.json";
 import {
@@ -25,6 +26,7 @@ import {
   Search,
   Shield,
   Shirt,
+  Sparkles,
   Swords,
 } from "lucide-react";
 import groupManifest from "../../../content-sources/farm/faction-groups.json";
@@ -56,6 +58,7 @@ const icons = {
   "Capes / Back Items": Flag,
   Pets: Bird,
   Classes: BookOpen,
+  Enhancements: Sparkles,
 };
 const categoryAliases: Record<string, string> = {
   weapon: "Weapons",
@@ -185,10 +188,10 @@ function PreviewImage({
       ) : (
         <span
           className="fv2-placeholder"
-          aria-label="Biểu tượng loại; chưa có ảnh item xác minh"
+          aria-label={item.entityType === "enhancement" ? "Biểu tượng Enhancement; không có artwork riêng được xác minh" : "Biểu tượng loại; chưa có ảnh item xác minh"}
         >
           <CategoryIcon category={item.category} />
-          <small>{large ? "Chưa có ảnh xác minh" : "Thiếu ảnh"}</small>
+          <small>{item.entityType === "enhancement" ? "Biểu tượng loại · không dùng art riêng" : large ? "Chưa có ảnh xác minh" : "Thiếu ảnh"}</small>
         </span>
       )}
     </div>
@@ -271,12 +274,14 @@ function Detail({
   const [focus,setFocus] = useState<WorkflowFocus>(readFocus);
   const [selectedRoute, setSelectedRoute] = useState(new URLSearchParams(typeof window === "undefined" ? "" : window.location.search).get("farm-route") || routes[0]?.id || "");
   const route = routes.find((r) => r.id === selectedRoute) || routes[0];
+  const aqwEnhV9 = getEnhancementFarmV9(item, route);
   const farmTime = route?.farmModes?.find(mode=>mode.id===focus.modeId)?.farmTime || route?.farmModes?.[0]?.farmTime || route?.farmTime;
   const timeLabel=farmTimeLabel(farmTime);
   const hasMaterials = (value?: FarmV2RouteData) => Boolean(value?.materialTree || value?.farmModes?.some(mode=>mode.materials.length) || value?.questWorkflowIds?.length || value?.farmTasks?.some(task => task.rows.length));
-  const available = tabDefs.filter(
+  const aqwOriginalTabsV9 = tabDefs.filter(
     (t) => (t.id !== "materials" || hasMaterials(route)) && (t.id !== "sets" || Boolean(item.setIds?.length) || /^(?:Empowered )?Higure$/i.test(item.name.trim())),
   );
+  const available = aqwEnhV9 ? tabDefs.filter(t => ["overview", "materials", "guide"].includes(t.id)).map(t => ({ ...t, name: t.id === "overview" ? "Chỉ số" : t.name })) : aqwOriginalTabsV9;
   const [tab, setTab] = useState<Tab>(() => (new URLSearchParams(typeof window === "undefined" ? "" : window.location.search).get("farm-tab") as Tab) || "overview");
   const navigateWorkflow = (next: WorkflowFocus) => {
     const before = new URL(window.location.href);
@@ -323,34 +328,36 @@ function Detail({
             {item.subtype ? " · " + item.subtype : ""}
           </span>
           <h2 id={id + "-title"}>{item.name}</h2>
-          <a href={item.wikiUrl} target="_blank" rel="noopener noreferrer">Liên kết vật phẩm</a>
+          <a href={item.wikiUrl} target="_blank" rel="noopener noreferrer">{item.entityType === "enhancement" ? "Trang Enhancement trên AQW Wiki" : "Liên kết vật phẩm"}</a>
         </div>
       </div>
       <div className={"fv2-specs"+(timeLabel?" fv2-specs-with-time":"")}>
         <div>
-          <small>Boost</small>
-          <strong className="fv2-boost">{farmBoost(item).join(" · ")}</strong>
+          <small>{item.entityType === "enhancement" ? "Hiệu ứng Enhancement" : "Boost"}</small>
+          <strong className="fv2-boost">
+            {item.entityType === "enhancement"
+              ? item.enhancement?.effectSummaryVi || "Hiệu ứng chưa xác minh"
+              : farmBoost(item).join(" · ")}
+          </strong>
         </div>
         {timeLabel && <div title={farmTime?.assumptions.join(" ")}><small>Thời gian farm</small><strong>{timeLabel}</strong></div>}
         <div>
-          <small>Membership</small>
-          <strong>
-            {show(
+          <small>{aqwEnhV9 ? "Quest" : "Membership"}</small>
+          <strong>{aqwEnhV9 ? (aqwEnhV9.quest || "Không có quest riêng") : (show(
               item.membership && item.membership !== "unknown"
                 ? item.membership
                 : item.wikiDetails?.membership,
-            )}
-          </strong>
+            ))}</strong>
         </div>
         <div>
-          <small>Rarity</small>
-          <strong>{show(item.rarity || item.wikiDetails?.rarity)}</strong>
+          <small>{aqwEnhV9 ? "Map" : "Rarity"}</small>
+          <strong>{aqwEnhV9 ? (aqwEnhV9.map || "Chưa xác minh") : (show(item.rarity || item.wikiDetails?.rarity))}</strong>
         </div>
       </div>
       <div
         className="fv2-tabs"
         role="tablist"
-        aria-label="Nội dung trang bị"
+        aria-label={item.entityType === "enhancement" ? "Nội dung Enhancement" : "Nội dung trang bị"}
         onKeyDown={(e) => {
           if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key))
             return;
@@ -396,8 +403,9 @@ function Detail({
         tabIndex={0}
       >
         {activeTab === "sets" && <FarmEquipmentSets item={item} items={catalog.items} onItemClick={onSetItemClick}/>}
-        {activeTab === "overview" && <FarmWikiInfo item={item} route={route} />}
-        {["methods", "materials", "guide"].includes(activeTab) && (
+        {activeTab === "overview" && (aqwEnhV9 ? <EnhancementStatsV9 itemId={item.id}><FarmWikiInfo item={item} route={route} /></EnhancementStatsV9> : <FarmWikiInfo item={item} route={route} />)}
+        {aqwEnhV9 && (activeTab === "materials" || activeTab === "guide") && <EnhancementFarmPanelV9 profile={aqwEnhV9} items={catalog.items} mode={activeTab} />}
+        {!aqwEnhV9 && ["methods", "materials", "guide"].includes(activeTab) && (
           <RouteChips
             routes={routes}
             selected={route?.id || ""}
@@ -405,7 +413,7 @@ function Detail({
           />
         )}
         {activeTab === "methods" && (route ? <FarmWorkflowSummary brief={item.acquisitionBrief} route={route} focus={focus} onNavigate={navigateWorkflow} /> : <p>Chưa có phương án nhận thông thường được xác minh.</p>)}
-        {activeTab === "materials" && route && (route.materialTree && !route.questWorkflowIds?.length && !focus.materialId && !route.farmModes?.length ? (
+        {!aqwEnhV9 && activeTab === "materials" && route && (route.materialTree && !route.questWorkflowIds?.length && !focus.materialId && !route.farmModes?.length ? (
           <>
             <FarmMaterials
               tree={route.materialTree}
@@ -414,7 +422,7 @@ function Detail({
             />
           </>
         ) : <FarmQuestWorkflow itemId={item.id} materialsOnly route={route} focus={focus} onNavigate={navigateWorkflow} />)}
-        {activeTab === "guide" && route && <FarmQuestWorkflow key={item.id+":"+route.id} itemId={item.id} route={route} focus={focus} onNavigate={navigateWorkflow} />}
+        {!aqwEnhV9 && activeTab === "guide" && route && <FarmQuestWorkflow key={item.id+":"+route.id} itemId={item.id} route={route} focus={focus} onNavigate={navigateWorkflow} />}
 
       </div>
     </section>
@@ -565,6 +573,7 @@ export function FarmV2Route({ slug }: { slug?: string }) {
     >
       <header className="fv2-top">
         <div>
+          <p className="fv2-codex-eyebrow">ADVENTURE QUEST WORLD / FARMING CODEX</p>
           <h1 className="codex-heading">Farming Codex</h1>
         </div>
         <label className="fv2-search">
@@ -577,7 +586,7 @@ export function FarmV2Route({ slug }: { slug?: string }) {
           />
         </label>
       </header>
-      <p className="aqwvn-page-quip" data-aqwvn-typo="v1">Thấy món đồ lấp lánh kia không? Nghe bảo rơi dễ lắm. Ừ, cứ tin thế đi. Giờ chuẩn bị farm thêm vài trăm lượt nhé!</p>
+      <p className="aqwvn-page-quip" data-aqwvn-typo="v1">Farm theo cách của bạn và drop theo cách của chúng tôi! Cái gì mà cả buổi sáng rồi chưa drop? Really AE??? Thôi lên guild than phát!!!!</p>
       {region !== "all" && (
         <p className="fv2-muted">
           Đang dùng bộ lọc địa lý từ liên kết cũ:{" "}
@@ -659,7 +668,7 @@ export function FarmV2Route({ slug }: { slug?: string }) {
               </button>
             ))}
           </div>
-          {category === "Weapons" && subtypes.length > 0 && (
+          {(category === "Weapons" || category === "Enhancements") && subtypes.length > 0 && (
               <div className="fv2-subtypes" role="group" aria-label="Subtype">
                 {["", ...subtypes].map((s) => (
                   <button

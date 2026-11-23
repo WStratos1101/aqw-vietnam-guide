@@ -67,6 +67,7 @@
     "qa:farm:local": "node scripts/qa-farm-local.mjs"
   },
   "dependencies": {
+    "@fontsource/montserrat": "^5.3.0",
     "@fontsource/source-sans-3": "5.3.1",
     "lucide-react": "0.453.0",
     "react": "19.2.1",

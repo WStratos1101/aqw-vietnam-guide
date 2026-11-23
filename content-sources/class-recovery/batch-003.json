@@ -1,0 +1,625 @@
+{
+  "archmage-am": {
+    "source": "https://aqwwiki.wikidot.com/archmage-class",
+    "guideLines": [
+      1649,
+      1654,
+      1670,
+      1740
+    ],
+    "profile": {
+      "role": [
+        "Farming",
+        "DPS"
+      ],
+      "playstyle": "Đổi dạng theo Arcane Sigil và quản lý MP/HP",
+      "shortDescription": "Pháp sư đánh nhiều mục tiêu, chuyển giữa Corporeal và Astral bằng Arcane Sigil.",
+      "longDescription": "Immolation mạnh hơn khi MP thấp, còn Supernova tăng sát thương khi HP thấp. Glacial Impact hồi 15 MP và đặt Cryostasis. Arcane Sigil tiêu 40% HP hiện tại. Corporeal tăng END, chí mạng và hồi máu, còn Astral thiên về hồi mana và sát thương theo thời gian."
+    },
+    "combos": [
+      {
+        "id": "reviewed-003-1",
+        "title": "Corporeal · Elysium",
+        "situation": "Corporeal · Elysium",
+        "sequence": [
+          5,
+          3,
+          5
+        ],
+        "explanation": "Mở bằng 5 → 3 → 5. Lặp 2 → 4 → 2 → 3 để giữ MP thấp.",
+        "notes": [
+          "Khi Arcane Sigil gần hết, guide dùng 4 → 5 → 3 → 5, chèn thêm 3 nếu cần hồi MP."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          1649,
+          1654,
+          1670,
+          1740
+        ]
+      },
+      {
+        "id": "reviewed-003-2",
+        "title": "Corporeal · Tank",
+        "situation": "Corporeal · Tank",
+        "sequence": [
+          3,
+          5
+        ],
+        "explanation": "Mở bằng 3 → 5. Lặp 3 → 4 → 4 tới mốc Max HP guide đặt ra.",
+        "notes": [
+          "Trên 2.000 HP, guide dùng 4 → 2 → 3 → 4. Dưới mốc này, quay về 3 → 4 → 4 để hồi.",
+          "Khi cần làm mới Sigil, hồi MP trước rồi dùng 3 → 5 → 4 → 3 → 5. Các mốc HP là khuyến nghị của guide."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          1649,
+          1654,
+          1670,
+          1740
+        ]
+      },
+      {
+        "id": "reviewed-003-3",
+        "title": "Astral",
+        "situation": "Astral",
+        "sequence": [
+          3,
+          5,
+          3,
+          5
+        ],
+        "explanation": "Mở bằng 3 → 5 → 3 → 5. Lặp 2 → 4 để hạ MP.",
+        "notes": [
+          "Chèn 3 khi cần hồi MP. Canh Arcane Flux và HP trước khi dùng lại 5."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          1649,
+          1654,
+          1670,
+          1740
+        ]
+      },
+      {
+        "id": "reviewed-003-4",
+        "title": "Acheron",
+        "situation": "Acheron",
+        "sequence": [
+          5,
+          3,
+          5
+        ],
+        "explanation": "Với Acheron, guide mở 5 → 3 → 5 rồi dùng 2, 3 và 4 theo hồi chiêu.",
+        "notes": [
+          "Sau khi thiết lập nhịp hồi máu, tránh lặp 5 trong vòng này vì kỹ năng tiêu HP."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          1649,
+          1654,
+          1670,
+          1740
+        ]
+      }
+    ],
+    "acquisition": [
+      {
+        "methodId": "archmage-class-quest-0",
+        "availability": "unknown",
+        "isAvailable": true,
+        "questMap": "/join archmage",
+        "source": "https://aqwwiki.wikidot.com/archmage-location",
+        "notes": [
+          "Warlic tại /join archmage trao Class qua Archmage’s Ascension. Chuỗi bắt đầu tại Level 60. Rank 10 Loremaster áp dụng ở quest cuối."
+        ],
+        "expectedSource": "https://aqwwiki.wikidot.com/warlic-s-quests#Archmage"
+      }
+    ]
+  },
+  "barber": {
+    "source": "https://aqwwiki.wikidot.com/barber",
+    "guideLines": [
+      1919,
+      1924,
+      1972
+    ],
+    "profile": {
+      "role": [
+        "Support"
+      ],
+      "playstyle": "Duy trì buff chí mạng và tốc độ đánh",
+      "shortDescription": "Barber tăng chí mạng và Haste cho bản thân cùng tối đa hai đồng đội.",
+      "longDescription": "Good looks là buff chủ lực cho nhóm nhỏ. Snip Snip tích hai DoT, Barbicide Spillage áp hiệu ứng khống chế và Always Open! dùng 40 MP để đánh đơn mục tiêu."
+    },
+    "combos": [
+      {
+        "id": "reviewed-003-1",
+        "title": "Mở buff nhóm",
+        "situation": "Mở buff nhóm",
+        "sequence": [
+          3
+        ],
+        "explanation": "Mở bằng Good looks (3) rồi sử dụng các kỹ năng còn lại theo hồi chiêu và MP.",
+        "notes": [
+          "Làm mới Good looks để giữ buff. Always Open! tiêu 40 MP."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          1919,
+          1924,
+          1972
+        ]
+      }
+    ]
+  },
+  "battlemage-dark-royal-battlemage-dbm-rbm": {
+    "source": "https://aqwwiki.wikidot.com/battlemage-class",
+    "guideLines": [
+      1978,
+      1983,
+      2035
+    ],
+    "profile": {
+      "role": [
+        "Farming",
+        "DPS"
+      ],
+      "playstyle": "Dồn sát thương phép diện rộng khi MP thấp",
+      "shortDescription": "BattleMage cường hóa phép đánh tối đa ba mục tiêu và tăng sát thương khi MP thấp.",
+      "longDescription": "Enchanted Blade tạo cửa sổ buff ngắn. Arcane Devastation và Arcane Fire mạnh hơn khi MP thấp. Explosive Shield giảm sát thương nhận và hồi máu, giúp đổi từ sát thương sang phòng thủ khi cần."
+    },
+    "combos": [
+      {
+        "id": "reviewed-003-1",
+        "title": "Dồn phép",
+        "situation": "Dồn phép",
+        "sequence": [
+          5,
+          2,
+          3
+        ],
+        "explanation": "Dùng Enchanted Blade (5), Arcane Devastation (2), rồi Arcane Fire (3) khi MP thấp.",
+        "notes": [],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          1978,
+          1983,
+          2035
+        ]
+      },
+      {
+        "id": "reviewed-003-2",
+        "title": "Cần hồi phục",
+        "situation": "Cần hồi phục",
+        "sequence": [
+          5,
+          4,
+          3
+        ],
+        "explanation": "Dùng 5 rồi Explosive Shield (4) để giảm sát thương nhận và hồi máu. Dùng 3 khi MP thấp.",
+        "notes": [
+          "Nếu cần cả sát thương lẫn phòng thủ, guide cho phép chèn cả 2 và 4 sau 5."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          1978,
+          1983,
+          2035
+        ]
+      }
+    ]
+  },
+  "beastmaster": {
+    "source": "https://aqwwiki.wikidot.com/beastmaster-ac",
+    "guideLines": [
+      2038,
+      2043,
+      2045,
+      2099
+    ],
+    "profile": {
+      "role": [
+        "DPS"
+      ],
+      "playstyle": "Đánh xen auto attack với lệnh thú đồng hành",
+      "shortDescription": "BeastMaster phối hợp Signal Arrow và các lệnh cho thú để đánh đơn mục tiêu.",
+      "longDescription": "Borrowed Wings hồi máu và tăng né. Misdirection giảm kháng sát thương của địch, Treat tăng sát thương gây ra và giảm né của địch. Follow Up tích Uplifting để tăng sát thương vật lý."
+    },
+    "combos": [
+      {
+        "id": "reviewed-003-1",
+        "title": "Phòng thủ",
+        "situation": "Phòng thủ",
+        "sequence": [
+          1,
+          3,
+          2,
+          4,
+          5
+        ],
+        "explanation": "Để Signal Arrow đánh trước, ưu tiên Borrowed Wings (3), rồi 2, 4 và 5.",
+        "notes": [
+          "Guide ghi (1) giữa các lệnh, nghĩa là để đòn tự động xen vào khi có thể."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          2038,
+          2043,
+          2045,
+          2099
+        ]
+      },
+      {
+        "id": "reviewed-003-2",
+        "title": "Sát thương",
+        "situation": "Sát thương",
+        "sequence": [
+          1,
+          4,
+          5,
+          3,
+          2
+        ],
+        "explanation": "Để Signal Arrow đánh trước, mở Misdirection (4) và Treat (5), rồi 3 và 2.",
+        "notes": [
+          "Guide ghi (1) giữa các lệnh."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          2038,
+          2043,
+          2045,
+          2099
+        ]
+      }
+    ]
+  },
+  "cardclasher-cc": {
+    "source": "https://aqwwiki.wikidot.com/cardclasher-class",
+    "guideLines": [
+      9910,
+      9915,
+      9940,
+      9975
+    ],
+    "profile": {
+      "role": [
+        "DPS",
+        "Support"
+      ],
+      "playstyle": "Rút bài rồi chọn đánh địch hoặc buff đồng đội",
+      "shortDescription": "CardClasher dùng bài thay cho MP. Draw, Play và Deal tạo các nhánh xử lý khác nhau.",
+      "longDescription": "Draw rút bài ngẫu nhiên cho hai phía và thay bài cũ. Play kích hoạt hiệu ứng lên địch, Deal kích hoạt bài đang giữ để buff nhóm. Card Toss bỏ bài để tích Raise the Stakes, bị tiêu khi dùng Play hoặc Deal."
+    },
+    "combos": [
+      {
+        "id": "reviewed-003-1",
+        "title": "Kích hoạt bài trên địch",
+        "situation": "Kích hoạt bài trên địch",
+        "sequence": [
+          2,
+          3
+        ],
+        "explanation": "Draw (2) rồi Play (3) khi muốn kích hoạt bài của đối thủ.",
+        "notes": [
+          "Đây là tương tác từ Wiki. Guide gốc để trống vòng combo đầy đủ."
+        ],
+        "source": "https://aqwwiki.wikidot.com/cardclasher-class",
+        "sourceLines": [
+          9910,
+          9915,
+          9940,
+          9975
+        ],
+        "verificationStatus": "needs_review",
+        "verificationNote": "Cặp kỹ năng khớp cơ chế Wiki. Vòng thi đấu đầy đủ chưa có trong guide gốc."
+      },
+      {
+        "id": "reviewed-003-2",
+        "title": "Kích hoạt bài cho nhóm",
+        "situation": "Kích hoạt bài cho nhóm",
+        "sequence": [
+          2,
+          4
+        ],
+        "explanation": "Draw (2) rồi Deal (4) khi muốn dùng bài đang giữ để hỗ trợ nhóm.",
+        "notes": [
+          "Draw lần nữa thay bài đang giữ. Play hoặc Deal tiêu Raise the Stakes."
+        ],
+        "source": "https://aqwwiki.wikidot.com/cardclasher-class",
+        "sourceLines": [
+          9910,
+          9915,
+          9940,
+          9975
+        ],
+        "verificationStatus": "needs_review",
+        "verificationNote": "Cặp kỹ năng khớp cơ chế Wiki. Vòng thi đấu đầy đủ chưa có trong guide gốc."
+      }
+    ],
+    "acquisition": [
+      {
+        "methodId": "cardclasher-class-shop-0",
+        "availability": "legacy",
+        "isAvailable": false,
+        "source": "https://aqwwiki.wikidot.com/cardclasher-shop",
+        "prerequisites": [
+          "Cần quyền mở CardClasher Shop từ BattleOn Battle Card Game hoặc BattlePack Cards Bundle của HeroMart trước 2014."
+        ],
+        "notes": [
+          "CardClasher Shop trong Book of Lore yêu cầu quyền đã mở từ gói cũ. "
+        ],
+        "expectedSource": "https://aqwwiki.wikidot.com/cardclasher-shop"
+      }
+    ]
+  },
+  "deathknight-lord-dkl": {
+    "source": "https://aqwwiki.wikidot.com/deathknight-lord-merge",
+    "guideLines": [
+      3495,
+      3500,
+      3551
+    ],
+    "profile": {
+      "role": [
+        "Tank",
+        "Farming"
+      ],
+      "playstyle": "Tích xương và căn thời điểm Focus",
+      "shortDescription": "DeathKnight Lord tích Bone Gathered để tăng sát thương hoặc đổi lấy hồi máu và kháng sát thương.",
+      "longDescription": "Harvest Bone tạo stack. Curse of Grimskull và Bone Gauntlet đánh tới ba địch, trong đó Bone Gauntlet ép mục tiêu đánh mình trong 4 giây. Cerement tiêu stack để hồi máu và tăng kháng sát thương."
+    },
+    "combos": [
+      {
+        "id": "reviewed-003-1",
+        "title": "Tích xương và giữ Focus",
+        "situation": "Tích xương và giữ Focus",
+        "sequence": [
+          2,
+          3,
+          4
+        ],
+        "explanation": "Dùng 2, 3 và 4 theo hồi chiêu. Giữ Cerement (5) cho lúc cần hồi máu hoặc làm mới kháng sát thương.",
+        "notes": [
+          "Bone Gauntlet kéo Focus trong 4 giây. Trong trận nhóm, dùng theo lịch taunt."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          3495,
+          3500,
+          3551
+        ]
+      }
+    ]
+  },
+  "dragon-dragonsoul-shadow-dragon-shinobi-dss-sds": {
+    "source": "https://aqwwiki.wikidot.com/dragon-shinobi-class-ac",
+    "guideLines": [
+      3766,
+      3771,
+      3773,
+      3820
+    ],
+    "profile": {
+      "role": [
+        "DPS"
+      ],
+      "playstyle": "Tích DoT đơn mục tiêu và giữ mana",
+      "shortDescription": "Dragon Shinobi tích Shadow Kunai và dùng Flaming Dragon để duy trì sát thương theo thời gian.",
+      "longDescription": "Shadow Kunai và Flaming Dragon cùng tạo stack DoT. Chi Heal hồi máu với chi phí 70 MP. Shadow Soul hồi mana và giảm sát thương nhận trong lúc thiền, nhưng tạm khóa tấn công và kỹ năng."
+    },
+    "combos": [
+      {
+        "id": "reviewed-003-1",
+        "title": "Duy trì DoT",
+        "situation": "Duy trì DoT",
+        "sequence": [
+          5,
+          2
+        ],
+        "explanation": "Ưu tiên Flaming Dragon (5) và dùng Shadow Kunai (2) để giữ stack khi MP cho phép.",
+        "notes": [
+          "Dùng 4 khi cạn MP hoặc cần thủ. Sau khi hết thiền, dùng 5 để làm mới stack nếu còn kịp.",
+          "Giữ 3 cho lúc cần hồi máu."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          3766,
+          3771,
+          3773,
+          3820
+        ]
+      }
+    ]
+  },
+  "dragonslayer-ds": {
+    "source": "https://aqwwiki.wikidot.com/dragonslayer-class",
+    "guideLines": [
+      3889,
+      3894,
+      3896,
+      3945
+    ],
+    "profile": {
+      "role": [
+        "DPS"
+      ],
+      "playstyle": "Kích hoạt hiệu ứng phụ trên Dragonkin",
+      "shortDescription": "Dragonslayer đánh đơn mục tiêu và dùng Dragonbane để cường hóa kỹ năng kế tiếp trên Dragonkin.",
+      "longDescription": "Trên Dragonkin, Dragon’s Bane đặt dấu Dragonbane. Scorched Steel thêm giảm kháng, Impale tăng áp lực DoT và Incapacitate thêm giảm sát thương cùng choáng nếu tiêu dấu. Bộ kỹ năng này thuộc AQWorlds."
+    },
+    "combos": [
+      {
+        "id": "reviewed-003-1",
+        "title": "Dragonkin",
+        "situation": "Dragonkin",
+        "sequence": [
+          5,
+          4,
+          5,
+          3,
+          2
+        ],
+        "explanation": "Dùng 5 → 4 để giảm sát thương địch, rồi 5 → 3 để kích hoạt Infected Wound. Kết bằng 2 để hồi MP và giảm kháng.",
+        "notes": [],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          3889,
+          3894,
+          3896,
+          3945
+        ]
+      },
+      {
+        "id": "reviewed-003-2",
+        "title": "Mục tiêu khác",
+        "situation": "Mục tiêu khác",
+        "sequence": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "explanation": "Guide dùng 2 → 3 → 4 → 5. Chừa MP cho Dragon’s Bane, kỹ năng tốn 50 MP và không đặt dấu lên mục tiêu ngoài Dragonkin.",
+        "notes": [],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          3889,
+          3894,
+          3896,
+          3945
+        ]
+      }
+    ]
+  },
+  "enforcer-protosartorium": {
+    "source": "https://aqwwiki.wikidot.com/enforcer",
+    "guideLines": [
+      4147,
+      4154,
+      4201
+    ],
+    "profile": {
+      "role": [
+        "DPS"
+      ],
+      "playstyle": "Giữ nhịp hồi máu rồi tiêu Supercharged",
+      "shortDescription": "Enforcer và ProtoSartorium dùng cùng bộ kỹ năng Dwakel, gồm hồi phục và đánh lan.",
+      "longDescription": "Event Horizon cường hóa giáp và hồi máu theo thời gian. Plasma Bolt gây thêm sát thương khi đang Supercharged và tiêu trạng thái này. Arc Lightning nảy qua tối đa bốn mục tiêu."
+    },
+    "combos": [
+      {
+        "id": "reviewed-003-1",
+        "title": "Hồi phục trước Plasma Bolt",
+        "situation": "Hồi phục trước Plasma Bolt",
+        "sequence": [
+          5
+        ],
+        "explanation": "Mở Event Horizon (5) để hồi máu. Dùng Jackhammer và Arc Lightning theo hồi chiêu.",
+        "notes": [
+          "Plasma Bolt (4) tiêu Supercharged. Guide khuyên chờ hồi đủ máu nếu cần giữ HoT."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          4147,
+          4154,
+          4201
+        ]
+      }
+    ]
+  },
+  "eternal-immortal-empyrean-chronomancer-ecm-icm": {
+    "source": "https://aqwwiki.wikidot.com/eternal-chronomancer-class",
+    "guideLines": [
+      8917,
+      8923,
+      8928,
+      8965
+    ],
+    "profile": {
+      "role": [
+        "DPS"
+      ],
+      "playstyle": "Tích Temporal Rift rồi dồn sát thương bằng Speed Abrasion",
+      "shortDescription": "Ba biến thể Chronomancer lịch 2018 dùng chung Deadlock, Temporal Rift và Speed Abrasion.",
+      "longDescription": "The Fourth Dimension tích Temporal Rift, còn Eternal Deadlock và kỹ năng 3 cùng tích Deadlock. Speed Abrasion tiêu Rift để dồn sát thương theo cửa sổ tối đa 10 giây. Taking Eternity tăng sát thương, giảm sát thương nhận và hồi máu khi có Rift."
+    }
+  },
+  "healer-acolyte-witch": {
+    "source": "https://aqwwiki.wikidot.com/healer",
+    "guideLines": [
+      4973,
+      4978,
+      5026
+    ],
+    "profile": {
+      "role": [
+        "Healer",
+        "Support"
+      ],
+      "playstyle": "Hồi máu nhóm và đặt Energy Flow trước khi dồn kỹ năng",
+      "shortDescription": "Healer hồi máu tối đa bảy mục tiêu thân thiện và đặt Energy Flow để lấy MP từ giao tranh.",
+      "longDescription": "Healing Word hồi mạnh cho mục tiêu chính rồi hồi ít hơn cho tối đa sáu mục tiêu thêm. Energy Flow tạo nhịp hồi mana và giảm sát thương địch gây ra. Holy gây thêm sát thương lên Undead."
+    },
+    "combos": [
+      {
+        "id": "reviewed-003-1",
+        "title": "Mở Energy Flow",
+        "situation": "Mở Energy Flow",
+        "sequence": [
+          4
+        ],
+        "explanation": "Đặt Energy Flow (4) trước rồi dùng các đòn tấn công theo hồi chiêu.",
+        "notes": [
+          "Giữ Healing Word (3) cho khi cần hồi máu. Holy có lợi thế khi đánh Undead."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          4973,
+          4978,
+          5026
+        ]
+      }
+    ]
+  },
+  "kathool-adept-ka": {
+    "source": "https://aqwwiki.wikidot.com/kathool-adept",
+    "guideLines": [
+      5229,
+      5234,
+      5274,
+      5290
+    ],
+    "profile": {
+      "role": [
+        "Farming",
+        "DPS"
+      ],
+      "playstyle": "Quản lý Feeding và Madness trên nhiều mục tiêu",
+      "shortDescription": "Kathool Adept tích Madness trên địch, dùng Feeding để tự hồi và cường hóa Frenzied Feast.",
+      "longDescription": "Tentacle Slam tạo Feeding. Frenzied Feast tiêu năm stack để tăng sát thương và tốc độ tích Madness. Call of Kathool! đánh tối đa ba địch và mở debuff ở các mốc 5, 20 và 50 Madness."
+    },
+    "combos": [
+      {
+        "id": "reviewed-003-feeding",
+        "title": "Tích và tiêu Feeding",
+        "situation": "Tương tác theo Wiki",
+        "sequence": [
+          2,
+          4
+        ],
+        "explanation": "Dùng Tentacle Slam (2) để tích Feeding. Khi có ít nhất 5 stack, Frenzied Feast (4) tiêu 5 để tăng sát thương và tốc độ tích Madness.",
+        "notes": [
+          "Căn Call of Kathool! (5) theo mốc Madness mà bạn cần. Guide gốc chưa có vòng combo hoàn chỉnh."
+        ],
+        "source": "https://aqwwiki.wikidot.com/kathool-adept",
+        "sourceLines": [
+          5234
+        ],
+        "verificationStatus": "needs_review",
+        "verificationNote": "Đã đối chiếu cơ chế Feeding và Madness. Chưa kiểm thử vòng combo đầy đủ trong game."
+      }
+    ]
+  }
+}

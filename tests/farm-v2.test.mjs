@@ -79,7 +79,8 @@ test("Guide Coverage V4 items use canonical Farm catalog records without duplica
   ];
   assert.deepEqual(coverage.map((item) => item.id).sort(), expectedIds.sort());
   assert.equal(new Set(catalog.items.map((item) => item.id)).size, catalog.items.length);
-  assert.equal(new Set(catalog.items.map((item) => item.wikiUrl)).size, catalog.items.length);
+  const physical = catalog.items.filter((item) => item.entityType !== "enhancement");
+  assert.equal(new Set(physical.map((item) => item.wikiUrl)).size, physical.length);
   for (const extra of coverage) {
     const item = catalog.items.find((entry) => entry.id === extra.id);
     assert.ok(item, `${extra.id} should be in the regular Farm catalog`);

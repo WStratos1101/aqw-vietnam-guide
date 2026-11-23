@@ -944,5 +944,215 @@
         "text": "Nếu mục tiêu là Undead, áp Stun trong 3 giây."
       }
     ]
+  },
+  {
+    "classId": "dragonslayer-ds",
+    "skillId": "skill-2",
+    "sourceHash": "27358c09b69c04410a77ca0a3462507a54c7791eebc9a339fbb5305610324172",
+    "source": "https://aqwwiki.wikidot.com/dragonslayer-class",
+    "originalEffect": "If your target is afflicted with Dragonbane, applies Cindered Scales, reducing their Damage Resistance by an additional 15%. Both effects last 15 seconds.",
+    "effects": [
+      {
+        "targets": [
+          "SELF"
+        ],
+        "text": "Hồi 5 MP khi đánh trúng."
+      },
+      {
+        "targets": [
+          "ENEMY"
+        ],
+        "text": "Áp Charred, giảm 15% Damage Resistance trong 15 giây. Nếu có Dragonbane, áp thêm Cindered Scales giảm 15% Damage Resistance trong 15 giây."
+      }
+    ]
+  },
+  {
+    "classId": "dragonslayer-ds",
+    "skillId": "skill-3",
+    "sourceHash": "27358c09b69c04410a77ca0a3462507a54c7791eebc9a339fbb5305610324172",
+    "source": "https://aqwwiki.wikidot.com/dragonslayer-class",
+    "originalEffect": "If your target is afflicted with Dragonbane, applies Infected Wound, an even stronger DoT. If your target has an Infected Wound, you gain a surge of adrenaline, increasing your Haste and Crit Chance by 15%. All effects last 15 seconds.",
+    "effects": [
+      {
+        "targets": [
+          "ENEMY"
+        ],
+        "text": "Áp Impaled gây DoT. Nếu có Dragonbane, áp Infected Wound gây DoT mạnh hơn. Hiệu ứng kéo dài 15 giây."
+      },
+      {
+        "targets": [
+          "SELF"
+        ],
+        "text": "Hồi máu theo thời gian. Khi mục tiêu có Infected Wound, tăng 15% Haste và 15% Crit Chance trong 15 giây."
+      }
+    ]
+  },
+  {
+    "classId": "dragonslayer-ds",
+    "skillId": "skill-4",
+    "sourceHash": "27358c09b69c04410a77ca0a3462507a54c7791eebc9a339fbb5305610324172",
+    "source": "https://aqwwiki.wikidot.com/dragonslayer-class",
+    "originalEffect": "If your target is afflicted with Dragonbane, applies Incapacitated, reducing their outgoing damage by an additional 15% for 15 seconds while also stunning them for 3 seconds.",
+    "effects": [
+      {
+        "targets": [
+          "ENEMY"
+        ],
+        "text": "Áp Weakened, giảm 15% sát thương gây ra trong 15 giây. Nếu có Dragonbane, áp Incapacitated giảm thêm 15% trong 15 giây và choáng 3 giây."
+      }
+    ]
+  },
+  {
+    "classId": "kathool-adept-ka",
+    "skillId": "skill-5",
+    "sourceHash": "71d90e93e5cdadf43ab5b82e2534a384ceaffaf9ed46bf3c64f1216d1b4aaec1",
+    "source": "https://aqwwiki.wikidot.com/kathool-adept",
+    "originalEffect": "5 - You Cannot Resist, reducing Physical and Magical Resistance by 25%\n20 - Come Join, reducing Outgoing Damage and Haste by 50%\n50 - Endless Nightmare, a DoT and reducing Hit Chance by 100%\nEffects last 15 seconds.",
+    "effects": [
+      {
+        "targets": [
+          "ENEMY"
+        ],
+        "text": "Gây đòn chí mạng không thể né lên tối đa ba địch."
+      },
+      {
+        "targets": [
+          "ENEMY"
+        ],
+        "text": "5 Madness: You Cannot Resist giảm 25% Physical và Magical Resistance trong 15 giây."
+      },
+      {
+        "targets": [
+          "ENEMY"
+        ],
+        "text": "20 Madness: Come Join giảm 50% sát thương gây ra và Haste trong 15 giây."
+      },
+      {
+        "targets": [
+          "ENEMY"
+        ],
+        "text": "50 Madness: Endless Nightmare gây DoT và giảm 100% Hit Chance trong 15 giây."
+      }
+    ]
+  },
+  {
+    "classId": "not-a-mod-nam",
+    "skillId": "wiki-active-reasonablestrike",
+    "sourceHash": "3a42e16441e76b9273ba0aa8736f97540a84c027479d87924fab75e7d239755e",
+    "source": "https://aqwwiki.wikidot.com/not-a-mod",
+    "originalEffect": "FULLY recovers your mana",
+    "effects": [
+      {
+        "targets": [
+          "SELF"
+        ],
+        "text": "Hồi đầy MP khi dùng Reasonable Strike."
+      }
+    ]
+  },
+  {
+    "classId": "not-a-mod-nam",
+    "skillId": "skill-4",
+    "sourceHash": "3a42e16441e76b9273ba0aa8736f97540a84c027479d87924fab75e7d239755e",
+    "source": "https://aqwwiki.wikidot.com/not-a-mod",
+    "originalEffect": "3 stacks of Gamer Rage",
+    "effects": [
+      {
+        "targets": [
+          "SELF"
+        ],
+        "text": "Hồi máu; Fueled tăng 20% Hit Chance và Haste trong 20 giây."
+      },
+      {
+        "targets": [
+          "SELF"
+        ],
+        "text": "Có 3 Gamer Rage thì nhận Caffeinated trong 15 giây: mọi skill chí mạng, giảm 100% chi phí MP, hồi máu theo thời gian và tăng 100% Haste, Hit Chance, Dodge. Tiêu Gamer Rage."
+      }
+    ]
+  },
+  {
+    "classId": "not-a-mod-nam",
+    "skillId": "skill-2",
+    "sourceHash": "3a42e16441e76b9273ba0aa8736f97540a84c027479d87924fab75e7d239755e",
+    "source": "https://aqwwiki.wikidot.com/not-a-mod",
+    "originalEffect": "Caffeinated",
+    "effects": [
+      {
+        "targets": [
+          "SELF"
+        ],
+        "text": "Lặp Button Mash liên tiếp để tích 10% Dodge mỗi lượt và sát thương cộng dồn, tối đa 15 stack. Dùng skill khác xóa chuỗi."
+      },
+      {
+        "targets": [
+          "SELF"
+        ],
+        "text": "Khi Caffeinated, skill có thể chí mạng và tích Combo: tăng 20% Crit Damage mỗi stack trong 3 giây, tối đa 15."
+      }
+    ]
+  },
+  {
+    "classId": "paladinslayer-ps",
+    "skillId": "skill-3",
+    "sourceHash": "cb2e92e37f573c519dd932aeadd1f068962e8d735308d2bc43d1114df8fdf485",
+    "source": "https://aqwwiki.wikidot.com/paladinslayer",
+    "originalEffect": "Shadow Grip",
+    "effects": [
+      {
+        "targets": [
+          "ENEMY"
+        ],
+        "text": "Choáng 2 giây. Shadow Grip giảm 30% Crit Chance và Dodge trong 10 giây."
+      },
+      {
+        "targets": [
+          "ENEMY"
+        ],
+        "text": "Khi có Morph, Shadow Grip cường hóa giảm 30% sát thương gây ra, Hit Chance và Haste trong 4 giây."
+      }
+    ]
+  },
+  {
+    "classId": "scion-of-flames-sof",
+    "skillId": "skill-5",
+    "sourceHash": "ba8420dc9d19c23caf612647abfb668de3cba9901042469e9b5014d4553566b5",
+    "source": "https://aqwwiki.wikidot.com/scion-of-flames-class",
+    "originalEffect": "Transcending Flames",
+    "effects": [
+      {
+        "targets": [
+          "ENEMY"
+        ],
+        "text": "Đòn không thể né, áp Red Flames gây DoT chậm trong 10 giây."
+      },
+      {
+        "targets": [
+          "SELF"
+        ],
+        "text": "Nếu được Fuel the Flames cường hóa, Transcending Flames tồn tại 20 giây, cho các đòn sát thương đánh tối đa 3 địch và Citrinitas hồi cho tối đa 6 đồng minh."
+      }
+    ]
+  },
+  {
+    "classId": "scion-of-flames-sof",
+    "skillId": "skill-4",
+    "sourceHash": "ba8420dc9d19c23caf612647abfb668de3cba9901042469e9b5014d4553566b5",
+    "source": "https://aqwwiki.wikidot.com/scion-of-flames-class",
+    "originalEffect": "Enlightening Flames",
+    "effects": [
+      {
+        "targets": [
+          "SELF"
+        ],
+        "text": "Hồi HP và áp Burning Ward trong 6 giây: tăng 15% kháng sát thương, hồi theo thời gian và phản đòn tối đa 1.000 sát thương mỗi hit."
+      },
+      {
+        "targets": [
+          "SELF"
+        ],
+        "text": "Nếu được cường hóa, Enlightening Flames trong 20 giây nhân đôi hiệu ứng và thời lượng Burning Ward."
+      }
+    ]
   }
 ]

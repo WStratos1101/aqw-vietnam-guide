@@ -133,6 +133,17 @@ export type FarmTime = {
   source: string; sourceHash: string; scope: string;
 };
 export type FarmV2RouteData = {
+  enhancementUnlock?: {
+    quest: string | null;
+    level: number | null;
+    rank: string | null;
+    prerequisites: string[];
+    steps: string[];
+    source: string;
+    guideSource: string;
+    guideExcerpt: string;
+    guideExcerptSha256: string;
+  };
   materialPlan?: {materials:FarmTask["rows"];status:string;gaps:{reason:string}[];equivalentCosts:{materialId:string;quantity:number;currency:string;amount:number;total:number}[]};
   directMaterials?: FarmTask["rows"];
   isolationStatus?: "VERIFIED_DIRECT" | "UNVERIFIED";
@@ -183,7 +194,32 @@ export type FarmMode = {
   insignias?: (FarmInsigniaSource & { perQuest?: number; questCompletions: number })[];
 };
 export type FarmV2Item = {
-  boostReviewStatus?: "verified" | "none" | "unverified";
+  entityType?: "enhancement" | "item";
+  enhancementIdentity?: {
+    family: "Awe" | "Forge";
+    slot: "Weapon" | "Helm" | "Cape";
+    traitName: string;
+    sourcePageUrl: string;
+    identityKey: string;
+  };
+  enhancement?: {
+    traitKind: "trigger" | "passive" | "statOnly" | "none";
+    effectSummaryVi: string;
+    effectDetailsVi: string[];
+    triggerVi: string | null;
+    triggerCondition: string | null;
+    activationChancePercent: number | null;
+    cooldownSeconds: number | null;
+    sourceUrl: string;
+    sourceStatus: "verified" | "conflict";
+    sourceConflict: string | null;
+    reviewNotes: string[];
+    stats: Record<string, string>[];
+    statPatterns: Record<string, Record<string, string>[]> | null;
+    statPatternSources: Record<string, string> | null;
+    statsSourceUrl: string;
+  };
+  boostReviewStatus?: "verified" | "none" | "unverified" | "not_applicable";
   setIds?: string[];
   descriptionVi?: string | null;
   boosts?: {kind:string;percent:number;targets?:string[];source:string;sourceHash:string;scope:string}[];

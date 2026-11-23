@@ -217,6 +217,44 @@ await runQa(
               await page.setViewportSize({ width, height: 1000 });
           },
         );
+        await step("Awe and Forge Enhancement search, detail, effects, sourced stats and responsive icon", async () => {
+          await navigate(
+            "/farm?group=awe&category=Enhancements&q=Spiral%20Carve&view=reference",
+            '[data-inventory-item="enh-awe-weapon-spiral-carve"]',
+          );
+          await expect(page.locator(".fv2-groups button[aria-pressed=true]")).toContainText("AWE");
+          await page.locator('[data-inventory-item="enh-awe-weapon-spiral-carve"]').click();
+          await expect(page.locator('[data-item-id="enh-awe-weapon-spiral-carve"]')).toBeVisible();
+          await expect(page.locator(".fv2-specs")).toContainText("Hiệu ứng Enhancement");
+          await expect(page.locator(".fv2-specs")).not.toContainText("Boost");
+          await expect(page.locator(".fv2-image-large .fv2-placeholder")).toBeVisible();
+          await expect(page.locator(".fv2-enhancement-info")).toContainText("200% Hybrid Damage");
+          await page.getByRole("tab", { name: "Thông tin", exact: true }).click();
+          await page.locator(".fv2-enhancement-stats summary").filter({ hasText: "Lucky pattern" }).click();
+          await expect(page.locator(".fv2-enhancement-stats[open] table tbody tr")).toHaveCount(11);
+          await page.getByRole("tab", { name: "Cách nhận", exact: true }).click();
+          await expect(page.locator(".fv2-enhancement-unlock")).toContainText("Find the Runes!");
+          await expect(page.locator(".fv2-enhancement-unlock")).toContainText("/join museum");
+
+          await navigate(
+            "/farm?group=blacksmithing&category=Enhancements&subtype=Weapon&item=enh-forge-weapon-valiance&view=reference",
+            '[data-item-id="enh-forge-weapon-valiance"]',
+          );
+          await expect(page.locator(".fv2-groups button[aria-pressed=true]")).toContainText("BLACKSMITHING");
+          await expect(page.locator('.fv2-subtypes button[aria-pressed=true]')).toHaveAttribute("aria-label", "Weapon");
+          await page.getByRole("tab", { name: "Nguyên liệu", exact: true }).click();
+          await expect(page.locator(".fv2-material-source")).toHaveCount(6);
+          await page.locator(".fv2-material-source summary").first().click();
+          await expect(page.locator(".fv2-material-evidence")).toBeVisible();
+          await page.getByRole("tab", { name: "Hướng dẫn Farm", exact: true }).click();
+          await expect(page.locator(".fv2-enhancement-unlock")).toContainText("Rank 10 Blacksmithing");
+
+          await navigate("/farm?item=blade-of-awe", '[data-item-id="blade-of-awe"]');
+          await expect(page.locator(".fv2-specs")).toContainText("Boost");
+          const viewport = await page.evaluate(() => ({ width: innerWidth, documentWidth: document.documentElement.scrollWidth, bodyWidth: document.body.scrollWidth }));
+          assert.ok(viewport.documentWidth <= viewport.width && viewport.bodyWidth <= viewport.width, `Enhancement layout overflow: ${JSON.stringify(viewport)}`);
+          await screenshot("enhancements-awe-forge");
+        });
         await step("Malgor quest isolation, seven direct materials and responsive Light/Dark guide", async () => {
           for(const theme of ['light','dark']){
             await navigate('/farm?item=malgor-the-shadowlord&farm-tab=methods','[data-item-id="malgor-the-shadowlord"]');

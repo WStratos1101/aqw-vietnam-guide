@@ -189,7 +189,11 @@ test("Lore atlas hotspot, mobile links and regional prerender", () => {
     assert.ok(routes.includes(route), route);
     const offMap = ["battleon", "swordhaven", "shadowfall"];
     assert.equal(home.includes('data-lore-pin="' + slug + '"'), !offMap.includes(slug), route);
-    assert.ok(home.includes('data-lore-region="' + slug + '"'), route);
+    assert.equal(
+      home.includes('data-lore-region="' + slug + '"'),
+      !offMap.includes(slug),
+      route,
+    );
     const page = htmlFor(route);
     assert.ok(page.includes('data-lore-region-page="' + slug + '"'), route);
     assert.ok(page.includes('href="/#ban-do-lore"'), route);

@@ -88,21 +88,28 @@ export function useFarmWorkflow(route: FarmV2RouteData, focus: WorkflowFocus) {
   const finish = [...finishOperations,...finalReceiptTasks(route,registry,mode)];
   if(mode?.finishingBeforeQuestId && !tasks.some(task=>task.id===mode?.finishingBeforeQuestId))mode={...mode,finishingBeforeQuestId:undefined};
   const operations=tasks.flatMap(task=>registry.operationGroups?.[task.id] || []);
-  const hasAlternatives = String(JSON.stringify(route.materialTree)).includes('"anyOf"');
-  const materials = mode?.materials || route.materialPlan?.materials || (hasAlternatives ? requiredMaterials(route.materialTree) : sumMaterials([...tasks,...operations, ...finish]));
+  const hasUnselectedBranches = !route.questOptions?.length && String(JSON.stringify(route.materialTree)).includes('"anyOf"');
+  const materials = mode?.materials || route.materialPlan?.materials || (hasUnselectedBranches ? requiredMaterials(route.materialTree) : sumMaterials([...tasks,...operations, ...finish]));
   const fallback = route.directMaterials ?? requiredMaterials(route.materialTree);
   return { mode, tasks, finish, materials: materials.length ? materials : fallback };
 }
 
 export function FarmWorkflowSummary({ route, focus, onNavigate, brief }: { route: FarmV2RouteData; focus: WorkflowFocus; onNavigate: (focus: WorkflowFocus) => void; brief?: FarmAcquisitionBrief }) {
   const { mode, tasks, finish } = useFarmWorkflow(route, focus);
+  const optionIds = new Set(route.questOptions?.map(option => option.questId));
   const actions = [...tasks.flatMap(task => [
     ...(registry.operationGroups?.[task.id] || []).map(operation=>({task:operation,quest:false})),
     ...(mode?.finishingBeforeQuestId===task.id ? finish.map(operation=>({task:operation,quest:false})) : []),
-    {task,quest:true},
+    ...(optionIds.has(task.id) ? [] : [{task,quest:true}]),
   ]), ...(!mode?.finishingBeforeQuestId ? finish.map(task => ({ task, quest: false })) : [])];
   return <div className="fv2-method">
     <h3>Cách nhận</h3>
+    {route.enhancementUnlock && <section className="fv2-enhancement-unlock" aria-label="Điều kiện mở khóa Enhancement">
+      <p>{route.enhancementUnlock.quest ? <>Quest: <b>{route.enhancementUnlock.quest}</b> · </> : null}{route.enhancementUnlock.level != null ? <>Level {route.enhancementUnlock.level} · </> : null}{route.enhancementUnlock.rank || "Điều kiện theo trang nguồn"}</p>
+      {!!route.enhancementUnlock.prerequisites.length && <ul>{route.enhancementUnlock.prerequisites.map((line,index)=><li key={index}>{line}</li>)}</ul>}
+      <ol>{route.enhancementUnlock.steps.map((line,index)=><li key={index}>{line}</li>)}</ol>
+      <p><a href={route.enhancementUnlock.source} target="_blank" rel="noopener noreferrer">Quest trên AQW Wiki</a> · <a href={route.enhancementUnlock.guideSource} target="_blank" rel="noopener noreferrer">Guide gốc / nguồn người dùng</a></p>
+    </section>}
     {!!route.storyPrerequisites?.length && <details><summary>Điều kiện</summary><ul>{route.storyPrerequisites.map(task=><li key={task.questId}>{task.name}</li>)}</ul></details>}
     {route.purchase && <p>Giá: {route.purchase.amount.toLocaleString("en-US")} {route.purchase.currency}</p>}
     {route.method==="Reputation" && route.description && <p>{friendly(route.description)}</p>}
@@ -150,7 +157,7 @@ function MaterialBody({ row, modeId, plan, totalKnown, onMaterial }: { row: Row;
         {input.requiredQuest && <p>Cần nhận Quest: {input.requiredQuest}</p>}
       </div>)}
       {task.rewardChoices?.some(reward=>reward.name===row.name) && <p>Chọn phần thưởng <b>{row.name}</b> khi trả Quest.</p>}
-      <QuestBody modeId={modeId} alreadyShown={[row.name, task.quest || "",...task.rows.filter(input=>input.name===row.name).map(input=>input.monster)]} task={task.quest ? effective! : {...effective!,map:task.rows.some(input=>input.name===row.name&&input.map===task.map)?undefined:task.map,rows:task.rows.filter(input=>input.name!==row.name)}} onMaterial={onMaterial} />
+      <QuestBody modeId={modeId} alreadyShown={[row.name, ...(availableTasks.length > 1 && task.quest ? [task.quest] : []),...task.rows.filter(input=>input.name===row.name).map(input=>input.monster)]} task={task.quest ? effective! : {...effective!,map:task.rows.some(input=>input.name===row.name&&input.map===task.map)?undefined:task.map,rows:task.rows.filter(input=>input.name!==row.name)}} onMaterial={onMaterial} />
       {!task.purchase && runs && runs>1 && task.rows.length>0 && <details><summary>Tổng nguyên liệu cho {runs} lượt</summary><MaterialTable modeId={modeId} rows={sumMaterials([effective!])} onMaterial={onMaterial}/></details>}
     </> : <>
       {row.monster && <p><b>Monster:</b> {row.monster}</p>}{row.map && <p><code>{row.map}</code></p>}
@@ -268,6 +275,13 @@ export function FarmQuestWorkflow({ route, focus, onNavigate, materialsOnly=fals
     {!showMaterials && route.mixRule && mode?.id==="insignia" && <label>Kết hợp Quest thường: <input type="number" min={0} max={15} step={1} aria-label="Số lượt Void HighLord's Challenge" value={focus.dailyRuns ?? 0} onChange={event=>{
       const daily=Number(event.target.value);if(Number.isInteger(daily)&&daily>=0&&daily<=15)onNavigate({...focus,dailyRuns:daily,questId:undefined,materialId:undefined});
     }}/></label>}
+    {!showMaterials && route.enhancementUnlock && <section className="fv2-enhancement-unlock" aria-label="Hướng dẫn mở khóa Enhancement">
+      <h3>Điều kiện và trình tự mở khóa</h3>
+      <p>{route.enhancementUnlock.quest ? <>Quest: <b>{route.enhancementUnlock.quest}</b> · </> : null}{route.enhancementUnlock.level != null ? <>Level {route.enhancementUnlock.level} · </> : null}{route.enhancementUnlock.rank || "Điều kiện theo trang nguồn"}</p>
+      {!!route.enhancementUnlock.prerequisites.length && <ul>{route.enhancementUnlock.prerequisites.map((line,index)=><li key={index}>{line}</li>)}</ul>}
+      <ol>{route.enhancementUnlock.steps.map((line,index)=><li key={index}>{line}</li>)}</ol>
+      <p><a href={route.enhancementUnlock.source} target="_blank" rel="noopener noreferrer">Quest trên AQW Wiki</a> · <a href={route.enhancementUnlock.guideSource} target="_blank" rel="noopener noreferrer">Guide gốc và đoạn trích lưu trong repo</a></p>
+    </section>}
     {!showMaterials && <section aria-label="Quy trình Quest"><h3>{tasks.length?"1. Quy trình Quest":"Cách nhận"}</h3>
       {tasks.length>0 && <div className="fv31-step-numbers" role="tablist" aria-label="Các Quest" onKeyDown={event=>{
         if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
@@ -287,7 +301,7 @@ export function FarmQuestWorkflow({ route, focus, onNavigate, materialsOnly=fals
           try{localStorage.setItem(progressKey,JSON.stringify(next));}catch{/* Progress stays in this tab when storage is unavailable. */}
         }}/>Đã hoàn thành Quest này</label>}
         {(!quest || quest.id===tasks.at(-1)?.id) && !mode?.finishingBeforeQuestId && finish.map(task=><section key={task.id} aria-label={task.quest?"Cách nhận cuối":undefined}>{task.quest && <h4>Cách nhận cuối</h4>}<QuestBody modeId={mode?.id} task={task} onMaterial={selectMaterial}/></section>)}
-        {!quest && !finish.length && <><p>{route.location}</p>{route.mapCommand && <code>{route.mapCommand}</code>}<MaterialTable modeId={mode?.id} rows={materialLeaves(route.materialTree)} onMaterial={selectMaterial}/></>}
+        {!quest && !finish.length && <><p>{route.location}</p>{route.mapCommand && <code>{route.mapCommand}</code>}{!route.enhancementUnlock && <MaterialTable modeId={mode?.id} rows={materialLeaves(route.materialTree)} onMaterial={selectMaterial}/>}</>}
       </div>
     </section>}
     {showMaterials && <>

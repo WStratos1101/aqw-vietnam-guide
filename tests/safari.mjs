@@ -431,6 +431,16 @@ try {
         await command("POST", "/frame", { id: null });
     }
   }
+  // Same-origin iframe entries used for narrow viewport capture can poison
+  // SafariDriver Back/frame context. Keep layout coverage, then start a clean
+  // top-level session for navigation and interaction acceptance.
+  await request("DELETE", `/session/${session}`);
+  const interactionSession = await request("POST", "/session", {
+    capabilities: { alwaysMatch: { browserName: "safari", pageLoadStrategy: "none" } },
+  });
+  session = interactionSession.sessionId;
+  report.capabilities = interactionSession.capabilities;
+  await navigate("/");
   await viewport(1440, 1000);
   // Retain the legacy assertions for when those product features are enabled.
   // The active deployment intentionally serves a coming-soon page on these routes.
@@ -740,7 +750,7 @@ try {
         for(const type of ['pointerdown','pointerup','click','input','change'])
           input.addEventListener(type,event=>window.__aqwFarmProgressEvents.push({type,trusted:event.isTrusted,checked:input.checked}));
       `);
-      await click('return document.querySelector(".fv31-step-complete input")');
+      await activateUltraControl(".fv31-step-complete input", 0, "\uE00D");
       await waitFor('return document.querySelector(".fv31-step-complete input")?.checked === arguments[0]', "Farm quest checkbox did not update", [!previous]);
       report.farmProgressBeforeRefresh = await execute(`return {checked:document.querySelector('.fv31-step-complete input')?.checked ?? null,events:window.__aqwFarmProgressEvents}`);
       assert.notEqual(report.farmProgressBeforeRefresh.checked, null, "Farm checkbox disappeared after click");
@@ -789,7 +799,7 @@ try {
         JSON.stringify({ previous, expected: !previous, state: farmRefreshState })
       );
       report.farmProgressAfterRefresh = farmRefreshState.checked;
-      await click('return document.querySelector(".fv31-step-complete input")');
+      await activateUltraControl(".fv31-step-complete input", 0, "\uE00D");
       await waitFor('return document.querySelector(".fv31-step-complete input")?.checked === arguments[0]', "Farm progress cleanup failed", [previous]);
     },
   );
@@ -1037,8 +1047,12 @@ try {
         'return document.querySelector(".ultra-equipment-choice[aria-pressed=true]")?.getAttribute("aria-label")',
       );
       assert.ok(initialEquipment, "Initial Ultra equipment selection is present");
+      await waitFor(
+        'const selectedName=document.querySelector(".equipment-selected-content h3")?.textContent.trim(); return !!selectedName && Array.from(document.querySelectorAll(".ultra-quest-table")).some(table=>table.getAttribute("aria-label")==="Quest cho "+selectedName && table.querySelector(".ultra-quest-check input[type=checkbox]"))',
+        "Initial selected Ultra equipment progress control did not render",
+      );
       const previous = await execute(
-        'return document.querySelector(".ultra-quest-check input").checked',
+        'return document.querySelector(".ultra-quest-check input[type=checkbox]").checked',
       );
       await activateUltraControl(".ultra-quest-check input", 0, "\uE00D");
       await activateUltraControl(".ultra-equipment-choice", "Empowered Undead Champion");
@@ -1062,24 +1076,47 @@ try {
         "Initial Ultra equipment details did not return",
         [initialEquipment],
       );
-      assert.equal(
-        await execute(
-          'return document.querySelector(".ultra-quest-check input").checked',
-        ),
-        !previous,
-      );
-      await command("POST", "/refresh", {});
       await waitFor(
-        'return document.readyState==="complete" && !document.querySelector(".ultra-route-quests [role=status]")?.textContent.includes("Đang đọc")',
-        "Progress did not reload",
+        'const name=document.querySelector(".equipment-selected-content h3")?.textContent.trim(); const table=Array.from(document.querySelectorAll(".ultra-quest-table")).find(row=>row.getAttribute("aria-label")==="Quest cho "+name); const input=table?.querySelector(".ultra-quest-check input[type=checkbox]"); return name===arguments[0] && !!input && input.checked===!arguments[1]',
+        "Returned Ultra equipment progress did not settle",
+        [initialEquipment, previous],
       );
-      assert.equal(
-        await execute(
-          'return document.querySelector(".ultra-quest-check input").checked',
-        ),
-        !previous,
+      const ultraOriginBeforeRefresh = await execute("return performance.timeOrigin");
+      await command("POST", "/refresh", {});
+      let ultraRefreshStable = 0;
+      let ultraRefreshState = null;
+      for (let attempt = 0; attempt < 100 && ultraRefreshStable < 5; attempt++) {
+        try {
+          ultraRefreshState = await execute(`
+            const name=document.querySelector(".equipment-selected-content h3")?.textContent.trim();
+            const table=Array.from(document.querySelectorAll(".ultra-quest-table")).find(row=>row.getAttribute("aria-label")==="Quest cho "+name);
+            const input=table?.querySelector(".ultra-quest-check input[type=checkbox]");
+            return {origin:performance.timeOrigin,pathname:location.pathname,readyState:document.readyState,name,checked:input?.checked ?? null};
+          `);
+          const ready = ultraRefreshState.origin !== ultraOriginBeforeRefresh &&
+            ultraRefreshState.pathname === "/ultra-boss/ultra-dage" &&
+            ultraRefreshState.readyState === "complete" &&
+            ultraRefreshState.name === initialEquipment &&
+            ultraRefreshState.checked === !previous;
+          ultraRefreshStable = ready ? ultraRefreshStable + 1 : 0;
+        } catch (error) {
+          if (!/no such frame/i.test(String(error?.message))) throw error;
+          ultraRefreshStable = 0;
+          try { await command("POST", "/frame", { id: null }); }
+          catch (resetError) { if (!/no such frame/i.test(String(resetError?.message))) throw resetError; }
+        }
+        if (ultraRefreshStable < 5) await pause(150);
+      }
+      assert.equal(ultraRefreshStable, 5,
+        "Ultra progress did not persist in the new document: " + JSON.stringify({previous, state: ultraRefreshState})
       );
-      await activateUltraControl(".ultra-quest-check input", 0, "\uE00D");
+      report.ultraProgressAfterRefresh = ultraRefreshState.checked;
+      await activateUltraControl(".ultra-quest-check input[type=checkbox]", 0, "\uE00D");
+      await waitFor(
+        'const name=document.querySelector(".equipment-selected-content h3")?.textContent.trim(); const table=Array.from(document.querySelectorAll(".ultra-quest-table")).find(row=>row.getAttribute("aria-label")==="Quest cho "+name); const input=table?.querySelector(".ultra-quest-check input[type=checkbox]"); return !!input && input.checked===arguments[0]',
+        "Ultra progress cleanup did not persist",
+        [previous],
+      );
     },
   );
   await check("Ultra back to top has icon only", async () => {

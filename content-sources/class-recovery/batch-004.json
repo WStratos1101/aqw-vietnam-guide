@@ -1,0 +1,677 @@
+{
+  "legion-paladin-lp": {
+    "source": "https://aqwwiki.wikidot.com/legion-paladin-class",
+    "guideLines": [
+      10048,
+      10053,
+      10100
+    ],
+    "profile": {
+      "role": [
+        "Healer",
+        "Support"
+      ],
+      "playstyle": "Đổi Souls thành Spirits để hỗ trợ nhóm",
+      "shortDescription": "Legion Paladin tích Souls để gây sát thương và chuyển chúng thành Spirits để hồi MP.",
+      "longDescription": "Soul Converter hồi máu nhóm, tăng kháng sát thương và dùng tối đa 10 Souls để tạo Spirits. Battleaxe, Incantation of Sin và Shadowblight tăng sát thương theo Souls."
+    },
+    "combos": [
+      {
+        "id": "reviewed-004-1",
+        "title": "Hồi nhóm và giữ Spirits",
+        "situation": "Hồi nhóm và giữ Spirits",
+        "sequence": [
+          3
+        ],
+        "explanation": "Mở bằng Soul Converter (3), sau đó dùng 2, 4 và 5 theo hồi chiêu.",
+        "notes": [
+          "Dùng lại 3 khi cần hồi máu hoặc làm mới Spirits. Dùng quá thường xuyên sẽ tiêu Souls dành cho sát thương."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          10048,
+          10053,
+          10100
+        ]
+      }
+    ],
+    "acquisition": [
+      {
+        "methodId": "legion-paladin-class-shop-0",
+        "expectedSource": "https://aqwwiki.wikidot.com/legion-paladin-shop",
+        "source": "https://aqwwiki.wikidot.com/legion-paladin-shop",
+        "availability": "unknown",
+        "isAvailable": true,
+        "notes": [
+          "Cần quyền mở Book of Lore từ cả hai áo HeroMart."
+        ],
+        "prerequisites": [
+          "Sở hữu quyền từ Legion Armor T-Shirt VÀ Paladin Armor T-Shirt."
+        ]
+      }
+    ]
+  },
+  "not-a-mod-nam": {
+    "source": "https://aqwwiki.wikidot.com/not-a-mod",
+    "guideLines": [
+      10198,
+      10203,
+      10231,
+      10261
+    ],
+    "profile": {
+      "role": [
+        "DPS"
+      ],
+      "playstyle": "Tích Gamer Rage và duy trì Button Mash",
+      "shortDescription": "NOT A MOD tích né qua Button Mash, dùng Keyboard Smash để tạo Gamer Rage.",
+      "longDescription": "Reasonable Strike hồi đầy MP. Keyboard Smash làm mới nhịp tích Button Mash. Khi có ba Gamer Rage, Gamer Fuel kích hoạt Caffeinated, giúp dùng skill không tốn MP trong 15 giây."
+    },
+    "combos": [
+      {
+        "id": "reviewed-004-1",
+        "title": "Gamer Rage Rotation",
+        "situation": "Gamer Rage Rotation",
+        "sequence": [
+          4,
+          5,
+          2
+        ],
+        "explanation": "Mở bằng 4 → 5 rồi lặp 2 khi chờ slot 5 hồi.",
+        "notes": [
+          "Các lượt sau dùng 5 → 4. Chèn 3 khi MP dưới 50 theo guide, rồi tiếp tục 2.",
+          "Khi được Caffeinated, tận dụng cửa sổ 15 giây để dùng Button Mash. Dùng kỹ năng khác sẽ làm mất chuỗi né từ Button Mash."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          10198,
+          10203,
+          10231,
+          10261
+        ],
+        "flow": [
+          {
+            "id": "nam-opening",
+            "kind": "opening",
+            "label": "Mở đầu",
+            "sequences": [
+              [
+                4,
+                5
+              ]
+            ],
+            "sourceText": "Mở bằng Gamer Fuel, rồi Keyboard Smash để tích Gamer Rage."
+          },
+          {
+            "id": "nam-mash",
+            "kind": "loop",
+            "label": "Tích Button Mash",
+            "sequences": [
+              [
+                2
+              ]
+            ],
+            "stopCondition": "Keyboard Smash hồi chiêu",
+            "sourceText": "Dùng Button Mash liên tiếp trong lúc chờ Keyboard Smash."
+          },
+          {
+            "id": "nam-next",
+            "kind": "sequence",
+            "label": "Lượt sau",
+            "sequences": [
+              [
+                5,
+                4
+              ]
+            ],
+            "sourceText": "Dùng Keyboard Smash rồi Gamer Fuel. Khi đủ ba Gamer Rage, Gamer Fuel kích hoạt Caffeinated."
+          },
+          {
+            "id": "nam-mana",
+            "kind": "sequence",
+            "label": "Nếu MP dưới 50",
+            "sequences": [
+              [
+                3
+              ]
+            ],
+            "sourceText": "Dùng Reasonable Strike để hồi đầy MP theo nhánh tùy tình huống trong guide."
+          },
+          {
+            "id": "nam-refresh",
+            "kind": "loop",
+            "label": "Quay lại Button Mash",
+            "sequences": [
+              [
+                2
+              ]
+            ],
+            "stopCondition": "cần bắt đầu lượt Keyboard Smash tiếp theo",
+            "sourceText": "Giữ Button Mash trong Caffeinated hoặc tiếp tục nhịp tích Gamer Rage nếu chưa kích hoạt."
+          }
+        ]
+      }
+    ],
+    "acquisition": [
+      {
+        "methodId": "not-a-mod-shop-0",
+        "expectedSource": "https://aqwwiki.wikidot.com/not-a-mod-shirt",
+        "source": "https://aqwwiki.wikidot.com/not-a-mod-shirt",
+        "availability": "unknown",
+        "isAvailable": true,
+        "notes": [
+          "Class 0 AC sau khi tài khoản mở quyền HeroMart."
+        ],
+        "prerequisites": [
+          "Cần quyền mở Book of Lore từ Not a Mod T-Shirt."
+        ]
+      }
+    ]
+  },
+  "paladin-silver-paladin": {
+    "source": "https://aqwwiki.wikidot.com/paladin-class",
+    "guideLines": [
+      6462,
+      6467,
+      6516
+    ],
+    "profile": {
+      "role": [
+        "Tank",
+        "Healer"
+      ],
+      "playstyle": "Tích giảm sát thương rồi hồi cho nhóm nhỏ",
+      "shortDescription": "Paladin duy trì kháng sát thương với Abolish và hồi máu cho tối đa ba mục tiêu thân thiện, kể cả bản thân.",
+      "longDescription": "Abolish cộng dồn tối đa 10 lần. Healing Word hồi máu nhóm nhỏ. Exorcise đánh nhiều địch và mạnh hơn trên Undead, còn Blinding Light giảm Hit Chance của địch."
+    },
+    "combos": [
+      {
+        "id": "reviewed-004-1",
+        "title": "Tích Abolish trước",
+        "situation": "Tích Abolish trước",
+        "sequence": [
+          2
+        ],
+        "explanation": "Mở bằng Abolish (2), tích khoảng 5–10 lượt theo lượng sát thương mục tiêu.",
+        "notes": [
+          "Sau đó dùng các đòn tấn công theo hồi chiêu và giữ Healing Word (3) để hồi máu khi cần."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          6462,
+          6467,
+          6516
+        ]
+      }
+    ]
+  },
+  "paladinslayer-ps": {
+    "source": "https://aqwwiki.wikidot.com/paladinslayer",
+    "guideLines": [
+      10267,
+      10272,
+      10328
+    ],
+    "profile": {
+      "role": [
+        "Tank",
+        "Support"
+      ],
+      "playstyle": "Dùng Morph để phối hợp Focus và khống chế",
+      "shortDescription": "PaladinSlayer dùng Morph để ép địch tấn công mình và cường hóa Decay, Shadow Grip.",
+      "longDescription": "Voiduminance giảm kháng sát thương của địch và áp Morph ngắn. Shadow Grasp có choáng cùng debuff, còn More Skulls tạo lá chắn và buff sát thương/chí mạng."
+    },
+    "combos": [
+      {
+        "id": "reviewed-004-1",
+        "title": "Tận dụng cửa sổ Morph",
+        "situation": "Tận dụng cửa sổ Morph",
+        "sequence": [
+          5,
+          2
+        ],
+        "explanation": "Voiduminance (5) mở Morph. Dùng Fear the Light (2) trong cửa sổ này nếu cần kéo dài Decay.",
+        "notes": [
+          "Dùng Shadow Grasp (3) trong Morph nếu cần debuff cường hóa."
+        ],
+        "source": "https://aqwwiki.wikidot.com/paladinslayer",
+        "sourceLines": [
+          10267,
+          10272,
+          10328
+        ],
+        "verificationStatus": "needs_review",
+        "verificationNote": "Voiduminance (5) mở Morph. Dùng Fear the Light (2) trong cửa sổ này nếu cần kéo dài Decay. Guide gốc chưa có vòng combo đầy đủ."
+      }
+    ],
+    "acquisition": [
+      {
+        "methodId": "paladinslayer-merge-0",
+        "expectedSource": "https://aqwwiki.wikidot.com/paladinslayer-gear",
+        "source": "https://aqwwiki.wikidot.com/paladinslayer-gear",
+        "availability": "legacy",
+        "isAvailable": false,
+        "notes": [
+          "Shop yêu cầu đã mua cả DoomWood Mod Pack và Chaos Mod Pack trước năm 2014."
+        ]
+      },
+      {
+        "methodId": "paladinslayer-2-merge-1",
+        "expectedSource": "https://aqwwiki.wikidot.com/paladinslayer-gear",
+        "source": "https://aqwwiki.wikidot.com/paladinslayer-gear",
+        "availability": "legacy",
+        "isAvailable": false,
+        "notes": [
+          "Shop yêu cầu đã mua cả DoomWood Mod Pack và Chaos Mod Pack trước năm 2014."
+        ]
+      }
+    ]
+  },
+  "pyromancer-pyro-pink-romancer-pr": {
+    "source": "https://aqwwiki.wikidot.com/pyromancer-class-ac",
+    "guideLines": [
+      6629,
+      6634,
+      6690
+    ],
+    "profile": {
+      "role": [
+        "DPS"
+      ],
+      "playstyle": "Đặt Scorch rồi chọn đòn tiêu hoặc Ward",
+      "shortDescription": "Pyromancer đặt Scorch bằng Sear để cường hóa đòn phép và hiệu ứng của Burning Ward.",
+      "longDescription": "Withering Blast và Flame Orb tiêu Scorch để tăng sát thương và đặt Incinerate. Burning Ward hồi máu, giảm sát thương nhận và phản đòn mạnh hơn lên mục tiêu đang có Scorch."
+    },
+    "combos": [
+      {
+        "id": "reviewed-004-1",
+        "title": "Đặt Scorch trước",
+        "situation": "Đặt Scorch trước",
+        "sequence": [
+          2
+        ],
+        "explanation": "Dùng Sear (2) để đặt Scorch trước các kỹ năng khác.",
+        "notes": [
+          "Chọn 3 hoặc 5 để tiêu Scorch; đặt lại 2 trước đòn tiêu thứ hai. Dùng 4 khi cần hồi máu hoặc giảm sát thương."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          6629,
+          6634,
+          6690
+        ]
+      }
+    ]
+  },
+  "rogue-renegade": {
+    "source": "https://aqwwiki.wikidot.com/rogue",
+    "guideLines": [
+      6762,
+      6767,
+      6817
+    ],
+    "profile": {
+      "role": [
+        "DPS"
+      ],
+      "playstyle": "Giữ né và tận dụng độc sắp hết",
+      "shortDescription": "Rogue dùng Footwork để tăng Haste và Dodge, đồng thời dùng độc để gây sát thương đơn mục tiêu.",
+      "longDescription": "Viper’s Kiss đặt độc. Opportunity’s Strike tăng sát thương khi độc sắp hết. Stiletto mở cửa sổ tăng sát thương lên mục tiêu dưới 40% HP."
+    },
+    "combos": [
+      {
+        "id": "reviewed-004-1",
+        "title": "Mở Footwork",
+        "situation": "Mở Footwork",
+        "sequence": [
+          3
+        ],
+        "explanation": "Mở Footwork (3) rồi dùng các đòn tấn công theo hồi chiêu.",
+        "notes": [
+          "Canh Opportunity’s Strike khi Viper’s Kiss gần hết nếu cần tối đa hóa đòn đánh."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          6762,
+          6767,
+          6817
+        ]
+      }
+    ]
+  },
+  "scion-of-flames-sof": {
+    "source": "https://aqwwiki.wikidot.com/scion-of-flames-class",
+    "guideLines": [
+      6878,
+      6883,
+      6953
+    ],
+    "profile": {
+      "role": [
+        "DPS",
+        "Farming"
+      ],
+      "playstyle": "Cường hóa nhánh AoE hoặc hồi phục bằng Fuel the Flames",
+      "shortDescription": "Scion of Flames dùng Fuel the Flames để đổi cách hoạt động của phép kế tiếp.",
+      "longDescription": "Maleno áp Black Flames để các phép sát thương khác tiêu và tích Cremate. Rubedo được cường hóa mở đánh nhiều địch. Citrinitas được cường hóa tăng hiệu lực và thời gian Burning Ward."
+    },
+    "combos": [
+      {
+        "id": "reviewed-004-1",
+        "title": "Mở đánh nhiều mục tiêu",
+        "situation": "Mở đánh nhiều mục tiêu",
+        "sequence": [
+          1,
+          5
+        ],
+        "explanation": "Dùng Fuel the Flames (1) rồi Flame of Rubedo (5) để mở Transcending Flames.",
+        "notes": [
+          "Có thể dành lần cường hóa cho Citrinitas (4) nếu ưu tiên Burning Ward."
+        ],
+        "source": "https://aqwwiki.wikidot.com/scion-of-flames-class",
+        "sourceLines": [
+          6878,
+          6883,
+          6953
+        ],
+        "verificationStatus": "needs_review",
+        "verificationNote": "Dùng Fuel the Flames (1) rồi Flame of Rubedo (5) để mở Transcending Flames. Guide gốc chưa có vòng combo đầy đủ."
+      }
+    ],
+    "acquisition": [
+      {
+        "methodId": "scion-of-flames-class-quest-0",
+        "expectedSource": "https://aqwwiki.wikidot.com/aleister-s-quests#ScionClass",
+        "source": "https://aqwwiki.wikidot.com/aleister-s-quests#ScionClass",
+        "availability": "unknown",
+        "isAvailable": true,
+        "notes": [
+          "Flame Sigil là vật phẩm tiêu hao. Trang bị trong điều kiện phải có trong túi."
+        ],
+        "prerequisites": [
+          "Đạt Level 80.",
+          "Sở hữu Aleister the Dawnseeker và bốn Flame Armor: Albedo, Citrinitas, Maleno, Rubedo."
+        ]
+      }
+    ]
+  },
+  "skycharged-grenadier-scg": {
+    "source": "https://aqwwiki.wikidot.com/skycharged-grenadier",
+    "guideLines": [
+      7153,
+      7158,
+      7207
+    ],
+    "profile": {
+      "role": [
+        "DPS",
+        "Support"
+      ],
+      "playstyle": "Dùng Bombard để đặt Conducted giữa các quả lựu đạn",
+      "shortDescription": "Ở Rank 10, SkyCharged Grenadier dùng Bombard để mở hiệu ứng phụ của Plasma Bomb, Sonic Grenade và Signal Flare.",
+      "longDescription": "Plasma Bomb và Sonic Grenade áp Shocked và Deafened. Signal Flare dùng các debuff này để hồi máu hoặc tăng chí mạng. Recharge hồi đầy MP và khóa vũ khí trong ba giây."
+    },
+    "combos": [
+      {
+        "id": "reviewed-004-1",
+        "title": "Nhịp Conducted tại Rank 10",
+        "situation": "Nhịp Conducted tại Rank 10",
+        "sequence": [
+          1,
+          3,
+          1,
+          2,
+          1,
+          5,
+          1,
+          4
+        ],
+        "explanation": "Xen Bombard tự động giữa Sonic Grenade, Plasma Bomb, Signal Flare và Recharge.",
+        "notes": [
+          "Slot 1 là auto attack. Chờ đòn đánh đặt lại Conducted trước đòn tiêu tiếp theo. Recharge khóa vũ khí ba giây."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          7153,
+          7158,
+          7207
+        ]
+      }
+    ],
+    "acquisition": [
+      {
+        "methodId": "skycharged-grenadier-quest-0",
+        "expectedSource": "https://aqwwiki.wikidot.com/captain-stratos-quests#SkyCharged",
+        "source": "https://aqwwiki.wikidot.com/captain-stratos-quests#SkyCharged",
+        "availability": "unknown",
+        "isAvailable": true,
+        "notes": [
+          "Wiki tách Evolved Grenadier đang sở hữu khỏi Charged Grenade ×50 tiêu hao."
+        ],
+        "prerequisites": [
+          "Đã hoàn thành Gladius and some Jelly.",
+          "Sở hữu Evolved Grenadier. Guide gốc ghi mốc 9 năm Membership cho quyền mở shop/quest."
+        ]
+      }
+    ]
+  },
+  "skyguard-grenadier-sgg": {
+    "source": "https://aqwwiki.wikidot.com/skyguard-grenadier-ac",
+    "guideLines": [
+      7214,
+      7219,
+      7270
+    ],
+    "profile": {
+      "role": [
+        "DPS"
+      ],
+      "playstyle": "Đặt Blinded và Gassed trước Reactive Grenade",
+      "shortDescription": "SkyGuard Grenadier dùng Flashbang và Sleeping Gas để chuẩn bị hiệu ứng của Reactive Grenade.",
+      "longDescription": "Bombard đặt Scorched. Reactive Grenade cho Rally hồi máu khi địch bị Blinded và Elude khi bị Gassed. Reload hồi đầy MP và khóa kỹ năng trong ba giây."
+    },
+    "combos": [
+      {
+        "id": "reviewed-004-1",
+        "title": "Chuẩn bị lựu đạn và nạp lại",
+        "situation": "Chuẩn bị lựu đạn và nạp lại",
+        "sequence": [
+          1,
+          2,
+          1,
+          3,
+          1,
+          5,
+          1,
+          4
+        ],
+        "explanation": "Xen Bombard tự động giữa Flashbang, Sleeping Gas, Reactive Grenade và Reload.",
+        "notes": [
+          "Để Bombard đặt Scorched trước 5. Chờ hết khóa Reload trước khi lặp."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          7214,
+          7219,
+          7270
+        ]
+      }
+    ]
+  },
+  "undeadslayer-us": {
+    "source": "https://aqwwiki.wikidot.com/undeadslayer-ac",
+    "guideLines": [
+      7734,
+      7739,
+      7792
+    ],
+    "profile": {
+      "role": [
+        "DPS"
+      ],
+      "playstyle": "Tích Spirit Power trên Undead trước Dragon Lance",
+      "shortDescription": "UndeadSlayer tích Spirit Power từ Auto Attack lên Undead, rồi tiêu toàn bộ bằng Dragon Lance.",
+      "longDescription": "Exorcise và Vorpal Strike có thêm sát thương lên Undead. Spirit of Healing hồi bản thân và mạnh hơn khi có Spirits. Dragon Lance cần ít nhất 20 Spirit Power và tiêu toàn bộ stack."
+    },
+    "combos": [
+      {
+        "id": "reviewed-004-1",
+        "title": "Tích Spirit Power rồi dồn sát thương",
+        "situation": "Tích Spirit Power rồi dồn sát thương",
+        "sequence": [
+          2,
+          4
+        ],
+        "explanation": "Dùng Exorcise (2) và Vorpal Strike (4) theo hồi chiêu. Để Auto Attack đánh Undead để tích Spirit Power.",
+        "notes": [
+          "Dùng 3 khi cần hồi. Dùng 5 khi có ít nhất 20 stack, ưu tiên tích cao khi có thể."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          7734,
+          7739,
+          7792
+        ]
+      }
+    ]
+  },
+  "warrior-beast-warrior-pumpkin-lord-warlord": {
+    "source": "https://aqwwiki.wikidot.com/warrior-rare",
+    "guideLines": [
+      8066,
+      8071,
+      8116
+    ],
+    "profile": {
+      "role": [
+        "Tank",
+        "DPS"
+      ],
+      "playstyle": "Kết hợp On Guard và Prepared Strike",
+      "shortDescription": "Warrior dùng On Guard để giảm sát thương nhận và cường hóa hai đòn đánh kế sau Prepared Strike.",
+      "longDescription": "Decisive Strike giảm kháng sát thương của địch. Imbalancing Strike làm choáng mục tiêu có thể bị khống chế. Prepared Strike dùng trong On Guard làm hai đòn tự động kế tiếp gây gấp đôi sát thương theo Wiki."
+    },
+    "combos": [
+      {
+        "id": "reviewed-004-1",
+        "title": "Mở phòng thủ",
+        "situation": "Mở phòng thủ",
+        "sequence": [
+          5,
+          4
+        ],
+        "explanation": "Dùng On Guard (5) rồi Prepared Strike (4) để cường hóa hai đòn tự động kế tiếp.",
+        "notes": [],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          8066,
+          8071,
+          8116
+        ]
+      },
+      {
+        "id": "reviewed-004-2",
+        "title": "Mục tiêu có thể bị choáng",
+        "situation": "Mục tiêu có thể bị choáng",
+        "sequence": [
+          3,
+          5,
+          4
+        ],
+        "explanation": "Mở Imbalancing Strike (3) khi địch có thể bị choáng, rồi dùng 5 trước 4.",
+        "notes": [],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          8066,
+          8071,
+          8116
+        ]
+      }
+    ]
+  },
+  "yami-no-ronin-ynr": {
+    "source": "https://aqwwiki.wikidot.com/yami-no-ronin-class",
+    "guideLines": [
+      8119,
+      8124,
+      8131,
+      8174
+    ],
+    "profile": {
+      "role": [
+        "DPS"
+      ],
+      "playstyle": "Giữ né bằng cách xóa Flash và Revealed",
+      "shortDescription": "Yami no Ronin tích sát thương với Flash và giảm Dodge tương ứng với Revealed.",
+      "longDescription": "Kettou hồi HP theo sát thương và thêm Flash/Revealed. Jigen Kogeki giúp xóa hai stack này và dồn sát thương khi Yami gần hết. Nhịp thủ cần canh MP và đòn tự động."
+    },
+    "combos": [
+      {
+        "id": "reviewed-004-1",
+        "title": "Offensive",
+        "situation": "Offensive",
+        "sequence": [
+          3,
+          4,
+          2,
+          4,
+          2,
+          4,
+          2,
+          4,
+          2,
+          4
+        ],
+        "explanation": "Mở 3 rồi xen Kettou (4) và Tachi (2) theo guide.",
+        "notes": [
+          "Dùng 5 gần lúc DoT của Yami kết thúc để dồn sát thương."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          8119,
+          8124,
+          8131,
+          8174
+        ]
+      },
+      {
+        "id": "reviewed-004-2",
+        "title": "Duy trì né",
+        "situation": "Duy trì né",
+        "sequence": [
+          3,
+          2,
+          5,
+          2,
+          2,
+          5,
+          2,
+          5
+        ],
+        "explanation": "Dùng 5 giữa các nhịp Tachi để xóa Flash và Revealed.",
+        "notes": [
+          "Khoảng 3–4 đòn tự động là mốc guide gợi ý, còn nhịp thực tế phụ thuộc MP và đối thủ."
+        ],
+        "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit",
+        "sourceLines": [
+          8119,
+          8124,
+          8131,
+          8174
+        ]
+      }
+    ],
+    "acquisition": [
+      {
+        "methodId": "yami-no-ronin-class-quest-0",
+        "expectedSource": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests#Yami",
+        "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests#Yami",
+        "availability": "unknown",
+        "isAvailable": true,
+        "notes": [
+          "Tại Dark Ally, mở qua Defeat the Underfiend. Blademaster Sword Scroll từ The Path to Power HOẶC Legion Sword Training. Yokai Sword Scroll từ The Edge of an Era."
+        ]
+      }
+    ]
+  }
+}

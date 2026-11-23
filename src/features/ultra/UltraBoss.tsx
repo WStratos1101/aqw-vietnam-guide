@@ -103,10 +103,13 @@ export function UltraDirectory() {
   return (
     <main id="main" className="ultra-codex ultra-directory">
       <header className="ultra-directory-intro">
-        <p className="ultra-eyebrow">AdventureQuest Worlds / Endgame codex</p>
+        <p className="ultra-eyebrow">ADVENTURE QUEST WORLD / ULTRA BOSS CODEX</p>
         <h1 className="codex-heading">Ultra Boss <em className="codex-display">Codex</em></h1>
-        <p>
-          Thấy con Ú tà đằng kia không? Ừ đúng rồi đấy, bạn sợ à? Gọi đủ bốn người rồi vào xử nó thôi!
+        <p data-aqwvn-ultra-quote="v7">
+          <em className="aqwvn-ultra-italic-v7">Hero đã đổi class thành CSS</em><br />
+          Sao lại mang Cê Ét Ét vào map này?<br />
+          Anh em tin tôi!!!<br />
+          <em className="aqwvn-ultra-italic-v7">Death đã hiện hình và cả team đếm số</em>
         </p>
         <div className="ultra-directory-tools">
           <label>

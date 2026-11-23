@@ -30,6 +30,7 @@ function preferredValue(first: unknown, second: unknown) {
 
 export function FarmWikiInfo({ item, route }: { item: FarmV2Item; route?: FarmV2RouteData }) {
   const d = item.wikiDetails;
+  const enhancement = item.entityType === "enhancement" ? item.enhancement : null;
   const metadata = item as unknown as Record<string, unknown>;
   const typeHints = [metadata.type, metadata.subtype, metadata.itemType, metadata.category, metadata.name].filter((value) => typeof value === "string").join(" ").toLowerCase();
   const ItemIcon = /gauntlets?|gloves?/.test(typeHints) ? Hand : /wands?/.test(typeHints) ? WandSparkles : /grounds?|floor|sigil/.test(typeHints) ? CircleDot : null;
@@ -57,7 +58,7 @@ export function FarmWikiInfo({ item, route }: { item: FarmV2Item; route?: FarmV2
     fieldKeys.add(dedupeKey);
     return true;
   });
-  const hasBody = fields.length > 0 || Boolean(d?.descriptionVi) || Boolean(item.classHref);
+  const hasBody = fields.length > 0 || Boolean(d?.descriptionVi) || Boolean(item.classHref) || Boolean(enhancement);
   if (!hasBody) return null;
   return (
     <div className="fv31-wiki-info aqw-cp-wiki">
@@ -68,9 +69,37 @@ export function FarmWikiInfo({ item, route }: { item: FarmV2Item; route?: FarmV2
             {fields.map(([key, value]) => <div key={key}><dt>{key}</dt><dd>{value}</dd></div>)}
           </dl>}
           {d?.descriptionVi && <section><h3>Mô tả</h3><p>{d.descriptionVi}</p></section>}
+          {enhancement && <section className="fv2-enhancement-info">
+            <h3>Hiệu ứng Enhancement</h3>
+            {enhancement.effectDetailsVi.length > 0 ? <ul>{enhancement.effectDetailsVi.map((effect, index) => <li key={index}>{effect}</li>)}</ul> : <p>Không có trait kích hoạt — chỉ cung cấp phân bổ chỉ số Forge.</p>}
+            {enhancement.sourceConflict && <aside role="status"><b>Nguồn đang mâu thuẫn:</b> {enhancement.sourceConflict}</aside>}
+            {enhancement.reviewNotes.map((note, index) => <p key={index}>{note}</p>)}
+            <p className="fv2-enhancement-facts">
+              <b>Slot:</b> {item.enhancementIdentity?.slot} · <b>Loại:</b> {enhancement.traitKind === "trigger" ? "Kích hoạt" : enhancement.traitKind === "passive" ? "Passive" : enhancement.traitKind === "statOnly" ? "Phân bổ chỉ số" : "Không có proc"}
+              {enhancement.triggerVi && <> · <b>Kích hoạt:</b> {enhancement.triggerVi}</>}
+              {enhancement.activationChancePercent != null && <> · <b>Tỷ lệ:</b> {enhancement.activationChancePercent}%</>}
+              {enhancement.cooldownSeconds != null && <> · <b>Cooldown:</b> {enhancement.cooldownSeconds} giây</>}
+            </p>
+            <p><a href={enhancement.sourceUrl} target="_blank" rel="noopener noreferrer">Nguồn hiệu ứng AQ.com</a> · <a href={enhancement.statsSourceUrl} target="_blank" rel="noopener noreferrer">Bảng chỉ số AQW Wiki</a></p>
+            {enhancement.stats.length > 0 && <EnhancementStats label={item.name} rows={enhancement.stats} />}
+            {enhancement.statPatterns && Object.entries(enhancement.statPatterns).map(([pattern, rows]) => <EnhancementStats key={pattern} label={`${pattern} pattern`} rows={rows} source={enhancement.statPatternSources?.[pattern]} />)}
+          </section>}
           {item.classHref && <a href={item.classHref}>Xem kỹ năng và combo Class</a>}
         </div>
       </details>
     </div>
   );
+}
+
+function EnhancementStats({ label, rows, source }: { label: string; rows: Record<string, string>[]; source?: string }) {
+  const columns = ["Level", "STR", "INT", "DEX", "WIS", "END", "LUK", "Cost"];
+  return <details className="fv2-enhancement-stats">
+    <summary>{label === "Forge" || label.includes("Forge") ? "Phân bổ chỉ số Forge theo cấp" : `Chỉ số theo cấp · ${label}`}</summary>
+    {source && <p><a href={source} target="_blank" rel="noopener noreferrer">Nguồn bảng pattern này trên AQW Wiki</a></p>}
+    <div className="fv32-table-scroll" role="region" tabIndex={0} aria-label={`Chỉ số Enhancement ${label}`}>
+      <table><thead><tr>{columns.map(column => <th key={column}>{column}</th>)}</tr></thead>
+        <tbody>{rows.map((row, index) => <tr key={`${row.Level}-${index}`}>{columns.map(column => <td key={column}>{row[column] === "-" ? "—" : row[column] || "—"}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
+  </details>;
 }

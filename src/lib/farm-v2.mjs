@@ -4,6 +4,7 @@ export const categories = [
   "Armors",
   "Helms",
   "Capes / Back Items",
+  "Enhancements",
   "Pets",
   "Classes",
   "Grounds",
@@ -26,7 +27,7 @@ export function matchesRegion(item, region = "all") {
 export function validateFarmV2(catalog) {
   const errors = [],
     ids = new Set(),
-    wiki = new Set(),
+    wiki = new Map(),
     regions = new Set(catalog.regions.map((r) => r.id));
   const url = (s) => {
     try {
@@ -97,7 +98,14 @@ export function validateFarmV2(catalog) {
                 Number.isInteger(e.insigniaQuantity)) ||
               (e.sourceDocument === "aqwwiki-ultra-exchange" && url(e.sourceUrl) && url(e.recipeUrl) &&
                 /^[a-f0-9]{64}$/.test(e.sourceHash || "") && e.sourceBossId && e.insigniaName &&
-                e.matchKind === "verified-direct-ultra-exchange" && Number.isInteger(e.insigniaQuantity) && e.insigniaQuantity > 0)),
+                e.matchKind === "verified-direct-ultra-exchange" && Number.isInteger(e.insigniaQuantity) && e.insigniaQuantity > 0) ||
+              (i.entityType === "enhancement" && e.sourceDocument === "user-guide-enhancement-chapter" &&
+                e.authority === "batch051-source-data" && e.matchKind === "verified-enhancement-chapter" &&
+                e.sourceFile?.startsWith("content-sources/farm/enhancements/source/") &&
+                url(e.sourceUrl) && /^[a-f0-9]{64}$/.test(e.sourceHash || "") &&
+                e.groupId === (i.enhancementIdentity?.family === "Awe" ? "awe" : "blacksmithing") &&
+                e.sourceChapter === (i.enhancementIdentity?.family === "Awe" ? "V. Museum" : "VI. Forge") &&
+                Number.isInteger(e.sourceLine) && e.sourceLine > 0)),
         )
       )
         errors.push("Missing verified faction evidence " + i.id);
@@ -114,13 +122,42 @@ export function validateFarmV2(catalog) {
       )
         errors.push("Invalid acquisition faction evidence " + i.id);
     }
-    if (wiki.has(i.wikiUrl))
+    const previousWikiOwner = wiki.get(i.wikiUrl);
+    if (
+      previousWikiOwner &&
+      !(
+        previousWikiOwner.entityType === "enhancement" &&
+        i.entityType === "enhancement" &&
+        previousWikiOwner.enhancementIdentity?.sourcePageUrl ===
+          i.enhancementIdentity?.sourcePageUrl &&
+        previousWikiOwner.enhancementIdentity?.family ===
+          i.enhancementIdentity?.family &&
+        previousWikiOwner.enhancementIdentity?.slot ===
+          i.enhancementIdentity?.slot
+      )
+    )
       errors.push("Duplicate canonical URL " + i.wikiUrl);
-    wiki.add(i.wikiUrl);
+    if (!previousWikiOwner) wiki.set(i.wikiUrl, i);
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(i.id))
       errors.push("Invalid ID " + i.id);
     if (!categories.includes(i.category))
       errors.push("Unknown category " + i.id);
+    if (i.entityType === "enhancement") {
+      const profile = i.enhancementIdentity;
+      if (
+        i.category !== "Enhancements" ||
+        !profile ||
+        !["Awe", "Forge"].includes(profile.family) ||
+        !["Weapon", "Helm", "Cape"].includes(profile.slot) ||
+        !profile.traitName ||
+        !url(profile.sourcePageUrl) ||
+        (profile.family === "Awe" && i.primaryGroupId !== "awe") ||
+        (profile.family === "Forge" && i.primaryGroupId !== "blacksmithing") ||
+        i.groupIds?.length !== 1 ||
+        i.groupIds[0] !== i.primaryGroupId
+      )
+        errors.push("Invalid enhancement identity/group " + i.id);
+    }
     if (!url(i.wikiUrl) || !i.originalName)
       errors.push("Missing identity " + i.id);
     if (

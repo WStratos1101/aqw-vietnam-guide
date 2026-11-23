@@ -3,6 +3,7 @@ import { normalizeCalendarMethods } from "../src/lib/calendar-acquisition.mjs";
 import { materialId } from "../src/lib/material-requirements.mjs";
 const catalog = JSON.parse(fs.readFileSync("src/content/classes/catalog.json")),
   data = JSON.parse(fs.readFileSync("src/content/classes/acquisition.json"));
+const reviewed = { ...JSON.parse(fs.readFileSync("content-sources/class-recovery/batch-003.json")), ...JSON.parse(fs.readFileSync("content-sources/class-recovery/batch-004.json")) };
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 for (const c of catalog) {
   const file = "public" + c.bodyUrl,
@@ -21,6 +22,24 @@ for (const c of catalog) {
       ],
     },
   );
+  for (const correction of reviewed[c.id]?.acquisition || []) {
+    const method = acquisition.methods.find((entry) => entry.id === correction.methodId);
+    if (!method || method.evidence?.linkedSource !== correction.expectedSource) {
+      throw Error(`Reviewed acquisition identity mismatch: ${c.id}/${correction.methodId}`);
+    }
+    method.evidence.reviewedSource = correction.source;
+    method.availability = correction.availability;
+    method.isAvailable = correction.isAvailable;
+    method.prerequisites = correction.prerequisites || method.prerequisites;
+    method.notes = [...new Set([...method.notes, ...correction.notes])];
+    if (correction.questMap) {
+      if (!method.quest) throw Error(`Reviewed map has no quest: ${correction.methodId}`);
+      method.quest.map = correction.questMap;
+      method.verifiedFields.map = correction.questMap;
+    }
+    method.verifiedFields.availability = method.availability;
+    method.verifiedFields.prerequisites = method.prerequisites;
+  }
   if (c.id.startsWith("calendar-")) acquisition.methods = normalizeCalendarMethods(acquisition.methods);
   for (const m of acquisition.methods) {
     // Curated progression belongs only to a source-explicit unlock requirement,

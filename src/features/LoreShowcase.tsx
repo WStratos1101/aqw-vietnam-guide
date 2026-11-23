@@ -26,14 +26,8 @@ const entries = [
     alt: "Founders of Paladia, minh họa của Lae",
   },
 ] as const;
-const alternate = [
-  { file: "lae-paladia.png", label: "Founders of Paladia" },
-  { file: "lae-portrait.png", label: "Chân dung nhân vật của Lae" },
-] as const;
-
 export function LoreShowcase() {
   const [active, setActive] = useState("chronicles");
-  const [art, setArt] = useState<0 | 1>(0);
   return (
     <section className="chapter lore-showcase" data-lore-showcase aria-labelledby="lore-showcase-title">
       <div className="lore-showcase-heading">
@@ -45,9 +39,6 @@ export function LoreShowcase() {
       <div className="lore-showcase-panels"
         onMouseLeave={() => setActive("chronicles")}>
         {entries.map((entry) => {
-          const forge = entry.id === "forge";
-          const image = forge ? alternate[art].file : entry.artwork;
-          const alt = forge && art === 1 ? alternate[1].label : entry.alt;
           return (
             <article key={entry.id}
               className={`lore-showcase-panel lore-showcase-${entry.id}${active === entry.id ? " is-active" : ""}`}
@@ -55,7 +46,7 @@ export function LoreShowcase() {
               onFocus={() => setActive(entry.id)}>
               <a href={entry.href} data-showcase-link={entry.id}
                 className="lore-showcase-link" aria-label={entry.label + " — " + entry.title.join(" ")}>
-                <img src={base + image} alt={alt} loading="lazy" decoding="async"
+                <img src={base + entry.artwork} alt={entry.alt} loading="lazy" decoding="async"
                   className="lore-showcase-art" draggable={false} />
                 <span className="lore-showcase-credit">ART / {entry.artist}</span>
                 <div className="lore-showcase-copy">
@@ -66,16 +57,6 @@ export function LoreShowcase() {
                   </div>
                 </div>
               </a>
-              {forge && (
-                <div className="lore-showcase-variants" role="group" aria-label="Đổi minh họa Lae">
-                  {alternate.map((variant, i) => (
-                    <button type="button" key={variant.file} aria-label={variant.label}
-                      aria-pressed={art === i} onClick={() => { setArt(i === 0 ? 0 : 1); setActive("forge"); }}>
-                      <img src={base + variant.file} alt="" loading="lazy" decoding="async" />
-                    </button>
-                  ))}
-                </div>
-              )}
             </article>
           );
         })}

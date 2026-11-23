@@ -29,14 +29,45 @@ try {
       const errors = [];
       const handler = (e) => errors.push(e.message);
       page.on("pageerror", handler);
-      const response = await page.goto(base + route);
-      await page.waitForLoadState("networkidle");
+      const response = await page.goto(base + route, {
+        waitUntil: "domcontentloaded",
+      });
+      await expect(page.locator("h1")).toBeVisible();
+      await page.evaluate(() => {
+        const eagerImages = () => {
+          for (const image of document.images) image.loading = "eager";
+        };
+        eagerImages();
+        const observer = new MutationObserver(eagerImages);
+        observer.observe(document.documentElement, { childList: true, subtree: true });
+        window.__aqwEagerImageObserver = observer;
+      });
+      try {
+        await page.waitForFunction(
+          () => [...document.images].every((image) => image.complete),
+          undefined,
+          { timeout: 10000 },
+        );
+      } catch (error) {
+        const pendingImages = await page.locator("img").evaluateAll((images) =>
+          images
+            .filter((image) => !image.complete)
+            .map((image) => ({
+              src: image.currentSrc || image.src,
+              loading: image.loading,
+              complete: image.complete,
+              naturalWidth: image.naturalWidth,
+            })),
+        );
+        throw new Error(
+          `${error.message}; route=${route}; viewport=${width}; images still loading: ${JSON.stringify(pendingImages)}`,
+        );
+      }
       await page.evaluate(async () => {
         await Promise.all(
-          [...document.images].map(async (i) => {
-            i.loading = "eager";
+          [...document.images].map(async (image) => {
             try {
-              await i.decode();
+              await image.decode();
             } catch {}
           }),
         );

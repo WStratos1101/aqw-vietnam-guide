@@ -4,7 +4,6 @@ import "../styles/lore-atlas.css";
 
 export function LoreAtlas() {
   const pins = loreRegions.filter(region => region.x !== null && region.y !== null);
-  const extra = loreRegions.filter(region => region.x === null || region.y === null);
   return (
     <section className="chapter lore-atlas" id="ban-do-lore" aria-labelledby="lore-atlas-title">
       <div className="section-heading lore-atlas-heading">
@@ -29,19 +28,11 @@ export function LoreAtlas() {
         <summary>Danh sách vùng đất trên bản đồ ({pins.length})</summary>
         <div className="lore-region-grid">
           {pins.map(region=><a className="lore-region-card" key={region.slug} href={loreRegionHref(region)} data-lore-region={region.slug}>
-            <span><strong>{region.name}</strong><small>{region.description}</small></span><ArrowUpRight size={19} aria-hidden="true"/>
+            <span><strong>{region.name}</strong><small>{region.description}</small></span>
           </a>)}
         </div>
       </details>
-      <div className="lore-extra-regions">
-        <h3>Những điểm đến khác</h3>
-        <p>Những vùng này không có biểu tượng riêng trên ảnh World Map hiện tại.</p>
-        <div className="lore-region-grid">
-          {extra.map(region=><a className="lore-region-card" key={region.slug} href={loreRegionHref(region)} data-lore-region={region.slug}>
-            <span><strong>{region.name}</strong><small>{region.description}</small></span><ArrowUpRight size={19} aria-hidden="true"/>
-          </a>)}
-        </div>
-      </div>
+
     </section>
   );
 }

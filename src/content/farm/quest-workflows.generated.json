@@ -61318,6 +61318,534 @@
           "sourceHash": "173b69736df6c5b137bbada07e1e015386710983304f42369ecc151d4e94a0b7"
         }
       ]
+    },
+    "anina-s-quests:the-molten-heart": {
+      "id": "anina-s-quests:the-molten-heart",
+      "quest": "The Molten Heart",
+      "source": "https://aqwwiki.wikidot.com/anina-s-quests",
+      "npc": "Anina",
+      "map": "/join lavarockshore",
+      "rows": [
+        {
+          "name": "Molten Heart",
+          "quantity": 1,
+          "map": "/join lavarockshore",
+          "monster": "Kasuko",
+          "temporary": true,
+          "role": "tempQuestItem",
+          "itemId": "molten-heart",
+          "source": "https://aqwwiki.wikidot.com/anina-s-quests"
+        }
+      ],
+      "repeatability": "daily",
+      "reward": "Volcanic Essence ×1",
+      "rewardQuantity": 1,
+      "verificationStatus": "verified",
+      "sectionIdentity": "nav-0/panel-0",
+      "sourceHash": "f8990c83c248bade0c632d33bf24dcb4de801c562dbc26b7f8aca7024980734d",
+      "evidence": [
+        {
+          "source": "wiki",
+          "url": "https://aqwwiki.wikidot.com/anina-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/wiki/anina-s-quests.html",
+          "sourceHash": "f8990c83c248bade0c632d33bf24dcb4de801c562dbc26b7f8aca7024980734d"
+        }
+      ]
+    },
+    "chef-ramskull-s-quests:my-final-recipe": {
+      "id": "chef-ramskull-s-quests:my-final-recipe",
+      "quest": "My Final Recipe",
+      "source": "https://aqwwiki.wikidot.com/chef-ramskull-s-quests",
+      "npc": "Chef Ramskull",
+      "map": "/join bonecastle",
+      "rows": [
+        {
+          "name": "Gamey Rat Meat",
+          "quantity": 3,
+          "map": "/join bonecastle",
+          "monster": "Green Rat (Version 3)",
+          "itemId": "gamey-rat-meat",
+          "source": "https://aqwwiki.wikidot.com/chef-ramskull-s-quests"
+        },
+        {
+          "name": "Waiter's Notepad",
+          "quantity": 1,
+          "map": "/join bonecastle",
+          "monster": "Undead Waiter",
+          "itemId": "waiter-s-notepad",
+          "source": "https://aqwwiki.wikidot.com/chef-ramskull-s-quests"
+        },
+        {
+          "name": "Turtle's Eggs",
+          "quantity": 6,
+          "map": "/join bonecastle",
+          "monster": "Turtle (Level 10)",
+          "itemId": "turtle-s-eggs",
+          "source": "https://aqwwiki.wikidot.com/chef-ramskull-s-quests"
+        },
+        {
+          "name": "Ghoul \"Vinegar\"",
+          "quantity": 6,
+          "map": "/join bonecastle",
+          "monster": "Ghoul (Level 10)",
+          "itemId": "ghoul-vinegar",
+          "source": "https://aqwwiki.wikidot.com/chef-ramskull-s-quests"
+        },
+        {
+          "name": "Spices",
+          "quantity": 2,
+          "map": "/join bonecastle",
+          "monster": "Grateful Undead (Version 2)",
+          "itemId": "spices",
+          "source": "https://aqwwiki.wikidot.com/chef-ramskull-s-quests"
+        },
+        {
+          "name": "Bag of Bone Flour",
+          "quantity": 1,
+          "map": "/join bonecastle",
+          "monster": "The Butcher",
+          "itemId": "bag-of-bone-flour",
+          "source": "https://aqwwiki.wikidot.com/chef-ramskull-s-quests"
+        }
+      ],
+      "preconditions": [
+        "Cần Legend và hoàn thành Yurrod the Gold. Guide gốc ghi tối thiểu Level 50 cho chuỗi nhận Class."
+      ],
+      "ownedItems": [
+        {
+          "name": "Silver DeathKnight Lord",
+          "wikiUrl": "https://aqwwiki.wikidot.com/silver-deathknight-lord"
+        },
+        {
+          "name": "Golden DeathKnight Lord",
+          "wikiUrl": "https://aqwwiki.wikidot.com/golden-deathknight-lord"
+        }
+      ],
+      "reward": "Shadow Skull ×1 và Bonecastle Amulet ngẫu nhiên",
+      "rewardQuantity": 1,
+      "randomChoiceRewards": [
+        {
+          "name": "Bonecastle Amulet",
+          "quantity": 1
+        },
+        {
+          "name": "Bonecastle Amulet",
+          "quantity": 3
+        },
+        {
+          "name": "Bonecastle Amulet",
+          "quantity": 5
+        },
+        {
+          "name": "Bonecastle Amulet",
+          "quantity": 7
+        }
+      ],
+      "verificationStatus": "verified",
+      "sectionIdentity": "nav-4/panel-0",
+      "sourceHash": "7275a139bdc162c0447a44ee779776de344b6190d523ed0d3e88dd6175a7dbbd",
+      "evidence": [
+        {
+          "source": "wiki",
+          "url": "https://aqwwiki.wikidot.com/chef-ramskull-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/wiki/chef-ramskull-s-quests.html",
+          "sourceHash": "7275a139bdc162c0447a44ee779776de344b6190d523ed0d3e88dd6175a7dbbd"
+        }
+      ]
+    },
+    "nulgath-s-minions-quests:assistance-of-nulgath": {
+      "id": "nulgath-s-minions-quests:assistance-of-nulgath",
+      "quest": "Assistance of Nulgath",
+      "source": "https://aqwwiki.wikidot.com/nulgath-s-minions-quests",
+      "npc": "Nulgath (NPC)",
+      "map": "/join tercessuinotlim",
+      "rows": [
+        {
+          "name": "Drudgen the Assistant",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/drudgen-the-assistant",
+          "notes": "Nộp pet hiện có. Có thể mua trực tiếp với 5.000 AC ở Nulgath Shop.",
+          "itemId": "drudgen-the-assistant",
+          "source": "https://aqwwiki.wikidot.com/drudgen-the-assistant"
+        }
+      ],
+      "preconditions": [
+        "Quest lịch sử, yêu cầu Legend, hoàn thành Dragonslayer Reward và có Nulgath Minion Voucher để truy cập."
+      ],
+      "reward": "Crag & Bamboozle",
+      "verificationStatus": "verified",
+      "sectionIdentity": "nav-0/panel-1",
+      "sourceHash": "f6e83c79734674fc30f4130f7bf51fb4644fb243df05c5663fd745919f2ebbdc",
+      "evidence": [
+        {
+          "source": "wiki",
+          "url": "https://aqwwiki.wikidot.com/nulgath-s-minions-quests",
+          "sourceFile": "content-sources/farm/source-recovery/wiki/nulgath-s-minions-quests.html",
+          "sourceHash": "f6e83c79734674fc30f4130f7bf51fb4644fb243df05c5663fd745919f2ebbdc"
+        }
+      ]
+    },
+    "nulgath-s-minions-quests:fired-and-re-hired": {
+      "id": "nulgath-s-minions-quests:fired-and-re-hired",
+      "quest": "Fired & Re-Hired",
+      "source": "https://aqwwiki.wikidot.com/nulgath-s-minions-quests",
+      "npc": "Nulgath (NPC)",
+      "map": "/join tercessuinotlim",
+      "rows": [
+        {
+          "name": "Crag & Bamboozle",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/crag-bamboozle",
+          "notes": "Nộp pet hiện có. Có thể mua trực tiếp với 5.000 AC ở Nulgath Shop.",
+          "itemId": "crag-bamboozle",
+          "source": "https://aqwwiki.wikidot.com/crag-bamboozle"
+        },
+        {
+          "name": "Tainted Gem",
+          "quantity": 13,
+          "wikiUrl": "https://aqwwiki.wikidot.com/tainted-gem",
+          "itemId": "tainted-gem",
+          "source": "https://aqwwiki.wikidot.com/tainted-gem"
+        },
+        {
+          "name": "Dark Crystal Shard",
+          "quantity": 13,
+          "wikiUrl": "https://aqwwiki.wikidot.com/dark-crystal-shard",
+          "itemId": "dark-crystal-shard",
+          "source": "https://aqwwiki.wikidot.com/dark-crystal-shard"
+        }
+      ],
+      "preconditions": [
+        "Quest lịch sử, yêu cầu Legend, hoàn thành Dragonslayer Reward và có Nulgath Minion Voucher để truy cập.",
+        "Yêu cầu Level 30."
+      ],
+      "reward": "Drudgen the Assistant",
+      "verificationStatus": "verified",
+      "sectionIdentity": "nav-0/panel-2",
+      "sourceHash": "f6e83c79734674fc30f4130f7bf51fb4644fb243df05c5663fd745919f2ebbdc",
+      "evidence": [
+        {
+          "source": "wiki",
+          "url": "https://aqwwiki.wikidot.com/nulgath-s-minions-quests",
+          "sourceFile": "content-sources/farm/source-recovery/wiki/nulgath-s-minions-quests.html",
+          "sourceHash": "f6e83c79734674fc30f4130f7bf51fb4644fb243df05c5663fd745919f2ebbdc"
+        }
+      ]
+    },
+    "nulgath-s-minions-quests:purchase-drudgen-the-assistant": {
+      "id": "nulgath-s-minions-quests:purchase-drudgen-the-assistant",
+      "quest": "Purchase Drudgen the Assistant",
+      "source": "https://aqwwiki.wikidot.com/nulgath-s-minions-quests",
+      "npc": "Nulgath (NPC)",
+      "map": "/join tercessuinotlim",
+      "rows": [
+        {
+          "name": "Nulgath Minion Voucher",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/nulgath-minion-voucher",
+          "notes": "Voucher thuộc shop/quest lịch sử. Wiki đánh dấu Rare.",
+          "itemId": "nulgath-minion-voucher",
+          "source": "https://aqwwiki.wikidot.com/nulgath-minion-voucher"
+        }
+      ],
+      "preconditions": [
+        "Quest lịch sử, yêu cầu Legend, hoàn thành Dragonslayer Reward và có Nulgath Minion Voucher để truy cập."
+      ],
+      "reward": "Drudgen the Assistant",
+      "verificationStatus": "verified",
+      "sectionIdentity": "nav-0/panel-0",
+      "sourceHash": "f6e83c79734674fc30f4130f7bf51fb4644fb243df05c5663fd745919f2ebbdc",
+      "evidence": [
+        {
+          "source": "wiki",
+          "url": "https://aqwwiki.wikidot.com/nulgath-s-minions-quests",
+          "sourceFile": "content-sources/farm/source-recovery/wiki/nulgath-s-minions-quests.html",
+          "sourceHash": "f6e83c79734674fc30f4130f7bf51fb4644fb243df05c5663fd745919f2ebbdc"
+        }
+      ]
+    },
+    "gole-den-s-quests:the-empty-mountains-cold": {
+      "id": "gole-den-s-quests:the-empty-mountains-cold",
+      "quest": "The Empty Mountains Cold",
+      "source": "https://aqwwiki.wikidot.com/gole-den-s-quests",
+      "npc": "Gole Den",
+      "map": "/join dwarfhold",
+      "rows": [
+        {
+          "name": "Cavern Gold",
+          "quantity": 1000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/cavern-gold",
+          "map": "/join darkheart",
+          "monster": "Tainted Earth / Toxic Grove Spider",
+          "itemId": "cavern-gold",
+          "source": "https://aqwwiki.wikidot.com/cavern-gold"
+        },
+        {
+          "name": "Troll's Gold",
+          "quantity": 1000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/troll-s-gold",
+          "map": "/join templedelve",
+          "monster": "Doomed Troll",
+          "notes": "Doomed Troll cũng có ở /join templesiege.",
+          "itemId": "troll-s-gold",
+          "source": "https://aqwwiki.wikidot.com/troll-s-gold"
+        },
+        {
+          "name": "Looter's Gold",
+          "quantity": 1000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/looter-s-gold",
+          "map": "/join greed",
+          "monster": "Sneevil Looter",
+          "itemId": "looter-s-gold",
+          "source": "https://aqwwiki.wikidot.com/looter-s-gold"
+        },
+        {
+          "name": "Goregold's Gold",
+          "quantity": 250,
+          "wikiUrl": "https://aqwwiki.wikidot.com/goregold-s-gold",
+          "map": "/join greed",
+          "monster": "Goregold",
+          "itemId": "goregold-s-gold",
+          "source": "https://aqwwiki.wikidot.com/goregold-s-gold"
+        },
+        {
+          "name": "Gold Voucher 500k",
+          "quantity": 60,
+          "wikiUrl": "https://aqwwiki.wikidot.com/gold-voucher-500k",
+          "map": "/join dwarfhold",
+          "notes": "Mua ở Dwarfhold Merge. 30.000.000 Gold tương đương 60 voucher.",
+          "itemId": "gold-voucher-500k",
+          "source": "https://aqwwiki.wikidot.com/gold-voucher-500k"
+        }
+      ],
+      "preconditions": [
+        "Level 75 và Rank 10 Dwarfhold. Guide yêu cầu hoàn thành cốt truyện Chaos Lord Vath để tiếp cận."
+      ],
+      "reward": "Aureate Shield Aegis và các món cùng bộ",
+      "verificationStatus": "verified",
+      "sectionIdentity": "nav-0/panel-2",
+      "sourceHash": "b33562193430c1c257b8778d2b6e49a9b5fd327e3406e482528b377f44c24fbf",
+      "evidence": [
+        {
+          "source": "wiki",
+          "url": "https://aqwwiki.wikidot.com/gole-den-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/wiki/gole-den-s-quests.html",
+          "sourceHash": "b33562193430c1c257b8778d2b6e49a9b5fd327e3406e482528b377f44c24fbf"
+        }
+      ]
+    },
+    "anina-s-quests:blaze-of-awe": {
+      "id": "anina-s-quests:blaze-of-awe",
+      "quest": "Forge the Blaze of Awe",
+      "source": "https://aqwwiki.wikidot.com/anina-s-quests",
+      "npc": "Anina",
+      "map": "/join lavarockbay",
+      "rows": [
+        {
+          "name": "Scroll of Scorched Steel",
+          "quantity": 99,
+          "wikiUrl": "https://aqwwiki.wikidot.com/scroll-of-scorched-steel",
+          "notes": "Spellcraft: dùng Elemental Ink và tổ hợp rune trên trang cuộn.",
+          "itemId": "scroll-of-scorched-steel",
+          "source": "https://aqwwiki.wikidot.com/scroll-of-scorched-steel"
+        },
+        {
+          "name": "Akriloth's Scale",
+          "quantity": 500,
+          "wikiUrl": "https://aqwwiki.wikidot.com/akriloth-s-scale",
+          "map": "/join gravestrike",
+          "itemId": "akriloth-s-scale",
+          "source": "https://aqwwiki.wikidot.com/akriloth-s-scale"
+        },
+        {
+          "name": "Molten Core",
+          "quantity": 50,
+          "wikiUrl": "https://aqwwiki.wikidot.com/molten-core",
+          "map": "/join battleundere",
+          "monster": "Dragoat / Hot Mama / Lava Guard và các quái khác",
+          "itemId": "molten-core",
+          "source": "https://aqwwiki.wikidot.com/molten-core"
+        },
+        {
+          "name": "Volcanic Essence",
+          "quantity": 10,
+          "wikiUrl": "https://aqwwiki.wikidot.com/volcanic-essence",
+          "notes": "The Molten Heart của Anina đổi Molten Heart từ Kasuko lấy ×1, một lần mỗi ngày. Kiểm tra thêm nguồn theo trang material.",
+          "itemId": "volcanic-essence",
+          "source": "https://aqwwiki.wikidot.com/volcanic-essence"
+        }
+      ],
+      "ownedItems": [
+        {
+          "name": "Blade of Awe",
+          "wikiUrl": "https://aqwwiki.wikidot.com/blade-of-awe"
+        }
+      ],
+      "preconditions": [
+        "Đường sự kiện mùa hè. Cần có Blade of Awe trong túi."
+      ],
+      "reward": "Blaze of Awe",
+      "verificationStatus": "verified",
+      "sectionIdentity": "nav-0/panel-1",
+      "sourceHash": "f8990c83c248bade0c632d33bf24dcb4de801c562dbc26b7f8aca7024980734d",
+      "evidence": [
+        {
+          "source": "wiki",
+          "url": "https://aqwwiki.wikidot.com/anina-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/wiki/anina-s-quests.html",
+          "sourceHash": "f8990c83c248bade0c632d33bf24dcb4de801c562dbc26b7f8aca7024980734d"
+        }
+      ]
+    },
+    "anina-s-quests:burning-sword-of-doom": {
+      "id": "anina-s-quests:burning-sword-of-doom",
+      "quest": "Forge the Burning Sword of Doom",
+      "source": "https://aqwwiki.wikidot.com/anina-s-quests",
+      "npc": "Anina",
+      "map": "/join lavarockbay",
+      "rows": [
+        {
+          "name": "Scroll of Scorched Steel",
+          "quantity": 99,
+          "wikiUrl": "https://aqwwiki.wikidot.com/scroll-of-scorched-steel",
+          "notes": "Spellcraft: dùng Elemental Ink và tổ hợp rune trên trang cuộn.",
+          "itemId": "scroll-of-scorched-steel",
+          "source": "https://aqwwiki.wikidot.com/scroll-of-scorched-steel"
+        },
+        {
+          "name": "Akriloth's Scale",
+          "quantity": 1500,
+          "wikiUrl": "https://aqwwiki.wikidot.com/akriloth-s-scale",
+          "map": "/join gravestrike",
+          "itemId": "akriloth-s-scale",
+          "source": "https://aqwwiki.wikidot.com/akriloth-s-scale"
+        },
+        {
+          "name": "Molten Core",
+          "quantity": 150,
+          "wikiUrl": "https://aqwwiki.wikidot.com/molten-core",
+          "map": "/join battleundere",
+          "monster": "Dragoat / Hot Mama / Lava Guard và các quái khác",
+          "itemId": "molten-core",
+          "source": "https://aqwwiki.wikidot.com/molten-core"
+        },
+        {
+          "name": "Volcanic Essence",
+          "quantity": 10,
+          "wikiUrl": "https://aqwwiki.wikidot.com/volcanic-essence",
+          "notes": "The Molten Heart của Anina đổi Molten Heart từ Kasuko lấy ×1, một lần mỗi ngày. Kiểm tra thêm nguồn theo trang material.",
+          "itemId": "volcanic-essence",
+          "source": "https://aqwwiki.wikidot.com/volcanic-essence"
+        },
+        {
+          "name": "Flame Heart",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/flame-heart",
+          "map": "/join ashfallcamp",
+          "monster": "Smoldur",
+          "itemId": "flame-heart",
+          "source": "https://aqwwiki.wikidot.com/flame-heart"
+        }
+      ],
+      "ownedItems": [
+        {
+          "name": "Necrotic Sword of Doom (Sword)",
+          "wikiUrl": "https://aqwwiki.wikidot.com/necrotic-sword-of-doom-sword"
+        }
+      ],
+      "preconditions": [
+        "Đường sự kiện mùa hè. Cần có Necrotic Sword of Doom (Sword) trong túi."
+      ],
+      "reward": "Burning Sword of Doom",
+      "verificationStatus": "verified",
+      "sectionIdentity": "nav-0/panel-3",
+      "sourceHash": "f8990c83c248bade0c632d33bf24dcb4de801c562dbc26b7f8aca7024980734d",
+      "evidence": [
+        {
+          "source": "wiki",
+          "url": "https://aqwwiki.wikidot.com/anina-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/wiki/anina-s-quests.html",
+          "sourceHash": "f8990c83c248bade0c632d33bf24dcb4de801c562dbc26b7f8aca7024980734d"
+        }
+      ]
+    },
+    "galanoth-s-quests:lairdefend-the-dragon-summoner": {
+      "id": "galanoth-s-quests:lairdefend-the-dragon-summoner",
+      "quest": "The Dragon Summoner",
+      "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+      "npc": "Galanoth",
+      "map": "/join lairdefend",
+      "rows": [
+        {
+          "name": "Dragon Claw",
+          "quantity": 3,
+          "map": "/join lairdefend",
+          "monster": "Dragon Summoner (Monster), Level 30",
+          "temporary": true,
+          "role": "tempQuestItem",
+          "itemId": "dragon-claw",
+          "source": "https://aqwwiki.wikidot.com/galanoth-s-quests"
+        }
+      ],
+      "preconditions": [
+        "Hoàn thành Flamefang Medals hoặc Mega Flamefang Medals, rồi SoulSucking Enemy."
+      ],
+      "randomRewards": [
+        {
+          "name": "DragonLord Grandmaster",
+          "quantity": 1
+        }
+      ],
+      "verificationStatus": "verified",
+      "sectionIdentity": "nav-20/panel-3",
+      "sourceHash": "93daf21559393d70ad1eb736eafdb8eb323bb4c9b05843cc65965e699bdf2a81",
+      "evidence": [
+        {
+          "source": "wiki",
+          "url": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+          "sourceFile": "content-sources/farm/review/wiki/galanoth-s-quests.html",
+          "sourceHash": "93daf21559393d70ad1eb736eafdb8eb323bb4c9b05843cc65965e699bdf2a81"
+        }
+      ]
+    },
+    "galanoth-s-quests:lairdefend-the-flame-dragon": {
+      "id": "galanoth-s-quests:lairdefend-the-flame-dragon",
+      "quest": "The Flame Dragon",
+      "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+      "npc": "Galanoth",
+      "map": "/join lairdefend",
+      "rows": [
+        {
+          "name": "Flame Dragon General Defeated",
+          "quantity": 1,
+          "map": "/join lairdefend",
+          "monster": "Flame Dragon General (Level 60)",
+          "temporary": true,
+          "role": "tempQuestItem",
+          "itemId": "flame-dragon-general-defeated",
+          "source": "https://aqwwiki.wikidot.com/galanoth-s-quests"
+        }
+      ],
+      "preconditions": [
+        "Hoàn thành The Dragon Summoner."
+      ],
+      "randomRewards": [
+        {
+          "name": "DragonLord Grandmaster",
+          "quantity": 1
+        }
+      ],
+      "verificationStatus": "verified",
+      "sectionIdentity": "nav-20/panel-4",
+      "sourceHash": "93daf21559393d70ad1eb736eafdb8eb323bb4c9b05843cc65965e699bdf2a81",
+      "evidence": [
+        {
+          "source": "wiki",
+          "url": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+          "sourceFile": "content-sources/farm/review/wiki/galanoth-s-quests.html",
+          "sourceHash": "93daf21559393d70ad1eb736eafdb8eb323bb4c9b05843cc65965e699bdf2a81"
+        }
+      ]
     }
   },
   "materials": {
@@ -85363,6 +85891,22 @@
         }
       ],
       "questIds": []
+    },
+    "volcanic-essence": {
+      "name": "Volcanic Essence",
+      "method": "Quest",
+      "tasks": [],
+      "questIds": [
+        "anina-s-quests:the-molten-heart"
+      ]
+    },
+    "shadow-skull": {
+      "name": "Shadow Skull",
+      "method": "Quest",
+      "tasks": [],
+      "questIds": [
+        "chef-ramskull-s-quests:my-final-recipe"
+      ]
     }
   },
   "materialLinks": {

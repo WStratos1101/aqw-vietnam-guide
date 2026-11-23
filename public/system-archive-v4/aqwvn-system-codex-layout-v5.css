@@ -1,0 +1,88 @@
+/* AQWVN SYSTEM GENERAL CODEX LAYOUT V5
+   Loaded LAST INSIDE the system iframe, after aqwvn-font-scope-v4.css.
+   Only header composition: mimic the Ultra Boss Codex's single-column layout.
+   Keep Black Chancery, current gold/Chaos title color and Montserrat. */
+
+/* The original system hero is a two-column layout. One column gives the
+   headline its full width and places the quote underneath it. */
+html body .hero {
+  display: block !important;
+  grid-template-columns: none !important;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 40px 0 52px !important;
+}
+html body .hero > div:first-child {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+html body .hero .eyebrow {
+  display: block;
+  margin: 0 0 16px !important;
+  line-height: 1.45 !important;
+}
+html body .hero h1 {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: 100% !important;
+  font-size: clamp(38px, 5.4vw, 99px) !important;
+  line-height: 1.13 !important;
+  letter-spacing: .005em !important;
+  white-space: nowrap !important;
+  text-wrap: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+html body .hero h1 em {
+  display: inline;
+  font: inherit !important;
+  color: inherit !important;
+}
+html body .hero .hero__right {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  margin: 26px 0 0 !important;
+  padding: 0 !important;
+  justify-self: stretch !important;
+}
+html body .hero .hero__right > p {
+  display: block !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 11px 0 11px 20px !important;
+  border-left: 4px solid var(--aqwvn-v4-general-title, var(--accent)) !important;
+  font-size: clamp(12px, 1.05vw, 17px) !important;
+  line-height: 1.4 !important;
+  font-weight: 500;
+  white-space: nowrap;
+  text-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+@media (max-width: 1099px) {
+  html body .hero h1 {
+    font-size: clamp(32px, 6.2vw, 64px) !important;
+    white-space: normal !important;
+    text-wrap: balance !important;
+  }
+}
+@media (max-width: 760px) {
+  html body .hero { padding: 20px 0 36px !important; }
+  html body .hero h1 {
+    font-size: clamp(32px, 7.2vw, 56px) !important;
+    line-height: 1.15 !important;
+  }
+  html body .hero .hero__right { margin-top: 18px !important; }
+  html body .hero .hero__right > p {
+    font-size: 13px !important;
+    padding-left: 14px !important;
+  }
+}

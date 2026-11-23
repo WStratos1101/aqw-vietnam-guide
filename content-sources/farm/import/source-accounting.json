@@ -14171,10 +14171,16 @@
       {
         "line": 2153,
         "text": "- Wolfwing Armor ×1: drop từ Wolfwing ở /join wolfwing.",
-        "matchedItemIds": [],
+        "matchedItemIds": [
+          "enh-awe-weapon-spiral-carve",
+          "enh-awe-weapon-awe-blast",
+          "enh-awe-weapon-mana-vamp",
+          "enh-awe-weapon-health-vamp",
+          "enh-awe-weapon-powerword-die"
+        ],
         "excluded": [],
-        "disposition": "pending-context-review",
-        "reason": "Not yet classified: may be equipment, material, quest, instruction or context; not silently excluded"
+        "disposition": "imported-reference",
+        "reason": "Literal item reference; technical facts require per-field verification"
       },
       {
         "line": 2154,
@@ -15861,10 +15867,12 @@
       {
         "line": 2440,
         "text": "→ Titanic Destroyer Helm: Merge tại Titan Gear II Shop ở /join titanstrike, cần có:",
-        "matchedItemIds": [],
+        "matchedItemIds": [
+          "enh-forge-weapon-forge"
+        ],
         "excluded": [],
-        "disposition": "pending-context-review",
-        "reason": "Not yet classified: may be equipment, material, quest, instruction or context; not silently excluded"
+        "disposition": "imported-reference",
+        "reason": "Literal item reference; technical facts require per-field verification"
       },
       {
         "line": 2441,
@@ -16007,10 +16015,12 @@
       {
         "line": 2458,
         "text": "* Gold Voucher 100k ×1: Xem “Gold Farm Guide” nếu bạn cần.",
-        "matchedItemIds": [],
+        "matchedItemIds": [
+          "enh-forge-weapon-lacerate"
+        ],
         "excluded": [],
-        "disposition": "pending-context-review",
-        "reason": "Not yet classified: may be equipment, material, quest, instruction or context; not silently excluded"
+        "disposition": "imported-reference",
+        "reason": "Literal item reference; technical facts require per-field verification"
       },
       {
         "line": 2459,
@@ -16085,10 +16095,12 @@
       {
         "line": 2475,
         "text": "Đâu tiên cần hoàn thành Shadows Rising Saga đến /join shadowduat trước khi bắt đầu hành trình farm set Ouroboros Warlock này.",
-        "matchedItemIds": [],
+        "matchedItemIds": [
+          "enh-forge-weapon-smite"
+        ],
         "excluded": [],
-        "disposition": "pending-context-review",
-        "reason": "Not yet classified: may be equipment, material, quest, instruction or context; not silently excluded"
+        "disposition": "imported-reference",
+        "reason": "Literal item reference; technical facts require per-field verification"
       },
       {
         "line": 2478,
@@ -16222,7 +16234,8 @@
         "line": 2502,
         "text": "Blade of Awe (BoA) và AWE Enhancements",
         "matchedItemIds": [
-          "blade-of-awe"
+          "blade-of-awe",
+          "enh-forge-weapon-praxis"
         ],
         "excluded": [],
         "disposition": "imported-reference",
@@ -16438,10 +16451,12 @@
       {
         "line": 2537,
         "text": "◆ Sau khi hoàn thành “Find the Runes!” quest, là bạn có thể unlock AWE Enhancements Shop, Gear of Awe Shop và Awe Merge Shop.",
-        "matchedItemIds": [],
+        "matchedItemIds": [
+          "enh-forge-weapon-valiance"
+        ],
         "excluded": [],
-        "disposition": "pending-context-review",
-        "reason": "Not yet classified: may be equipment, material, quest, instruction or context; not silently excluded"
+        "disposition": "imported-reference",
+        "reason": "Literal item reference; technical facts require per-field verification"
       },
       {
         "line": 2540,
@@ -16755,10 +16770,12 @@
       {
         "line": 2600,
         "text": "- Ở level 25, mở khoá set “Apprentice of Awe”, tăng 10% All DMG (weapon) và tăng 25% Gold, XP, CP, Rep (armor, helm, cape).",
-        "matchedItemIds": [],
+        "matchedItemIds": [
+          "enh-forge-weapon-arcana-s-concerto"
+        ],
         "excluded": [],
-        "disposition": "pending-context-review",
-        "reason": "Not yet classified: may be equipment, material, quest, instruction or context; not silently excluded"
+        "disposition": "imported-reference",
+        "reason": "Literal item reference; technical facts require per-field verification"
       },
       {
         "line": 2601,
@@ -16827,10 +16844,12 @@
       {
         "line": 2615,
         "text": "- Hoàn thành 13 Lords of Chaos Saga.",
-        "matchedItemIds": [],
+        "matchedItemIds": [
+          "enh-forge-weapon-dauntless"
+        ],
         "excluded": [],
-        "disposition": "pending-context-review",
-        "reason": "Not yet classified: may be equipment, material, quest, instruction or context; not silently excluded"
+        "disposition": "imported-reference",
+        "reason": "Literal item reference; technical facts require per-field verification"
       },
       {
         "line": 2616,
@@ -17187,10 +17206,12 @@
       {
         "line": 2670,
         "text": "Q7. What Does Lore Have in Store? - Yêu cầu Level 75",
-        "matchedItemIds": [],
+        "matchedItemIds": [
+          "enh-forge-helm-examen"
+        ],
         "excluded": [],
-        "disposition": "pending-context-review",
-        "reason": "Not yet classified: may be equipment, material, quest, instruction or context; not silently excluded"
+        "disposition": "imported-reference",
+        "reason": "Literal item reference; technical facts require per-field verification"
       },
       {
         "line": 2671,
@@ -17287,10 +17308,12 @@
       {
         "line": 2682,
         "text": "→ Mysterious Egg can be unlocked from Chest's Quests in /join dragonbone",
-        "matchedItemIds": [],
+        "matchedItemIds": [
+          "enh-forge-helm-anima"
+        ],
         "excluded": [],
-        "disposition": "pending-context-review",
-        "reason": "Not yet classified: may be equipment, material, quest, instruction or context; not silently excluded"
+        "disposition": "imported-reference",
+        "reason": "Literal item reference; technical facts require per-field verification"
       },
       {
         "line": 2683,
@@ -17405,10 +17428,12 @@
       {
         "line": 2695,
         "text": "→ Hoàn thành quest Rainbow Moonstone để nhận  Floozer ở /join cragglerock.",
-        "matchedItemIds": [],
+        "matchedItemIds": [
+          "enh-forge-helm-pneuma"
+        ],
         "excluded": [],
-        "disposition": "pending-context-review",
-        "reason": "Not yet classified: may be equipment, material, quest, instruction or context; not silently excluded"
+        "disposition": "imported-reference",
+        "reason": "Literal item reference; technical facts require per-field verification"
       },
       {
         "line": 2696,
@@ -17522,7 +17547,8 @@
         "line": 2708,
         "text": "→ Original Drakath Armor: xem chi tiết ở “Original Drakath Armor (ODA) Guide”.",
         "matchedItemIds": [
-          "original-drakath-armor"
+          "original-drakath-armor",
+          "enh-forge-helm-hearty"
         ],
         "excluded": [],
         "disposition": "imported-reference",
@@ -17669,10 +17695,12 @@
       {
         "line": 2736,
         "text": "Đây là weapon tăng 75% DMG với Undead monsters",
-        "matchedItemIds": [],
+        "matchedItemIds": [
+          "enh-forge-cape-absolution"
+        ],
         "excluded": [],
-        "disposition": "pending-context-review",
-        "reason": "Not yet classified: may be equipment, material, quest, instruction or context; not silently excluded"
+        "disposition": "imported-reference",
+        "reason": "Literal item reference; technical facts require per-field verification"
       },
       {
         "line": 2739,
@@ -17735,7 +17763,9 @@
       {
         "line": 2748,
         "text": "→ Bright Tonic ×10: Có 2 cách là mua trực tiếp và điều chế:",
-        "matchedItemIds": [],
+        "matchedItemIds": [
+          "enh-forge-cape-vainglory"
+        ],
         "excluded": [
           {
             "name": "Bright Tonic",
@@ -17743,8 +17773,8 @@
             "reason": "Wiki tags identify non-equipment or ambiguous category"
           }
         ],
-        "disposition": "excluded-reference",
-        "reason": "Non-equipment Wiki tags"
+        "disposition": "imported-reference",
+        "reason": "Literal item reference; technical facts require per-field verification"
       },
       {
         "line": 2749,
@@ -17809,10 +17839,12 @@
       {
         "line": 2761,
         "text": "◆ Toxic Plague Spear: Nhận được từ “Upgrade the Plague Spear” quest.",
-        "matchedItemIds": [],
+        "matchedItemIds": [
+          "enh-forge-cape-avarice"
+        ],
         "excluded": [],
-        "disposition": "pending-context-review",
-        "reason": "Not yet classified: may be equipment, material, quest, instruction or context; not silently excluded"
+        "disposition": "imported-reference",
+        "reason": "Literal item reference; technical facts require per-field verification"
       },
       {
         "line": 2764,
@@ -17887,10 +17919,12 @@
       {
         "line": 2780,
         "text": "→ Wisp of Dragonspirit ×12: Drop từ các Draconians ở /join lair.",
-        "matchedItemIds": [],
+        "matchedItemIds": [
+          "enh-forge-cape-penitence"
+        ],
         "excluded": [],
-        "disposition": "pending-context-review",
-        "reason": "Not yet classified: may be equipment, material, quest, instruction or context; not silently excluded"
+        "disposition": "imported-reference",
+        "reason": "Literal item reference; technical facts require per-field verification"
       },
       {
         "line": 2781,

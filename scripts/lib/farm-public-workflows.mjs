@@ -61,7 +61,7 @@ export function buildFarmPurchaseTasks(page, pages, name, id=materialId(name)) {
 export function applyFarmPublicWorkflows(items, cachedPages, materialSources, bosses) {
   const pages = new Map(cachedPages.map(page => [page.url, page]));
   for (const source of read("content-sources/farm/quest-workflow-review.json").sources) {
-    if (pages.has(source.url)) continue;
+    if (source.scope === "reviewed-routes" || pages.has(source.url)) continue;
     const html = fs.readFileSync(source.sourceFile, "utf8");
     if (hash(html) !== source.sourceHash) throw Error("Changed public workflow source: " + source.url);
     pages.set(source.url, { ...source, ...parseFarmReviewPage(html, source.url) });

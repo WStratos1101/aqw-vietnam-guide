@@ -36,14 +36,18 @@ test("BLoD mining keeps its unlock, daily limit and verified material acquisitio
   assert.equal(route("blinding-light-of-destiny").materialTotalsComplete,false);
 });
 
-test("all public Nostalgia routes are removed while the ordinary NSOD recipe and every identity survive",()=>{
+test("unsupported public Nostalgia routes stay removed while the sourced Abezeth exchange and every identity survive",()=>{
   const coverageCount=read("src/content/farm/guide-coverage-v4.json").length;
   assert.equal(catalog.items.length,268+collectionRecords.length+coverageCount);
   assert.equal(new Set(catalog.items.map(item=>item.id)).size,268+collectionRecords.length+coverageCount);
   assert.equal(audit.removedRoutes.length,5);assert.equal(audit.cleanedRoutes.length,1);
   for(const item of catalog.items)assert.doesNotMatch(JSON.stringify({brief:item.acquisitionBrief,details:item.wikiDetails}),/nostalgia/i);
   for(const item of catalog.items) for(const r of item.acquisitionRoutes){
-    assert.doesNotMatch(r.location||"",/nostalgia|dual wield drop off/i);
+    if(item.id==="burning-blade-of-abezeth"){
+      assert.equal(r.materialTree?.kind,"anyOf");
+      assert.ok(r.alternativeLocations?.some(option=>option.label==="Yulgar's Dual Wield Drop Off"&&option.mapCommand==="/join nostalgiaquest"));
+      assert.ok(r.steps.some(step=>step.includes("/join nostalgiaquest")));
+    }else assert.doesNotMatch(r.location||"",/nostalgia|dual wield drop off/i);
     assert.ok((r.guidePaths||[]).every(path=>path.steps.every(step=>!/nostalgia/i.test(step.text))));
   }
   assert.ok(get("dual-blinding-light-of-destiny"));assert.equal(get("dual-blinding-light-of-destiny").acquisitionRoutes.length,0);

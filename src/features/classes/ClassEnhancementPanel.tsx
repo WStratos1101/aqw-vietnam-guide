@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Sparkles, Swords, Shield, Flag, BookOpen } from "lucide-react";
+import { FarmTypeIcon } from "../farm/FarmTypeIcon";
 import {
   enhancementOptions,
   enhancementSourceUrl,
@@ -8,10 +8,10 @@ import {
 } from "./enhancement-data";
 import type { SourceEnhancementRecord, EnhancementSlot } from "./enhancement-data";
 
-const slots: Array<{ id: EnhancementSlot; title: string; Icon: typeof Swords }> = [
-  { id: "weapon", title: "Weapon", Icon: Swords },
-  { id: "helm", title: "Helm", Icon: Shield },
-  { id: "cape", title: "Cape", Icon: Flag },
+const slots: Array<{ id: EnhancementSlot; title: string; icon: string }> = [
+  { id: "weapon", title: "Weapon", icon: "Weapons" },
+  { id: "helm", title: "Helm", icon: "Helms" },
+  { id: "cape", title: "Cape", icon: "Capes / Back Items" },
 ];
 
 export function ClassEnhancementPanel({
@@ -66,7 +66,7 @@ export function ClassEnhancementPanel({
     <section className="aqw-class-enh" data-class-enhancement={row.name}>
       <div className="aqw-class-enh__heading">
         <div>
-          <span className="aqw-class-enh__eyebrow"><Sparkles size={15} aria-hidden="true" /> CLASS BUILD / WIKI GUIDE</span>
+
           <h2>Enhancement</h2>
           <p>Chọn loại Enhancement cho <strong>{row.name}</strong>, sau đó xem các lựa chọn từng slot.</p>
         </div>
@@ -78,7 +78,7 @@ export function ClassEnhancementPanel({
       </div>
       {!hasForge && <p className="aqw-class-enh__note">Nguồn chưa có cấu hình Forge riêng cho Class này. Đang hiển thị Base và Awe.</p>}
       <div className="aqw-class-enh__class">
-        <h3><BookOpen size={18} aria-hidden="true" /> Class Enhancement <small>{mode === "awe" || !hasForge ? "(Base)" : "(Forge)"}</small></h3>
+        <h3><FarmTypeIcon name="Classes" /> Class Enhancement <small>{mode === "awe" || !hasForge ? "(Base)" : "(Forge)"}</small></h3>
         {classChoices.length ? (
           <div className="aqw-class-enh__choices" role="group" aria-label="Lựa chọn Class Enhancement">
             {classChoices.map((choice) => (
@@ -88,12 +88,12 @@ export function ClassEnhancementPanel({
         ) : <p className="aqw-class-enh__unknown">Chưa có khuyến nghị Class trong bảng nguồn.</p>}
       </div>
       <div className="aqw-class-enh__grid">
-        {slots.map(({id, title, Icon}) => {
+        {slots.map(({id, title, icon}) => {
           const choices = optionsFor(id, row);
           const selected = choices.includes(selectedSlots[id]) ? selectedSlots[id] : (choices[0] ?? "");
           return (
             <section key={`${identity}:${mode}:${id}`} className="aqw-class-enh__slot">
-              <h3><Icon size={19} aria-hidden="true" /> {title}</h3>
+              <h3><FarmTypeIcon name={icon} /> {title}</h3>
               {choices.length ? (
                 <div className="aqw-class-enh__choices" role="group" aria-label={`Lựa chọn ${title} Enhancement`}>
                   {choices.map((choice) => (
@@ -107,10 +107,6 @@ export function ClassEnhancementPanel({
           );
         })}
       </div>
-      <p className="aqw-class-enh__note">
-        Các lựa chọn Weapon, Helm và Cape được ghi độc lập trong spreadsheet; việc chọn Class Enhancement không có nghĩa nguồn đã xác nhận một combo slot duy nhất. Không tự suy diễn các build ghép cặp.
-      </p>
-      <p className="aqw-class-enh__credit">Nguồn: AQW Class Enhancements · dòng {row.sheetRow} · snapshot ngày 18/11/2026.</p>
     </section>
   );
 }

@@ -61,6 +61,14 @@ export function FarmMaterials({
               </summary>
               {opened === token && (
                 <div className="fv2-material-facts" id={id + "-" + node.itemId}>
+                  {!!node.sourceDetails?.length && <aside className="fv2-material-evidence" aria-label={`Nguồn lấy ${node.name}`}>
+                    {node.sourceDetails.map((source, index) => <div key={index}>
+                      {source.monster && <p>{source.monster}</p>}
+                      {source.mapJoin && <p><b>Map:</b> <code>{source.mapJoin}</code></p>}
+                      {!!source.unlockRequirements?.length && <ul>{source.unlockRequirements.map((line, row) => <li key={row}>{line}</li>)}</ul>}
+                      {source.evidence?.map((evidence, sourceIndex) => <p key={sourceIndex}><a href={evidence.url} target="_blank" rel="noreferrer">Nguồn hướng dẫn farm</a></p>)}
+                    </div>)}
+                  </aside>}
                   {item ? (
                     <>
                       {routes.length > 1 && (

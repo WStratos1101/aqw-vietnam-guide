@@ -58,7 +58,6 @@ export function JourneyShowcase() {
                 <h3 className="aqw-jny__title">{chapter.title}</h3>
                 <p className="aqw-jny__description">{chapter.description}</p>
               </div>
-              <span className="aqw-jny__arrow" aria-hidden="true">↗</span>
             </a>
           ))}
         </div>

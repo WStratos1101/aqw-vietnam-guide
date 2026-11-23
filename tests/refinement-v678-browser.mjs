@@ -55,7 +55,7 @@ try {
       });
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
-      await page.goto(base + "/ultra-boss");
+      await page.goto(base + "/ultra-boss", { waitUntil: "domcontentloaded" });
       await page.evaluate((t) => localStorage.setItem("aqw-theme", t), theme);
       await page.reload();
       await page.getByRole("button", { name: "Tất cả", exact: true }).click();
@@ -85,7 +85,7 @@ try {
       });
       for (const [slug, e] of Object.entries(encounters)) {
         if ([768, 1920].includes(width) && slug !== "ultra-ezrajal") continue;
-        await page.goto(base + "/ultra-boss/" + slug);
+        await page.goto(base + "/ultra-boss/" + slug, { waitUntil: "domcontentloaded" });
         await imageLoaded(page.locator(".ultra-hero-art img"));
         await page
           .locator(".ultra-hero")

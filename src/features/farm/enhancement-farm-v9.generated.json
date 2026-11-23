@@ -1,0 +1,899 @@
+{
+  "enh-forge-weapon-forge": {
+    "name": "Forge",
+    "slot": "Weapon",
+    "quest": "Forge Weapon Enhancement",
+    "requirements": [
+      "Level 30",
+      "Rank 4 Blacksmithing",
+      "Hoàn thành Escherion"
+    ],
+    "owned": [],
+    "rows": [
+      {
+        "name": "1st Lord Of Chaos Helm",
+        "quantity": 1,
+        "source": "Drop",
+        "map": "/join escherion",
+        "monster": "Escherion"
+      },
+      {
+        "name": "Chaos Dragonlord Helm",
+        "quantity": 1,
+        "source": "Drop",
+        "map": "/join stalagbite",
+        "monster": "Vath"
+      },
+      {
+        "name": "Chaos Shogun Helmet",
+        "quantity": 1,
+        "source": "Drop",
+        "map": "/join kitsune",
+        "monster": "Kitsune"
+      },
+      {
+        "name": "Wolfwing Mask",
+        "quantity": 1,
+        "source": "Drop",
+        "map": "/join wolfwing",
+        "monster": "Wolfwing"
+      }
+    ],
+    "notes": [
+      "Mở đường đến các phòng boss; có thể thu thập song song với Forge Helmet Enhancement."
+    ],
+    "aliases": [],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-weapon-lacerate": {
+    "name": "Lacerate",
+    "slot": "Weapon",
+    "quest": "Lacerate",
+    "requirements": [
+      "Level 40",
+      "Rank 5 Blacksmithing",
+      "Hoàn thành Hit Job"
+    ],
+    "owned": [],
+    "rows": [
+      {
+        "name": "Undead Plague Spear",
+        "quantity": 1,
+        "source": "Drop",
+        "map": "/join graveyard",
+        "monster": "Big Jack Sprat"
+      },
+      {
+        "name": "Kuro's Wrath",
+        "quantity": 1,
+        "source": "Drop",
+        "map": "/join river",
+        "monster": "Kuro"
+      },
+      {
+        "name": "Massive Horc Cleaver",
+        "quantity": 1,
+        "source": "Quest Massive Horc Cleaver (Robina)",
+        "map": "/join warhorc",
+        "monster": "General Drox / Horc Master"
+      },
+      {
+        "name": "Sword in the Stone",
+        "quantity": 1,
+        "source": "Quest Landing Swords!; nhặt kiếm trên bản đồ",
+        "map": "/join greenguardeast",
+        "monster": "Spider"
+      },
+      {
+        "name": "Black Knight Orb",
+        "quantity": 1,
+        "source": "Quest Hardly Suiting Armor (The Black Knight)",
+        "map": "/join greenguardwest; /join greendragon; /join well; /join deathgazer; /join trunk",
+        "monster": "Greenguard Dragon / Greenguard Basilisk / DeathGazer / Gell Oh No"
+      },
+      {
+        "name": "Forest Axe",
+        "quantity": 1,
+        "source": "Quest warm MILK!; nhặt bình sữa",
+        "map": "/join greenguardwest; /join farm",
+        "monster": "Mosquito"
+      }
+    ],
+    "notes": [],
+    "aliases": [],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-weapon-smite": {
+    "name": "Smite",
+    "slot": "Weapon",
+    "quest": "Smite",
+    "requirements": [
+      "Level 60",
+      "Rank 6 Blacksmithing",
+      "Hoàn thành Star Light, Star Bright"
+    ],
+    "owned": [],
+    "rows": [
+      {
+        "name": "Death's Power",
+        "quantity": 3,
+        "source": "Drop",
+        "map": "/join shadowattack",
+        "monster": "Death"
+      },
+      {
+        "name": "Chaotic Power",
+        "quantity": 7,
+        "source": "Drop",
+        "map": "/join escherion",
+        "monster": "Chaos Lord (ví dụ Escherion)"
+      },
+      {
+        "name": "Empowered Essence",
+        "quantity": 50,
+        "source": "Drop",
+        "map": "/join shadowrealmpast",
+        "monster": "Quái trong map, trừ Shadow Lord"
+      },
+      {
+        "name": "Gem Power",
+        "quantity": 25,
+        "source": "Drop",
+        "map": "/join undergroundlabb",
+        "monster": "Ultra Battle Gem"
+      },
+      {
+        "name": "Power Tonic",
+        "quantity": 10,
+        "source": "Fehu Potions Shop hoặc Alchemy Minigame",
+        "map": "/join alchemyacademy; /join alchemy",
+        "monster": null
+      }
+    ],
+    "notes": [],
+    "aliases": [],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-weapon-praxis": {
+    "name": "Praxis",
+    "slot": "Weapon",
+    "quest": "Praxis",
+    "requirements": [
+      "Level 60",
+      "Rank 6 Blacksmithing",
+      "Hoàn thành Defeat Jaaku!"
+    ],
+    "owned": [],
+    "rows": [
+      {
+        "name": "DragonSoul Shinobi (Armor)",
+        "quantity": 1,
+        "source": "Merge DragonSoul Shinobi; cần 100 Dragon Shinobi Token",
+        "map": "/join shadowfortress",
+        "monster": null
+      },
+      {
+        "name": "Imperial Chunin Clone",
+        "quantity": 1,
+        "source": "Yokai Rep Shop; Rank 10 Yokai",
+        "map": "/join dragonkoiz",
+        "monster": null
+      },
+      {
+        "name": "Dragon Rogue",
+        "quantity": 1,
+        "source": "Drop",
+        "map": "/join ectocave",
+        "monster": "Ektorax"
+      },
+      {
+        "name": "Hashashin Armor",
+        "quantity": 1,
+        "source": "Suggestion Shop I",
+        "map": "/join yulgar",
+        "monster": null
+      },
+      {
+        "name": "Thief of Hours Armor",
+        "quantity": 1,
+        "source": "The Span Rep Shop; Rank 10 ChronoSpan",
+        "map": "/join thespan",
+        "monster": null
+      },
+      {
+        "name": "Yami",
+        "quantity": 3,
+        "source": "Quest Embracing the Darkness; 444 Dark Wisps mỗi lượt",
+        "map": "/join darkally",
+        "monster": "Quái trong map"
+      }
+    ],
+    "notes": [],
+    "aliases": [],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-weapon-acheron": {
+    "name": "Acheron",
+    "slot": "Weapon",
+    "quest": "Acheron",
+    "requirements": [
+      "Level 80",
+      "Rank 8 Blacksmithing",
+      "Hoàn thành Avatar of Fire"
+    ],
+    "owned": [
+      "Void Lodestone"
+    ],
+    "rows": [
+      {
+        "name": "Dark Potion",
+        "quantity": 20,
+        "source": "Quest The Dark Box (Twilly); cần Dark Box và Dark Key",
+        "map": "/join battleon",
+        "monster": null
+      },
+      {
+        "name": "The Power of Darkness",
+        "quantity": 1,
+        "source": "Darkness Shop",
+        "map": "/join nothing",
+        "monster": null
+      },
+      {
+        "name": "The Mortal Coil",
+        "quantity": 1,
+        "source": "Drop hoặc merge với 4 Roentgenium of Nulgath",
+        "map": "/join tercessuinotlim; /join ultranulgath",
+        "monster": "Nulgath (phương án drop)"
+      }
+    ],
+    "notes": [
+      "Dark Box và Dark Key lấy qua Treasure Chest; đây không phải lộ trình farm miễn phí hoàn toàn."
+    ],
+    "aliases": [],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-weapon-valiance": {
+    "name": "Valiance",
+    "slot": "Weapon",
+    "quest": "Hero's Valiance",
+    "requirements": [
+      "Level 100",
+      "Rank 10 Blacksmithing",
+      "Hoàn thành The Final Challenge"
+    ],
+    "owned": [
+      "Fire Champion's Armor",
+      "Dragon of Time (Class)",
+      "Drakath the Eternal",
+      "Eternity Blade"
+    ],
+    "rows": [
+      {
+        "name": "Gravelyn's DoomFire Token",
+        "quantity": 1,
+        "source": "Quest The Summoning (Gravelyn). Chuỗi nguyên liệu: Empowered Essence ×13; Gravelyn’s Blessing; Painful Memory Bubble; Burning Passion Flame; Father’s Sorrowful Tear.",
+        "map": "/join darkthronehub; /join shadowrealmpast; /join necrodungeon; /join swordhavenfalls; /join shadowstrike; /join shadowfall",
+        "monster": "Evolved Overlord / Chaos Lord Alteon / Sepulchuroth / Shadow of the Past (qua các quest phụ)"
+      },
+      {
+        "name": "ArchPaladin Armor",
+        "quantity": 1,
+        "source": "ArchPaladin Shop (Artix); hoàn thành chuỗi quest ArchPaladin",
+        "map": "/join darkthronehub",
+        "monster": null
+      }
+    ],
+    "notes": [
+      "Để thực hiện The Summoning, cần Empowered Essence, Gravelyn’s Blessing, Painful Memory Bubble, Burning Passion Flame và Father’s Sorrowful Tear."
+    ],
+    "aliases": [
+      "Hero's Valiance"
+    ],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-weapon-elysium": {
+    "name": "Elysium",
+    "slot": "Weapon",
+    "quest": "Elysium",
+    "requirements": [
+      "Level 100",
+      "Rank 10 Blacksmithing",
+      "Hoàn thành Awe-scention"
+    ],
+    "owned": [],
+    "rows": [
+      {
+        "name": "Bones from the Void Realm",
+        "quantity": 15,
+        "source": "Necrotic Sword of Doom Shop; tổng 750 Bone Dust và 750 Void Aura",
+        "map": "/join shadowfall",
+        "monster": null
+      },
+      {
+        "name": "Blademaster Sword Scroll",
+        "quantity": 1,
+        "source": "Quest The Path to Power hoặc Legion Sword Training",
+        "map": "/join darkally",
+        "monster": null
+      },
+      {
+        "name": "Archfiend Essence Fragment",
+        "quantity": 3,
+        "source": "Quest Nulgath Demands Work; hoặc đổi tại Swindle / Ultra Nulgath",
+        "map": "/join tercessuinotlim; /join ultranulgath",
+        "monster": null
+      },
+      {
+        "name": "The Divine Will",
+        "quantity": 1,
+        "source": "Drop",
+        "map": "/join celestialpast",
+        "monster": "Azalith"
+      }
+    ],
+    "notes": [],
+    "aliases": [],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-weapon-arcana-s-concerto": {
+    "name": "Arcana's Concerto",
+    "slot": "Weapon",
+    "quest": "Arcana's Concerto",
+    "requirements": [
+      "Level 100",
+      "Rank 10 Blacksmithing",
+      "Hoàn thành Darkon, the Conductor"
+    ],
+    "owned": [
+      "Prince Darkon's Poleaxe",
+      "Darkon's Debris 2 (Reconstructed)"
+    ],
+    "rows": [
+      {
+        "name": "King Drago Insignia",
+        "quantity": 5,
+        "source": "Quest Drago, Tyrant of Astravia",
+        "map": "/join ultradrago",
+        "monster": "Ultra Drago"
+      },
+      {
+        "name": "Darkon Insignia",
+        "quantity": 5,
+        "source": "Quest Darkon, the Conductor",
+        "map": "/join ultradarkon",
+        "monster": "Ultra Darkon"
+      }
+    ],
+    "notes": [],
+    "aliases": [],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-weapon-dauntless": {
+    "name": "Dauntless",
+    "slot": "Weapon",
+    "quest": "Dauntless",
+    "requirements": [
+      "Level 100",
+      "Rank 10 Blacksmithing",
+      "Hoàn thành Build Malgor's Armor Set hoặc Malgor, The First Speaker"
+    ],
+    "owned": [
+      "Infernal Flame Pyromancer",
+      "Malgor's ShadowFlame Blade",
+      "Malgor the ShadowLord",
+      "ShadowLord's Helm"
+    ],
+    "rows": [
+      {
+        "name": "Malgor Insignia",
+        "quantity": 5,
+        "source": "Quest Malgor, The First Speaker",
+        "map": "/join ultraspeaker",
+        "monster": "The First Speaker"
+      },
+      {
+        "name": "Avatar Tyndarius Insignia",
+        "quantity": 10,
+        "source": "Quest Ultra Avatar Tyndarius",
+        "map": "/join ultratyndarius",
+        "monster": "Ultra Avatar Tyndarius"
+      }
+    ],
+    "notes": [],
+    "aliases": [],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-weapon-ravenous": {
+    "name": "Ravenous",
+    "slot": "Weapon",
+    "quest": "Ravenous",
+    "requirements": [
+      "Level 100",
+      "Hoàn thành The Fiend Shard's Finale"
+    ],
+    "owned": [],
+    "rows": [
+      {
+        "name": "Gluttonous Maw",
+        "quantity": 1,
+        "source": "Fiend Shard Shop (Prime Fiend Shard), 0 Gold sau khi mở khóa",
+        "map": "Prime Fiend Shard (Floor Item)",
+        "monster": null
+      }
+    ],
+    "notes": [
+      "Guide cộng đồng ghi Rank 10 Blacksmithing; mục Requirements của Wiki hiện không ghi Rank, vì vậy không khẳng định đây là điều kiện bắt buộc."
+    ],
+    "aliases": [],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-helm-forge": {
+    "name": "Forge",
+    "slot": "Helm",
+    "quest": "Forge Helmet Enhancement",
+    "requirements": [
+      "Level 30",
+      "Rank 4 Blacksmithing"
+    ],
+    "owned": [],
+    "rows": [
+      {
+        "name": "1st Lord of Chaos Staff",
+        "quantity": 1,
+        "source": "Drop",
+        "map": "/join escherion",
+        "monster": "Staff of Inversion"
+      },
+      {
+        "name": "Chaos Dragonlord Axe",
+        "quantity": 1,
+        "source": "Drop",
+        "map": "/join stalagbite",
+        "monster": "Vath"
+      },
+      {
+        "name": "Hanzamune Dragon Koi Blade",
+        "quantity": 1,
+        "source": "Drop",
+        "map": "/join kitsune",
+        "monster": "Kitsune"
+      },
+      {
+        "name": "Wrath of the Werepyre",
+        "quantity": 1,
+        "source": "Drop",
+        "map": "/join wolfwing",
+        "monster": "Wolfwing"
+      }
+    ],
+    "notes": [
+      "Mở đường đến các phòng boss. Wrath of the Werepyre có yêu cầu Legend; kiểm tra điều kiện sử dụng tại Wiki."
+    ],
+    "aliases": [
+      "Forge Helm Enhancement"
+    ],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-helm-vim": {
+    "name": "Vim",
+    "slot": "Helm",
+    "quest": "Vim, Ether",
+    "requirements": [
+      "Level 70",
+      "Rank 7 Blacksmithing",
+      "Hoàn thành Forge Helmet Enhancement",
+      "Rogue Rank 10 trong inventory"
+    ],
+    "owned": [],
+    "rows": [
+      {
+        "name": "Ethereal Essence",
+        "quantity": 250,
+        "source": "Drop",
+        "map": "/join towerofdoom10",
+        "monster": "Dreadroom / Dread Cricket / Dread Thing"
+      }
+    ],
+    "notes": [
+      "Ethereal Essence còn rơi ở các tầng Tower of Doom 6–9."
+    ],
+    "aliases": [
+      "Vim Ether"
+    ],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-helm-examen": {
+    "name": "Examen",
+    "slot": "Helm",
+    "quest": "Examen, Ether",
+    "requirements": [
+      "Level 70",
+      "Rank 7 Blacksmithing",
+      "Hoàn thành Vim, Ether",
+      "Healer Rank 10 trong inventory"
+    ],
+    "owned": [],
+    "rows": [
+      {
+        "name": "Ethereal Essence",
+        "quantity": 250,
+        "source": "Drop",
+        "map": "/join towerofdoom10",
+        "monster": "Dreadroom / Dread Cricket / Dread Thing"
+      }
+    ],
+    "notes": [
+      "Ethereal Essence còn rơi ở các tầng Tower of Doom 6–9."
+    ],
+    "aliases": [
+      "Examen Ether"
+    ],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-helm-anima": {
+    "name": "Anima",
+    "slot": "Helm",
+    "quest": "Anima, Clairvoyance",
+    "requirements": [
+      "Level 70",
+      "Rank 7 Blacksmithing",
+      "Hoàn thành Examen, Ether",
+      "Warrior Rank 10 trong inventory"
+    ],
+    "owned": [],
+    "rows": [
+      {
+        "name": "Ethereal Essence",
+        "quantity": 650,
+        "source": "Drop",
+        "map": "/join towerofdoom10",
+        "monster": "Dreadroom / Dread Cricket / Dread Thing"
+      }
+    ],
+    "notes": [
+      "Ethereal Essence còn rơi ở các tầng Tower of Doom 6–9."
+    ],
+    "aliases": [
+      "Anima Clairvoyance"
+    ],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-helm-pneuma": {
+    "name": "Pneuma",
+    "slot": "Helm",
+    "quest": "Pneuma, Clairvoyance",
+    "requirements": [
+      "Level 70",
+      "Rank 7 Blacksmithing",
+      "Hoàn thành Anima, Clairvoyance",
+      "Mage Rank 10 trong inventory"
+    ],
+    "owned": [],
+    "rows": [
+      {
+        "name": "Ethereal Essence",
+        "quantity": 650,
+        "source": "Drop",
+        "map": "/join towerofdoom10",
+        "monster": "Dreadroom / Dread Cricket / Dread Thing"
+      }
+    ],
+    "notes": [
+      "Ethereal Essence còn rơi ở các tầng Tower of Doom 6–9."
+    ],
+    "aliases": [
+      "Pneuma Clairvoyance"
+    ],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-helm-hearty": {
+    "name": "Hearty",
+    "slot": "Helm",
+    "quest": null,
+    "requirements": [
+      "Level 80",
+      "Hoàn thành The Gaol of Eternal Torment and Misery",
+      "Rank 7 Grimskull Trolling"
+    ],
+    "owned": [],
+    "rows": [],
+    "notes": [
+      "Không có quest rèn riêng; hoàn thành dungeon /join grimgaol và tăng Reputation rồi mua enhancement."
+    ],
+    "aliases": [],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/forge-helmet-enhancements"
+  },
+  "enh-forge-cape-forge": {
+    "name": "Forge",
+    "slot": "Cape",
+    "quest": "Forge Cape Enhancement",
+    "requirements": [
+      "Level 30",
+      "Rank 4 Blacksmithing",
+      "Wiki ghi điều kiện hoàn thành Defeat Kitsune"
+    ],
+    "owned": [],
+    "rows": [
+      {
+        "name": "Prismatic Celestial Wings",
+        "quantity": 1,
+        "source": "Drop",
+        "map": "/join lostruinswar",
+        "monster": "Diabolical Warlord"
+      },
+      {
+        "name": "Broken Wings",
+        "quantity": 1,
+        "source": "Drop",
+        "map": "/join lostruins",
+        "monster": "Infernal Warlord"
+      },
+      {
+        "name": "Shadow's Wings",
+        "quantity": 1,
+        "source": "Drop",
+        "map": "/join infernalspire",
+        "monster": "Azkorath"
+      },
+      {
+        "name": "Wings Of Destruction",
+        "quantity": 1,
+        "source": "Drop",
+        "map": "/join infernalspire",
+        "monster": "Malxas"
+      }
+    ],
+    "notes": [
+      "Mở đường tới các phòng boss tại Celestial Realm và Infernal Spire."
+    ],
+    "aliases": [],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-cape-absolution": {
+    "name": "Absolution",
+    "slot": "Cape",
+    "quest": "Absolution",
+    "requirements": [
+      "Level 90",
+      "Rank 9 Blacksmithing"
+    ],
+    "owned": [],
+    "rows": [
+      {
+        "name": "Ascended Paladin",
+        "quantity": 1,
+        "source": "Rift Militia: 100 Slimed Sigil + 100,000 Gold; Rank 10 Good",
+        "map": "/join therift; /join charredpath",
+        "monster": "Plague Spreader (drop Slimed Sigil)"
+      },
+      {
+        "name": "Ascended Paladin Sword",
+        "quantity": 1,
+        "source": "Rift Militia: 50 Slimed Sigil + 25,000 Gold; Rank 10 Good",
+        "map": "/join therift; /join charredpath",
+        "monster": "Plague Spreader (drop Slimed Sigil)"
+      }
+    ],
+    "notes": [
+      "Tổng để merge cả hai món: 150 Slimed Sigil và 125,000 Gold."
+    ],
+    "aliases": [],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-cape-vainglory": {
+    "name": "Vainglory",
+    "slot": "Cape",
+    "quest": "Vainglory",
+    "requirements": [
+      "Level 90",
+      "Rank 9 Blacksmithing",
+      "Hoàn thành Absolution"
+    ],
+    "owned": [],
+    "rows": [
+      {
+        "name": "Pauldron Relic",
+        "quantity": 1,
+        "source": "Quest Pauldron of Awe → Fragment → Armor of Awe Merge Shop",
+        "map": "/join museum; /join gravestrike",
+        "monster": "Ultra Akriloth"
+      },
+      {
+        "name": "Breastplate Relic",
+        "quantity": 1,
+        "source": "Quest Breastplate of Awe → Fragment → Armor of Awe Merge Shop",
+        "map": "/join museum; /join aqlesson",
+        "monster": "Carnax"
+      },
+      {
+        "name": "Vambrace Relic",
+        "quantity": 1,
+        "source": "Quest Vambrace of Awe → Fragment → Armor of Awe Merge Shop",
+        "map": "/join museum; /join bloodtitan",
+        "monster": "Ultra Blood Titan"
+      },
+      {
+        "name": "Gauntlet Relic",
+        "quantity": 1,
+        "source": "Quest Gauntlet of Awe → Fragment → Armor of Awe Merge Shop",
+        "map": "/join museum; /join alteonbattle",
+        "monster": "Ultra Alteon"
+      },
+      {
+        "name": "Greaves Relic",
+        "quantity": 1,
+        "source": "Quest Greaves of Awe → Fragment → Armor of Awe Merge Shop",
+        "map": "/join museum; /join bosschallenge",
+        "monster": "Mutated Void Dragon"
+      }
+    ],
+    "notes": [],
+    "aliases": [],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-cape-avarice": {
+    "name": "Avarice",
+    "slot": "Cape",
+    "quest": "Avarice",
+    "requirements": [
+      "Level 90",
+      "Rank 9 Blacksmithing",
+      "Hoàn thành Vainglory"
+    ],
+    "owned": [],
+    "rows": [
+      {
+        "name": "Indulgence",
+        "quantity": 50,
+        "source": "Quest Circles of Fate",
+        "map": "/join sevencircles",
+        "monster": "Limbo, Avarice, Gluttony và Luxuria Guards"
+      },
+      {
+        "name": "Penance",
+        "quantity": 50,
+        "source": "Merge từ Essence of Wrath, Violence, Treachery và Souls of Heresy; nhận qua các quest của Virgil",
+        "map": "/join sevencircleswar",
+        "monster": "Wrath Guard / Violence Guard / Treachery Guard / Heresy Guard; các boss tương ứng cho tuyến khác"
+      }
+    ],
+    "notes": [
+      "Guide cũ ghi 75 Indulgence; bảng quest Wiki hiện ghi 50."
+    ],
+    "aliases": [],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-cape-penitence": {
+    "name": "Penitence",
+    "slot": "Cape",
+    "quest": "Penitence",
+    "requirements": [
+      "Level 90",
+      "Rank 9 Blacksmithing",
+      "Hoàn thành Avarice"
+    ],
+    "owned": [],
+    "rows": [
+      {
+        "name": "Night Mare Scythe",
+        "quantity": 1,
+        "source": "Quest Yulgar's Worst Nightmare",
+        "map": "/join yulgar; /join doomvault",
+        "monster": "Binky"
+      },
+      {
+        "name": "Sapphire Orb",
+        "quantity": 100,
+        "source": "Drop",
+        "map": "/join frozenlair",
+        "monster": "Legion Lich Lord"
+      },
+      {
+        "name": "Boreal Cavalier Bardiche",
+        "quantity": 1,
+        "source": "Drop",
+        "map": "/join icewing",
+        "monster": "Warlord Icewing"
+      },
+      {
+        "name": "Void Scale",
+        "quantity": 13,
+        "source": "Drop",
+        "map": "/join underlair",
+        "monster": "Archfiend DragonLord"
+      }
+    ],
+    "notes": [],
+    "aliases": [],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  },
+  "enh-forge-cape-lament": {
+    "name": "Lament",
+    "slot": "Cape",
+    "quest": "Lament",
+    "requirements": [
+      "Level 90",
+      "Rank 9 Blacksmithing",
+      "Hoàn thành Penitence"
+    ],
+    "owned": [],
+    "rows": [
+      {
+        "name": "Doom Heart",
+        "quantity": 1,
+        "source": "Drop",
+        "map": "/join sepulchurebattle",
+        "monster": "Ultra Sepulchure"
+      },
+      {
+        "name": "Heart of the Sun",
+        "quantity": 1,
+        "source": "Quest Mother Knows The Sun (Warlic)",
+        "map": "/join thirdspell",
+        "monster": null
+      },
+      {
+        "name": "Flame Heart",
+        "quantity": 10,
+        "source": "Drop",
+        "map": "/join ashfallcamp",
+        "monster": "Smoldur"
+      },
+      {
+        "name": "Bloodless Heart",
+        "quantity": 3,
+        "source": "Drop",
+        "map": "/join sloth",
+        "monster": "Mutated Plague / Cured Phlegnn"
+      }
+    ],
+    "notes": [],
+    "aliases": [],
+    "npc": "Cysero's Forge",
+    "map": "/join forge",
+    "source": "https://aqwwiki.wikidot.com/cysero-s-forge-s-quests"
+  }
+}

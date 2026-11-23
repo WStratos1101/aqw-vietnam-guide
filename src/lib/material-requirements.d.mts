@@ -1,4 +1,5 @@
-export interface MaterialItem {kind:'item';itemId:string;name:string;quantity:number;source?:string;path?:string}
+export interface MaterialSourceDetail {kind:string;monster?:string|null;mapJoin?:string|null;unlockRequirements?:string[];evidence?:{url:string}[]}
+export interface MaterialItem {kind:'item';itemId:string;name:string;quantity:number;source?:string;path?:string;sourceDetails?:MaterialSourceDetail[]}
 export interface MaterialGroup {kind:'allOf'|'anyOf';requirements:MaterialNode[];requiredChoices?:number}
 export type MaterialNode=MaterialItem|MaterialGroup;
 export type MaterialSelections=Record<string,number[]>;

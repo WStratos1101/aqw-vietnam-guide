@@ -38,3 +38,18 @@
     -webkit-overflow-scrolling: touch;
   }
 }
+
+/* AQWVN-ULTRA-ITALIC-V7-BEGIN */
+/* This affects dialogue only, NOT Black Chancery Codex titles or other quotes. */
+html body .ultra-codex.ultra-directory .ultra-directory-intro > p[data-aqwvn-ultra-quote="v7"] > em.aqwvn-ultra-italic-v7 {
+  font-family: 'Montserrat', 'Source Sans 3', sans-serif !important;
+  font-style: italic !important;
+  font-weight: 500 !important;
+  font-synthesis: style !important;
+}
+/* Four explicit dialogue beats on desktop; mobile may wrap long sentences. */
+html body .ultra-codex.ultra-directory .ultra-directory-intro > p[data-aqwvn-ultra-quote="v7"] {
+  white-space: normal !important;
+  text-wrap: wrap !important;
+}
+/* AQWVN-ULTRA-ITALIC-V7-END */

@@ -1,0 +1,8 @@
+/* System archive iframe only. Keep the existing original font and colors. */
+html body main .hero h1.aqw-general-heading-v9 {display:block!important;white-space:normal!important;text-wrap:wrap!important;overflow:visible!important;line-height:1.09!important;letter-spacing:.015em!important;word-spacing:.1em!important;max-width:100%!important;font-size:clamp(46px,7.1vw,108px)!important;}
+html body main .hero h1.aqw-general-heading-v9 > span{display:block!important;white-space:nowrap!important;}
+html body .hero > div:first-child{min-width:0!important;}
+html body .catalog .section__toggle .plus,html body .enh-item__mark{display:none!important;}
+html body .enh-detail__unlock a{color:inherit;text-decoration:underline;text-underline-offset:3px;}
+html body .enh-detail__unlock a:hover{color:var(--aqw-enh-color,var(--accent));}
+@media(max-width:520px){html body main .hero h1.aqw-general-heading-v9{font-size:clamp(36px,9.4vw,62px)!important;line-height:1.13!important;}}

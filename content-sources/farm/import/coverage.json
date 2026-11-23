@@ -1,5 +1,16 @@
 {
-  "unique": 696,
+  "unique": 723,
+  "physicalItems": 696,
+  "enhancements": {
+    "total": 27,
+    "awe": 5,
+    "blacksmithing": 22,
+    "slots": {
+      "Weapon": 15,
+      "Helm": 6,
+      "Cape": 6
+    }
+  },
   "sourceA": 278,
   "sourceB": 232,
   "overlap": 185,
@@ -8,8 +19,8 @@
   "sourceFailures": 139,
   "verifiedSnapshot": 22,
   "pendingReview": 674,
-  "withImage": 683,
-  "missingImage": 13,
+  "withImage": 695,
+  "missingImage": 1,
   "unknownRegion": 672,
   "unknownRouteRegion": 672,
   "byCategory": {
@@ -18,7 +29,8 @@
     "Helms": 142,
     "Capes / Back Items": 93,
     "Pets": 32,
-    "Classes": 41
+    "Classes": 41,
+    "Enhancements": 27
   },
   "byRegion": {
     "Greenguard Forest": 4,
@@ -27,7 +39,7 @@
     "Doomwood Part 2": 18
   },
   "excludedWikiRecords": 257,
-  "pendingSourceLines": 8687,
+  "pendingSourceLines": 8674,
   "wikiPending": 1104,
   "disagreements": []
 }

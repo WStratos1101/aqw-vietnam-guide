@@ -1494,11 +1494,16 @@ progress::-moz-progress-bar {
   }
   .class-tabs {
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: flex-start;
     order: 0;
     gap: 15px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
   }
   .class-tabs button {
+    flex: 0 0 auto;
     font-size: 25px;
     padding: 10px 0;
   }

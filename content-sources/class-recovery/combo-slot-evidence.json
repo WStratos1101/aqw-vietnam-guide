@@ -74,5 +74,33 @@
         "iconAssetId": "skill-icon-e030342d1e39fe68da79"
       }
     ]
+  },
+  "not-a-mod-nam": {
+    "source": "https://aqwwiki.wikidot.com/not-a-mod",
+    "sourceFile": "content-sources/class-wiki/not-a-mod.html",
+    "sourceHash": "3a42e16441e76b9273ba0aa8736f97540a84c027479d87924fab75e7d239755e",
+    "basis": "Exact named Wiki disclosure, active skill order and verified icon.",
+    "slots": [
+      {
+        "slot": 3,
+        "skillId": "wiki-active-reasonablestrike",
+        "name": "Reasonable Strike",
+        "iconAssetId": "skill-icon-3f957974e9003d7eef97"
+      }
+    ]
+  },
+  "undeadslayer-us": {
+    "source": "https://aqwwiki.wikidot.com/undeadslayer-ac",
+    "sourceFile": "content-sources/class-wiki/undeadslayer-ac.html",
+    "sourceHash": "af8c6ac0bb885d02e906da1f876ea22c3876374708be83061b031899610ac11e",
+    "basis": "Exact named Wiki disclosure, active skill order and verified icon.",
+    "slots": [
+      {
+        "slot": 1,
+        "skillId": "wiki-active-autoattack",
+        "name": "Auto Attack",
+        "iconAssetId": "skill-icon-afaf85956c69ad1e5e64"
+      }
+    ]
   }
 }

@@ -1,0 +1,9 @@
+
+# Preserve whitespace in archived Wiki HTML snapshots
+content-sources/farm/source-recovery/wiki/*.html whitespace=-blank-at-eol
+
+# Allow CRLF in CSV evidence files; still check real trailing spaces
+*.csv whitespace=cr-at-eol
+
+# Preserve original Enhancement source text
+content-sources/farm/enhancements/source/*.txt whitespace=-blank-at-eol

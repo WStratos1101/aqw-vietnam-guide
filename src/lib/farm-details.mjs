@@ -1,6 +1,8 @@
 export const UNKNOWN_CLASS_ROLE = "unknown";
 export function matchesFarmSubtype(item, category, subtype) {
   if (!subtype) return true;
+  if (category === "Enhancements" && item.category === "Enhancements")
+    return item.enhancementIdentity?.slot === subtype;
   // The visible subtype rail is weapon-only. Treat stale URLs from the old
   // cross-category filters as unfiltered instead of silently narrowing data.
   return category === "Weapons" && item.category === "Weapons"
@@ -8,6 +10,14 @@ export function matchesFarmSubtype(item, category, subtype) {
     : true;
 }
 export function farmSubtypeOptions(items, category, roles) {
+  if (category === "Enhancements")
+    return ["Weapon", "Helm", "Cape"].filter((slot) =>
+      items.some(
+        (item) =>
+          item.category === "Enhancements" &&
+          item.enhancementIdentity?.slot === slot,
+      ),
+    );
   if (category !== "Weapons") return [];
   return [
     ...new Set(
@@ -88,12 +98,14 @@ function collapseTaggedBoostDuplicates(boosts) {
 }
 
 export function farmBoostState(item) {
+  if (item.entityType === "enhancement") return "not_applicable";
   const values=farmBoost(item);
   return values[0]==="Chưa xác minh"?"unverified":values[0]==="Không"?"none":"verified";
 }
 
 // Absence of an effect is not evidence that the item has no boost.
 export function farmBoost(item) {
+  if (item.entityType === "enhancement") return [];
   if(item.boostReviewStatus === "none")return ["Không"];
   if(item.boostReviewStatus === "unverified")return ["Chưa xác minh"];
   if(item.boosts?.length){

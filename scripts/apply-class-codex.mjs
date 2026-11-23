@@ -3,6 +3,7 @@ const comboSlots = JSON.parse(
   fs.readFileSync("content-sources/class-recovery/combo-slot-evidence.json", "utf8"),
 );
 const read = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+const batchReviews = { ...read("content-sources/class-recovery/batch-003.json"), ...read("content-sources/class-recovery/batch-004.json") };
 const translations = read(
   "src/content/classes/current-skill-translations.json",
 );
@@ -407,6 +408,27 @@ for (const c of catalog) {
       "Shop / quest theo trang Class Wiki; xem điều kiện trong timeline.";
   }
 
+  const batchReview = batchReviews[c.id];
+  if (batchReview) {
+    if (source?.sourceUrl !== batchReview.source) {
+      throw Error(`Reviewed Class identity mismatch: ${c.id}`);
+    }
+    Object.assign(c, batchReview.profile);
+    c.roleBasis = `Phân loại biên tập theo tác dụng và mục tiêu của bộ kỹ năng. ${batchReview.source}`;
+    if (batchReview.combos) {
+      for (const combo of batchReview.combos) {
+        const slots = new Set([...combo.sequence, ...(combo.flow || []).flatMap(step => step.sequences.flat())]);
+        for (const slot of slots) {
+          const matches = b.skills.filter(
+            (skill) => !skill.passive && !skill.quarantined && skill.skillNumber === slot &&
+              skill.verificationStatus === "verified",
+          );
+          if (matches.length !== 1) throw Error(`Unresolved reviewed combo slot: ${c.id}/${slot}`);
+        }
+      }
+      b.combos = batchReview.combos;
+    }
+  }
   fs.writeFileSync("public" + c.bodyUrl, JSON.stringify(b) + "\n");
 }
 fs.writeFileSync(

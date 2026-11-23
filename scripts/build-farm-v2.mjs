@@ -16,6 +16,7 @@ import { addAcquisitionGuides } from "./lib/farm-acquisition-instructions.mjs";
 import { farmWikiDetails } from "./lib/farm-wiki-details.mjs";
 import { verifiedFarmAsset, farmAssetEvidence } from "./lib/farm-image-evidence.mjs";
 import { enrichFarmReview, loadFarmReviewPages } from "./lib/farm-review-enrichment.mjs";
+import { applyResearchedFarmRoutes } from "./lib/farm-researched-routes.mjs";
 import { applyFarmRouteCorrections } from "./lib/farm-route-corrections.mjs";
 import { applyFarmPublicWorkflows } from "./lib/farm-public-workflows.mjs";
 import { buildReviewedFarmWorkflows, writeFarmWorkflowReports } from "./lib/farm-quest-workflows.mjs";
@@ -600,7 +601,6 @@ write("Update/FARM_V3_4_QUEST_ISOLATION_AUDIT.json",isolation);
 write("Update/FARM_V3_4_MATERIAL_AUDIT.json",{schemaVersion:1,status:"PARTIAL",routesAudited:isolation.routesAudited,
   routes:isolation.records.map(({itemId,routeId,directMaterialsAfter,dependenciesRetained,verificationStatus,materialTotalsComplete})=>
     ({itemId,routeId,directMaterials:directMaterialsAfter,dependenciesRetained,verificationStatus,materialTotalsComplete}))});
-write("src/content/farm/quest-workflows.generated.json", publicWorkflows.registry);
 
 const publicProfiles={...publicWorkflows.registry.materials,...read("content-sources/farm/material-guides.json"),...review.materialSources};
 for (const record of questWorkflows.records) {
@@ -676,15 +676,183 @@ const recoveryRows = (rows, source) => (rows || []).map(([name, quantity]) => ({
 for (const recovered of sourceRecovery.records) {
   const item = items.find(candidate => candidate.id === recovered.id);
   if (!item) throw new Error(`Source Recovery record has no canonical item: ${recovered.id}`);
-  if (item.wikiUrl !== recovered.wikiUrl) throw new Error(`Source Recovery Wiki identity mismatch: ${recovered.id}`);
+  if (item.wikiUrl !== recovered.wikiUrl && item.wikiUrl !== recovered.previousWikiUrl)
+    throw new Error(`Source Recovery Wiki identity mismatch: ${recovered.id}`);
+  if (recovered.previousWikiUrl) {
+    const oldUrl = recovered.previousWikiUrl;
+    item.wikiUrl = recovered.wikiUrl;
+    item.sources = dedupe([source(item.wikiUrl), ...item.sources.filter(entry => entry.url !== oldUrl)]);
+    for (const route of item.acquisitionRoutes)
+      route.sources = (route.sources || []).filter(entry => entry.url !== oldUrl);
+  }
   Object.assign(item, recovered.data);
   const route = item.acquisitionRoutes.find(candidate => candidate.id === recovered.route.id);
   if (!route) throw new Error(`Source Recovery route is missing: ${recovered.id}/${recovered.route.id}`);
-  const source = recovered.route.source || recovered.wikiUrl;
+  const routeSource = recovered.route.source || recovered.wikiUrl;
   Object.assign(route, recovered.route);
-  if (recovered.route.materialTree) route.materialTree = recoveryMaterial(recovered.route.materialTree, source);
-  if (recovered.route.directMaterials) route.directMaterials = recoveryRows(recovered.route.directMaterials, source);
-  route.sources = [...new Map([...(route.sources || []), { url: source, label: "AQW Wiki", sourceType: "wiki" }].map(entry => [entry.url, entry])).values()];
+  if (recovered.route.materialTree) route.materialTree = recoveryMaterial(recovered.route.materialTree, routeSource);
+  if (recovered.route.directMaterials) route.directMaterials = recoveryRows(recovered.route.directMaterials, routeSource);
+  route.sources = [...new Map([...(route.sources || []), { url: routeSource, label: "AQW Wiki", sourceType: "wiki" }].map(entry => [entry.url, entry])).values()];
+  for (const alternative of recovered.alternativeRoutes || []) {
+    if (item.acquisitionRoutes.some(candidate => candidate.id === alternative.id))
+      throw new Error(`Duplicate Source Recovery route: ${recovered.id}/${alternative.id}`);
+    item.acquisitionRoutes.push({
+      ...alternative,
+      regionId: route.regionId,
+      sources: [{ url: alternative.source, label: "AQW Wiki", sourceType: "wiki" }],
+    });
+  }
+}
+// Some exact item identities, including source-recovery overlays, are only
+// canonical after the overlay above. Resolve their approved local art here as
+// well, so a pre-overlay name mismatch cannot silently leave the image blank.
+for (const recovered of sourceRecovery.records) {
+  const item = items.find(candidate => candidate.id === recovered.id);
+  if (!item || item.image) continue;
+  const asset = verifiedFarmAsset(item, assets);
+  if (!asset) continue;
+  const hash = createHash("sha256").update(fs.readFileSync("public" + asset.imagePath)).digest("hex");
+  if (hash !== asset.fileHash) throw Error("Farm image hash mismatch: " + item.id);
+  item.image = item.previewImage = asset.imagePath;
+  item.imageEvidence = farmAssetEvidence(asset);
+  item.unknownFields = (item.unknownFields || []).filter(field => field !== "verified-local-image");
+}
+applyResearchedFarmRoutes(
+  items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-005.json"),
+  [...farmWikiPages, ...read("content-sources/farm/quest-workflow-review.json").sources],
+);
+write("src/content/farm/quest-workflows.generated.json", publicWorkflows.registry);
+// Canonical Enhancement profiles are researched objects, not physical gear.
+// This overlay is deliberately after the item import/recovery stages so normal
+// Farm builds cannot erase them or interpret their effects as equipment boosts.
+const enhancementCatalog = read("content-sources/farm/enhancements/enhancement-catalog.json");
+if (enhancementCatalog.schemaVersion !== 1 || enhancementCatalog.entries.length !== 27)
+  throw new Error("Enhancement source catalog must contain the reviewed 27 profiles");
+const enhancementIds = new Set();
+for (const profile of enhancementCatalog.entries) {
+  if (enhancementIds.has(profile.id) || items.some(item => item.id === profile.id))
+    throw new Error(`Duplicate Enhancement identity: ${profile.id}`);
+  enhancementIds.add(profile.id);
+  const sourcePageUrl = profile.wikiShopUrl;
+  const guideFile = profile.guideExcerptPath;
+  const groupId = profile.family === "Awe" ? "awe" : "blacksmithing";
+  const sourceChapter = profile.family === "Awe" ? "V. Museum" : "VI. Forge";
+  const guideHash = createHash("sha256").update(fs.readFileSync(guideFile)).digest("hex");
+  if (guideHash !== profile.guideExcerptSha256)
+    throw new Error(`Enhancement guide excerpt hash mismatch: ${profile.id}`);
+  const materials = profile.acquisition.material.map(([name, quantity, map, sourceName]) => ({
+    kind: "item",
+    itemId: recoveryId(name),
+    name,
+    quantity,
+    source: profile.wikiQuestUrl,
+    sourceDetails: [{
+      kind: "user-guide-research",
+      monster: sourceName,
+      mapJoin: map,
+      unlockRequirements: profile.acquisition.requirements,
+      evidence: [{ url: enhancementCatalog.sources.guide }],
+    }],
+  }));
+  const wikiSource = { url: sourcePageUrl, label: "AQW Wiki · Enhancement shop", sourceType: "wiki" };
+  const effectSource = { url: profile.effectSourceUrl, label: "AQ.com · Enhancement Traits", sourceType: "official" };
+  const questSource = { url: profile.wikiQuestUrl, label: "AQW Wiki · Unlock quests", sourceType: "wiki" };
+  const guideSource = { url: enhancementCatalog.sources.guide, label: "Farming Item Guide · supplied excerpt", sourceType: "user-guide" };
+  const chapterEvidence = {
+    groupId,
+    sourceDocument: "user-guide-enhancement-chapter",
+    sourceFile: guideFile,
+    sourceUrl: enhancementCatalog.sources.guide,
+    sourceHash: guideHash,
+    authority: "batch051-source-data",
+    goalName: profile.name,
+    sourceLine: profile.acquisition.line,
+    sourceChapter,
+    recordKind: "enhancement-profile",
+    evidenceText: `${profile.family} ${profile.slot} Enhancement is indexed under ${sourceChapter}; source group is the chapter, not ingredient factions.`,
+    matchKind: "verified-enhancement-chapter",
+    status: "verified",
+  };
+  const route = {
+    id: "enhancement-unlock",
+    regionId: null,
+    method: profile.family === "Awe" ? "Quest / Shop unlock" : profile.acquisition.quest ? "Quest" : "Reputation / Shop unlock",
+    questReward: profile.acquisition.quest,
+    location: profile.acquisition.location,
+    npc: profile.acquisition.npc,
+    mapCommand: profile.acquisition.map,
+    steps: profile.acquisition.steps,
+    description: profile.acquisition.steps.join("\n"),
+    sources: [wikiSource, questSource, guideSource],
+    enhancementUnlock: {
+      quest: profile.acquisition.quest,
+      level: profile.acquisition.level,
+      rank: profile.acquisition.rank,
+      prerequisites: profile.acquisition.requirements,
+      steps: profile.acquisition.steps,
+      source: profile.wikiQuestUrl,
+      guideSource: enhancementCatalog.sources.guide,
+      guideExcerpt: guideFile,
+      guideExcerptSha256: guideHash,
+    },
+    ...(materials.length ? { materialTree: { kind: "allOf", requirements: materials } } : {}),
+    materialTotalsComplete: false,
+  };
+  items.push({
+    id: profile.id,
+    entityType: "enhancement",
+    enhancementIdentity: {
+      family: profile.family,
+      slot: profile.slot,
+      traitName: profile.name,
+      sourcePageUrl,
+      identityKey: `${profile.family.toLowerCase()}:${profile.slot.toLowerCase()}:${profile.name.toLowerCase()}`,
+    },
+    enhancement: {
+      traitKind: profile.traitKind,
+      effectSummaryVi: profile.effectSummaryVi,
+      effectDetailsVi: profile.effectDetailsVi,
+      triggerVi: profile.triggerVi,
+      triggerCondition: profile.triggerCondition,
+      activationChancePercent: profile.activationChancePercent,
+      cooldownSeconds: profile.cooldownSeconds,
+      sourceUrl: profile.effectSourceUrl,
+      sourceStatus: profile.sourceConflict ? "conflict" : "verified",
+      sourceConflict: profile.sourceConflict || null,
+      reviewNotes: profile.reviewNotes,
+      stats: profile.stats || [],
+      statPatterns: profile.statPatterns || null,
+      statPatternSources: profile.statPatternSources || null,
+      statsSourceUrl: profile.statsSourceUrl,
+    },
+    name: profile.name,
+    originalName: profile.name,
+    category: "Enhancements",
+    subtype: profile.slot,
+    image: null,
+    previewImage: null,
+    imageEvidence: null,
+    wikiUrl: sourcePageUrl,
+    level: null,
+    membership: "unknown",
+    rarity: "unknown",
+    availability: "unknown",
+    effects: [],
+    boostReviewStatus: "not_applicable",
+    verificationStatus: profile.sourceConflict ? "needs-review" : "verified",
+    lastChecked: profile.reviewDate,
+    reviewReason: profile.sourceConflict || "Enhancement trait and slot stats use linked AQ.com/Wiki pages. Unlock route uses copied numbered Farming Item Guide excerpt; current in-game availability is unknown.",
+    unknownFields: ["availability", "membership", "rarity"],
+    acquisitionBrief: { status: "verified", kind: route.method, text: profile.acquisition.steps.join(" "), source: profile.wikiQuestUrl },
+    acquisitionRoutes: [route],
+    regions: [],
+    primaryGroupId: groupId,
+    groupIds: [groupId],
+    groupStatus: "verified",
+    groupEvidence: [chapterEvidence],
+    sources: [...new Map([wikiSource, questSource, effectSource, guideSource].map(source => [source.url, source])).values()],
+    provenance: [{ sourceDocument: "batch051-enhancement-source", sourceUrl: enhancementCatalog.sources.guide, lines: [profile.acquisition.line], lastChecked: profile.reviewDate }],
+  });
 }
 const usedRegions = new Set(items.flatMap((i) => i.regions));
 const catalog = {
@@ -775,26 +943,34 @@ write(
 );
 const summary = {
   unique: items.length,
+  physicalItems: items.filter((i) => i.entityType !== "enhancement").length,
+  enhancements: {
+    total: items.filter((i) => i.entityType === "enhancement").length,
+    awe: items.filter((i) => i.entityType === "enhancement" && i.primaryGroupId === "awe").length,
+    blacksmithing: items.filter((i) => i.entityType === "enhancement" && i.primaryGroupId === "blacksmithing").length,
+    slots: Object.fromEntries(["Weapon", "Helm", "Cape"].map(slot => [slot, items.filter(i => i.entityType === "enhancement" && i.enhancementIdentity?.slot === slot).length])),
+  },
   sourceA: a.length,
   sourceB: b.length,
   overlap: a.filter((i) => b.some((x) => x.id === i.id)).length,
-  withoutABProvenance: items.filter((i) => !i.provenance.length).length,
+  withoutABProvenance: items.filter((i) => i.entityType !== "enhancement" && !i.provenance.length).length,
   sourcePages: extracts.pages.length,
   sourceFailures: access.failures.length,
-  verifiedSnapshot: items.filter((i) => i.verificationStatus === "verified")
+  verifiedSnapshot: items.filter((i) => i.entityType !== "enhancement" && i.verificationStatus === "verified")
     .length,
-  pendingReview: items.filter((i) => i.verificationStatus !== "verified")
+  pendingReview: items.filter((i) => i.entityType !== "enhancement" && i.verificationStatus !== "verified")
     .length,
-  withImage: items.filter((i) => i.image).length,
-  missingImage: items.filter((i) => !i.image).length,
-  unknownRegion: items.filter((i) => !i.regions.length).length,
+  withImage: items.filter((i) => i.entityType !== "enhancement" && i.image).length,
+  missingImage: items.filter((i) => i.entityType !== "enhancement" && !i.image).length,
+  unknownRegion: items.filter((i) => i.entityType !== "enhancement" && !i.regions.length).length,
   unknownRouteRegion: items.filter(
     (i) =>
+      i.entityType !== "enhancement" && (
       !i.acquisitionRoutes.length ||
-      i.acquisitionRoutes.some((r) => !r.regionId),
+      i.acquisitionRoutes.some((r) => !r.regionId)),
   ).length,
   byCategory: Object.fromEntries(
-    Object.values(category).map((c) => [
+    [...Object.values(category), "Enhancements"].map((c) => [
       c,
       items.filter((i) => i.category === c).length,
     ]),

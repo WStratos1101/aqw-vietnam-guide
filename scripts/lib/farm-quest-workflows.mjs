@@ -17,7 +17,7 @@ export function buildReviewedFarmWorkflows(items, materialSources, cachedPages =
   const guideEvidence = fs.readFileSync(`${root}/FARM_CATALOG_SOURCE_EVIDENCE.jsonl`, "utf8").trim().split(/\r?\n/).map(JSON.parse);
   const pages = new Map(cachedPages.map(page => [page.url, page]));
   for(const source of review.sources)if(hash(fs.readFileSync(source.sourceFile))!==source.sourceHash)throw Error("Changed workflow evidence: "+source.url);
-  for (const page of loadVerifiedFarmPages(review.sources.filter(source=>pages.get(source.url)?.sourceHash!==source.sourceHash))) pages.set(page.url,page);
+  for (const page of loadVerifiedFarmPages(review.sources.filter(source=>source.scope!=="reviewed-routes"&&pages.get(source.url)?.sourceHash!==source.sourceHash))) pages.set(page.url,page);
   const evidence = page => ({ source: "wiki", url: page.url, sourceFile: page.sourceFile,
     sourceHash: page.sourceHash, verifiedAt: review.verifiedAt });
   const getPage = url => {

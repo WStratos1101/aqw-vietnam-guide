@@ -562,5 +562,250 @@
         5468
       ]
     }
+  },
+  "breath-of-life": {
+    "name": "Breath of Life",
+    "method": "Shop",
+    "tasks": [
+      {
+        "id": "asiiur-breath",
+        "title": "Breath of Life",
+        "source": "https://aqwwiki.wikidot.com/as-iiur-s-potions",
+        "map": "/join airstorm",
+        "rows": [],
+        "shop": "As’iiur’s Potions",
+        "purchase": {
+          "amount": 1000,
+          "currency": "Gold"
+        }
+      },
+      {
+        "id": "phelan-breath",
+        "title": "Breath of Life",
+        "source": "https://aqwwiki.wikidot.com/phelan-s-brews",
+        "map": "/join dragonhame",
+        "rows": [],
+        "shop": "Phelan’s Brews",
+        "purchase": {
+          "amount": 1000,
+          "currency": "Gold"
+        }
+      }
+    ]
+  },
+  "fire-guardian-dragon-soul": {
+    "name": "Fire Guardian Dragon Soul",
+    "method": "Drop",
+    "tasks": [
+      {
+        "id": "fire-guardian-queenspire",
+        "title": "Fire Guardian Dragon Soul",
+        "source": "https://aqwwiki.wikidot.com/fire-guardian-dragon-soul",
+        "map": "/join queenspire",
+        "rows": [
+          {
+            "name": "Fire Guardian Dragon Soul",
+            "quantity": null,
+            "monster": "Fire Guardian Dragon (Level 30)",
+            "map": "/join queenspire"
+          }
+        ],
+        "dropSource": "Fire Guardian Dragon (Level 30)",
+        "preconditions": [
+          "Nhận quest ArchFiend Dragon Egg để farm cho đường này."
+        ]
+      },
+      {
+        "id": "fire-guardian-shadowstrike",
+        "title": "Fire Guardian Dragon Soul",
+        "source": "https://aqwwiki.wikidot.com/fire-guardian-dragon-soul",
+        "map": "/join shadowstrike",
+        "rows": [
+          {
+            "name": "Fire Guardian Dragon Soul",
+            "quantity": null,
+            "monster": "Fire Guardian Dragon (Level 30)",
+            "map": "/join shadowstrike"
+          }
+        ],
+        "dropSource": "Fire Guardian Dragon (Level 30)",
+        "preconditions": [
+          "Nhận quest ArchFiend Dragon Egg để farm cho đường này."
+        ]
+      }
+    ]
+  },
+  "fiendish-brimstone": {
+    "name": "Fiendish Brimstone",
+    "method": "Drop",
+    "tasks": [
+      {
+        "id": "underlair-brimstone",
+        "title": "Fiendish Brimstone",
+        "source": "https://aqwwiki.wikidot.com/fiendish-brimstone",
+        "map": "/join underlair",
+        "rows": [
+          {
+            "name": "Fiendish Brimstone",
+            "quantity": null,
+            "monster": "ArchFiend DragonLord",
+            "map": "/join underlair"
+          }
+        ],
+        "dropSource": "ArchFiend DragonLord",
+        "preconditions": [
+          "Đang nhận quest ArchFiend Dragon Egg."
+        ]
+      }
+    ]
+  },
+  "archfiend-dragon-egg": {
+    "name": "ArchFiend Dragon Egg",
+    "method": "Shop",
+    "tasks": [
+      {
+        "id": "egg-ariapet",
+        "title": "ArchFiend Dragon Egg",
+        "source": "https://aqwwiki.wikidot.com/aria-s-pet-shop",
+        "map": "/join ariapet",
+        "rows": [],
+        "shop": "Aria’s Pet Shop",
+        "purchase": {
+          "amount": 1000000,
+          "currency": "Gold"
+        },
+        "shopAccess": "Cần Membership để mua trứng Legend."
+      },
+      {
+        "id": "egg-8bitbattleon",
+        "title": "ArchFiend Dragon Egg",
+        "source": "https://aqwwiki.wikidot.com/aria-s-pet-shop",
+        "map": "/join 8bitbattleon",
+        "rows": [],
+        "shop": "Aria’s Pet Shop",
+        "purchase": {
+          "amount": 1000000,
+          "currency": "Gold"
+        },
+        "shopAccess": "Cần Membership để mua trứng Legend."
+      },
+      {
+        "id": "egg-nostalgiaquest",
+        "title": "ArchFiend Dragon Egg",
+        "source": "https://aqwwiki.wikidot.com/aria-s-pet-shop",
+        "map": "/join nostalgiaquest",
+        "rows": [],
+        "shop": "Aria’s Pet Shop",
+        "purchase": {
+          "amount": 1000000,
+          "currency": "Gold"
+        },
+        "shopAccess": "Cần Membership để mua trứng Legend."
+      }
+    ]
+  },
+  "valiance": {
+    "name": "Valiance",
+    "method": "Shop",
+    "tasks": [
+      {
+        "id": "buy-and-hold-valiance",
+        "title": "Valiance",
+        "source": "https://aqwwiki.wikidot.com/forge-weapon-enhancements",
+        "map": "/join forge",
+        "rows": [],
+        "shop": "Forge Weapon Enhancements",
+        "purchase": {
+          "amount": 150000,
+          "currency": "Gold"
+        },
+        "npc": "Cysero’s Forge",
+        "shopAccess": "Hoàn thành Hero’s Valiance. Chọn Buy and Hold để đưa cuộn vào túi."
+      }
+    ]
+  },
+  "elysium": {
+    "name": "Elysium",
+    "method": "Shop",
+    "tasks": [
+      {
+        "id": "buy-and-hold-elysium",
+        "title": "Elysium",
+        "source": "https://aqwwiki.wikidot.com/forge-weapon-enhancements",
+        "map": "/join forge",
+        "rows": [],
+        "shop": "Forge Weapon Enhancements",
+        "purchase": {
+          "amount": 150000,
+          "currency": "Gold"
+        },
+        "npc": "Cysero’s Forge",
+        "shopAccess": "Hoàn thành Elysium. Chọn Buy and Hold để đưa cuộn vào túi."
+      }
+    ]
+  },
+  "unbound-thread": {
+    "name": "Unbound Thread",
+    "method": "Quest",
+    "tasks": [
+      {
+        "id": "fallen-branches",
+        "title": "Unbound Thread",
+        "source": "https://aqwwiki.wikidot.com/drakath-s-quests#DeadFarm",
+        "map": "/join deadlines",
+        "rows": [
+          {
+            "name": "Armor Scrap",
+            "quantity": 8,
+            "monster": "Shadowfall Warrior hoặc Swordhaven Knight",
+            "map": "/join deadlines"
+          },
+          {
+            "name": "Captured Mana",
+            "quantity": 8,
+            "monster": "Frenzied Mana",
+            "map": "/join deadlines"
+          },
+          {
+            "name": "Eternal Dragon Scale",
+            "quantity": 1,
+            "monster": "Eternal Dragon",
+            "map": "/join deadlines"
+          }
+        ],
+        "quest": "Fallen Branches",
+        "npc": "Drakath",
+        "preconditions": [
+          "Hoàn thành Nigh Invincible."
+        ],
+        "fixedRewards": [
+          {
+            "name": "Unbound Thread",
+            "quantity": 1
+          }
+        ]
+      }
+    ]
+  },
+  "elemental-binding": {
+    "name": "Elemental Binding",
+    "method": "Drop",
+    "tasks": [
+      {
+        "id": "prismata-binding",
+        "title": "Elemental Binding",
+        "source": "https://aqwwiki.wikidot.com/elemental-binding",
+        "map": "/join archmage",
+        "rows": [
+          {
+            "name": "Elemental Binding",
+            "quantity": null,
+            "monster": "Prismata",
+            "map": "/join archmage"
+          }
+        ],
+        "dropSource": "Prismata"
+      }
+    ]
   }
 }

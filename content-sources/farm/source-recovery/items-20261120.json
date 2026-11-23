@@ -7,77 +7,1406 @@
       "id": "nightmare-carnax-s-guardians",
       "wikiUrl": "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
       "data": {
-        "category": "Capes / Back Items", "subtype": null, "level": null, "membership": "non-member", "rarity": "Benevolent Rarity", "availability": "unknown",
-        "effects": ["35% damage to all monsters", "25% Class Points", "25% EXP", "25% Gold", "25% Reputation"],
-        "lastChecked": "2026-11-20", "verificationStatus": "needs-review",
-        "reviewReason": "Wiki identity, recipe, rarity and boost fields were reconciled. Exact artwork was not downloaded/visually verified; nested ingredient sources and current in-game access remain unverified.",
-        "unknownFields": ["verified-local-image", "current-in-game-availability", "nested-material-sources", "shop-npc-and-map-command"],
-        "fieldEvidence": {"name":"https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians","category":"https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians","rarity":"https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians","membership":"https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians","effects":"https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians","materials":"https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians"},
-        "recoveryImage": {"status":"blocked-download","wikiPage":"https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians","directUrl":null,"localPath":null,"reason":"Wiki search/page text did not expose a resolvable direct artwork URL; direct host connection from this environment failed."}
+        "category": "Capes / Back Items",
+        "subtype": null,
+        "level": null,
+        "membership": "non-member",
+        "rarity": "Benevolent Rarity",
+        "availability": "unknown",
+        "effects": [
+          "35% damage to all monsters",
+          "25% Class Points",
+          "25% EXP",
+          "25% Gold",
+          "25% Reputation"
+        ],
+        "lastChecked": "2026-11-21",
+        "verificationStatus": "needs-review",
+        "reviewReason": "Exact item identity, recipe, boost facts and image are sourced from the AQW Wiki; local normal artwork is visually matched and hash-registered. Nested ingredient sources and current in-game access remain unresolved.",
+        "unknownFields": [
+          "current-in-game-availability",
+          "nested-material-sources"
+        ],
+        "fieldEvidence": {
+          "name": "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
+          "category": "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
+          "rarity": "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
+          "membership": "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
+          "effects": "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
+          "materials": "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
+          "descriptionVi": "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
+          "image": "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
+          "boosts": "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
+          "acquisition": "https://aqwwiki.wikidot.com/nightmare-carnax-merge"
+        },
+        "recoveryImage": {
+          "status": "verified",
+          "wikiPage": "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
+          "directUrl": "https://i.imgur.com/Gbk6nhG.png",
+          "localPath": "/images/aqw/equipment/farm-nightmare-carnax-guardians.png",
+          "visualMatch": "Exact normal item artwork linked from the canonical AQW Wiki page; bytes decoded and visually inspected 2026-11-21.",
+          "credit": "GuardMice"
+        },
+        "descriptionVi": "Carnax, quái thú gần như bất tử, xuất hiện trong vương quốc của Nightmare Queen với sức mạnh thống trị muôn loài và hình dạng còn quái dị hơn.",
+        "boostReviewStatus": "verified",
+        "boosts": [
+          {
+            "kind": "damageToAll",
+            "percent": 35,
+            "targets": [
+              "All Monsters"
+            ],
+            "source": "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
+            "sourceHash": "1517654bd0721c6dc82e6662c8f5a9a076ce89cf0d6fd3aaf4dd2a764dde40de",
+            "scope": "equipped"
+          },
+          {
+            "kind": "classPoints",
+            "percent": 25,
+            "targets": [
+              "Class Points"
+            ],
+            "source": "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
+            "sourceHash": "1517654bd0721c6dc82e6662c8f5a9a076ce89cf0d6fd3aaf4dd2a764dde40de",
+            "scope": "equipped"
+          },
+          {
+            "kind": "experience",
+            "percent": 25,
+            "targets": [
+              "EXP"
+            ],
+            "source": "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
+            "sourceHash": "1517654bd0721c6dc82e6662c8f5a9a076ce89cf0d6fd3aaf4dd2a764dde40de",
+            "scope": "equipped"
+          },
+          {
+            "kind": "gold",
+            "percent": 25,
+            "targets": [
+              "Gold"
+            ],
+            "source": "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
+            "sourceHash": "1517654bd0721c6dc82e6662c8f5a9a076ce89cf0d6fd3aaf4dd2a764dde40de",
+            "scope": "equipped"
+          },
+          {
+            "kind": "reputation",
+            "percent": 25,
+            "targets": [
+              "Reputation"
+            ],
+            "source": "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
+            "sourceHash": "1517654bd0721c6dc82e6662c8f5a9a076ce89cf0d6fd3aaf4dd2a764dde40de",
+            "scope": "equipped"
+          }
+        ]
       },
-      "route": {"id":"guide-coverage-source","method":"Merge","location":"Nightmare Carnax Merge · Dark Carnax","mapCommand":null,"questReward":null,"steps":["Collect the six listed merge ingredients.","Open Nightmare Carnax Merge at Dark Carnax and merge the item."],"materialTree":{"kind":"allOf","requirements":[["Synthetic Viscera",350],["Dragon Guardians of Carnax",1],["Perfect Orochi Scales",888],["Energized Aura",1],["Abyssal Contract",1],["Purified Undead Dragon Essence",1]]},"source":"https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians"}
+      "route": {
+        "id": "guide-coverage-source",
+        "method": "Merge",
+        "location": "Nightmare Carnax Merge · Dark Carnax",
+        "mapCommand": "/join darkcarnax",
+        "questReward": null,
+        "steps": [
+          "Go to /join darkcarnax and open Nightmare Carnax Merge from Nightmare Queen.",
+          "At Nightmare Queen in /join darkcarnax, exchange all six listed ingredients for Nightmare Carnax's Guardians.",
+          "The Last Stand at Nightmare Queen awards Synthetic Viscera ×1 after its Nightmare Mote ×18 requirement; Wiki does not establish repeatability in the reviewed listing. Nested ingredient chains and current availability remain unresolved."
+        ],
+        "materialTree": {
+          "kind": "allOf",
+          "requirements": [
+            [
+              "Synthetic Viscera",
+              350
+            ],
+            [
+              "Dragon Guardians of Carnax",
+              1
+            ],
+            [
+              "Perfect Orochi Scales",
+              888
+            ],
+            [
+              "Energized Aura",
+              1
+            ],
+            [
+              "Abyssal Contract",
+              1
+            ],
+            [
+              "Purified Undead Dragon Essence",
+              1
+            ]
+          ]
+        },
+        "source": "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
+        "npc": "Nightmare Queen",
+        "sources": [
+          {
+            "url": "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
+            "label": "AQW Wiki item page",
+            "sourceType": "wiki"
+          },
+          {
+            "url": "https://aqwwiki.wikidot.com/nightmare-carnax-merge",
+            "label": "Nightmare Carnax Merge",
+            "sourceType": "wiki"
+          },
+          {
+            "url": "https://aqwwiki.wikidot.com/dark-carnax",
+            "label": "Dark Carnax map",
+            "sourceType": "wiki"
+          }
+        ]
+      }
     },
     {
       "id": "hollowborn-reaper-s-scythe",
       "wikiUrl": "https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe",
       "data": {
-        "category":"Weapons","subtype":"Polearm","level":100,"membership":"non-member","rarity":"Awesome Rarity","availability":"unknown","effects":["40% damage to all monsters"],
-        "lastChecked":"2026-11-20","verificationStatus":"needs-review","reviewReason":"Wiki confirms level 100, Awesome Rarity, Rank 9 Hollowborn, five merge inputs and 40% all-monster boost. Ingredient acquisition chains and exact artwork download remain outstanding.",
-        "unknownFields":["verified-local-image","current-in-game-availability","nested-material-sources","shop-map-command"],
-        "fieldEvidence":{"name":"https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe","category":"https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe","level":"https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe","rarity":"https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe","membership":"https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe","effects":"https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe","materials":"https://aqwwiki.wikidot.com/shadowrealm-merge"},
-        "recoveryImage":{"status":"blocked-download","wikiPage":"https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe","candidateFilename":"t4w4UMV.png","directUrl":null,"localPath":null,"reason":"Wiki identifies the image filename, but direct image bytes could not be fetched/decoded from this environment."}
+        "category": "Weapons",
+        "subtype": "Polearm",
+        "level": 100,
+        "membership": "non-member",
+        "rarity": "Awesome Rarity",
+        "availability": "unknown",
+        "effects": [
+          "40% damage to all monsters"
+        ],
+        "lastChecked": "2026-11-21",
+        "verificationStatus": "needs-review",
+        "reviewReason": "AQW Wiki confirms the level 100 item, Rank 9 gate, five merge ingredients and 40% all-monster boost; the linked artwork is now local and verified. Nested material sources and current availability remain unresolved.",
+        "unknownFields": [
+          "current-in-game-availability",
+          "nested-material-sources"
+        ],
+        "fieldEvidence": {
+          "name": "https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe",
+          "category": "https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe",
+          "level": "https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe",
+          "rarity": "https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe",
+          "membership": "https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe",
+          "effects": "https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe",
+          "materials": "https://aqwwiki.wikidot.com/shadowrealm-merge",
+          "descriptionVi": "https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe",
+          "image": "https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe",
+          "boosts": "https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe",
+          "acquisition": "https://aqwwiki.wikidot.com/shadowrealm-merge"
+        },
+        "recoveryImage": {
+          "status": "verified",
+          "wikiPage": "https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe",
+          "directUrl": "https://i.imgur.com/t4w4UMV.png",
+          "localPath": "/images/aqw/equipment/farm-hollowborn-reaper-s-scythe.png",
+          "visualMatch": "Exact normal item artwork linked from the canonical AQW Wiki page; bytes decoded and visually inspected 2026-11-21.",
+          "credit": "Apus"
+        },
+        "descriptionVi": "Lưỡi hái của Fiend Reaper, chiến binh Hollowborn được huấn luyện để săn lùng các sinh vật địa ngục.",
+        "boostReviewStatus": "verified",
+        "boosts": [
+          {
+            "kind": "damageToAll",
+            "percent": 40,
+            "targets": [
+              "All Monsters"
+            ],
+            "source": "https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe",
+            "sourceHash": "5ca332d5e7d0b5655320c1b2142341b9ae3107b8a50c53cc1f2a567e02d2d30f",
+            "scope": "equipped"
+          }
+        ]
       },
-      "route":{"id":"guide-coverage-source","method":"Merge","location":"Shadowrealm Merge · Shadow Realm","mapCommand":null,"questReward":null,"prerequisites":[{"value":"Hollowborn Reputation Rank 9","source":"https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe"}],"steps":["Reach Hollowborn Rank 9.","Obtain the five required items, then merge at Shadowrealm Merge in Shadow Realm."],"materialTree":{"kind":"allOf","requirements":[["Hollowborn Reaper's Minion",1],["Death's Scythe (2)",1],["Hollowborn Reaper's Daggers",1],["Hollowborn Reaper's Kamas",1],["Hollowborn Reaper's Kama",1]]},"source":"https://aqwwiki.wikidot.com/shadowrealm-merge"}
+      "route": {
+        "id": "guide-coverage-source",
+        "method": "Merge",
+        "location": "Shadowrealm Merge · Shadow Realm",
+        "npc": "Kasebel / Lae",
+        "mapCommand": "/join shadowrealm",
+        "questReward": null,
+        "prerequisites": [
+          {
+            "value": "Hollowborn Reputation Rank 9",
+            "source": "https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe"
+          }
+        ],
+        "steps": [
+          "Reach Hollowborn Reputation Rank 9.",
+          "Free Players must complete Skully's one-time Key to the ShadowLord quest (Source of Luminance ×50) to use the Shadow Realm portal; Legends may enter directly to the boss per the map page.",
+          "At Kasebel / Lae in /join shadowrealm, exchange all five listed ingredients. The exact nested recipes for the four Hollowborn merge pieces and current availability remain unresolved."
+        ],
+        "materialTree": {
+          "kind": "allOf",
+          "requirements": [
+            [
+              "Hollowborn Reaper's Minion",
+              1
+            ],
+            [
+              "Death's Scythe (2)",
+              1
+            ],
+            [
+              "Hollowborn Reaper's Daggers",
+              1
+            ],
+            [
+              "Hollowborn Reaper's Kamas",
+              1
+            ],
+            [
+              "Hollowborn Reaper's Kama",
+              1
+            ]
+          ]
+        },
+        "source": "https://aqwwiki.wikidot.com/shadowrealm-merge",
+        "sources": [
+          {
+            "url": "https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe",
+            "label": "AQW Wiki item page",
+            "sourceType": "wiki"
+          },
+          {
+            "url": "https://aqwwiki.wikidot.com/shadowrealm-merge",
+            "label": "Shadowrealm Merge",
+            "sourceType": "wiki"
+          },
+          {
+            "url": "https://aqwwiki.wikidot.com/shadow-realm",
+            "label": "Shadow Realm map",
+            "sourceType": "wiki"
+          }
+        ]
+      }
     },
     {
-      "id":"void-avenger-scythe","wikiUrl":"https://aqwwiki.wikidot.com/void-avenger-scythe",
-      "data":{"category":"Weapons","subtype":"Staff","level":null,"membership":"non-member","rarity":"Hidden Secret Rarity","availability":"unknown","effects":["40% damage to all monsters"],"lastChecked":"2026-11-20","verificationStatus":"needs-review","reviewReason":"Wiki confirms reward identity, rarity, boost and Skew quest prerequisites/turn-ins. Full ingredient acquisition chain and local artwork remain unverified.","unknownFields":["verified-local-image","current-in-game-availability","all-nested-quest-material-sources"],"fieldEvidence":{"name":"https://aqwwiki.wikidot.com/void-avenger-scythe","category":"https://aqwwiki.wikidot.com/void-avenger-scythe","rarity":"https://aqwwiki.wikidot.com/void-avenger-scythe","membership":"https://aqwwiki.wikidot.com/void-avenger-scythe","effects":"https://aqwwiki.wikidot.com/void-avenger-scythe","acquisition":"https://aqwwiki.wikidot.com/skew-s-quests"},"recoveryImage":{"status":"blocked-download","wikiPage":"https://aqwwiki.wikidot.com/void-avenger-scythe","candidateFilename":"cLxJY4u.png","directUrl":null,"localPath":null,"reason":"Wiki exposes candidate filename only; direct asset connection/download failed."}},
-      "route":{"id":"guide-coverage-source","method":"Quest","location":"Tercessuinotlim · Skew","npc":"Skew","mapCommand":"/join tercessuinotlim","questReward":"Eternal Rest","prerequisites":[{"value":"Level 90","source":"https://aqwwiki.wikidot.com/skew-s-quests"},{"value":"Rank 10 Evil","source":"https://aqwwiki.wikidot.com/skew-s-quests"}],"steps":["Meet Skew in /join tercessuinotlim.","Complete Eternal Rest (Rank 10 Evil and Level 90 required).","Turn in the listed items; the quest rewards Void Avenger Scythe."],"directMaterials":[["Batwing Scythe",1],["Dark Crystal Shard",200],["Death Scythe of Nulgath",1],["Ungodly Reavers of Nulgath",1],["Scythe of Sisyphean",1],["Heart of the Void",1],["The Scythe of Eternal Rest",1],["Nulgath's Approval",1000],["Dracolich Destroyer Scythe",1],["Void Aura",150],["Letter from Asuka and Tendou",1]],"source":"https://aqwwiki.wikidot.com/skew-s-quests"}
+      "id": "void-avenger-scythe",
+      "wikiUrl": "https://aqwwiki.wikidot.com/void-avenger-scythe",
+      "data": {
+        "category": "Weapons",
+        "subtype": "Staff",
+        "level": null,
+        "membership": "non-member",
+        "rarity": "Hidden Secret Rarity",
+        "availability": "unknown",
+        "effects": [
+          "40% damage to all monsters"
+        ],
+        "lastChecked": "2026-11-21",
+        "verificationStatus": "needs-review",
+        "reviewReason": "AQW Wiki confirms the reward identity, rarity, boost, Skew quest requirements and 11 turn-ins; the linked artwork is now local and verified. Full ingredient acquisition chains and current availability remain unresolved.",
+        "unknownFields": [
+          "current-in-game-availability",
+          "all-nested-quest-material-sources"
+        ],
+        "fieldEvidence": {
+          "name": "https://aqwwiki.wikidot.com/void-avenger-scythe",
+          "category": "https://aqwwiki.wikidot.com/void-avenger-scythe",
+          "rarity": "https://aqwwiki.wikidot.com/void-avenger-scythe",
+          "membership": "https://aqwwiki.wikidot.com/void-avenger-scythe",
+          "effects": "https://aqwwiki.wikidot.com/void-avenger-scythe",
+          "acquisition": "https://aqwwiki.wikidot.com/skew-s-quests",
+          "descriptionVi": "https://aqwwiki.wikidot.com/void-avenger-scythe",
+          "image": "https://aqwwiki.wikidot.com/void-avenger-scythe",
+          "boosts": "https://aqwwiki.wikidot.com/void-avenger-scythe"
+        },
+        "recoveryImage": {
+          "status": "verified",
+          "wikiPage": "https://aqwwiki.wikidot.com/void-avenger-scythe",
+          "directUrl": "https://i.imgur.com/cLxJY4u.png",
+          "localPath": "/images/aqw/equipment/farm-void-avenger-scythe.png",
+          "visualMatch": "Exact normal item artwork linked from the canonical AQW Wiki page; bytes decoded and visually inspected 2026-11-21.",
+          "credit": "Tendou no Mazo"
+        },
+        "descriptionVi": "Lưỡi hái của Bloodfiend được thấm Void Aura và từng được dùng trong cuộc chiến Underworld chống lại Legion.",
+        "boostReviewStatus": "verified",
+        "boosts": [
+          {
+            "kind": "damageToAll",
+            "percent": 40,
+            "targets": [
+              "All Monsters"
+            ],
+            "source": "https://aqwwiki.wikidot.com/void-avenger-scythe",
+            "sourceHash": "a45a541280806a5e84c3ac5456ac705989e54f9f6fd2d0e096d7e66ce606a33e",
+            "scope": "equipped"
+          }
+        ]
+      },
+      "route": {
+        "id": "guide-coverage-source",
+        "method": "Quest",
+        "location": "Tercessuinotlim · Skew",
+        "npc": "Skew",
+        "mapCommand": "/join tercessuinotlim",
+        "questReward": "Eternal Rest",
+        "prerequisites": [
+          {
+            "value": "Complete Contract with the Abyss",
+            "source": "https://aqwwiki.wikidot.com/skew-s-quests"
+          },
+          {
+            "value": "Rank 10 Evil",
+            "source": "https://aqwwiki.wikidot.com/skew-s-quests"
+          },
+          {
+            "value": "Level 90",
+            "source": "https://aqwwiki.wikidot.com/skew-s-quests"
+          }
+        ],
+        "steps": [
+          "Complete Contract with the Abyss to unlock Skew’s quest access.",
+          "Meet Skew in /join tercessuinotlim; meet Rank 10 Evil and Level 90 requirements.",
+          "Complete one Eternal Rest turn-in with all 11 required items together; the quest rewards Void Avenger Scythe and Blood Gem of the Archfiend ×5. Wiki does not state repeatability."
+        ],
+        "directMaterials": [
+          [
+            "Batwing Scythe",
+            1
+          ],
+          [
+            "Dark Crystal Shard",
+            200
+          ],
+          [
+            "Death Scythe of Nulgath",
+            1
+          ],
+          [
+            "Ungodly Reavers of Nulgath",
+            1
+          ],
+          [
+            "Scythe of Sisyphean",
+            1
+          ],
+          [
+            "Heart of the Void",
+            1
+          ],
+          [
+            "The Scythe of Eternal Rest",
+            1
+          ],
+          [
+            "Nulgath's Approval",
+            1000
+          ],
+          [
+            "Dracolich Destroyer Scythe",
+            1
+          ],
+          [
+            "Void Aura",
+            150
+          ],
+          [
+            "Letter from Asuka and Tendou",
+            1
+          ]
+        ],
+        "source": "https://aqwwiki.wikidot.com/skew-s-quests",
+        "sources": [
+          {
+            "url": "https://aqwwiki.wikidot.com/void-avenger-scythe",
+            "label": "AQW Wiki item page",
+            "sourceType": "wiki"
+          },
+          {
+            "url": "https://aqwwiki.wikidot.com/skew-s-quests",
+            "label": "Skew’s Quests",
+            "sourceType": "wiki"
+          },
+          {
+            "url": "https://aqwwiki.wikidot.com/skew-npc",
+            "label": "Skew NPC",
+            "sourceType": "wiki"
+          }
+        ]
+      }
     },
     {
-      "id":"taro-s-prismatic-manslayer","wikiUrl":"https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer",
-      "data":{"category":"Weapons","subtype":"Sword","level":null,"membership":"member","rarity":"Legendary Rarity","availability":"unknown","effects":["30% damage to all monsters"],"lastChecked":"2026-11-20","verificationStatus":"needs-review","reviewReason":"Wiki confirms the specific quest reward, boost and item identity. The quest has level/faction/owned-item requirements and five turn-ins; exact direct art download and nested material farm routes remain outstanding.","unknownFields":["verified-local-image","current-in-game-availability","nested-material-sources"],"fieldEvidence":{"name":"https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer","category":"https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer","rarity":"https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer","effects":"https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer","acquisition":"https://aqwwiki.wikidot.com/taro-s-quests"},"recoveryImage":{"status":"blocked-download","wikiPage":"https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer","candidateFilenames":["nziL7EC.png","MT9Opia.png"],"directUrl":null,"localPath":null,"reason":"Wiki exposes Normal/Animated candidate filenames; exact image bytes were not obtained for visual matching."}},
-      "route":{"id":"guide-coverage-source","method":"Quest","location":"Tercessuinotlim · Taro","npc":"Taro","mapCommand":"/join tercessuinotlim","questReward":"A Test of Temptation","prerequisites":[{"value":"Level 80","source":"https://aqwwiki.wikidot.com/taro-s-quests"},{"value":"Rank 10 Good","source":"https://aqwwiki.wikidot.com/taro-s-quests"},{"value":"Taro's Manslayer in inventory","source":"https://aqwwiki.wikidot.com/taro-s-quests"}],"steps":["Meet Taro in /join tercessuinotlim.","Meet Level 80, Rank 10 Good and own Taro's Manslayer.","Complete A Test of Temptation and choose Taro's Prismatic Manslayer from the reward choices."],"directMaterials":[["Tainted Gem",200],["Dark Crystal Shard",125],["Diamond of Nulgath",300],["Gem of Nulgath",75],["Blood Gem of the Archfiend",35]],"source":"https://aqwwiki.wikidot.com/taro-s-quests"}
+      "id": "taro-s-prismatic-manslayer",
+      "wikiUrl": "https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer",
+      "data": {
+        "category": "Weapons",
+        "subtype": "Sword",
+        "level": null,
+        "membership": "non-member",
+        "rarity": "Legendary Rarity",
+        "availability": "unknown",
+        "effects": [
+          "30% damage to all monsters"
+        ],
+        "lastChecked": "2026-11-21",
+        "verificationStatus": "needs-review",
+        "reviewReason": "The exact item page's freeplayer tag supports non-member item eligibility; the separate A Test of Temptation quest is Legend-only. Its Level 80 gate is a quest requirement, not a sourced base item level. Current availability and nested material sources remain unresolved.",
+        "unknownFields": [
+          "current-in-game-availability",
+          "nested-material-sources",
+          "base-item-level-not-listed"
+        ],
+        "fieldEvidence": {
+          "name": "https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer",
+          "category": "https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer",
+          "membership": "https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer",
+          "rarity": "https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer",
+          "effects": "https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer",
+          "acquisition": "https://aqwwiki.wikidot.com/taro-s-quests",
+          "descriptionVi": "https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer",
+          "image": "https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer",
+          "boosts": "https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer"
+        },
+        "recoveryImage": {
+          "status": "verified",
+          "wikiPage": "https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer",
+          "directUrl": "https://i.imgur.com/nziL7EC.png",
+          "localPath": "/images/aqw/equipment/farm-taro-prismatic-manslayer.png",
+          "visualMatch": "Exact normal item artwork linked from the canonical AQW Wiki page; bytes decoded and visually inspected 2026-11-21.",
+          "credit": "Menace"
+        },
+        "descriptionVi": "Thanh kiếm mang tinh thần, kinh nghiệm và kỷ luật của Taro, người đã trải qua hơn một nghìn trận chiến.",
+        "boostReviewStatus": "verified",
+        "boosts": [
+          {
+            "kind": "damageToAll",
+            "percent": 30,
+            "targets": [
+              "All Monsters"
+            ],
+            "source": "https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer",
+            "sourceHash": "5e6ee246125daa861d2522dfe901291a88d07bb4598160c9e9bc92bcf3f98bac",
+            "scope": "equipped"
+          }
+        ]
+      },
+      "route": {
+        "id": "guide-coverage-source",
+        "method": "Quest",
+        "location": "Tercessuinotlim · Taro",
+        "npc": "Taro",
+        "mapCommand": "/join tercessuinotlim",
+        "questReward": "A Test of Temptation",
+        "prerequisites": [
+          {
+            "value": "Member-only quest: A Test of Temptation (item itself is freeplayer)",
+            "source": "https://aqwwiki.wikidot.com/taro-s-quests"
+          },
+          {
+            "value": "Level 80 (quest gate; not item base level)",
+            "source": "https://aqwwiki.wikidot.com/taro-s-quests"
+          },
+          {
+            "value": "Rank 10 Good",
+            "source": "https://aqwwiki.wikidot.com/taro-s-quests"
+          },
+          {
+            "value": "Taro's Manslayer in inventory",
+            "source": "https://aqwwiki.wikidot.com/taro-s-quests"
+          }
+        ],
+        "steps": [
+          "Meet Taro in /join tercessuinotlim.",
+          "This quest is Member-only. Meet its Level 80 and Rank 10 Good requirements and have Taro’s Manslayer in inventory; these are quest gates, not item membership/base-level metadata.",
+          "Complete A Test of Temptation. Choose Taro’s Prismatic Manslayer from the three listed rewards."
+        ],
+        "directMaterials": [
+          [
+            "Tainted Gem",
+            200
+          ],
+          [
+            "Dark Crystal Shard",
+            125
+          ],
+          [
+            "Diamond of Nulgath",
+            300
+          ],
+          [
+            "Gem of Nulgath",
+            75
+          ],
+          [
+            "Blood Gem of the Archfiend",
+            35
+          ]
+        ],
+        "source": "https://aqwwiki.wikidot.com/taro-s-quests",
+        "sources": [
+          {
+            "url": "https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer",
+            "label": "AQW Wiki item page",
+            "sourceType": "wiki"
+          },
+          {
+            "url": "https://aqwwiki.wikidot.com/taro-s-quests",
+            "label": "Taro’s Quests",
+            "sourceType": "wiki"
+          }
+        ]
+      }
     },
     {
-      "id":"ultimate-lich-king","wikiUrl":"https://aqwwiki.wikidot.com/ultimate-lich-king-permanent",
-      "data":{"name":"Ultimate Lich King (Permanent)","originalName":"Ultimate Lich King (Permanent)","category":"Armors","subtype":"Armor","level":30,"membership":"non-member","rarity":"Epic Rarity","availability":"available","effects":[],"lastChecked":"2026-11-20","verificationStatus":"needs-review","reviewReason":"Permanent variant and 10,000 Legion Token recipe confirmed. Availability refers to the permanent merge listing; exact NPC route/purchasability in a live account and local artwork are unverified.","unknownFields":["verified-local-image","live-in-game-access","exact-route-specific-npc"],"fieldEvidence":{"name":"https://aqwwiki.wikidot.com/ultimate-lich-king-permanent","category":"https://aqwwiki.wikidot.com/ultimate-lich-king-permanent","level":"https://aqwwiki.wikidot.com/ultimate-lich-king-permanent","rarity":"https://aqwwiki.wikidot.com/ultimate-lich-king-permanent","membership":"https://aqwwiki.wikidot.com/ultimate-lich-king-permanent","materials":"https://aqwwiki.wikidot.com/ultimate-lich-king-permanent","availability":"https://aqwwiki.wikidot.com/ultimate-lich-king-permanent"},"recoveryImage":{"status":"blocked-download","wikiPage":"https://aqwwiki.wikidot.com/ultimate-lich-king-permanent","candidateFilename":"5bRL1cx.png","directUrl":null,"localPath":null,"reason":"Wiki names the item image, but direct asset bytes could not be downloaded and decoded."}},
-      "route":{"id":"guide-coverage-source","method":"Merge","location":"Undead Legion Merge · Underworld","mapCommand":"/join underworld","npc":"Dage the Evil","questReward":null,"steps":["Meet Dage the Evil at the Undead Legion Merge in /join underworld.","Merge the permanent armor using 10,000 Legion Tokens. Do not confuse it with Ultimate Lich King (Temporary)."],"materialTree":{"kind":"allOf","requirements":[["Legion Token",10000]],"source":"https://aqwwiki.wikidot.com/ultimate-lich-king-permanent"},"source":"https://aqwwiki.wikidot.com/ultimate-lich-king-permanent"}
+      "id": "ultimate-lich-king",
+      "wikiUrl": "https://aqwwiki.wikidot.com/ultimate-lich-king-permanent",
+      "data": {
+        "name": "Ultimate Lich King (Permanent)",
+        "originalName": "Ultimate Lich King (Permanent)",
+        "category": "Armors",
+        "subtype": "Armor",
+        "level": 30,
+        "membership": "non-member",
+        "rarity": "Epic Rarity",
+        "availability": "unknown",
+        "effects": [],
+        "lastChecked": "2026-11-21",
+        "verificationStatus": "needs-review",
+        "reviewReason": "The Permanent variant, level, rarity, 10,000 Legion Token recipe and Dage the Evil at Underworld are sourced; the exact image is local and visually verified. The Wiki listing does not prove current live availability; boosts remain unverified.",
+        "unknownFields": [
+          "current-in-game-availability"
+        ],
+        "fieldEvidence": {
+          "name": "https://aqwwiki.wikidot.com/ultimate-lich-king-permanent",
+          "category": "https://aqwwiki.wikidot.com/ultimate-lich-king-permanent",
+          "level": "https://aqwwiki.wikidot.com/ultimate-lich-king-permanent",
+          "rarity": "https://aqwwiki.wikidot.com/ultimate-lich-king-permanent",
+          "membership": "https://aqwwiki.wikidot.com/ultimate-lich-king-permanent",
+          "materials": "https://aqwwiki.wikidot.com/ultimate-lich-king-permanent",
+          "availability": "https://aqwwiki.wikidot.com/ultimate-lich-king-permanent",
+          "descriptionVi": "https://aqwwiki.wikidot.com/ultimate-lich-king-permanent",
+          "image": "https://aqwwiki.wikidot.com/ultimate-lich-king-permanent",
+          "boosts": "https://aqwwiki.wikidot.com/ultimate-lich-king-permanent"
+        },
+        "recoveryImage": {
+          "status": "verified",
+          "wikiPage": "https://aqwwiki.wikidot.com/ultimate-lich-king-permanent",
+          "directUrl": "https://i.imgur.com/5bRL1cx.png",
+          "localPath": "/images/aqw/equipment/farm-ultimate-lich-king-permanent.png",
+          "visualMatch": "Exact normal item artwork linked from the canonical AQW Wiki page; bytes decoded and visually inspected 2026-11-21.",
+          "credit": "Didaak and masterfighter9000"
+        },
+        "descriptionVi": "Trở thành Lich King tối thượng đòi hỏi phải đi lên từ những bậc thấp nhất của Legion.",
+        "boostReviewStatus": "unverified",
+        "boosts": []
+      },
+      "route": {
+        "id": "guide-coverage-source",
+        "method": "Merge",
+        "location": "Undead Legion Merge · Underworld (also listed at other locations)",
+        "mapCommand": "/join underworld",
+        "npc": "Dage the Evil",
+        "questReward": null,
+        "steps": [
+          "Open Undead Legion Merge at one of the locations listed on the item page, including Underworld.",
+          "Merge the Permanent variant for 10,000 Legion Tokens; do not confuse it with Ultimate Lich King (Temporary).",
+          "The Underworld listing is Dage the Evil. The Wiki page does not establish current live availability or a boost; keep availability unknown and boost unverified."
+        ],
+        "materialTree": {
+          "kind": "allOf",
+          "requirements": [
+            [
+              "Legion Token",
+              10000
+            ]
+          ],
+          "source": "https://aqwwiki.wikidot.com/ultimate-lich-king-permanent"
+        },
+        "source": "https://aqwwiki.wikidot.com/ultimate-lich-king-permanent",
+        "sources": [
+          {
+            "url": "https://aqwwiki.wikidot.com/ultimate-lich-king-permanent",
+            "label": "AQW Wiki item page",
+            "sourceType": "wiki"
+          },
+          {
+            "url": "https://aqwwiki.wikidot.com/undead-legion-merge",
+            "label": "Undead Legion Merge",
+            "sourceType": "wiki"
+          }
+        ]
+      }
     },
     {
-      "id":"burning-blade-of-abezeth","wikiUrl":"https://aqwwiki.wikidot.com/burning-blade-of-abezeth",
-      "data":{"category":"Weapons","subtype":"Sword","level":80,"membership":"non-member","rarity":"Awesome Rarity","availability":"available","effects":["30% damage to all monsters"],"lastChecked":"2026-11-20","verificationStatus":"needs-review","reviewReason":"Wiki confirms two alternative recipes, level, rarity and boost. Ingredient farming paths, shop NPC/map commands and local normal/animated artwork remain unverified.","unknownFields":["verified-local-image","nested-ingredient-sources","exact-shop-access-map-command"],"fieldEvidence":{"name":"https://aqwwiki.wikidot.com/burning-blade-of-abezeth","category":"https://aqwwiki.wikidot.com/burning-blade-of-abezeth","level":"https://aqwwiki.wikidot.com/burning-blade-of-abezeth","rarity":"https://aqwwiki.wikidot.com/burning-blade-of-abezeth","effects":"https://aqwwiki.wikidot.com/burning-blade-of-abezeth","materials":"https://aqwwiki.wikidot.com/burning-blade-of-abezeth"},"recoveryImage":{"status":"blocked-download","wikiPage":"https://aqwwiki.wikidot.com/burning-blade-of-abezeth","candidateFilenames":["j8fNWKt.png","NcC420r.png"],"directUrl":null,"localPath":null,"reason":"Wiki exposes normal/animated file candidates; direct bytes unavailable for inspection and local copying."}},
-      "route":{"id":"guide-coverage-source","method":"Merge","location":"Celestial Champion · Celestial Arena","mapCommand":null,"npc":"Celestial Champion","questReward":null,"steps":["At Celestial Champion's merge, choose either recipe: Champion Sash x20 and Gold Voucher 500k x3, or Dual Burning Blades Of Abezeth x1."],"materialTree":{"kind":"anyOf","requiredChoices":1,"requirements":[{"kind":"allOf","requirements":[["Champion Sash",20],["Gold Voucher 500k",3]]},{"kind":"allOf","requirements":[["Dual Burning Blades Of Abezeth",1]]}]},"source":"https://aqwwiki.wikidot.com/burning-blade-of-abezeth"}
+      "id": "burning-blade-of-abezeth",
+      "wikiUrl": "https://aqwwiki.wikidot.com/burning-blade-of-abezeth",
+      "data": {
+        "category": "Weapons",
+        "subtype": "Sword",
+        "level": 80,
+        "membership": "non-member",
+        "rarity": "Awesome Rarity",
+        "availability": "unknown",
+        "effects": [
+          "30% damage to all monsters"
+        ],
+        "lastChecked": "2026-11-21",
+        "verificationStatus": "needs-review",
+        "reviewReason": "AQW Wiki confirms two alternative acquisition options (Champion Sash and vouchers OR Dual Burning Blades), level, rarity and boost; the linked normal artwork is now local and visually verified. Current availability and nested ingredient sources remain unresolved.",
+        "unknownFields": [
+          "nested-ingredient-sources",
+          "current-in-game-availability"
+        ],
+        "fieldEvidence": {
+          "name": "https://aqwwiki.wikidot.com/burning-blade-of-abezeth",
+          "category": "https://aqwwiki.wikidot.com/burning-blade-of-abezeth",
+          "level": "https://aqwwiki.wikidot.com/burning-blade-of-abezeth",
+          "rarity": "https://aqwwiki.wikidot.com/burning-blade-of-abezeth",
+          "effects": "https://aqwwiki.wikidot.com/burning-blade-of-abezeth",
+          "materials": "https://aqwwiki.wikidot.com/burning-blade-of-abezeth",
+          "descriptionVi": "https://aqwwiki.wikidot.com/burning-blade-of-abezeth",
+          "image": "https://aqwwiki.wikidot.com/burning-blade-of-abezeth",
+          "boosts": "https://aqwwiki.wikidot.com/burning-blade-of-abezeth",
+          "acquisition": "https://aqwwiki.wikidot.com/celestial-champion"
+        },
+        "recoveryImage": {
+          "status": "verified",
+          "wikiPage": "https://aqwwiki.wikidot.com/burning-blade-of-abezeth",
+          "directUrl": "https://i.imgur.com/j8fNWKt.png",
+          "localPath": "/images/aqw/equipment/farm-burning-blade-of-abezeth.png",
+          "visualMatch": "Exact normal item artwork linked from the canonical AQW Wiki page; bytes decoded and visually inspected 2026-11-21.",
+          "credit": "Nguy99, Nicres and rruurruu77"
+        },
+        "descriptionVi": "Thanh kiếm từng được Abezeth sử dụng, phát ra năng lượng khi chủ nhân tiến gần.",
+        "boostReviewStatus": "verified",
+        "boosts": [
+          {
+            "kind": "damageToAll",
+            "percent": 30,
+            "targets": [
+              "All Monsters"
+            ],
+            "source": "https://aqwwiki.wikidot.com/burning-blade-of-abezeth",
+            "sourceHash": "9d285a325cf3e3316e412e995e455efaf23a39cc015ab4be467d866344ebe3ff",
+            "scope": "equipped"
+          }
+        ]
+      },
+      "route": {
+        "id": "guide-coverage-source",
+        "method": "Merge",
+        "location": "Celestial Champion · Celestial Arena; alternate return via Yulgar’s Dual Wield Drop Off · Nostalgia Quest",
+        "mapCommand": "/join celestialarena",
+        "npc": "Ramiel",
+        "questReward": null,
+        "steps": [
+          "Celestial Champion option: complete THE FINAL FIGHT!, enter /join celestialarena and buy from Ramiel with Champion Sash ×20 plus Gold Voucher 500k ×3.",
+          "Alternative return option: in /join nostalgiaquest, use Yulgar’s Dual Wield Drop Off to exchange Dual Burning Blades Of Abezeth ×1 back to this single blade. Nostalgia Quest requires Golden 8th Birthday Candle in inventory.",
+          "These options are OR for obtaining the single blade; the Yulgar option is a reversion for players who already own the dual-wield item."
+        ],
+        "materialTree": {
+          "kind": "anyOf",
+          "requiredChoices": 1,
+          "requirements": [
+            {
+              "kind": "allOf",
+              "requirements": [
+                [
+                  "Champion Sash",
+                  20
+                ],
+                [
+                  "Gold Voucher 500k",
+                  3
+                ]
+              ]
+            },
+            {
+              "kind": "allOf",
+              "requirements": [
+                [
+                  "Dual Burning Blades Of Abezeth",
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        "source": "https://aqwwiki.wikidot.com/burning-blade-of-abezeth",
+        "sources": [
+          {
+            "url": "https://aqwwiki.wikidot.com/burning-blade-of-abezeth",
+            "label": "AQW Wiki item page",
+            "sourceType": "wiki"
+          },
+          {
+            "url": "https://aqwwiki.wikidot.com/celestial-champion",
+            "label": "Celestial Champion merge",
+            "sourceType": "wiki"
+          },
+          {
+            "url": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-drop-off",
+            "label": "Yulgar’s Dual Wield Drop Off",
+            "sourceType": "wiki"
+          },
+          {
+            "url": "https://aqwwiki.wikidot.com/nostalgia-quest",
+            "label": "Nostalgia Quest map and access gate",
+            "sourceType": "wiki"
+          },
+          {
+            "url": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+            "label": "Dual Burning Blades recipe",
+            "sourceType": "wiki"
+          }
+        ],
+        "alternativeLocations": [
+          {
+            "label": "Celestial Champion",
+            "mapCommand": "/join celestialarena",
+            "npc": "Ramiel",
+            "prerequisites": [
+              "Complete THE FINAL FIGHT!"
+            ],
+            "source": "https://aqwwiki.wikidot.com/celestial-champion"
+          },
+          {
+            "label": "Yulgar's Dual Wield Drop Off",
+            "mapCommand": "/join nostalgiaquest",
+            "npc": "Yulgar",
+            "prerequisites": [
+              "Own Dual Burning Blades Of Abezeth",
+              "Own Golden 8th Birthday Candle to access Nostalgia Quest"
+            ],
+            "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-drop-off"
+          }
+        ]
+      }
     },
     {
-      "id":"archfiend-baby-dragon","wikiUrl":"https://aqwwiki.wikidot.com/archfiend-baby-dragon-pet",
-      "data":{"name":"ArchFiend Baby Dragon Pet","originalName":"ArchFiend Baby Dragon Pet","category":"Pets","subtype":"Pet","level":null,"membership":"non-member","rarity":"Awesome Rarity","availability":"unknown","effects":[],"lastChecked":"2026-11-20","verificationStatus":"needs-review","reviewReason":"Wiki and Lae's quest page confirm the level 40 quest reward, required items and 0 AC price. Two time-limited Book of Lore shops are bonus package gates, not farm routes. Local item art and nested sources remain unverified.","unknownFields":["verified-local-image","current-in-game-access","nested-quest-material-sources"],"fieldEvidence":{"name":"https://aqwwiki.wikidot.com/archfiend-baby-dragon-pet","category":"https://aqwwiki.wikidot.com/archfiend-baby-dragon-pet","rarity":"https://aqwwiki.wikidot.com/archfiend-baby-dragon-pet","membership":"https://aqwwiki.wikidot.com/archfiend-baby-dragon-pet","acquisition":"https://aqwwiki.wikidot.com/lae-s-quests"},"recoveryImage":{"status":"blocked-download","wikiPage":"https://aqwwiki.wikidot.com/archfiend-baby-dragon-pet","directUrl":null,"localPath":null,"reason":"Wiki text did not provide a direct artwork URL and shell connection to Wiki image host failed."}},
-      "route":{"id":"guide-coverage-source","method":"Quest","location":"Tercessuinotlim · Lae","npc":"Lae","mapCommand":"/join tercessuinotlim","questReward":"ArchFiend Dragon Egg","prerequisites":[{"value":"Level 40","source":"https://aqwwiki.wikidot.com/lae-s-quests"}],"steps":["Meet Lae in /join tercessuinotlim at Level 40 or higher.","Complete ArchFiend Dragon Egg and receive ArchFiend Baby Dragon Pet."],"directMaterials":[["Breath of Life",1],["Fire Guardian Dragon Soul",1],["Fresh Soul",10],["Unidentified 36",1],["Fiendish Brimstone",1],["ArchFiend Dragon Egg",1]],"source":"https://aqwwiki.wikidot.com/lae-s-quests"}
+      "id": "archfiend-baby-dragon",
+      "wikiUrl": "https://aqwwiki.wikidot.com/archfiend-baby-dragon-pet",
+      "data": {
+        "name": "ArchFiend Baby Dragon Pet",
+        "originalName": "ArchFiend Baby Dragon Pet",
+        "category": "Pets",
+        "subtype": "Pet",
+        "level": null,
+        "membership": "non-member",
+        "rarity": "Awesome Rarity",
+        "availability": "unknown",
+        "effects": [],
+        "lastChecked": "2026-11-22",
+        "verificationStatus": "needs-review",
+        "descriptionVi": "Quả trứng rồng cuối cùng cũng nở… và một Archfiend Baby Dragon xuất hiện!",
+        "reviewReason": "Pet non-member. Đường quest cần trứng Legend và hai phần thưởng từ quest Level 50. Hai shop Book of Lore yêu cầu quyền truy cập từ gói nâng cấp. Chưa kiểm tra trực tiếp trong game.",
+        "unknownFields": [
+          "verified-local-image",
+          "current-in-game-access",
+          "nested-quest-material-sources"
+        ],
+        "fieldEvidence": {
+          "name": "https://aqwwiki.wikidot.com/archfiend-baby-dragon-pet",
+          "category": "https://aqwwiki.wikidot.com/archfiend-baby-dragon-pet",
+          "rarity": "https://aqwwiki.wikidot.com/archfiend-baby-dragon-pet",
+          "membership": "https://aqwwiki.wikidot.com/archfiend-baby-dragon-pet",
+          "acquisition": "https://aqwwiki.wikidot.com/lae-s-quests",
+          "descriptionVi": "https://aqwwiki.wikidot.com/archfiend-baby-dragon-pet"
+        },
+        "recoveryImage": {
+          "status": "verified",
+          "wikiPage": "https://aqwwiki.wikidot.com/archfiend-baby-dragon-pet",
+          "directUrl": "https://i.imgur.com/uSGq0rR.png",
+          "localPath": "/images/aqw/equipment/farm-archfiend-baby-dragon.png",
+          "sha256": "e946cd4fe1448653d640873db55bc21a397add8578fed80534a4289de8caf55d",
+          "credit": "Indisturb",
+          "policyUrl": "https://www.aq.com/lore/guides/assetusageguidelines"
+        }
+      },
+      "route": {
+        "id": "guide-coverage-source",
+        "method": "Quest",
+        "location": "Tercessuinotlim · Lae",
+        "npc": "Lae",
+        "mapCommand": "/join tercessuinotlim",
+        "questReward": "ArchFiend Dragon Egg",
+        "prerequisites": [
+          {
+            "value": "Level 40",
+            "source": "https://aqwwiki.wikidot.com/lae-s-quests"
+          },
+          {
+            "value": "ArchFiend Dragon Egg đầu vào yêu cầu Membership.",
+            "source": "https://aqwwiki.wikidot.com/archfiend-dragon-egg"
+          },
+          {
+            "value": "Let’s Make a Deal yêu cầu Level 50 và thưởng đồng thời Fresh Soul ×10 cùng Unidentified 36 ×1.",
+            "source": "https://aqwwiki.wikidot.com/lae-s-quests"
+          }
+        ],
+        "steps": [
+          "Gặp Lae tại /join tercessuinotlim. ArchFiend Dragon Egg yêu cầu Level 40.",
+          "Hoàn thành Let’s Make a Deal (Level 50) một lần để nhận cả Fresh Soul ×10 và Unidentified 36 ×1.",
+          "Mua ArchFiend Dragon Egg (Legend) giá 1.000.000 Gold tại Aria’s Pet Shop rồi nộp đủ sáu nguyên liệu cho Lae."
+        ],
+        "directMaterials": [
+          [
+            "Breath of Life",
+            1
+          ],
+          [
+            "Fire Guardian Dragon Soul",
+            1
+          ],
+          [
+            "Fresh Soul",
+            10
+          ],
+          [
+            "Unidentified 36",
+            1
+          ],
+          [
+            "Fiendish Brimstone",
+            1
+          ],
+          [
+            "ArchFiend Dragon Egg",
+            1
+          ]
+        ],
+        "source": "https://aqwwiki.wikidot.com/lae-s-quests"
+      },
+      "alternativeRoutes": [
+        {
+          "id": "apocalyptic-dragonlord-shop",
+          "method": "Shop",
+          "location": "Book of Lore · Apocalyptic DragonLord",
+          "source": "https://aqwwiki.wikidot.com/apocalyptic-dragonlord-shop",
+          "purchase": {
+            "amount": 0,
+            "currency": "ACs"
+          },
+          "description": "Cần quyền mở shop từ gói 2.000/5.000 AC hoặc Membership 3/6 tháng, mua trong đợt 02/11–07/12/2018 theo Wiki.",
+          "prerequisites": [
+            {
+              "value": "Cần quyền mở shop từ gói 2.000/5.000 AC hoặc Membership 3/6 tháng, mua trong đợt 02/11–07/12/2018 theo Wiki.",
+              "source": "https://aqwwiki.wikidot.com/apocalyptic-dragonlord-shop"
+            }
+          ],
+          "completionTasks": [
+            {
+              "id": "apocalyptic-dragonlord-shop",
+              "title": "Apocalyptic DragonLord",
+              "location": "Book of Lore",
+              "shop": "Apocalyptic DragonLord",
+              "shopAccess": "Cần quyền mở shop từ gói 2.000/5.000 AC hoặc Membership 3/6 tháng, mua trong đợt 02/11–07/12/2018 theo Wiki.",
+              "purchase": {
+                "amount": 0,
+                "currency": "ACs"
+              },
+              "source": "https://aqwwiki.wikidot.com/apocalyptic-dragonlord-shop",
+              "rows": []
+            }
+          ],
+          "steps": [
+            "Mở Book of Lore và chọn shop Apocalyptic DragonLord từ badge đã mở.",
+            "Nhận ArchFiend Baby Dragon Pet với giá 0 AC."
+          ]
+        },
+        {
+          "id": "archfiend-dragonlord-shop",
+          "method": "Shop",
+          "location": "Book of Lore · Archfiend DragonLord",
+          "source": "https://aqwwiki.wikidot.com/archfiend-dragonlord-shop",
+          "purchase": {
+            "amount": 0,
+            "currency": "ACs"
+          },
+          "description": "Cần quyền mở shop Fiend DragonLord từ gói 12.000 AC hoặc Membership 12 tháng, mua trong đợt 04/05–01/06/2018 theo Wiki.",
+          "prerequisites": [
+            {
+              "value": "Cần quyền mở shop Fiend DragonLord từ gói 12.000 AC hoặc Membership 12 tháng, mua trong đợt 04/05–01/06/2018 theo Wiki.",
+              "source": "https://aqwwiki.wikidot.com/archfiend-dragonlord-shop"
+            }
+          ],
+          "completionTasks": [
+            {
+              "id": "archfiend-dragonlord-shop",
+              "title": "Archfiend DragonLord",
+              "location": "Book of Lore",
+              "shop": "Archfiend DragonLord",
+              "shopAccess": "Cần quyền mở shop Fiend DragonLord từ gói 12.000 AC hoặc Membership 12 tháng, mua trong đợt 04/05–01/06/2018 theo Wiki.",
+              "purchase": {
+                "amount": 0,
+                "currency": "ACs"
+              },
+              "source": "https://aqwwiki.wikidot.com/archfiend-dragonlord-shop",
+              "rows": []
+            }
+          ],
+          "steps": [
+            "Mở Book of Lore và chọn shop Archfiend DragonLord từ badge đã mở.",
+            "Nhận ArchFiend Baby Dragon Pet với giá 0 AC."
+          ]
+        }
+      ]
     },
     {
-      "id":"burning-blade","wikiUrl":"https://aqwwiki.wikidot.com/burning-blade-2",
-      "data":{"name":"Burning Blade (2)","originalName":"Burning Blade (2)","category":"Weapons","subtype":"Sword","level":null,"membership":"non-member","rarity":"Boss Drop Rarity","availability":"available","effects":["15% damage to all monsters"],"lastChecked":"2026-11-20","verificationStatus":"needs-review","reviewReason":"Wiki distinguishes this permanent (2) drop from rare Burning Blade (1), lists 1% drop evidence and a 15% all-monster boost. Current event/map access and local normal/animated artwork remain unverified.","unknownFields":["verified-local-image","live-map-availability"],"fieldEvidence":{"name":"https://aqwwiki.wikidot.com/burning-blade-2","category":"https://aqwwiki.wikidot.com/burning-blade-2","rarity":"https://aqwwiki.wikidot.com/burning-blade-2","membership":"https://aqwwiki.wikidot.com/burning-blade-2","effects":"https://aqwwiki.wikidot.com/burning-blade-2","acquisition":"https://aqwwiki.wikidot.com/burning-blade-2"},"recoveryImage":{"status":"blocked-download","wikiPage":"https://aqwwiki.wikidot.com/burning-blade-2","candidateFilenames":["TNNwR7f.png","3MtaInd.png"],"directUrl":null,"localPath":null,"reason":"Wiki exposes normal/animated candidates, but image download and visual variant inspection were unavailable."}},
-      "route":{"id":"guide-coverage-source","method":"Drop","location":"Lost Ruins War · Diabolical Warlord","mapCommand":"/join lostruinswar","npc":null,"questReward":null,"steps":["Defeat Diabolical Warlord in Lost Ruins War; the Wiki reports a 1% drop chance."],"dropSource":"Diabolical Warlord","source":"https://aqwwiki.wikidot.com/burning-blade-2"}
+      "id": "burning-blade",
+      "wikiUrl": "https://aqwwiki.wikidot.com/burning-blade",
+      "data": {
+        "name": "Burning Blade (2)",
+        "originalName": "Burning Blade (2)",
+        "category": "Weapons",
+        "subtype": "Sword",
+        "level": null,
+        "membership": "non-member",
+        "rarity": "Boss Drop Rarity",
+        "availability": "unknown",
+        "effects": [
+          "15% damage to all monsters"
+        ],
+        "descriptionVi": "Một thanh kiếm được rèn từ lưu huỳnh và lửa địa ngục.",
+        "boostReviewStatus": "verified",
+        "lastChecked": "2026-11-22",
+        "verificationStatus": "needs-review",
+        "reviewReason": "Đã xác nhận đúng bản drop 1% và boost +15% sát thương lên mọi quái. Khả năng truy cập bản đồ trong game còn chờ xác nhận.",
+        "unknownFields": [
+          "verified-local-image",
+          "live-map-availability"
+        ],
+        "fieldEvidence": {
+          "name": "https://aqwwiki.wikidot.com/burning-blade",
+          "category": "https://aqwwiki.wikidot.com/burning-blade",
+          "rarity": "https://aqwwiki.wikidot.com/burning-blade",
+          "membership": "https://aqwwiki.wikidot.com/burning-blade",
+          "effects": "https://aqwwiki.wikidot.com/burning-blade",
+          "descriptionVi": "https://aqwwiki.wikidot.com/burning-blade",
+          "acquisition": "https://aqwwiki.wikidot.com/burning-blade"
+        },
+        "recoveryImage": {
+          "status": "verified",
+          "wikiPage": "https://aqwwiki.wikidot.com/burning-blade",
+          "directUrl": "https://i.imgur.com/TNNwR7f.png",
+          "localPath": "/images/aqw/equipment/farm-burning-blade.png",
+          "sha256": "43569c06dce27b7e80aac8d94abf4f53aea2ac526770df346593632c9f4ea8c5",
+          "credit": "rickyb20",
+          "policyUrl": "https://www.aq.com/lore/guides/assetusageguidelines"
+        },
+        "boosts": [
+          {
+            "kind": "damageToAll",
+            "percent": 15,
+            "source": "https://aqwwiki.wikidot.com/burning-blade",
+            "scope": "equipped",
+            "sourceHash": "4366d2e718c919f46eec41bf18c8972b9a533a18855f5340349197c744e7e945"
+          }
+        ]
+      },
+      "route": {
+        "id": "guide-coverage-source",
+        "method": "Drop",
+        "location": "Lost Ruins War · Diabolical Warlord (1%)",
+        "mapCommand": "/join lostruinswar",
+        "npc": null,
+        "questReward": null,
+        "steps": [
+          "Đến /join lostruinswar, đánh Diabolical Warlord ở màn 7. Tỷ lệ rơi 1%."
+        ],
+        "dropSource": "Diabolical Warlord",
+        "source": "https://aqwwiki.wikidot.com/burning-blade",
+        "description": "Đánh Diabolical Warlord tại Lost Ruins War. Tỷ lệ rơi được Artix công bố là 1%.",
+        "completionTasks": [
+          {
+            "id": "burning-blade-drop",
+            "title": "Diabolical Warlord · tỷ lệ rơi 1%",
+            "map": "/join lostruinswar",
+            "dropSource": "Diabolical Warlord",
+            "rows": [],
+            "source": "https://aqwwiki.wikidot.com/burning-blade"
+          }
+        ]
+      },
+      "previousWikiUrl": "https://aqwwiki.wikidot.com/burning-blade-2"
     },
     {
-      "id":"prismatic-floating-sigil","wikiUrl":"https://aqwwiki.wikidot.com/prismatic-floating-sigil",
-      "data":{"category":"Capes / Back Items","subtype":"Cape / Back Item","level":null,"membership":"non-member","rarity":"Champion Rarity","availability":"unknown","effects":[],"lastChecked":"2026-11-20","verificationStatus":"needs-review","reviewReason":"Wiki item page and Warlic's quest page confirm reward of Lumina Elementi, classifies this as back item and confirms all turn-ins. Exact current access, item artwork and full source trails for every quest material are incomplete.","unknownFields":["verified-local-image","live-quest-access","nested-material-sources"],"fieldEvidence":{"name":"https://aqwwiki.wikidot.com/prismatic-floating-sigil","category":"https://aqwwiki.wikidot.com/prismatic-floating-sigil","rarity":"https://aqwwiki.wikidot.com/prismatic-floating-sigil","membership":"https://aqwwiki.wikidot.com/prismatic-floating-sigil","acquisition":"https://aqwwiki.wikidot.com/warlic-s-quests"},"recoveryImage":{"status":"blocked-download","wikiPage":"https://aqwwiki.wikidot.com/prismatic-floating-sigil","candidateFilename":"mdkT73m.png","directUrl":null,"localPath":null,"reason":"Wiki candidate filename exists in page text but local image bytes were unavailable."}},
-      "route":{"id":"guide-coverage-source","method":"Quest","location":"ArchMage (Location) · Warlic","npc":"Warlic","mapCommand":"/join archmage","questReward":"Lumina Elementi","prerequisites":[{"value":"Level 100 and completion of previous ArchMage quests","source":"https://aqwwiki.wikidot.com/warlic-s-quests"}],"steps":["Meet Warlic at ArchMage (Location).","Complete the preceding ArchMage quest chain and meet Level 100.","Turn in the Lumina Elementi requirements; select this reward."],"directMaterials":[["Valiance",1],["Elysium",1],["Prismatic Seams",2000],["Unbound Thread",100],["Unbound Tome",30],["Book of Arcana",1],["Elemental Binding",2500]],"source":"https://aqwwiki.wikidot.com/warlic-s-quests"}
+      "id": "prismatic-floating-sigil",
+      "wikiUrl": "https://aqwwiki.wikidot.com/prismatic-floating-sigil",
+      "data": {
+        "category": "Capes / Back Items",
+        "subtype": "Cape / Back Item",
+        "level": null,
+        "membership": "non-member",
+        "rarity": "Champion Rarity",
+        "availability": "unknown",
+        "name": "Prismatic Floating Sigil",
+        "effects": [],
+        "descriptionVi": "Những sợi chỉ huyền bí đan quanh lớp vải tuyệt mỹ. Năng lượng mana tự do lưu chuyển quanh bạn, khiến bạn cảm thấy gần như… thần thánh.",
+        "lastChecked": "2026-11-22",
+        "verificationStatus": "needs-review",
+        "reviewReason": "Đã xác nhận phần thưởng Lumina Elementi, bảy nguyên liệu trực tiếp và nguồn nhận từng món. Chưa xác minh toàn bộ các nhánh nguyên liệu lồng nhau hoặc truy cập trong game.",
+        "unknownFields": [
+          "verified-local-image",
+          "live-quest-access",
+          "nested-material-sources"
+        ],
+        "fieldEvidence": {
+          "name": "https://aqwwiki.wikidot.com/prismatic-floating-sigil",
+          "category": "https://aqwwiki.wikidot.com/prismatic-floating-sigil",
+          "rarity": "https://aqwwiki.wikidot.com/prismatic-floating-sigil",
+          "membership": "https://aqwwiki.wikidot.com/prismatic-floating-sigil",
+          "descriptionVi": "https://aqwwiki.wikidot.com/prismatic-floating-sigil",
+          "acquisition": "https://aqwwiki.wikidot.com/warlic-s-quests"
+        },
+        "recoveryImage": {
+          "status": "verified",
+          "wikiPage": "https://aqwwiki.wikidot.com/prismatic-floating-sigil",
+          "directUrl": "https://i.imgur.com/mdkT73m.png",
+          "localPath": "/images/aqw/equipment/farm-prismatic-floating-sigil.png",
+          "sha256": "0ae558d318fcdf7515737b69572464d1c5190125fe58018b6e2d8e753b16f382",
+          "credit": "Apus",
+          "policyUrl": "https://www.aq.com/lore/guides/assetusageguidelines"
+        }
+      },
+      "route": {
+        "id": "guide-coverage-source",
+        "method": "Quest",
+        "location": "ArchMage (Location) · Warlic",
+        "npc": "Warlic",
+        "mapCommand": "/join archmage",
+        "questReward": "Lumina Elementi",
+        "prerequisites": [
+          {
+            "value": "Level 100",
+            "source": "https://aqwwiki.wikidot.com/warlic-s-quests#Archmage"
+          },
+          {
+            "value": "Hoàn thành Archmage’s Ascension",
+            "source": "https://aqwwiki.wikidot.com/warlic-s-quests#Archmage"
+          }
+        ],
+        "steps": [
+          "Gặp Warlic tại /join archmage sau khi hoàn thành Archmage’s Ascension và đạt Level 100.",
+          "Nộp đủ bảy nguyên liệu của Lumina Elementi. Wiki liệt kê các trang bị trong mục phần thưởng cố định."
+        ],
+        "directMaterials": [
+          [
+            "Valiance",
+            1
+          ],
+          [
+            "Elysium",
+            1
+          ],
+          [
+            "Prismatic Seams",
+            2000
+          ],
+          [
+            "Unbound Thread",
+            100
+          ],
+          [
+            "Unbound Tome",
+            30
+          ],
+          [
+            "Book of Arcana",
+            1
+          ],
+          [
+            "Elemental Binding",
+            2500
+          ]
+        ],
+        "source": "https://aqwwiki.wikidot.com/warlic-s-quests#Archmage"
+      }
     },
     {
-      "id":"sheathed-providence","wikiUrl":"https://aqwwiki.wikidot.com/sheathed-providence",
-      "data":{"category":"Capes / Back Items","subtype":"Back Item","level":null,"membership":"non-member","rarity":"Champion Rarity","availability":"unknown","effects":[],"lastChecked":"2026-11-20","verificationStatus":"needs-review","reviewReason":"Wiki confirms back weapon appearance, rarity and Lumina Elementi reward. Full quest prerequisites and materials are recorded from the shared quest page; exact art download/live access remain blocked.","unknownFields":["verified-local-image","live-quest-access","nested-material-sources"],"fieldEvidence":{"name":"https://aqwwiki.wikidot.com/sheathed-providence","category":"https://aqwwiki.wikidot.com/sheathed-providence","rarity":"https://aqwwiki.wikidot.com/sheathed-providence","membership":"https://aqwwiki.wikidot.com/sheathed-providence","acquisition":"https://aqwwiki.wikidot.com/warlic-s-quests"},"recoveryImage":{"status":"blocked-download","wikiPage":"https://aqwwiki.wikidot.com/sheathed-providence","directUrl":null,"localPath":null,"reason":"No direct Wiki artwork bytes could be retrieved for visual validation."}},
-      "route":{"id":"guide-coverage-source","method":"Quest","location":"ArchMage (Location) · Warlic","npc":"Warlic","mapCommand":"/join archmage","questReward":"Lumina Elementi","prerequisites":[{"value":"Level 100 and completion of previous ArchMage quests","source":"https://aqwwiki.wikidot.com/warlic-s-quests"}],"steps":["Meet Warlic at ArchMage (Location).","Complete the preceding ArchMage quest chain and meet Level 100.","Turn in the Lumina Elementi requirements; select this reward."],"directMaterials":[["Valiance",1],["Elysium",1],["Prismatic Seams",2000],["Unbound Thread",100],["Unbound Tome",30],["Book of Arcana",1],["Elemental Binding",2500]],"source":"https://aqwwiki.wikidot.com/warlic-s-quests"}
+      "id": "sheathed-providence",
+      "wikiUrl": "https://aqwwiki.wikidot.com/sheathed-providence",
+      "data": {
+        "category": "Capes / Back Items",
+        "subtype": "Back Item",
+        "level": null,
+        "membership": "non-member",
+        "rarity": "Champion Rarity",
+        "availability": "unknown",
+        "name": "Sheathed Providence",
+        "effects": [],
+        "descriptionVi": "Những sợi chỉ huyền bí đan quanh lớp vải tuyệt mỹ. Năng lượng mana tự do lưu chuyển quanh bạn, khiến bạn cảm thấy gần như… thần thánh.",
+        "lastChecked": "2026-11-22",
+        "verificationStatus": "needs-review",
+        "reviewReason": "Đã xác nhận phần thưởng Lumina Elementi, bảy nguyên liệu trực tiếp và nguồn nhận từng món. Chưa xác minh toàn bộ các nhánh nguyên liệu lồng nhau hoặc truy cập trong game.",
+        "unknownFields": [
+          "verified-local-image",
+          "live-quest-access",
+          "nested-material-sources"
+        ],
+        "fieldEvidence": {
+          "name": "https://aqwwiki.wikidot.com/sheathed-providence",
+          "category": "https://aqwwiki.wikidot.com/sheathed-providence",
+          "rarity": "https://aqwwiki.wikidot.com/sheathed-providence",
+          "membership": "https://aqwwiki.wikidot.com/sheathed-providence",
+          "descriptionVi": "https://aqwwiki.wikidot.com/sheathed-providence",
+          "acquisition": "https://aqwwiki.wikidot.com/warlic-s-quests"
+        },
+        "recoveryImage": {
+          "status": "verified",
+          "wikiPage": "https://aqwwiki.wikidot.com/sheathed-providence",
+          "directUrl": "https://i.imgur.com/6wM4NXY.png",
+          "localPath": "/images/aqw/equipment/farm-sheathed-providence.png",
+          "sha256": "0b7621849bcd6dfcb3ae083f7943826bd16bf568b175e4a603d9365ded721880",
+          "credit": "Apus",
+          "policyUrl": "https://www.aq.com/lore/guides/assetusageguidelines"
+        }
+      },
+      "route": {
+        "id": "guide-coverage-source",
+        "method": "Quest",
+        "location": "ArchMage (Location) · Warlic",
+        "npc": "Warlic",
+        "mapCommand": "/join archmage",
+        "questReward": "Lumina Elementi",
+        "prerequisites": [
+          {
+            "value": "Level 100",
+            "source": "https://aqwwiki.wikidot.com/warlic-s-quests#Archmage"
+          },
+          {
+            "value": "Hoàn thành Archmage’s Ascension",
+            "source": "https://aqwwiki.wikidot.com/warlic-s-quests#Archmage"
+          }
+        ],
+        "steps": [
+          "Gặp Warlic tại /join archmage sau khi hoàn thành Archmage’s Ascension và đạt Level 100.",
+          "Nộp đủ bảy nguyên liệu của Lumina Elementi. Wiki liệt kê các trang bị trong mục phần thưởng cố định."
+        ],
+        "directMaterials": [
+          [
+            "Valiance",
+            1
+          ],
+          [
+            "Elysium",
+            1
+          ],
+          [
+            "Prismatic Seams",
+            2000
+          ],
+          [
+            "Unbound Thread",
+            100
+          ],
+          [
+            "Unbound Tome",
+            30
+          ],
+          [
+            "Book of Arcana",
+            1
+          ],
+          [
+            "Elemental Binding",
+            2500
+          ]
+        ],
+        "source": "https://aqwwiki.wikidot.com/warlic-s-quests#Archmage"
+      }
     },
     {
-      "id":"prismatic-sigil","wikiUrl":"https://aqwwiki.wikidot.com/prismatic-sigil",
-      "data":{"category":"Grounds","subtype":"Ground","level":null,"membership":"non-member","rarity":"Champion Rarity","availability":"unknown","effects":[],"lastChecked":"2026-11-20","verificationStatus":"needs-review","reviewReason":"Wiki tag identifies this as a Ground, not cape or helm; quest, rarity and turn-ins are shared with Lumina Elementi rewards. Exact item art and nested source chains remain unverified.","unknownFields":["verified-local-image","live-quest-access","nested-material-sources"],"fieldEvidence":{"name":"https://aqwwiki.wikidot.com/prismatic-sigil","category":"https://aqwwiki.wikidot.com/prismatic-sigil","rarity":"https://aqwwiki.wikidot.com/prismatic-sigil","membership":"https://aqwwiki.wikidot.com/prismatic-sigil","acquisition":"https://aqwwiki.wikidot.com/warlic-s-quests"},"recoveryImage":{"status":"blocked-download","wikiPage":"https://aqwwiki.wikidot.com/prismatic-sigil","directUrl":null,"localPath":null,"reason":"Wiki exact ground artwork could not be downloaded and visually matched."}},
-      "route":{"id":"guide-coverage-source","method":"Quest","location":"ArchMage (Location) · Warlic","npc":"Warlic","mapCommand":"/join archmage","questReward":"Lumina Elementi","prerequisites":[{"value":"Level 100 and completion of previous ArchMage quests","source":"https://aqwwiki.wikidot.com/warlic-s-quests"}],"steps":["Meet Warlic at ArchMage (Location).","Complete the preceding ArchMage quest chain and meet Level 100.","Turn in the Lumina Elementi requirements; select this reward."],"directMaterials":[["Valiance",1],["Elysium",1],["Prismatic Seams",2000],["Unbound Thread",100],["Unbound Tome",30],["Book of Arcana",1],["Elemental Binding",2500]],"source":"https://aqwwiki.wikidot.com/warlic-s-quests"}
+      "id": "prismatic-sigil",
+      "wikiUrl": "https://aqwwiki.wikidot.com/prismatic-sigil",
+      "data": {
+        "category": "Grounds",
+        "subtype": "Ground",
+        "level": null,
+        "membership": "non-member",
+        "rarity": "Champion Rarity",
+        "availability": "unknown",
+        "name": "Prismatic Sigil",
+        "effects": [],
+        "descriptionVi": "Những sợi chỉ huyền bí đan quanh lớp vải tuyệt mỹ. Năng lượng mana tự do lưu chuyển quanh bạn, khiến bạn cảm thấy gần như… thần thánh.",
+        "lastChecked": "2026-11-22",
+        "verificationStatus": "needs-review",
+        "reviewReason": "Đã xác nhận phần thưởng Lumina Elementi, bảy nguyên liệu trực tiếp và nguồn nhận từng món. Chưa xác minh toàn bộ các nhánh nguyên liệu lồng nhau hoặc truy cập trong game.",
+        "unknownFields": [
+          "verified-local-image",
+          "live-quest-access",
+          "nested-material-sources"
+        ],
+        "fieldEvidence": {
+          "name": "https://aqwwiki.wikidot.com/prismatic-sigil",
+          "category": "https://aqwwiki.wikidot.com/prismatic-sigil",
+          "rarity": "https://aqwwiki.wikidot.com/prismatic-sigil",
+          "membership": "https://aqwwiki.wikidot.com/prismatic-sigil",
+          "descriptionVi": "https://aqwwiki.wikidot.com/prismatic-sigil",
+          "acquisition": "https://aqwwiki.wikidot.com/warlic-s-quests"
+        },
+        "recoveryImage": {
+          "status": "verified",
+          "wikiPage": "https://aqwwiki.wikidot.com/prismatic-sigil",
+          "directUrl": "https://i.imgur.com/2z0eyJ7.png",
+          "localPath": "/images/aqw/equipment/farm-prismatic-sigil.png",
+          "sha256": "1023a37508a4fdca62744716c7a43b3bae1a9358fd44f6d76f2fb419699c1a14",
+          "credit": "Apus",
+          "policyUrl": "https://www.aq.com/lore/guides/assetusageguidelines"
+        }
+      },
+      "route": {
+        "id": "guide-coverage-source",
+        "method": "Quest",
+        "location": "ArchMage (Location) · Warlic",
+        "npc": "Warlic",
+        "mapCommand": "/join archmage",
+        "questReward": "Lumina Elementi",
+        "prerequisites": [
+          {
+            "value": "Level 100",
+            "source": "https://aqwwiki.wikidot.com/warlic-s-quests#Archmage"
+          },
+          {
+            "value": "Hoàn thành Archmage’s Ascension",
+            "source": "https://aqwwiki.wikidot.com/warlic-s-quests#Archmage"
+          }
+        ],
+        "steps": [
+          "Gặp Warlic tại /join archmage sau khi hoàn thành Archmage’s Ascension và đạt Level 100.",
+          "Nộp đủ bảy nguyên liệu của Lumina Elementi. Wiki liệt kê các trang bị trong mục phần thưởng cố định."
+        ],
+        "directMaterials": [
+          [
+            "Valiance",
+            1
+          ],
+          [
+            "Elysium",
+            1
+          ],
+          [
+            "Prismatic Seams",
+            2000
+          ],
+          [
+            "Unbound Thread",
+            100
+          ],
+          [
+            "Unbound Tome",
+            30
+          ],
+          [
+            "Book of Arcana",
+            1
+          ],
+          [
+            "Elemental Binding",
+            2500
+          ]
+        ],
+        "source": "https://aqwwiki.wikidot.com/warlic-s-quests#Archmage"
+      }
     },
     {
-      "id":"providence","wikiUrl":"https://aqwwiki.wikidot.com/providence",
-      "data":{"category":"Weapons","subtype":"Staff","level":null,"membership":"non-member","rarity":"Champion Rarity","availability":"unknown","effects":["51% damage to all monsters"],"lastChecked":"2026-11-20","verificationStatus":"needs-review","reviewReason":"Wiki confirms Staff category, Champion Rarity, 51% all-monster damage and Lumina Elementi reward. Exact image bytes, live access and nested ingredient farm paths remain unverified.","unknownFields":["verified-local-image","live-quest-access","nested-material-sources"],"fieldEvidence":{"name":"https://aqwwiki.wikidot.com/providence","category":"https://aqwwiki.wikidot.com/providence","rarity":"https://aqwwiki.wikidot.com/providence","membership":"https://aqwwiki.wikidot.com/providence","effects":"https://aqwwiki.wikidot.com/providence","acquisition":"https://aqwwiki.wikidot.com/warlic-s-quests"},"recoveryImage":{"status":"blocked-download","wikiPage":"https://aqwwiki.wikidot.com/providence","candidateFilename":"NSyVXo9.png","directUrl":null,"localPath":null,"reason":"Wiki candidate filename is available from page text, but no local image bytes could be fetched/decoded."}},
-      "route":{"id":"guide-coverage-source","method":"Quest","location":"ArchMage (Location) · Warlic","npc":"Warlic","mapCommand":"/join archmage","questReward":"Lumina Elementi","prerequisites":[{"value":"Level 100 and completion of previous ArchMage quests","source":"https://aqwwiki.wikidot.com/warlic-s-quests"}],"steps":["Meet Warlic at ArchMage (Location).","Complete the preceding ArchMage quest chain and meet Level 100.","Turn in the Lumina Elementi requirements; select Providence (Staff) as the reward."],"directMaterials":[["Valiance",1],["Elysium",1],["Prismatic Seams",2000],["Unbound Thread",100],["Unbound Tome",30],["Book of Arcana",1],["Elemental Binding",2500]],"source":"https://aqwwiki.wikidot.com/warlic-s-quests"}
+      "id": "providence",
+      "wikiUrl": "https://aqwwiki.wikidot.com/providence",
+      "data": {
+        "name": "Providence",
+        "category": "Weapons",
+        "subtype": "Staff",
+        "level": null,
+        "membership": "non-member",
+        "rarity": "Champion Rarity",
+        "availability": "unknown",
+        "effects": [
+          "51% damage to all monsters"
+        ],
+        "descriptionVi": "Những sợi chỉ huyền bí đan quanh lớp vải tuyệt mỹ. Năng lượng mana tự do lưu chuyển quanh bạn, khiến bạn cảm thấy gần như… thần thánh.",
+        "boostReviewStatus": "verified",
+        "lastChecked": "2026-11-22",
+        "verificationStatus": "needs-review",
+        "reviewReason": "Đã xác nhận phần thưởng Lumina Elementi, bảy nguyên liệu trực tiếp và nguồn nhận từng món. Chưa xác minh toàn bộ các nhánh nguyên liệu lồng nhau hoặc truy cập trong game.",
+        "unknownFields": [
+          "verified-local-image",
+          "live-quest-access",
+          "nested-material-sources"
+        ],
+        "fieldEvidence": {
+          "name": "https://aqwwiki.wikidot.com/providence",
+          "category": "https://aqwwiki.wikidot.com/providence",
+          "rarity": "https://aqwwiki.wikidot.com/providence",
+          "membership": "https://aqwwiki.wikidot.com/providence",
+          "effects": "https://aqwwiki.wikidot.com/providence",
+          "descriptionVi": "https://aqwwiki.wikidot.com/providence",
+          "acquisition": "https://aqwwiki.wikidot.com/warlic-s-quests"
+        },
+        "recoveryImage": {
+          "status": "verified",
+          "wikiPage": "https://aqwwiki.wikidot.com/providence",
+          "directUrl": "https://i.imgur.com/NSyVXo9.png",
+          "localPath": "/images/aqw/equipment/farm-providence.png",
+          "sha256": "ea0e04bfe9d91ecd9311f511e9c454bed80375d72e72b537ac6c5b5e41bec04f",
+          "credit": "Apus",
+          "policyUrl": "https://www.aq.com/lore/guides/assetusageguidelines"
+        },
+        "boosts": [
+          {
+            "kind": "damageToAll",
+            "percent": 51,
+            "source": "https://aqwwiki.wikidot.com/providence",
+            "scope": "equipped",
+            "sourceHash": "de93aa4d2d90372806ce0e501d09caebf61177a3bc3c5c826c1c530d4f59ce4a"
+          }
+        ]
+      },
+      "route": {
+        "id": "guide-coverage-source",
+        "method": "Quest",
+        "location": "ArchMage (Location) · Warlic",
+        "npc": "Warlic",
+        "mapCommand": "/join archmage",
+        "questReward": "Lumina Elementi",
+        "prerequisites": [
+          {
+            "value": "Level 100",
+            "source": "https://aqwwiki.wikidot.com/warlic-s-quests#Archmage"
+          },
+          {
+            "value": "Hoàn thành Archmage’s Ascension",
+            "source": "https://aqwwiki.wikidot.com/warlic-s-quests#Archmage"
+          }
+        ],
+        "steps": [
+          "Gặp Warlic tại /join archmage sau khi hoàn thành Archmage’s Ascension và đạt Level 100.",
+          "Nộp đủ bảy nguyên liệu của Lumina Elementi. Wiki liệt kê các trang bị trong mục phần thưởng cố định."
+        ],
+        "directMaterials": [
+          [
+            "Valiance",
+            1
+          ],
+          [
+            "Elysium",
+            1
+          ],
+          [
+            "Prismatic Seams",
+            2000
+          ],
+          [
+            "Unbound Thread",
+            100
+          ],
+          [
+            "Unbound Tome",
+            30
+          ],
+          [
+            "Book of Arcana",
+            1
+          ],
+          [
+            "Elemental Binding",
+            2500
+          ]
+        ],
+        "source": "https://aqwwiki.wikidot.com/warlic-s-quests#Archmage"
+      }
     }
   ]
 }

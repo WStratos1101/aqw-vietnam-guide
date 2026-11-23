@@ -1,0 +1,1101 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-22",
+  "records": [
+    {
+      "id": "crag-bamboozle",
+      "wikiUrl": "https://aqwwiki.wikidot.com/crag-bamboozle",
+      "routes": [
+        {
+          "id": "wiki-reviewed-shop",
+          "source": "https://aqwwiki.wikidot.com/nulgath-shop",
+          "npc": "Nulgath (NPC)",
+          "location": "Nulgath Shop · Tercessuinotlim / Enchanted Nulgath Nation House",
+          "mapCommand": "/join tercessuinotlim",
+          "alternativeLocations": [
+            {
+              "label": "Nulgath Shop · Enchanted Nulgath Nation House",
+              "mapCommand": null
+            }
+          ],
+          "steps": [
+            "Mở Nulgath Shop ở /join tercessuinotlim hoặc trong Enchanted Nulgath Nation House. Mua Crag & Bamboozle với 5.000 AC."
+          ]
+        },
+        {
+          "id": "wiki-reviewed-quest",
+          "source": "https://aqwwiki.wikidot.com/nulgath-s-minions-quests",
+          "location": "Tercessuinotlim",
+          "mapCommand": "/join tercessuinotlim",
+          "npc": "Nulgath (NPC)",
+          "steps": [
+            "Chỉ dành cho người đáp ứng điều kiện quest Legend cũ. Nộp Drudgen để nhận Crag & Bamboozle."
+          ],
+          "quests": [
+            {
+              "id": "nulgath-s-minions-quests:assistance-of-nulgath",
+              "quest": "Assistance of Nulgath",
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-minions-quests",
+              "npc": "Nulgath (NPC)",
+              "map": "/join tercessuinotlim",
+              "rows": [
+                {
+                  "name": "Drudgen the Assistant",
+                  "quantity": 1,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/drudgen-the-assistant",
+                  "notes": "Nộp pet hiện có. Có thể mua trực tiếp với 5.000 AC ở Nulgath Shop."
+                }
+              ],
+              "preconditions": [
+                "Quest lịch sử, yêu cầu Legend, hoàn thành Dragonslayer Reward và có Nulgath Minion Voucher để truy cập."
+              ],
+              "reward": "Crag & Bamboozle"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house",
+        "https://aqwwiki.wikidot.com/galanoth-s-quests",
+        "https://aqwwiki.wikidot.com/nulgath-npc"
+      ],
+      "boostReviewStatus": "unverified"
+    },
+    {
+      "id": "drudgen-the-assistant",
+      "wikiUrl": "https://aqwwiki.wikidot.com/drudgen-the-assistant",
+      "routes": [
+        {
+          "id": "wiki-reviewed-shop",
+          "source": "https://aqwwiki.wikidot.com/nulgath-shop",
+          "npc": "Nulgath (NPC)",
+          "location": "Nulgath Shop · Tercessuinotlim / Enchanted Nulgath Nation House",
+          "mapCommand": "/join tercessuinotlim",
+          "alternativeLocations": [
+            {
+              "label": "Nulgath Shop · Enchanted Nulgath Nation House",
+              "mapCommand": null
+            }
+          ],
+          "steps": [
+            "Mở Nulgath Shop ở /join tercessuinotlim hoặc trong Enchanted Nulgath Nation House. Mua Drudgen the Assistant với 5.000 AC."
+          ]
+        },
+        {
+          "id": "wiki-reviewed-quest",
+          "source": "https://aqwwiki.wikidot.com/nulgath-s-minions-quests",
+          "location": "Tercessuinotlim",
+          "mapCommand": "/join tercessuinotlim",
+          "npc": "Nulgath (NPC)",
+          "steps": [
+            "Hai quest Legend cũ là hai cách thay thế. Chọn đổi Crag hoặc nộp voucher."
+          ],
+          "quests": [
+            {
+              "id": "nulgath-s-minions-quests:fired-and-re-hired",
+              "quest": "Fired & Re-Hired",
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-minions-quests",
+              "npc": "Nulgath (NPC)",
+              "map": "/join tercessuinotlim",
+              "rows": [
+                {
+                  "name": "Crag & Bamboozle",
+                  "quantity": 1,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/crag-bamboozle",
+                  "notes": "Nộp pet hiện có. Có thể mua trực tiếp với 5.000 AC ở Nulgath Shop."
+                },
+                {
+                  "name": "Tainted Gem",
+                  "quantity": 13,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/tainted-gem"
+                },
+                {
+                  "name": "Dark Crystal Shard",
+                  "quantity": 13,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/dark-crystal-shard"
+                }
+              ],
+              "preconditions": [
+                "Quest lịch sử, yêu cầu Legend, hoàn thành Dragonslayer Reward và có Nulgath Minion Voucher để truy cập.",
+                "Yêu cầu Level 30."
+              ],
+              "reward": "Drudgen the Assistant"
+            },
+            {
+              "id": "nulgath-s-minions-quests:purchase-drudgen-the-assistant",
+              "quest": "Purchase Drudgen the Assistant",
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-minions-quests",
+              "npc": "Nulgath (NPC)",
+              "map": "/join tercessuinotlim",
+              "rows": [
+                {
+                  "name": "Nulgath Minion Voucher",
+                  "quantity": 1,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/nulgath-minion-voucher",
+                  "notes": "Voucher thuộc shop/quest lịch sử. Wiki đánh dấu Rare."
+                }
+              ],
+              "preconditions": [
+                "Quest lịch sử, yêu cầu Legend, hoàn thành Dragonslayer Reward và có Nulgath Minion Voucher để truy cập."
+              ],
+              "reward": "Drudgen the Assistant"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://aqwwiki.wikidot.com/enchanted-nulgath-nation-house",
+        "https://aqwwiki.wikidot.com/galanoth-s-quests",
+        "https://aqwwiki.wikidot.com/nulgath-npc"
+      ],
+      "boostReviewStatus": "unverified"
+    },
+    {
+      "id": "dual-blinding-light-of-destiny",
+      "wikiUrl": "https://aqwwiki.wikidot.com/dual-blinding-light-of-destiny",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 75,
+          "targets": [
+            "Undead"
+          ]
+        }
+      ],
+      "boostSnapshotSha256": "32dec990261859bba1848ed34c90b8046bd3d0fb98b500cf2b0b05b2701846eb",
+      "references": [
+        "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+        "https://aqwwiki.wikidot.com/yulgar-s-quests",
+        "https://aqwwiki.wikidot.com/weapon-reflection",
+        "https://aqwwiki.wikidot.com/nostalgia-quest",
+        "https://aqwwiki.wikidot.com/blinding-light-of-destiny-axe"
+      ],
+      "boostSnapshotPath": "content-sources/farm/review/wiki/dual-blinding-light-of-destiny.html"
+    },
+    {
+      "id": "aureate-shield-aegis",
+      "wikiUrl": "https://aqwwiki.wikidot.com/aureate-shield-aegis",
+      "boosts": [
+        {
+          "kind": "gold",
+          "percent": 30
+        }
+      ],
+      "boostSnapshotSha256": "e22978721c73a36fb20e97fbd5966cc9e716f922ad15e6131ac72ecc41b74bac",
+      "routes": [
+        {
+          "id": "quest",
+          "source": "https://aqwwiki.wikidot.com/gole-den-s-quests",
+          "location": "Dwarfhold Keep",
+          "mapCommand": "/join dwarfhold",
+          "npc": "Gole Den",
+          "steps": [
+            "Gặp Gole Den ở /join dwarfhold. Nộp đủ năm loại trong The Empty Mountains Cold."
+          ],
+          "quests": [
+            {
+              "id": "gole-den-s-quests:the-empty-mountains-cold",
+              "quest": "The Empty Mountains Cold",
+              "source": "https://aqwwiki.wikidot.com/gole-den-s-quests",
+              "npc": "Gole Den",
+              "map": "/join dwarfhold",
+              "rows": [
+                {
+                  "name": "Cavern Gold",
+                  "quantity": 1000,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/cavern-gold",
+                  "map": "/join darkheart",
+                  "monster": "Tainted Earth / Toxic Grove Spider"
+                },
+                {
+                  "name": "Troll's Gold",
+                  "quantity": 1000,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/troll-s-gold",
+                  "map": "/join templedelve",
+                  "monster": "Doomed Troll",
+                  "notes": "Doomed Troll cũng có ở /join templesiege."
+                },
+                {
+                  "name": "Looter's Gold",
+                  "quantity": 1000,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/looter-s-gold",
+                  "map": "/join greed",
+                  "monster": "Sneevil Looter"
+                },
+                {
+                  "name": "Goregold's Gold",
+                  "quantity": 250,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/goregold-s-gold",
+                  "map": "/join greed",
+                  "monster": "Goregold"
+                },
+                {
+                  "name": "Gold Voucher 500k",
+                  "quantity": 60,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/gold-voucher-500k",
+                  "map": "/join dwarfhold",
+                  "notes": "Mua ở Dwarfhold Merge. 30.000.000 Gold tương đương 60 voucher."
+                }
+              ],
+              "preconditions": [
+                "Level 75 và Rank 10 Dwarfhold. Guide yêu cầu hoàn thành cốt truyện Chaos Lord Vath để tiếp cận."
+              ],
+              "reward": "Aureate Shield Aegis và các món cùng bộ"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://aqwwiki.wikidot.com/gole-den",
+        "https://aqwwiki.wikidot.com/dwarfhold-keep",
+        "https://aqwwiki.wikidot.com/dwarfhold-faction",
+        "https://aqwwiki.wikidot.com/dwarfhold-merge"
+      ],
+      "boostSnapshotPath": "content-sources/farm/review/wiki/aureate-shield-aegis.html"
+    },
+    {
+      "id": "blaze-of-awe",
+      "wikiUrl": "https://aqwwiki.wikidot.com/blaze-of-awe",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 30,
+          "targets": [
+            "Dragon",
+            "Human",
+            "Undead",
+            "Chaos",
+            "Elemental"
+          ]
+        }
+      ],
+      "boostSnapshotSha256": "628a7b8742d0ee42de8d9b9602908a3d3387f34385bfce415e3745bc6a585979",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "source": "https://aqwwiki.wikidot.com/anina-s-quests",
+          "location": "Lavarock Bay / Lavarock Shore",
+          "mapCommand": "/join lavarockbay",
+          "npc": "Anina",
+          "steps": [
+            "Gặp Anina ở /join lavarockbay hoặc /join lavarockshore khi sự kiện mở."
+          ],
+          "quests": [
+            {
+              "id": "anina-s-quests:blaze-of-awe",
+              "quest": "Forge the Blaze of Awe",
+              "source": "https://aqwwiki.wikidot.com/anina-s-quests",
+              "npc": "Anina",
+              "map": "/join lavarockbay",
+              "rows": [
+                {
+                  "name": "Scroll of Scorched Steel",
+                  "quantity": 99,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/scroll-of-scorched-steel",
+                  "notes": "Spellcraft: dùng Elemental Ink và tổ hợp rune trên trang cuộn."
+                },
+                {
+                  "name": "Akriloth's Scale",
+                  "quantity": 500,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/akriloth-s-scale",
+                  "map": "/join gravestrike"
+                },
+                {
+                  "name": "Molten Core",
+                  "quantity": 50,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/molten-core",
+                  "map": "/join battleundere",
+                  "monster": "Dragoat / Hot Mama / Lava Guard và các quái khác"
+                },
+                {
+                  "name": "Volcanic Essence",
+                  "quantity": 10,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/volcanic-essence",
+                  "notes": "The Molten Heart của Anina đổi Molten Heart từ Kasuko lấy ×1, một lần mỗi ngày. Kiểm tra thêm nguồn theo trang material."
+                }
+              ],
+              "ownedItems": [
+                {
+                  "name": "Blade of Awe",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/blade-of-awe"
+                }
+              ],
+              "preconditions": [
+                "Đường sự kiện mùa hè. Cần có Blade of Awe trong túi."
+              ],
+              "reward": "Blaze of Awe"
+            }
+          ],
+          "alternativeLocations": [
+            {
+              "label": "Lavarock Shore",
+              "mapCommand": "/join lavarockshore"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://aqwwiki.wikidot.com/lavarock-bay",
+        "https://aqwwiki.wikidot.com/lavarock-shore",
+        "https://aqwwiki.wikidot.com/kasuko",
+        "https://aqwwiki.wikidot.com/volcanic-essence"
+      ],
+      "boostSnapshotPath": "content-sources/farm/review/wiki/blaze-of-awe.html"
+    },
+    {
+      "id": "burning-sword-of-doom",
+      "wikiUrl": "https://aqwwiki.wikidot.com/burning-sword-of-doom",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51
+        }
+      ],
+      "boostSnapshotSha256": "20f2f6da3b5031e22f51a850a93ef116545d903d89f35434ced2d96657cb4670",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "source": "https://aqwwiki.wikidot.com/anina-s-quests",
+          "location": "Lavarock Bay / Lavarock Shore",
+          "mapCommand": "/join lavarockbay",
+          "npc": "Anina",
+          "steps": [
+            "Gặp Anina ở /join lavarockbay hoặc /join lavarockshore khi sự kiện mở."
+          ],
+          "quests": [
+            {
+              "id": "anina-s-quests:burning-sword-of-doom",
+              "quest": "Forge the Burning Sword of Doom",
+              "source": "https://aqwwiki.wikidot.com/anina-s-quests",
+              "npc": "Anina",
+              "map": "/join lavarockbay",
+              "rows": [
+                {
+                  "name": "Scroll of Scorched Steel",
+                  "quantity": 99,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/scroll-of-scorched-steel",
+                  "notes": "Spellcraft: dùng Elemental Ink và tổ hợp rune trên trang cuộn."
+                },
+                {
+                  "name": "Akriloth's Scale",
+                  "quantity": 1500,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/akriloth-s-scale",
+                  "map": "/join gravestrike"
+                },
+                {
+                  "name": "Molten Core",
+                  "quantity": 150,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/molten-core",
+                  "map": "/join battleundere",
+                  "monster": "Dragoat / Hot Mama / Lava Guard và các quái khác"
+                },
+                {
+                  "name": "Volcanic Essence",
+                  "quantity": 10,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/volcanic-essence",
+                  "notes": "The Molten Heart của Anina đổi Molten Heart từ Kasuko lấy ×1, một lần mỗi ngày. Kiểm tra thêm nguồn theo trang material."
+                },
+                {
+                  "name": "Flame Heart",
+                  "quantity": 1,
+                  "wikiUrl": "https://aqwwiki.wikidot.com/flame-heart",
+                  "map": "/join ashfallcamp",
+                  "monster": "Smoldur"
+                }
+              ],
+              "ownedItems": [
+                {
+                  "name": "Necrotic Sword of Doom (Sword)",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/necrotic-sword-of-doom-sword"
+                }
+              ],
+              "preconditions": [
+                "Đường sự kiện mùa hè. Cần có Necrotic Sword of Doom (Sword) trong túi."
+              ],
+              "reward": "Burning Sword of Doom"
+            }
+          ],
+          "alternativeLocations": [
+            {
+              "label": "Lavarock Shore",
+              "mapCommand": "/join lavarockshore"
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://aqwwiki.wikidot.com/lavarock-bay",
+        "https://aqwwiki.wikidot.com/lavarock-shore",
+        "https://aqwwiki.wikidot.com/kasuko",
+        "https://aqwwiki.wikidot.com/volcanic-essence"
+      ],
+      "boostSnapshotPath": "content-sources/farm/review/wiki/burning-sword-of-doom.html"
+    },
+    {
+      "id": "deathknight-lord-merge",
+      "wikiUrl": "https://aqwwiki.wikidot.com/deathknight-lord-merge",
+      "routes": [
+        {
+          "id": "wiki-reviewed-merge",
+          "source": "https://aqwwiki.wikidot.com/bonecastle-merge",
+          "mapCommand": "/join bonecastle",
+          "steps": [
+            "Merge DeathKnight Lord Armor ×1 và Shadow Skull ×30 ở Bonecastle Merge hoặc Bonecastle Tower Merge.",
+            "Shadow Skull đến từ My Final Recipe của Chef Ramskull. Cần Legend để làm quest và nộp đủ sáu vật liệu mỗi lượt."
+          ],
+          "dependencyQuests": [
+            {
+              "id": "chef-ramskull-s-quests:my-final-recipe",
+              "quest": "My Final Recipe",
+              "source": "https://aqwwiki.wikidot.com/chef-ramskull-s-quests",
+              "npc": "Chef Ramskull",
+              "map": "/join bonecastle",
+              "rows": [
+                {
+                  "name": "Gamey Rat Meat",
+                  "quantity": 3,
+                  "map": "/join bonecastle",
+                  "monster": "Green Rat (Version 3)"
+                },
+                {
+                  "name": "Waiter's Notepad",
+                  "quantity": 1,
+                  "map": "/join bonecastle",
+                  "monster": "Undead Waiter"
+                },
+                {
+                  "name": "Turtle's Eggs",
+                  "quantity": 6,
+                  "map": "/join bonecastle",
+                  "monster": "Turtle (Level 10)"
+                },
+                {
+                  "name": "Ghoul \"Vinegar\"",
+                  "quantity": 6,
+                  "map": "/join bonecastle",
+                  "monster": "Ghoul (Level 10)"
+                },
+                {
+                  "name": "Spices",
+                  "quantity": 2,
+                  "map": "/join bonecastle",
+                  "monster": "Grateful Undead (Version 2)"
+                },
+                {
+                  "name": "Bag of Bone Flour",
+                  "quantity": 1,
+                  "map": "/join bonecastle",
+                  "monster": "The Butcher"
+                }
+              ],
+              "preconditions": [
+                "Cần Legend và hoàn thành Yurrod the Gold. Guide gốc ghi tối thiểu Level 50 cho chuỗi nhận Class."
+              ],
+              "ownedItems": [
+                {
+                  "name": "Silver DeathKnight Lord",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/silver-deathknight-lord"
+                },
+                {
+                  "name": "Golden DeathKnight Lord",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/golden-deathknight-lord"
+                }
+              ],
+              "reward": "Shadow Skull ×1 và Bonecastle Amulet ngẫu nhiên",
+              "rewardQuantity": 1,
+              "randomChoiceRewards": [
+                {
+                  "name": "Bonecastle Amulet",
+                  "quantity": 1
+                },
+                {
+                  "name": "Bonecastle Amulet",
+                  "quantity": 3
+                },
+                {
+                  "name": "Bonecastle Amulet",
+                  "quantity": 5
+                },
+                {
+                  "name": "Bonecastle Amulet",
+                  "quantity": 7
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://aqwwiki.wikidot.com/bonecastle-tower-merge",
+        "https://aqwwiki.wikidot.com/deathknight-lord-armor",
+        "https://aqwwiki.wikidot.com/shadow-skull",
+        "https://aqwwiki.wikidot.com/bonecastle-amulet"
+      ],
+      "boostReviewStatus": "unverified"
+    },
+    {
+      "id": "dragonlord-grandmaster",
+      "wikiUrl": "https://aqwwiki.wikidot.com/dragonlord-grandmaster",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+          "location": "Vasalkar Lair - Defend (2)",
+          "mapCommand": "/join lairdefend",
+          "npc": "Galanoth",
+          "steps": [
+            "Gặp Galanoth ở /join lairdefend, làm Flamefang Medals (×3) hoặc Mega Flamefang Medals (×1).",
+            "Làm SoulSucking Enemy bằng SoulWyvern Captured ×3 từ Soul Wyvern. Sau đó mở The Dragon Summoner và The Flame Dragon. Armor là thưởng ngẫu nhiên từ một trong hai quest."
+          ],
+          "quests": [
+            {
+              "id": "galanoth-s-quests:lairdefend-the-dragon-summoner",
+              "quest": "The Dragon Summoner",
+              "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+              "npc": "Galanoth",
+              "map": "/join lairdefend",
+              "rows": [
+                {
+                  "name": "Dragon Claw",
+                  "quantity": 3,
+                  "map": "/join lairdefend",
+                  "monster": "Dragon Summoner (Monster), Level 30",
+                  "temporary": true,
+                  "role": "tempQuestItem"
+                }
+              ],
+              "preconditions": [
+                "Hoàn thành Flamefang Medals hoặc Mega Flamefang Medals, rồi SoulSucking Enemy."
+              ],
+              "randomRewards": [
+                {
+                  "name": "DragonLord Grandmaster",
+                  "quantity": 1
+                }
+              ]
+            },
+            {
+              "id": "galanoth-s-quests:lairdefend-the-flame-dragon",
+              "quest": "The Flame Dragon",
+              "source": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+              "npc": "Galanoth",
+              "map": "/join lairdefend",
+              "rows": [
+                {
+                  "name": "Flame Dragon General Defeated",
+                  "quantity": 1,
+                  "map": "/join lairdefend",
+                  "monster": "Flame Dragon General (Level 60)",
+                  "temporary": true,
+                  "role": "tempQuestItem"
+                }
+              ],
+              "preconditions": [
+                "Hoàn thành The Dragon Summoner."
+              ],
+              "randomRewards": [
+                {
+                  "name": "DragonLord Grandmaster",
+                  "quantity": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "references": [
+        "https://aqwwiki.wikidot.com/vasalkar-lair-defend-2",
+        "https://aqwwiki.wikidot.com/galanoth-npc",
+        "https://aqwwiki.wikidot.com/dragon-summoner-monster",
+        "https://aqwwiki.wikidot.com/flame-dragon-general"
+      ],
+      "boostReviewStatus": "unverified"
+    },
+    {
+      "id": "empowered-blademaster",
+      "wikiUrl": "https://aqwwiki.wikidot.com/empowered-blademaster",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 35
+        },
+        {
+          "kind": "gold",
+          "percent": 25
+        },
+        {
+          "kind": "experience",
+          "percent": 25
+        },
+        {
+          "kind": "reputation",
+          "percent": 25
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25
+        }
+      ],
+      "boostSnapshotSha256": "bdf65ce1327dc4972e5c18f3fd0878353e68fa36289ca6278d6e35488b04aaaa",
+      "availability": "pseudo-rare",
+      "references": [
+        "https://aqwwiki.wikidot.com/calamitus-quests",
+        "https://aqwwiki.wikidot.com/ultra-dage",
+        "https://aqwwiki.wikidot.com/legion-token",
+        "https://aqwwiki.wikidot.com/dage-the-evil-insignia",
+        "https://aqwwiki.wikidot.com/blademaster-s-dual-katanas",
+        "https://aqwwiki.wikidot.com/living-blademaster",
+        "https://aqwwiki.wikidot.com/dark-unicorn-rib"
+      ],
+      "boostSnapshotPath": "content-sources/farm/review/wiki/empowered-blademaster.html"
+    },
+    {
+      "id": "empowered-blademaster-s-katana",
+      "wikiUrl": "https://aqwwiki.wikidot.com/empowered-blademaster-s-katana",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51
+        }
+      ],
+      "boostSnapshotSha256": "f43e82bc04b1e819e530cd5fee47adc725fca578393d432731ea0865398266da",
+      "availability": "pseudo-rare",
+      "references": [
+        "https://aqwwiki.wikidot.com/calamitus-quests",
+        "https://aqwwiki.wikidot.com/ultra-dage",
+        "https://aqwwiki.wikidot.com/legion-token",
+        "https://aqwwiki.wikidot.com/dage-the-evil-insignia",
+        "https://aqwwiki.wikidot.com/blademaster-s-dual-katanas",
+        "https://aqwwiki.wikidot.com/living-blademaster",
+        "https://aqwwiki.wikidot.com/dark-unicorn-rib"
+      ],
+      "boostSnapshotPath": "content-sources/farm/review/wiki/empowered-blademaster-s-katana.html"
+    },
+    {
+      "id": "empowered-bonfire-altar",
+      "wikiUrl": "https://aqwwiki.wikidot.com/empowered-bonfire-altar",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 35
+        },
+        {
+          "kind": "gold",
+          "percent": 25
+        },
+        {
+          "kind": "experience",
+          "percent": 25
+        },
+        {
+          "kind": "reputation",
+          "percent": 25
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25
+        }
+      ],
+      "boostSnapshotSha256": "896646266a51a9a97a90782dfe96589be30920038268b8cf86a58ded82c6b5d8",
+      "references": [
+        "https://aqwwiki.wikidot.com/calamitus-quests",
+        "https://aqwwiki.wikidot.com/ultra-dage",
+        "https://aqwwiki.wikidot.com/legion-token",
+        "https://aqwwiki.wikidot.com/dage-the-evil-insignia",
+        "https://aqwwiki.wikidot.com/legion-bonfire",
+        "https://aqwwiki.wikidot.com/legion-bonfire-altar",
+        "https://aqwwiki.wikidot.com/legion-forge-spawn"
+      ],
+      "boostSnapshotPath": "content-sources/farm/review/wiki/empowered-bonfire-altar.html"
+    },
+    {
+      "id": "empowered-caladbolg",
+      "wikiUrl": "https://aqwwiki.wikidot.com/empowered-caladbolg",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51
+        }
+      ],
+      "boostSnapshotSha256": "0906fd10bd1d41233abdcbcf7f23ecfaea985664698a8d3a0f5e9dbaa8ef9038",
+      "references": [
+        "https://aqwwiki.wikidot.com/calamitus-quests",
+        "https://aqwwiki.wikidot.com/ultra-dage",
+        "https://aqwwiki.wikidot.com/legion-token",
+        "https://aqwwiki.wikidot.com/dage-the-evil-insignia",
+        "https://aqwwiki.wikidot.com/caladbolg",
+        "https://aqwwiki.wikidot.com/dual-caladbolgs"
+      ],
+      "boostSnapshotPath": "content-sources/farm/review/wiki/empowered-caladbolg.html"
+    },
+    {
+      "id": "empowered-dark-caster",
+      "wikiUrl": "https://aqwwiki.wikidot.com/empowered-dark-caster",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 35
+        },
+        {
+          "kind": "gold",
+          "percent": 25
+        },
+        {
+          "kind": "experience",
+          "percent": 25
+        },
+        {
+          "kind": "reputation",
+          "percent": 25
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25
+        }
+      ],
+      "boostSnapshotSha256": "f3496d6f5e3ac093186263ff110afb97846826d93850c00a2c5a4511e3f400cc",
+      "availability": "pseudo-rare",
+      "references": [
+        "https://aqwwiki.wikidot.com/calamitus-quests",
+        "https://aqwwiki.wikidot.com/ultra-dage",
+        "https://aqwwiki.wikidot.com/legion-token",
+        "https://aqwwiki.wikidot.com/dage-the-evil-insignia",
+        "https://aqwwiki.wikidot.com/classic-dark-caster"
+      ],
+      "boostSnapshotPath": "content-sources/farm/review/wiki/empowered-dark-caster.html"
+    },
+    {
+      "id": "empowered-dual-caladbolgs",
+      "wikiUrl": "https://aqwwiki.wikidot.com/empowered-dual-caladbolgs",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51
+        }
+      ],
+      "boostSnapshotSha256": "2cb4fc8929ffd5807d6ed21b80e85423d2106e6678f664dce1343246e307f470",
+      "references": [
+        "https://aqwwiki.wikidot.com/calamitus-quests",
+        "https://aqwwiki.wikidot.com/ultra-dage",
+        "https://aqwwiki.wikidot.com/legion-token",
+        "https://aqwwiki.wikidot.com/dage-the-evil-insignia",
+        "https://aqwwiki.wikidot.com/caladbolg",
+        "https://aqwwiki.wikidot.com/dual-caladbolgs"
+      ],
+      "boostSnapshotPath": "content-sources/farm/review/wiki/empowered-dual-caladbolgs.html"
+    },
+    {
+      "id": "empowered-dual-hollowborn-caladbolgs",
+      "wikiUrl": "https://aqwwiki.wikidot.com/empowered-dual-hollowborn-caladbolgs",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51
+        }
+      ],
+      "boostSnapshotSha256": "4fc0005afe1dd7f1871945f0574e21a314caa0857d6991dc0ad04db79d2fdbd3",
+      "routes": [
+        {
+          "id": "ultra-route-empowered-dual-hollowborn-caladbolgs",
+          "source": "https://aqwwiki.wikidot.com/dage-challenge-merge",
+          "location": "Dage Challenge Merge",
+          "mapCommand": "/join dagechallenge",
+          "npc": "Calamitus",
+          "alternativeLocations": [
+            {
+              "label": "Dage Challenge Merge · Ultra Dage",
+              "mapCommand": "/join ultradage"
+            }
+          ],
+          "steps": [
+            "Mở Dage Challenge Merge của Calamitus ở /join dagechallenge hoặc /join ultradage. Nộp đúng hai vũ khí cùng biến thể."
+          ]
+        }
+      ],
+      "references": [
+        "https://aqwwiki.wikidot.com/calamitus-quests",
+        "https://aqwwiki.wikidot.com/ultra-dage",
+        "https://aqwwiki.wikidot.com/legion-token",
+        "https://aqwwiki.wikidot.com/dage-the-evil-insignia",
+        "https://aqwwiki.wikidot.com/caladbolg",
+        "https://aqwwiki.wikidot.com/dual-caladbolgs",
+        "https://aqwwiki.wikidot.com/dage-challenge",
+        "https://aqwwiki.wikidot.com/dage-challenge-merge",
+        "https://aqwwiki.wikidot.com/dual-hollowborn-caladbolgs"
+      ],
+      "boostSnapshotPath": "content-sources/farm/review/wiki/empowered-dual-hollowborn-caladbolgs.html"
+    },
+    {
+      "id": "empowered-dual-katanas",
+      "wikiUrl": "https://aqwwiki.wikidot.com/empowered-dual-katanas",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51
+        }
+      ],
+      "boostSnapshotSha256": "1eb05ad2de06497bc08639555b335490d14c5d501b46651b4fbf48a54baac337",
+      "availability": "pseudo-rare",
+      "references": [
+        "https://aqwwiki.wikidot.com/calamitus-quests",
+        "https://aqwwiki.wikidot.com/ultra-dage",
+        "https://aqwwiki.wikidot.com/legion-token",
+        "https://aqwwiki.wikidot.com/dage-the-evil-insignia",
+        "https://aqwwiki.wikidot.com/blademaster-s-dual-katanas",
+        "https://aqwwiki.wikidot.com/living-blademaster",
+        "https://aqwwiki.wikidot.com/dark-unicorn-rib"
+      ],
+      "boostSnapshotPath": "content-sources/farm/review/wiki/empowered-dual-katanas.html"
+    },
+    {
+      "id": "empowered-forge-spawn",
+      "wikiUrl": "https://aqwwiki.wikidot.com/empowered-forge-spawn",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 35
+        },
+        {
+          "kind": "gold",
+          "percent": 25
+        },
+        {
+          "kind": "experience",
+          "percent": 25
+        },
+        {
+          "kind": "reputation",
+          "percent": 25
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25
+        }
+      ],
+      "boostSnapshotSha256": "12e06d44d1dcb12a60e380cd5f3751c0560dc99add6c456987f361df2acdb49e",
+      "references": [
+        "https://aqwwiki.wikidot.com/calamitus-quests",
+        "https://aqwwiki.wikidot.com/ultra-dage",
+        "https://aqwwiki.wikidot.com/legion-token",
+        "https://aqwwiki.wikidot.com/dage-the-evil-insignia",
+        "https://aqwwiki.wikidot.com/legion-bonfire",
+        "https://aqwwiki.wikidot.com/legion-bonfire-altar",
+        "https://aqwwiki.wikidot.com/legion-forge-spawn"
+      ],
+      "boostSnapshotPath": "content-sources/farm/review/wiki/empowered-forge-spawn.html"
+    },
+    {
+      "id": "empowered-hollowborn-caladbolg",
+      "wikiUrl": "https://aqwwiki.wikidot.com/empowered-hollowborn-caladbolg",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51
+        }
+      ],
+      "boostSnapshotSha256": "26372118e7b8fbe99287dbeff961ffd4d449aa4de293c29ca7791df8e811cf75",
+      "routes": [
+        {
+          "id": "ultra-route-empowered-hollowborn-caladbolg",
+          "source": "https://aqwwiki.wikidot.com/dage-challenge-merge",
+          "location": "Dage Challenge Merge",
+          "mapCommand": "/join dagechallenge",
+          "npc": "Calamitus",
+          "alternativeLocations": [
+            {
+              "label": "Dage Challenge Merge · Ultra Dage",
+              "mapCommand": "/join ultradage"
+            }
+          ],
+          "steps": [
+            "Mở Dage Challenge Merge của Calamitus ở /join dagechallenge hoặc /join ultradage. Nộp đúng hai vũ khí cùng biến thể."
+          ]
+        }
+      ],
+      "references": [
+        "https://aqwwiki.wikidot.com/calamitus-quests",
+        "https://aqwwiki.wikidot.com/ultra-dage",
+        "https://aqwwiki.wikidot.com/legion-token",
+        "https://aqwwiki.wikidot.com/dage-the-evil-insignia",
+        "https://aqwwiki.wikidot.com/caladbolg",
+        "https://aqwwiki.wikidot.com/dual-caladbolgs",
+        "https://aqwwiki.wikidot.com/dage-challenge",
+        "https://aqwwiki.wikidot.com/dage-challenge-merge",
+        "https://aqwwiki.wikidot.com/hollowborn-caladbolg"
+      ],
+      "boostSnapshotPath": "content-sources/farm/review/wiki/empowered-hollowborn-caladbolg.html"
+    },
+    {
+      "id": "empowered-lich-king",
+      "wikiUrl": "https://aqwwiki.wikidot.com/empowered-lich-king",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 35
+        },
+        {
+          "kind": "gold",
+          "percent": 25
+        },
+        {
+          "kind": "experience",
+          "percent": 25
+        },
+        {
+          "kind": "reputation",
+          "percent": 25
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25
+        }
+      ],
+      "boostSnapshotSha256": "f05543df903775b61cd5cda3818c648eaf7a4229096af72c6960c5063afa2ee6",
+      "references": [
+        "https://aqwwiki.wikidot.com/calamitus-quests",
+        "https://aqwwiki.wikidot.com/ultra-dage",
+        "https://aqwwiki.wikidot.com/legion-token",
+        "https://aqwwiki.wikidot.com/dage-the-evil-insignia",
+        "https://aqwwiki.wikidot.com/original-paragon-helm",
+        "https://aqwwiki.wikidot.com/ultimate-lich-king-permanent",
+        "https://aqwwiki.wikidot.com/ultimate-lich-king-helm"
+      ],
+      "boostSnapshotPath": "content-sources/farm/source-recovery/wiki/empowered-lich-king.html"
+    },
+    {
+      "id": "empowered-oblivion-blade",
+      "wikiUrl": "https://aqwwiki.wikidot.com/empowered-oblivion-blade",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51
+        }
+      ],
+      "boostSnapshotSha256": "ba9adf411105a293094c60cc8d82f0ced9d92bbe006f9322fb2788e9deafe27c",
+      "availability": "pseudo-rare",
+      "references": [
+        "https://aqwwiki.wikidot.com/nulgath-s-quests",
+        "https://aqwwiki.wikidot.com/ultra-nulgath",
+        "https://aqwwiki.wikidot.com/nulgath-insignia",
+        "https://aqwwiki.wikidot.com/oblivion-blade-of-nulgath-sword",
+        "https://aqwwiki.wikidot.com/voucher-of-nulgath-non-mem",
+        "https://aqwwiki.wikidot.com/blood-gem-of-the-archfiend",
+        "https://aqwwiki.wikidot.com/totem-of-nulgath"
+      ],
+      "boostSnapshotPath": "content-sources/farm/review/wiki/empowered-oblivion-blade.html"
+    }
+  ],
+  "materialQuests": [
+    {
+      "name": "Volcanic Essence",
+      "quest": {
+        "id": "anina-s-quests:the-molten-heart",
+        "quest": "The Molten Heart",
+        "source": "https://aqwwiki.wikidot.com/anina-s-quests",
+        "npc": "Anina",
+        "map": "/join lavarockshore",
+        "rows": [
+          {
+            "name": "Molten Heart",
+            "quantity": 1,
+            "map": "/join lavarockshore",
+            "monster": "Kasuko",
+            "temporary": true,
+            "role": "tempQuestItem"
+          }
+        ],
+        "repeatability": "daily",
+        "reward": "Volcanic Essence ×1",
+        "rewardQuantity": 1
+      }
+    },
+    {
+      "name": "Shadow Skull",
+      "quest": {
+        "id": "chef-ramskull-s-quests:my-final-recipe",
+        "quest": "My Final Recipe",
+        "source": "https://aqwwiki.wikidot.com/chef-ramskull-s-quests",
+        "npc": "Chef Ramskull",
+        "map": "/join bonecastle",
+        "rows": [
+          {
+            "name": "Gamey Rat Meat",
+            "quantity": 3,
+            "map": "/join bonecastle",
+            "monster": "Green Rat (Version 3)"
+          },
+          {
+            "name": "Waiter's Notepad",
+            "quantity": 1,
+            "map": "/join bonecastle",
+            "monster": "Undead Waiter"
+          },
+          {
+            "name": "Turtle's Eggs",
+            "quantity": 6,
+            "map": "/join bonecastle",
+            "monster": "Turtle (Level 10)"
+          },
+          {
+            "name": "Ghoul \"Vinegar\"",
+            "quantity": 6,
+            "map": "/join bonecastle",
+            "monster": "Ghoul (Level 10)"
+          },
+          {
+            "name": "Spices",
+            "quantity": 2,
+            "map": "/join bonecastle",
+            "monster": "Grateful Undead (Version 2)"
+          },
+          {
+            "name": "Bag of Bone Flour",
+            "quantity": 1,
+            "map": "/join bonecastle",
+            "monster": "The Butcher"
+          }
+        ],
+        "preconditions": [
+          "Cần Legend và hoàn thành Yurrod the Gold. Guide gốc ghi tối thiểu Level 50 cho chuỗi nhận Class."
+        ],
+        "ownedItems": [
+          {
+            "name": "Silver DeathKnight Lord",
+            "wikiUrl": "https://aqwwiki.wikidot.com/silver-deathknight-lord"
+          },
+          {
+            "name": "Golden DeathKnight Lord",
+            "wikiUrl": "https://aqwwiki.wikidot.com/golden-deathknight-lord"
+          }
+        ],
+        "reward": "Shadow Skull ×1 và Bonecastle Amulet ngẫu nhiên",
+        "rewardQuantity": 1,
+        "randomChoiceRewards": [
+          {
+            "name": "Bonecastle Amulet",
+            "quantity": 1
+          },
+          {
+            "name": "Bonecastle Amulet",
+            "quantity": 3
+          },
+          {
+            "name": "Bonecastle Amulet",
+            "quantity": 5
+          },
+          {
+            "name": "Bonecastle Amulet",
+            "quantity": 7
+          }
+        ]
+      }
+    }
+  ],
+  "questSourceUrls": [
+    "https://aqwwiki.wikidot.com/nulgath-s-minions-quests",
+    "https://aqwwiki.wikidot.com/anina-s-quests",
+    "https://aqwwiki.wikidot.com/gole-den-s-quests",
+    "https://aqwwiki.wikidot.com/chef-ramskull-s-quests",
+    "https://aqwwiki.wikidot.com/galanoth-s-quests"
+  ]
+}

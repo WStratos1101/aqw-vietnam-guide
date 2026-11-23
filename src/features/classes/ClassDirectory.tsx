@@ -111,7 +111,7 @@ export function ClassDirectory() {
     <main id="main" className="class-codex class-directory">
       <header className="class-intro">
         <div>
-          <p className="class-label">AdventureQuest Worlds</p>
+          <p className="class-label">ADVENTURE QUEST WORLD / CLASS CODEX</p>
           <h1 className="codex-heading">Class Codex</h1>
         </div>
       </header>
@@ -232,11 +232,6 @@ export function ClassDirectory() {
           </button>
         </nav>
       )}
-      <nav className="class-guide-links" aria-label="Hướng dẫn hệ thống Class">
-        <a href="/class/general-class">Tổng quan Class</a>
-        <a href="/class/class-mechanic">Cơ chế Class</a>
-        <a href="/class/class-enhancements">Enhancement</a>
-      </nav>
     </main>
   );
 }

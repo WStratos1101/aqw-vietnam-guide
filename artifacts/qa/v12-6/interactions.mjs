@@ -1835,13 +1835,14 @@ var catalog_default = [
     slug: "archmage-am",
     aliases: [],
     name: "ArchMage (AM)",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "Ph\xE1p s\u01B0 \u0111\xE1nh nhi\u1EC1u m\u1EE5c ti\xEAu, chuy\u1EC3n gi\u1EEFa Corporeal v\xE0 Astral b\u1EB1ng Arcane Sigil.",
+    longDescription: "Immolation m\u1EA1nh h\u01A1n khi MP th\u1EA5p, c\xF2n Supernova t\u0103ng s\xE1t th\u01B0\u01A1ng khi HP th\u1EA5p. Glacial Impact h\u1ED3i 15 MP v\xE0 \u0111\u1EB7t Cryostasis. Arcane Sigil ti\xEAu 40% HP hi\u1EC7n t\u1EA1i. Corporeal t\u0103ng END, ch\xED m\u1EA1ng v\xE0 h\u1ED3i m\xE1u, c\xF2n Astral thi\xEAn v\u1EC1 h\u1ED3i mana v\xE0 s\xE1t th\u01B0\u01A1ng theo th\u1EDDi gian.",
     image: "class-archmage-am",
     role: [
+      "Farming",
       "DPS"
     ],
-    playstyle: "S\xE1t th\u01B0\u01A1ng theo nh\u1ECBp k\u1EF9 n\u0103ng",
+    playstyle: "\u0110\u1ED5i d\u1EA1ng theo Arcane Sigil v\xE0 qu\u1EA3n l\xFD MP/HP",
     acquisitionType: [],
     acquisitionSummary: "Legacy \xB7 Ho\xE0n th\xE0nh Quest: Archmage's Ascension",
     strengths: [],
@@ -1876,7 +1877,7 @@ var catalog_default = [
     sourceGuide: "/class/archmage-am",
     skillCount: 13,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Immolation: An infinite range attack that deals damage to 3 hostile targets. Glacial Impact: An infinite range attack that deals damage to 3 hostile targets.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/archmage-class",
     difficulty: "Endgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng bi\xEAn t\u1EADp theo \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu v\xE0 h\u01B0\u1EDBng d\u1EABn Class \u0111\xE3 l\u01B0u; kh\xF4ng ph\u1EA3i nh\xE3n ch\xEDnh th\u1EE9c c\u1EE7a game.",
     difficultyStatus: "editorial",
@@ -2167,13 +2168,13 @@ var catalog_default = [
     slug: "barber",
     aliases: [],
     name: "Barber",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "Barber t\u0103ng ch\xED m\u1EA1ng v\xE0 Haste cho b\u1EA3n th\xE2n c\xF9ng t\u1ED1i \u0111a hai \u0111\u1ED3ng \u0111\u1ED9i.",
+    longDescription: "Good looks l\xE0 buff ch\u1EE7 l\u1EF1c cho nh\xF3m nh\u1ECF. Snip Snip t\xEDch hai DoT, Barbicide Spillage \xE1p hi\u1EC7u \u1EE9ng kh\u1ED1ng ch\u1EBF v\xE0 Always Open! d\xF9ng 40 MP \u0111\u1EC3 \u0111\xE1nh \u0111\u01A1n m\u1EE5c ti\xEAu.",
     image: "class-barber",
     role: [
       "Support"
     ],
-    playstyle: "Duy tr\xEC buff v\xE0 h\u1ED7 tr\u1EE3 \u0111\u1ED9i",
+    playstyle: "Duy tr\xEC buff ch\xED m\u1EA1ng v\xE0 t\u1ED1c \u0111\u1ED9 \u0111\xE1nh",
     acquisitionType: [],
     acquisitionSummary: "Free \xB7 Barber Class \xB7 Arz / Class Hall A \xB7 +4 ph\u01B0\u01A1ng \xE1n",
     strengths: [],
@@ -2208,7 +2209,7 @@ var catalog_default = [
     sourceGuide: "/class/barber",
     skillCount: 8,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Good looks: Your friends around you are captivated by your charisma and wisdom and are more motivated in combat. Applies Looking Sharp and Encouraged to you and up to 2 allies, which increases Crit Chance by 5%, stacking to 5, and Haste by 10%. Both effects last 10 seconds.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/barber",
     difficulty: "Newbie",
     difficultyBasis: "Barber: Bev\u2019s Wig Shop, Battleon Town, 0 AC.",
     difficultyStatus: "editorial",
@@ -2225,13 +2226,14 @@ var catalog_default = [
     slug: "battlemage-dark-royal-battlemage-dbm-rbm",
     aliases: [],
     name: "BattleMage - Dark/Royal BattleMage (DBM/RBM)",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "BattleMage c\u01B0\u1EDDng h\xF3a ph\xE9p \u0111\xE1nh t\u1ED1i \u0111a ba m\u1EE5c ti\xEAu v\xE0 t\u0103ng s\xE1t th\u01B0\u01A1ng khi MP th\u1EA5p.",
+    longDescription: "Enchanted Blade t\u1EA1o c\u1EEDa s\u1ED5 buff ng\u1EAFn. Arcane Devastation v\xE0 Arcane Fire m\u1EA1nh h\u01A1n khi MP th\u1EA5p. Explosive Shield gi\u1EA3m s\xE1t th\u01B0\u01A1ng nh\u1EADn v\xE0 h\u1ED3i m\xE1u, gi\xFAp \u0111\u1ED5i t\u1EEB s\xE1t th\u01B0\u01A1ng sang ph\xF2ng th\u1EE7 khi c\u1EA7n.",
     image: "class-battlemage-dark-royal-battlemage-dbm-rbm",
     role: [
+      "Farming",
       "DPS"
     ],
-    playstyle: "S\xE1t th\u01B0\u01A1ng theo nh\u1ECBp k\u1EF9 n\u0103ng",
+    playstyle: "D\u1ED3n s\xE1t th\u01B0\u01A1ng ph\xE9p di\u1EC7n r\u1ED9ng khi MP th\u1EA5p",
     acquisitionType: [],
     acquisitionSummary: "2,000 ACs \xB7 BattleMage (Shop) \xB7 Swordhaven Castle (Location) / Swordhaven Castle Roof / Swordhaven Falls / Ultra Alteon (Location) \xB7 +3 ph\u01B0\u01A1ng \xE1n",
     strengths: [],
@@ -2266,7 +2268,7 @@ var catalog_default = [
     sourceGuide: "/class/battlemage-dark-royal-battlemage-dbm-rbm",
     skillCount: 8,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Arcane Strike: A long range attack that deals damage to 1 target. Arcane Devastation: A long range attack that deals damage to 3 hostile targets.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/battlemage-class",
     difficulty: "Midgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
@@ -2304,13 +2306,13 @@ var catalog_default = [
     slug: "beastmaster",
     aliases: [],
     name: "BeastMaster",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "BeastMaster ph\u1ED1i h\u1EE3p Signal Arrow v\xE0 c\xE1c l\u1EC7nh cho th\xFA \u0111\u1EC3 \u0111\xE1nh \u0111\u01A1n m\u1EE5c ti\xEAu.",
+    longDescription: "Borrowed Wings h\u1ED3i m\xE1u v\xE0 t\u0103ng n\xE9. Misdirection gi\u1EA3m kh\xE1ng s\xE1t th\u01B0\u01A1ng c\u1EE7a \u0111\u1ECBch, Treat t\u0103ng s\xE1t th\u01B0\u01A1ng g\xE2y ra v\xE0 gi\u1EA3m n\xE9 c\u1EE7a \u0111\u1ECBch. Follow Up t\xEDch Uplifting \u0111\u1EC3 t\u0103ng s\xE1t th\u01B0\u01A1ng v\u1EADt l\xFD.",
     image: "class-beastmaster",
     role: [
       "DPS"
     ],
-    playstyle: "S\xE1t th\u01B0\u01A1ng theo nh\u1ECBp k\u1EF9 n\u0103ng",
+    playstyle: "\u0110\xE1nh xen auto attack v\u1EDBi l\u1EC7nh th\xFA \u0111\u1ED3ng h\xE0nh",
     acquisitionType: [],
     acquisitionSummary: "2,000 ACs \xB7 BeastMaster AC Shop \xB7 Faith / Northpointe \xB7 +3 ph\u01B0\u01A1ng \xE1n",
     strengths: [],
@@ -2345,7 +2347,7 @@ var catalog_default = [
     sourceGuide: "/class/beastmaster",
     skillCount: 8,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Signal Arrow: A long range attack that deals damage to 1 target. Go for the Eyes: A long range attack that deals damage to 1 target.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/beastmaster-ac",
     difficulty: "Midgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
@@ -3557,13 +3559,14 @@ var catalog_default = [
     slug: "deathknight-lord-dkl",
     aliases: [],
     name: "Deathknight Lord (DKL)",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "DeathKnight Lord t\xEDch Bone Gathered \u0111\u1EC3 t\u0103ng s\xE1t th\u01B0\u01A1ng ho\u1EB7c \u0111\u1ED5i l\u1EA5y h\u1ED3i m\xE1u v\xE0 kh\xE1ng s\xE1t th\u01B0\u01A1ng.",
+    longDescription: "Harvest Bone t\u1EA1o stack. Curse of Grimskull v\xE0 Bone Gauntlet \u0111\xE1nh t\u1EDBi ba \u0111\u1ECBch, trong \u0111\xF3 Bone Gauntlet \xE9p m\u1EE5c ti\xEAu \u0111\xE1nh m\xECnh trong 4 gi\xE2y. Cerement ti\xEAu stack \u0111\u1EC3 h\u1ED3i m\xE1u v\xE0 t\u0103ng kh\xE1ng s\xE1t th\u01B0\u01A1ng.",
     image: "class-deathknight-lord-dkl",
     role: [
-      "Tank"
+      "Tank",
+      "Farming"
     ],
-    playstyle: "Ki\u1EC3m so\xE1t Focus theo \u0111\u1ED9i h\xECnh",
+    playstyle: "T\xEDch x\u01B0\u01A1ng v\xE0 c\u0103n th\u1EDDi \u0111i\u1EC3m Focus",
     acquisitionType: [],
     acquisitionSummary: "Merge t\u1EA1i: Bonecastle Merge \xB7 +3 ph\u01B0\u01A1ng \xE1n",
     strengths: [],
@@ -3598,7 +3601,7 @@ var catalog_default = [
     sourceGuide: "/class/deathknight-lord-dkl",
     skillCount: 8,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Bone Gauntlet: Strike with your Bone Gauntlet, dealing damage based on Bone Gathered stacks. Applies Deathgrasp for 15 seconds, a DoT that reduces Outgoing Damage by 20%, plus an additional 3% for each stack of Bone Harvested. Also applies Focus for 4 seconds, forcing your targets to attack only you for the duration.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/deathknight-lord-merge",
     difficulty: "Midgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
@@ -3927,13 +3930,13 @@ var catalog_default = [
     slug: "dragon-dragonsoul-shadow-dragon-shinobi-dss-sds",
     aliases: [],
     name: "Dragon/DragonSoul/Shadow Dragon Shinobi (DSS/SDS)",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "Dragon Shinobi t\xEDch Shadow Kunai v\xE0 d\xF9ng Flaming Dragon \u0111\u1EC3 duy tr\xEC s\xE1t th\u01B0\u01A1ng theo th\u1EDDi gian.",
+    longDescription: "Shadow Kunai v\xE0 Flaming Dragon c\xF9ng t\u1EA1o stack DoT. Chi Heal h\u1ED3i m\xE1u v\u1EDBi chi ph\xED 70 MP. Shadow Soul h\u1ED3i mana v\xE0 gi\u1EA3m s\xE1t th\u01B0\u01A1ng nh\u1EADn trong l\xFAc thi\u1EC1n, nh\u01B0ng t\u1EA1m kh\xF3a t\u1EA5n c\xF4ng v\xE0 k\u1EF9 n\u0103ng.",
     image: "class-dragon-dragonsoul-shadow-dragon-shinobi-dss-sds",
     role: [
-      "Support"
+      "DPS"
     ],
-    playstyle: "Duy tr\xEC buff v\xE0 h\u1ED7 tr\u1EE3 \u0111\u1ED9i",
+    playstyle: "T\xEDch DoT \u0111\u01A1n m\u1EE5c ti\xEAu v\xE0 gi\u1EEF mana",
     acquisitionType: [],
     acquisitionSummary: "Merge t\u1EA1i: DragonSoul Shinobi (Shop) \xB7 +2 ph\u01B0\u01A1ng \xE1n",
     strengths: [],
@@ -3968,7 +3971,7 @@ var catalog_default = [
     sourceGuide: "/class/dragon-dragonsoul-shadow-dragon-shinobi-dss-sds",
     skillCount: 8,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Shadow Kunai: Throw a deadly shadow poison tipped kunai at your target. Shadow kunai will continually damage your opponent from a far, stacking 10 times and lasting 8 seconds if not restacked. You gain foresight with each throw, making all auto attacks within the next 5 seconds crit.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/dragon-shinobi-class-ac",
     difficulty: "Midgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
@@ -4069,13 +4072,13 @@ var catalog_default = [
     slug: "dragonslayer-ds",
     aliases: [],
     name: "Dragonslayer (DS)",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "Dragonslayer \u0111\xE1nh \u0111\u01A1n m\u1EE5c ti\xEAu v\xE0 d\xF9ng Dragonbane \u0111\u1EC3 c\u01B0\u1EDDng h\xF3a k\u1EF9 n\u0103ng k\u1EBF ti\u1EBFp tr\xEAn Dragonkin.",
+    longDescription: "Tr\xEAn Dragonkin, Dragon\u2019s Bane \u0111\u1EB7t d\u1EA5u Dragonbane. Scorched Steel th\xEAm gi\u1EA3m kh\xE1ng, Impale t\u0103ng \xE1p l\u1EF1c DoT v\xE0 Incapacitate th\xEAm gi\u1EA3m s\xE1t th\u01B0\u01A1ng c\xF9ng cho\xE1ng n\u1EBFu ti\xEAu d\u1EA5u. B\u1ED9 k\u1EF9 n\u0103ng n\xE0y thu\u1ED9c AQWorlds.",
     image: "class-dragonslayer-ds",
     role: [
       "DPS"
     ],
-    playstyle: "S\xE1t th\u01B0\u01A1ng theo nh\u1ECBp k\u1EF9 n\u0103ng",
+    playstyle: "K\xEDch ho\u1EA1t hi\u1EC7u \u1EE9ng ph\u1EE5 tr\xEAn Dragonkin",
     acquisitionType: [],
     acquisitionSummary: "0 ACs \xB7 Dragonslayer (Shop) \xB7 BattleCon (Location) / Dragon's Altar / Vasalkar's Lair \xB7 +1 ph\u01B0\u01A1ng \xE1n",
     strengths: [],
@@ -4110,7 +4113,7 @@ var catalog_default = [
     sourceGuide: "/class/dragonslayer-ds",
     skillCount: 13,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Auto Attack: A short range attack that deals damage to 1 target. Scorched Steel: A short range attack that deals damage to 1 target.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/dragonslayer-class",
     difficulty: "Midgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
@@ -4316,13 +4319,13 @@ var catalog_default = [
     slug: "enforcer-protosartorium",
     aliases: [],
     name: "Enforcer - ProtoSartorium",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "Enforcer v\xE0 ProtoSartorium d\xF9ng c\xF9ng b\u1ED9 k\u1EF9 n\u0103ng Dwakel, g\u1ED3m h\u1ED3i ph\u1EE5c v\xE0 \u0111\xE1nh lan.",
+    longDescription: "Event Horizon c\u01B0\u1EDDng h\xF3a gi\xE1p v\xE0 h\u1ED3i m\xE1u theo th\u1EDDi gian. Plasma Bolt g\xE2y th\xEAm s\xE1t th\u01B0\u01A1ng khi \u0111ang Supercharged v\xE0 ti\xEAu tr\u1EA1ng th\xE1i n\xE0y. Arc Lightning n\u1EA3y qua t\u1ED1i \u0111a b\u1ED1n m\u1EE5c ti\xEAu.",
     image: "class-enforcer-protosartorium",
     role: [
       "DPS"
     ],
-    playstyle: "S\xE1t th\u01B0\u01A1ng theo nh\u1ECBp k\u1EF9 n\u0103ng",
+    playstyle: "Gi\u1EEF nh\u1ECBp h\u1ED3i m\xE1u r\u1ED3i ti\xEAu Supercharged",
     acquisitionType: [],
     acquisitionSummary: "Ho\xE0n th\xE0nh Quest: Protosartorium Parts \xB7 +1 ph\u01B0\u01A1ng \xE1n",
     strengths: [],
@@ -4357,7 +4360,7 @@ var catalog_default = [
     sourceGuide: "/class/enforcer-protosartorium",
     skillCount: 7,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Auto Attack: A short range attack that deals damage to 1 target. Jackhammer: A medium range attack that deals damage to 2 hostile targets.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/enforcer",
     difficulty: "Midgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
@@ -5268,13 +5271,14 @@ var catalog_default = [
     slug: "healer-acolyte-witch",
     aliases: [],
     name: "Healer - Acolyte - Witch",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "Healer h\u1ED3i m\xE1u t\u1ED1i \u0111a b\u1EA3y m\u1EE5c ti\xEAu th\xE2n thi\u1EC7n v\xE0 \u0111\u1EB7t Energy Flow \u0111\u1EC3 l\u1EA5y MP t\u1EEB giao tranh.",
+    longDescription: "Healing Word h\u1ED3i m\u1EA1nh cho m\u1EE5c ti\xEAu ch\xEDnh r\u1ED3i h\u1ED3i \xEDt h\u01A1n cho t\u1ED1i \u0111a s\xE1u m\u1EE5c ti\xEAu th\xEAm. Energy Flow t\u1EA1o nh\u1ECBp h\u1ED3i mana v\xE0 gi\u1EA3m s\xE1t th\u01B0\u01A1ng \u0111\u1ECBch g\xE2y ra. Holy g\xE2y th\xEAm s\xE1t th\u01B0\u01A1ng l\xEAn Undead.",
     image: "class-healer-acolyte-witch",
     role: [
-      "Healer"
+      "Healer",
+      "Support"
     ],
-    playstyle: "Duy tr\xEC h\u1ED3i ph\u1EE5c cho \u0111\u1ED3ng \u0111\u1ED9i",
+    playstyle: "H\u1ED3i m\xE1u nh\xF3m v\xE0 \u0111\u1EB7t Energy Flow tr\u01B0\u1EDBc khi d\u1ED3n k\u1EF9 n\u0103ng",
     acquisitionType: [],
     acquisitionSummary: "Character Creation \xB7 +5 ph\u01B0\u01A1ng \xE1n",
     strengths: [],
@@ -5309,7 +5313,7 @@ var catalog_default = [
     sourceGuide: "/class/healer-acolyte-witch",
     skillCount: 7,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Healing Word: Heals yourself or a friendly target for a large amount and up to 6 additional nearby targets for a smaller amount. Applies Radiance to the first target, healing them over time for 16 seconds.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/healer",
     difficulty: "Newbie",
     difficultyBasis: "Class c\u01A1 b\u1EA3n c\xF3 th\u1EC3 ch\u1ECDn khi t\u1EA1o nh\xE2n v\u1EADt.",
     difficultyStatus: "editorial",
@@ -5549,13 +5553,14 @@ var catalog_default = [
     slug: "kathool-adept-ka",
     aliases: [],
     name: "Kathool Adept (KA)",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "Kathool Adept t\xEDch Madness tr\xEAn \u0111\u1ECBch, d\xF9ng Feeding \u0111\u1EC3 t\u1EF1 h\u1ED3i v\xE0 c\u01B0\u1EDDng h\xF3a Frenzied Feast.",
+    longDescription: "Tentacle Slam t\u1EA1o Feeding. Frenzied Feast ti\xEAu n\u0103m stack \u0111\u1EC3 t\u0103ng s\xE1t th\u01B0\u01A1ng v\xE0 t\u1ED1c \u0111\u1ED9 t\xEDch Madness. Call of Kathool! \u0111\xE1nh t\u1ED1i \u0111a ba \u0111\u1ECBch v\xE0 m\u1EDF debuff \u1EDF c\xE1c m\u1ED1c 5, 20 v\xE0 50 Madness.",
     image: "class-kathool-adept-ka",
     role: [
+      "Farming",
       "DPS"
     ],
-    playstyle: "S\xE1t th\u01B0\u01A1ng theo nh\u1ECBp k\u1EF9 n\u0103ng",
+    playstyle: "Qu\u1EA3n l\xFD Feeding v\xE0 Madness tr\xEAn nhi\u1EC1u m\u1EE5c ti\xEAu",
     acquisitionType: [],
     acquisitionSummary: "Ho\xE0n th\xE0nh Quest: Call of Kathool",
     strengths: [],
@@ -5590,7 +5595,7 @@ var catalog_default = [
     sourceGuide: "/class/kathool-adept-ka",
     skillCount: 8,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Nightmare Gaze: An infinite range attack that deals damage to 3 hostile targets. Tentacle Slam: An infinite range attack that deals damage to 3 hostile targets.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/kathool-adept",
     difficulty: "Endgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng bi\xEAn t\u1EADp AQWVN: Kathool Adept.",
     difficultyStatus: "editorial",
@@ -7133,13 +7138,14 @@ var catalog_default = [
     slug: "paladin-silver-paladin",
     aliases: [],
     name: "Paladin - Silver Paladin",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "Paladin duy tr\xEC kh\xE1ng s\xE1t th\u01B0\u01A1ng v\u1EDBi Abolish v\xE0 h\u1ED3i m\xE1u cho t\u1ED1i \u0111a ba m\u1EE5c ti\xEAu th\xE2n thi\u1EC7n, k\u1EC3 c\u1EA3 b\u1EA3n th\xE2n.",
+    longDescription: "Abolish c\u1ED9ng d\u1ED3n t\u1ED1i \u0111a 10 l\u1EA7n. Healing Word h\u1ED3i m\xE1u nh\xF3m nh\u1ECF. Exorcise \u0111\xE1nh nhi\u1EC1u \u0111\u1ECBch v\xE0 m\u1EA1nh h\u01A1n tr\xEAn Undead, c\xF2n Blinding Light gi\u1EA3m Hit Chance c\u1EE7a \u0111\u1ECBch.",
     image: "class-paladin-silver-paladin",
     role: [
+      "Tank",
       "Healer"
     ],
-    playstyle: "Duy tr\xEC h\u1ED3i ph\u1EE5c cho \u0111\u1ED3ng \u0111\u1ED9i",
+    playstyle: "T\xEDch gi\u1EA3m s\xE1t th\u01B0\u01A1ng r\u1ED3i h\u1ED3i cho nh\xF3m nh\u1ECF",
     acquisitionType: [],
     acquisitionSummary: "0 ACs \xB7 Paladin (Shop) \xB7 Lightguard Keep \xB7 +5 ph\u01B0\u01A1ng \xE1n",
     strengths: [],
@@ -7174,7 +7180,7 @@ var catalog_default = [
     sourceGuide: "/class/paladin-silver-paladin",
     skillCount: 8,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Healing Word: Heals yourself and two friendly targets for a moderate amount.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/paladin-class",
     difficulty: "Midgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
@@ -7334,13 +7340,13 @@ var catalog_default = [
     slug: "pyromancer-pyro-pink-romancer-pr",
     aliases: [],
     name: "Pyromancer (Pyro) - Pink Romancer (PR)",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "Pyromancer \u0111\u1EB7t Scorch b\u1EB1ng Sear \u0111\u1EC3 c\u01B0\u1EDDng h\xF3a \u0111\xF2n ph\xE9p v\xE0 hi\u1EC7u \u1EE9ng c\u1EE7a Burning Ward.",
+    longDescription: "Withering Blast v\xE0 Flame Orb ti\xEAu Scorch \u0111\u1EC3 t\u0103ng s\xE1t th\u01B0\u01A1ng v\xE0 \u0111\u1EB7t Incinerate. Burning Ward h\u1ED3i m\xE1u, gi\u1EA3m s\xE1t th\u01B0\u01A1ng nh\u1EADn v\xE0 ph\u1EA3n \u0111\xF2n m\u1EA1nh h\u01A1n l\xEAn m\u1EE5c ti\xEAu \u0111ang c\xF3 Scorch.",
     image: "class-pyromancer-pyro-pink-romancer-pr",
     role: [
       "DPS"
     ],
-    playstyle: "S\xE1t th\u01B0\u01A1ng theo nh\u1ECBp k\u1EF9 n\u0103ng",
+    playstyle: "\u0110\u1EB7t Scorch r\u1ED3i ch\u1ECDn \u0111\xF2n ti\xEAu ho\u1EB7c Ward",
     acquisitionType: [],
     acquisitionSummary: "2,000 ACs \xB7 Class Shop \xB7 8-Bit Battleon / Battleon / Book of Lore / Class Hall B / Class Hall C / Game Menu / Northpointe \xB7 +2 ph\u01B0\u01A1ng \xE1n",
     strengths: [],
@@ -7375,7 +7381,7 @@ var catalog_default = [
     sourceGuide: "/class/pyromancer-pyro-pink-romancer-pr",
     skillCount: 8,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Auto Attack: A short range attack that deals damage to 1 target. Sear: A long range attack that deals damage to 1 target.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/pyromancer-class-ac",
     difficulty: "Midgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
@@ -7398,13 +7404,13 @@ var catalog_default = [
     slug: "rogue-renegade",
     aliases: [],
     name: "Rogue - Renegade",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "Rogue d\xF9ng Footwork \u0111\u1EC3 t\u0103ng Haste v\xE0 Dodge, \u0111\u1ED3ng th\u1EDDi d\xF9ng \u0111\u1ED9c \u0111\u1EC3 g\xE2y s\xE1t th\u01B0\u01A1ng \u0111\u01A1n m\u1EE5c ti\xEAu.",
+    longDescription: "Viper\u2019s Kiss \u0111\u1EB7t \u0111\u1ED9c. Opportunity\u2019s Strike t\u0103ng s\xE1t th\u01B0\u01A1ng khi \u0111\u1ED9c s\u1EAFp h\u1EBFt. Stiletto m\u1EDF c\u1EEDa s\u1ED5 t\u0103ng s\xE1t th\u01B0\u01A1ng l\xEAn m\u1EE5c ti\xEAu d\u01B0\u1EDBi 40% HP.",
     image: "class-rogue-renegade",
     role: [
       "DPS"
     ],
-    playstyle: "S\xE1t th\u01B0\u01A1ng theo nh\u1ECBp k\u1EF9 n\u0103ng",
+    playstyle: "Gi\u1EEF n\xE9 v\xE0 t\u1EADn d\u1EE5ng \u0111\u1ED9c s\u1EAFp h\u1EBFt",
     acquisitionType: [],
     acquisitionSummary: "Character Creation \xB7 +4 ph\u01B0\u01A1ng \xE1n",
     strengths: [],
@@ -7439,7 +7445,7 @@ var catalog_default = [
     sourceGuide: "/class/rogue-renegade",
     skillCount: 7,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Auto Attack: A short range attack that deals damage to 1 target. Viper's Kiss: A medium range attack that deals damage to 1 target.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/rogue",
     difficulty: "Newbie",
     difficultyBasis: "Class c\u01A1 b\u1EA3n c\xF3 th\u1EC3 ch\u1ECDn khi t\u1EA1o nh\xE2n v\u1EADt.",
     difficultyStatus: "editorial",
@@ -7551,13 +7557,14 @@ var catalog_default = [
     slug: "scion-of-flames-sof",
     aliases: [],
     name: "Scion of Flames (SoF)",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "Scion of Flames d\xF9ng Fuel the Flames \u0111\u1EC3 \u0111\u1ED5i c\xE1ch ho\u1EA1t \u0111\u1ED9ng c\u1EE7a ph\xE9p k\u1EBF ti\u1EBFp.",
+    longDescription: "Maleno \xE1p Black Flames \u0111\u1EC3 c\xE1c ph\xE9p s\xE1t th\u01B0\u01A1ng kh\xE1c ti\xEAu v\xE0 t\xEDch Cremate. Rubedo \u0111\u01B0\u1EE3c c\u01B0\u1EDDng h\xF3a m\u1EDF \u0111\xE1nh nhi\u1EC1u \u0111\u1ECBch. Citrinitas \u0111\u01B0\u1EE3c c\u01B0\u1EDDng h\xF3a t\u0103ng hi\u1EC7u l\u1EF1c v\xE0 th\u1EDDi gian Burning Ward.",
     image: "class-scion-of-flames-sof",
     role: [
-      "DPS"
+      "DPS",
+      "Farming"
     ],
-    playstyle: "S\xE1t th\u01B0\u01A1ng theo nh\u1ECBp k\u1EF9 n\u0103ng",
+    playstyle: "C\u01B0\u1EDDng h\xF3a nh\xE1nh AoE ho\u1EB7c h\u1ED3i ph\u1EE5c b\u1EB1ng Fuel the Flames",
     acquisitionType: [],
     acquisitionSummary: "Ho\xE0n th\xE0nh Quest: Scion of Flames Class",
     strengths: [],
@@ -7592,7 +7599,7 @@ var catalog_default = [
     sourceGuide: "/class/scion-of-flames-sof",
     skillCount: 8,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Flame of Maleno: An infinite range attack that deals damage to 1 target. Flame of Albedo: An infinite range attack that deals damage to 1 target.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/scion-of-flames-class",
     difficulty: "Endgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng bi\xEAn t\u1EADp AQWVN: Scion of Flames.",
     difficultyStatus: "editorial",
@@ -7877,13 +7884,14 @@ var catalog_default = [
     slug: "skycharged-grenadier-scg",
     aliases: [],
     name: "SkyCharged Grenadier (SCG)",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "\u1EDE Rank 10, SkyCharged Grenadier d\xF9ng Bombard \u0111\u1EC3 m\u1EDF hi\u1EC7u \u1EE9ng ph\u1EE5 c\u1EE7a Plasma Bomb, Sonic Grenade v\xE0 Signal Flare.",
+    longDescription: "Plasma Bomb v\xE0 Sonic Grenade \xE1p Shocked v\xE0 Deafened. Signal Flare d\xF9ng c\xE1c debuff n\xE0y \u0111\u1EC3 h\u1ED3i m\xE1u ho\u1EB7c t\u0103ng ch\xED m\u1EA1ng. Recharge h\u1ED3i \u0111\u1EA7y MP v\xE0 kh\xF3a v\u0169 kh\xED trong ba gi\xE2y.",
     image: "class-skycharged-grenadier-scg",
     role: [
-      "Healer"
+      "DPS",
+      "Support"
     ],
-    playstyle: "Duy tr\xEC h\u1ED3i ph\u1EE5c cho \u0111\u1ED3ng \u0111\u1ED9i",
+    playstyle: "D\xF9ng Bombard \u0111\u1EC3 \u0111\u1EB7t Conducted gi\u1EEFa c\xE1c qu\u1EA3 l\u1EF1u \u0111\u1EA1n",
     acquisitionType: [],
     acquisitionSummary: "Ho\xE0n th\xE0nh Quest: Shocking Excitement",
     strengths: [],
@@ -7918,7 +7926,7 @@ var catalog_default = [
     sourceGuide: "/class/skycharged-grenadier-scg",
     skillCount: 8,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Signal Flare: Deals high damage, plus gives you secondary effects if your target is Shocked or Deafened. If Shocked, you Rally, which heals you over time. If Deafened, you Advance, which increases your Crit Chance and Crit damage by 100%. All effects last 16 seconds. If the target is Conducted, it is consumed and they receive ",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/skycharged-grenadier",
     difficulty: "Midgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
@@ -7946,13 +7954,13 @@ var catalog_default = [
     slug: "skyguard-grenadier-sgg",
     aliases: [],
     name: "SkyGuard Grenadier (SGG)",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "SkyGuard Grenadier d\xF9ng Flashbang v\xE0 Sleeping Gas \u0111\u1EC3 chu\u1EA9n b\u1ECB hi\u1EC7u \u1EE9ng c\u1EE7a Reactive Grenade.",
+    longDescription: "Bombard \u0111\u1EB7t Scorched. Reactive Grenade cho Rally h\u1ED3i m\xE1u khi \u0111\u1ECBch b\u1ECB Blinded v\xE0 Elude khi b\u1ECB Gassed. Reload h\u1ED3i \u0111\u1EA7y MP v\xE0 kh\xF3a k\u1EF9 n\u0103ng trong ba gi\xE2y.",
     image: "class-skyguard-grenadier-sgg",
     role: [
-      "Healer"
+      "DPS"
     ],
-    playstyle: "Duy tr\xEC h\u1ED3i ph\u1EE5c cho \u0111\u1ED3ng \u0111\u1ED9i",
+    playstyle: "\u0110\u1EB7t Blinded v\xE0 Gassed tr\u01B0\u1EDBc Reactive Grenade",
     acquisitionType: [],
     acquisitionSummary: "2,000 ACs \xB7 Class Shop \xB7 8-Bit Battleon / Battleon / Book of Lore / Class Hall B / Class Hall C / Game Menu / Northpointe \xB7 +3 ph\u01B0\u01A1ng \xE1n",
     strengths: [],
@@ -7987,7 +7995,7 @@ var catalog_default = [
     sourceGuide: "/class/skyguard-grenadier-sgg",
     skillCount: 8,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Reactive Grenade: Deals high damage (more if your enemy has Scorched), plus gives you secondary effects if your target is Blinded or Gassed. If Blinded, you Rally. Rally heals you over time. If Gassed, you Elude. Elude increases your Damage Resistance by 50% for 8 seconds. Secondary Effects last 8 seconds. Reactive Grenade can",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/skyguard-grenadier-ac",
     difficulty: "Midgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
@@ -8512,13 +8520,13 @@ var catalog_default = [
     slug: "undeadslayer-us",
     aliases: [],
     name: "UndeadSlayer (US)",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "UndeadSlayer t\xEDch Spirit Power t\u1EEB Auto Attack l\xEAn Undead, r\u1ED3i ti\xEAu to\xE0n b\u1ED9 b\u1EB1ng Dragon Lance.",
+    longDescription: "Exorcise v\xE0 Vorpal Strike c\xF3 th\xEAm s\xE1t th\u01B0\u01A1ng l\xEAn Undead. Spirit of Healing h\u1ED3i b\u1EA3n th\xE2n v\xE0 m\u1EA1nh h\u01A1n khi c\xF3 Spirits. Dragon Lance c\u1EA7n \xEDt nh\u1EA5t 20 Spirit Power v\xE0 ti\xEAu to\xE0n b\u1ED9 stack.",
     image: "class-undeadslayer-us",
     role: [
       "DPS"
     ],
-    playstyle: "S\xE1t th\u01B0\u01A1ng theo nh\u1ECBp k\u1EF9 n\u0103ng",
+    playstyle: "T\xEDch Spirit Power tr\xEAn Undead tr\u01B0\u1EDBc Dragon Lance",
     acquisitionType: [],
     acquisitionSummary: "2,000 ACs \xB7 Class Shop \xB7 8-Bit Battleon / Battleon / Book of Lore / Game Menu / Northpointe \xB7 +6 ph\u01B0\u01A1ng \xE1n",
     strengths: [],
@@ -8553,7 +8561,7 @@ var catalog_default = [
     sourceGuide: "/class/undeadslayer-us",
     skillCount: 9,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Exorcise: A long range attack that deals damage to 4 hostile targets. Vorpal Strike: A short range attack that deals damage to 1 target.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/undeadslayer-ac",
     difficulty: "Midgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
@@ -8872,13 +8880,14 @@ var catalog_default = [
     slug: "warrior-beast-warrior-pumpkin-lord-warlord",
     aliases: [],
     name: "Warrior - Beast Warrior - Pumpkin Lord - Warlord",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "Warrior d\xF9ng On Guard \u0111\u1EC3 gi\u1EA3m s\xE1t th\u01B0\u01A1ng nh\u1EADn v\xE0 c\u01B0\u1EDDng h\xF3a hai \u0111\xF2n \u0111\xE1nh k\u1EBF sau Prepared Strike.",
+    longDescription: "Decisive Strike gi\u1EA3m kh\xE1ng s\xE1t th\u01B0\u01A1ng c\u1EE7a \u0111\u1ECBch. Imbalancing Strike l\xE0m cho\xE1ng m\u1EE5c ti\xEAu c\xF3 th\u1EC3 b\u1ECB kh\u1ED1ng ch\u1EBF. Prepared Strike d\xF9ng trong On Guard l\xE0m hai \u0111\xF2n t\u1EF1 \u0111\u1ED9ng k\u1EBF ti\u1EBFp g\xE2y g\u1EA5p \u0111\xF4i s\xE1t th\u01B0\u01A1ng theo Wiki.",
     image: "class-warrior-beast-warrior-pumpkin-lord-warlord",
     role: [
+      "Tank",
       "DPS"
     ],
-    playstyle: "S\xE1t th\u01B0\u01A1ng theo nh\u1ECBp k\u1EF9 n\u0103ng",
+    playstyle: "K\u1EBFt h\u1EE3p On Guard v\xE0 Prepared Strike",
     acquisitionType: [],
     acquisitionSummary: "Character Creation \xB7 +7 ph\u01B0\u01A1ng \xE1n",
     strengths: [],
@@ -8913,7 +8922,7 @@ var catalog_default = [
     sourceGuide: "/class/warrior-beast-warrior-pumpkin-lord-warlord",
     skillCount: 7,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Auto Attack: A short range attack that deals damage to 1 target. Decisive Strike: A short range attack that deals damage to 1 target.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/warrior-rare",
     difficulty: "Newbie",
     difficultyBasis: "Class c\u01A1 b\u1EA3n c\xF3 th\u1EC3 ch\u1ECDn khi t\u1EA1o nh\xE2n v\u1EADt.",
     difficultyStatus: "editorial",
@@ -8951,13 +8960,13 @@ var catalog_default = [
     slug: "yami-no-ronin-ynr",
     aliases: [],
     name: "Yami no Ronin (YnR)",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "Yami no Ronin t\xEDch s\xE1t th\u01B0\u01A1ng v\u1EDBi Flash v\xE0 gi\u1EA3m Dodge t\u01B0\u01A1ng \u1EE9ng v\u1EDBi Revealed.",
+    longDescription: "Kettou h\u1ED3i HP theo s\xE1t th\u01B0\u01A1ng v\xE0 th\xEAm Flash/Revealed. Jigen Kogeki gi\xFAp x\xF3a hai stack n\xE0y v\xE0 d\u1ED3n s\xE1t th\u01B0\u01A1ng khi Yami g\u1EA7n h\u1EBFt. Nh\u1ECBp th\u1EE7 c\u1EA7n canh MP v\xE0 \u0111\xF2n t\u1EF1 \u0111\u1ED9ng.",
     image: "class-yami-no-ronin-ynr",
     role: [
-      "Support"
+      "DPS"
     ],
-    playstyle: "Duy tr\xEC buff v\xE0 h\u1ED7 tr\u1EE3 \u0111\u1ED9i",
+    playstyle: "Gi\u1EEF n\xE9 b\u1EB1ng c\xE1ch x\xF3a Flash v\xE0 Revealed",
     acquisitionType: [],
     acquisitionSummary: "Legacy \xB7 Ho\xE0n th\xE0nh Quest: Yami no Ronin",
     strengths: [],
@@ -8992,7 +9001,7 @@ var catalog_default = [
     sourceGuide: "/class/yami-no-ronin-ynr",
     skillCount: 9,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Tachi: Sequentially cut through your opponent's defenses with three strikes, each dealing moderate damage. The first strike increases your Outgoing Damage by 20% for 10 seconds, the second strike increases your Outgoing Physical Damage by 20% for 8 seconds, and the third strike increases your Crit Damage by 150% for 6 seconds.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/yami-no-ronin-class",
     difficulty: "Lategame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng bi\xEAn t\u1EADp AQWVN: Legion \u2014 Yami no Ronin (c\xF3 tuy\u1EBFn nhi\u1EC7m v\u1EE5 c\u1EE7a Dage).",
     difficultyStatus: "editorial",
@@ -9252,13 +9261,13 @@ var catalog_default = [
     slug: "eternal-immortal-empyrean-chronomancer-ecm-icm",
     aliases: [],
     name: "Eternal/Immortal/Empyrean Chronomancer (ECM/ICM)",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "Ba bi\u1EBFn th\u1EC3 Chronomancer l\u1ECBch 2018 d\xF9ng chung Deadlock, Temporal Rift v\xE0 Speed Abrasion.",
+    longDescription: "The Fourth Dimension t\xEDch Temporal Rift, c\xF2n Eternal Deadlock v\xE0 k\u1EF9 n\u0103ng 3 c\xF9ng t\xEDch Deadlock. Speed Abrasion ti\xEAu Rift \u0111\u1EC3 d\u1ED3n s\xE1t th\u01B0\u01A1ng theo c\u1EEDa s\u1ED5 t\u1ED1i \u0111a 10 gi\xE2y. Taking Eternity t\u0103ng s\xE1t th\u01B0\u01A1ng, gi\u1EA3m s\xE1t th\u01B0\u01A1ng nh\u1EADn v\xE0 h\u1ED3i m\xE1u khi c\xF3 Rift.",
     image: "class-eternal-immortal-empyrean-chronomancer-ecm-icm",
     role: [
       "DPS"
     ],
-    playstyle: "S\xE1t th\u01B0\u01A1ng theo nh\u1ECBp k\u1EF9 n\u0103ng",
+    playstyle: "T\xEDch Temporal Rift r\u1ED3i d\u1ED3n s\xE1t th\u01B0\u01A1ng b\u1EB1ng Speed Abrasion",
     acquisitionType: [],
     acquisitionSummary: "0 ACs \xB7 2018 Calendar \xB7 +5 ph\u01B0\u01A1ng \xE1n",
     strengths: [],
@@ -9293,7 +9302,7 @@ var catalog_default = [
     sourceGuide: "/class/eternal-immortal-empyrean-chronomancer-ecm-icm",
     skillCount: 33,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Time Strike: A short range attack that deals damage to 1 target. Eternal Deadlock: A short range attack that deals damage to 1 target.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/eternal-chronomancer-class",
     difficulty: "Midgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
@@ -9509,13 +9518,14 @@ var catalog_default = [
     slug: "cardclasher-cc",
     aliases: [],
     name: "CardClasher (CC)",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "CardClasher d\xF9ng b\xE0i thay cho MP. Draw, Play v\xE0 Deal t\u1EA1o c\xE1c nh\xE1nh x\u1EED l\xFD kh\xE1c nhau.",
+    longDescription: "Draw r\xFAt b\xE0i ng\u1EABu nhi\xEAn cho hai ph\xEDa v\xE0 thay b\xE0i c\u0169. Play k\xEDch ho\u1EA1t hi\u1EC7u \u1EE9ng l\xEAn \u0111\u1ECBch, Deal k\xEDch ho\u1EA1t b\xE0i \u0111ang gi\u1EEF \u0111\u1EC3 buff nh\xF3m. Card Toss b\u1ECF b\xE0i \u0111\u1EC3 t\xEDch Raise the Stakes, b\u1ECB ti\xEAu khi d\xF9ng Play ho\u1EB7c Deal.",
     image: "class-cardclasher-cc",
     role: [
-      "DPS"
+      "DPS",
+      "Support"
     ],
-    playstyle: "S\xE1t th\u01B0\u01A1ng theo nh\u1ECBp k\u1EF9 n\u0103ng",
+    playstyle: "R\xFAt b\xE0i r\u1ED3i ch\u1ECDn \u0111\xE1nh \u0111\u1ECBch ho\u1EB7c buff \u0111\u1ED3ng \u0111\u1ED9i",
     acquisitionType: [],
     acquisitionSummary: "0 ACs \xB7 CardClasher Shop \xB7 Card Clasher / Book of Lore",
     strengths: [],
@@ -9550,7 +9560,7 @@ var catalog_default = [
     sourceGuide: "/class/cardclasher-cc",
     skillCount: 8,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Duel: A medium range attack that deals damage to 1 target. Play: A medium range attack that deals damage to 1 target.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/cardclasher-class",
     difficulty: "Midgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
@@ -9631,14 +9641,14 @@ var catalog_default = [
     slug: "legion-paladin-lp",
     aliases: [],
     name: "Legion Paladin (LP)",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "Legion Paladin t\xEDch Souls \u0111\u1EC3 g\xE2y s\xE1t th\u01B0\u01A1ng v\xE0 chuy\u1EC3n ch\xFAng th\xE0nh Spirits \u0111\u1EC3 h\u1ED3i MP.",
+    longDescription: "Soul Converter h\u1ED3i m\xE1u nh\xF3m, t\u0103ng kh\xE1ng s\xE1t th\u01B0\u01A1ng v\xE0 d\xF9ng t\u1ED1i \u0111a 10 Souls \u0111\u1EC3 t\u1EA1o Spirits. Battleaxe, Incantation of Sin v\xE0 Shadowblight t\u0103ng s\xE1t th\u01B0\u01A1ng theo Souls.",
     image: "class-legion-paladin-lp",
     role: [
       "Healer",
       "Support"
     ],
-    playstyle: "Duy tr\xEC h\u1ED3i ph\u1EE5c cho \u0111\u1ED3ng \u0111\u1ED9i",
+    playstyle: "\u0110\u1ED5i Souls th\xE0nh Spirits \u0111\u1EC3 h\u1ED7 tr\u1EE3 nh\xF3m",
     acquisitionType: [],
     acquisitionSummary: "0 ACs \xB7 Legion Paladin (Shop) \xB7 Legion Paladin / Book of Lore",
     strengths: [],
@@ -9673,7 +9683,7 @@ var catalog_default = [
     sourceGuide: "/class/legion-paladin-lp",
     skillCount: 8,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Soul Converter: The spirits forsook you, so you created your own. Heals you and your allies, then converts up to 10 Souls into Spirits. Spirits last 10 seconds, restore 5 mana every second, and are used by your other abilities. You and your allies also gain a Spirit Shield, increasing Damage Resistance by 30% for 10 seconds. A",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/legion-paladin-class",
     difficulty: "Midgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
@@ -9769,13 +9779,13 @@ var catalog_default = [
     slug: "not-a-mod-nam",
     aliases: [],
     name: "NOT A MOD (NAM)",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "NOT A MOD t\xEDch n\xE9 qua Button Mash, d\xF9ng Keyboard Smash \u0111\u1EC3 t\u1EA1o Gamer Rage.",
+    longDescription: "Reasonable Strike h\u1ED3i \u0111\u1EA7y MP. Keyboard Smash l\xE0m m\u1EDBi nh\u1ECBp t\xEDch Button Mash. Khi c\xF3 ba Gamer Rage, Gamer Fuel k\xEDch ho\u1EA1t Caffeinated, gi\xFAp d\xF9ng skill kh\xF4ng t\u1ED1n MP trong 15 gi\xE2y.",
     image: "class-not-a-mod-nam",
     role: [
       "DPS"
     ],
-    playstyle: "S\xE1t th\u01B0\u01A1ng theo nh\u1ECBp k\u1EF9 n\u0103ng",
+    playstyle: "T\xEDch Gamer Rage v\xE0 duy tr\xEC Button Mash",
     acquisitionType: [],
     acquisitionSummary: "0 ACs \xB7 Not A Mod Shirt \xB7 Not a Mod T-Shirt / Book of Lore",
     strengths: [],
@@ -9810,7 +9820,7 @@ var catalog_default = [
     sourceGuide: "/class/not-a-mod-nam",
     skillCount: 9,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. Button Mash: Don't think about what this skill does, just use it because it comes off cooldown really fast. Deals stacking bonus damage and increases your Dodge by 10% if the last skill used was this one, up to 15 times. Using another skill removes the Dodge and damage bonus. Can't crit. Keyboard Smash: Furious that your butto",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/not-a-mod",
     difficulty: "Midgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
@@ -9827,13 +9837,14 @@ var catalog_default = [
     slug: "paladinslayer-ps",
     aliases: [],
     name: "PaladinSlayer (PS)",
-    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\xE0 ghi ch\xFA s\u1EED d\u1EE5ng t\u1EEB c\u1EA9m nang c\u1ED9ng \u0111\u1ED3ng AQW.",
-    longDescription: "Th\xF4ng tin \u0111\xE3 c\xF3 \u0111\u01B0\u1EE3c tr\xECnh b\xE0y theo guide c\u1ED9ng \u0111\u1ED3ng. Vai tr\xF2, \u0111i\u1EC1u ki\u1EC7n s\u1EDF h\u1EEFu ho\u1EB7c chi ti\u1EBFt ch\u01B0a \u0111\u1EE7 d\u1EEF li\u1EC7u v\u1EABn \u0111\u01B0\u1EE3c ghi \u0111ang c\u1EADp nh\u1EADt.",
+    shortDescription: "PaladinSlayer d\xF9ng Morph \u0111\u1EC3 \xE9p \u0111\u1ECBch t\u1EA5n c\xF4ng m\xECnh v\xE0 c\u01B0\u1EDDng h\xF3a Decay, Shadow Grip.",
+    longDescription: "Voiduminance gi\u1EA3m kh\xE1ng s\xE1t th\u01B0\u01A1ng c\u1EE7a \u0111\u1ECBch v\xE0 \xE1p Morph ng\u1EAFn. Shadow Grasp c\xF3 cho\xE1ng c\xF9ng debuff, c\xF2n More Skulls t\u1EA1o l\xE1 ch\u1EAFn v\xE0 buff s\xE1t th\u01B0\u01A1ng/ch\xED m\u1EA1ng.",
     image: "class-paladinslayer-ps",
     role: [
+      "Tank",
       "Support"
     ],
-    playstyle: "Duy tr\xEC buff v\xE0 h\u1ED7 tr\u1EE3 \u0111\u1ED9i",
+    playstyle: "D\xF9ng Morph \u0111\u1EC3 ph\u1ED1i h\u1EE3p Focus v\xE0 kh\u1ED1ng ch\u1EBF",
     acquisitionType: [],
     acquisitionSummary: "Merge t\u1EA1i: PaladinSlayer Gear \xB7 +1 ph\u01B0\u01A1ng \xE1n",
     strengths: [],
@@ -9868,7 +9879,7 @@ var catalog_default = [
     sourceGuide: "/class/paladinslayer-ps",
     skillCount: 8,
     codexVersion: "12.1",
-    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp t\u1EEB range/t\xE1c d\u1EE5ng Wiki \u0111\xE3 \u0111\u1ED1i chi\u1EBFu; kh\xF4ng ph\u1EA3i nh\xE3n vai tr\xF2 ch\xEDnh th\u1EE9c. MORE SKULLS: Amass the Skulls around you and Safeguard yourself for 30 seconds, increasing Damage Resistance by 80% and blocking up to 3,000 damage. Your Undead Power strengthens you or an ally, increasing Outgoing Damage and Crit Chance by 50% for 8 seconds.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/paladinslayer",
     difficulty: "Midgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
@@ -12933,7 +12944,7 @@ function ClassDirectory() {
   };
   return /* @__PURE__ */ jsxs8("main", { id: "main", className: "class-codex class-directory", children: [
     /* @__PURE__ */ jsx9("header", { className: "class-intro", children: /* @__PURE__ */ jsxs8("div", { children: [
-      /* @__PURE__ */ jsx9("p", { className: "class-label", children: "AdventureQuest Worlds" }),
+      /* @__PURE__ */ jsx9("p", { className: "class-label", children: "ADVENTURE QUEST WORLD / CLASS CODEX" }),
       /* @__PURE__ */ jsx9("h1", { className: "codex-heading", children: "Class Codex" })
     ] }) }),
     /* @__PURE__ */ jsx9("p", { className: "aqwvn-page-quip", "data-aqwvn-typo": "v1", children: "Ki\u1EBFm, ph\xE9p, khi\xEAn hay dao g\u0103m? Ch\u1ECDn Class cho h\u1EE3p tay tr\u01B0\u1EDBc \u0111\xE3. Boss kh\xF4ng quan t\xE2m b\u1EA1n m\u1EB7c \u0111\u1ED3 \u0111\u1EB9p \u0111\u1EBFn \u0111\xE2u \u0111\xE2u." }),
@@ -13057,11 +13068,6 @@ function ClassDirectory() {
           children: "Trang sau"
         }
       )
-    ] }),
-    /* @__PURE__ */ jsxs8("nav", { className: "class-guide-links", "aria-label": "H\u01B0\u1EDBng d\u1EABn h\u1EC7 th\u1ED1ng Class", children: [
-      /* @__PURE__ */ jsx9("a", { href: "/class/general-class", children: "T\u1ED5ng quan Class" }),
-      /* @__PURE__ */ jsx9("a", { href: "/class/class-mechanic", children: "C\u01A1 ch\u1EBF Class" }),
-      /* @__PURE__ */ jsx9("a", { href: "/class/class-enhancements", children: "Enhancement" })
     ] })
   ] });
 }
@@ -69703,6 +69709,444 @@ var aqw_assets_default = [
       visualEvidence: "Item original PNG inspected with view_image in labeled contact sheets; exact item page proves variant association.",
       usageEvidence: "https://www.aq.com/lore/guides/assetusageguidelines",
       reviewedAt: "2026-11-08"
+    }
+  },
+  {
+    assetId: "farm-item-nightmare-carnax-s-guardians",
+    entityId: "nightmare-carnax-s-guardians",
+    entityName: "Nightmare Carnax's Guardians",
+    entityType: "item",
+    aliases: [],
+    imageRole: "item",
+    sourcePage: "https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians",
+    officialSource: "https://www.aq.com/",
+    candidateImages: [
+      "https://i.imgur.com/Gbk6nhG.png"
+    ],
+    verificationStatus: "verified",
+    usageStatus: "approved",
+    imagePath: "/images/aqw/equipment/farm-nightmare-carnax-guardians.png",
+    originalImageUrl: "https://i.imgur.com/Gbk6nhG.png",
+    authorOrCredit: "AQW artwork \xA9 Artix Entertainment LLC; AQW Wiki image credit: GuardMice",
+    verifiedAt: "2026-11-21",
+    width: 644,
+    height: 498,
+    fileHash: "a79cf3e7473cc52c2fc7c021dbbdaa61b4e781c225f6a9171360ae4a5aa3141f",
+    usedBy: [
+      {
+        page: "/farm",
+        component: "FarmV2Route",
+        role: "item-image"
+      }
+    ],
+    policyUrl: "https://www.artix.com/community/brand-and-assets-usage/",
+    review: {
+      visualEvidence: "Site owner manually confirmed that the local PNG visually matches the artwork displayed on the linked AQW Wiki item page: https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians. Confirmed at 2026-11-22T14:42:41.238088+00:00.",
+      entityEvidence: "Site owner manually compared item identity and artwork against the linked AQW Wiki page: https://aqwwiki.wikidot.com/nightmare-carnax-s-guardians.",
+      reviewer: "Site owner - manual visual confirmation",
+      reviewedAt: "2026-11-22T14:42:41.238088+00:00"
+    }
+  },
+  {
+    assetId: "farm-item-hollowborn-reaper-s-scythe",
+    entityId: "hollowborn-reaper-s-scythe",
+    entityName: "Hollowborn Reaper's Scythe",
+    entityType: "item",
+    aliases: [],
+    imageRole: "item",
+    sourcePage: "https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe",
+    officialSource: "https://www.aq.com/",
+    candidateImages: [
+      "https://i.imgur.com/t4w4UMV.png"
+    ],
+    verificationStatus: "verified",
+    usageStatus: "approved",
+    imagePath: "/images/aqw/equipment/farm-hollowborn-reaper-s-scythe.png",
+    originalImageUrl: "https://i.imgur.com/t4w4UMV.png",
+    authorOrCredit: "AQW artwork \xA9 Artix Entertainment LLC; AQW Wiki image credit: Apus",
+    verifiedAt: "2026-11-21",
+    width: 686,
+    height: 458,
+    fileHash: "78e9f6e0237c612def7e36ece316ca3741935b7365cd5fee0118a605a7e890d8",
+    usedBy: [
+      {
+        page: "/farm",
+        component: "FarmV2Route",
+        role: "item-image"
+      }
+    ],
+    policyUrl: "https://www.artix.com/community/brand-and-assets-usage/",
+    review: {
+      visualEvidence: "Site owner manually confirmed that the local PNG visually matches the artwork displayed on the linked AQW Wiki item page: https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe. Confirmed at 2026-11-22T14:42:41.238088+00:00.",
+      entityEvidence: "Site owner manually compared item identity and artwork against the linked AQW Wiki page: https://aqwwiki.wikidot.com/hollowborn-reaper-s-scythe.",
+      reviewer: "Site owner - manual visual confirmation",
+      reviewedAt: "2026-11-22T14:42:41.238088+00:00"
+    }
+  },
+  {
+    assetId: "farm-item-void-avenger-scythe",
+    entityId: "void-avenger-scythe",
+    entityName: "Void Avenger Scythe",
+    entityType: "item",
+    aliases: [],
+    imageRole: "item",
+    sourcePage: "https://aqwwiki.wikidot.com/void-avenger-scythe",
+    officialSource: "https://www.aq.com/",
+    candidateImages: [
+      "https://i.imgur.com/cLxJY4u.png"
+    ],
+    verificationStatus: "verified",
+    usageStatus: "approved",
+    imagePath: "/images/aqw/equipment/farm-void-avenger-scythe.png",
+    originalImageUrl: "https://i.imgur.com/cLxJY4u.png",
+    authorOrCredit: "AQW artwork \xA9 Artix Entertainment LLC; AQW Wiki image credit: Tendou no Mazo",
+    verifiedAt: "2026-11-21",
+    width: 737,
+    height: 541,
+    fileHash: "1dc4ee6a700e4d23e079fc67a8de26f93b5c33d911094217b5dc382b74e9a26b",
+    usedBy: [
+      {
+        page: "/farm",
+        component: "FarmV2Route",
+        role: "item-image"
+      }
+    ],
+    policyUrl: "https://www.artix.com/community/brand-and-assets-usage/",
+    review: {
+      visualEvidence: "Site owner manually confirmed that the local PNG visually matches the artwork displayed on the linked AQW Wiki item page: https://aqwwiki.wikidot.com/void-avenger-scythe. Confirmed at 2026-11-22T14:42:41.238088+00:00.",
+      entityEvidence: "Site owner manually compared item identity and artwork against the linked AQW Wiki page: https://aqwwiki.wikidot.com/void-avenger-scythe.",
+      reviewer: "Site owner - manual visual confirmation",
+      reviewedAt: "2026-11-22T14:42:41.238088+00:00"
+    }
+  },
+  {
+    assetId: "farm-item-taro-s-prismatic-manslayer",
+    entityId: "taro-s-prismatic-manslayer",
+    entityName: "Taro's Prismatic Manslayer",
+    entityType: "item",
+    aliases: [],
+    imageRole: "item",
+    sourcePage: "https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer",
+    officialSource: "https://www.aq.com/",
+    candidateImages: [
+      "https://i.imgur.com/nziL7EC.png"
+    ],
+    verificationStatus: "verified",
+    usageStatus: "approved",
+    imagePath: "/images/aqw/equipment/farm-taro-prismatic-manslayer.png",
+    originalImageUrl: "https://i.imgur.com/nziL7EC.png",
+    authorOrCredit: "AQW artwork \xA9 Artix Entertainment LLC; AQW Wiki image credit: Menace",
+    verifiedAt: "2026-11-21",
+    width: 793,
+    height: 286,
+    fileHash: "fd8926c9e38353cef58ab74e61bc846647637d78cbd392c9428ea4793b0b982d",
+    usedBy: [
+      {
+        page: "/farm",
+        component: "FarmV2Route",
+        role: "item-image"
+      }
+    ],
+    policyUrl: "https://www.artix.com/community/brand-and-assets-usage/",
+    review: {
+      visualEvidence: "Site owner manually confirmed that the local PNG visually matches the artwork displayed on the linked AQW Wiki item page: https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer. Confirmed at 2026-11-22T14:42:41.238088+00:00.",
+      entityEvidence: "Site owner manually compared item identity and artwork against the linked AQW Wiki page: https://aqwwiki.wikidot.com/taro-s-prismatic-manslayer.",
+      reviewer: "Site owner - manual visual confirmation",
+      reviewedAt: "2026-11-22T14:42:41.238088+00:00"
+    }
+  },
+  {
+    assetId: "farm-item-ultimate-lich-king",
+    entityId: "ultimate-lich-king",
+    entityName: "Ultimate Lich King (Permanent)",
+    entityType: "item",
+    aliases: [],
+    imageRole: "item",
+    sourcePage: "https://aqwwiki.wikidot.com/ultimate-lich-king-permanent",
+    officialSource: "https://www.aq.com/",
+    candidateImages: [
+      "https://i.imgur.com/5bRL1cx.png"
+    ],
+    verificationStatus: "verified",
+    usageStatus: "approved",
+    imagePath: "/images/aqw/equipment/farm-ultimate-lich-king-permanent.png",
+    originalImageUrl: "https://i.imgur.com/5bRL1cx.png",
+    authorOrCredit: "AQW artwork \xA9 Artix Entertainment LLC; AQW Wiki image credit: Didaak and masterfighter9000",
+    verifiedAt: "2026-11-21",
+    width: 334,
+    height: 581,
+    fileHash: "9ff59c51cb435cd526482b7a6aa9d10b01cd1fc68e50db897b916f8352fc8c58",
+    usedBy: [
+      {
+        page: "/farm",
+        component: "FarmV2Route",
+        role: "item-image"
+      }
+    ],
+    policyUrl: "https://www.artix.com/community/brand-and-assets-usage/",
+    review: {
+      visualEvidence: "Site owner manually confirmed that the local PNG visually matches the artwork displayed on the linked AQW Wiki item page: https://aqwwiki.wikidot.com/ultimate-lich-king-permanent. Confirmed at 2026-11-22T14:42:41.238088+00:00.",
+      entityEvidence: "Site owner manually compared item identity and artwork against the linked AQW Wiki page: https://aqwwiki.wikidot.com/ultimate-lich-king-permanent.",
+      reviewer: "Site owner - manual visual confirmation",
+      reviewedAt: "2026-11-22T14:42:41.238088+00:00"
+    }
+  },
+  {
+    assetId: "farm-item-burning-blade-of-abezeth",
+    entityId: "burning-blade-of-abezeth",
+    entityName: "Burning Blade Of Abezeth",
+    entityType: "item",
+    aliases: [],
+    imageRole: "item",
+    sourcePage: "https://aqwwiki.wikidot.com/burning-blade-of-abezeth",
+    officialSource: "https://www.aq.com/",
+    candidateImages: [
+      "https://i.imgur.com/j8fNWKt.png"
+    ],
+    verificationStatus: "verified",
+    usageStatus: "approved",
+    imagePath: "/images/aqw/equipment/farm-burning-blade-of-abezeth.png",
+    originalImageUrl: "https://i.imgur.com/j8fNWKt.png",
+    authorOrCredit: "AQW artwork \xA9 Artix Entertainment LLC; AQW Wiki image credit: Nguy99, Nicres and rruurruu77",
+    verifiedAt: "2026-11-21",
+    width: 874,
+    height: 406,
+    fileHash: "fb6861cbb03234925d7ee135211d8b8d6de3b81f99c90e1bb0eb3c965ebfa30c",
+    usedBy: [
+      {
+        page: "/farm",
+        component: "FarmV2Route",
+        role: "item-image"
+      }
+    ],
+    policyUrl: "https://www.artix.com/community/brand-and-assets-usage/",
+    review: {
+      visualEvidence: "Site owner manually confirmed that the local PNG visually matches the artwork displayed on the linked AQW Wiki item page: https://aqwwiki.wikidot.com/burning-blade-of-abezeth. Confirmed at 2026-11-22T14:42:41.238088+00:00.",
+      entityEvidence: "Site owner manually compared item identity and artwork against the linked AQW Wiki page: https://aqwwiki.wikidot.com/burning-blade-of-abezeth.",
+      reviewer: "Site owner - manual visual confirmation",
+      reviewedAt: "2026-11-22T14:42:41.238088+00:00"
+    }
+  },
+  {
+    assetId: "farm-archfiend-baby-dragon",
+    entityId: "archfiend-baby-dragon",
+    entityName: "ArchFiend Baby Dragon Pet",
+    entityType: "item",
+    aliases: [],
+    imageRole: "equipment",
+    sourcePage: "https://aqwwiki.wikidot.com/archfiend-baby-dragon-pet",
+    officialSource: "https://www.aq.com/",
+    candidateImages: [
+      "https://i.imgur.com/uSGq0rR.png"
+    ],
+    verificationStatus: "verified",
+    usageStatus: "approved",
+    policyUrl: "https://www.aq.com/lore/guides/assetusageguidelines",
+    imagePath: "/images/aqw/equipment/farm-archfiend-baby-dragon.png",
+    originalImageUrl: "https://i.imgur.com/uSGq0rR.png",
+    authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC. AQWorlds Wiki credit: Indisturb.",
+    verifiedAt: "2026-11-22",
+    width: 702,
+    height: 519,
+    fileHash: "e946cd4fe1448653d640873db55bc21a397add8578fed80534a4289de8caf55d",
+    usedBy: [
+      {
+        page: "/farm",
+        component: "FarmV2Route",
+        role: "thumbnail/detail"
+      }
+    ],
+    failureReason: null,
+    review: {
+      visualEvidence: "Site owner manually confirmed that the local PNG visually matches the artwork displayed on the linked AQW Wiki item page: https://aqwwiki.wikidot.com/archfiend-baby-dragon-pet. Confirmed at 2026-11-22T14:42:41.238088+00:00.",
+      entityEvidence: "Site owner manually compared item identity and artwork against the linked AQW Wiki page: https://aqwwiki.wikidot.com/archfiend-baby-dragon-pet.",
+      reviewer: "Site owner - manual visual confirmation",
+      reviewedAt: "2026-11-22T14:42:41.238088+00:00"
+    }
+  },
+  {
+    assetId: "farm-burning-blade",
+    entityId: "burning-blade",
+    entityName: "Burning Blade (2)",
+    entityType: "item",
+    aliases: [],
+    imageRole: "equipment",
+    sourcePage: "https://aqwwiki.wikidot.com/burning-blade",
+    officialSource: "https://www.aq.com/",
+    candidateImages: [
+      "https://i.imgur.com/TNNwR7f.png"
+    ],
+    verificationStatus: "verified",
+    usageStatus: "approved",
+    policyUrl: "https://www.aq.com/lore/guides/assetusageguidelines",
+    imagePath: "/images/aqw/equipment/farm-burning-blade.png",
+    originalImageUrl: "https://i.imgur.com/TNNwR7f.png",
+    authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC. AQWorlds Wiki credit: rickyb20.",
+    verifiedAt: "2026-11-22",
+    width: 691,
+    height: 255,
+    fileHash: "43569c06dce27b7e80aac8d94abf4f53aea2ac526770df346593632c9f4ea8c5",
+    usedBy: [
+      {
+        page: "/farm",
+        component: "FarmV2Route",
+        role: "thumbnail/detail"
+      }
+    ],
+    failureReason: null,
+    review: {
+      visualEvidence: "Site owner manually confirmed that the local PNG visually matches the artwork displayed on the linked AQW Wiki item page: https://aqwwiki.wikidot.com/burning-blade. Confirmed at 2026-11-22T14:42:41.238088+00:00.",
+      entityEvidence: "Site owner manually compared item identity and artwork against the linked AQW Wiki page: https://aqwwiki.wikidot.com/burning-blade.",
+      reviewer: "Site owner - manual visual confirmation",
+      reviewedAt: "2026-11-22T14:42:41.238088+00:00"
+    }
+  },
+  {
+    assetId: "farm-prismatic-floating-sigil",
+    entityId: "prismatic-floating-sigil",
+    entityName: "Prismatic Floating Sigil",
+    entityType: "item",
+    aliases: [],
+    imageRole: "equipment",
+    sourcePage: "https://aqwwiki.wikidot.com/prismatic-floating-sigil",
+    officialSource: "https://www.aq.com/",
+    candidateImages: [
+      "https://i.imgur.com/mdkT73m.png"
+    ],
+    verificationStatus: "verified",
+    usageStatus: "approved",
+    policyUrl: "https://www.aq.com/lore/guides/assetusageguidelines",
+    imagePath: "/images/aqw/equipment/farm-prismatic-floating-sigil.png",
+    originalImageUrl: "https://i.imgur.com/mdkT73m.png",
+    authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC. AQWorlds Wiki credit: Apus.",
+    verifiedAt: "2026-11-22",
+    width: 250,
+    height: 343,
+    fileHash: "0ae558d318fcdf7515737b69572464d1c5190125fe58018b6e2d8e753b16f382",
+    usedBy: [
+      {
+        page: "/farm",
+        component: "FarmV2Route",
+        role: "thumbnail/detail"
+      }
+    ],
+    failureReason: null,
+    review: {
+      visualEvidence: "Site owner manually confirmed that the local PNG visually matches the artwork displayed on the linked AQW Wiki item page: https://aqwwiki.wikidot.com/prismatic-floating-sigil. Confirmed at 2026-11-22T14:42:41.238088+00:00.",
+      entityEvidence: "Site owner manually compared item identity and artwork against the linked AQW Wiki page: https://aqwwiki.wikidot.com/prismatic-floating-sigil.",
+      reviewer: "Site owner - manual visual confirmation",
+      reviewedAt: "2026-11-22T14:42:41.238088+00:00"
+    }
+  },
+  {
+    assetId: "farm-sheathed-providence",
+    entityId: "sheathed-providence",
+    entityName: "Sheathed Providence",
+    entityType: "item",
+    aliases: [],
+    imageRole: "equipment",
+    sourcePage: "https://aqwwiki.wikidot.com/sheathed-providence",
+    officialSource: "https://www.aq.com/",
+    candidateImages: [
+      "https://i.imgur.com/6wM4NXY.png"
+    ],
+    verificationStatus: "verified",
+    usageStatus: "approved",
+    policyUrl: "https://www.aq.com/lore/guides/assetusageguidelines",
+    imagePath: "/images/aqw/equipment/farm-sheathed-providence.png",
+    originalImageUrl: "https://i.imgur.com/6wM4NXY.png",
+    authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC. AQWorlds Wiki credit: Apus.",
+    verifiedAt: "2026-11-22",
+    width: 272,
+    height: 497,
+    fileHash: "0b7621849bcd6dfcb3ae083f7943826bd16bf568b175e4a603d9365ded721880",
+    usedBy: [
+      {
+        page: "/farm",
+        component: "FarmV2Route",
+        role: "thumbnail/detail"
+      }
+    ],
+    failureReason: null,
+    review: {
+      visualEvidence: "Site owner manually confirmed that the local PNG visually matches the artwork displayed on the linked AQW Wiki item page: https://aqwwiki.wikidot.com/sheathed-providence. Confirmed at 2026-11-22T14:42:41.238088+00:00.",
+      entityEvidence: "Site owner manually compared item identity and artwork against the linked AQW Wiki page: https://aqwwiki.wikidot.com/sheathed-providence.",
+      reviewer: "Site owner - manual visual confirmation",
+      reviewedAt: "2026-11-22T14:42:41.238088+00:00"
+    }
+  },
+  {
+    assetId: "farm-prismatic-sigil",
+    entityId: "prismatic-sigil",
+    entityName: "Prismatic Sigil",
+    entityType: "item",
+    aliases: [],
+    imageRole: "equipment",
+    sourcePage: "https://aqwwiki.wikidot.com/prismatic-sigil",
+    officialSource: "https://www.aq.com/",
+    candidateImages: [
+      "https://i.imgur.com/2z0eyJ7.png"
+    ],
+    verificationStatus: "verified",
+    usageStatus: "approved",
+    policyUrl: "https://www.aq.com/lore/guides/assetusageguidelines",
+    imagePath: "/images/aqw/equipment/farm-prismatic-sigil.png",
+    originalImageUrl: "https://i.imgur.com/2z0eyJ7.png",
+    authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC. AQWorlds Wiki credit: Apus.",
+    verifiedAt: "2026-11-22",
+    width: 743,
+    height: 207,
+    fileHash: "1023a37508a4fdca62744716c7a43b3bae1a9358fd44f6d76f2fb419699c1a14",
+    usedBy: [
+      {
+        page: "/farm",
+        component: "FarmV2Route",
+        role: "thumbnail/detail"
+      }
+    ],
+    failureReason: null,
+    review: {
+      visualEvidence: "Site owner manually confirmed that the local PNG visually matches the artwork displayed on the linked AQW Wiki item page: https://aqwwiki.wikidot.com/prismatic-sigil. Confirmed at 2026-11-22T14:42:41.238088+00:00.",
+      entityEvidence: "Site owner manually compared item identity and artwork against the linked AQW Wiki page: https://aqwwiki.wikidot.com/prismatic-sigil.",
+      reviewer: "Site owner - manual visual confirmation",
+      reviewedAt: "2026-11-22T14:42:41.238088+00:00"
+    }
+  },
+  {
+    assetId: "farm-providence",
+    entityId: "providence",
+    entityName: "Providence",
+    entityType: "item",
+    aliases: [],
+    imageRole: "equipment",
+    sourcePage: "https://aqwwiki.wikidot.com/providence",
+    officialSource: "https://www.aq.com/",
+    candidateImages: [
+      "https://i.imgur.com/NSyVXo9.png"
+    ],
+    verificationStatus: "verified",
+    usageStatus: "approved",
+    policyUrl: "https://www.aq.com/lore/guides/assetusageguidelines",
+    imagePath: "/images/aqw/equipment/farm-providence.png",
+    originalImageUrl: "https://i.imgur.com/NSyVXo9.png",
+    authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC. AQWorlds Wiki credit: Apus.",
+    verifiedAt: "2026-11-22",
+    width: 853,
+    height: 326,
+    fileHash: "ea0e04bfe9d91ecd9311f511e9c454bed80375d72e72b537ac6c5b5e41bec04f",
+    usedBy: [
+      {
+        page: "/farm",
+        component: "FarmV2Route",
+        role: "thumbnail/detail"
+      }
+    ],
+    failureReason: null,
+    review: {
+      visualEvidence: "Site owner manually confirmed that the local PNG visually matches the artwork displayed on the linked AQW Wiki item page: https://aqwwiki.wikidot.com/providence. Confirmed at 2026-11-22T14:42:41.238088+00:00.",
+      entityEvidence: "Site owner manually compared item identity and artwork against the linked AQW Wiki page: https://aqwwiki.wikidot.com/providence.",
+      reviewer: "Site owner - manual visual confirmation",
+      reviewedAt: "2026-11-22T14:42:41.238088+00:00"
     }
   }
 ];

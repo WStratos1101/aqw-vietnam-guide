@@ -16,7 +16,7 @@
   --fv2-text: var(--fv2-ink);
   --fv2-muted: var(--fv2-secondary);
   color: var(--fv2-text);
-  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  font-family: "Montserrat", system-ui, sans-serif;
   width: 100%;
   padding: 20px 22px 44px;
   background: var(--fv2-ground);
@@ -206,6 +206,63 @@
   flex-basis: auto;
   flex-shrink: 0;
   border: 1px solid var(--fv2-line);
+}
+.fv2-enhancement-info {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.fv2-enhancement-info h3,
+.fv2-enhancement-info p,
+.fv2-enhancement-info ul {
+  margin: 0;
+}
+.fv2-enhancement-info ul,
+.fv2-enhancement-unlock ul,
+.fv2-enhancement-unlock ol {
+  padding-inline-start: 22px;
+}
+.fv2-enhancement-unlock {
+  border-inline-start: 2px solid var(--fv2-accent);
+  padding-inline-start: 14px;
+  margin-block: 12px;
+}
+.fv2-enhancement-unlock > :first-child {
+  margin-block-start: 0;
+}
+.fv2-enhancement-stats {
+  min-width: 0;
+  border: 1px solid var(--fv2-line);
+  border-radius: 6px;
+  padding: 9px 11px;
+}
+.fv2-enhancement-stats summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.fv2-enhancement-stats table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 620px;
+}
+.fv2-enhancement-stats th,
+.fv2-enhancement-stats td {
+  text-align: left;
+  white-space: nowrap;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--fv2-line);
+}
+.fv2-enhancement-stats .fv32-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.fv2-material-evidence {
+  border-inline-start: 2px solid var(--fv2-accent);
+  padding-inline-start: 10px;
+  margin-block: 8px;
+}
+.fv2-material-evidence p {
+  margin-block: 4px;
 }
 .fv2-placeholder {
   display: flex;
