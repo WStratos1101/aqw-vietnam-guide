@@ -17,6 +17,8 @@ import { farmWikiDetails } from "./lib/farm-wiki-details.mjs";
 import { verifiedFarmAsset, farmAssetEvidence } from "./lib/farm-image-evidence.mjs";
 import { enrichFarmReview, loadFarmReviewPages } from "./lib/farm-review-enrichment.mjs";
 import { applyResearchedFarmRoutes } from "./lib/farm-researched-routes.mjs";
+import { applyBatch006FarmRecovery } from "./lib/farm-batch006-recovery.mjs";
+import { applyBatch007FarmRecovery } from "./lib/farm-batch007-recovery.mjs";
 import { applyFarmRouteCorrections } from "./lib/farm-route-corrections.mjs";
 import { applyFarmPublicWorkflows } from "./lib/farm-public-workflows.mjs";
 import { buildReviewedFarmWorkflows, writeFarmWorkflowReports } from "./lib/farm-quest-workflows.mjs";
@@ -721,6 +723,8 @@ applyResearchedFarmRoutes(
   items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-005.json"),
   [...farmWikiPages, ...read("content-sources/farm/quest-workflow-review.json").sources],
 );
+applyBatch006FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-006.json"));
+applyBatch007FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-007.json"));
 write("src/content/farm/quest-workflows.generated.json", publicWorkflows.registry);
 // Canonical Enhancement profiles are researched objects, not physical gear.
 // This overlay is deliberately after the item import/recovery stages so normal

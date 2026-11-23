@@ -20,7 +20,7 @@ const { createRoot } = await import("react-dom/client");
 const bundle = await build({
   stdin: {
     contents:
-      "export {ComboContext} from './src/features/classes/ComboContext';export {CalendarConsumables} from './src/features/classes/CalendarConsumables';export {FarmRouteFacts} from './src/features/farm/FarmRouteFacts';export {ClassQuestWorkflow} from './src/features/classes/ClassQuestWorkflow';",
+      "export {ComboContext} from './src/features/classes/ComboContext';export {CalendarConsumables} from './src/features/classes/CalendarConsumables';export {FarmRouteFacts} from './src/features/farm/FarmRouteFacts';export {FarmMaterials} from './src/features/farm/FarmMaterials';export {ClassQuestWorkflow} from './src/features/classes/ClassQuestWorkflow';",
     resolveDir: process.cwd(),
     loader: "tsx",
   },
@@ -36,7 +36,7 @@ await fs.writeFile(
   "artifacts/qa/v3-2/ui-interactions.mjs",
   bundle.outputFiles[0].text,
 );
-const { ComboContext, CalendarConsumables, FarmRouteFacts, ClassQuestWorkflow } = await import(
+const { ComboContext, CalendarConsumables, FarmRouteFacts, FarmMaterials, ClassQuestWorkflow } = await import(
   "../artifacts/qa/v3-2/ui-interactions.mjs"
 );
 const host = document.createElement("div");
@@ -75,6 +75,29 @@ test("Timing and conditions have independent accessible panels, with no empty ic
     root.render(createElement(ComboContext, { key: "empty", text: "" })),
   );
   assert.equal(host.querySelectorAll("button").length, 0);
+});
+test("material details retain farm facts and internal provenance without repeated source lines", async () => {
+  const sourceDetails = [{ kind: "drop", monster: "Verified Monster", mapJoin: "/join verifiedmap",
+    unlockRequirements: ["Level 80"], evidence: [{ url: "https://aqwwiki.wikidot.com/fixture" }] }];
+  const tree = { kind: "item", itemId: "source-line-fixture", name: "Fixture Material", quantity: 5, sourceDetails };
+  const before = JSON.stringify(tree);
+  await act(async () => root.render(createElement(FarmMaterials, { tree, scope: "source-line-fixture", onItemClick() {} })));
+  await click(host.querySelector(".fv2-material-source summary"));
+  assert.match(host.textContent, /Verified Monster/);
+  assert.match(host.textContent, /\/join verifiedmap/);
+  assert.match(host.textContent, /Level 80/);
+  assert.doesNotMatch(host.textContent, /Nguồn hướng dẫn|Nguồn nguyên liệu|Nguồn map/);
+  assert.equal(JSON.stringify(tree), before);
+  const row = { name: tree.name, quantity: 5, monster: "Verified Monster", map: "/join verifiedmap", sourceDetails };
+  const route = { id: "source-line-fixture", method: "Quest", regionId: null, sources: [], steps: [],
+    farmTasks: [{ id: "fixture", quest: "Verified Quest", requirements: [], rows: [row] }] };
+  const routeBefore = JSON.stringify(route);
+  await act(async () => root.render(createElement(FarmRouteFacts, { route })));
+  assert.match(host.textContent, /Verified Monster/);
+  assert.match(host.textContent, /\/join verifiedmap/);
+  assert.match(host.textContent, /Level 80/);
+  assert.doesNotMatch(host.textContent, /Nguồn hướng dẫn|Nguồn nguyên liệu|Nguồn map/);
+  assert.equal(JSON.stringify(route), routeBefore);
 });
 test("Calendar items open by name and remain grouped independently for the correct year", async () => {
   await act(async () =>

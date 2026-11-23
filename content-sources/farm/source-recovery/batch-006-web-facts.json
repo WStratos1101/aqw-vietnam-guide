@@ -1,0 +1,103 @@
+{
+  "format": "reviewed-web-facts",
+  "checkedAt": "2026-11-23",
+  "notice": "Curated factual transcription from opened Wiki reader pages, not an HTML/raw Wiki snapshot. Item names and numeric requirements retained; prose paraphrased.",
+  "quests": [
+    {
+      "name": "Empower Vordred's Armor",
+      "required": [
+        {
+          "name": "Ultra Vordred Beat Up",
+          "quantity": 1
+        }
+      ],
+      "source": "https://aqwwiki.wikidot.com/vordred-s-quests",
+      "npc": "VORDRED (NPC)",
+      "map": "/join stonewood",
+      "ownedItems": [
+        {
+          "name": "Sepulchure's DoomKnight Armor",
+          "wikiUrl": "https://aqwwiki.wikidot.com/sepulchure-s-doomknight-armor"
+        },
+        {
+          "name": "Vordred's Armor",
+          "wikiUrl": "https://aqwwiki.wikidot.com/vordred-s-armor"
+        }
+      ],
+      "preconditions": [
+        "Hoàn thành VOIDUMINANCE và các quest trước đó của VORDRED.",
+        "Cần sở hữu Sepulchure's DoomKnight Armor và Vordred's Armor; không nộp hai armor này."
+      ],
+      "notes": "Nhận ở Stonewood; token tạm rơi từ Ultra Vordred (2) tại Epic Vordred khi đang nhận quest."
+    },
+    {
+      "name": "Summoning Sepulchure's Armor",
+      "required": [
+        {
+          "name": "Corrupt Spirit Orb",
+          "quantity": 250
+        },
+        {
+          "name": "Ominous Aura",
+          "quantity": 125
+        },
+        {
+          "name": "Diabolical Aura",
+          "quantity": 75
+        },
+        {
+          "name": "Doom Aura",
+          "quantity": 1
+        },
+        {
+          "name": "Dark Spirit Orb",
+          "quantity": 500
+        },
+        {
+          "name": "Experimental Dark Item",
+          "quantity": 1
+        },
+        {
+          "name": "Heart of Darkness",
+          "quantity": 1
+        },
+        {
+          "name": "DoomKnight Weapon Kit",
+          "quantity": 1
+        }
+      ],
+      "source": "https://aqwwiki.wikidot.com/vayle-s-quests",
+      "npc": "Vayle",
+      "map": "/join necropolis",
+      "preconditions": [
+        "Quest yêu cầu Legend; armor thưởng là non-member, đã được Artix xác nhận riêng.",
+        "Hoàn thành ít nhất một quest Pinpoint the Pieces."
+      ],
+      "notes": "Heart of Darkness là item tạm, drop từ Dark Elemental Level 6 tại Ruins; các Orb/Aura/Kit và Experimental Dark Item là hàng nộp riêng."
+    }
+  ],
+  "references": [
+    "https://aqwwiki.wikidot.com/vordred-s-quests",
+    "https://aqwwiki.wikidot.com/ultra-vordred-2",
+    "https://aqwwiki.wikidot.com/vayle-s-quests",
+    "https://aqwwiki.wikidot.com/dark-elemental",
+    "https://www.aq.com/gamedesignnotes/10thbirthdaysneakpeek-7093",
+    "https://aqwwiki.wikidot.com/icestorm-collection"
+  ],
+  "shopFacts": {
+    "frostval-barbarian-0-ac": {
+      "shop": "IceStorm Collection",
+      "price": {
+        "amount": 0,
+        "currency": "ACs"
+      },
+      "owned": "IceStorm Collection Chest Pet 2018",
+      "source": "https://aqwwiki.wikidot.com/icestorm-collection"
+    }
+  },
+  "sourceFailures": {
+    "https://aqwwiki.wikidot.com/ice-ninth": "Reader cache miss; Abel quest source independently confirms fixed yield and required rows.",
+    "https://aqwwiki.wikidot.com/glaceran-attunement": "Reader redirect loop; Abel quest source independently confirms fixed yield and required rows.",
+    "https://aqwwiki.wikidot.com/ancient-shogun-katana-and-sheath": "Reader redirect loop; retained exact HTML snapshot and Dilligas merge shop both reviewed."
+  }
+}

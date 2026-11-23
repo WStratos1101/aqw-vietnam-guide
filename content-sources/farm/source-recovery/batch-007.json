@@ -1,0 +1,753 @@
+{
+  "batch": "007",
+  "checkedAt": "2026-11-23",
+  "sources": [
+    {
+      "url": "https://aqwwiki.wikidot.com/armor-of-awe-armor",
+      "path": "content-sources/farm/review/wiki/armor-of-awe-armor.html",
+      "sha256": "ee8a7198bfde44a3b7e7cd01290a8f62a4dd5dc17a63f125a3dea03946f16bb1"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/arcane-blade-of-glory",
+      "path": "content-sources/farm/review/wiki/arcane-blade-of-glory.html",
+      "sha256": "005e3ec6444cd2ffa9e09e987a15da60dbe5a7a31049679a3da4f4c1d6e51604"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/archfiend-warlord",
+      "path": "content-sources/farm/review/wiki/archfiend-warlord.html",
+      "sha256": "1c50b3cb1ce3de62ae0fce09e42940e0a95ff041dbf993068f488712d75841dd"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/apprentice-of-awe-scarf",
+      "path": "content-sources/farm/equipment-sets/wiki/apprentice-of-awe-scarf.html",
+      "sha256": "11913a6c8e0929b149f8dc5437a22dea344364193db785c33575ceef008822b7"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/archmaster-of-awe-battle-armblades",
+      "path": "content-sources/farm/equipment-sets/wiki/archmaster-of-awe-battle-armblades.html",
+      "sha256": "2545526fce14bf2e856e023d29edc2328f9599116ea088dcbff011882755982c"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/archmaster-of-awe",
+      "path": "content-sources/farm/equipment-sets/wiki/archmaster-of-awe.html",
+      "sha256": "aa79d261b50c5918dbb346a382d8e01c0d264225299e49111585374d277395a3"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/archmaster-of-awe-battle-cowl",
+      "path": "content-sources/farm/equipment-sets/wiki/archmaster-of-awe-battle-cowl.html",
+      "sha256": "4a5ed49384b1b98670c29bc0db0fe1e4de8f815a46bbb753b221899ee4f3ce42"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/archmaster-of-awe-battle-wings",
+      "path": "content-sources/farm/equipment-sets/wiki/archmaster-of-awe-battle-wings.html",
+      "sha256": "1cbf2579a99889b3890175d9ec1d930ad3ac5e6104126afb1b64d79ad4594857"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/archfiend-deathlord-armet",
+      "path": "content-sources/farm/equipment-sets/wiki/archfiend-deathlord-armet.html",
+      "sha256": "39d00ddbfac5bb9ae0447ae60112e78dd705e4c73c82646af5ac4d4ebcd3744c"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/archfiend-deathlord-horned-armet",
+      "path": "content-sources/farm/equipment-sets/wiki/archfiend-deathlord-horned-armet.html",
+      "sha256": "63dc6728edccf19616fb78f9e6886f71897e286f4b1b4701dcc67c7ce22096d2"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/archfiend-deathlord",
+      "path": "content-sources/farm/equipment-sets/wiki/archfiend-deathlord.html",
+      "sha256": "497dcd15456cb95e4b54e72cd8ef7a49763a5dacf7648fce9665f443a41eea27"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/archfiend-annihilator-of-death",
+      "path": "content-sources/farm/equipment-sets/wiki/archfiend-annihilator-of-death.html",
+      "sha256": "cca1c5a4136e2716e22a3e858fdf784370492cac99cc5bb4a370bcd898337248"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/archfiendish-spear-of-death",
+      "path": "content-sources/farm/equipment-sets/wiki/archfiendish-spear-of-death.html",
+      "sha256": "39c836d6fdd1e9fb35683d2ebb15f3a8aa076f4a3f305b35253d3b0c0c98fcd8"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/archpaladin-0-ac",
+      "path": "content-sources/farm/equipment-sets/wiki/archpaladin-0-ac.html",
+      "sha256": "e8c6346cce95abd642d705b7f1367e90b26401259428088b1c12125b880ec9a2"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/arcana-invoker",
+      "path": "content-sources/farm/equipment-sets/wiki/arcana-invoker.html",
+      "sha256": "907143798578a2b7b4f17e1f6f4ba245e5719d08ce93435fa4025177ea0d45fc"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/archfiend-0-ac",
+      "path": "content-sources/farm/equipment-sets/wiki/archfiend-0-ac.html",
+      "sha256": "ef2d70c2835044a4a911a671f8dfd36a443cdbb18cd02e3c1f61cf559c60e14c"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/archfiend-deathlord-helmet",
+      "path": "content-sources/farm/equipment-sets/wiki/archfiend-deathlord-helmet.html",
+      "sha256": "dcb6510e27ac7f151c1ede5b1ab1b27b3b390833ef6a76a3582c1f6c87f3d6ed"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/archfiend-deathlord-mask",
+      "path": "content-sources/farm/equipment-sets/wiki/archfiend-deathlord-mask.html",
+      "sha256": "4c1f373d803c0b3c78138c524e20716693b41c95c6f3fd1bab0a05a741d39739"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/archfiend-deathlord-locks",
+      "path": "content-sources/farm/equipment-sets/wiki/archfiend-deathlord-locks.html",
+      "sha256": "9db74f3c39a44a844b44b279bd941d5d41444f0ebf852b557c185decac73a0ca"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/archfiend-deathlord-shag",
+      "path": "content-sources/farm/equipment-sets/wiki/archfiend-deathlord-shag.html",
+      "sha256": "c14181da007ac4c95eb815b3f3496727011d3c121d6f704161bf69e89994164a"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/oversoul-spirit-s-quests",
+      "path": "content-sources/farm/equipment-sets/seed-research/oversoul-spirit-s-quests.html",
+      "sha256": "8f8326b8bd2d09a5a1817e9926a7aa72591109ae8b365696c83f4cad893d822b"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/memory-of-nulgath-s-quests",
+      "path": "content-sources/farm/external-guide-evidence/wiki/memory-of-nulgath-s-quests.html",
+      "sha256": "2c28260fecce588ef1f9d5b46202b07bb1a4dec50deecb725a604598dfd2634c"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/trissa-s-quests",
+      "path": "content-sources/farm/equipment-sets/wiki/trissa-s-quests.html",
+      "sha256": "eedf42da33db6855937efef0a03782fe4fc2e156bac42b88adc9e3d8cb1958a6"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/artix-s-quests",
+      "path": "content-sources/farm/external-guide-evidence/wiki/artix-s-quests.html",
+      "sha256": "72a72fcaa27e66cf6665c06f9620355646cd56c23f134f595ece620642be473f"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/arcana-particle-s-quests",
+      "path": "content-sources/farm/external-guide-evidence/wiki/arcana-particle-s-quests.html",
+      "sha256": "1240a458dd43c67362d1faaf00fa92754c8589f362b40d49cd032df898b8af00"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/trissa-s-shop",
+      "path": "content-sources/farm/equipment-sets/wiki/trissa-s-shop.html",
+      "sha256": "139b07816fecdc382d7871c2d49e052ec15f196a6df9476a1b37236fd19dc6cc"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/archpaladin-shop",
+      "path": "content-sources/farm/external-guide-evidence/wiki/archpaladin-shop.html",
+      "sha256": "281fd8570bd795c7b307311cf705a105b06cf05bc6b44814dc49d78d563fe2b4"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/arcana-invoker-class-shop",
+      "path": "content-sources/farm/external-guide-evidence/wiki/arcana-invoker-class-shop.html",
+      "sha256": "d656642f91601aabff48b5c0fd58874e82023eea6ea4823558b43495442769b8"
+    }
+  ],
+  "records": [
+    {
+      "id": "armor-of-awe",
+      "wikiUrl": "https://aqwwiki.wikidot.com/armor-of-awe-armor",
+      "routes": [
+        {
+          "id": "merge-1",
+          "ingredientApplicability": {
+            "directAcquisitionQuest": "not_applicable",
+            "reason": "Item is received by merge; material-source quests remain separate.",
+            "source": "https://aqwwiki.wikidot.com/armor-of-awe-armor"
+          }
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boosts": [
+        {
+          "kind": "reputation",
+          "percent": 25
+        },
+        {
+          "kind": "gold",
+          "percent": 25
+        },
+        {
+          "kind": "experience",
+          "percent": 25
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "id": "arcane-blade-of-glory",
+      "wikiUrl": "https://aqwwiki.wikidot.com/arcane-blade-of-glory",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "ingredientApplicability": {
+            "directAcquisitionQuest": "not_applicable",
+            "reason": "Item is received by merge; material-source quests remain separate.",
+            "source": "https://aqwwiki.wikidot.com/arcane-blade-of-glory"
+          }
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boosts": [
+        {
+          "kind": "experience",
+          "percent": 20
+        }
+      ],
+      "baseLevel": 30
+    },
+    {
+      "id": "archfiend-warlord",
+      "wikiUrl": "https://aqwwiki.wikidot.com/archfiend-warlord",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "ingredientApplicability": {
+            "directAcquisitionQuest": "not_applicable",
+            "reason": "Item is received by merge; material-source quests remain separate.",
+            "source": "https://aqwwiki.wikidot.com/archfiend-warlord"
+          }
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 30,
+          "targets": [
+            "Human"
+          ]
+        }
+      ],
+      "baseLevel": 80
+    },
+    {
+      "id": "apprentice-of-awe-scarf",
+      "wikiUrl": "https://aqwwiki.wikidot.com/apprentice-of-awe-scarf",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "shopGate": "The Dawn of Lore",
+          "ingredientApplicability": {
+            "purchase": "not_applicable",
+            "reason": "Direct 0 AC purchase; unlock quest requirements are separate from item recipe.",
+            "source": "https://aqwwiki.wikidot.com/apprentice-of-awe-scarf"
+          },
+          "steps": [
+            "Hoàn thành quest mở khóa The Dawn of Lore.",
+            "Mua Apprentice of Awe Scarf với giá 0 AC tại Trissa's Shop - Museum."
+          ],
+          "shopSource": "https://aqwwiki.wikidot.com/trissa-s-shop"
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boosts": [
+        {
+          "kind": "reputation",
+          "percent": 15
+        },
+        {
+          "kind": "gold",
+          "percent": 15
+        },
+        {
+          "kind": "experience",
+          "percent": 15
+        },
+        {
+          "kind": "classPoints",
+          "percent": 15
+        }
+      ],
+      "baseLevel": 25
+    },
+    {
+      "id": "archmaster-of-awe-battle-armblades",
+      "wikiUrl": "https://aqwwiki.wikidot.com/archmaster-of-awe-battle-armblades",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "shopGate": "What Does Lore Have in Store?",
+          "ingredientApplicability": {
+            "purchase": "not_applicable",
+            "reason": "Direct 0 AC purchase; unlock quest requirements are separate from item recipe.",
+            "source": "https://aqwwiki.wikidot.com/archmaster-of-awe-battle-armblades"
+          },
+          "steps": [
+            "Hoàn thành quest mở khóa What Does Lore Have in Store?.",
+            "Mua Archmaster of Awe Battle Armblades với giá 0 AC tại Trissa's Shop - Museum."
+          ],
+          "shopSource": "https://aqwwiki.wikidot.com/trissa-s-shop"
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 30
+        }
+      ],
+      "baseLevel": 75
+    },
+    {
+      "id": "archmaster-of-awe",
+      "wikiUrl": "https://aqwwiki.wikidot.com/archmaster-of-awe",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "shopGate": "What Does Lore Have in Store?",
+          "ingredientApplicability": {
+            "purchase": "not_applicable",
+            "reason": "Direct 0 AC purchase; unlock quest requirements are separate from item recipe.",
+            "source": "https://aqwwiki.wikidot.com/archmaster-of-awe"
+          },
+          "steps": [
+            "Hoàn thành quest mở khóa What Does Lore Have in Store?.",
+            "Mua Archmaster of Awe với giá 0 AC tại Trissa's Shop - Museum."
+          ],
+          "shopSource": "https://aqwwiki.wikidot.com/trissa-s-shop"
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 20,
+          "targets": [
+            "Chaos",
+            "Dragon",
+            "Elemental",
+            "Human",
+            "Undead"
+          ]
+        }
+      ],
+      "baseLevel": 75
+    },
+    {
+      "id": "archmaster-of-awe-battle-cowl",
+      "wikiUrl": "https://aqwwiki.wikidot.com/archmaster-of-awe-battle-cowl",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "shopGate": "What Does Lore Have in Store?",
+          "ingredientApplicability": {
+            "purchase": "not_applicable",
+            "reason": "Direct 0 AC purchase; unlock quest requirements are separate from item recipe.",
+            "source": "https://aqwwiki.wikidot.com/archmaster-of-awe-battle-cowl"
+          },
+          "steps": [
+            "Hoàn thành quest mở khóa What Does Lore Have in Store?.",
+            "Mua Archmaster of Awe Battle Cowl với giá 0 AC tại Trissa's Shop - Museum."
+          ],
+          "shopSource": "https://aqwwiki.wikidot.com/trissa-s-shop"
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 20,
+          "targets": [
+            "Chaos",
+            "Dragon",
+            "Elemental",
+            "Human",
+            "Undead"
+          ]
+        }
+      ],
+      "baseLevel": 75
+    },
+    {
+      "id": "archmaster-of-awe-battle-wings",
+      "wikiUrl": "https://aqwwiki.wikidot.com/archmaster-of-awe-battle-wings",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "shopGate": "What Does Lore Have in Store?",
+          "ingredientApplicability": {
+            "purchase": "not_applicable",
+            "reason": "Direct 0 AC purchase; unlock quest requirements are separate from item recipe.",
+            "source": "https://aqwwiki.wikidot.com/archmaster-of-awe-battle-wings"
+          },
+          "steps": [
+            "Hoàn thành quest mở khóa What Does Lore Have in Store?.",
+            "Mua Archmaster of Awe Battle Wings với giá 0 AC tại Trissa's Shop - Museum."
+          ],
+          "shopSource": "https://aqwwiki.wikidot.com/trissa-s-shop"
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 20,
+          "targets": [
+            "Chaos",
+            "Dragon",
+            "Elemental",
+            "Human",
+            "Undead"
+          ]
+        }
+      ],
+      "baseLevel": 75
+    },
+    {
+      "id": "archfiend-deathlord-armet",
+      "wikiUrl": "https://aqwwiki.wikidot.com/archfiend-deathlord-armet",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "existingQuestRecipe": "oversoul-spirit-s-quests:the-swirling-abyss-gathers",
+          "steps": [
+            "Đến Oversoul Spirit tại /join fiendshard; hoàn thành chuỗi mở khóa đến Destroy the Fiend Shard.",
+            "Thu thập đúng nguyên liệu của quest The Swirling Abyss Gathers. Mỗi lần trả quest chọn một phần thưởng; chọn ArchFiend Deathlord Armet."
+          ]
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 20,
+          "targets": [
+            "Chaos",
+            "Dragon",
+            "Elemental",
+            "Human",
+            "Undead"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archfiend-deathlord-horned-armet",
+      "wikiUrl": "https://aqwwiki.wikidot.com/archfiend-deathlord-horned-armet",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "existingQuestRecipe": "oversoul-spirit-s-quests:the-swirling-abyss-gathers",
+          "steps": [
+            "Đến Oversoul Spirit tại /join fiendshard; hoàn thành chuỗi mở khóa đến Destroy the Fiend Shard.",
+            "Thu thập đúng nguyên liệu của quest The Swirling Abyss Gathers. Mỗi lần trả quest chọn một phần thưởng; chọn ArchFiend Deathlord Horned Armet."
+          ]
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 20,
+          "targets": [
+            "Chaos",
+            "Dragon",
+            "Elemental",
+            "Human",
+            "Undead"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archfiend-deathlord",
+      "wikiUrl": "https://aqwwiki.wikidot.com/archfiend-deathlord",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "existingQuestRecipe": "oversoul-spirit-s-quests:it-calls-to-you",
+          "steps": [
+            "Đến Oversoul Spirit tại /join fiendshard; hoàn thành chuỗi mở khóa đến Destroy the Fiend Shard.",
+            "Thu thập đúng nguyên liệu của quest It Calls to You. Mỗi lần trả quest chọn một phần thưởng; chọn Archfiend DeathLord."
+          ]
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 30,
+          "targets": [
+            "Chaos",
+            "Dragon",
+            "Elemental",
+            "Human",
+            "Undead"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archfiend-annihilator-of-death",
+      "wikiUrl": "https://aqwwiki.wikidot.com/archfiend-annihilator-of-death",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "existingQuestRecipe": "oversoul-spirit-s-quests:it-calls-to-you",
+          "steps": [
+            "Đến Oversoul Spirit tại /join fiendshard; hoàn thành chuỗi mở khóa đến Destroy the Fiend Shard.",
+            "Thu thập đúng nguyên liệu của quest It Calls to You. Mỗi lần trả quest chọn một phần thưởng; chọn Archfiend Annihilator of Death."
+          ]
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 40,
+          "targets": [
+            "Chaos",
+            "Dragon",
+            "Elemental",
+            "Human",
+            "Undead"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archfiendish-spear-of-death",
+      "wikiUrl": "https://aqwwiki.wikidot.com/archfiendish-spear-of-death",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "existingQuestRecipe": "oversoul-spirit-s-quests:it-calls-to-you",
+          "steps": [
+            "Đến Oversoul Spirit tại /join fiendshard; hoàn thành chuỗi mở khóa đến Destroy the Fiend Shard.",
+            "Thu thập đúng nguyên liệu của quest It Calls to You. Mỗi lần trả quest chọn một phần thưởng; chọn Archfiendish Spear of Death."
+          ]
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 40,
+          "targets": [
+            "Chaos",
+            "Dragon",
+            "Elemental",
+            "Human",
+            "Undead"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archpaladin-0-ac",
+      "wikiUrl": "https://aqwwiki.wikidot.com/archpaladin-0-ac",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "shopGate": "Sacred Magic: Eden",
+          "ingredientApplicability": {
+            "purchase": "not_applicable",
+            "reason": "Direct 0 AC purchase; unlock quest requirements are separate from item recipe.",
+            "source": "https://aqwwiki.wikidot.com/archpaladin-0-ac"
+          },
+          "steps": [
+            "Hoàn thành quest mở khóa Sacred Magic: Eden.",
+            "Mua ArchPaladin (0 AC) với giá 0 AC tại ArchPaladin Shop - Throne of Darkness Hub."
+          ],
+          "shopSource": "https://aqwwiki.wikidot.com/archpaladin-shop"
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boostReviewStatus": "unverified"
+    },
+    {
+      "id": "arcana-invoker",
+      "wikiUrl": "https://aqwwiki.wikidot.com/arcana-invoker",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "shopGate": "Endless Beginning, Final Ends",
+          "ingredientApplicability": {
+            "purchase": "not_applicable",
+            "reason": "Direct 0 AC purchase; unlock quest requirements are separate from item recipe.",
+            "source": "https://aqwwiki.wikidot.com/arcana-invoker"
+          },
+          "steps": [
+            "Hoàn thành quest mở khóa Endless Beginning, Final Ends.",
+            "Mua Arcana Invoker với giá 0 AC tại Arcana Invoker Class Shop - Arcana (Location)."
+          ],
+          "shopSource": "https://aqwwiki.wikidot.com/arcana-invoker-class-shop"
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boostReviewStatus": "unverified"
+    },
+    {
+      "id": "archfiend-0-ac",
+      "wikiUrl": "https://aqwwiki.wikidot.com/archfiend-0-ac",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "ingredientApplicability": {
+            "directAcquisitionQuest": "not_applicable",
+            "reason": "Item is received by merge; material-source quests remain separate.",
+            "source": "https://aqwwiki.wikidot.com/archfiend-0-ac"
+          }
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boostReviewStatus": "unverified"
+    },
+    {
+      "id": "archfiend-deathlord-helmet",
+      "wikiUrl": "https://aqwwiki.wikidot.com/archfiend-deathlord-helmet",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "existingQuestRecipe": "oversoul-spirit-s-quests:the-swirling-abyss-gathers",
+          "steps": [
+            "Đến Oversoul Spirit tại /join fiendshard; hoàn thành chuỗi mở khóa đến Destroy the Fiend Shard.",
+            "Thu thập đúng nguyên liệu của quest The Swirling Abyss Gathers. Mỗi lần trả quest chọn một phần thưởng; chọn ArchFiend Deathlord Helmet."
+          ]
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 20,
+          "targets": [
+            "Chaos",
+            "Dragon",
+            "Elemental",
+            "Human",
+            "Undead"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archfiend-deathlord-mask",
+      "wikiUrl": "https://aqwwiki.wikidot.com/archfiend-deathlord-mask",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "existingQuestRecipe": "oversoul-spirit-s-quests:the-swirling-abyss-gathers",
+          "steps": [
+            "Đến Oversoul Spirit tại /join fiendshard; hoàn thành chuỗi mở khóa đến Destroy the Fiend Shard.",
+            "Thu thập đúng nguyên liệu của quest The Swirling Abyss Gathers. Mỗi lần trả quest chọn một phần thưởng; chọn ArchFiend Deathlord Mask."
+          ]
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 20,
+          "targets": [
+            "Chaos",
+            "Dragon",
+            "Elemental",
+            "Human",
+            "Undead"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archfiend-deathlord-locks",
+      "wikiUrl": "https://aqwwiki.wikidot.com/archfiend-deathlord-locks",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "existingQuestRecipe": "oversoul-spirit-s-quests:the-swirling-abyss-gathers",
+          "steps": [
+            "Đến Oversoul Spirit tại /join fiendshard; hoàn thành chuỗi mở khóa đến Destroy the Fiend Shard.",
+            "Thu thập đúng nguyên liệu của quest The Swirling Abyss Gathers. Mỗi lần trả quest chọn một phần thưởng; chọn ArchFiend Deathlord Locks."
+          ]
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 20,
+          "targets": [
+            "Chaos",
+            "Dragon",
+            "Elemental",
+            "Human",
+            "Undead"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archfiend-deathlord-shag",
+      "wikiUrl": "https://aqwwiki.wikidot.com/archfiend-deathlord-shag",
+      "routes": [
+        {
+          "id": "wiki-location",
+          "existingQuestRecipe": "oversoul-spirit-s-quests:the-swirling-abyss-gathers",
+          "steps": [
+            "Đến Oversoul Spirit tại /join fiendshard; hoàn thành chuỗi mở khóa đến Destroy the Fiend Shard.",
+            "Thu thập đúng nguyên liệu của quest The Swirling Abyss Gathers. Mỗi lần trả quest chọn một phần thưởng; chọn ArchFiend Deathlord Shag."
+          ]
+        }
+      ],
+      "unresolved": [
+        "Full material leaf routes/yields, live availability and independent membership confirmation remain under review."
+      ],
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 20,
+          "targets": [
+            "Chaos",
+            "Dragon",
+            "Elemental",
+            "Human",
+            "Undead"
+          ]
+        }
+      ]
+    }
+  ]
+}

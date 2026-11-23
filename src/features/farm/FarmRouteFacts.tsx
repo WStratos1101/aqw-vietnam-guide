@@ -178,7 +178,6 @@ export function FarmRouteFacts({
                                     <JoinLine value={source.mapJoin} />
                                     {source.requiredQuest && source.requiredQuest !== row.requiredQuest && <p>Cần nhận Quest {source.requiredQuest}.</p>}
                                     {!!source.unlockRequirements?.length && <ul>{source.unlockRequirements.map((line, j) => <li key={j}>{line}</li>)}</ul>}
-                                    {source.evidence?.map((e, j) => <p key={j}><a href={e.url} target="_blank" rel="noreferrer">{j === 0 ? "Nguồn nguyên liệu" : "Nguồn map"} trên Wiki</a></p>)}
                                   </div>
                                 )) : <p>{row.monster || row.sourceName || nested?.method || "Nguồn farm chưa xác minh."}</p>}
                                 {row.source && <a href={row.source} target="_blank" rel="noreferrer">Yêu cầu trên AQW Wiki</a>}

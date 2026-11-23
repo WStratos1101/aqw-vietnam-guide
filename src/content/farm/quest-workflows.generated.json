@@ -61846,6 +61846,337 @@
           "sourceHash": "93daf21559393d70ad1eb736eafdb8eb323bb4c9b05843cc65965e699bdf2a81"
         }
       ]
+    },
+    "vayle-s-quests:summoning-sepulchure-s-armor": {
+      "id": "vayle-s-quests:summoning-sepulchure-s-armor",
+      "quest": "Summoning Sepulchure's Armor",
+      "source": "https://aqwwiki.wikidot.com/vayle-s-quests",
+      "npc": "Vayle",
+      "map": "/join necropolis",
+      "requirements": [],
+      "preconditions": [
+        "Quest yêu cầu Legend; armor thưởng là non-member, đã được Artix xác nhận riêng.",
+        "Hoàn thành ít nhất một quest Pinpoint the Pieces."
+      ],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Corrupt Spirit Orb",
+          "quantity": 250,
+          "itemId": "corrupt-spirit-orb",
+          "source": "https://aqwwiki.wikidot.com/vayle-s-quests"
+        },
+        {
+          "name": "Ominous Aura",
+          "quantity": 125,
+          "itemId": "ominous-aura",
+          "source": "https://aqwwiki.wikidot.com/vayle-s-quests"
+        },
+        {
+          "name": "Diabolical Aura",
+          "quantity": 75,
+          "itemId": "diabolical-aura",
+          "source": "https://aqwwiki.wikidot.com/vayle-s-quests"
+        },
+        {
+          "name": "Doom Aura",
+          "quantity": 1,
+          "itemId": "doom-aura",
+          "source": "https://aqwwiki.wikidot.com/vayle-s-quests"
+        },
+        {
+          "name": "Dark Spirit Orb",
+          "quantity": 500,
+          "itemId": "dark-spirit-orb",
+          "source": "https://aqwwiki.wikidot.com/vayle-s-quests"
+        },
+        {
+          "name": "Experimental Dark Item",
+          "quantity": 1,
+          "itemId": "experimental-dark-item",
+          "source": "https://aqwwiki.wikidot.com/vayle-s-quests"
+        },
+        {
+          "name": "Heart of Darkness",
+          "quantity": 1,
+          "temporary": true,
+          "monster": "Dark Elemental (Level 6)",
+          "map": "/join ruins",
+          "requiredQuest": "Summoning Sepulchure's Armor",
+          "source": "https://aqwwiki.wikidot.com/dark-elemental",
+          "itemId": "heart-of-darkness"
+        },
+        {
+          "name": "DoomKnight Weapon Kit",
+          "quantity": 1,
+          "itemId": "doomknight-weapon-kit",
+          "source": "https://aqwwiki.wikidot.com/vayle-s-quests"
+        }
+      ],
+      "reward": "Sepulchure's DoomKnight Armor",
+      "fixedRewards": [
+        {
+          "name": "Sepulchure's DoomKnight Armor",
+          "quantity": 1
+        }
+      ],
+      "quantityScope": "perTurn",
+      "verificationStatus": "verified",
+      "sourceHash": "da833dd144b780355038bc73ae1fee81861ce2d785a9765950d706a361c7b5b0",
+      "sectionIdentity": "reviewed-web-facts/vayle-s-quests:summoning-sepulchure-s-armor",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/vayle-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/batch-006-web-facts.json",
+          "sourceHash": "da833dd144b780355038bc73ae1fee81861ce2d785a9765950d706a361c7b5b0"
+        }
+      ]
+    },
+    "vordred-s-quests:empower-vordred-s-armor": {
+      "id": "vordred-s-quests:empower-vordred-s-armor",
+      "quest": "Empower Vordred's Armor",
+      "source": "https://aqwwiki.wikidot.com/vordred-s-quests",
+      "npc": "VORDRED (NPC)",
+      "map": "/join stonewood",
+      "requirements": [],
+      "preconditions": [
+        "Hoàn thành VOIDUMINANCE và các quest trước đó của VORDRED.",
+        "Cần sở hữu Sepulchure's DoomKnight Armor và Vordred's Armor; không nộp hai armor này."
+      ],
+      "ownedItems": [
+        {
+          "name": "Sepulchure's DoomKnight Armor",
+          "wikiUrl": "https://aqwwiki.wikidot.com/sepulchure-s-doomknight-armor"
+        },
+        {
+          "name": "Vordred's Armor",
+          "wikiUrl": "https://aqwwiki.wikidot.com/vordred-s-armor"
+        }
+      ],
+      "rows": [
+        {
+          "name": "Ultra Vordred Beat Up",
+          "quantity": 1,
+          "temporary": true,
+          "monster": "Ultra Vordred (2)",
+          "map": "/join epicvordred",
+          "requiredQuest": "Empower Vordred's Armor",
+          "source": "https://aqwwiki.wikidot.com/ultra-vordred-2",
+          "itemId": "ultra-vordred-beat-up"
+        }
+      ],
+      "reward": "Empowered Vordred's Armor",
+      "fixedRewards": [
+        {
+          "name": "Empowered Vordred's Armor",
+          "quantity": 1
+        },
+        {
+          "name": "Altar Of Vordred",
+          "quantity": 1
+        },
+        {
+          "name": "Chibi Vordred",
+          "quantity": 1
+        }
+      ],
+      "quantityScope": "perTurn",
+      "verificationStatus": "verified",
+      "sourceHash": "da833dd144b780355038bc73ae1fee81861ce2d785a9765950d706a361c7b5b0",
+      "sectionIdentity": "reviewed-web-facts/vordred-s-quests:empower-vordred-s-armor",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/vordred-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/batch-006-web-facts.json",
+          "sourceHash": "da833dd144b780355038bc73ae1fee81861ce2d785a9765950d706a361c7b5b0"
+        }
+      ]
+    },
+    "abel-s-quests:ice-see-you": {
+      "id": "abel-s-quests:ice-see-you",
+      "quest": "Ice See You",
+      "source": "https://aqwwiki.wikidot.com/abel-s-quests",
+      "npc": "Abel (NPC)",
+      "map": "/join icedungeon",
+      "requirements": [],
+      "preconditions": [
+        "Must have completed the previous quest.",
+        "Must have Rank 10 Glacera.",
+        "Must have Envoy of Kyanos in your inventory."
+      ],
+      "ownedItems": [
+        {
+          "name": "Envoy of Kyanos",
+          "wikiUrl": "https://aqwwiki.wikidot.com/envoy-of-kyanos"
+        }
+      ],
+      "rows": [
+        {
+          "name": "Ice-Ninth",
+          "quantity": 9,
+          "wikiUrl": "https://aqwwiki.wikidot.com/ice-ninth",
+          "itemId": "ice-ninth",
+          "source": "https://aqwwiki.wikidot.com/abel-s-quests"
+        },
+        {
+          "name": "Glaceran Attunement",
+          "quantity": 15,
+          "wikiUrl": "https://aqwwiki.wikidot.com/glaceran-attunement",
+          "itemId": "glaceran-attunement",
+          "source": "https://aqwwiki.wikidot.com/abel-s-quests"
+        }
+      ],
+      "fixedRewards": [
+        {
+          "name": "Frost SpiritReaver (Class)",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/frost-spiritreaver-class"
+        }
+      ],
+      "reward": "Frost SpiritReaver (Class)",
+      "quantityScope": "perTurn",
+      "verificationStatus": "verified",
+      "sourceHash": "62d6081de31c3f2fd05c4abb718e2a2d99ae2fa3d78706f920e1240d3a7068de",
+      "sectionIdentity": "nav-7/panel-2",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/abel-s-quests",
+          "sourceFile": "content-sources/class-acquisition/abel-s-quests.html",
+          "sourceHash": "62d6081de31c3f2fd05c4abb718e2a2d99ae2fa3d78706f920e1240d3a7068de"
+        }
+      ]
+    },
+    "abel-s-quests:cold-hearted": {
+      "id": "abel-s-quests:cold-hearted",
+      "quest": "Cold Hearted",
+      "source": "https://aqwwiki.wikidot.com/abel-s-quests",
+      "npc": "Abel (NPC)",
+      "map": "/join icedungeon",
+      "requirements": [],
+      "preconditions": [
+        "Must be Level 60.",
+        "Must have the following items in your inventory: Frost Sigil Fallen Scythe of Vengeance"
+      ],
+      "ownedItems": [
+        {
+          "name": "Frost Sigil",
+          "wikiUrl": "https://aqwwiki.wikidot.com/frost-sigil"
+        },
+        {
+          "name": "Fallen Scythe of Vengeance",
+          "wikiUrl": "https://aqwwiki.wikidot.com/fallen-scythe-of-vengeance"
+        }
+      ],
+      "rows": [
+        {
+          "name": "Ice Needle",
+          "quantity": 30,
+          "wikiUrl": "https://aqwwiki.wikidot.com/ice-needle",
+          "itemId": "ice-needle",
+          "source": "https://aqwwiki.wikidot.com/abel-s-quests"
+        },
+        {
+          "name": "Northern Crown",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/northern-crown",
+          "itemId": "northern-crown",
+          "source": "https://aqwwiki.wikidot.com/abel-s-quests"
+        },
+        {
+          "name": "Ice Diamond",
+          "quantity": 3,
+          "wikiUrl": "https://aqwwiki.wikidot.com/ice-diamond",
+          "itemId": "ice-diamond",
+          "source": "https://aqwwiki.wikidot.com/abel-s-quests"
+        }
+      ],
+      "fixedRewards": [
+        {
+          "name": "Ice-Ninth",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/ice-ninth"
+        }
+      ],
+      "reward": "Ice-Ninth",
+      "quantityScope": "perTurn",
+      "verificationStatus": "verified",
+      "sourceHash": "62d6081de31c3f2fd05c4abb718e2a2d99ae2fa3d78706f920e1240d3a7068de",
+      "sectionIdentity": "nav-7/panel-0",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/abel-s-quests",
+          "sourceFile": "content-sources/class-acquisition/abel-s-quests.html",
+          "sourceHash": "62d6081de31c3f2fd05c4abb718e2a2d99ae2fa3d78706f920e1240d3a7068de"
+        }
+      ]
+    },
+    "abel-s-quests:cold-blooded": {
+      "id": "abel-s-quests:cold-blooded",
+      "quest": "Cold Blooded",
+      "source": "https://aqwwiki.wikidot.com/abel-s-quests",
+      "npc": "Abel (NPC)",
+      "map": "/join icedungeon",
+      "requirements": [],
+      "preconditions": [
+        "Must have completed the previous quest.",
+        "Must have Rank 10 Glacera.",
+        "Must have FrostSlayer in your inventory."
+      ],
+      "ownedItems": [
+        {
+          "name": "FrostSlayer",
+          "wikiUrl": "https://aqwwiki.wikidot.com/frostslayer"
+        }
+      ],
+      "rows": [
+        {
+          "name": "Glacial Crystal (Misc)",
+          "quantity": 100,
+          "wikiUrl": "https://aqwwiki.wikidot.com/glacial-crystal-misc",
+          "itemId": "glacial-crystal-misc",
+          "source": "https://aqwwiki.wikidot.com/abel-s-quests"
+        },
+        {
+          "name": "Ice Spike",
+          "quantity": 20,
+          "wikiUrl": "https://aqwwiki.wikidot.com/ice-spike",
+          "itemId": "ice-spike",
+          "source": "https://aqwwiki.wikidot.com/abel-s-quests"
+        },
+        {
+          "name": "Ice Splinter",
+          "quantity": 20,
+          "wikiUrl": "https://aqwwiki.wikidot.com/ice-splinter",
+          "itemId": "ice-splinter",
+          "source": "https://aqwwiki.wikidot.com/abel-s-quests"
+        },
+        {
+          "name": "Necrotic Orb",
+          "quantity": 2,
+          "wikiUrl": "https://aqwwiki.wikidot.com/necrotic-orb",
+          "itemId": "necrotic-orb",
+          "source": "https://aqwwiki.wikidot.com/abel-s-quests"
+        }
+      ],
+      "fixedRewards": [
+        {
+          "name": "Glaceran Attunement",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/glaceran-attunement"
+        }
+      ],
+      "reward": "Glaceran Attunement",
+      "quantityScope": "perTurn",
+      "verificationStatus": "verified",
+      "sourceHash": "62d6081de31c3f2fd05c4abb718e2a2d99ae2fa3d78706f920e1240d3a7068de",
+      "sectionIdentity": "nav-7/panel-1",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/abel-s-quests",
+          "sourceFile": "content-sources/class-acquisition/abel-s-quests.html",
+          "sourceHash": "62d6081de31c3f2fd05c4abb718e2a2d99ae2fa3d78706f920e1240d3a7068de"
+        }
+      ]
     }
   },
   "materials": {
@@ -84715,11 +85046,7 @@
             "currency": "ACs"
           },
           "preconditions": [
-            "Must have completed the 'The Dawn of Lore' quest",
-            "Note: Must have completed the 'The Dawn of Lore' quest to purchase.",
-            "Must have completed the 'Artifact Hunting' quest",
-            "Must have completed the 'What Does Lore Have in Store?' quest",
-            "Must have completed the 'Awe-scention' quest"
+            "Must have completed the 'The Dawn of Lore' quest"
           ],
           "requirements": [],
           "rows": [],
@@ -84875,11 +85202,7 @@
             "currency": "ACs"
           },
           "preconditions": [
-            "Must have completed the 'What Does Lore Have in Store?' quest",
-            "Note: Must have completed the 'What Does Lore Have in Store?' quest to purchase.",
-            "Must have completed the 'Artifact Hunting' quest",
-            "Must have completed the 'The Dawn of Lore' quest",
-            "Must have completed the 'Awe-scention' quest"
+            "Must have completed the 'What Does Lore Have in Store?' quest"
           ],
           "requirements": [],
           "rows": [],
@@ -84907,11 +85230,7 @@
             "currency": "ACs"
           },
           "preconditions": [
-            "Must have completed the 'What Does Lore Have in Store?' quest",
-            "Must have completed the 'What Does Lore Have in Store?' quest to purchase.",
-            "Must have completed the 'Artifact Hunting' quest",
-            "Must have completed the 'The Dawn of Lore' quest",
-            "Must have completed the 'Awe-scention' quest"
+            "Must have completed the 'What Does Lore Have in Store?' quest"
           ],
           "requirements": [],
           "rows": [],
@@ -84939,11 +85258,7 @@
             "currency": "ACs"
           },
           "preconditions": [
-            "Must have completed the 'What Does Lore Have in Store?' quest",
-            "Must have completed the 'What Does Lore Have in Store?' quest to purchase.",
-            "Must have completed the 'Artifact Hunting' quest",
-            "Must have completed the 'The Dawn of Lore' quest",
-            "Must have completed the 'Awe-scention' quest"
+            "Must have completed the 'What Does Lore Have in Store?' quest"
           ],
           "requirements": [],
           "rows": [],
@@ -84971,11 +85286,7 @@
             "currency": "ACs"
           },
           "preconditions": [
-            "Must have completed the 'What Does Lore Have in Store?' quest",
-            "Must have completed the 'What Does Lore Have in Store?' quest to purchase.",
-            "Must have completed the 'Artifact Hunting' quest",
-            "Must have completed the 'The Dawn of Lore' quest",
-            "Must have completed the 'Awe-scention' quest"
+            "Must have completed the 'What Does Lore Have in Store?' quest"
           ],
           "requirements": [],
           "rows": [],
@@ -85487,8 +85798,7 @@
             "currency": "ACs"
           },
           "preconditions": [
-            "Must have completed the 'Sacred Magic: Eden' quest",
-            "Must have completed the 'Sacred Magic: Eden' quest to purchase this item."
+            "Must have completed the 'Sacred Magic: Eden' quest"
           ],
           "requirements": [],
           "rows": [],
@@ -85581,12 +85891,7 @@
             "currency": "ACs"
           },
           "preconditions": [
-            "Must have completed the 'Endless Beginning, Final Ends' quest",
-            "Must have completed the 'Endless Beginning, Final Ends' quest to purchase.",
-            "Must have completed the 'Dusk Before Dawn' quest",
-            "Must have completed the 'Dawn Before Dusk' quest",
-            "Must have completed the 'Love and Loss' quest",
-            "Must have completed the 'Your Garden' quest"
+            "Must have completed the 'Endless Beginning, Final Ends' quest"
           ],
           "requirements": [],
           "rows": [],
@@ -85906,6 +86211,22 @@
       "tasks": [],
       "questIds": [
         "chef-ramskull-s-quests:my-final-recipe"
+      ]
+    },
+    "ice-ninth": {
+      "name": "Ice-Ninth",
+      "method": "Quest",
+      "tasks": [],
+      "questIds": [
+        "abel-s-quests:cold-hearted"
+      ]
+    },
+    "glaceran-attunement": {
+      "name": "Glaceran Attunement",
+      "method": "Quest",
+      "tasks": [],
+      "questIds": [
+        "abel-s-quests:cold-blooded"
       ]
     }
   },

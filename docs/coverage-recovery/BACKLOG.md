@@ -70,3 +70,24 @@ The repo's `scripts/build-farm-v2.mjs` is the data generator, not a coverage-v1 
 - Tracker resume priority is BATCH-000 (`RESUME_UNFINISHED`, PARTIAL checkpoint). After resolving/closing that coordination record, BATCH-001 is the next entity batch: six P0 Farming identities, 61 checks. Use its exact target CSV; do not skip or broaden.
 - Use the read-only AQW Neos coverage scanner recorded in BATCH-002 for fresh audits.
 - Resolve each field from exact item/Class/Quest Wiki pages or original guide evidence; keep `missing`/`in_progress` when evidence is insufficient.
+
+
+## BATCH-006 — 2026-11-23
+
+- **PARTIAL / QA FAIL**, 20/20 IDs. 272 original keys: 116 complete, 105 in_progress, 21 missing, 2 N/A, 28 UNOBSERVED. 5 named quest keys mới complete cấu trúc; không tính khóa biến mất là fixed.
+- 19 missing → complete, 6 missing → in_progress, 8 in_progress → complete. 18 boost sets, 5 base levels, 3 direct acquisition quests + 2 material-source quests, 5 shop-gate scope corrections, Frostval shop/quest tách biệt.
+- 13 missing có chứng cứ method N/A nhưng external scanner chưa hiểu applicability; không sửa audit output. Hai Class boost NONE thiếu chứng cứ được reopen. Còn membership/access/base-level/rarity/leaf/OR verification và host browser QA.
+- 20 ảnh local được kiểm nguồn/hash và mở xem, không tải ảnh mới. Batch data/DOM 10/10, typecheck/lint/build/bundle và build tests PASS; related suite còn một assertion đếm 696 thay vì catalog 723 có sẵn. Browser bị server EPERM, 0 cases.
+- [Report](BATCH-006.md), [272-row evidence](BATCH-006-evidence.csv), [unresolved matrix](BATCH-006-unresolved.csv), [5 new keys](BATCH-006-new-checks.csv). Audit scanner gốc không sửa, output cuối `audits/batch-006-after-final/coverage-all.json`.
+- Tracker gốc tại Downloads không ghi được do sandbox; byte-identical local tracker + checkpoint trong repo giữ kết quả. Checkpoint **PARTIAL / QA FAIL**, không có DONE attestation.
+- **Manifest next: BATCH-007. Chưa chạy; phiên này dừng sau 006.** Các Queue/checkpoint đoạn trước là lịch sử, không được dùng thay explicit scope của batch này.
+
+## BATCH-007 — 2026-11-23
+
+- **PARTIAL / QA FAIL**, đúng 20/20 IDs. 405 keys: 106 complete, 274 in_progress, 14 missing, 11 UNOBSERVED; 0 keys mới. Không tính 11 downstream checks bị loại là fixed.
+- 17 missing → complete (boost), 9 missing → in_progress (quest direct materials), 7 Level in_progress → complete. 11 method N/A chứng minh riêng còn bị scanner báo missing. Mở lại 3 Class boost NONE thiếu chứng cứ.
+- 20 ảnh local đã mở, hash và exact source link khớp; không thay/tải artwork. Horned Armet live page redirect blocked, cache được ghi riêng. 201 quest direct panels khớp snapshot; full leaf totals/access/availability còn PARTIAL.
+- Build/typecheck/lint + 10 build tests PASS. Targeted tests cuối xem log và report. Related public-workflows 39/40, assertion baseline 696 vs 723; không sửa QA/schema. Browser local EPERM, 0 cases.
+- [Report](BATCH-007.md), [405-row evidence](BATCH-007-evidence.csv), [unresolved field matrix](BATCH-007-unresolved.csv), audit mới `audits/batch-007-after/coverage-all.json`.
+- Downloads tracker không được sandbox cho ghi outcomes/checkpoints; log gốc + byte-identical repo tracker giữ kết quả. Checkpoint `checkpoints/BATCH-007.json`, PARTIAL / QA FAIL.
+- Batch tiếp theo: **008**, chưa chạy. Phiên này dừng sau Batch 007.

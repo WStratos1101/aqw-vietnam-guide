@@ -1,3 +1,13 @@
+## Current V3.2 recovery checkpoint — 2026-11-23
+
+**PARTIAL; not ready to certify DONE.** Current catalog: 723 records, 48 retained Ultra additions, 107 unassigned groups. Active material renderers no longer display repeated source paragraphs; provenance remains internal. Source/recipe reconciliation and full Farm QA remain incomplete.
+
+This session: targeted recovery 19/19, main unit 157/157, typecheck, lint, production build and build tests 10/10 PASS. Full Farm run recorded 223/239, including two failures subsequently fixed and retested separately; no full-suite PASS claim. Build regenerated 1,159 routes and preserved tracked Farm/Class/Boss/Calendar content. Browser NOT RUN under the original sandbox restriction; the retained Chromium failure still requires current Enhancement smoke reconciliation and a host run.
+
+See [the current recovery report](CLASS_CODEX_COMBO_CALENDAR_RECOVERY.md) for all 22 task statuses, remaining image/source gaps, file changes and check evidence. Reports below are historical checkpoints.
+
+---
+
 ## FARM V3.1 completion recovery — final local checkpoint, 2026-11-14
 
 **PARTIAL — Browser QA UNVERIFIED; not FARM V3.1 COMPLETE.**

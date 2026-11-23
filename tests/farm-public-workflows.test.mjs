@@ -144,7 +144,18 @@ test("single Insignia-only items have no invented standard farm mode",()=>{
 test("every shared Quest has real Wiki panel evidence and recipe source hashes remain valid",()=>{
   const pages=[...read("content-sources/farm/review/pages.json"),...read("content-sources/farm/quest-workflow-review.json").sources,...read("content-sources/farm/equipment-sets/sources.json").sources];
   const valid=new Set(pages.map(page=>page.url));
-  assert.ok(Object.values(registry.quests).every(task=>task.quest&&valid.has(task.source)));
+  const batchSources=read("content-sources/farm/source-recovery/batch-006.json").sources;
+  for(const task of Object.values(registry.quests)) {
+    assert.ok(task.quest);
+    if(valid.has(task.source))continue;
+    // Batch 006 also retains explicitly labelled reader facts where no raw
+    // HTML was available. Never present these as an archived HTML panel.
+    const proof=batchSources.find(proof=>proof.url===task.source);
+    assert.ok(proof, task.id + ": unregistered source");
+    assert.equal(createHash("sha256").update(fs.readFileSync(proof.path)).digest("hex"),proof.sha256);
+    assert.equal(task.sourceHash,proof.sha256);
+    assert.ok(task.evidence.some(e=>e.url===task.source&&e.sourceFile===proof.path&&e.sourceHash===proof.sha256));
+  }
   for(const change of audit.factionChanges){
     const evidence=get(change.itemId).groupEvidence[0];
     assert.equal(createHash("sha256").update(fs.readFileSync(evidence.sourceFile)).digest("hex"),evidence.sourceHash);
