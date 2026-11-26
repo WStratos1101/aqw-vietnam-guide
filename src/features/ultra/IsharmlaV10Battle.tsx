@@ -70,11 +70,11 @@ function PhaseControl({phase,onChange}:{phase:Phase;onChange:(p:Phase)=>void}) {
     </div>
     <div className="ish9-hp-inspection" aria-live="polite">
       <div className="ish9-hp-top"><strong>{PHASE_NAMES[phase]}</strong><span>Chu kỳ {p.cycleSeconds} giây</span></div>
-      <div className="ish9-hp-track" role="img" aria-label={`Pha ${phase+1}: ${p.startHpPercent}% đến ${p.endHpPercent}% HP`}>
-        <span style={{width:`${p.endHpPercent}%`, left:"0"}}/>
+      <div className="ish9-hp-track" role="meter" aria-label={`HP boss · ${PHASE_NAMES[phase]}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={p.startHpPercent} aria-valuetext={`HP ${p.startHpPercent}%; thang 0–100%; chuyển pha ở ${p.endHpPercent}%`}>
+        <span style={{width:`${p.startHpPercent}%`, left:"0"}}/>
         <i style={{left:`${p.endHpPercent}%`}} aria-hidden="true"/>
       </div>
-      <div className="ish9-hp-labels"><b>{p.startHpPercent}% HP</b><span>Chuyển pha ở {p.endHpPercent}%</span><b>{p.endHpPercent}% HP</b></div>
+      <div className="ish9-hp-labels"><b>0% HP</b><span>Chuyển pha ở {p.endHpPercent}%</span><b>100% HP</b></div>
       <details><summary>Điều kiện chuyển phase <ChevronDown size={17}/></summary><p>{renameIsharmlaAuras(p.telegraph)}</p></details>
     </div>
   </div>;

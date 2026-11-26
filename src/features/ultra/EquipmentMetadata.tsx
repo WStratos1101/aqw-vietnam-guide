@@ -22,10 +22,10 @@ function isEquipment(v: unknown): v is EndgameEquipment {
 export function equipmentFor(name:string, bossSlug?:string):EndgameEquipment|undefined {
  const custom = isharmlaEquipmentFor(bossSlug, name);
  if (custom) return {
-  id: equipmentId(custom.name), name: custom.name, image: null, category: custom.category,
+  id: equipmentId(custom.name), name: custom.name, image: custom.artwork?.id ?? null, category: custom.category,
   equipmentType: custom.stable ? 'weapon' : 'armor', levelRequirement: custom.level,
   damageBoost: { value: custom.boost.value, targetType: custom.boost.targetType, source: ISHARMLA_EQUIPMENT_SOURCE },
-  weaponStability: custom.stable ? 'stable' : 'unknown', baseDamage: null,
+  weaponStability: custom.stable ? 'stable' : 'unknown', baseDamage: custom.baseDamage ?? null,
   materialRequirements: custom.materials.map(m => ({ ...m, source: ISHARMLA_EQUIPMENT_SOURCE })),
   source: ISHARMLA_EQUIPMENT_SOURCE, lastVerified: null,
  };
@@ -34,7 +34,18 @@ export function equipmentFor(name:string, bossSlug?:string):EndgameEquipment|und
  const result = entities[equipmentId(aliases[name] || name)];
  return isEquipment(result) ? result : undefined;
 }
-export function EquipmentStatStrip({name,bossSlug}:{name:string;bossSlug?:string}){const item=equipmentFor(name,bossSlug);const range=item?.weaponDamageRange;return <dl className="weapon-stat-strip"><div><dt><Shield size={12}/>Level lock</dt><dd>{item?.levelRequirement==null?'Chưa xác minh':`LV. ${item.levelRequirement}`}</dd></div><div><dt><Swords size={12}/>Damage boost</dt><dd>{item?.damageBoost?`+${item.damageBoost.value}% ${item.damageBoost.targetType}`:item?.boostStatus==='none'?'Không':'Chưa xác minh'}</dd></div>{item?.equipmentType==='weapon'&&<div><dt>Weapon range / stability</dt><dd>{range?`${range.minimum}–${range.maximum} · ${range.classification==='unknown'?'Chưa xác minh':range.classification.toUpperCase()}`:isharmlaEquipmentFor(bossSlug,name)?.stable?'STABLE':'Chưa xác minh'}</dd></div>}</dl>;}
+export function EquipmentStatStrip({name,bossSlug}:{name:string;bossSlug?:string}) {
+ const item=equipmentFor(name,bossSlug), range=item?.weaponDamageRange;
+ const custom=isharmlaEquipmentFor(bossSlug,name);
+ const stability=range
+  ? `${range.minimum}–${range.maximum} · ${range.classification==='unknown'?'Chưa xác minh':range.classification.toUpperCase()}`
+  : custom?.stable ? `${item?.baseDamage ? `${item.baseDamage} • ` : ''}STABLE` : 'Chưa xác minh';
+ return <dl className="weapon-stat-strip">
+  <div><dt><Shield size={12}/>Level lock</dt><dd>{item?.levelRequirement==null?'Chưa xác minh':`LV. ${item.levelRequirement}`}</dd></div>
+  <div><dt><Swords size={12}/>Damage boost</dt><dd>{item?.damageBoost?`+${item.damageBoost.value}% ${item.damageBoost.targetType}`:item?.boostStatus==='none'?'Không':'Chưa xác minh'}</dd></div>
+  {item?.equipmentType==='weapon'&&<div><dt>Weapon range / stability</dt><dd>{stability}</dd></div>}
+ </dl>;
+}
 export const WeaponStatStrip=EquipmentStatStrip;
 export function MaterialRequirements({name,bossSlug}:{name:string;bossSlug?:string}){if(isharmlaEquipmentFor(bossSlug,name))return <IsharmlaMaterialRequirements bossSlug={bossSlug} name={name}/>;const e=equipmentFor(name),materials=e?.materialRequirements??[],tree=e?.materialTree;return <details className="material-requirements"><summary>Nguyên liệu cần thiết<span aria-hidden="true">⌄</span></summary>{tree?<MaterialTree tree={tree} scope={e!.id}/>:materials.length?<ul className="equipment-materials">{materials.map(m=><li key={m.itemId}><Package size={15} aria-hidden="true"/><span>{m.name}</span><strong>×{m.quantity.toLocaleString('vi-VN')}</strong></li>)}</ul>:<p className="material-pending">Đang xác minh nguyên liệu.</p>}</details>;}
 export function EquipmentProgressionPath({bossId}:{bossId:string}){const path=metadata.progressionPaths.find(p=>p.bosses.includes(bossId));if(!path)return null;return <nav className="equipment-progression-path" aria-label="Lộ trình tổng quan">{path.steps.map((name,i)=><span key={name}>{i>0&&<ArrowRight size={14} aria-hidden="true"/>}<strong>{name}</strong></span>)}</nav>;}

@@ -73,11 +73,21 @@ test('skill boundary normalizes null and validates enum, effects, phase and Focu
  }
 });
 
-test('generated boss data and all balance constants remain byte-identical to pre-repair snapshot',async()=>{
+test('generated boss data and balance remain unchanged except the user-specified Isharmla level 100',async()=>{
  const hashes=baseline.hashes;
  for(const [file,expected] of Object.entries(hashes)){
   if(!file.startsWith('src/content/ultra/'))continue;
-  assert.equal(crypto.createHash('sha256').update(await fs.readFile(file)).digest('hex'),expected,file);
+  let content=await fs.readFile(file);
+  if(file==='src/content/ultra/isharmla-encounter.json'){
+   const encounter=JSON.parse(content);
+   const monster=encounter.inspection.monsters.find(m=>m.id==='boss');
+   assert.equal(monster.level,100,'User-specified Isharmla level');
+   assert.equal(encounter.inspection.monsters.find(m=>m.id==='heart').level,null);
+   // Keep the original golden hash immutable: only this approved field may differ.
+   monster.level=null;
+   content=Buffer.from(JSON.stringify(encounter,null,2)+'\n');
+  }
+  assert.equal(crypto.createHash('sha256').update(content).digest('hex'),expected,file);
  }
  const balance=JSON.parse(await fs.readFile('src/content/ultra/isharmla-v10-balance.json','utf8'));
  assert.ok(balance.mechanics.migration);assert.ok(balance.mechanics.extinction);

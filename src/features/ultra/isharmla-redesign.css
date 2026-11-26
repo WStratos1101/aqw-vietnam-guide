@@ -279,16 +279,7 @@
 .ultra-codex.isharmla-v7 .ish-v7-note summary { cursor: pointer; font-size: 12px; padding: 9px 5px; color: var(--ish-v7-accent); display: flex; justify-content: space-between; }
 .ultra-codex.isharmla-v7 .ish-v7-note p { margin: 6px 5px 12px; font-size: 12px; line-height: 1.55; color: var(--ish-v7-muted); }
 .ultra-codex.isharmla-v7 .ish-v7-board-caption { padding: 0 16px 18px; font-size: 11px; color: var(--ish-v7-muted); }
-/* Preserve all shared RPGEquipmentSelector markup & behavior from Ultra Darkon. */
-.ultra-codex.isharmla-v7 .ish-v7-equipment .equipment-selected-content > .weapon-stat-strip,
-.ultra-codex.isharmla-v7 .ish-v7-equipment .equipment-selected-content > .material-requirements { display: none; }
-.ultra-codex.isharmla-v7 .ish-v7-equipment .ish-v7-stat-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
-.ultra-codex.isharmla-v7 .ish-v7-equipment .ish-v7-stat-strip > div { min-width: min(170px,100%); max-width: 100%; }
-.ultra-codex.isharmla-v7 .ish-v7-equipment .ish-v7-stat-strip dt { display: flex; align-items: center; gap: 5px; }
-.ultra-codex.isharmla-v7 .ish-v7-equipment .ish-v7-stat-strip dd { overflow-wrap: anywhere; }
-.ultra-codex.isharmla-v7 .ish-v7-equipment .ish-v7-materials { display: block; }
-.ultra-codex.isharmla-v7 .ish-v7-equipment .ish-v7-materials p { padding: 12px 0; color: var(--ish-v7-muted); }
-.ultra-codex.isharmla-v7 .ish-v7-equipment .ish-v7-equipment-note { color: var(--ish-v7-muted); font-size: 12px; padding: 12px 0 0; line-height: 1.5; }
+/* Use the shared stat strip and material panel; obsolete V7 copies are gone. */
 .ultra-codex.isharmla-v7 .ish-v7-equipment .ultra-quest-table { margin-top: 14px; }
 .ultra-codex.isharmla-v7 .ish-v7-equipment .ultra-quest > div:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 980px) {
@@ -299,7 +290,6 @@
   .ultra-codex.isharmla-v7 .ish-v7-transition { grid-template-columns: 1fr; }
   .ultra-codex.isharmla-v7 .ish-v7-rotation .rotation-row { min-width: 430px; }
   .ultra-codex.isharmla-v7 .ish-v7-tactical .tactical-layout { grid-template-columns: 1fr; }
-  .ultra-codex.isharmla-v7 .ish-v7-equipment .ish-v7-stat-strip { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ultra-codex.isharmla-v7 :is(.ish-v7-tactical,.rotation-page) { animation: none !important; transition: none !important; }

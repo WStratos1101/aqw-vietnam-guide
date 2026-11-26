@@ -1,3 +1,4 @@
+import {isharmlaEquipmentFor} from './isharmla-equipment';
 import challengeEquipment from '../../content/challenges/equipment.json';
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {ChevronLeft,ChevronRight,Swords,Shield,Shirt,Package} from 'lucide-react';
@@ -6,9 +7,10 @@ import type {EquipmentRoute} from '../../types/ultra';
 import {equipmentFilters,equipmentCategory,equipmentCategoryLabel,selectEquipment} from '../../lib/equipment-category.mjs';
 import {equipmentFor,EquipmentStatStrip,MaterialRequirements} from './EquipmentMetadata';
 
-function EquipmentArtwork({route,thumbnail=false}:{route:EquipmentRoute;thumbnail?:boolean}){
+function EquipmentArtwork({route,thumbnail=false,bossSlug}:{route:EquipmentRoute;thumbnail?:boolean;bossSlug?:string}){
  const [failed,setFailed]=useState(false);
- const asset=assets.find(a=>a.assetId===route.image&&a.verificationStatus==='verified'&&a.usageStatus==='approved'&&a.imagePath)||challengeEquipment.assets.find(a=>a.id===route.image&&a.verificationStatus==='verified'&&a.usageStatus==='approved');
+ const editorialArtwork=isharmlaEquipmentFor(bossSlug,route.itemName)?.artwork;
+ const asset=assets.find(a=>a.assetId===route.image&&a.verificationStatus==='verified'&&a.usageStatus==='approved'&&a.imagePath)||challengeEquipment.assets.find(a=>a.id===route.image&&a.verificationStatus==='verified'&&a.usageStatus==='approved')||(editorialArtwork?.id===route.image?editorialArtwork:undefined);
  const category=equipmentCategory(route.category),Icon=category==='weapon'?Swords:category==='armor'?Shirt:category==='helm'||category==='cape'?Shield:Package;
  return asset&&!failed?<img src={asset.imagePath!} alt={thumbnail?'':route.itemName} width={asset.width||320} height={asset.height||320} loading={thumbnail?'lazy':'eager'} decoding="async" onError={()=>setFailed(true)}/>:<span className="equipment-type-fallback" role={thumbnail?undefined:'img'} aria-label={thumbnail?undefined:route.itemName}><Icon size={thumbnail?28:80} aria-hidden="true"/></span>;
 }
@@ -33,13 +35,13 @@ export function RPGEquipmentSelector({routes,renderDetails,bossSlug}:{routes:Equ
    <div className="equipment-strip-navigation">
     <button className="equipment-strip-arrow" aria-label="Trang bị trước" disabled={edges.start} onClick={()=>move(-1)}><ChevronLeft size={18}/></button>
     <div className="equipment-selection-strip ultra-equipment-gallery" ref={strip} role="group" aria-label="Chọn trang bị" key={filter}>
-     {choices.map(route=><button className={`equipment-thumbnail ultra-equipment-choice ${selected.id===route.id?'selected':''}`} key={route.id} title={route.itemName} aria-label={route.itemName} aria-pressed={selected.id===route.id} onClick={()=>setSelectedId(route.id)}><EquipmentArtwork key={route.image} route={route} thumbnail/></button>)}
+     {choices.map(route=><button className={`equipment-thumbnail ultra-equipment-choice ${selected.id===route.id?'selected':''}`} key={route.id} title={route.itemName} aria-label={route.itemName} aria-pressed={selected.id===route.id} onClick={()=>setSelectedId(route.id)}><EquipmentArtwork key={route.image} route={route} bossSlug={bossSlug} thumbnail/></button>)}
     </div>
     <button className="equipment-strip-arrow" aria-label="Trang bị tiếp theo" disabled={edges.end} onClick={()=>move(1)}><ChevronRight size={18}/></button>
    </div>
    <div className="equipment-selection-meta"><span>SELECTED EQUIPMENT</span><span>{choices.findIndex(r=>r.id===selected.id)+1} / {choices.length}</span></div>
    <div className="rpg-equipment-preview" key={selected.id} data-equipment-id={selected.canonicalId||selected.id}>
-    <div className="equipment-large-art"><EquipmentArtwork key={selected.image} route={selected}/></div>
+    <div className="equipment-large-art"><EquipmentArtwork key={selected.image} route={selected} bossSlug={bossSlug}/></div>
     <div className="equipment-selected-content">
      <p className="equipment-selected-type">{equipmentCategoryLabel(item?.equipmentType||selected.category)}{selected.group==='empowered'?' · EMPOWERED':''}</p>
      <h3>{selected.itemName}</h3>

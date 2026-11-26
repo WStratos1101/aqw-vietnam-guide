@@ -7,6 +7,8 @@ export type IsharmlaMaterialItem = { itemId: string; name: string; quantity: num
 type Definition = {
   routeId: string; name: string; category: string; level: number;
   boost: { value: number; targetType: string }; stable: boolean;
+  baseDamage?: `${number}-${number}`;
+  artwork?: { id: string; imagePath: string; width: number; height: number; fileHash: string; source: string; originalFilename: string };
   materials: readonly IsharmlaMaterialItem[];
 };
 const material = (itemId: string, name: string, quantity: number): IsharmlaMaterialItem =>
@@ -14,7 +16,10 @@ const material = (itemId: string, name: string, quantity: number): IsharmlaMater
 const definitions: readonly Definition[] = [
   {
     routeId: 'ish-v7-greatsword', name: "Unnamed Aegir's Hunter Greatsword", category: 'Weapons',
-    level: 95, boost: { value: 51, targetType: 'All Damage' }, stable: true,
+    level: 95, boost: { value: 51, targetType: 'All Damage' }, stable: true, baseDamage: '30-30',
+    // User-selected H01 Candidate A; editorial illustration, not verified AQW game art.
+    artwork: { id: 'isharmla-greatsword-h01-a', imagePath: '/images/aqw/isharmla/unnamed-aegirs-hunter-greatsword-h01-a.png',
+      width: 2172, height: 724, fileHash: '9d453e12904e9fde1bc05e58dfc78293d196cdf643ae5a4893ac08ea14ae6d5e', source: 'user-provided:H01_Candidate_A.png', originalFilename: 'H01_Candidate_A.png' },
     materials: [material('seaborn-insignia', 'Seaborn Insignia', 5), material('nameless-sword-bag', 'Nameless Sword Bag', 1)],
   },
   {
@@ -48,7 +53,7 @@ export function isharmlaRouteWithProgression(bossSlug: string, route: EquipmentR
 // This is the endgame viewer's route source. The encounter's separate weekly
 // Misc exchange remains in its original data; it is not an equipment milestone.
 export const ISHARMLA_EQUIPMENT_ROUTES: EquipmentRoute[] = definitions.map(d => isharmlaRouteWithProgression('ultra-isharmla', {
-  id: d.routeId, itemName: d.name, category: d.category, note: d.stable ? 'Stable weapon' : 'Armor',
+  id: d.routeId, itemName: d.name, category: d.category, image: d.artwork?.id, note: d.stable ? 'Stable weapon' : 'Armor',
   prerequisites: [], quests: [], rewards: [d.name], source: ISHARMLA_EQUIPMENT_SOURCE,
 }));
 
