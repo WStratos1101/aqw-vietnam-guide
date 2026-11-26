@@ -4,15 +4,25 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 const routes = JSON.parse(fs.readFileSync("dist/routes.json", "utf8"));
+const overlayBosses = [JSON.parse(fs.readFileSync("src/content/ultra/isharmla-encounter.json", "utf8")).boss];
 const loreRegionSlugs = ["battleon", "greenguard", "swordhaven", "shadowfall", "darkovia", "dwarfhold", "yokai-isle", "sandsea", "arcangrove", "doomwood", "chiral-valley", "mythsong", "bloodtusk", "thunderforge", "frozen-northlands", "throne-of-darkness", "chaos", "xans-lab", "mirror-realm", "skullholme", "oaklore-forest", "chronospan", "etherstorm-wastes", "dage-the-evil", "skull-punch", "northpointe-island", "fire-islands"];
 const htmlFor = (route) =>
   fs.readFileSync(
     route === "/" ? "dist/index.html" : path.join("dist", route, "index.html"),
     "utf8",
   );
+test('client route registry contains the Isharmla summary as well as the encounter payload',()=>{
+ const entry=htmlFor('/').match(/<script[^>]+src="([^"]+\.js)"/)[1];
+ const bundle=fs.readFileSync('dist'+entry,'utf8').replaceAll('\\"','"');
+ const summary=JSON.stringify(overlayBosses.map(({id,slug,name,description})=>({id,slug,name,description}))[0]);
+ const minifiedObject=summary.replace(/"(id|slug|name|description)":/g,'$1:');
+ assert.ok(bundle.includes(summary)||bundle.includes(minifiedObject),'Missing lightweight client routing summary; an encounter payload alone cannot resolve the route');
+});
 test('V11 Boss SSR has one selected preview, three valid recommendations and no source section',()=>{
  const bossRoutes=routes.filter(r=>r.startsWith('/ultra-boss/')&&r.split('/').length===3);
- assert.equal(bossRoutes.length,17);
+ assert.equal(bossRoutes.length,17 + overlayBosses.length);
+ for (const boss of overlayBosses)
+  assert.equal(bossRoutes.filter(route => route === '/ultra-boss/' + boss.slug).length,1);
  for(const route of bossRoutes){const html=htmlFor(route);
   assert.equal((html.match(/class="rpg-equipment-preview"/g)||[]).length,1,route);
   assert.match(html,/>TRANG BỊ ENDGAME<\/h2>/);
@@ -27,7 +37,7 @@ test("all published routes ship readable HTML, one h1 and metadata", () => {
   assert.equal(
     routes.length,
     JSON.parse(fs.readFileSync("src/content/imported/catalog.json", "utf8"))
-      .length + 41 + JSON.parse(fs.readFileSync('src/content/ultra/recovery.json')).bosses.length + JSON.parse(fs.readFileSync('src/content/classes/calendar-extension.json')).profiles.length + JSON.parse(fs.readFileSync('src/content/challenges/catalog.json')).length + 2 + JSON.parse(fs.readFileSync('src/content/farm/index.json')).length + loreRegionSlugs.length,
+      .length + 41 + overlayBosses.length + JSON.parse(fs.readFileSync('src/content/ultra/recovery.json')).bosses.length + JSON.parse(fs.readFileSync('src/content/classes/calendar-extension.json')).profiles.length + JSON.parse(fs.readFileSync('src/content/challenges/catalog.json')).length + 2 + JSON.parse(fs.readFileSync('src/content/farm/index.json')).length + loreRegionSlugs.length,
   );
   assert.equal(new Set(routes).size, routes.length);
   for (const route of routes) {
@@ -138,7 +148,7 @@ test("Legacy boss guide and equipment drafts are gated while the Ultra encounter
 
 test("Ultra routes render inspection tabs, scoped quest inputs and truthful asset placeholders", () => {
   const ultra = routes.filter((r) => r.startsWith("/ultra-boss"));
-  assert.equal(ultra.length, 1+JSON.parse(fs.readFileSync('src/content/ultra/bosses.json')).length+JSON.parse(fs.readFileSync('src/content/ultra/recovery.json')).bosses.length);
+  assert.equal(ultra.length, 1+JSON.parse(fs.readFileSync('src/content/ultra/bosses.json')).length+JSON.parse(fs.readFileSync('src/content/ultra/recovery.json')).bosses.length+overlayBosses.length);
   for (const route of ultra) {
     const html = htmlFor(route);
     assert(!html.includes("Quay lại mục chính"));

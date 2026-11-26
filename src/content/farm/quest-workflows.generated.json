@@ -62177,6 +62177,708 @@
           "sourceHash": "62d6081de31c3f2fd05c4abb718e2a2d99ae2fa3d78706f920e1240d3a7068de"
         }
       ]
+    },
+    "crulon-s-quests:armor-of-zular": {
+      "id": "crulon-s-quests:armor-of-zular",
+      "quest": "Armor of Zular",
+      "npc": "Crulon",
+      "location": "Djinn Gate",
+      "map": "/join djinngate",
+      "source": "https://aqwwiki.wikidot.com/crulon-s-quests",
+      "rows": [
+        {
+          "name": "Djinn's Essence",
+          "quantity": 100,
+          "wikiUrl": "https://aqwwiki.wikidot.com/djinn-s-essence",
+          "map": "/join djinngate",
+          "itemId": "djinn-s-essence",
+          "source": "https://aqwwiki.wikidot.com/crulon-s-quests"
+        }
+      ],
+      "ownedItems": [],
+      "preconditions": [
+        "Must have completed the 'Break the Seal' quest."
+      ],
+      "requirements": [
+        "Must have completed the 'Break the Seal' quest."
+      ],
+      "reward": "Armor of Zular ×1",
+      "rewardQuantity": 1,
+      "fixedRewards": [
+        {
+          "name": "Armor of Zular",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/armor-of-zular"
+        },
+        {
+          "name": "Unseen Essence",
+          "quantity": 3,
+          "wikiUrl": "https://aqwwiki.wikidot.com/unseen-essence"
+        }
+      ],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "repeatability": null,
+      "verificationStatus": "verified",
+      "sectionIdentity": "Djinn Gate/Armor of Zular",
+      "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/crulon-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/batch-008-web-facts.json",
+          "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84"
+        }
+      ]
+    },
+    "virgil-s-quests:circles-of-fate": {
+      "id": "virgil-s-quests:circles-of-fate",
+      "quest": "Circles of Fate",
+      "source": "https://aqwwiki.wikidot.com/virgil-s-quests",
+      "npc": "Virgil",
+      "location": "Seven Circles",
+      "map": null,
+      "rows": [
+        {
+          "name": "Essence of Luxuria",
+          "quantity": 1,
+          "itemId": "essence-of-luxuria",
+          "source": "https://aqwwiki.wikidot.com/virgil-s-quests"
+        },
+        {
+          "name": "Essence of Gluttony",
+          "quantity": 1,
+          "itemId": "essence-of-gluttony",
+          "source": "https://aqwwiki.wikidot.com/virgil-s-quests"
+        },
+        {
+          "name": "Essence of Avarice",
+          "quantity": 1,
+          "itemId": "essence-of-avarice",
+          "source": "https://aqwwiki.wikidot.com/virgil-s-quests"
+        },
+        {
+          "name": "Souls of Limbo",
+          "quantity": 25,
+          "itemId": "souls-of-limbo",
+          "source": "https://aqwwiki.wikidot.com/virgil-s-quests"
+        }
+      ],
+      "ownedItems": [],
+      "requirements": [
+        "Must have completed the 'Ava-risky Business' quest."
+      ],
+      "preconditions": [
+        "Must have completed the 'Ava-risky Business' quest."
+      ],
+      "fixedRewards": [
+        {
+          "name": "Indulgence",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/indulgence"
+        }
+      ],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "reward": "Indulgence ×1",
+      "rewardQuantity": 1,
+      "repeatability": null,
+      "verificationStatus": "verified",
+      "sectionIdentity": "Seven Circles/Circles of Fate",
+      "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/virgil-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/batch-008-web-facts.json",
+          "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84"
+        }
+      ]
+    },
+    "valencia-s-quests:find-the-stonewrit": {
+      "id": "valencia-s-quests:find-the-stonewrit",
+      "quest": "Find the Stonewrit!",
+      "npc": "Valencia",
+      "location": "Museum",
+      "map": "/join museum",
+      "source": "https://aqwwiki.wikidot.com/valencia-s-quests",
+      "rows": [
+        {
+          "name": "Stonewrit Found!",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/stonewrit-found",
+          "itemId": "stonewrit-found",
+          "source": "https://aqwwiki.wikidot.com/valencia-s-quests"
+        }
+      ],
+      "requirements": [],
+      "preconditions": [],
+      "ownedItems": [],
+      "fixedRewards": [
+        {
+          "name": "Legendary Stonewrit",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/legendary-stonewrit"
+        }
+      ],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "reward": "Legendary Stonewrit ×1",
+      "rewardQuantity": 1,
+      "repeatability": null,
+      "verificationStatus": "verified",
+      "sectionIdentity": "Museum/Find the Stonewrit",
+      "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/valencia-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/batch-008-web-facts.json",
+          "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84"
+        }
+      ]
+    },
+    "valencia-s-quests:find-the-handle": {
+      "id": "valencia-s-quests:find-the-handle",
+      "quest": "Find the Handle!",
+      "npc": "Valencia",
+      "location": "Museum",
+      "map": "/join museum",
+      "source": "https://aqwwiki.wikidot.com/valencia-s-quests",
+      "rows": [
+        {
+          "name": "Handle Found!",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/handle-found",
+          "itemId": "handle-found",
+          "source": "https://aqwwiki.wikidot.com/valencia-s-quests"
+        }
+      ],
+      "requirements": [
+        "Must have completed the 'Find the Stonewrit!' quest."
+      ],
+      "preconditions": [
+        "Must have completed the 'Find the Stonewrit!' quest."
+      ],
+      "ownedItems": [],
+      "fixedRewards": [
+        {
+          "name": "Legendary Handle",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/legendary-handle"
+        }
+      ],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "reward": "Legendary Handle ×1",
+      "rewardQuantity": 1,
+      "repeatability": null,
+      "verificationStatus": "verified",
+      "sectionIdentity": "Museum/Find the Handle",
+      "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/valencia-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/batch-008-web-facts.json",
+          "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84"
+        }
+      ]
+    },
+    "valencia-s-quests:find-the-hilt": {
+      "id": "valencia-s-quests:find-the-hilt",
+      "quest": "Find the Hilt!",
+      "npc": "Valencia",
+      "location": "Museum",
+      "map": "/join museum",
+      "source": "https://aqwwiki.wikidot.com/valencia-s-quests",
+      "rows": [
+        {
+          "name": "Hilt Found!",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/hilt-found",
+          "itemId": "hilt-found",
+          "source": "https://aqwwiki.wikidot.com/valencia-s-quests"
+        }
+      ],
+      "requirements": [
+        "Must have completed the 'Find the Handle!' quest."
+      ],
+      "preconditions": [
+        "Must have completed the 'Find the Handle!' quest."
+      ],
+      "ownedItems": [],
+      "fixedRewards": [
+        {
+          "name": "Legendary Hilt",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/legendary-hilt"
+        }
+      ],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "reward": "Legendary Hilt ×1",
+      "rewardQuantity": 1,
+      "repeatability": null,
+      "verificationStatus": "verified",
+      "sectionIdentity": "Museum/Find the Hilt",
+      "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/valencia-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/batch-008-web-facts.json",
+          "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84"
+        }
+      ]
+    },
+    "valencia-s-quests:find-the-blade": {
+      "id": "valencia-s-quests:find-the-blade",
+      "quest": "Find the Blade!",
+      "npc": "Valencia",
+      "location": "Museum",
+      "map": "/join museum",
+      "source": "https://aqwwiki.wikidot.com/valencia-s-quests",
+      "rows": [
+        {
+          "name": "Blade Found!",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/blade-found",
+          "itemId": "blade-found",
+          "source": "https://aqwwiki.wikidot.com/valencia-s-quests"
+        }
+      ],
+      "requirements": [
+        "Must have completed the 'Find the Hilt!' quest."
+      ],
+      "preconditions": [
+        "Must have completed the 'Find the Hilt!' quest."
+      ],
+      "ownedItems": [],
+      "fixedRewards": [
+        {
+          "name": "Legendary Blade",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/legendary-blade"
+        }
+      ],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "reward": "Legendary Blade ×1",
+      "rewardQuantity": 1,
+      "repeatability": null,
+      "verificationStatus": "verified",
+      "sectionIdentity": "Museum/Find the Blade",
+      "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/valencia-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/batch-008-web-facts.json",
+          "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84"
+        }
+      ]
+    },
+    "valencia-s-quests:find-the-runes": {
+      "id": "valencia-s-quests:find-the-runes",
+      "quest": "Find the Runes!",
+      "npc": "Valencia",
+      "location": "Museum",
+      "map": "/join museum",
+      "source": "https://aqwwiki.wikidot.com/valencia-s-quests",
+      "rows": [
+        {
+          "name": "Runes Found!",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/runes-found",
+          "itemId": "runes-found",
+          "source": "https://aqwwiki.wikidot.com/valencia-s-quests"
+        }
+      ],
+      "requirements": [
+        "Must have completed the 'Find the Blade!' quest."
+      ],
+      "preconditions": [
+        "Must have completed the 'Find the Blade!' quest."
+      ],
+      "ownedItems": [],
+      "fixedRewards": [
+        {
+          "name": "Legendary Runes",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/legendary-runes"
+        }
+      ],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "reward": "Legendary Runes ×1",
+      "rewardQuantity": 1,
+      "repeatability": null,
+      "verificationStatus": "verified",
+      "sectionIdentity": "Museum/Find the Runes",
+      "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/valencia-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/batch-008-web-facts.json",
+          "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84"
+        }
+      ]
+    },
+    "lady-celestia-s-quests:seal-of-light": {
+      "id": "lady-celestia-s-quests:seal-of-light",
+      "quest": "Seal of Light",
+      "source": "https://aqwwiki.wikidot.com/lady-celestia-s-quests",
+      "npc": "Lady Celestia",
+      "location": "Alteon Battle",
+      "map": "/join alteonbattle",
+      "acceptanceMaps": [
+        "Alteon Battle",
+        "Yulgar's Inn (Daily Quest Board)"
+      ],
+      "rows": [
+        {
+          "name": "Alteon Defeated",
+          "quantity": 1,
+          "temporary": true,
+          "monster": "ULTRA Alteon (Monster)",
+          "monsterWikiUrl": "https://aqwwiki.wikidot.com/ultra-alteon-monster",
+          "map": "/join alteonbattle",
+          "itemId": "alteon-defeated",
+          "source": "https://aqwwiki.wikidot.com/lady-celestia-s-quests"
+        }
+      ],
+      "ownedItems": [],
+      "requirements": [],
+      "preconditions": [],
+      "fixedRewards": [
+        {
+          "name": "Seal of Light",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/seal-of-light"
+        }
+      ],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "reward": "Seal of Light ×1",
+      "rewardQuantity": 1,
+      "repeatability": "daily",
+      "verificationStatus": "verified",
+      "sectionIdentity": "Alteon Battle/Seal of Light",
+      "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/lady-celestia-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/batch-008-web-facts.json",
+          "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84"
+        }
+      ]
+    },
+    "lady-celestia-s-quests:seal-of-darkness": {
+      "id": "lady-celestia-s-quests:seal-of-darkness",
+      "quest": "Seal of Darkness",
+      "source": "https://aqwwiki.wikidot.com/lady-celestia-s-quests",
+      "npc": "Lady Celestia",
+      "location": "Sepulchure Battle",
+      "map": "/join sepulchurebattle",
+      "acceptanceMaps": [
+        "Sepulchure Battle",
+        "Yulgar's Inn (Daily Quest Board)"
+      ],
+      "rows": [
+        {
+          "name": "Sepulchure Defeated",
+          "quantity": 1,
+          "temporary": true,
+          "monster": "ULTRA Sepulchure",
+          "monsterWikiUrl": "https://aqwwiki.wikidot.com/ultra-sepulchure",
+          "map": "/join sepulchurebattle",
+          "itemId": "sepulchure-defeated",
+          "source": "https://aqwwiki.wikidot.com/lady-celestia-s-quests"
+        }
+      ],
+      "ownedItems": [],
+      "requirements": [],
+      "preconditions": [],
+      "fixedRewards": [
+        {
+          "name": "Seal of Darkness",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/seal-of-darkness"
+        }
+      ],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "reward": "Seal of Darkness ×1",
+      "rewardQuantity": 1,
+      "repeatability": "daily",
+      "verificationStatus": "verified",
+      "sectionIdentity": "Sepulchure Battle/Seal of Darkness",
+      "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/lady-celestia-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/batch-008-web-facts.json",
+          "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84"
+        }
+      ]
+    },
+    "altar-of-caladbolg-s-quest:pay-homage-to-caladbolg": {
+      "id": "altar-of-caladbolg-s-quest:pay-homage-to-caladbolg",
+      "quest": "Pay Homage to Caladbolg",
+      "source": "https://aqwwiki.wikidot.com/altar-of-caladbolg-s-quest",
+      "npc": "Altar Of Caladbolg (owner only)",
+      "location": null,
+      "map": null,
+      "rows": [
+        {
+          "name": "Legion Token",
+          "quantity": 5,
+          "wikiUrl": "https://aqwwiki.wikidot.com/legion-token",
+          "itemId": "legion-token",
+          "source": "https://aqwwiki.wikidot.com/altar-of-caladbolg-s-quest"
+        },
+        {
+          "name": "Soul Shard",
+          "quantity": 1,
+          "temporary": true,
+          "monster": "Skeletal Warrior (Level 25)",
+          "monsterWikiUrl": "https://aqwwiki.wikidot.com/skeletal-warrior",
+          "map": "/join underworld",
+          "itemId": "soul-shard",
+          "source": "https://aqwwiki.wikidot.com/altar-of-caladbolg-s-quest"
+        }
+      ],
+      "ownedItems": [
+        {
+          "name": "Legion Titan",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/legion-titan",
+          "usage": "owned"
+        }
+      ],
+      "requirements": [
+        "Owner of Altar Of Caladbolg (0 AC) OR Altar Of Caladbolg (AC) only.",
+        "Must have Legion Titan in inventory."
+      ],
+      "preconditions": [
+        "Owner of Altar Of Caladbolg (0 AC) OR Altar Of Caladbolg (AC) only.",
+        "Must have Legion Titan in inventory."
+      ],
+      "fixedRewards": [
+        {
+          "name": "Undead Death Guard",
+          "quantity": 1
+        },
+        {
+          "name": "Dark Wings of the Guardian",
+          "quantity": 1
+        },
+        {
+          "name": "Undead DeathGuard Helm",
+          "quantity": 1
+        }
+      ],
+      "rewardChoices": [],
+      "randomRewards": [
+        {
+          "name": "Caladbolg",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/caladbolg"
+        },
+        {
+          "name": "Caladboogly",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/caladboogly"
+        },
+        {
+          "name": "Dual Caladbolgs",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/dual-caladbolgs"
+        }
+      ],
+      "reward": "Caladbolg (random reward; rate unknown)",
+      "rewardQuantity": null,
+      "repeatability": null,
+      "verificationStatus": "verified",
+      "sectionIdentity": "Altar Of Caladbolg/Pay Homage",
+      "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/altar-of-caladbolg-s-quest",
+          "sourceFile": "content-sources/farm/source-recovery/batch-008-web-facts.json",
+          "sourceHash": "2f2b5bff1a75431ce2ffb521f4984846b40e61bc52f2113e8f3992f5ccbd8f84"
+        }
+      ]
+    },
+    "cysero-s-quests:upgrade-sepulchure-s-undead-blade": {
+      "id": "cysero-s-quests:upgrade-sepulchure-s-undead-blade",
+      "quest": "Upgrade Sepulchure's Undead Blade",
+      "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+      "npc": "Cysero (NPC)",
+      "location": "Battleon Town",
+      "map": null,
+      "rows": [
+        {
+          "name": "Ultimate Darkness Gem",
+          "quantity": 50,
+          "wikiUrl": "https://aqwwiki.wikidot.com/ultimate-darkness-gem",
+          "itemId": "ultimate-darkness-gem",
+          "source": "https://aqwwiki.wikidot.com/cysero-s-quests"
+        },
+        {
+          "name": "Darkness Shard",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/darkness-shard",
+          "itemId": "darkness-shard",
+          "source": "https://aqwwiki.wikidot.com/cysero-s-quests"
+        },
+        {
+          "name": "Necrotic Orb",
+          "quantity": 100,
+          "wikiUrl": "https://aqwwiki.wikidot.com/necrotic-orb",
+          "itemId": "necrotic-orb",
+          "source": "https://aqwwiki.wikidot.com/cysero-s-quests"
+        },
+        {
+          "name": "Flaming Skull",
+          "quantity": 50,
+          "wikiUrl": "https://aqwwiki.wikidot.com/flaming-skull",
+          "itemId": "flaming-skull",
+          "source": "https://aqwwiki.wikidot.com/cysero-s-quests"
+        }
+      ],
+      "ownedItems": [
+        {
+          "name": "Sepulchure's Undead DoomBlade",
+          "wikiUrl": "https://aqwwiki.wikidot.com/sepulchure-s-undead-doomblade",
+          "usage": "owned"
+        }
+      ],
+      "requirements": [],
+      "preconditions": [
+        "Must have Sepulchure's Undead DoomBlade in inventory; not consumed."
+      ],
+      "fixedRewards": [
+        {
+          "name": "Cursed DoomBlade",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/cursed-doomblade"
+        }
+      ],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "reward": "Cursed DoomBlade ×1",
+      "rewardQuantity": 1,
+      "repeatability": null,
+      "verificationStatus": "verified",
+      "sectionIdentity": "Item Upgrades/Upgrade Sepulchure Undead Blade",
+      "sourceHash": "669165124c876b47f22361748aa554b3473798c3680c126731893a3da70d8e46",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/cysero-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/batch-009-web-facts.json",
+          "sourceHash": "669165124c876b47f22361748aa554b3473798c3680c126731893a3da70d8e46"
+        }
+      ]
+    },
+    "darkside-orb-s-quest:darkside-gear": {
+      "id": "darkside-orb-s-quest:darkside-gear",
+      "quest": "Darkside Gear",
+      "source": "https://aqwwiki.wikidot.com/darkside-orb-s-quest",
+      "npc": "Catalogue of Oddities",
+      "location": "Curiosities",
+      "map": null,
+      "rows": [],
+      "explicitNoRequiredItems": true,
+      "ownedItems": [
+        {
+          "name": "Darkside",
+          "wikiUrl": "https://aqwwiki.wikidot.com/darkside",
+          "usage": "owned"
+        }
+      ],
+      "requirements": [
+        "Darkside with at least 1 Class Point in inventory."
+      ],
+      "preconditions": [
+        "Darkside with at least 1 Class Point in inventory."
+      ],
+      "fixedRewards": [
+        {
+          "name": "Darkside Armor",
+          "quantity": 1
+        },
+        {
+          "name": "Hate Wolf (Permanent)",
+          "quantity": 1
+        },
+        {
+          "name": "Dark Lord",
+          "quantity": 1
+        },
+        {
+          "name": "Dark Lord's Droid Guard",
+          "quantity": 1
+        },
+        {
+          "name": "Hate Wolf House Guard",
+          "quantity": 1
+        }
+      ],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "reward": "Dark Lord ×1 (with four other fixed rewards)",
+      "rewardQuantity": 1,
+      "repeatability": null,
+      "verificationStatus": "verified",
+      "sectionIdentity": "Darkside Gear",
+      "sourceHash": "669165124c876b47f22361748aa554b3473798c3680c126731893a3da70d8e46",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/darkside-orb-s-quest",
+          "sourceFile": "content-sources/farm/source-recovery/batch-009-web-facts.json",
+          "sourceHash": "669165124c876b47f22361748aa554b3473798c3680c126731893a3da70d8e46"
+        }
+      ]
+    },
+    "ai-no-miko-s-quests:the-8-heads-of-orochi": {
+      "id": "ai-no-miko-s-quests:the-8-heads-of-orochi",
+      "quest": "The 8 Heads of Orochi",
+      "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+      "npc": "Ai No Miko",
+      "location": "Shadow Fortress",
+      "map": null,
+      "rows": [
+        {
+          "name": "Perfect Orochi Scales",
+          "quantity": 10,
+          "wikiUrl": "https://aqwwiki.wikidot.com/perfect-orochi-scales",
+          "itemId": "perfect-orochi-scales",
+          "source": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests"
+        }
+      ],
+      "ownedItems": [],
+      "requirements": [],
+      "preconditions": [
+        "Must have completed Defeat Jaaku."
+      ],
+      "fixedRewards": [
+        {
+          "name": "Dragon Shinobi Token",
+          "quantity": 30,
+          "wikiUrl": "https://aqwwiki.wikidot.com/dragon-shinobi-token"
+        }
+      ],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "reward": "Dragon Shinobi Token ×30",
+      "rewardQuantity": 30,
+      "repeatability": null,
+      "verificationStatus": "verified",
+      "sectionIdentity": "Shadow Fortress/The 8 Heads of Orochi",
+      "sourceHash": "669165124c876b47f22361748aa554b3473798c3680c126731893a3da70d8e46",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/batch-009-web-facts.json",
+          "sourceHash": "669165124c876b47f22361748aa554b3473798c3680c126731893a3da70d8e46"
+        }
+      ]
     }
   },
   "materials": {
@@ -70841,11 +71543,7 @@
             "currency": "ACs"
           },
           "preconditions": [
-            "Must have completed the 'Awe-scention' quest",
-            "Must have completed the 'Awe-scention' quest to purchase.",
-            "Must have completed the 'Artifact Hunting' quest",
-            "Must have completed the 'The Dawn of Lore' quest",
-            "Must have completed the 'What Does Lore Have in Store?' quest"
+            "Must have completed the 'Awe-scention' quest"
           ],
           "requirements": [],
           "rows": [],
@@ -84795,13 +85493,7 @@
             "currency": "ACs"
           },
           "preconditions": [
-            "Must have completed the 'The Fiend Shard's Finale' quest",
-            "Must have completed the 'The Fiend Shard's Finale' quest to purchase.",
-            "Must have completed the 'The Fiend Shard's Demand' quest",
-            "Must have completed the 'Feed the Fiend Shard' quest",
-            "Must have completed the 'Evolve the Fiend Shard' quest",
-            "Must have completed the 'Grow the Fiend Shard' quest",
-            "Must have completed the 'Famiglia di Carcano' quest"
+            "Must have completed the 'The Fiend Shard's Finale' quest"
           ],
           "requirements": [],
           "rows": [],
@@ -85314,11 +86006,7 @@
             "currency": "ACs"
           },
           "preconditions": [
-            "Must have completed the 'Awe-scention' quest",
-            "Must have completed the 'Awe-scention' quest to purchase.",
-            "Must have completed the 'Artifact Hunting' quest",
-            "Must have completed the 'The Dawn of Lore' quest",
-            "Must have completed the 'What Does Lore Have in Store?' quest"
+            "Must have completed the 'Awe-scention' quest"
           ],
           "requirements": [],
           "rows": [],
@@ -85346,11 +86034,7 @@
             "currency": "ACs"
           },
           "preconditions": [
-            "Must have completed the 'Awe-scention' quest",
-            "Must have completed the 'Awe-scention' quest to purchase.",
-            "Must have completed the 'Artifact Hunting' quest",
-            "Must have completed the 'The Dawn of Lore' quest",
-            "Must have completed the 'What Does Lore Have in Store?' quest"
+            "Must have completed the 'Awe-scention' quest"
           ],
           "requirements": [],
           "rows": [],
@@ -85378,11 +86062,7 @@
             "currency": "ACs"
           },
           "preconditions": [
-            "Must have completed the 'Awe-scention' quest",
-            "Must have completed the 'Awe-scention' quest to purchase.",
-            "Must have completed the 'Artifact Hunting' quest",
-            "Must have completed the 'The Dawn of Lore' quest",
-            "Must have completed the 'What Does Lore Have in Store?' quest"
+            "Must have completed the 'Awe-scention' quest"
           ],
           "requirements": [],
           "rows": [],
@@ -85438,13 +86118,7 @@
             "currency": "ACs"
           },
           "preconditions": [
-            "Must have completed the 'The Fiend Shard's Finale' quest",
-            "Must have completed the 'The Fiend Shard's Finale' quest to purchase.",
-            "Must have completed the 'The Fiend Shard's Demand' quest",
-            "Must have completed the 'Feed the Fiend Shard' quest",
-            "Must have completed the 'Evolve the Fiend Shard' quest",
-            "Must have completed the 'Grow the Fiend Shard' quest",
-            "Must have completed the 'Famiglia di Carcano' quest"
+            "Must have completed the 'The Fiend Shard's Finale' quest"
           ],
           "requirements": [],
           "rows": [],
@@ -85919,7 +86593,7 @@
             "currency": "ACs"
           },
           "preconditions": [
-            "Note: Must have completed the 'Chaos Avenger Class' quest to access this shop."
+            "Must have completed the 'Chaos Avenger Class' quest"
           ],
           "requirements": [],
           "rows": [],
@@ -86181,13 +86855,7 @@
             "currency": "ACs"
           },
           "preconditions": [
-            "Must have completed the 'The Fiend Shard's Finale' quest",
-            "Must have completed the 'The Fiend Shard's Finale' quest to purchase.",
-            "Must have completed the 'The Fiend Shard's Demand' quest",
-            "Must have completed the 'Feed the Fiend Shard' quest",
-            "Must have completed the 'Evolve the Fiend Shard' quest",
-            "Must have completed the 'Grow the Fiend Shard' quest",
-            "Must have completed the 'Famiglia di Carcano' quest"
+            "Must have completed the 'The Fiend Shard's Finale' quest"
           ],
           "requirements": [],
           "rows": [],
@@ -86227,6 +86895,78 @@
       "tasks": [],
       "questIds": [
         "abel-s-quests:cold-blooded"
+      ]
+    },
+    "indulgence": {
+      "name": "Indulgence",
+      "method": "Quest",
+      "tasks": [],
+      "questIds": [
+        "virgil-s-quests:circles-of-fate"
+      ]
+    },
+    "legendary-stonewrit": {
+      "name": "Legendary Stonewrit",
+      "method": "Quest",
+      "tasks": [],
+      "questIds": [
+        "valencia-s-quests:find-the-stonewrit"
+      ]
+    },
+    "legendary-handle": {
+      "name": "Legendary Handle",
+      "method": "Quest",
+      "tasks": [],
+      "questIds": [
+        "valencia-s-quests:find-the-handle"
+      ]
+    },
+    "legendary-hilt": {
+      "name": "Legendary Hilt",
+      "method": "Quest",
+      "tasks": [],
+      "questIds": [
+        "valencia-s-quests:find-the-hilt"
+      ]
+    },
+    "legendary-blade": {
+      "name": "Legendary Blade",
+      "method": "Quest",
+      "tasks": [],
+      "questIds": [
+        "valencia-s-quests:find-the-blade"
+      ]
+    },
+    "legendary-runes": {
+      "name": "Legendary Runes",
+      "method": "Quest",
+      "tasks": [],
+      "questIds": [
+        "valencia-s-quests:find-the-runes"
+      ]
+    },
+    "seal-of-light": {
+      "name": "Seal of Light",
+      "method": "Quest",
+      "tasks": [],
+      "questIds": [
+        "lady-celestia-s-quests:seal-of-light"
+      ]
+    },
+    "seal-of-darkness": {
+      "name": "Seal of Darkness",
+      "method": "Quest",
+      "tasks": [],
+      "questIds": [
+        "lady-celestia-s-quests:seal-of-darkness"
+      ]
+    },
+    "dragon-shinobi-token": {
+      "name": "Dragon Shinobi Token",
+      "method": "Quest",
+      "tasks": [],
+      "questIds": [
+        "ai-no-miko-s-quests:the-8-heads-of-orochi"
       ]
     }
   },

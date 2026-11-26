@@ -1,0 +1,876 @@
+{
+  "note": "Captured from pre-V10.7 repository state; custom editorial encounter, not AQW Wiki facts.",
+  "hashes": {
+    "src/content/ultra/bosses.json": "0f0c8ab4a8a41086b2c9fffc1a21d2fcf6bf4c3262d11fd801e4b46b48decb45",
+    "src/content/ultra/recovery.json": "1ba64fc3def4155cccdbfe434193e3a87b71ec7f2bd433287cd6a945df53337c",
+    "src/content/ultra/equipment.json": "a28612d13ee43ad7ec1538255523062cd59d32ce9209b69ad7511bb48c69a459",
+    "src/content/ultra/combat.json": "6989566660ed27dcd2143d80932d22edd9c0e9e31aa7353090ef2970377acc7e",
+    "src/content/ultra/inspection.json": "8930e51695c6f485653a0154babce7fb9315f11b1d2290fe8ab09c8a72c0f2dd",
+    "src/content/ultra/details.json": "978a8ae713f211f0cb1bafb1095ff8164f457bc93cfa672f4da97d25312aaced",
+    "src/content/ultra/isharmla-encounter.json": "ddc921550430ea2aac6d412ac89bfcc383fce3f7c7c20096f2c59749033ad30f",
+    "src/content/ultra/isharmla-v10-balance.json": "b5895412d4312e6dc7947281f5483e044a3f64bd4807ff45d0e62b533086b4ef"
+  },
+  "constants": {
+    "EQUATION_PASSIVE": {
+      "id": "v10-equation",
+      "monsterId": "boss",
+      "name": "Equation",
+      "label": "Debuff lên người chơi · 0–3 tầng",
+      "condition": "Hunter of the Sunless Tide đánh trúng người giữ Focus.",
+      "effect": "Mỗi tầng giảm 10% Defense, 7% outgoing damage và 5% hồi máu nhận vào; 18 giây, tối đa 3 tầng. Phase 3: quá tải 3 tầng tạo +1 Migration, tối đa một lần mỗi chu kỳ Equation 18 giây.",
+      "values": [
+        "18 giây",
+        "Tối đa 3 tầng",
+        "-10% Defense / tầng",
+        "-7% sát thương gây ra / tầng",
+        "-5% hồi máu nhận vào / tầng"
+      ],
+      "source": "editor-designed-v10.2"
+    },
+    "EXTINCTION_SKILL": {
+      "id": "extinction-of-humanity",
+      "monsterId": "boss",
+      "name": "Extinction of Humanity",
+      "type": "Charge / True Damage / Nuke",
+      "activation": "Migration đạt 5 stack, niệm 20 giây.",
+      "cooldown": "Theo điều kiện kích hoạt",
+      "damage": "100.000.000",
+      "damageFormat": "fixed",
+      "damageType": "True Damage",
+      "targets": "Tất cả 4 người chơi",
+      "playerEffects": [
+        "Đòn nuke gây đúng 100.000.000 True Damage cho từng mục tiêu; luôn trúng, không thể né, không chí mạng, bỏ qua Focus/Taunt.",
+        "Sau nuke, những người còn sống nhận DoT Extinction."
+      ],
+      "bossEffects": [
+        "Xóa toàn bộ 5 stack Migration; sát thương nhận vào tăng 100%."
+      ],
+      "phase": "Tidal Calamity",
+      "source": "editor-designed-v10"
+    },
+    "ISHARMLA_V10_MIGRATION_RULES": {
+      "formerly": "Wrath",
+      "name": "Migration",
+      "phase": 3,
+      "startsAtStacks": 0,
+      "maxStacks": 5,
+      "gains": [
+        "+1 nếu Zone không có người hợp lệ giữ liên tục 4 giây",
+        "+1 nếu Heart chưa bị hạ trong 18 giây",
+        "+1 khi Equation quá tải ở 3 tầng (tối đa một lần mỗi chu kỳ 18 giây)"
+      ],
+      "reductions": [
+        "-1 khi Zone được hoàn thành hợp lệ (mỗi lần Zone tối đa một lần)",
+        "-1 khi Heart được phá trong thời hạn (mỗi Heart tối đa một lần)"
+      ],
+      "atMaxStacks": "Migration đạt 5 stack, niệm 20 giây.",
+      "playerPenaltyPerStack": {
+        "outgoingDamageLossPercent": 30,
+        "incomingDamageTakenIncreasePercent": 20
+      }
+    },
+    "ISHARMLA_V10_EXTINCTION_RULES": {
+      "phase": 3,
+      "name": "Extinction of Humanity",
+      "trigger": "Migration đạt 5 stack",
+      "castSeconds": 20,
+      "damage": 100000000,
+      "damageType": "True Damage",
+      "targets": 4,
+      "cannotDodge": true,
+      "alwaysHits": true,
+      "cannotCrit": true,
+      "ignoresFocus": true,
+      "dotAppliesTo": "Những người còn sống sau đòn nuke",
+      "dotTotalDamage": 10000000,
+      "dotDurationSeconds": 10,
+      "dotTickIntervalSeconds": 2,
+      "dotTickDamage": 2000000,
+      "castCanBeInterrupted": false,
+      "normalAttacksPausedWhileCasting": true,
+      "consumeMigrationStacksOnCast": 5,
+      "bossIncomingDamageIncreasePercent": 100,
+      "bossVulnerabilityWindow": "Trong 20 giây niệm"
+    },
+    "ISHARMLA_V10_ALLOWED": [
+      [
+        "auto",
+        "hunter",
+        "truth",
+        "listen",
+        "zone",
+        "song"
+      ],
+      [
+        "auto",
+        "hunter",
+        "truth",
+        "listen",
+        "zone",
+        "song",
+        "heart"
+      ],
+      [
+        "auto",
+        "hunter",
+        "truth",
+        "listen",
+        "zone",
+        "song",
+        "heart",
+        "catastrophe",
+        "finale"
+      ]
+    ]
+  },
+  "skills": [
+    [
+      {
+        "id": "auto",
+        "monsterId": "boss",
+        "name": "Auto Attack",
+        "type": "Physical",
+        "activation": "Tự động mỗi 2,5 giây khi không niệm Extinction.",
+        "cooldown": "2,5 giây",
+        "damage": "850–1.150",
+        "damageType": "Physical Damage",
+        "damageFormat": "range",
+        "targets": "4 người chơi",
+        "playerEffects": [
+          "Gây áp lực sát thương ổn định lên cả đội; không tự tăng Migration."
+        ],
+        "bossEffects": [],
+        "phase": "Still Sea",
+        "source": "editor-designed-v10.2"
+      },
+      {
+        "id": "hunter",
+        "monsterId": "boss",
+        "name": "Hunter of the Sunless Tide",
+        "type": "Physical / Debuff",
+        "activation": "Mỗi 8 giây, ưu tiên người giữ Focus/Taunt.",
+        "cooldown": "8 giây",
+        "damage": "1.250–1.600",
+        "damageType": "Physical Damage",
+        "damageFormat": "range",
+        "targets": "1 người đang giữ Focus",
+        "playerEffects": [
+          "Áp Equation trong 18 giây, tối đa 3 tầng mỗi người.",
+          "Mỗi tầng Equation: -10% Defense, -7% sát thương gây ra, -5% hồi máu nhận vào.",
+          "Phase 3: đạt 3 tầng Equation tạo +1 Migration (tối đa một lần mỗi chu kỳ Equation 18 giây).",
+          "Zone hợp lệ có thể xóa tối đa 2 tầng Equation khỏi người đứng Zone."
+        ],
+        "bossEffects": [],
+        "phase": "Still Sea",
+        "source": "editor-designed-v10.2"
+      },
+      {
+        "id": "truth",
+        "monsterId": "boss",
+        "name": "Ones",
+        "type": "Status / Damage Reversal",
+        "activation": "Mỗi 37 giây; hiệu ứng tồn tại 5 giây.",
+        "cooldown": "37 giây",
+        "damage": "Không gây sát thương",
+        "damageType": "Status",
+        "damageFormat": "conditional",
+        "targets": "Toàn bộ 4 người chơi",
+        "playerEffects": [
+          "Cả 4 người chơi nhận Ones trong 5 giây, bất kể Focus.",
+          "Trong 5 giây này, mỗi điểm sát thương gây lên Ishar’mla chuyển thành 1 điểm hồi máu cho boss (1:1).",
+          "Người có Ones có thể tấn công Heart, nhưng tuyệt đối không gây sát thương lên Ishar’mla."
+        ],
+        "bossEffects": [],
+        "phase": "Still Sea",
+        "source": "editor-designed-v10.2",
+        "focusBehavior": "ignored"
+      },
+      {
+        "id": "listen",
+        "monsterId": "boss",
+        "name": "The Call",
+        "type": "Magic / Disruption",
+        "activation": "Mỗi 22 giây; cảnh báo đổi người chịu đòn.",
+        "cooldown": "22 giây",
+        "damage": "1.500–1.900",
+        "damageType": "Magical Damage",
+        "damageFormat": "range",
+        "targets": "2 người chơi (bao gồm người giữ Focus)",
+        "playerEffects": [
+          "Áp The Call trong 8 giây: -20% Haste và -20% hồi máu nhận vào.",
+          "Người mang The Call không được dùng để hoàn thành cửa sổ Zone 4 giây.",
+          "Người còn sạch dấu chuẩn bị Taunt thay trước Zone."
+        ],
+        "bossEffects": [],
+        "phase": "Still Sea",
+        "source": "editor-designed-v10.2",
+        "focusBehavior": "respected"
+      },
+      {
+        "id": "zone",
+        "monsterId": "boss",
+        "name": "Sanctuary of the Sunless Sea",
+        "type": "Zone / Cleanse",
+        "activation": "Zone mở mỗi 29 giây; cần đứng liên tục 4 giây.",
+        "cooldown": "29 giây",
+        "damage": "Không gây sát thương",
+        "damageType": "Mechanic",
+        "damageFormat": "conditional",
+        "targets": "Một người giữ Zone, hiệu ứng làm sạch áp dụng cả đội",
+        "playerEffects": [
+          "Một người không mang Ones hoặc The Call đứng trong Zone liên tục 4 giây.",
+          "Thành công: xóa 2 tầng Tide of Erosion trên cả đội và tối đa 2 tầng Equation khỏi người đứng Zone.",
+          "Phase 3: Zone hợp lệ giảm 1 Migration; thất bại tăng 1 Migration.",
+          "Khi Heart tồn tại: 1 người giữ Zone/Taunt boss; 3 người còn lại phá Heart."
+        ],
+        "bossEffects": [],
+        "phase": "Still Sea",
+        "source": "editor-designed-v10.2"
+      },
+      {
+        "id": "song",
+        "monsterId": "boss",
+        "name": "Song of the We Many",
+        "type": "Magic / AoE",
+        "activation": "Mỗi 18 giây, tạo một đợt thủy triều.",
+        "cooldown": "18 giây",
+        "damage": "1.000–1.400",
+        "damageType": "Magical Damage",
+        "damageFormat": "range",
+        "targets": "Toàn bộ 4 người chơi",
+        "playerEffects": [
+          "Áp 1 tầng Tide of Erosion trong 24 giây, tối đa 5 tầng.",
+          "Mỗi tầng Tide of Erosion: -6% Defense; Zone thành công xóa 2 tầng cho cả đội."
+        ],
+        "bossEffects": [],
+        "phase": "Still Sea",
+        "source": "editor-designed-v10.2"
+      },
+      {
+        "id": "heart",
+        "monsterId": "heart",
+        "name": "Heart of the Seaborn",
+        "type": "Summon / Objective",
+        "activation": "Triệu hồi Heart từ Phase 2, thời hạn phá là 18 giây.",
+        "cooldown": "42 giây",
+        "damage": "Không xuất hiện",
+        "damageType": "Summon",
+        "damageFormat": "conditional",
+        "targets": "Heart · mục tiêu phụ",
+        "playerEffects": [
+          "Một người giữ Ishar’mla/Zone; ba người khác phá Heart trước 18 giây.",
+          "Phase 3: phá Heart đúng hạn giảm 1 Migration. Để Heart tồn tại quá hạn tăng 1 Migration.",
+          "Không tự động suy diễn sát thương/HP của Heart; giữ thông số add từ V4."
+        ],
+        "bossEffects": [
+          "Heart còn sống có thể làm Catastrophe nguy hiểm hơn."
+        ],
+        "phase": "Still Sea",
+        "source": "editor-designed-v10.2"
+      },
+      {
+        "id": "catastrophe",
+        "monsterId": "boss",
+        "name": "Catastrophe Beneath the Waves",
+        "type": "Charge / True Damage",
+        "activation": "Niệm 3 giây trước khi gây sát thương.",
+        "cooldown": "34 giây",
+        "damage": "Không xuất hiện",
+        "damageType": "True Damage",
+        "damageFormat": "range",
+        "targets": "Toàn bộ 4 người chơi",
+        "playerEffects": [
+          "Bỏ qua Focus, luôn trúng, không chí mạng.",
+          "Nếu Heart còn sống khi Catastrophe kích hoạt: tăng 50% sát thương Catastrophe.",
+          "Nếu Heart đã bị phá, Catastrophe giữ sát thương cơ bản."
+        ],
+        "bossEffects": [],
+        "phase": "Still Sea",
+        "source": "editor-designed-v10.2"
+      },
+      {
+        "id": "finale",
+        "monsterId": "boss",
+        "name": "Call of the Corrupting Heart",
+        "type": "Charge / Final Trial",
+        "activation": "Niệm 5 giây.",
+        "cooldown": "6 giây",
+        "damage": "Không xuất hiện",
+        "damageType": "True Damage",
+        "damageFormat": "range",
+        "targets": "Toàn bộ 4 người chơi",
+        "playerEffects": [
+          "Bỏ qua Focus; không thể né; không chí mạng.",
+          "Mỗi stack Migration giảm 30% damage gây ra bởi người chơi, tăng damage nhận vào thêm 20% cho mỗi stack.",
+          "Không hồi máu cho boss nếu đội giải đúng Equation và Ones."
+        ],
+        "bossEffects": [],
+        "phase": "Still Sea",
+        "source": "editor-designed-v10.2"
+      }
+    ],
+    [
+      {
+        "id": "auto",
+        "monsterId": "boss",
+        "name": "Auto Attack",
+        "type": "Physical",
+        "activation": "Tự động mỗi 2,5 giây khi không niệm Extinction.",
+        "cooldown": "2,5 giây",
+        "damage": "1.100–1.450",
+        "damageType": "Physical Damage",
+        "damageFormat": "range",
+        "targets": "4 người chơi",
+        "playerEffects": [
+          "Gây áp lực sát thương ổn định lên cả đội; không tự tăng Migration."
+        ],
+        "bossEffects": [],
+        "phase": "Abyssal Chorus",
+        "source": "editor-designed-v10.2"
+      },
+      {
+        "id": "hunter",
+        "monsterId": "boss",
+        "name": "Hunter of the Sunless Tide",
+        "type": "Physical / Debuff",
+        "activation": "Mỗi 8 giây, ưu tiên người giữ Focus/Taunt.",
+        "cooldown": "8 giây",
+        "damage": "1.450–1.950",
+        "damageType": "Physical Damage",
+        "damageFormat": "range",
+        "targets": "1 người đang giữ Focus",
+        "playerEffects": [
+          "Áp Equation trong 18 giây, tối đa 3 tầng mỗi người.",
+          "Mỗi tầng Equation: -10% Defense, -7% sát thương gây ra, -5% hồi máu nhận vào.",
+          "Phase 3: đạt 3 tầng Equation tạo +1 Migration (tối đa một lần mỗi chu kỳ Equation 18 giây).",
+          "Zone hợp lệ có thể xóa tối đa 2 tầng Equation khỏi người đứng Zone."
+        ],
+        "bossEffects": [],
+        "phase": "Abyssal Chorus",
+        "source": "editor-designed-v10.2"
+      },
+      {
+        "id": "truth",
+        "monsterId": "boss",
+        "name": "Ones",
+        "type": "Status / Damage Reversal",
+        "activation": "Mỗi 37 giây; hiệu ứng tồn tại 5 giây.",
+        "cooldown": "37 giây",
+        "damage": "Không gây sát thương",
+        "damageType": "Status",
+        "damageFormat": "conditional",
+        "targets": "Toàn bộ 4 người chơi",
+        "playerEffects": [
+          "Cả 4 người chơi nhận Ones trong 5 giây, bất kể Focus.",
+          "Trong 5 giây này, mỗi điểm sát thương gây lên Ishar’mla chuyển thành 1 điểm hồi máu cho boss (1:1).",
+          "Người có Ones có thể tấn công Heart, nhưng tuyệt đối không gây sát thương lên Ishar’mla."
+        ],
+        "bossEffects": [],
+        "phase": "Abyssal Chorus",
+        "source": "editor-designed-v10.2",
+        "focusBehavior": "ignored"
+      },
+      {
+        "id": "listen",
+        "monsterId": "boss",
+        "name": "The Call",
+        "type": "Magic / Disruption",
+        "activation": "Mỗi 22 giây; cảnh báo đổi người chịu đòn.",
+        "cooldown": "22 giây",
+        "damage": "1.800–2.300",
+        "damageType": "Magical Damage",
+        "damageFormat": "range",
+        "targets": "2 người chơi (bao gồm người giữ Focus)",
+        "playerEffects": [
+          "Áp The Call trong 8 giây: -20% Haste và -20% hồi máu nhận vào.",
+          "Người mang The Call không được dùng để hoàn thành cửa sổ Zone 4 giây.",
+          "Người còn sạch dấu chuẩn bị Taunt thay trước Zone."
+        ],
+        "bossEffects": [],
+        "phase": "Abyssal Chorus",
+        "source": "editor-designed-v10.2",
+        "focusBehavior": "respected"
+      },
+      {
+        "id": "zone",
+        "monsterId": "boss",
+        "name": "Sanctuary of the Sunless Sea",
+        "type": "Zone / Cleanse",
+        "activation": "Zone mở mỗi 29 giây; cần đứng liên tục 4 giây.",
+        "cooldown": "29 giây",
+        "damage": "Không gây sát thương",
+        "damageType": "Mechanic",
+        "damageFormat": "conditional",
+        "targets": "Một người giữ Zone, hiệu ứng làm sạch áp dụng cả đội",
+        "playerEffects": [
+          "Một người không mang Ones hoặc The Call đứng trong Zone liên tục 4 giây.",
+          "Thành công: xóa 2 tầng Tide of Erosion trên cả đội và tối đa 2 tầng Equation khỏi người đứng Zone.",
+          "Phase 3: Zone hợp lệ giảm 1 Migration; thất bại tăng 1 Migration.",
+          "Khi Heart tồn tại: 1 người giữ Zone/Taunt boss; 3 người còn lại phá Heart."
+        ],
+        "bossEffects": [],
+        "phase": "Abyssal Chorus",
+        "source": "editor-designed-v10.2"
+      },
+      {
+        "id": "song",
+        "monsterId": "boss",
+        "name": "Song of the We Many",
+        "type": "Magic / AoE",
+        "activation": "Mỗi 18 giây, tạo một đợt thủy triều.",
+        "cooldown": "18 giây",
+        "damage": "1.400–1.900",
+        "damageType": "Magical Damage",
+        "damageFormat": "range",
+        "targets": "Toàn bộ 4 người chơi",
+        "playerEffects": [
+          "Áp 1 tầng Tide of Erosion trong 24 giây, tối đa 5 tầng.",
+          "Mỗi tầng Tide of Erosion: -6% Defense; Zone thành công xóa 2 tầng cho cả đội."
+        ],
+        "bossEffects": [],
+        "phase": "Abyssal Chorus",
+        "source": "editor-designed-v10.2"
+      },
+      {
+        "id": "heart",
+        "monsterId": "heart",
+        "name": "Heart of the Seaborn",
+        "type": "Summon / Objective",
+        "activation": "Triệu hồi Heart từ Phase 2, thời hạn phá là 18 giây.",
+        "cooldown": "42 giây",
+        "damage": "Không gây sát thương trực tiếp",
+        "damageType": "Summon",
+        "damageFormat": "conditional",
+        "targets": "Heart · mục tiêu phụ",
+        "playerEffects": [
+          "Một người giữ Ishar’mla/Zone; ba người khác phá Heart trước 18 giây.",
+          "Phase 3: phá Heart đúng hạn giảm 1 Migration. Để Heart tồn tại quá hạn tăng 1 Migration.",
+          "Không tự động suy diễn sát thương/HP của Heart; giữ thông số add từ V4."
+        ],
+        "bossEffects": [
+          "Heart còn sống có thể làm Catastrophe nguy hiểm hơn."
+        ],
+        "phase": "Abyssal Chorus",
+        "source": "editor-designed-v10.2"
+      },
+      {
+        "id": "catastrophe",
+        "monsterId": "boss",
+        "name": "Catastrophe Beneath the Waves",
+        "type": "Charge / True Damage",
+        "activation": "Niệm 3 giây trước khi gây sát thương.",
+        "cooldown": "34 giây",
+        "damage": "Không xuất hiện",
+        "damageType": "True Damage",
+        "damageFormat": "range",
+        "targets": "Toàn bộ 4 người chơi",
+        "playerEffects": [
+          "Bỏ qua Focus, luôn trúng, không chí mạng.",
+          "Nếu Heart còn sống khi Catastrophe kích hoạt: tăng 50% sát thương Catastrophe.",
+          "Nếu Heart đã bị phá, Catastrophe giữ sát thương cơ bản."
+        ],
+        "bossEffects": [],
+        "phase": "Abyssal Chorus",
+        "source": "editor-designed-v10.2"
+      },
+      {
+        "id": "finale",
+        "monsterId": "boss",
+        "name": "Call of the Corrupting Heart",
+        "type": "Charge / Final Trial",
+        "activation": "Niệm 5 giây.",
+        "cooldown": "6 giây",
+        "damage": "Không xuất hiện",
+        "damageType": "True Damage",
+        "damageFormat": "range",
+        "targets": "Toàn bộ 4 người chơi",
+        "playerEffects": [
+          "Bỏ qua Focus; không thể né; không chí mạng.",
+          "Mỗi stack Migration giảm 30% damage gây ra bởi người chơi, tăng damage nhận vào thêm 20% cho mỗi stack.",
+          "Không hồi máu cho boss nếu đội giải đúng Equation và Ones."
+        ],
+        "bossEffects": [],
+        "phase": "Abyssal Chorus",
+        "source": "editor-designed-v10.2"
+      }
+    ],
+    [
+      {
+        "id": "auto",
+        "monsterId": "boss",
+        "name": "Auto Attack",
+        "type": "Physical",
+        "activation": "Tự động mỗi 2,5 giây khi không niệm Extinction.",
+        "cooldown": "2,5 giây",
+        "damage": "1.300–1.750",
+        "damageType": "Physical Damage",
+        "damageFormat": "range",
+        "targets": "4 người chơi",
+        "playerEffects": [
+          "Gây áp lực sát thương ổn định lên cả đội; không tự tăng Migration."
+        ],
+        "bossEffects": [],
+        "phase": "Tidal Calamity",
+        "source": "editor-designed-v10.2"
+      },
+      {
+        "id": "hunter",
+        "monsterId": "boss",
+        "name": "Hunter of the Sunless Tide",
+        "type": "Physical / Debuff",
+        "activation": "Mỗi 8 giây, ưu tiên người giữ Focus/Taunt.",
+        "cooldown": "8 giây",
+        "damage": "1.700–2.200",
+        "damageType": "Physical Damage",
+        "damageFormat": "range",
+        "targets": "1 người đang giữ Focus",
+        "playerEffects": [
+          "Áp Equation trong 18 giây, tối đa 3 tầng mỗi người.",
+          "Mỗi tầng Equation: -10% Defense, -7% sát thương gây ra, -5% hồi máu nhận vào.",
+          "Phase 3: đạt 3 tầng Equation tạo +1 Migration (tối đa một lần mỗi chu kỳ Equation 18 giây).",
+          "Zone hợp lệ có thể xóa tối đa 2 tầng Equation khỏi người đứng Zone."
+        ],
+        "bossEffects": [],
+        "phase": "Tidal Calamity",
+        "source": "editor-designed-v10.2"
+      },
+      {
+        "id": "truth",
+        "monsterId": "boss",
+        "name": "Ones",
+        "type": "Status / Damage Reversal",
+        "activation": "Mỗi 37 giây; hiệu ứng tồn tại 5 giây.",
+        "cooldown": "37 giây",
+        "damage": "Không gây sát thương",
+        "damageType": "Status",
+        "damageFormat": "conditional",
+        "targets": "Toàn bộ 4 người chơi",
+        "playerEffects": [
+          "Cả 4 người chơi nhận Ones trong 5 giây, bất kể Focus.",
+          "Trong 5 giây này, mỗi điểm sát thương gây lên Ishar’mla chuyển thành 1 điểm hồi máu cho boss (1:1).",
+          "Người có Ones có thể tấn công Heart, nhưng tuyệt đối không gây sát thương lên Ishar’mla."
+        ],
+        "bossEffects": [],
+        "phase": "Tidal Calamity",
+        "source": "editor-designed-v10.2",
+        "focusBehavior": "ignored"
+      },
+      {
+        "id": "listen",
+        "monsterId": "boss",
+        "name": "The Call",
+        "type": "Magic / Disruption",
+        "activation": "Mỗi 22 giây; cảnh báo đổi người chịu đòn.",
+        "cooldown": "22 giây",
+        "damage": "2.200–2.800",
+        "damageType": "Magical Damage",
+        "damageFormat": "range",
+        "targets": "2 người chơi (bao gồm người giữ Focus)",
+        "playerEffects": [
+          "Áp The Call trong 8 giây: -20% Haste và -20% hồi máu nhận vào.",
+          "Người mang The Call không được dùng để hoàn thành cửa sổ Zone 4 giây.",
+          "Người còn sạch dấu chuẩn bị Taunt thay trước Zone."
+        ],
+        "bossEffects": [],
+        "phase": "Tidal Calamity",
+        "source": "editor-designed-v10.2",
+        "focusBehavior": "respected"
+      },
+      {
+        "id": "zone",
+        "monsterId": "boss",
+        "name": "Sanctuary of the Sunless Sea",
+        "type": "Zone / Cleanse",
+        "activation": "Zone mở mỗi 29 giây; cần đứng liên tục 4 giây.",
+        "cooldown": "29 giây",
+        "damage": "Không gây sát thương",
+        "damageType": "Mechanic",
+        "damageFormat": "conditional",
+        "targets": "Một người giữ Zone, hiệu ứng làm sạch áp dụng cả đội",
+        "playerEffects": [
+          "Một người không mang Ones hoặc The Call đứng trong Zone liên tục 4 giây.",
+          "Thành công: xóa 2 tầng Tide of Erosion trên cả đội và tối đa 2 tầng Equation khỏi người đứng Zone.",
+          "Phase 3: Zone hợp lệ giảm 1 Migration; thất bại tăng 1 Migration.",
+          "Khi Heart tồn tại: 1 người giữ Zone/Taunt boss; 3 người còn lại phá Heart."
+        ],
+        "bossEffects": [],
+        "phase": "Tidal Calamity",
+        "source": "editor-designed-v10.2"
+      },
+      {
+        "id": "song",
+        "monsterId": "boss",
+        "name": "Song of the We Many",
+        "type": "Magic / AoE",
+        "activation": "Mỗi 18 giây, tạo một đợt thủy triều.",
+        "cooldown": "18 giây",
+        "damage": "1.900–2.500",
+        "damageType": "Magical Damage",
+        "damageFormat": "range",
+        "targets": "Toàn bộ 4 người chơi",
+        "playerEffects": [
+          "Áp 1 tầng Tide of Erosion trong 24 giây, tối đa 5 tầng.",
+          "Mỗi tầng Tide of Erosion: -6% Defense; Zone thành công xóa 2 tầng cho cả đội."
+        ],
+        "bossEffects": [],
+        "phase": "Tidal Calamity",
+        "source": "editor-designed-v10.2"
+      },
+      {
+        "id": "heart",
+        "monsterId": "heart",
+        "name": "Heart of the Seaborn",
+        "type": "Summon / Objective",
+        "activation": "Triệu hồi Heart từ Phase 2, thời hạn phá là 18 giây.",
+        "cooldown": "42 giây",
+        "damage": "Không gây sát thương trực tiếp",
+        "damageType": "Summon",
+        "damageFormat": "conditional",
+        "targets": "Heart · mục tiêu phụ",
+        "playerEffects": [
+          "Một người giữ Ishar’mla/Zone; ba người khác phá Heart trước 18 giây.",
+          "Phase 3: phá Heart đúng hạn giảm 1 Migration. Để Heart tồn tại quá hạn tăng 1 Migration.",
+          "Không tự động suy diễn sát thương/HP của Heart; giữ thông số add từ V4."
+        ],
+        "bossEffects": [
+          "Heart còn sống có thể làm Catastrophe nguy hiểm hơn."
+        ],
+        "phase": "Tidal Calamity",
+        "source": "editor-designed-v10.2"
+      },
+      {
+        "id": "catastrophe",
+        "monsterId": "boss",
+        "name": "Catastrophe Beneath the Waves",
+        "type": "Charge / True Damage",
+        "activation": "Niệm 3 giây trước khi gây sát thương.",
+        "cooldown": "34 giây",
+        "damage": "2.900–3.800",
+        "damageType": "True Damage",
+        "damageFormat": "range",
+        "targets": "Toàn bộ 4 người chơi",
+        "playerEffects": [
+          "Bỏ qua Focus, luôn trúng, không chí mạng.",
+          "Nếu Heart còn sống khi Catastrophe kích hoạt: tăng 50% sát thương Catastrophe.",
+          "Nếu Heart đã bị phá, Catastrophe giữ sát thương cơ bản."
+        ],
+        "bossEffects": [],
+        "phase": "Tidal Calamity",
+        "source": "editor-designed-v10.2"
+      },
+      {
+        "id": "finale",
+        "monsterId": "boss",
+        "name": "Call of the Corrupting Heart",
+        "type": "Charge / Final Trial",
+        "activation": "Niệm 5 giây.",
+        "cooldown": "6 giây",
+        "damage": "3.500–4.500",
+        "damageType": "True Damage",
+        "damageFormat": "range",
+        "targets": "Toàn bộ 4 người chơi",
+        "playerEffects": [
+          "Bỏ qua Focus; không thể né; không chí mạng.",
+          "Mỗi stack Migration giảm 30% damage gây ra bởi người chơi, tăng damage nhận vào thêm 20% cho mỗi stack.",
+          "Không hồi máu cho boss nếu đội giải đúng Equation và Ones."
+        ],
+        "bossEffects": [],
+        "phase": "Tidal Calamity",
+        "source": "editor-designed-v10.2"
+      }
+    ]
+  ],
+  "passives": [
+    {
+      "id": "erosion",
+      "monsterId": "boss",
+      "name": "Tide of Erosion",
+      "label": "Tide of Erosion",
+      "condition": "Mỗi 15 giây và sau Song",
+      "effect": "-5% hồi máu nhận vào mỗi stack; tối đa 8; Zone thành công gỡ 2 stack.",
+      "values": [
+        "1–8 stack",
+        "Giới hạn 8"
+      ],
+      "source": "aqwvnc-spec"
+    },
+    {
+      "id": "we-many",
+      "monsterId": "boss",
+      "name": "We Many Are One",
+      "label": "Liên kết sinh mệnh",
+      "condition": "Khi một đồng đội có trên 5 stack Tide of Erosion",
+      "effect": "Đòn diện rộng tăng thêm 6% HP tối đa trên từng người.",
+      "values": [
+        "+6% HP tối đa"
+      ],
+      "source": "aqwvnc-spec"
+    },
+    {
+      "id": "wrath",
+      "monsterId": "boss",
+      "name": "Migration",
+      "label": "Migration · 0–5 tầng",
+      "condition": "Chỉ Phase 3 · thay đổi theo Zone, Heart và Equation.",
+      "effect": "Mỗi stack Migration giảm 30% damage gây ra bởi người chơi và tăng damage nhận vào thêm 20% cho mỗi stack. Khi Migration đạt 5 stack, Ishar’mla niệm Extinction of Humanity trong 20 giây.",
+      "values": [
+        "Bắt đầu: 0 tầng",
+        "Ngưỡng kích hoạt: 5 stack",
+        "Niệm: 20 giây",
+        "-30% damage gây ra / stack",
+        "+20% damage nhận vào / stack",
+        "Đạt 5 tầng: xóa 5 tầng khi nuke bắt đầu",
+        "Ishar’mla nhận thêm 100% sát thương khi niệm"
+      ],
+      "source": "editor-designed-v10.2"
+    },
+    {
+      "id": "heart-shield",
+      "monsterId": "heart",
+      "name": "Corrupting Heart Shell",
+      "label": "Khiên Heart of the Seaborn",
+      "condition": "Heart còn tồn tại",
+      "effect": "Boss giảm 80% sát thương nhận vào; Heart có 300.000 HP và phải phá trong 18 giây.",
+      "values": [
+        "-80% sát thương lên boss",
+        "18 giây"
+      ],
+      "source": "aqwvnc-spec"
+    }
+  ],
+  "metadataLookupHashes": {
+    "Adeptus Kathooli": "7d20c231a6c9e3f322b3b26c20ff6558ab41ffd1550ea806202cbfcd94d7f666",
+    "Algie's Bow": "c0295966f7cd9df13888254644ade1047f4d4bbfee883c7a757ee22b4af2a133",
+    "Apex MindSmasher Blade": "a30cb9e9d1fb5a8c6b00c632ee111d1c3ddb5eb5a6c4606d61df563d70da6819",
+    "Apex MindSmasher Blades": "6fa82f96ce30a36b1c9f64c579e8af62a59cd697c929ce283c912d0eaf9fddf1",
+    "Ascended Gramiel Wings": "a5dd66c2b394493936cfa05c511ff6e28b18ccef5c04c4d529adbdc50d91b32e",
+    "Blaze of Awe": "4578d16888582783950f625363ea112d4599dc96d8d569a87defc6f6030bfc6d",
+    "Blazing Light of Destiny": "30ba564b36eecc071b34c87304c1a2e42232e1b5e4780727ee18923b9a052e01",
+    "Burning Sword of Doom": "7665dcb539030d18e58d0f61de82e18c6fb6d87e9fe787ffe56aa6c36b7f4040",
+    "Celestial Grace Orb": "9c8e78674f866e641b06bf9b4586d4c7f5737738b3d52ad663b8933b232d5758",
+    "Celestial Grace Orbs": "7ac2c3f90510edf70cbedf86a4a6948ba37fedfc6a98c3fd506252d22176a26a",
+    "Celestial Gramiel Armor": "41d9b5a59c54b84553eb078c36822efd355775d0c56225cd27f98f527bbb8822",
+    "Celestial Gramiel Gaze": "3b3cbf2971c4e61531d8adf3a3c9868f705b5f54a8fb054e9b7379bdb66b5615",
+    "Celestial Gramiel Halo": "eaab3014d4421aa7154f6408b1016b05b510e7df00374c98907299ff6954a7d3",
+    "Celestial Gramiel Robes": "55169ad8fe9335a602251b773bc27c778c790cbb7c908149bfecaf684ca756e2",
+    "Celestial Paladin": "83d70b8fb47d9c19c64e0ae3248e9917564ab41e9b57a37299091b08248f3d67",
+    "Chaorrupter Locked": "86e640dc47177536f01502dbe7c48b286e1e63d81c4351ed44c49a5200fc6f81",
+    "Chaotic Guilt Blade": "04389c5b60ad8249fb7f53e21a1ca458be6f56b02757ae176e843ac0abd0cda1",
+    "Colorful Chaos Rose": "fb57a3d25cb494d6f353106a4628248dcb26695fbd8fe977cbb5c99f2a3eac40",
+    "Các items còn lại của Drago's Royal Guard Set": "bda77d74f13b1004bc00dc4747e23265548e907700df4b2ae09d0924dc3d88f1",
+    "Dalang Sinden": "a85e307ac74aa46d997799209c4563b3d0d342ef6aa0b06aba1bb569a3bec7c2",
+    "Darkon's Debris 2 (Reconstructed)": "18f79d7be00a7d2080bd0e6c0ae5da1e57d2268fe48602865d859b35d4a5e81f",
+    "Dene's Axe": "4e9161d5eb40bd0cd70d3c4495c0c3c39247897628c7ae41f473a6e310a9d111",
+    "Drago's Royal Guard": "3e808f63869109fbfbc24b6e2b18106afba3c531cb60d551da022dc603093765",
+    "Dual Chaorrupter Locked": "52298548a692d33388e24aba72fbe56a68467976a17a0caad8e486313f2627d4",
+    "Dual Darkon's Debris 2": "f9a845d650153d4ebb9b0d46a1f19d819e71dc941de7cfd14a7f86990325690d",
+    "Dual Exalted Apotheosis": "1092d2b5c7dcd985e9f49656b2ded363d0ef7d1b21c3038e0c3169d9379ee274",
+    "Empowered Blade of Chaos": "b5498a4b5f26b6d86f7da2a132e0de784322300b814420da3e41464ef800c749",
+    "Empowered BladeMaster": "beaf9bb77dfb791fc372b8e7b8133a891b5c3e3113a01e370db32c1f88449165",
+    "Empowered BladeMaster's Katana": "0510a0783aef477658a228ce78daf09bd45e47fd8ea523d55ad41b6a6abf9a5c",
+    "Empowered Bloodletter": "0a8746a44b785435964defa725c1636c6fe562f7d3bb5e2662c4a7aed60c838c",
+    "Empowered Bonfire Altar": "426d73f71bf37101a186defbba40d0527b5d35d154c4df21dbf1b8aec6eacfe7",
+    "Empowered Caladbolg": "5c5a29912469638841e60ef3b73df1be673b54ae07083e27710769edab83f473",
+    "Empowered Chaos Avenger Armor": "1589005a8112611a8f8b40397ff58a0c23632fe90ee4f87d6f281ffab163bf24",
+    "Empowered Chaos Avenger's Greatsword": "0ab7e401f903b8a6530acd2089aacede05d14235bee5ee84cdea8995765e9f80",
+    "Empowered Charged Oblivion Blade": "0074432763cb93ec595a30e9a9f442038d368395db0ee6ba737586efed6a459c",
+    "Empowered Dark Caster": "ac8cd7436c091f439a35c65e193e421c89f90be01a21ca5336ac6317ba79d3b8",
+    "Empowered Darkon's Debris 1": "c0d69757761b8f4c6f610fd16859c13cb518ef19ca5090fab7bc5f364a00a7f5",
+    "Empowered Drakath Armor": "5c05be19ef938d8f7fb5c40966e652e34b8a6f33fd583a401e99f9eeb0ae39a3",
+    "Empowered Dual Caladbolgs": "6611df276e271bead29cbd61c59d749736ba58b4dbc9551d56e15892f083b18f",
+    "Empowered Dual Hollowborn Caladbolgs": "26585e8a0949f7fd6bc7522035de3bdb5b1f489d0fb6a03019f7dbeef2e1fd2a",
+    "Empowered Dual Katanas": "9ff829904390a6d860c729610033c715a9e22e8aa7efa3a093e246cc71ec081e",
+    "Empowered Evolved Blood": "313daaddc37d992845f350275f2482f57d0635b7042d575821310046454f7bd1",
+    "Empowered Evolved Blood (EEB), Empowered Evolved Hex (EEH) và Empowered Evolved Shadow": "c181b796d8fe44df3cf3cff4640bc2ab6f77ea3705a76c85bbccb9b20583e26a",
+    "Empowered Evolved Fiend": "e7e4f4d6c201c95a6cf1e0306641834e09cae360be003517a3c3ee60eea7b869",
+    "Empowered Evolved Fiend (EEF) và Empowered Evolved Void": "e484a6792210aaa3a8c57801a9adef4f19845fe25baaf280f514151325b6cdc3",
+    "Empowered Evolved Hex": "8efeaace0b9a36402ff75f728d87aa796e8eb7d35a739edc6dd892b65c817717",
+    "Empowered Evolved Shadow": "816ff047d891e7bef073c091f014273062f0635190fe5255ca5a01e799d1c2d0",
+    "Empowered Evolved Void": "f8552ed2a9b6ee89eb1eaaf6214a17390bdab6d6c7cb4d6f10354cc75707a5a3",
+    "Empowered Forge Spawn": "c9239fbb8771195a1e98bac17a4ddf25228b3f230a5b2e66b370f1d99b560869",
+    "Empowered Grandmaster Gramiel": "13c64d78e50a761eb732c2275decf63dd2017aa64f3e015a3305912efa285d9c",
+    "Empowered Higure": "7dc277934e4292fde8f8cefe18fdce9dd71a3f69fff75427ab72de26c6a32454",
+    "Empowered Hollowborn Caladbolg": "2ad191c9d1f9ac79c72b79b6688492b0e9323f57e104fe8098581353bc1a94f3",
+    "Empowered Kitsune's Chaos Mask": "ebac815b80c5c974a92ad8f66573908b95fa23459348c1ddcd761c4907790999",
+    "Empowered Legacy of Nulgath": "baee089bd93af4a8e67d6ed5cc41d653b1f5b39aa023659bd506c3f7e6a3b7c3",
+    "Empowered Legacy of Nulgath (ELoN)": "baee089bd93af4a8e67d6ed5cc41d653b1f5b39aa023659bd506c3f7e6a3b7c3",
+    "Empowered Lich King": "377bc420f189815537cf7a86705b110ad0ecb8e815978c869981b49f1062c2e8",
+    "Empowered Oblivion Blade": "ca2314f2f7b60f23aee3b23b0a5b81bae1c989d93ff50b3a9de43c63a27a5123",
+    "Empowered Original Drakath Armor": "8153937a44abef1216159a22491f151378d4ac94e8272726ee2b8d5ac3bcf275",
+    "Empowered Overfiend Blade": "b70521eb2057dc6e3141675a14ca892141d7489a2a9f3c9ebb4eb35c48abfdea",
+    "Empowered Paragon Plate": "028936a472fb802e12267b0b7040cf8ab1e161c3931c2ebb95a9253c3cdcc8be",
+    "Empowered Prismatic Manslayer": "ea142f075b6d9e3d029b299c68e01f749b3388578ade0ba845b2a02287751496",
+    "Empowered Prismatic Manslayer và Empowered Prismatic Manslayers": "3c65d5bf2249242066cb19bb417f49597e1b8df8130d7fcf84c18d5865c2a52b",
+    "Empowered Prismatic Manslayers": "0b537d7fd886ee0b649972a82de58fddad89cc5271bf6b2e3ed292c27b1de7c8",
+    "Empowered Prismatic Paragon": "e8219377c2f90b2ba1c948c9ae98e551a4c3d60f36ff44b20b4f6947eb36a65d",
+    "Empowered Shadow Spear": "2138bbdba81aba4dc0b6c0fb90d8536fe6a325d4cb39fb6972245a8902b429d3",
+    "Empowered Sole Bloodletter": "0823bccdbbe94987c2f398d83eca3aad2e01e4fd3e6f662d028fc3728bb8d04f",
+    "Empowered Undead Champion": "dbe246380dc335996b6c73f787984fd1b389eb063b62e98bc1438d4ebd7e23ab",
+    "Empowered Ungodly Reavers": "a04a4f99d2357de7082bc7634b019dc21fce4e8a8c0df7cd135611f584dd958f",
+    "Empowered Worshipper of Nulgath": "2af589cefa5ed280c4142b2d1910c546fea986bb357b8a68e15831b7fd0598e1",
+    "Empowered Worshipper of Nulgath (EWoN)": "2af589cefa5ed280c4142b2d1910c546fea986bb357b8a68e15831b7fd0598e1",
+    "Exalted Apotheosis": "d5cf3793cc798efac8fe541386b0e48210247f358b08c88ccff7605eb47015ac",
+    "Exalted Duality": "735e67f8b74b8ffd1436970f2f9908137a9b694fe42668f86984f1edc24c23c7",
+    "Flame Scion Gauntlets": "61f860d471d6bd7e2516617d15ab0bfecf914073b3da964a3df665dba31fbbe6",
+    "Goddess Of War": "28b72cbe0afc58b17936f748a5c61aaf348d08d550c82e22729fc7cd2f3c7ca4",
+    "Goddess Of War (GoW)": "28b72cbe0afc58b17936f748a5c61aaf348d08d550c82e22729fc7cd2f3c7ca4",
+    "Goddess Of War Blades": "486cfb37bd69eba539fb4bb6644c8d5e53abd155c109af0e8c0ab7b412b3c559",
+    "Goddess Of War Blades (GoWB)": "486cfb37bd69eba539fb4bb6644c8d5e53abd155c109af0e8c0ab7b412b3c559",
+    "Goddess Of War Prestige Cloak": "3148f845566db59f9249884ffbb692b71a77ff9daa8cbea518fcc5f0cd75dacb",
+    "Goddess Of War Prestige Cloak (GoWPC)": "3148f845566db59f9249884ffbb692b71a77ff9daa8cbea518fcc5f0cd75dacb",
+    "Goddess of War Cloak": "7dd62b26562013ffa2e0fec69618008b7c88711bd3cad4e43811be0b79c2cd99",
+    "Goddess of War Cloak (GoWC)": "7dd62b26562013ffa2e0fec69618008b7c88711bd3cad4e43811be0b79c2cd99",
+    "Gramiel's Divine Enoch": "7d02fd04138700d82011aba4df79a239a138c18488da4f2f03b62940908e736b",
+    "Gramiel's Divine Enoch Battle Pet": "8ae525df77c391d7c31bf39b88ab85d10ce0dd2d4490d88dbecacca72673052a",
+    "Gramiel's Divine Enoch Pet": "d68906cc6d411db871810095b12b1e31afdd49e8b3d2dd604296f8289a37c9c0",
+    "Greatblade of the Entwined Eclipse": "ecd9ac16ac469304329731cb54110fade59a99106412df71455912d72b78676d",
+    "Greatblade of the Midnight Sun": "b777870e7d59f1c9deed119f87206ad83cde2431d660b572190c8b809ec21d7d",
+    "Greatblade of the Solstice Moon": "b14f10a955dd9d0f9848de22867ebab232c3ce00b5a063874f719cb7a1a941e9",
+    "Hollowborn Vindicator Armor": "55f7c1e8738b863106aba8ce683493b3898d51c09bbccf75c47d4d146b871f86",
+    "Hollowborn Vindicator Helm": "1fd7c1cdeaec5323b914adbbddbcdc8dbf7c41accd3c53c2b14a58aa0c524b52",
+    "Hollowborn Vindicator Spear": "c49a03cc8e3cc48c39749c5feefbd4afeb89f5852483a7696d957a69c82d5543",
+    "Hollowborn Vindicator Wings": "3ca1435541e7fbb9bef12bc6d916a1d56b2f9d0c3fd0d93d175434b8edb5fb4b",
+    "Iara's Acolyte": "aa3728a47686b52084dfa2f8c28974ea00acf4c9195ab48679724cd2326f6b7f",
+    "Iara's Acolyte's Staff": "24d03388c86dffe8e35bd23921c553f88559ba810321b30ecd2ac8beee1f62b9",
+    "Iara's Brush": "acadf6b8424912c08a0101534831049cb3c92b76c4a68101d8f0cc0d25fd14c8",
+    "Iara's Water Orb": "9d01c9d74341ad744d0ce2cb5a84141354c7e834dea43f2497758146ad473576",
+    "Infernal Claws + Runes": "f1f1b0b74fe05775092b01f054a851d2c8b673d54d9add9e46359b1a8eaec3a6",
+    "Infernal Flame Claws": "c553a8181b7784e3b73cec529ef1d5a88983a6e827662c8cc75d71dc42d62439",
+    "Infernal Flame Hood": "9ff1b365b5e8327ea04e8707f8d13ad1ed7c1928879e79bef7fe5ae6b7109628",
+    "Infernal Flame Horns": "25a18ae581bc473409fcd6818a48059408f4940f3f6a3b2674c711baf3a2e6f3",
+    "Infernal Flame Khopesh": "b84fdbb529a31cabf028af07aee5a7eab327b6569cd10e551923cbf3ff440149",
+    "Infernal Flame Pyromancer": "2cfb04c74b46f4bce7c0db1522a32fc2f151441032049476addb615bdb41f86c",
+    "Infernal Flame Runes": "58ea8041da7b88f36545b1d0dce457f786bee5b438f4fee97d05e0a5f1f2b138",
+    "Kala's Living Head": "41c81c3170396518c4f7e9676176896c94e7c0c124a5715892fc5ecb0ae166e0",
+    "Liberta Aeterna": "4f1b78c19761cebb9ef816af779f63d365e3bb62c0dae905e7351a42c2a32554",
+    "Malgor's ShadowFlame Blade": "2e5ffefc7c66e707fbe675006639867e8adbf856a02be71760513d203dbe9dc1",
+    "Necrotic Blade of the Underworld": "65d7b2a2268b6cf44ab2d405f6bb83fb581b4ea63a0b7556b17a555949ab4d66",
+    "Polished Supreme Arcane Staff": "91c865e422220841f4bf1749779ce3ce4d09f4f87630cfff7c99dc3fa88e404a",
+    "Polished Sword of Dragon Control": "ed8255715916d011b2dc1daf7cb3e53a41554dad86fabdcf5d07e1eea61e0f3e",
+    "Prince Darkon's Poleaxe": "0d658ad91ca98fbf53011278bde3b64b35c8da0a2a4c1c1112ab4e49d988c12d",
+    "Radiant Goddess Of War (RGoW)": "131bfd2dba95f8ff97394ec5f1519e5e1f02160503fe21e50156b2e4a60fd32f",
+    "Radiant Goddess of War": "131bfd2dba95f8ff97394ec5f1519e5e1f02160503fe21e50156b2e4a60fd32f",
+    "Royal Chaos Rose": "7301013ceda620e089088a3325e01f34438010ce40c7320062673928cbda046a",
+    "Sin of the Abyss": "932c8c0e280d5cd50e459fb52924533836ceb4db713e2d99265ac1c6d63ce0bc",
+    "Sin of the Abyss (SoA)": "932c8c0e280d5cd50e459fb52924533836ceb4db713e2d99265ac1c6d63ce0bc",
+    "Sin of the Underworld": "809d1fdd1a54f87e84d2a01f6931f5ce4ec3a5472676a1d2fff18982d8633a93",
+    "Star Light of Destiny": "455fdb622b33ee54c36f713714e321b755f9deb1b9152435cfe62c42fd41dc9c",
+    "Star Light of the Empyrean": "6593c0b1630bcc0f07ca887866e9e8eb6bea72fd2a4be4c7bd1241a60112b8f2",
+    "Star Lights of Destiny": "bd5044180b51ab051e3bcf0884e563ee8486bf5650d6f17e322315a9ea76f383",
+    "Star Lights of the Empyrean": "83c70b8a7a5b5305ef7ec88003f764214dbed46600e71b750bccde5285c7c816",
+    "Thyllian Domination Spear": "7c2217ff7ccd80184088002e438575aabb823285c565c8d3410ee39db94a4a40",
+    "Thyllian Domination Spears": "9d865ec9e33cdb1b95ee90c92fb906847f0bf04bc6096d9373b379c4d515468d",
+    "War Blade of Courage": "e01841054660a5bad4b51b4e48b54bb9dab19b7e8cf48be86d3cb377a850288d",
+    "War Blade of Courage (WBoC)": "e01841054660a5bad4b51b4e48b54bb9dab19b7e8cf48be86d3cb377a850288d",
+    "War Blade of Power": "001fd2646ca913fd3a6144f1f88d654e82338e73dfd7ced5f8aba222f272b7cc",
+    "War Blade of Power (WBoP)": "001fd2646ca913fd3a6144f1f88d654e82338e73dfd7ced5f8aba222f272b7cc",
+    "War Blade of Speed": "5db385d518b3a03df1f4b397aa8bfe239025f9d677f2392d9959f1749b2d05d5",
+    "War Blade of Speed (WBoSp)": "5db385d518b3a03df1f4b397aa8bfe239025f9d677f2392d9959f1749b2d05d5",
+    "War Blade of Strength": "fd4c20a62461dab74f9f1dd28726cc495ffba5d3e4d618c324e8ebc897a12177",
+    "War Blade of Strength (WBoSt)": "fd4c20a62461dab74f9f1dd28726cc495ffba5d3e4d618c324e8ebc897a12177",
+    "War Blade of Wisdom": "5bab3eb14073d984dd5d27c187d11267fbb0c8196e0bea1e3469e504fa145380",
+    "War Blade of Wisdom (WBoW)": "5bab3eb14073d984dd5d27c187d11267fbb0c8196e0bea1e3469e504fa145380",
+    "War Blades of Courage": "9bb571e0ba00ed5b179f0996931e673b3ab538a263d6d59a91f6858bbdab4441",
+    "War Blades of Speed": "c15493ccdc2cc1dfafc719cb3010eaf853410a5f3eed150152f43570bb6c14f8"
+  }
+}

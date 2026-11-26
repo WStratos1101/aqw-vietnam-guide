@@ -12,6 +12,7 @@ import { readStored, writeStored } from "../../lib/storage";
 import { completedMilestones, progressKey } from "../../lib/ultra-progress";
 import {MaterialTree} from './MaterialTree';
 import {EquipmentProgressionPath} from './EquipmentMetadata';
+import { isharmlaRouteWithProgression } from './isharmla-equipment';
 const repeatLabels = {
   once: "Mốc progression",
   daily: "Nhật ký ngày",
@@ -210,7 +211,7 @@ export function Equipment({
     >
       <h2 id={headingId}>{title}</h2>
       <EquipmentProgressionPath bossId={boss.id}/>
-      <RPGEquipmentSelector routes={boss.equipmentRoutes} renderDetails={route=><RouteQuests key={`${boss.id}:${route.id}`} bossId={boss.id} route={route}/>}/>
+      <RPGEquipmentSelector bossSlug={boss.slug} routes={boss.equipmentRoutes} renderDetails={route=><RouteQuests key={`${boss.id}:${route.id}`} bossId={boss.id} route={isharmlaRouteWithProgression(boss.slug, route)}/>}/>
       {guide?.progression.length && hasProgressionJournal(detailFor(boss.slug), allRoutes||boss.equipmentRoutes) ? (
         <details className="ultra-progression-reference">
           <summary>Chi tiết lộ trình và các món trang bị khác</summary>

@@ -1,0 +1,328 @@
+{
+  "checkedAt": "2026-11-25",
+  "format": "reviewed-web-facts",
+  "notes": "Curated factual extract from live web reader; not raw HTML. Source prose is not copied.",
+  "pages": [
+    {
+      "url": "https://aqwwiki.wikidot.com/crulon-s-quests",
+      "text": "Armor of Zular requires Djinn's Essence x100 after Break the Seal.",
+      "lines": "477-499",
+      "quests": [
+        {
+          "name": "Armor of Zular",
+          "sectionIdentity": "Djinn Gate/Armor of Zular",
+          "npc": "Crulon",
+          "location": "Djinn Gate",
+          "map": "/join djinngate",
+          "requirements": [
+            "Must have completed the 'Break the Seal' quest."
+          ],
+          "required": [
+            {
+              "name": "Djinn's Essence",
+              "quantity": 100,
+              "wikiUrl": "https://aqwwiki.wikidot.com/djinn-s-essence",
+              "map": "/join djinngate"
+            }
+          ],
+          "fixedRewards": [
+            {
+              "name": "Armor of Zular",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/armor-of-zular"
+            },
+            {
+              "name": "Unseen Essence",
+              "quantity": 3,
+              "wikiUrl": "https://aqwwiki.wikidot.com/unseen-essence"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/djinn-gate",
+      "lines": "246-269",
+      "text": "Crulon; Harpy and Lamia; map djinngate; /join djinngate."
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/valencia-s-quests",
+      "lines": "548-679",
+      "text": "Five distinct sequential Find quests each exchange one Found item for one Legendary item; quest unlocks are separate from consumed merge parts.",
+      "quests": [
+        {
+          "name": "Find the Stonewrit!",
+          "sectionIdentity": "Museum/Find the Stonewrit",
+          "npc": "Valencia",
+          "location": "Museum",
+          "map": "/join museum",
+          "requirements": [],
+          "required": [
+            {
+              "name": "Stonewrit Found!",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/stonewrit-found"
+            }
+          ],
+          "fixedRewards": [
+            {
+              "name": "Legendary Stonewrit",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/legendary-stonewrit"
+            }
+          ]
+        },
+        {
+          "name": "Find the Handle!",
+          "sectionIdentity": "Museum/Find the Handle",
+          "npc": "Valencia",
+          "location": "Museum",
+          "map": "/join museum",
+          "requirements": [
+            "Must have completed the 'Find the Stonewrit!' quest."
+          ],
+          "required": [
+            {
+              "name": "Handle Found!",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/handle-found"
+            }
+          ],
+          "fixedRewards": [
+            {
+              "name": "Legendary Handle",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/legendary-handle"
+            }
+          ]
+        },
+        {
+          "name": "Find the Hilt!",
+          "sectionIdentity": "Museum/Find the Hilt",
+          "npc": "Valencia",
+          "location": "Museum",
+          "map": "/join museum",
+          "requirements": [
+            "Must have completed the 'Find the Handle!' quest."
+          ],
+          "required": [
+            {
+              "name": "Hilt Found!",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/hilt-found"
+            }
+          ],
+          "fixedRewards": [
+            {
+              "name": "Legendary Hilt",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/legendary-hilt"
+            }
+          ]
+        },
+        {
+          "name": "Find the Blade!",
+          "sectionIdentity": "Museum/Find the Blade",
+          "npc": "Valencia",
+          "location": "Museum",
+          "map": "/join museum",
+          "requirements": [
+            "Must have completed the 'Find the Hilt!' quest."
+          ],
+          "required": [
+            {
+              "name": "Blade Found!",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/blade-found"
+            }
+          ],
+          "fixedRewards": [
+            {
+              "name": "Legendary Blade",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/legendary-blade"
+            }
+          ]
+        },
+        {
+          "name": "Find the Runes!",
+          "sectionIdentity": "Museum/Find the Runes",
+          "npc": "Valencia",
+          "location": "Museum",
+          "map": "/join museum",
+          "requirements": [
+            "Must have completed the 'Find the Blade!' quest."
+          ],
+          "required": [
+            {
+              "name": "Runes Found!",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/runes-found"
+            }
+          ],
+          "fixedRewards": [
+            {
+              "name": "Legendary Runes",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/legendary-runes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/lady-celestia-s-quests",
+      "lines": "487-549",
+      "text": "Two separate daily quests, each requiring one appropriate boss defeat and awarding one Seal. Also available from Daily Quest Board at Yulgar Inn.",
+      "quests": [
+        {
+          "name": "Seal of Light",
+          "sectionIdentity": "Alteon Battle/Seal of Light",
+          "npc": "Lady Celestia",
+          "location": "Alteon Battle",
+          "required": [
+            {
+              "name": "Alteon Defeated",
+              "quantity": 1,
+              "temporary": true,
+              "monster": "ULTRA Alteon (Monster)",
+              "monsterWikiUrl": "https://aqwwiki.wikidot.com/ultra-alteon-monster",
+              "map": "/join alteonbattle"
+            }
+          ],
+          "fixedRewards": [
+            {
+              "name": "Seal of Light",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/seal-of-light"
+            }
+          ]
+        },
+        {
+          "name": "Seal of Darkness",
+          "sectionIdentity": "Sepulchure Battle/Seal of Darkness",
+          "npc": "Lady Celestia",
+          "location": "Sepulchure Battle",
+          "required": [
+            {
+              "name": "Sepulchure Defeated",
+              "quantity": 1,
+              "temporary": true,
+              "monster": "ULTRA Sepulchure",
+              "monsterWikiUrl": "https://aqwwiki.wikidot.com/ultra-sepulchure",
+              "map": "/join sepulchurebattle"
+            }
+          ],
+          "fixedRewards": [
+            {
+              "name": "Seal of Darkness",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/seal-of-darkness"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/altar-of-caladbolg-s-quest",
+      "lines": "241-285",
+      "text": "Owner-only quest; Legion Titan must be owned. Per turn consumes five Legion Tokens and one temporary Soul Shard. Caladbolg is a random reward, with no verified rate.",
+      "quests": [
+        {
+          "name": "Pay Homage to Caladbolg",
+          "sectionIdentity": "Altar Of Caladbolg/Pay Homage",
+          "required": [
+            {
+              "name": "Legion Token",
+              "quantity": 5,
+              "wikiUrl": "https://aqwwiki.wikidot.com/legion-token"
+            },
+            {
+              "name": "Soul Shard",
+              "quantity": 1,
+              "temporary": true,
+              "monster": "Skeletal Warrior (Level 25)",
+              "monsterWikiUrl": "https://aqwwiki.wikidot.com/skeletal-warrior",
+              "map": "/join underworld"
+            }
+          ],
+          "ownedItems": [
+            {
+              "name": "Legion Titan",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/legion-titan",
+              "usage": "owned"
+            }
+          ],
+          "randomRewards": [
+            {
+              "name": "Caladbolg",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/caladbolg"
+            },
+            {
+              "name": "Caladboogly",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/caladboogly"
+            },
+            {
+              "name": "Dual Caladbolgs",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/dual-caladbolgs"
+            }
+          ],
+          "fixedRewards": [
+            {
+              "name": "Undead Death Guard",
+              "quantity": 1
+            },
+            {
+              "name": "Dark Wings of the Guardian",
+              "quantity": 1
+            },
+            {
+              "name": "Undead DeathGuard Helm",
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/virgil-s-quests",
+      "lines": "452-483",
+      "text": "Circles of Fate: four required quest resources; fixed Indulgence yield one; prior Ava-risky Business quest gate.",
+      "quests": [
+        {
+          "name": "Circles of Fate",
+          "sectionIdentity": "Seven Circles/Circles of Fate",
+          "required": [
+            {
+              "name": "Essence of Luxuria",
+              "quantity": 1
+            },
+            {
+              "name": "Essence of Gluttony",
+              "quantity": 1
+            },
+            {
+              "name": "Essence of Avarice",
+              "quantity": 1
+            },
+            {
+              "name": "Souls of Limbo",
+              "quantity": 25
+            }
+          ],
+          "fixedRewards": [
+            {
+              "name": "Indulgence",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/indulgence"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

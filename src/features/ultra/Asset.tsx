@@ -4,7 +4,8 @@ import type { GameAsset } from "../../types/ultra";
 import { useState, useEffect } from "react";
 import { ImageOff } from "lucide-react";
 import legacyAssets from '../../content/ultra/assets.json';
-const findAsset=(id:string)=>([...(legacyAssets as GameAsset[]),...(challengeAssets as GameAsset[])]).find(a=>a.id===id);
+import isharmla from '../../content/ultra/isharmla-encounter.json';
+const findAsset=(id:string)=>([...(legacyAssets as GameAsset[]),...(challengeAssets as GameAsset[]), isharmla.asset as GameAsset]).find(a=>a.id===id);
 export function Asset({
   id,
   compact = false,

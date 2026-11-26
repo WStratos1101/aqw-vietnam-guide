@@ -1,8 +1,10 @@
 import { ChevronDown, ShieldAlert, Swords } from "lucide-react";
 import data from "../../content/ultra/combat.json";
+import isharmla from "../../content/ultra/isharmla-encounter.json";
 import type { BossCombatCodex } from "../../types/ultra";
 
 export const combatFor = (slug: string) =>
+  slug === "ultra-isharmla" ? (isharmla.combat as unknown as BossCombatCodex) :
   (data as unknown as Record<string, BossCombatCodex>)[slug];
 export function SkillJournal({ codex }: { codex: BossCombatCodex }) {
   return (

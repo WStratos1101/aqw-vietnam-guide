@@ -1,0 +1,64 @@
+import { Package } from 'lucide-react';
+import type { EquipmentRoute, QuestStep } from '../../types/ultra';
+
+// Editor-provided encounter progression, not an official AQW Wiki recipe.
+export const ISHARMLA_EQUIPMENT_SOURCE = 'aqwvnc-editor-isharmla-progression';
+export type IsharmlaMaterialItem = { itemId: string; name: string; quantity: number; source: string };
+type Definition = {
+  routeId: string; name: string; category: string; level: number;
+  boost: { value: number; targetType: string }; stable: boolean;
+  materials: readonly IsharmlaMaterialItem[];
+};
+const material = (itemId: string, name: string, quantity: number): IsharmlaMaterialItem =>
+  ({ itemId, name, quantity, source: ISHARMLA_EQUIPMENT_SOURCE });
+const definitions: readonly Definition[] = [
+  {
+    routeId: 'ish-v7-greatsword', name: "Unnamed Aegir's Hunter Greatsword", category: 'Weapons',
+    level: 95, boost: { value: 51, targetType: 'All Damage' }, stable: true,
+    materials: [material('seaborn-insignia', 'Seaborn Insignia', 5), material('nameless-sword-bag', 'Nameless Sword Bag', 1)],
+  },
+  {
+    routeId: 'ish-v7-armor', name: "Unnamed Aegir's Hunter", category: 'Armors',
+    level: 80, boost: { value: 50, targetType: 'Chaos, Dragon, Elemental, Human, and Undead monsters' }, stable: false,
+    materials: [material('endless-dream', 'Endless Dream', 1), material('hopeless-life', 'Hopeless Life', 1),
+      material('loneliness-soul', 'Loneliness Soul', 1), material('pure-love', 'Pure Love', 1)],
+  },
+];
+const normalize = (name: string) => name.normalize('NFKC').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
+export function isharmlaEquipmentFor(bossSlug: string | undefined, name: string | undefined) {
+  if (bossSlug !== 'ultra-isharmla' || !name) return undefined;
+  return definitions.find(d => normalize(d.name) === normalize(name));
+}
+export function isharmlaMaterialsFor(bossSlug?: string, name?: string): IsharmlaMaterialItem[] | null {
+  return isharmlaEquipmentFor(bossSlug, name)?.materials.map(m => ({ ...m })) ?? null;
+}
+export function isharmlaRouteWithProgression(bossSlug: string, route: EquipmentRoute): EquipmentRoute {
+  const definition = isharmlaEquipmentFor(bossSlug, route.itemName);
+  if (!definition) return route;
+  const quests = definition.materials.map(m => ({
+    // Keep V10.6 keys, independently scoped by boss and route in progressKey.
+    id: `collect-${m.itemId}`, name: `${m.name} ×${m.quantity}`,
+    repeatability: 'once', dependencies: [],
+    requirements: [`Thu thập ${m.name} ×${m.quantity} cho ${definition.name}.`],
+    items: [`${m.name} ×${m.quantity}`], reward: `Đã hoàn tất mốc ${m.name} ×${m.quantity}`,
+    source: ISHARMLA_EQUIPMENT_SOURCE,
+  } satisfies QuestStep));
+  return { ...route, source: ISHARMLA_EQUIPMENT_SOURCE, quests };
+}
+// This is the endgame viewer's route source. The encounter's separate weekly
+// Misc exchange remains in its original data; it is not an equipment milestone.
+export const ISHARMLA_EQUIPMENT_ROUTES: EquipmentRoute[] = definitions.map(d => isharmlaRouteWithProgression('ultra-isharmla', {
+  id: d.routeId, itemName: d.name, category: d.category, note: d.stable ? 'Stable weapon' : 'Armor',
+  prerequisites: [], quests: [], rewards: [d.name], source: ISHARMLA_EQUIPMENT_SOURCE,
+}));
+
+export function IsharmlaMaterialRequirements({ bossSlug, name }: { bossSlug?: string; name: string }) {
+  const materials = isharmlaMaterialsFor(bossSlug, name);
+  if (!materials) return null;
+  return <details className="material-requirements" open>
+    <summary>Nguyên liệu cần thiết<span aria-hidden="true">⌄</span></summary>
+    <ul className="equipment-materials">{materials.map(m => <li key={m.itemId}>
+      <Package size={15} aria-hidden="true" /><span>{m.name}</span><strong>×{m.quantity.toLocaleString('vi-VN')}</strong>
+    </li>)}</ul>
+  </details>;
+}

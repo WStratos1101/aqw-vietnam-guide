@@ -12,7 +12,7 @@ function EquipmentArtwork({route,thumbnail=false}:{route:EquipmentRoute;thumbnai
  const category=equipmentCategory(route.category),Icon=category==='weapon'?Swords:category==='armor'?Shirt:category==='helm'||category==='cape'?Shield:Package;
  return asset&&!failed?<img src={asset.imagePath!} alt={thumbnail?'':route.itemName} width={asset.width||320} height={asset.height||320} loading={thumbnail?'lazy':'eager'} decoding="async" onError={()=>setFailed(true)}/>:<span className="equipment-type-fallback" role={thumbnail?undefined:'img'} aria-label={thumbnail?undefined:route.itemName}><Icon size={thumbnail?28:80} aria-hidden="true"/></span>;
 }
-export function RPGEquipmentSelector({routes,renderDetails}:{routes:EquipmentRoute[];renderDetails:(route:EquipmentRoute)=>ReactNode}){
+export function RPGEquipmentSelector({routes,renderDetails,bossSlug}:{routes:EquipmentRoute[];renderDetails:(route:EquipmentRoute)=>ReactNode;bossSlug?:string}){
  const [filter,setFilter]=useState('all'),[selectedId,setSelectedId]=useState<string|undefined>(routes[0]?.id);
  const strip=useRef<HTMLDivElement>(null);
  const {choices,selected}=selectEquipment(routes,filter,selectedId);
@@ -26,7 +26,7 @@ export function RPGEquipmentSelector({routes,renderDetails}:{routes:EquipmentRou
   return()=>{el.removeEventListener('scroll',update);observer.disconnect();};
  },[filter,choices.length]);
  const move=(direction:number)=>{const el=strip.current;if(el)el.scrollBy({left:direction*el.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
- const item=selected&&equipmentFor(selected.itemName);
+ const item=selected&&equipmentFor(selected.itemName, bossSlug);
  return <div className="rpg-equipment-selector">
   <div className="challenge-filters equipment-type-filters" role="group" aria-label="Loại trang bị">{equipmentFilters.map(f=><button key={f.id} aria-pressed={filter===f.id} onClick={()=>setFilter(f.id)}>{f.label}</button>)}</div>
   {selected?<>
@@ -43,8 +43,8 @@ export function RPGEquipmentSelector({routes,renderDetails}:{routes:EquipmentRou
     <div className="equipment-selected-content">
      <p className="equipment-selected-type">{equipmentCategoryLabel(item?.equipmentType||selected.category)}{selected.group==='empowered'?' · EMPOWERED':''}</p>
      <h3>{selected.itemName}</h3>
-     <EquipmentStatStrip name={selected.itemName}/>
-     <MaterialRequirements name={selected.itemName}/>
+     <EquipmentStatStrip name={selected.itemName} bossSlug={bossSlug}/>
+     <MaterialRequirements name={selected.itemName} bossSlug={bossSlug}/>
      {renderDetails(selected)}
     </div>
    </div>

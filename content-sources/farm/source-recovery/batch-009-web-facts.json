@@ -1,0 +1,220 @@
+{
+  "checkedAt": "2026-11-25",
+  "format": "reviewed-web-facts",
+  "notes": "Curated factual summaries of live Wiki reads; not raw HTML or copied prose.",
+  "pages": [
+    {
+      "url": "https://aqwwiki.wikidot.com/chaos-avenger-class",
+      "lines": "241-254",
+      "text": "Chaos Avenger Class shop: Hero; requires completion of Chaos Avenger Class quest; Chaos Avenger 0 AC."
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/champion-drakath-location",
+      "lines": "258-269",
+      "text": "Map championdrakath; /join championdrakath; Level80 and The Final Showdown access gate."
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/vordred-s-quests",
+      "lines": "451-478",
+      "text": "Previous quest and two owned armors required; Ultra Vordred Beat Up x1; three fixed rewards including Chibi Vordred.",
+      "quests": [
+        {
+          "name": "Empower Vordred's Armor",
+          "sectionIdentity": "reviewed-web-facts/vordred-s-quests:empower-vordred-s-armor",
+          "required": [
+            {
+              "name": "Ultra Vordred Beat Up",
+              "quantity": 1,
+              "temporary": true,
+              "monster": "Ultra Vordred (2)",
+              "map": "/join epicvordred",
+              "requiredQuest": "Empower Vordred's Armor",
+              "source": "https://aqwwiki.wikidot.com/ultra-vordred-2",
+              "itemId": "ultra-vordred-beat-up"
+            }
+          ],
+          "fixedRewards": [
+            {
+              "name": "Empowered Vordred's Armor",
+              "quantity": 1
+            },
+            {
+              "name": "Altar Of Vordred",
+              "quantity": 1
+            },
+            {
+              "name": "Chibi Vordred",
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/cysero-s-quests",
+      "lines": "2602-2624",
+      "text": "Owned Sepulchure Undead DoomBlade gate; four consumed reagent types with quantities 50,1,100,50; fixed Cursed DoomBlade reward.",
+      "quests": [
+        {
+          "name": "Upgrade Sepulchure's Undead Blade",
+          "sectionIdentity": "Item Upgrades/Upgrade Sepulchure Undead Blade",
+          "required": [
+            {
+              "name": "Ultimate Darkness Gem",
+              "quantity": 50,
+              "wikiUrl": "https://aqwwiki.wikidot.com/ultimate-darkness-gem"
+            },
+            {
+              "name": "Darkness Shard",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/darkness-shard"
+            },
+            {
+              "name": "Necrotic Orb",
+              "quantity": 100,
+              "wikiUrl": "https://aqwwiki.wikidot.com/necrotic-orb"
+            },
+            {
+              "name": "Flaming Skull",
+              "quantity": 50,
+              "wikiUrl": "https://aqwwiki.wikidot.com/flaming-skull"
+            }
+          ],
+          "fixedRewards": [
+            {
+              "name": "Cursed DoomBlade",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/cursed-doomblade"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/darkside-orb-s-quest",
+      "lines": "243-273",
+      "text": "Owner Darkside with at least1 Class Point; explicit Items Required N/A; five fixed rewards, one is Dark Lord.",
+      "quests": [
+        {
+          "name": "Darkside Gear",
+          "sectionIdentity": "Darkside Gear",
+          "required": [],
+          "explicitNoRequiredItems": true,
+          "fixedRewards": [
+            {
+              "name": "Darkside Armor",
+              "quantity": 1
+            },
+            {
+              "name": "Hate Wolf (Permanent)",
+              "quantity": 1
+            },
+            {
+              "name": "Dark Lord",
+              "quantity": 1
+            },
+            {
+              "name": "Dark Lord's Droid Guard",
+              "quantity": 1
+            },
+            {
+              "name": "Hate Wolf House Guard",
+              "quantity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/altar-of-caladbolg-s-quest",
+      "lines": "241-285",
+      "text": "Owner-only quest; owned Legion Titan, per-turn Token5 plus Soul Shard1; Dual Caladbolgs in random list.",
+      "quests": [
+        {
+          "name": "Pay Homage to Caladbolg",
+          "sectionIdentity": "Altar Of Caladbolg/Pay Homage",
+          "required": [
+            {
+              "name": "Legion Token",
+              "quantity": 5,
+              "wikiUrl": "https://aqwwiki.wikidot.com/legion-token",
+              "itemId": "legion-token",
+              "source": "https://aqwwiki.wikidot.com/altar-of-caladbolg-s-quest"
+            },
+            {
+              "name": "Soul Shard",
+              "quantity": 1,
+              "temporary": true,
+              "monster": "Skeletal Warrior (Level 25)",
+              "monsterWikiUrl": "https://aqwwiki.wikidot.com/skeletal-warrior",
+              "map": "/join underworld",
+              "itemId": "soul-shard",
+              "source": "https://aqwwiki.wikidot.com/altar-of-caladbolg-s-quest"
+            }
+          ],
+          "fixedRewards": [
+            {
+              "name": "Undead Death Guard",
+              "quantity": 1
+            },
+            {
+              "name": "Dark Wings of the Guardian",
+              "quantity": 1
+            },
+            {
+              "name": "Undead DeathGuard Helm",
+              "quantity": 1
+            }
+          ],
+          "randomRewards": [
+            {
+              "name": "Caladbolg",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/caladbolg"
+            },
+            {
+              "name": "Caladboogly",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/caladboogly"
+            },
+            {
+              "name": "Dual Caladbolgs",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/dual-caladbolgs"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/ai-no-miko-s-quests",
+      "lines": "2848-2872",
+      "text": "The 8 Heads of Orochi after Defeat Jaaku: Perfect Orochi Scales10 -> Dragon Shinobi Token30.",
+      "quests": [
+        {
+          "name": "The 8 Heads of Orochi",
+          "sectionIdentity": "Shadow Fortress/The 8 Heads of Orochi",
+          "required": [
+            {
+              "name": "Perfect Orochi Scales",
+              "quantity": 10,
+              "wikiUrl": "https://aqwwiki.wikidot.com/perfect-orochi-scales"
+            }
+          ],
+          "fixedRewards": [
+            {
+              "name": "Dragon Shinobi Token",
+              "quantity": 30,
+              "wikiUrl": "https://aqwwiki.wikidot.com/dragon-shinobi-token"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/nulgath-the-archfiend",
+      "lines": "302-303",
+      "text": "Temporary Items Dropped: Nulgath the Archfiend Defeated; used in the weekly Nulgath, the Archfiend quest."
+    }
+  ]
+}

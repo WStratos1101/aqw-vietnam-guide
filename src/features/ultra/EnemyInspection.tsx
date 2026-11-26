@@ -10,6 +10,7 @@ import {
 import type { KeyboardEvent } from "react";
 import { useId, useState } from "react";
 import data from "../../content/ultra/inspection.json";
+import isharmla from "../../content/ultra/isharmla-encounter.json";
 import recovery from "../../content/ultra/recovery.json";
 import type {
   EncounterInspection,
@@ -36,6 +37,7 @@ import {
 import "../../styles/ultra/phases.css";
 
 export const inspectionFor = (slug: string) =>
+  slug === "ultra-isharmla" ? (isharmla.inspection as unknown as EncounterInspection) :
   (
     ({ ...data, ...recovery.inspection }) as unknown as Record<
       string,
@@ -516,7 +518,7 @@ export function EnemyInspection({ slug, encounter: supplied }: { slug: string; e
           </section>
         )}
       </div>
-      {phase && <PhaseStrategy phase={phase} />}
+      {phase && slug !== "darkon-the-conductor" && <PhaseStrategy phase={phase} />}
       <BossGlobalTimeline slug={slug} />
     </div>
   );

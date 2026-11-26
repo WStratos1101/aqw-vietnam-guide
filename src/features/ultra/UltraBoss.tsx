@@ -1,6 +1,9 @@
 import {BossOfficialTitle}from'./BossOfficialTitle';
+import { IsharmlaRedesign } from "./IsharmlaRedesign"; // AQWVNC ISHARMLA V5 — Scoped redesign
+import { IsharmlaPhases } from './IsharmlaPhases';
 import {bossDisplayName,bossPresentation,monsterDisplayName} from '../../lib/boss-names';
 import { BossPhaseProvider } from "./BossPhaseInspection";
+import { DarkonTauntSection } from "./DarkonTauntSection"; // AQWVNC-V9
 import { BossRecommendations } from "./BossRecommendations";
 import {
   BossDirectoryCard,
@@ -164,6 +167,7 @@ export function UltraDirectory() {
             "ultra-drago",
             "darkon-the-conductor",
             "gramiel-the-graceful",
+            "ultra-isharmla",
           ],
           seasonal: ["kasuko", "batara-kala", "ultra-iara"],
         };
@@ -171,7 +175,7 @@ export function UltraDirectory() {
           ...filtered.map((b) => ({
             id: b.slug,
             name:
-              bossDisplayName(b.slug,inspectionFor(b.slug)?.monsters.find((m) => m.id === "boss")
+              b.slug === "ultra-isharmla" ? (b.subtitle || "Ishar'mla The Firstborn") : bossDisplayName(b.slug,inspectionFor(b.slug)?.monsters.find((m) => m.id === "boss")
                 ?.canonicalName || b.name),
             href: "/ultra-boss/" + b.slug,
             image: b.images.portrait,
@@ -247,9 +251,15 @@ export function UltraDirectory() {
   );
 }
 export function UltraDetail({ boss }: { boss: UltraBoss }) {
+  return boss.slug === "ultra-isharmla"
+    ? <IsharmlaRedesign boss={boss} />
+    : <StandardUltraDetail boss={boss} />;
+}
+function StandardUltraDetail({ boss }: { boss: UltraBoss }) {
   const presentation=bossPresentation(boss.slug);
   const monsters = inspectionFor(boss.slug)?.monsters || [];
   const heroName =
+    boss.slug === "ultra-isharmla" ? boss.subtitle :
     bossDisplayName(boss.slug,monsters.length === 1 ? monsters[0].canonicalName : boss.name);
   const detail = detailFor(boss.slug);
   const questRequirements = boss.questRequirements || [];
@@ -330,9 +340,12 @@ export function UltraDetail({ boss }: { boss: UltraBoss }) {
           </div>
         )}
         <BossPanel boss={boss} />
+        {boss.slug === "darkon-the-conductor" && <DarkonTauntSection />}
+        {boss.slug === "ultra-isharmla" && <IsharmlaPhases />}
         {boss.slug !== "darkon-the-conductor" && <TauntPanel detail={detail} />}
         {boss.slug !== "darkon-the-conductor" &&
-          boss.slug !== "ultra-speaker" && (
+          boss.slug !== "ultra-speaker" &&
+          boss.slug !== "ultra-isharmla" && (
             <Teams boss={boss} guide={content} />
           )}
         <Equipment key={boss.slug} boss={boss} guide={content} />

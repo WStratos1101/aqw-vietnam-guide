@@ -91,3 +91,24 @@ The repo's `scripts/build-farm-v2.mjs` is the data generator, not a coverage-v1 
 - [Report](BATCH-007.md), [405-row evidence](BATCH-007-evidence.csv), [unresolved field matrix](BATCH-007-unresolved.csv), audit mới `audits/batch-007-after/coverage-all.json`.
 - Downloads tracker không được sandbox cho ghi outcomes/checkpoints; log gốc + byte-identical repo tracker giữ kết quả. Checkpoint `checkpoints/BATCH-007.json`, PARTIAL / QA FAIL.
 - Batch tiếp theo: **008**, chưa chạy. Phiên này dừng sau Batch 007.
+
+## BATCH 008 — PARTIAL (2026-11-25)
+
+- Chỉ 20 IDs của [BATCH-008.md](BATCH-008.md); [ledger 305 composite keys](BATCH-008-evidence.csv), [unresolved matrix](BATCH-008-unresolved.csv), [23 keys mới](BATCH-008-new-checks.csv).
+- 17 missing → complete, 3 missing → in_progress, 5 Level in_progress → complete. 5 placeholder quest keys UNOBSERVED không tính resolved; 4 unsupported Boost N/A được mở lại. Có 17 kết luận N/A chỉ cho direct merge quest/shop purchase recipe; không xóa yêu cầu của material/unlock quests.
+- 20/20 ID PARTIAL. Champion Ender exact live item redirect BLOCKED; Djinn Essence redirect và ULTRA Sepulchure timeout giữ giới hạn theo từng field. Còn full material leaf/yield/access/availability, Class rarity và no-boost evidence cho Zular/Bright Knight/Caladbolg/Blaze Binder.
+- 20 ảnh local đã mở, hash và exact-page image link khớp; không thay/tải/tạo artwork. 99 direct quest panels khớp, không phải full-chain certifications. Graph lookup gaps có path và next action trong artifacts/qa/batch-008/material-graph-review.json.
+- Targeted data/DOM/source/material 27/27 PASS; sau full build 38/38 PASS gồm 11 build tests. Typecheck/build PASS. Browser BLOCKED listen EPERM, 0 cases/screenshots; checkpoint QA FAIL. Giữ nguyên hash các thay đổi có trước.
+- Batch root thực ngoài writable sandbox: compare/checkpoint gốc bị từ chối ghi outcomes. Log gốc giữ lại; tracker byte-identical mirror trong repo và checkpoint repo được lưu cùng evidence. Không gắn whole-batch source/assets verified.
+- Batch kế tiếp 009, NOT RUN. Không commit/push/deploy. Không tuyên bố toàn project DONE.
+
+## BATCH 009 — PARTIAL (2026-11-25)
+
+- Đúng 20 IDs / 322 composite keys: [report](BATCH-009.md), [evidence ledger](BATCH-009-evidence.csv), [unresolved matrix](BATCH-009-unresolved.csv), [14 new keys](BATCH-009-new-checks.csv).
+- 12 missing → complete (boost), 10 missing → in_progress (direct materials), 2 Level in_progress → complete. 8 unsupported Boost N/A mở lại; 5 placeholder keys UNOBSERVED không count resolved. Sau: 44 complete / 260 in_progress / 13 missing / 5 UNOBSERVED. Có 9 baseline method N/A và một source N/A của Darkside Gear, không thay scanner status.
+- Cả 20 ID PARTIAL: còn material leaf/yield/access/availability và no-boost evidence. Corpse direct-open redirect nhưng exact Wiki search text/cache khớp; Saeculum Gem yield conflict chưa tính guaranteed runs. Dual FiendLord's Claymores giữ Rare/historical access; owned Bloodletter khác consumed reagents.
+- 20 ảnh local đã mở, hashes/original links đúng exact item. 130 direct quest panels khớp; 378 graph cache/identity gaps có path và next action, không phải số item thiếu/live URL failures.
+- 30/30 Farm targeted PASS; typecheck, lint và final build PASS. Post-build 40/41: Boss SSR preview assertion tại /ultra-boss/ultra-isharmla FAIL sau thay đổi V5 đồng thời ngoài batch. Browser BLOCKED listen EPERM, 0 cases/screenshots; checkpoint QA FAIL. Không sửa Ultra/test guard để làm PASS.
+- Đã khắc phục parser heap retention bằng bounded loader và clone weekly receipts trước sửa target; final regression xác nhận toàn bộ 703 outside-target Farm records và old shared quests giữ nguyên. UltraBoss.tsx có external V5 edit được giữ nguyên, ghi exception trong preservation-check.json.
+- Scanner cuối: audits/batch-009-after-final/coverage-all.json, cùng bytes/schema gốc. Compare/checkpoint gốc bị sandbox chặn ghi ngoài repo; log gốc giữ lại, tracker byte-identical mirror và checkpoint repo lưu bằng chứng thực tế.
+- Batch tiếp theo 010, NOT RUN. Dừng sau 009; không commit/push/deploy, không tuyên bố toàn project DONE.
