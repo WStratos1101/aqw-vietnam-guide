@@ -1,3 +1,4 @@
+import aegirPortrait from '../../content/classes/aegir-portrait.json';
 import { Package } from 'lucide-react';
 import type { EquipmentRoute, QuestStep } from '../../types/ultra';
 
@@ -23,6 +24,7 @@ const definitions: readonly Definition[] = [
     materials: [material('seaborn-insignia', 'Seaborn Insignia', 5), material('nameless-sword-bag', 'Nameless Sword Bag', 1)],
   },
   {
+    artwork: aegirPortrait,
     routeId: 'ish-v7-armor', name: "Unnamed Aegir's Hunter", category: 'Armors',
     level: 80, boost: { value: 50, targetType: 'Chaos, Dragon, Elemental, Human, and Undead monsters' }, stable: false,
     materials: [material('endless-dream', 'Endless Dream', 1), material('hopeless-life', 'Hopeless Life', 1),
@@ -60,7 +62,7 @@ export const ISHARMLA_EQUIPMENT_ROUTES: EquipmentRoute[] = definitions.map(d => 
 export function IsharmlaMaterialRequirements({ bossSlug, name }: { bossSlug?: string; name: string }) {
   const materials = isharmlaMaterialsFor(bossSlug, name);
   if (!materials) return null;
-  return <details className="material-requirements" open>
+  return <details className="material-requirements">
     <summary>Nguyên liệu cần thiết<span aria-hidden="true">⌄</span></summary>
     <ul className="equipment-materials">{materials.map(m => <li key={m.itemId}>
       <Package size={15} aria-hidden="true" /><span>{m.name}</span><strong>×{m.quantity.toLocaleString('vi-VN')}</strong>

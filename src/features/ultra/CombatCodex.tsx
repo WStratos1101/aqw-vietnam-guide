@@ -1,6 +1,6 @@
 import { ChevronDown, ShieldAlert, Swords } from "lucide-react";
 import data from "../../content/ultra/combat.json";
-import isharmla from "../../content/ultra/isharmla-encounter.json";
+import isharmla from "../../content/ultra/isharmla-presentation";
 import type { BossCombatCodex } from "../../types/ultra";
 
 export const combatFor = (slug: string) =>

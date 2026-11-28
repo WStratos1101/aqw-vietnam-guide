@@ -1,4 +1,14 @@
-import identities from '../content/classes/abbreviations-runtime.json';
+import aegir from "../content/classes/aegir-concept.json";
+import generatedIdentities from '../content/classes/abbreviations-runtime.json';
+const identities = [...generatedIdentities, {
+ classId: aegir.id,
+ officialName: aegir.name,
+ primary: true,
+ primaryAbbreviation: aegir.abbreviation,
+ alternativeAbbreviations: [],
+ nicknames: [],
+ familyId: aegir.id,
+}];
 const key=(name:string)=>name.toLowerCase().replace(/[^a-z0-9]/g,'');
 export function classIdentity(classId:string, variantName?:string){
  const rows=identities.filter(r=>r.classId===classId);

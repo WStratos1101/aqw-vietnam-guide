@@ -2,6 +2,7 @@ import { TargetEffects } from "./TargetEffects";
 import { useId, useState, type KeyboardEvent } from "react";
 import type { ClassSkill } from "../../types/classes";
 import { SkillIcon } from "./SkillIcon";
+import aegirHumanity from "../../content/classes/aegir-humanity.json";
 export const skillGroup = (s: ClassSkill) => (s.passive ? "passive" : "active");
 export function ClassSkills({
   skills,
@@ -19,6 +20,7 @@ export function ClassSkills({
   const effectiveGroup = requested ? skillGroup(requested) : group;
   const entries = skills.filter((s) => skillGroup(s) === effectiveGroup);
   const selected = requested || entries[0];
+  const usesHumanity = selected?.classId === aegirHumanity.classId;
   const select = (s: ClassSkill) => {
     setLocalId(s.id);
     onSelect?.(s.id);
@@ -67,6 +69,13 @@ export function ClassSkills({
           Bộ skill
         </h2>
       </div>
+      {usesHumanity && (
+        <p className="class-humanity-description">
+          {aegirHumanity.resource.description[0]}
+          <br />
+          {aegirHumanity.resource.description[1]}
+        </p>
+      )}
       {!selected ? (
         <p className="class-empty">Kỹ năng: Chưa xác minh.</p>
       ) : (
@@ -180,9 +189,11 @@ export function ClassSkills({
             ) : (
               <dl className="ability-stats active-stats">
                 <div>
-                  <dt>Mana</dt>
+                  <dt>{usesHumanity ? "Humanity Cost" : "Mana"}</dt>
                   <dd>
-                    {selected.manaCostDisplay ??
+                    {usesHumanity
+                      ? selected.humanityCost + " Humanity"
+                      : selected.manaCostDisplay ??
                       (selected.manaCost == null
                         ? "—"
                         : selected.manaCost + " Mana")}
@@ -208,7 +219,7 @@ export function ClassSkills({
                 </div>
                 <div>
                   <dt>Range</dt>
-                  <dd>{selected.rangeCategory ?? "—"}</dd>
+                  <dd>{selected.rangeDisplay ?? selected.rangeCategory ?? "—"}</dd>
                 </div>
                 <div>
                   <dt>Target</dt>
@@ -219,6 +230,7 @@ export function ClassSkills({
             <h4 className="effects-heading">HIỆU ỨNG</h4>
             <TargetEffects skill={selected} />
             {!selected.passive &&
+              !usesHumanity &&
               (selected.damageDisplay || selected.healingDisplay) && (
                 <dl className="ability-stats">
                   <div>

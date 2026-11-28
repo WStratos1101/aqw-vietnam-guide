@@ -8,6 +8,8 @@ import { isharmlaDamageFormat } from "./isharmla-skill-boundary";
 import balance from "../../content/ultra/isharmla-v10-balance.json";
 
 export type IsharmlaPhase = 0 | 1 | 2;
+export const ISHARMLA_DAMAGE_TYPES = ["Physical Damage", "Magical Damage", "True Damage"] as const;
+
 type SkillSpec = {
   name: string | null;
   type: string;
@@ -48,7 +50,9 @@ export function rebalanceIsharmlaSkill(original: EncounterSkill, phase: Isharmla
     cooldown: spec.cooldown,
     damage: spec.phaseDamage[phase],
     damageFormat: spec.damageFormat,
-    damageType: spec.damageType,
+    damageType: spec.damageType.endsWith(" Damage") && /\d/.test(spec.phaseDamage[phase])
+      ? ISHARMLA_DAMAGE_TYPES[phase]
+      : spec.damageType,
     targets: spec.targets,
     playerEffects: spec.playerEffects.map(renameIsharmlaAuras),
     bossEffects: spec.bossEffects.map(renameIsharmlaAuras),

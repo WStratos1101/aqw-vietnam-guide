@@ -1,5 +1,6 @@
 import classRoleOptions from "../../data/class-roles.json";
-import {classIdentity,classIdentityAliases} from "../../lib/class-identity";
+import { classIdentityAliases } from "../../lib/class-identity";
+import { classCardPresentation, compareClassCards } from "../../lib/class-card-name";
 import {
   calendarFamily,
   primaryCalendarClass,
@@ -17,9 +18,7 @@ import { ClassAsset } from "./ClassAsset";
 import { readClassDirectoryState, persistClassDirectoryState, rememberClassDirectoryLocation, restoreClassDirectoryScroll } from "./class-directory-history-v4"; // AQWVN-FONT-CLASS-HISTORY-V4
 
 export function ClassCard({ profile }: { profile: AqwClass }) {
-  const family = calendarFamily(profile.id);
-  const identity=classIdentity(profile.id,family?.variants[0].name);
-  const name = identity?.officialName ?? family?.variants[0].name ?? profile.name;
+  const { family, identity, name } = classCardPresentation(profile);
   return (
     <a
       href={`/class/${profile.slug}`}
@@ -96,9 +95,10 @@ export function ClassDirectory() {
       acquisition,
     },
   );
-  const pages = Math.max(1, Math.ceil(filtered.length / 24));
+  const ordered = category === "Calendar" ? filtered : filtered.sort(compareClassCards);
+  const pages = Math.max(1, Math.ceil(ordered.length / 24));
   const current = Math.min(page, pages);
-  const list = filtered.slice((current - 1) * 24, current * 24);
+  const list = ordered.slice((current - 1) * 24, current * 24);
   useEffect(() => {
     persistClassDirectoryState({ category, query, role, acquisition, page: current });
   }, [category, query, role, acquisition, current]);

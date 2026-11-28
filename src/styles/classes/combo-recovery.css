@@ -66,3 +66,10 @@
 .class-codex .skill-sequence-flow .ability-icon img {
   object-fit: contain;
 }
+
+@media (max-width: 480px) {
+  #combo[data-class-id="aegirs-unnamed-hunter"] .skill-sequence-flow li:not(:first-child) .combo-skill-tooltip {
+    left: auto;
+    right: 0;
+  }
+}

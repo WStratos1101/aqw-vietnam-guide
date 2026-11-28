@@ -281,3 +281,25 @@
   font-size: 11px;
   color: var(--u-muted);
 }
+
+/* AQWVNC V10.9.5 — precise ultra text alignment */
+.ultra-detail .ultra-hero-meta dd,
+.ultra-detail .ultra-hero-meta dd p,
+.ultra-detail .ultra-description,
+.ultra-directory .ultra-boss-card .ultra-card-access {
+  text-align: left !important;
+  text-align-last: left !important;
+  text-justify: none !important;
+  word-spacing: normal !important;
+  letter-spacing: normal !important;
+  white-space: normal !important;
+  overflow-wrap: break-word;
+}
+.ultra-detail .ultra-hero-meta dd { min-width: 0; }
+
+.darkon-hp { margin-block: 12px; }
+.darkon-hp-track { position: relative; height: 10px; margin-block: 8px; background: var(--u-raised, var(--u-panel)); }
+.darkon-hp-track > span { display: block; height: 100%; background: var(--boss-accent); }
+.darkon-hp-track > i { position: absolute; inset-block: -4px; width: 3px; translate: -50% 0; background: var(--u-text); }
+.darkon-hp-scale { display: flex; justify-content: space-between; font-size: .8rem; }
+.darkon-hp-rush .darkon-hp-track > span { box-shadow: 0 0 12px var(--boss-accent); }

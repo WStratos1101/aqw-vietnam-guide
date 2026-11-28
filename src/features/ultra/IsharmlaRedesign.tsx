@@ -2,7 +2,7 @@ import { IsharmlaV10Battle } from "./IsharmlaV10Battle";
 import { useState, type CSSProperties, type KeyboardEvent } from "react";
 import { ArrowLeft, ChevronDown, Shield, Swords, HeartPulse, Crosshair, MapPin, Clock3 } from "lucide-react";
 import type { UltraBoss, BossDetailData } from "../../types/ultra";
-import dossier from "../../content/ultra/isharmla-encounter.json";
+import dossier from "../../content/ultra/isharmla-presentation";
 import { BossPhaseProvider } from "./BossPhaseInspection";
 import { BossOfficialTitle } from "./BossOfficialTitle";
 import { BossPanel } from "./BossPanel";
@@ -22,7 +22,7 @@ import "./isharmla-redesign.css";
  */
 const v4 = dossier;
 const fmt = (n: number) => new Intl.NumberFormat("vi-VN").format(n);
-const firstbornName = "Ishar'mla The Firstborn";
+const firstbornName = "Ishar'mla the Firstborn";
 
 function IsharmlaTactics() {
   const [phaseIdx, setPhaseIdx] = useState(0);
@@ -178,10 +178,10 @@ function IsharmlaTeams() {
 
 export function IsharmlaRedesign({ boss }: { boss: UltraBoss }) {
   const detail = detailFor(boss.slug);
-  const heroText = "Từ vực biển nơi ánh sáng lịm tắt, một khúc ca cổ xưa đã thức tỉnh. Ishar'mla The Firstborn, thủy quái đầu đàn của biển sâu, trỗi dậy như điềm báo của cơn triều đen và cơn đói vô tận. Trước sự hiện diện ấy, lời cầu nguyện hóa thành lời nguyền, còn vết thương của quái vật lại được nuôi lớn bởi nỗi tuyệt vọng của kẻ đối đầu. Muốn chặt đứt khúc ca của vực thẳm, bốn anh hùng phải giữ vững ý chí, chia nhau trấn giữ chiến tuyến và phá tan trái tim hắc thủy trước khi đại hồng triều cuốn cả chiến trường vào màn đêm muối mặn.";
+  const heroText = "Từ vực biển nơi ánh sáng lịm tắt, một khúc ca cổ xưa đã thức tỉnh. Ishar'mla the Firstborn, thủy quái đầu đàn của biển sâu, trỗi dậy như điềm báo của cơn triều đen và cơn đói vô tận. Trước sự hiện diện ấy, lời cầu nguyện hóa thành lời nguyền, còn vết thương của quái vật lại được nuôi lớn bởi nỗi tuyệt vọng của kẻ đối đầu. Muốn chặt đứt khúc ca của vực thẳm, bốn anh hùng phải giữ vững ý chí, chia nhau trấn giữ chiến tuyến và phá tan trái tim hắc thủy trước khi đại hồng triều cuốn cả chiến trường vào màn đêm muối mặn.";
   return <BossPhaseProvider key={boss.slug}>
     <main id="main" className="ultra-codex ultra-detail isharmla-v6 isharmla-v7"
-      style={{ "--boss-accent-dark": "#49cad1", "--boss-accent-light": "#19858b" } as CSSProperties}>
+      style={{ "--boss-accent-dark": "#93b4ee", "--boss-accent-light": "#183664" } as CSSProperties}>
       <div className="ultra-back-row">
         <button type="button" className="ultra-back" onClick={() => {
           history.pushState(null, "", "/ultra-boss");
@@ -192,7 +192,7 @@ export function IsharmlaRedesign({ boss }: { boss: UltraBoss }) {
       </div>
 
       <section className="ultra-hero" aria-labelledby="boss-name">
-        <BossOfficialTitle name={firstbornName} eyebrow="ADVENTURE QUEST WORLD / WEEKLY BOSS CODEX" />
+        <BossOfficialTitle preserveCase name={firstbornName} eyebrow="ADVENTURE QUEST WORLD / WEEKLY BOSS CODEX" />
         <div className="ultra-hero-copy">
           <p className="ultra-subtitle">Ultra Ishar'mla</p>
           <p className="ultra-description">{heroText}</p>
@@ -207,7 +207,7 @@ export function IsharmlaRedesign({ boss }: { boss: UltraBoss }) {
         </div>
         <div className="ultra-hero-art">
           <div className="ultra-portrait-frame"><Asset id={boss.images.portrait} eager label={firstbornName} /></div>
-          <span className="ultra-art-caption">Ishar'mla The Firstborn</span>
+          <span className="ultra-art-caption">Ishar'mla the Firstborn</span>
         </div>
       </section>
 

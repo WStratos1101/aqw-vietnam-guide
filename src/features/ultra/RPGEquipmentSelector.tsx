@@ -1,3 +1,4 @@
+import { EquipmentTitle } from './EquipmentTitle';
 import {isharmlaEquipmentFor} from './isharmla-equipment';
 import challengeEquipment from '../../content/challenges/equipment.json';
 import {useEffect,useRef,useState,type ReactNode} from 'react';
@@ -14,6 +15,20 @@ function EquipmentArtwork({route,thumbnail=false,bossSlug}:{route:EquipmentRoute
  const category=equipmentCategory(route.category),Icon=category==='weapon'?Swords:category==='armor'?Shirt:category==='helm'||category==='cape'?Shield:Package;
  return asset&&!failed?<img src={asset.imagePath!} alt={thumbnail?'':route.itemName} width={asset.width||320} height={asset.height||320} loading={thumbnail?'lazy':'eager'} decoding="async" onError={()=>setFailed(true)}/>:<span className="equipment-type-fallback" role={thumbnail?undefined:'img'} aria-label={thumbnail?undefined:route.itemName}><Icon size={thumbnail?28:80} aria-hidden="true"/></span>;
 }
+// AQWVNC ISHARMLA V10.8 — Vietnamese display names only.
+// Canonical itemName is intentionally preserved for recipes, IDs and saved progress.
+function isharmlaV108DisplayName(name: string, bossSlug?: string): string {
+  if (!bossSlug || !/ishar/i.test(bossSlug)) return name;
+  switch (name) {
+    case "Unnamed Aegir's Hunter Greatsword":
+      return "Greatsword of Aegir's Unnamed Hunter";
+    case "Unnamed Aegir's Hunter":
+      return "Aegir's Unnamed Hunter";
+    default:
+      return name;
+  }
+}
+
 export function RPGEquipmentSelector({routes,renderDetails,bossSlug}:{routes:EquipmentRoute[];renderDetails:(route:EquipmentRoute)=>ReactNode;bossSlug?:string}){
  const [filter,setFilter]=useState('all'),[selectedId,setSelectedId]=useState<string|undefined>(routes[0]?.id);
  const strip=useRef<HTMLDivElement>(null);
@@ -29,13 +44,15 @@ export function RPGEquipmentSelector({routes,renderDetails,bossSlug}:{routes:Equ
  },[filter,choices.length]);
  const move=(direction:number)=>{const el=strip.current;if(el)el.scrollBy({left:direction*el.clientWidth*.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
  const item=selected&&equipmentFor(selected.itemName, bossSlug);
+
+ const selectedTitle=selected && isharmlaV108DisplayName(selected.itemName,bossSlug);
  return <div className="rpg-equipment-selector">
   <div className="challenge-filters equipment-type-filters" role="group" aria-label="Loại trang bị">{equipmentFilters.map(f=><button key={f.id} aria-pressed={filter===f.id} onClick={()=>setFilter(f.id)}>{f.label}</button>)}</div>
   {selected?<>
    <div className="equipment-strip-navigation">
     <button className="equipment-strip-arrow" aria-label="Trang bị trước" disabled={edges.start} onClick={()=>move(-1)}><ChevronLeft size={18}/></button>
     <div className="equipment-selection-strip ultra-equipment-gallery" ref={strip} role="group" aria-label="Chọn trang bị" key={filter}>
-     {choices.map(route=><button className={`equipment-thumbnail ultra-equipment-choice ${selected.id===route.id?'selected':''}`} key={route.id} title={route.itemName} aria-label={route.itemName} aria-pressed={selected.id===route.id} onClick={()=>setSelectedId(route.id)}><EquipmentArtwork key={route.image} route={route} bossSlug={bossSlug} thumbnail/></button>)}
+     {choices.map(route=><button className={`equipment-thumbnail ultra-equipment-choice ${selected.id===route.id?'selected':''}`} key={route.id} title={isharmlaV108DisplayName(route.itemName,bossSlug)} aria-label={isharmlaV108DisplayName(route.itemName,bossSlug)} aria-pressed={selected.id===route.id} onClick={()=>setSelectedId(route.id)}><EquipmentArtwork key={route.image} route={route} bossSlug={bossSlug} thumbnail/></button>)}
     </div>
     <button className="equipment-strip-arrow" aria-label="Trang bị tiếp theo" disabled={edges.end} onClick={()=>move(1)}><ChevronRight size={18}/></button>
    </div>
@@ -44,7 +61,7 @@ export function RPGEquipmentSelector({routes,renderDetails,bossSlug}:{routes:Equ
     <div className="equipment-large-art"><EquipmentArtwork key={selected.image} route={selected} bossSlug={bossSlug}/></div>
     <div className="equipment-selected-content">
      <p className="equipment-selected-type">{equipmentCategoryLabel(item?.equipmentType||selected.category)}{selected.group==='empowered'?' · EMPOWERED':''}</p>
-     <h3>{selected.itemName}</h3>
+     <h3 className="equipment-selected-title" title={selectedTitle}><EquipmentTitle name={selectedTitle ?? selected.itemName}/></h3>
      <EquipmentStatStrip name={selected.itemName} bossSlug={bossSlug}/>
      <MaterialRequirements name={selected.itemName} bossSlug={bossSlug}/>
      {renderDetails(selected)}

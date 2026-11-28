@@ -35,7 +35,11 @@ export interface SkillAsset {
   verificationStatus: "verified";
   usageStatus: "approved_noncommercial";
 }
+export type ConceptSkillIcon = "slash" | "equation" | "covenant" | "migration" | "extinction";
 export interface ClassSkill {
+  rangeDisplay?: "Short";
+  conceptImage?: string;
+  conceptIcon?: ConceptSkillIcon;
   rangeCategory?:"Close"|"Medium"|"Long"|"Infinite"|null;
   targetCount?:number|null;
   rankRequired?:number|null;
@@ -45,6 +49,7 @@ export interface ClassSkill {
   effectsVerificationStatus?:string;
   noAdditionalEffects?:boolean;
   damageDisplay?:string;
+  humanityCost?: number;
   healingDisplay?:string;
   classId?: string;
   supplemental?: boolean;
@@ -95,6 +100,7 @@ export interface ObtainStep {
   details?: RichBlock[];
 }
 export interface ClassCombo {
+  flow?: { id: string; label: string; sequences: number[][]; sourceText: string; kind: string; itemId?: string; showInstruction?: boolean }[];
   verificationStatus?: string;
   verificationNote?: string;
   id: string;
@@ -106,6 +112,7 @@ export interface ClassCombo {
   source: string;
 }
 export interface AqwClass {
+  concept?: { levelRequirement: number; lore?: string[] };
   id: string;
   slug: string;
   aliases: string[];

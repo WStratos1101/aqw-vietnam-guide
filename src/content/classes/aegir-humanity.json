@@ -1,0 +1,38 @@
+{
+  "classId": "aegirs-unnamed-hunter",
+  "resource": {
+    "name": "Humanity",
+    "minimum": 0,
+    "maximum": 25,
+    "initial": 25,
+    "automaticCombatRecovery": false,
+    "naturalRecovery": "Rest",
+    "skillCosts": { "1": 1, "2": 1, "3": 1, "4": 1, "5": 2 },
+    "passiveCost": 0,
+    "finisherRecovery": { "partial": 10, "fullAtStacks": 20 },
+    "description": [
+      "Class sử dụng Humanity thay cho Mana (tối đa 25). Skill 1–4 tiêu hao 1 Humanity, Skill 5 tiêu hao 2 Humanity.",
+      "Humanity được hồi phục thông qua Rest, Skill 5 và Tidal Elegy."
+    ]
+  },
+  "items": {
+    "heading": "Aegir's Unnamed Hunter",
+    "description": "Item tiêu hao dành riêng cho AUH, cho phép hồi phục Humanity trong tình huống khẩn cấp.",
+    "items": [
+      {
+        "id": "wish-of-hunter",
+        "name": "Tidal Elegy",
+        "type": "Class Consumption Item",
+        "classId": "aegirs-unnamed-hunter",
+        "summary": "Chỉ có thể sử dụng khi Humanity dưới 5. Hồi 10 Humanity và áp thêm 2 stack Corrupted Hunter lên mục tiêu. Thời gian hồi: 30 giây.",
+        "group": "consumable",
+        "image": null,
+        "cooldownSeconds": 30,
+        "humanityCost": 0,
+        "humanityBelow": 5,
+        "humanityRecovery": 10,
+        "corruptedHunterStacks": 2
+      }
+    ]
+  }
+}

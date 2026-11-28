@@ -415,7 +415,7 @@ export function ClassAcquisitionPanel({
       ) : (
         <div className="acquisition-pending">
           <ScrollText size={22} />
-          <p>Cách lấy Class: Chưa xác minh.</p>
+          <p>{profile.concept ? profile.acquisitionSummary : "Cách lấy Class: Chưa xác minh."}</p>
         </div>
       )}
       <ClassQuestWorkflow key={profile.id} classId={profile.id} />

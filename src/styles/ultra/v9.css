@@ -16,3 +16,12 @@
 @media(max-width:600px){.ultra-quest-table .ultra-quest{display:grid;grid-template-columns:24px minmax(0,1fr)}.ultra-quest-table .ultra-quest>[data-label=Trạng\ thái]{grid-column:2}.ultra-quest-table .ultra-quest>[role=cell]:before{display:none}.ultra-quest-head{display:none!important}}
 @media(prefers-reduced-motion:reduce){.ultra-quest-detail{animation:none}}
 .material-tree ul{list-style:none;margin:0;padding:0}.material-tree-group.allOf>ul{display:grid;gap:.55rem}.material-tree-item label{display:flex;align-items:center;gap:.55rem;min-width:0;padding:.45rem 0}.material-tree-item label span{flex:1;overflow-wrap:anywhere}.material-tree-item strong{white-space:nowrap}.material-tree fieldset{min-width:0;border:1px solid var(--border,#686865);margin:.65rem 0;padding:.65rem}.material-tree legend,.material-progress{font-size:.85rem}.material-option{display:flex;gap:.55rem;align-items:flex-start;padding:.5rem 0}.material-tree fieldset ul{padding-left:1.4rem}.material-tree input{accent-color:var(--gold,var(--chaos-accent, #c8a96b));flex-shrink:0}.material-tree-item:has(input:checked){opacity:.75}.material-tree input:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.ultra-boss-card .ultra-card-copy > .ultra-card-reward,
+.rpg-equipment-preview .equipment-selected-content > .equipment-selected-title {
+  text-align: start;
+  text-align-last: auto;
+  word-spacing: normal;
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}

@@ -58,7 +58,7 @@ export function render(path: string) {
           (path === "/ultra-boss"
             ? "Ultra Boss Codex"
             : path.startsWith("/ultra-boss/")
-              ? boss?.name||findChallenge(path.split('/')[2])?.name
+              ? (boss?.slug === "ultra-isharmla" ? boss.subtitle : boss?.name) || findChallenge(path.split('/')[2])?.name
               : undefined) ||
           entry?.title ||
           categories[category] ||

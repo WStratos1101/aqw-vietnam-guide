@@ -1,3 +1,4 @@
+import { isharmlaLabel } from "../src/lib/isharmla-label.mjs";
 import { isComingSoon } from "../src/lib/site-feature-access.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -14,7 +15,7 @@ const htmlFor = (route) =>
 test('client route registry contains the Isharmla summary as well as the encounter payload',()=>{
  const entry=htmlFor('/').match(/<script[^>]+src="([^"]+\.js)"/)[1];
  const bundle=fs.readFileSync('dist'+entry,'utf8').replaceAll('\\"','"');
- const summary=JSON.stringify(overlayBosses.map(({id,slug,name,description})=>({id,slug,name,description}))[0]);
+ const summary=JSON.stringify(overlayBosses.map(({id,slug,subtitle,description})=>({id,slug,name:isharmlaLabel(subtitle),description:isharmlaLabel(description)}))[0]);
  const minifiedObject=summary.replace(/"(id|slug|name|description)":/g,'$1:');
  assert.ok(bundle.includes(summary)||bundle.includes(minifiedObject),'Missing lightweight client routing summary; an encounter payload alone cannot resolve the route');
 });
@@ -37,7 +38,7 @@ test("all published routes ship readable HTML, one h1 and metadata", () => {
   assert.equal(
     routes.length,
     JSON.parse(fs.readFileSync("src/content/imported/catalog.json", "utf8"))
-      .length + 41 + overlayBosses.length + JSON.parse(fs.readFileSync('src/content/ultra/recovery.json')).bosses.length + JSON.parse(fs.readFileSync('src/content/classes/calendar-extension.json')).profiles.length + JSON.parse(fs.readFileSync('src/content/challenges/catalog.json')).length + 2 + JSON.parse(fs.readFileSync('src/content/farm/index.json')).length + loreRegionSlugs.length,
+      .length + 41 + 1 /* Aegir concept route */ + overlayBosses.length + JSON.parse(fs.readFileSync('src/content/ultra/recovery.json')).bosses.length + JSON.parse(fs.readFileSync('src/content/classes/calendar-extension.json')).profiles.length + JSON.parse(fs.readFileSync('src/content/challenges/catalog.json')).length + 2 + JSON.parse(fs.readFileSync('src/content/farm/index.json')).length + loreRegionSlugs.length,
   );
   assert.equal(new Set(routes).size, routes.length);
   for (const route of routes) {
@@ -209,4 +210,13 @@ test("Lore atlas hotspot, mobile links and regional prerender", () => {
     assert.ok(page.includes('href="/#ban-do-lore"'), route);
     assert.doesNotMatch(page, /Lạc khỏi bản đồ/);
   }
+});
+
+
+test("Ishar’mla casing is updated in prerendered labels and source slug stays stable", () => {
+ const html = htmlFor("/ultra-boss/ultra-isharmla");
+ assert.match(html, /<title>Ishar(?:&#x27;|&#39;|')mla the Firstborn \| AQW Vietnam Guide<\/title>/);
+ assert.doesNotMatch(html, /Ishar(?:&#x27;|['’])mla,? The Firstborn/);
+ assert.equal(routes.filter(route => route === "/ultra-boss/ultra-isharmla").length, 1);
+ assert.equal(isharmlaLabel("Ishar’mla The Firstborn"), "Ishar’mla the Firstborn");
 });

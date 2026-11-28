@@ -1,4 +1,4 @@
-import overlay from './isharmla-encounter.json';
+import overlay from './isharmla-presentation';
 import type { UltraBoss } from '../../types/ultra';
 
 function literal<T extends string>(value: string, allowed: readonly T[]): T {

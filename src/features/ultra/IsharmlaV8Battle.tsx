@@ -7,7 +7,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ChevronDown, Crosshair, Heart, Info, MapPin, Shield, Swords } from "lucide-react";
 import type { BossDetailData, EncounterInspection, EncounterPassive, EncounterSkill, UltraBoss } from "../../types/ultra";
-import v4 from "../../content/ultra/isharmla-encounter.json";
+import v4 from "../../content/ultra/isharmla-presentation";
 import { EnemyInspection } from "./EnemyInspection";
 import "./isharmla-v8.css";
 
@@ -79,7 +79,7 @@ function PhaseChoice({ phase, select }: { phase: Phase; select: (p: Phase) => vo
 function Encounter({ phase, setPhase, boss }: { phase: Phase; setPhase: (p: Phase) => void; boss: UltraBoss }) {
   const encounter = useMemo(() => inspectionForIsharmlaPhase(phase), [phase]);
   return <section className="ultra-inspect ultra-reveal ish8-inspection" data-ui="ultra-codex" aria-labelledby="ish8-inspect-title">
-    <div className="ultra-panel-heading"><div><p className="ultra-eyebrow">ENEMY INSPECTION · ISHAR'MLA THE FIRSTBORN</p><h2 id="ish8-inspect-title">Thông tin chiến đấu</h2></div></div>
+    <div className="ultra-panel-heading"><div><p className="ultra-eyebrow">ENEMY INSPECTION · <span style={{ textTransform: "none" }}>Ishar'mla the Firstborn</span></p><h2 id="ish8-inspect-title">Thông tin chiến đấu</h2></div></div>
     <div className="ish8-inspect-body">
       <PhaseChoice phase={phase} select={setPhase}/>
       <div className="ish8-phase-synopsis"><div><span>PHASE {phase + 1}</span><strong>{PHASE_NAMES[phase]}</strong></div><p>{PHASE_LEADS[phase]}</p></div>

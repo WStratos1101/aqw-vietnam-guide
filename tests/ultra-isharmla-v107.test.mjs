@@ -23,7 +23,7 @@ const render=()=>act(async()=>root.render(createElement(api.UltraDetail,{boss:ap
 const click=async el=>{assert.ok(el);await act(async()=>el.dispatchEvent(new window.MouseEvent('click',{bubbles:true})));};
 const equipment=()=>host.querySelector('.ish-v7-equipment');
 const checkboxes=()=>[...equipment().querySelectorAll('input[type=checkbox]')];
-const select=async i=>click([...equipment().querySelectorAll('.equipment-thumbnail')].find(b=>b.getAttribute('aria-label')===routes[i].itemName));
+const select=async i=>click([...equipment().querySelectorAll('.equipment-thumbnail')].find(b=>b.getAttribute('aria-label')===["Greatsword of Aegir's Unnamed Hunter", "Aegir's Unnamed Hunter"][i]));
 const progress=(done,total)=>assert.match(equipment().querySelector('.ultra-route-heading').textContent,new RegExp(`Tiến độ: ${done} / ${total} mốc`));
 
 test('one typed recipe generates exactly two/four independent sourced milestones with stable unique IDs',()=>{
@@ -126,6 +126,12 @@ test('production prerender uses the real two-step equipment tracker after full b
 test('Equation, Migration, Extinction and every phase balance output match the original implementation',async()=>{
  const encounter=JSON.parse(await fs.readFile('src/content/ultra/isharmla-encounter.json','utf8'));
  for(const [key,value] of Object.entries(baseline.constants))assert.deepEqual(api[key],value,key);
- for(const phase of [0,1,2])assert.deepEqual(encounter.inspection.activeSkills.map(skill=>api.rebalanceIsharmlaSkill(skill,phase)),baseline.skills[phase]);
+ for (const [phase, damageType] of ['Physical Damage', 'Magical Damage', 'True Damage'].entries()) {
+  const expected = baseline.skills[phase].map(skill => ({
+   ...skill,
+   damageType: skill.damageType.endsWith(' Damage') && /\d/.test(skill.damage) ? damageType : skill.damageType,
+  }));
+  assert.deepEqual(encounter.inspection.activeSkills.map(skill => api.rebalanceIsharmlaSkill(skill, phase)), expected);
+ }
  assert.deepEqual(encounter.inspection.passiveSkills.map(passive=>api.rebalanceIsharmlaPassive(passive)),baseline.passives);
 });

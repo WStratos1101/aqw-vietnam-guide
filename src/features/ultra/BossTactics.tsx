@@ -1,3 +1,4 @@
+import { normalizeIsharmlaDisplay } from '../../lib/isharmla-display';
 import {
   AlertTriangle,
   Heart,
@@ -7,7 +8,7 @@ import {
   MapPin,
 } from "lucide-react";
 import data from "../../content/ultra/details.json";
-import isharmla from "../../content/ultra/isharmla-encounter.json";
+import isharmla from "../../content/ultra/isharmla-presentation";
 import recovery from '../../content/ultra/recovery.json';
 import type { BossDetailData } from "../../types/ultra";
 import { RichContent } from "../RichContent";
@@ -17,8 +18,8 @@ import { SpeakerTutorial } from './SpeakerTutorial';
 import {WeaponStatStrip,MaterialRequirements,equipmentFor} from './EquipmentMetadata';
 import {combatNotesFor,combatNoteText} from '../../lib/combat-inspection';
 export const detailFor = (slug: string) =>
-  slug === "ultra-isharmla" ? (isharmla.detail as unknown as BossDetailData) :
-  ({...data,...recovery.details} as unknown as Record<string, BossDetailData>)[slug];
+  normalizeIsharmlaDisplay(slug === "ultra-isharmla" ? (isharmla.detail as unknown as BossDetailData) :
+  ({...data,...recovery.details} as unknown as Record<string, BossDetailData>)[slug], slug);
 const icons: Record<string, typeof AlertTriangle> = {
   heal: Heart,
   taunt: Crosshair,

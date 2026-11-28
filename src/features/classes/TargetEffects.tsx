@@ -43,7 +43,7 @@ export function TargetEffects({ skill }: { skill: ClassSkill }) {
             )}
           </div>
           <div>
-            {effect.name && <strong>{effect.name}</strong>}
+            {skill.classId !== "aegirs-unnamed-hunter" && effect.name && <strong>{effect.name}</strong>}
             <p>{effect.text}</p>
           </div>
         </article>

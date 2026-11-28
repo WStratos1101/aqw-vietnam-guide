@@ -1,3 +1,4 @@
+import aegirHumanity from "../../content/classes/aegir-humanity.json";
 import calendarItemData from "../../content/classes/calendar-items.json";
 import {
   Zap,
@@ -16,11 +17,11 @@ import "../../styles/classes/calendar-v020.css";
 type ClassItem = {
   name: string;
   summary: string;
-  details: string[];
-  wiki: string;
-  image?: string;
+  details?: string[];
+  wiki?: string;
+  image?: string | null;
   imageStatus?: string;
-  group: "hourglass" | "other";
+  group: "hourglass" | "other" | "consumable";
 };
 
 // Wiki shop inventory and Artix design notes: 3 Hourglasses + 3 Corruptions/Timepieces per year.
@@ -30,6 +31,8 @@ const itemSets = calendarItemData as Record<
   string,
   { heading: string; second: string; items: ClassItem[] }
 >;
+
+const aegirItems: (ClassItem & { id: string })[] = aegirHumanity.items.items.map(item => ({ ...item, group: "consumable" }));
 
 function yearFor(classId?: string) {
   if (/^calendar-(?:corrupted|timeless)-chronomancer$/.test(classId ?? ""))
@@ -56,7 +59,7 @@ export function IconArt({ item }: { item: ClassItem }) {
           decoding="async"
           width={42}
           height={42}
-          onError={() => setFailedImage(item.image)}
+          onError={() => setFailedImage(item.image ?? undefined)}
         />
       ) : (
         <span
@@ -70,86 +73,82 @@ export function IconArt({ item }: { item: ClassItem }) {
     </span>
   );
 }
-export function CalendarConsumables({ classId }: { classId?: string }) {
+export function ClassItems({ classId }: { classId?: string }) {
   const [selection, setSelection] = useState<Record<string, string>>({});
   const id = useId();
   const year = yearFor(classId);
-  if (!year) return null;
-  const data = itemSets[year];
+  const calendar = year ? itemSets[year] : undefined;
+  const concept = classId === aegirHumanity.classId ? aegirHumanity.items : undefined;
+  const data = calendar ?? concept;
+  if (!data) return null;
+
+  const groups = calendar
+    ? [
+        { key: "hourglass", heading: "Hourglasses" },
+        { key: "other", heading: calendar.second },
+      ]
+    : [{ key: "consumable", heading: "Consumables" }];
+  const items: readonly ClassItem[] = calendar?.items ?? aegirItems;
   return (
-    <section className="calendar-item-guide" aria-label={`Class Items ${year}`}>
+    <section className={concept ? "calendar-item-guide is-auh" : "calendar-item-guide"} aria-label={year ? `Class Items ${year}` : `Class Items · ${data.heading}`}>
       <header>
         <h3>Class Items · {data.heading}</h3>
-        <small>
-          {year} · {data.items.length} items
-        </small>
+        <small>{year && `${year} · `}{items.length} {items.length === 1 ? "item" : "items"}</small>
       </header>
-      <p>
-        Chọn một Hourglass làm nền trước trận, sau đó kết hợp một{" "}
-        {year === "2019" ? "Corruption" : "Timepiece"}. Item không thay thế
-        Skill 1–5; hiệu ứng tùy thuộc Class đang dùng.
-      </p>
-      <div className="calendar-item-groups">
-        {(["hourglass", "other"] as const).map((group) => (
-          <div className="calendar-item-group" key={group}>
-            <h4>
-              {group === "hourglass"
-                ? `Hourglasses · ${data.items.filter((i) => i.group === group).length}`
-                : `${data.second} · ${data.items.filter((i) => i.group === group).length}`}
-            </h4>
-            <ul className="calendar-item-list">
-              {data.items
-                .filter((item) => item.group === group)
-                .map((item) => (
-                  <li key={item.name}>
-                    <button
-                      type="button"
-                      className="calendar-item-choice"
-                      aria-label={`Chọn ${item.name}`}
-                      aria-expanded={
-                        selection[`${year}-${group}`] === item.name
-                      }
-                      aria-controls={`${id}-${group}-${data.items.indexOf(item)}`}
-                      aria-pressed={selection[`${year}-${group}`] === item.name}
-                      onClick={() =>
-                        setSelection((current) => ({
-                          ...current,
-                          [`${year}-${group}`]:
-                            current[`${year}-${group}`] === item.name
-                              ? ""
-                              : item.name,
-                        }))
-                      }
-                    >
-                      <IconArt item={item} />
-                      <strong>{item.name}</strong>
-                    </button>
-                    <div>
-                      <small>{item.summary}</small>
-                    </div>
-                    {selection[`${year}-${group}`] === item.name && (
-                      <div
-                        className="calendar-item-detail"
-                        id={`${id}-${group}-${data.items.indexOf(item)}`}
-                      >
-                        <ul>
-                          {item.details.map((line, i) => (
-                            <li key={i}>{line}</li>
-                          ))}
-                        </ul>
-                        {!item.image && (
-                          <p>Ảnh item: chưa tải được nguồn xác minh.</p>
-                        )}
-                        <a href={item.wiki} target="_blank" rel="noreferrer">
-                          AQW Wiki
-                        </a>
-                      </div>
-                    )}
-                  </li>
-                ))}
-            </ul>
-          </div>
-        ))}
+      {calendar ? (
+        <p>
+          Chọn một Hourglass làm nền trước trận, sau đó kết hợp một{" "}
+          {year === "2019" ? "Corruption" : "Timepiece"}. Item không thay thế
+          Skill 1–5; hiệu ứng tùy thuộc Class đang dùng.
+        </p>
+      ) : <p>{concept?.description}</p>}
+      <div className={groups.length === 1 ? "calendar-item-groups is-single" : "calendar-item-groups"}>
+        {groups.map(({ key, heading }) => {
+          const groupItems = items.filter((item) => item.group === key);
+          const groupId = `${year}-${key}`;
+          return (
+            <div className="calendar-item-group" key={key}>
+              <h4>{heading} · {groupItems.length}</h4>
+              <ul className="calendar-item-list">
+                {groupItems.map((item) => {
+                  const selected = selection[groupId] === item.name;
+                  const detailId = `${id}-${key}-${items.indexOf(item)}`;
+                  const title = <><IconArt item={item} /><strong>{item.name}</strong></>;
+                  return (
+                    <li key={item.name}>
+                      {item.details ? (
+                        <button
+                          type="button"
+                          className="calendar-item-choice"
+                          aria-label={`Chọn ${item.name}`}
+                          aria-expanded={selected}
+                          aria-controls={detailId}
+                          aria-pressed={selected}
+                          onClick={() => setSelection((current) => ({
+                            ...current,
+                            [groupId]: current[groupId] === item.name ? "" : item.name,
+                          }))}
+                        >
+                          {title}
+                        </button>
+                      ) : <div className="calendar-item-choice is-static">{title}</div>}
+                      <div><small>{item.summary}</small></div>
+                      {selected && item.details && (
+                        <div className="calendar-item-detail" id={detailId}>
+                          <ul>
+                            {item.details.map((line, i) => <li key={i}>{line}</li>)}
+                          </ul>
+                          {!item.image && <p>Ảnh item: chưa tải được nguồn xác minh.</p>}
+                          {item.wiki && <a href={item.wiki} target="_blank" rel="noreferrer">AQW Wiki</a>}
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          );
+        })}
       </div>
     </section>
   );
@@ -200,11 +199,26 @@ export function CalendarSetup({
   classId,
   comboTitle,
   text,
+  itemId,
 }: {
   classId?: string;
   comboTitle: string;
   text: string;
+  itemId?: string;
 }) {
+  const conceptItem = classId === aegirHumanity.classId
+    ? aegirItems.find(item => item.id === itemId)
+    : undefined;
+  if (conceptItem) {
+    return (
+      <div className="calendar-item-setup">
+        <span className="calendar-item-chip">
+          <IconArt item={conceptItem} />
+          {conceptItem.name}
+        </span>
+      </div>
+    );
+  }
   const year = yearFor(classId);
   if (!year) return <p>{text}</p>;
   const items = findSetupItems(classId!, comboTitle, text);

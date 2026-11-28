@@ -10,7 +10,7 @@ import {
 import type { KeyboardEvent } from "react";
 import { useId, useState } from "react";
 import data from "../../content/ultra/inspection.json";
-import isharmla from "../../content/ultra/isharmla-encounter.json";
+import isharmla from "../../content/ultra/isharmla-presentation";
 import recovery from "../../content/ultra/recovery.json";
 import type {
   EncounterInspection,
@@ -48,9 +48,11 @@ export const inspectionFor = (slug: string) =>
 function MonsterStatuses({
   encounter,
   phase,
+  phaseStatus,
 }: {
   encounter: EncounterInspection;
   phase?: BossPhase;
+  phaseStatus?: {name: string; damageType: string};
 }) {
   return (
     <section className="enemy-status" aria-labelledby="enemy-status-title">
@@ -94,6 +96,12 @@ function MonsterStatuses({
                 </dd>
               </div>
             </dl>
+            {phaseStatus && monster.id === "boss" && (
+              <dl>
+                <div><dt>Current Phase</dt><dd>{phaseStatus.name}</dd></div>
+                <div><dt>Damage Type</dt><dd>{phaseStatus.damageType}</dd></div>
+              </dl>
+            )}
             {phase && (
               <>
                 <dl>
@@ -278,8 +286,14 @@ function InspectionSkill({
   );
 }
 
-export function EnemyInspection({ slug, encounter: supplied }: { slug: string; encounter?:EncounterInspection }) {
-  const baseEncounter = supplied || inspectionFor(slug);
+export function EnemyInspection({ slug, encounter: supplied, phaseStatus }: { slug: string; encounter?:EncounterInspection; phaseStatus?: {name: string; damageType: string} }) {
+  // AQWVNC ISHARMLA V10.8: boss level 100
+  const rawEncounter = supplied || inspectionFor(slug);
+  const baseEncounter = rawEncounter && /ishar/i.test(slug)
+    ? { ...rawEncounter, monsters: rawEncounter.monsters.map((monster) =>
+        monster.id === "boss" ? { ...monster, level: 100 } : monster
+      ) }
+    : rawEncounter;
   const { phaseId, selectPhase } = useBossPhase();
   const system = supplied ? undefined : phaseSystemFor(slug);
   const phase =
@@ -413,7 +427,7 @@ export function EnemyInspection({ slug, encounter: supplied }: { slug: string; e
             aria-labelledby={`${id}-stats-tab`}
             className="enemy-skill-list"
           >
-            <MonsterStatuses encounter={selectedEncounter} phase={phase} />
+            <MonsterStatuses encounter={selectedEncounter} phase={phase} phaseStatus={phaseStatus} />
           </div>
         ) : (
           <section

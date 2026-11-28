@@ -1,0 +1,445 @@
+{
+  "classContent": true,
+  "classId": "aegirs-unnamed-hunter",
+  "skills": [
+    {
+      "id": "aegir-skill-1",
+      "classId": "aegirs-unnamed-hunter",
+      "skillNumber": 1,
+      "rankRequired": 0,
+      "name": "Nameless Slash",
+      "cooldownSeconds": 1.0,
+      "humanityCost": 1,
+      "rangeCategory": "Close",
+      "rangeDisplay": "Short",
+      "targetCount": 1,
+      "effectType": "Sát thương theo stack",
+      "description": "Chém nhanh một mục tiêu để bắt đầu tích Corrupted Hunter.",
+      "usageNotes": [],
+      "source": "aqwvnc-aegir-v1.5-concept",
+      "conceptImage": "/images/aqw/class-skills/auh/01_nameless_slash.png",
+      "effects": [
+        {
+          "text": "Corrupted Hunter tăng 1 stack khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới thời hạn 18 giây. Mỗi stack khiến mục tiêu nhận thêm 0,3% Incoming Damage, tối đa 6% từ chính số stack Corrupted Hunter.",
+          "targets": [
+            "ENEMY"
+          ]
+        },
+        {
+          "text": "Damage thay đổi theo số lượng stack Corrupted Hunter: 0–6 stack gây Physical Damage, 7–13 stack gây Magical Damage, 14–20 stack gây True Damage.",
+          "targets": []
+        },
+        {
+          "text": "Tăng 2% Haste mỗi stack trong 4 giây, tối đa 5 stack. Áp lại làm mới thời hạn.",
+          "targets": [
+            "SELF"
+          ],
+          "name": "Tidal Momentum"
+        }
+      ]
+    },
+    {
+      "id": "aegir-skill-2",
+      "classId": "aegirs-unnamed-hunter",
+      "skillNumber": 2,
+      "rankRequired": 1,
+      "name": "Hunter's Equation",
+      "cooldownSeconds": 1.75,
+      "humanityCost": 1,
+      "rangeCategory": "Long",
+      "targetCount": 1,
+      "effectType": "Sát thương theo stack",
+      "description": "Khắc Equation Break lên mục tiêu và tích Predator's Insight.",
+      "usageNotes": [],
+      "source": "aqwvnc-aegir-v1.5-concept",
+      "conceptImage": "/images/aqw/class-skills/auh/02_hunters_equation.png",
+      "damageDisplay": "210% sức mạnh kỹ năng · Physical / Magical / True theo stack",
+      "effects": [
+        {
+          "text": "Corrupted Hunter tăng 1 stack khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới thời hạn 18 giây. Mỗi stack khiến mục tiêu nhận thêm 0,3% Incoming Damage, tối đa 6% từ chính số stack Corrupted Hunter.",
+          "targets": [
+            "ENEMY"
+          ]
+        },
+        {
+          "text": "Damage thay đổi theo số lượng stack Corrupted Hunter: 0–6 stack gây Physical Damage, 7–13 stack gây Magical Damage, 14–20 stack gây True Damage.",
+          "targets": []
+        },
+        {
+          "text": "Mỗi stack tăng 3% Crit Chance và 2% Crit Damage trong 8 giây, tối đa 6 stack. Áp lại làm mới thời hạn. Đủ 6 stack sẽ tăng hệ số nuke của skill 5 thêm 30%.",
+          "targets": [
+            "SELF"
+          ],
+          "name": "Predator's Insight"
+        },
+        {
+          "text": "Mỗi stack giảm 3% Damage Resistance và 2% Hit Chance trong 8 giây, tối đa 6 stack. Áp lại làm mới thời hạn.",
+          "targets": [
+            "ENEMY"
+          ],
+          "name": "Equation Break"
+        }
+      ]
+    },
+    {
+      "id": "aegir-skill-3",
+      "classId": "aegirs-unnamed-hunter",
+      "skillNumber": 3,
+      "rankRequired": 2,
+      "name": "Covenant of the Still Sea",
+      "cooldownSeconds": 2.5,
+      "humanityCost": 1,
+      "rangeCategory": "Long",
+      "targetCount": 1,
+      "effectType": "Sát thương theo stack",
+      "description": "Đánh một mục tiêu để hồi HP. Lời thề bảo vệ bản thân nhưng khiến cả đội dễ bị thương hơn.",
+      "usageNotes": [],
+      "source": "aqwvnc-aegir-v1.5-concept",
+      "conceptImage": "/images/aqw/class-skills/auh/03_covenant_of_the_still_sea.png",
+      "damageDisplay": "150% sức mạnh kỹ năng · Physical / Magical / True theo stack",
+      "effects": [
+        {
+          "text": "Corrupted Hunter tăng 1 stack khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới thời hạn 18 giây. Mỗi stack khiến mục tiêu nhận thêm 0,3% Incoming Damage, tối đa 6% từ chính số stack Corrupted Hunter.",
+          "targets": [
+            "ENEMY"
+          ]
+        },
+        {
+          "text": "Damage thay đổi theo số lượng stack Corrupted Hunter: 0–6 stack gây Physical Damage, 7–13 stack gây Magical Damage, 14–20 stack gây True Damage.",
+          "targets": []
+        },
+        {
+          "text": "Heal bằng 30% Damage gây ra, tối đa 30% Max HP mỗi lần sử dụng.",
+          "targets": [
+            "SELF"
+          ]
+        },
+        {
+          "text": "Tăng 18% kháng sát thương trong 3 giây khi sử dụng.",
+          "targets": [
+            "SELF"
+          ],
+          "name": "Abyssal Sanctuary"
+        },
+        {
+          "text": "Giảm 8% sát thương mục tiêu gây ra trong 4 giây khi đánh trúng.",
+          "targets": [
+            "ENEMY"
+          ],
+          "name": "Oath of Drowning"
+        },
+        {
+          "text": "Giảm 20% kháng sát thương và 30% hồi máu nhận vào trong 3 giây. Không cộng dồn. Mỗi lần sử dụng làm mới thời hạn kể cả khi đánh hụt.",
+          "targets": [
+            "SELF",
+            "ALLY"
+          ],
+          "name": "Shared Burden"
+        }
+      ]
+    },
+    {
+      "id": "aegir-skill-4",
+      "classId": "aegirs-unnamed-hunter",
+      "skillNumber": 4,
+      "rankRequired": 3,
+      "name": "Migration of the Firstborn",
+      "cooldownSeconds": 2.5,
+      "humanityCost": 1,
+      "rangeCategory": "Long",
+      "targetCount": 2,
+      "effectType": "Sát thương theo stack",
+      "description": "Dùng HP hiện tại để cường hóa đòn đánh lên tối đa hai mục tiêu.",
+      "usageNotes": [],
+      "source": "aqwvnc-aegir-v1.5-concept",
+      "conceptImage": "/images/aqw/class-skills/auh/04_migration_of_the_firstborn.png",
+      "damageDisplay": "280% sức mạnh kỹ năng · Physical / Magical / True theo stack",
+      "effects": [
+        {
+          "text": "Corrupted Hunter tăng 1 stack khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới thời hạn 18 giây. Mỗi stack khiến mục tiêu nhận thêm 0,3% Incoming Damage, tối đa 6% từ chính số stack Corrupted Hunter.",
+          "targets": [
+            "ENEMY"
+          ]
+        },
+        {
+          "text": "Damage thay đổi theo số lượng stack Corrupted Hunter: 0–6 stack gây Physical Damage, 7–13 stack gây Magical Damage, 14–20 stack gây True Damage.",
+          "targets": []
+        },
+        {
+          "text": "Tiêu hao 6% HP hiện tại khi sử dụng.",
+          "targets": [
+            "SELF"
+          ]
+        },
+        {
+          "text": "Tăng 20% sát thương gây ra và 15% Haste, đồng thời giảm 10% kháng sát thương trong 6 giây.",
+          "targets": [
+            "SELF"
+          ],
+          "name": "Migration Surge"
+        },
+        {
+          "text": "Giảm 10% né tránh và 8% kháng sát thương của mục tiêu trong 6 giây khi đánh trúng.",
+          "targets": [
+            "ENEMY"
+          ],
+          "name": "Migration Seal"
+        },
+        {
+          "text": "Tăng 10% Crit Damage trong 6 giây khi mục tiêu có đủ 4 stack Equation Break. Hiệu ứng này không trực tiếp thay đổi hệ số nuke của skill 5.",
+          "targets": [
+            "SELF"
+          ],
+          "name": "Abyssal Precision"
+        }
+      ]
+    },
+    {
+      "id": "aegir-skill-5",
+      "classId": "aegirs-unnamed-hunter",
+      "skillNumber": 5,
+      "rankRequired": 5,
+      "name": "Extinction of the Nameless",
+      "cooldownSeconds": 6,
+      "humanityCost": 2,
+      "rangeCategory": "Infinite",
+      "targetCount": 1,
+      "effectType": "Sát thương theo stack",
+      "description": "Dồn sát thương đã gây lên mục tiêu vào một đòn kết thúc.",
+      "usageNotes": [],
+      "source": "aqwvnc-aegir-v1.5-concept",
+      "conceptImage": "/images/aqw/class-skills/auh/05_extinction_of_the_nameless.png",
+      "damageDisplay": "Nuke từ sát thương đã gây",
+      "effects": [
+        {
+          "text": "Damage thay đổi theo số lượng stack Corrupted Hunter: 0–6 stack gây Physical Damage, 7–13 stack gây Magical Damage, 14–20 stack gây True Damage.",
+          "targets": []
+        },
+        {
+          "text": "Gây sát thương dựa trên tổng Damage đã gây ra trong 15 giây gần nhất khi Corrupted Hunter còn hiệu lực.",
+          "targets": [
+            "ENEMY"
+          ]
+        },
+        {
+          "text": "Hồi 10 Humanity nếu mục tiêu có dưới 20 stack Corrupted Hunter.",
+          "targets": [
+            "SELF"
+          ]
+        },
+        {
+          "text": "Hồi đầy Humanity nếu mục tiêu có đủ 20 stack Corrupted Hunter.",
+          "targets": [
+            "SELF"
+          ]
+        },
+        {
+          "text": "Tiêu thụ toàn bộ Predator's Insight và Corrupted Hunter, sau đó áp lại 1 stack Corrupted Hunter.",
+          "targets": [
+            "SELF",
+            "ENEMY"
+          ]
+        },
+        {
+          "text": "Giảm 50% Hit Chance của mục tiêu trong 1 giây.",
+          "targets": [
+            "ENEMY"
+          ],
+          "name": "Nameless Blind"
+        }
+      ]
+    },
+    {
+      "id": "aegir-passive-1",
+      "classId": "aegirs-unnamed-hunter",
+      "rankRequirement": 4,
+      "name": "Fathomless Instinct",
+      "effectType": "Nội tại",
+      "passive": true,
+      "description": "Tăng 15% Hit Chance. Tăng 10% Crit Chance.",
+      "conceptImage": "/images/aqw/class-skills/auh/06_passive_shared.png",
+      "usageNotes": [],
+      "source": "aqwvnc-aegir-v1.5-concept",
+      "humanityCost": 0,
+      "effects": [
+        {
+          "text": "Tăng 15% Hit Chance.",
+          "targets": [
+            "SELF"
+          ]
+        },
+        {
+          "text": "Tăng 10% Crit Chance.",
+          "targets": [
+            "SELF"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aegir-passive-2",
+      "classId": "aegirs-unnamed-hunter",
+      "rankRequirement": 4,
+      "name": "Corrupted Covenant",
+      "effectType": "Nội tại",
+      "passive": true,
+      "description": "Tăng 20% END. Ở 5 stack Corrupted Hunter, tăng 2% Damage Resistance. Chỉ áp mốc cao nhất. Ở 10 stack Corrupted Hunter, tăng 4% Damage Resistance. Chỉ áp mốc cao nhất. Ở 15 stack Corrupted Hunter, tăng 6% Damage Resistance. Chỉ áp mốc cao nhất. Ở 20 stack Corrupted Hunter, tăng 8% Damage Resistance. Chỉ áp mốc cao nhất.",
+      "conceptImage": "/images/aqw/class-skills/auh/06_passive_shared.png",
+      "usageNotes": [],
+      "source": "aqwvnc-aegir-v1.5-concept",
+      "humanityCost": 0,
+      "effects": [
+        {
+          "text": "Tăng 20% END.",
+          "targets": [
+            "SELF"
+          ]
+        },
+        {
+          "text": "Ở 5 stack Corrupted Hunter, tăng 2% Damage Resistance. Chỉ áp mốc cao nhất.",
+          "targets": [
+            "SELF"
+          ]
+        },
+        {
+          "text": "Ở 10 stack Corrupted Hunter, tăng 4% Damage Resistance. Chỉ áp mốc cao nhất.",
+          "targets": [
+            "SELF"
+          ]
+        },
+        {
+          "text": "Ở 15 stack Corrupted Hunter, tăng 6% Damage Resistance. Chỉ áp mốc cao nhất.",
+          "targets": [
+            "SELF"
+          ]
+        },
+        {
+          "text": "Ở 20 stack Corrupted Hunter, tăng 8% Damage Resistance. Chỉ áp mốc cao nhất.",
+          "targets": [
+            "SELF"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aegir-passive-3",
+      "classId": "aegirs-unnamed-hunter",
+      "rankRequirement": 10,
+      "name": "Hunter Song",
+      "effectType": "Nội tại",
+      "passive": true,
+      "description": "Tăng 30% Crit Damage. 2 stack Corrupted Hunter: Giảm 2% All In. 4 stack Corrupted Hunter: Tăng 4% Haste. 8 stack Corrupted Hunter: Tăng 8% Crit Chance. 16 stack Corrupted Hunter: Tăng 16% Dodge. 20 stack Corrupted Hunter: Tăng 20% All Out.",
+      "conceptImage": "/images/aqw/class-skills/auh/06_passive_shared.png",
+      "usageNotes": [],
+      "source": "aqwvnc-aegir-v1.5-concept",
+      "humanityCost": 0,
+      "effects": [
+        {
+          "text": "Tăng 30% Crit Damage.",
+          "targets": [
+            "SELF"
+          ]
+        },
+        {
+          "text": "2 stack Corrupted Hunter: Giảm 2% All In.",
+          "targets": [
+            "SELF"
+          ]
+        },
+        {
+          "text": "4 stack Corrupted Hunter: Tăng 4% Haste.",
+          "targets": [
+            "SELF"
+          ]
+        },
+        {
+          "text": "8 stack Corrupted Hunter: Tăng 8% Crit Chance.",
+          "targets": [
+            "SELF"
+          ]
+        },
+        {
+          "text": "16 stack Corrupted Hunter: Tăng 16% Dodge.",
+          "targets": [
+            "SELF"
+          ]
+        },
+        {
+          "text": "20 stack Corrupted Hunter: Tăng 20% All Out.",
+          "targets": [
+            "SELF"
+          ]
+        }
+      ]
+    }
+  ],
+  "combos": [
+    {
+      "id": "burst",
+      "title": "Nuke",
+      "situation": "Nuke",
+      "explanation": "Mở đầu: Cho đánh thường tự chạy, rồi dùng các kỹ năng theo thứ tự dưới đây.",
+      "notes": [],
+      "sequence": [
+        2,
+        4,
+        3
+      ],
+      "flow": [
+        {
+          "id": "opening",
+          "label": "Nuke",
+          "sequences": [
+            [
+              2,
+              4,
+              3
+            ]
+          ],
+          "sourceText": "Mở đầu: Cho đánh thường tự chạy, rồi dùng các kỹ năng theo thứ tự dưới đây.",
+          "showInstruction": true,
+          "kind": "sequence"
+        },
+        {
+          "id": "loop",
+          "label": "Combo lặp",
+          "sequences": [
+            [
+              2,
+              4,
+              3
+            ]
+          ],
+          "sourceText": "Sau mỗi lần dùng Skill 5, ưu tiên kỹ năng theo thứ tự dưới đây khi hồi chiêu. Giữ 2 Humanity cho Skill 5.",
+          "showInstruction": true,
+          "kind": "loop"
+        },
+        {
+          "id": "finisher",
+          "label": "Dùng Skill 5",
+          "sequences": [
+            [
+              5
+            ]
+          ],
+          "sourceText": "Canh đủ 20 Corrupted Hunter và 6 Predator’s Insight. Dùng khi còn 2–4 Humanity. Nếu chỉ còn 2 Humanity và vật phẩm đang hồi, dùng sớm khi Skill 5 sẵn sàng.",
+          "showInstruction": true,
+          "kind": "sequence"
+        },
+        {
+          "id": "recovery",
+          "label": "Hồi Humanity",
+          "sequences": [],
+          "sourceText": "Dùng Tidal Elegy khi Humanity dưới 5 và chưa thể dùng Skill 5 ở đủ stack.",
+          "showInstruction": true,
+          "kind": "setup",
+          "itemId": "wish-of-hunter"
+        }
+      ],
+      "source": "aqwvnc-aegir-v1.5-concept"
+    }
+  ],
+  "obtainSteps": [],
+  "obtainOverview": [],
+  "notes": []
+}

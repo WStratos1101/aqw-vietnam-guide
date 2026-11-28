@@ -1,3 +1,6 @@
+import { useMemo as aqwvncUseMemoV1095 } from 'react';
+import { normalizeIsharmlaDisplay as aqwvncNormalizeDisplayV1095 } from '../../lib/isharmla-display';
+import { normalizeIsharmlaDisplay } from '../../lib/isharmla-display';
 import {BossOfficialTitle}from'./BossOfficialTitle';
 import { IsharmlaRedesign } from "./IsharmlaRedesign"; // AQWVNC ISHARMLA V5 — Scoped redesign
 import { IsharmlaPhases } from './IsharmlaPhases';
@@ -175,13 +178,13 @@ export function UltraDirectory() {
           ...filtered.map((b) => ({
             id: b.slug,
             name:
-              b.slug === "ultra-isharmla" ? (b.subtitle || "Ishar'mla The Firstborn") : bossDisplayName(b.slug,inspectionFor(b.slug)?.monsters.find((m) => m.id === "boss")
+              b.slug === "ultra-isharmla" ? (b.subtitle || "Ishar'mla the Firstborn") : bossDisplayName(b.slug,inspectionFor(b.slug)?.monsters.find((m) => m.id === "boss")
                 ?.canonicalName || b.name),
             href: "/ultra-boss/" + b.slug,
             image: b.images.portrait,
             category: challengeCategoryFor(b.slug),
             location: b.location,
-            unlock: b.accessRequirements[0],
+            unlock: normalizeIsharmlaDisplay(b.accessRequirements[0], b.slug),
             reward: b.rewardSummary,
           })),
           ...otherGuides.map((g) => ({
@@ -250,7 +253,11 @@ export function UltraDirectory() {
     </main>
   );
 }
-export function UltraDetail({ boss }: { boss: UltraBoss }) {
+export function UltraDetail({ boss: sourceBoss }: { boss: UltraBoss }) {
+  const boss = aqwvncUseMemoV1095(
+    () => aqwvncNormalizeDisplayV1095(sourceBoss, sourceBoss.slug),
+    [sourceBoss],
+  );
   return boss.slug === "ultra-isharmla"
     ? <IsharmlaRedesign boss={boss} />
     : <StandardUltraDetail boss={boss} />;
@@ -262,8 +269,8 @@ function StandardUltraDetail({ boss }: { boss: UltraBoss }) {
     boss.slug === "ultra-isharmla" ? boss.subtitle :
     bossDisplayName(boss.slug,monsters.length === 1 ? monsters[0].canonicalName : boss.name);
   const detail = detailFor(boss.slug);
-  const questRequirements = boss.questRequirements || [];
-  const accessRequirements = boss.accessRequirements;
+  const questRequirements = normalizeIsharmlaDisplay(boss.questRequirements || [], boss.slug);
+  const accessRequirements = normalizeIsharmlaDisplay(boss.accessRequirements, boss.slug);
   useReveal(boss.id);
   const { content, error, retry } = useUltraContent(boss);
   return (

@@ -234,3 +234,13 @@
   padding: 0;
   grid-template-columns: none;
 }
+
+.calendar-item-groups.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+.calendar-item-choice.is-static {
+  cursor: default;
+}
+.calendar-item-guide.is-auh > p {
+  max-width: none;
+}

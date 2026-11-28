@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, ChevronDown, ChevronRight, Crosshair, Heart, MapPin, Shield, Swords } from "lucide-react";
 import type { AqwClass, ClassCombo, ClassSkill } from "../../types/classes";
 import type { EncounterInspection, EncounterPassive, EncounterSkill, UltraBoss } from "../../types/ultra";
-import v4 from "../../content/ultra/isharmla-encounter.json";
+import v4 from "../../content/ultra/isharmla-presentation";
 import { classProfiles } from "../../content/classes";
 import { classIdentity } from "../../lib/class-identity";
 import { useClassBody } from "../classes/useClassBody";
@@ -17,6 +17,7 @@ import "./isharmla-v9.css";
 import "./isharmla-v10.css";
 import {
   EQUATION_PASSIVE,
+  ISHARMLA_DAMAGE_TYPES,
   EXTINCTION_SKILL,
   ISHARMLA_V10_ALLOWED,
   rebalanceIsharmlaPassive,
@@ -82,10 +83,10 @@ function PhaseControl({phase,onChange}:{phase:Phase;onChange:(p:Phase)=>void}) {
 function Encounter({phase,onChange,boss}:{phase:Phase;onChange:(p:Phase)=>void;boss:UltraBoss}) {
   const encounter=useMemo(()=>inspectionForIsharmlaV10(phase),[phase]);
   return <section className="ultra-inspect ultra-reveal ish9-inspection" data-ui="ultra-codex" aria-labelledby="ish9-inspection-title">
-    <div className="ultra-panel-heading"><div><p className="ultra-eyebrow">ENEMY INSPECTION · ISHAR'MLA THE FIRSTBORN</p><h2 id="ish9-inspection-title">Thông tin chiến đấu</h2></div></div>
+    <div className="ultra-panel-heading"><div><p className="ultra-eyebrow">ENEMY INSPECTION · <span style={{ textTransform: "none" }}>Ishar'mla the Firstborn</span></p><h2 id="ish9-inspection-title">Thông tin chiến đấu</h2></div></div>
     <div className="ish9-inspection-inner">
       <PhaseControl phase={phase} onChange={onChange}/>
-      <EnemyInspection key={phase} slug={boss.slug} encounter={encounter}/>
+      <EnemyInspection key={phase} slug={boss.slug} encounter={encounter} phaseStatus={{name: PHASE_NAMES[phase], damageType: ISHARMLA_DAMAGE_TYPES[phase]}}/>
     </div>
   </section>;
 }
@@ -125,6 +126,14 @@ function RoleCard({gear,position,selectedName,active,onOpen,onSelect}:{gear:Gear
     </div>}
   </article>;
 }
+// These source icons include a white slot number in the lower-left corner.
+const numberedRotationIcons = new Set([
+  "2f5cbec6bcfd5b24f3338338.png", "8775814afe7c95ecb1cf63e3.png",
+  "0c2adb0c806d44d558d3b5fb.png", "1e5268a836657ab060b122bc.png",
+]);
+function RotationBadge({number}: {number: string | number}) {
+  return <span className="ish10-rotation-badge" aria-hidden="true">{number}</span>;
+}
 function ComboFromCodex({profile,gear,phase}:{profile:AqwClass;gear:Gear;phase:Phase}) {
   const {body,error}=useClassBody(profile);
   const combos=body?.combos?.length?body.combos:profile.combos;
@@ -136,15 +145,17 @@ function ComboFromCodex({profile,gear,phase}:{profile:AqwClass;gear:Gear;phase:P
     <div className="ish9-combo-line">
       <span>COMBO / CLASS CODEX</span><h4>{combo?.title || "Chưa có combo được biên soạn"}</h4>
       {combo&&<p>{combo.situation || combo.explanation}</p>}
-      {combo?.sequence?.length ? <ol className="ish9-sequence" aria-label={`Combo ${profile.name}`}>
+      {combo?.sequence?.length ? <ol className="ish10-sequence" tabIndex={0} aria-label={`Combo ${profile.name}`}>
         {combo.sequence.map((number,i)=>{
           const candidates=skills.filter(s=>!s.passive&&!s.quarantined&&s.skillNumber===Number(number));
           const skill=candidates.length===1?candidates[0]:undefined;
+          const filename = skill?.iconAsset?.imagePath.split("/").at(-1);
+          const printedNumber = filename !== undefined && numberedRotationIcons.has(filename);
           return <li key={`${i}-${number}`}>
             {i>0&&<ChevronRight size={17} aria-hidden="true"/>}
-            <button type="button" disabled={!skill} title={skill?.name||`Skill ${number}`} aria-label={skill?.name||`Skill ${number}`} onClick={()=>skill&&setFocused(skill)}>
-              {skill?<SkillIcon skill={skill}/>:<span className="ish9-combo-placeholder">{number}</span>}
-              <small>{number}</small>
+            <button type="button" className={printedNumber ? "ish10-printed-slot" : undefined} disabled={!skill} title={skill?.name||`Skill ${number}`} aria-label={skill?.name||`Skill ${number}`} onClick={()=>skill&&setFocused(skill)}>
+              {skill?<SkillIcon skill={skill}/>:<span className="ish9-combo-placeholder" aria-hidden="true">—</span>}
+              <RotationBadge number={number}/>
             </button>
           </li>;
         })}
@@ -210,8 +221,9 @@ function TauntBoard({phase}:{phase:Phase}) {
         })}</div>
       </div>
       {gear&&selectedName&&<ComboPanel key={`${team.id}:${slot}:${selectedName}`} name={selectedName} gear={gear} phase={stage}/>}
-      <PhaseCounter phase={stage}/></div>
+      </div>
     </div>
+    <PhaseCounter phase={stage}/>
   </section>;
 }
 export function IsharmlaV10Battle({boss}:{boss:UltraBoss}) {

@@ -42,7 +42,7 @@ export function ClassCombos({
     );
   });
   return (
-    <section className="class-section" id="combo" aria-labelledby="combo-title">
+    <section className="class-section" id="combo" aria-labelledby="combo-title" data-class-id={classId}>
       <div className="class-section-title">
         <h2 id="combo-title" tabIndex={-1}>
           Hướng dẫn combo
@@ -155,6 +155,7 @@ export function ClassCombos({
                             classId={classId}
                             comboTitle={active.title}
                             text={flow.label}
+                            itemId={flow.itemId}
                           />
                         )}
                         {flow.sequences.map((sequence, i) => (
@@ -180,7 +181,9 @@ export function ClassCombos({
                             onSelectSkill?.(s.id);
                           }}
                         />
-                        {flows.find((f) => f.sourceText === flow.sourceText)
+                        {flow.showInstruction ? (
+                          <p className="combo-flow-condition">{flow.sourceText}</p>
+                        ) : flows.find((f) => f.sourceText === flow.sourceText)
                           ?.id === flow.id && (
                           <ComboContext text={flow.sourceText} />
                         )}

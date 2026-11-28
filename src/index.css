@@ -1,0 +1,13 @@
+
+
+/* AQWVNC V10.9.4 — only text in Ultra hero metadata/cards, not all Ultra sections */
+.ultra-detail .ultra-hero-meta dd,
+.ultra-boss-card .ultra-card-access,
+.ultra-detail .ultra-hero-meta dd p {
+  text-align: left !important;
+  text-align-last: left !important;
+  text-justify: none !important;
+  word-spacing: normal !important;
+  letter-spacing: normal !important;
+  white-space: normal !important;
+}

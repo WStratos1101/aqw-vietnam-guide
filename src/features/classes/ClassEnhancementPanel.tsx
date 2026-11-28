@@ -1,3 +1,4 @@
+import aegir from "../../content/classes/aegir-concept.json";
 import { useEffect, useMemo, useState } from "react";
 import { FarmTypeIcon } from "../farm/FarmTypeIcon";
 import {
@@ -56,8 +57,12 @@ export function ClassEnhancementPanel({
       <div className="aqw-class-enh" data-class-enhancement="unverified">
         <h2>Enhancement</h2>
         <p>Chưa có dòng Enhancement khớp chính xác với <strong>{variantName || profile.name}</strong>.</p>
-        <p>Không tự gán cấu hình của Class khác hoặc biến thể khác.</p>
-        <a href={enhancementSourceUrl} target="_blank" rel="noreferrer">Đối chiếu bảng nguồn</a>
+        {profile.id !== aegir.id && (
+          <>
+            <p>Không tự gán cấu hình của Class khác hoặc biến thể khác.</p>
+            <a href={enhancementSourceUrl} target="_blank" rel="noreferrer">Đối chiếu bảng nguồn</a>
+          </>
+        )}
       </div>
     );
   }

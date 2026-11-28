@@ -88,7 +88,7 @@ const questAccess={
  'kolr-usurper-of-flames':['aleister-s-quests','Dulcify','Hoàn thành Wave Goodbye.'],
  'astral-empyrean':['empress-ai-no-miko-s-quests',"Asterism’s Toll",'Level 95; hoàn thành Hoshiyoru.'],
  'champion-drakath':['hero-s-quests','Drakath, Champion of Chaos','Level 80 để nhận Quest.'],
- 'darkon-the-conductor':['la-s-quests','Darkon, the Conductor','Hoàn thành The World.'],
+ 'darkon-the-conductor':['la-s-quests','Darkon, the Conductor','Hoàn thành The World. Level 90 trở lên.'],
  'gramiel-the-graceful':['lae-s-quests','Resuscitated Hope','Hoàn thành Isa, Reversed - Realized.'],
  'batara-kala':['ki-sama-s-quests','Batara Kala','Hoàn thành Kala-mity time.'],
  'ultra-iara':['batista-s-quests','Ultra Iara','Hoàn thành The Test of Will.'],

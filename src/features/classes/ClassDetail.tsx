@@ -1,3 +1,4 @@
+import aegir from "../../content/classes/aegir-concept.json";
 import classIntroductions from "../../content/classes/story-introductions.json";
 import {classIdentity,classIdentityLabel} from "../../lib/class-identity";
 import { acquisitionSummary } from "../../lib/class-presentation.mjs";
@@ -23,6 +24,7 @@ import { useClassBody } from "./useClassBody";
 import { ClassCard } from "./ClassDirectory";
 import { getClassDirectoryReturnUrl } from "./class-directory-history-v4"; // AQWVN-FONT-CLASS-HISTORY-V4
 export function ClassDetail({ profile }: { profile: AqwClass }) {
+  const isAegir = profile.id === aegir.id;
   const family = calendarFamily(profile.id);
   const defaultIdentity=classIdentity(profile.id);
   const [selectedArt,setSelectedArt]=useState<{name:string;source?:string}>({name:defaultIdentity?.officialName||profile.name});
@@ -89,6 +91,7 @@ export function ClassDetail({ profile }: { profile: AqwClass }) {
         <div className="class-hero-copy">
           <p className="class-label">AQW Class</p>
           <h1>{selectedName}</h1>
+          {!isAegir && profile.concept && <p className="class-metadata-note">Fan-made / Custom Class Concept · Cấp {profile.concept.levelRequirement}</p>}
           {selectedIdentity?.primaryAbbreviation && <span className="class-abbreviation hero-abbreviation">{selectedIdentity.primaryAbbreviation}</span>}
           <p className="class-role">
             <ClassRoles roles={profile.role} />
@@ -187,8 +190,14 @@ export function ClassDetail({ profile }: { profile: AqwClass }) {
       ) : (
         <>
           <ClassInspectionTabs profile={selectedProfile} body={inspectedBody} variantName={selectedName} />
+          {!isAegir && profile.concept?.lore?.length ? (
+            <details className="class-practice-notes aqw-cp-panel">
+              <summary className="aqw-cp-summary">Truyện kể từ vực sâu <small>Mở / thu gọn</small></summary>
+              {profile.concept.lore.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+            </details>
+          ) : null}
           {(selectedProfile.id.toLowerCase().includes("archmage") || profile.id.toLowerCase().includes("archmage")) && <ArchmageGear />}
-          {profile.weaknesses.length > 0 && (
+          {!isAegir && profile.weaknesses.length > 0 && (
             <details className="class-practice-notes aqw-cp-panel">
               <summary className="aqw-cp-summary">Lưu ý khi sử dụng <small>Mở / thu gọn</small></summary>
               <ul>

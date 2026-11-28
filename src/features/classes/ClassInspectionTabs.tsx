@@ -3,7 +3,7 @@ import { Swords, GitBranch, ScrollText, Sparkles } from "lucide-react";
 import type { AqwClass, ClassBody } from "../../types/classes";
 import { ClassSkills } from "./ClassSkills";
 import { ClassCombos } from "./ClassCombos";
-import { CalendarConsumables } from "./CalendarConsumables";
+import { ClassItems } from "./CalendarConsumables";
 import { ClassAcquisitionPanel } from "./ClassAcquisitionPanel";
 import { ClassEnhancementPanel } from "./ClassEnhancementPanel";
 import "../../styles/classes/inspection-v12-4.css";
@@ -110,7 +110,7 @@ export function ClassInspectionTabs({
                   selectedSkillId={selectedSkillId}
                   onSelect={setSelectedSkillId}
                 />
-                <CalendarConsumables classId={profile.id} />
+                <ClassItems classId={profile.id} />
               </>
             ) : tab.id === "combo" ? (
               <ClassCombos

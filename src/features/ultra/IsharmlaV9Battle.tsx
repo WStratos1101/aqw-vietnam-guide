@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, ChevronDown, ChevronRight, Crosshair, Heart, MapPin, Shield, Swords } from "lucide-react";
 import type { AqwClass, ClassCombo, ClassSkill } from "../../types/classes";
 import type { EncounterInspection, EncounterPassive, EncounterSkill, UltraBoss } from "../../types/ultra";
-import v4 from "../../content/ultra/isharmla-encounter.json";
+import v4 from "../../content/ultra/isharmla-presentation";
 import { classProfiles } from "../../content/classes";
 import { classIdentity } from "../../lib/class-identity";
 import { useClassBody } from "../classes/useClassBody";
@@ -95,7 +95,7 @@ function PhaseControl({phase,onChange}:{phase:Phase;onChange:(p:Phase)=>void}) {
 function Encounter({phase,onChange,boss}:{phase:Phase;onChange:(p:Phase)=>void;boss:UltraBoss}) {
   const encounter=useMemo(()=>inspectionForIsharmlaV9(phase),[phase]);
   return <section className="ultra-inspect ultra-reveal ish9-inspection" data-ui="ultra-codex" aria-labelledby="ish9-inspection-title">
-    <div className="ultra-panel-heading"><div><p className="ultra-eyebrow">ENEMY INSPECTION · ISHAR'MLA THE FIRSTBORN</p><h2 id="ish9-inspection-title">Thông tin chiến đấu</h2></div></div>
+    <div className="ultra-panel-heading"><div><p className="ultra-eyebrow">ENEMY INSPECTION · <span style={{ textTransform: "none" }}>Ishar'mla the Firstborn</span></p><h2 id="ish9-inspection-title">Thông tin chiến đấu</h2></div></div>
     <div className="ish9-inspection-inner">
       <PhaseControl phase={phase} onChange={onChange}/>
       <EnemyInspection key={phase} slug={boss.slug} encounter={encounter}/>

@@ -1,4 +1,4 @@
-import isharmla from "../../content/ultra/isharmla-encounter.json";
+import isharmla from "../../content/ultra/isharmla-presentation";
 import "../../styles/ultra/isharmla.css";
 
 /** Encounter phases, shared with the standard AQWVNC Ultra Boss Codex. */
@@ -7,7 +7,7 @@ export function IsharmlaPhases() {
   return (
     <section className="ultra-section isharmla-encounter" aria-labelledby="isharmla-phase-title">
       <p className="ultra-eyebrow">WEEKLY BOSS · FIRSTBORN OF THE ABYSS</p>
-      <h2 id="isharmla-phase-title">Ba pha giao tranh — Ishar'mla The Firstborn</h2>
+      <h2 id="isharmla-phase-title">Ba pha giao tranh — Ishar'mla the Firstborn</h2>
       <p>Boss: {Number(boss.stats.find(s => s.key === "hp")?.value ?? 0).toLocaleString("vi-VN")} HP · Map: <code>{boss.location}</code></p>
       {design.debuffs.filter(debuff => debuff.id === "ones" || debuff.id === "the-call").map(debuff => (
         <p key={debuff.id}><strong>{debuff.name} — {debuff.durationSeconds} giây:</strong> {debuff.effect}</p>
