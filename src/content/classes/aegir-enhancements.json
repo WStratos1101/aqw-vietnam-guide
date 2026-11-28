@@ -1,10 +1,11 @@
 {
+  "statModel": "Full Hybrid",
   "source": "https://www.aq.com/Lore/Guides/EnhancementTraits",
   "builds": [
-    {"id":"standard","name":"Standard","recommended":true,"class":"Hybrid","weapon":"Valiance","helm":"Forge","cape":"Penitence","description":"Bộ Enhancement cân bằng, tăng cường Core Stats và hỗ trợ khả năng sống sót trong quá trình tích lũy Corrupted Hunter."},
-    {"id":"survivability","name":"Survivability","recommended":false,"class":"Hybrid","weapon":"Valiance","helm":"Hearty","cape":"Penitence","description":"Ưu tiên khả năng sinh tồn khi đối đầu boss có sát thương lớn hoặc những đòn đánh không thể né tránh."},
-    {"id":"ultra-debuffer","name":"Ultra Boss Debuffer","recommended":false,"class":"Hybrid","weapon":"Ravenous","helm":"Forge","cape":"Penitence","description":"Tận dụng Ravenous kết hợp Erosion để làm suy yếu khả năng tấn công của mục tiêu và hỗ trợ đồng đội."},
-    {"id":"offensive-support","name":"Offensive Support","recommended":false,"class":"Hybrid","weapon":"Arcana's Concerto","helm":"Forge","cape":"Penitence","description":"Phù hợp với đội hình Ultra Boss thiên về Physical và Magical Damage, giúp gia tăng lượng sát thương mà đồng đội gây ra."},
-    {"id":"high-dodge","name":"High Dodge Targets","recommended":false,"class":"Hybrid","weapon":"Lacerate","helm":"Forge","cape":"Penitence","description":"Giảm Dodge của mục tiêu để duy trì khả năng tích lũy Corrupted Hunter và hạn chế việc lãng phí Humanity do đánh hụt."}
+    {"id":"standard","name":"Standard","recommended":true,"class":"Lucky","weapon":"Valiance","helm":"Forge","cape":"Penitence","description":"Bộ Enhancement cân bằng, tăng cường Core Stats và hỗ trợ khả năng sống sót trong quá trình tích lũy Corrupted Hunter."},
+    {"id":"survivability","name":"Survivability","recommended":false,"class":"Fighter","weapon":"Valiance","helm":"Hearty","cape":"Penitence","description":"Ưu tiên khả năng sinh tồn khi đối đầu boss có sát thương lớn hoặc những đòn đánh không thể né tránh."},
+    {"id":"ultra-debuffer","name":"Ultra Boss Debuffer","recommended":false,"class":"Lucky","weapon":"Ravenous","helm":"Forge","cape":"Penitence","description":"Tận dụng Ravenous kết hợp Erosion để làm suy yếu khả năng tấn công của mục tiêu và hỗ trợ đồng đội."},
+    {"id":"offensive-support","name":"Offensive Support","recommended":false,"class":"Lucky","weapon":"Arcana's Concerto","helm":"Forge","cape":"Penitence","description":"Phù hợp với đội hình Ultra Boss thiên về Physical và Magical Damage, giúp gia tăng lượng sát thương mà đồng đội gây ra."},
+    {"id":"high-dodge","name":"High Dodge Targets","recommended":false,"class":"Lucky","weapon":"Lacerate","helm":"Forge","cape":"Penitence","description":"Giảm Dodge của mục tiêu để duy trì khả năng tích lũy Corrupted Hunter và hạn chế việc lãng phí Humanity do đánh hụt."}
   ]
 }

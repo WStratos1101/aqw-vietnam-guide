@@ -1,0 +1,353 @@
+{
+  "checkedAt": "2026-11-28",
+  "sources": [
+    {
+      "url": "https://aqwwiki.wikidot.com/raask-s-quests",
+      "path": "content-sources/farm/source-recovery/batch-013-wiki/raask-s-quests.html",
+      "sha256": "d7900ef7af28d781b6eb4e2398f413e7bbf2660b5a4babf6c0578d1cb12bf949"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/oblivion-s-quests",
+      "path": "content-sources/farm/equipment-sets/wiki/oblivion-s-quests.html",
+      "sha256": "6ed4155f67d1929e6eeacec02b6d9d693da7bc08bf4e621566a0438feed062f8"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/oversoul-spirit-s-quests",
+      "path": "content-sources/farm/equipment-sets/seed-research/oversoul-spirit-s-quests.html",
+      "sha256": "8f8326b8bd2d09a5a1817e9926a7aa72591109ae8b365696c83f4cad893d822b"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/vohu-s-quests",
+      "path": "content-sources/farm/review/wiki/vohu-s-quests.html",
+      "sha256": "39e5dd6ad576e2554ceb5f19c0637f0a25284ef1dd28f59f0b1fe7fb87c97b11"
+    }
+  ],
+  "records": [
+    {
+      "id": "stare-of-greed",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/stare-of-greed",
+        "path": "content-sources/farm/review/wiki/stare-of-greed.html",
+        "sha256": "9f64a1c7e4148973d634e0d3c17196769543a7ec00829fbb9be802141ba7f67e"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "seven-circles-merge",
+      "gold": 25
+    },
+    {
+      "id": "stonecrusher-merge",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/stonecrusher-merge",
+        "path": "content-sources/farm/equipment-sets/wiki/stonecrusher-merge.html",
+        "sha256": "85979963257c443234b065f096dc161cf6798e3c88404a99c8779d037e35761e"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "stonecrusher-class-merge-shop"
+    },
+    {
+      "id": "storm-knight",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/storm-knight",
+        "path": "content-sources/farm/review/wiki/storm-knight.html",
+        "sha256": "ff80f2964bf6527039777697670ae1e7e5e381dd3de66754044934ac4f4be40e"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "nulgath-diamond-shop",
+      "damage": {
+        "percent": 40,
+        "targets": [
+          "Elemental"
+        ]
+      }
+    },
+    {
+      "id": "titan-drakath-armor",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/titan-drakath-armor",
+        "path": "content-sources/farm/equipment-sets/wiki/titan-drakath-armor.html",
+        "sha256": "07f3aef8989c2c475ea5e769e8fc41c89fbb54daa44969f43b4578c3ee5b6cb0"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "titan-strike-gear",
+      "damage": {
+        "percent": 30,
+        "targets": [
+          "Chaos"
+        ]
+      }
+    },
+    {
+      "id": "titan-drakath-s-helm",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/titan-drakath-s-helm",
+        "path": "content-sources/farm/equipment-sets/wiki/titan-drakath-s-helm.html",
+        "sha256": "93b4e6480eaa979750d1f0123fc4aefbacdcc71aae7d02295a7bc5e47ac79e47"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "titan-strike-gear",
+      "damage": {
+        "percent": 30,
+        "targets": [
+          "Chaos"
+        ]
+      }
+    },
+    {
+      "id": "titan-drakath-s-tentacles",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/titan-drakath-s-tentacles",
+        "path": "content-sources/farm/equipment-sets/wiki/titan-drakath-s-tentacles.html",
+        "sha256": "e79657dddfc509ad4ed1ea8c0eebe34f91fc5e18766f205fafa7b561b774c16a"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "titan-strike-gear",
+      "damage": {
+        "percent": 30,
+        "targets": [
+          "Chaos"
+        ]
+      }
+    },
+    {
+      "id": "ultra-elemental-warrior",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/ultra-elemental-warrior",
+        "path": "content-sources/farm/equipment-sets/wiki/ultra-elemental-warrior.html",
+        "sha256": "bebe19aedd7027feb0610aa53b5b96e2cae13bedf4d3f4f4034d62df4ccd89c9"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "ultra-elemental-class"
+    },
+    {
+      "id": "umbral-metamorphosis-scythe-and-tome",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/umbral-metamorphosis-scythe-and-tome",
+        "path": "content-sources/farm/equipment-sets/wiki/umbral-metamorphosis-scythe-and-tome.html",
+        "sha256": "bb5c00f15e6295a1d1e456ba361334dd13aa916372cda81b7149fa903d3762db"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "shadowduat-merge-shop",
+      "damage": {
+        "percent": 60,
+        "targets": [
+          "Chaos"
+        ]
+      }
+    },
+    {
+      "id": "undead-spawn-minion",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/undead-spawn-minion",
+        "path": "content-sources/farm/review/wiki/undead-spawn-minion.html",
+        "sha256": "d1ea9b052411c2b5115c5db1fb32db80da72ba05c1b2bbdf4718607ec76d1fd2"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "vulcar-s-merge",
+      "addDirectGuide": true
+    },
+    {
+      "id": "undeathly-soulreaper-of-nulgath",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/undeathly-soulreaper-of-nulgath",
+        "path": "content-sources/farm/equipment-sets/wiki/undeathly-soulreaper-of-nulgath.html",
+        "sha256": "14ebbdb8ae6da25c8dc0d2c214f10eafc3a6040242c37ec6b66037ab1a4d6ad7"
+      },
+      "routeId": "wiki-location",
+      "damage": {
+        "percent": 40,
+        "targets": [
+          "Chaos",
+          "Dragon",
+          "Elemental",
+          "Human",
+          "Undead"
+        ]
+      },
+      "quests": [
+        "oversoul-spirit-s-quests:it-calls-to-you"
+      ],
+      "rewardKind": "choiceRewards",
+      "npc": "Oversoul Spirit",
+      "map": "/join fiendshard"
+    },
+    {
+      "id": "vampire-lord-class-merge",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/vampire-lord-class-merge",
+        "path": "content-sources/farm/equipment-sets/wiki/vampire-lord-class-merge.html",
+        "sha256": "1bf0ea30e342ea545662177c2aad20ab495234b8d200de62845325d8c7593934"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "vampire-lord-merge"
+    },
+    {
+      "id": "void-battlemage",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/void-battlemage",
+        "path": "content-sources/farm/review/wiki/void-battlemage.html",
+        "sha256": "8e0c6f4f3699dcc68fc29f63f8540dd9d021d4d8c4fe40340c7998957c852f35"
+      },
+      "routeId": "wiki-location",
+      "newQuest": {
+        "id": "raask-s-quests:the-flame-dragon",
+        "quest": "The Flame Dragon",
+        "sectionIdentity": "nav-0/panel-4",
+        "source": "https://aqwwiki.wikidot.com/raask-s-quests",
+        "location": "Vasalkar Lair - Attack (2)",
+        "map": "/join lairattack",
+        "npc": "Raask",
+        "previousQuest": "The Dragon Defender",
+        "mapSource": "https://aqwwiki.wikidot.com/vasalkar-lair-attack-2",
+        "monster": "Flame Dragon General (Level 60)",
+        "monsterSource": "https://aqwwiki.wikidot.com/flame-dragon-general",
+        "temporaryInput": "Flame Dragon General Defeated",
+        "panelId": "wiki-tab-0-4"
+      },
+      "quests": [
+        "raask-s-quests:the-flame-dragon"
+      ],
+      "rewardKind": "randomRewards"
+    },
+    {
+      "id": "void-light-of-destiny",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/void-light-of-destiny",
+        "path": "content-sources/farm/review/wiki/void-light-of-destiny.html",
+        "sha256": "eb382f94208cc64c9ed3e1f111a5f33f4f9799256c98abbdba93c71ee9fe05ad"
+      },
+      "routeId": "wiki-location",
+      "damage": {
+        "percent": 75,
+        "targets": [
+          "Undead"
+        ]
+      },
+      "quests": [
+        "oblivion-s-quests:sacrifice-alod-version",
+        "oblivion-s-quests:sacrifice-blod-version"
+      ],
+      "rewardKind": "fixedRewards"
+    },
+    {
+      "id": "void-soul-of-nulgath",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/void-soul-of-nulgath",
+        "path": "content-sources/farm/equipment-sets/wiki/void-soul-of-nulgath.html",
+        "sha256": "5a722730023627137c3babc3dd198855b2ffc442c9067b3aa1b1c9ec3b30e205"
+      },
+      "routeId": "wiki-location",
+      "damage": {
+        "percent": 20,
+        "targets": [
+          "Chaos",
+          "Dragon",
+          "Elemental",
+          "Human",
+          "Undead"
+        ]
+      },
+      "quests": [
+        "oversoul-spirit-s-quests:the-swirling-abyss-gathers"
+      ],
+      "rewardKind": "choiceRewards",
+      "npc": "Oversoul Spirit",
+      "map": "/join fiendshard"
+    },
+    {
+      "id": "war-blade-of-courage",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/war-blade-of-courage",
+        "path": "content-sources/farm/external-guide-evidence/wiki/war-blade-of-courage.html",
+        "sha256": "528d4efeb2aa0f9858880f604a4c82c9839413708d05c8977313c5b160b7b3a8"
+      },
+      "routeId": "ultra-route-war-blade-of-courage",
+      "mergeShop": "ultra-speaker-merge",
+      "damage": {
+        "percent": 75,
+        "targets": [
+          "Undead"
+        ]
+      }
+    },
+    {
+      "id": "war-blade-of-power",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/war-blade-of-power",
+        "path": "content-sources/farm/review/wiki/war-blade-of-power.html",
+        "sha256": "ceb5c1c2ae2144ddb25863b4493d33b1f4258d51e7ecea24e3f502987c901442"
+      },
+      "routeId": "ultra-route-war-blade-of-power",
+      "mergeShop": "ultra-speaker-merge",
+      "damage": {
+        "percent": 75,
+        "targets": [
+          "Dragon"
+        ]
+      }
+    },
+    {
+      "id": "war-blade-of-speed",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/war-blade-of-speed",
+        "path": "content-sources/farm/review/wiki/war-blade-of-speed.html",
+        "sha256": "4453a849887c57877d6b2de07cddc02d32ede68ca752409c9b1c8be295d8c64f"
+      },
+      "routeId": "ultra-route-war-blade-of-speed",
+      "mergeShop": "ultra-speaker-merge",
+      "damage": {
+        "percent": 75,
+        "targets": [
+          "Human"
+        ]
+      }
+    },
+    {
+      "id": "war-blade-of-strength",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/war-blade-of-strength",
+        "path": "content-sources/farm/review/wiki/war-blade-of-strength.html",
+        "sha256": "4a6489f47ee10135e08a7e4f81fefe6230bbd95477cb24affd9fae3388a634d5"
+      },
+      "routeId": "ultra-route-war-blade-of-strength",
+      "mergeShop": "ultra-speaker-merge",
+      "damage": {
+        "percent": 75,
+        "targets": [
+          "Elemental"
+        ]
+      }
+    },
+    {
+      "id": "war-blades-of-courage",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/war-blades-of-courage",
+        "path": "content-sources/farm/review/wiki/war-blades-of-courage.html",
+        "sha256": "d1b9244130601e9cb9fd54e8625e88fed8ebae9bf9474d7d308ce5eec15542c3"
+      },
+      "routeId": "ultra-route-war-blades-of-courage",
+      "mergeShop": "ultra-speaker-merge",
+      "damage": {
+        "percent": 75,
+        "targets": [
+          "Undead"
+        ]
+      }
+    },
+    {
+      "id": "war-blades-of-speed",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/war-blades-of-speed",
+        "path": "content-sources/farm/review/wiki/war-blades-of-speed.html",
+        "sha256": "f91a15aac63e6ce770706624a5bb28065507be0390b3679f4e980b51556aea46"
+      },
+      "routeId": "ultra-route-war-blades-of-speed",
+      "mergeShop": "ultra-speaker-merge",
+      "damage": {
+        "percent": 75,
+        "targets": [
+          "Human"
+        ]
+      }
+    }
+  ]
+}

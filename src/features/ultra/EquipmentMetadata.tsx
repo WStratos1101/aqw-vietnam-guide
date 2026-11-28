@@ -1,4 +1,4 @@
-import { isharmlaEquipmentFor, IsharmlaMaterialRequirements, ISHARMLA_EQUIPMENT_SOURCE } from "./isharmla-equipment";
+import { thalunethEquipmentFor, ThalunethMaterialRequirements, THALUNETH_EQUIPMENT_SOURCE } from "./thaluneth-equipment";
 import challengeEquipment from '../../content/challenges/equipment.json';
 import {ArrowRight,Package,Shield,Swords} from 'lucide-react';
 import metadata from '../../content/ultra/equipment.json';
@@ -20,14 +20,14 @@ function isEquipment(v: unknown): v is EndgameEquipment {
   && Array.isArray(v.materialRequirements) && v.materialRequirements.every(m => isRecord(m) && typeof m.itemId === 'string' && typeof m.name === 'string' && typeof m.quantity === 'number' && typeof m.source === 'string');
 }
 export function equipmentFor(name:string, bossSlug?:string):EndgameEquipment|undefined {
- const custom = isharmlaEquipmentFor(bossSlug, name);
+ const custom = thalunethEquipmentFor(bossSlug, name);
  if (custom) return {
   id: equipmentId(custom.name), name: custom.name, image: custom.artwork?.id ?? null, category: custom.category,
   equipmentType: custom.stable ? 'weapon' : 'armor', levelRequirement: custom.level,
-  damageBoost: { value: custom.boost.value, targetType: custom.boost.targetType, source: ISHARMLA_EQUIPMENT_SOURCE },
+  damageBoost: { value: custom.boost.value, targetType: custom.boost.targetType, source: THALUNETH_EQUIPMENT_SOURCE },
   weaponStability: custom.stable ? 'stable' : 'unknown', baseDamage: custom.baseDamage ?? null,
-  materialRequirements: custom.materials.map(m => ({ ...m, source: ISHARMLA_EQUIPMENT_SOURCE })),
-  source: ISHARMLA_EQUIPMENT_SOURCE, lastVerified: null,
+  materialRequirements: custom.materials.map(m => ({ ...m, source: THALUNETH_EQUIPMENT_SOURCE })),
+  source: THALUNETH_EQUIPMENT_SOURCE, lastVerified: null,
  };
  const aliases: Record<string,string> = { ...metadata.aliases, ...recovery.equipmentAliases };
  const entities: Record<string,unknown> = { ...metadata.entities, ...recovery.equipment, ...challengeEquipment.entities };
@@ -36,7 +36,7 @@ export function equipmentFor(name:string, bossSlug?:string):EndgameEquipment|und
 }
 export function EquipmentStatStrip({name,bossSlug}:{name:string;bossSlug?:string}) {
  const item=equipmentFor(name,bossSlug), range=item?.weaponDamageRange;
- const custom=isharmlaEquipmentFor(bossSlug,name);
+ const custom=thalunethEquipmentFor(bossSlug,name);
  const stability=range
   ? `${range.minimum}–${range.maximum} · ${range.classification==='unknown'?'Chưa xác minh':range.classification.toUpperCase()}`
   : custom?.stable ? `${item?.baseDamage ? `${item.baseDamage} • ` : ''}STABLE` : 'Chưa xác minh';
@@ -47,5 +47,5 @@ export function EquipmentStatStrip({name,bossSlug}:{name:string;bossSlug?:string
  </dl>;
 }
 export const WeaponStatStrip=EquipmentStatStrip;
-export function MaterialRequirements({name,bossSlug}:{name:string;bossSlug?:string}){if(isharmlaEquipmentFor(bossSlug,name))return <IsharmlaMaterialRequirements bossSlug={bossSlug} name={name}/>;const e=equipmentFor(name),materials=e?.materialRequirements??[],tree=e?.materialTree;return <details className="material-requirements"><summary>Nguyên liệu cần thiết<span aria-hidden="true">⌄</span></summary>{tree?<MaterialTree tree={tree} scope={e!.id}/>:materials.length?<ul className="equipment-materials">{materials.map(m=><li key={m.itemId}><Package size={15} aria-hidden="true"/><span>{m.name}</span><strong>×{m.quantity.toLocaleString('vi-VN')}</strong></li>)}</ul>:<p className="material-pending">Đang xác minh nguyên liệu.</p>}</details>;}
+export function MaterialRequirements({name,bossSlug}:{name:string;bossSlug?:string}){if(thalunethEquipmentFor(bossSlug,name))return <ThalunethMaterialRequirements bossSlug={bossSlug} name={name}/>;const e=equipmentFor(name),materials=e?.materialRequirements??[],tree=e?.materialTree;return <details className="material-requirements"><summary>Nguyên liệu cần thiết<span aria-hidden="true">⌄</span></summary>{tree?<MaterialTree tree={tree} scope={e!.id}/>:materials.length?<ul className="equipment-materials">{materials.map(m=><li key={m.itemId}><Package size={15} aria-hidden="true"/><span>{m.name}</span><strong>×{m.quantity.toLocaleString('vi-VN')}</strong></li>)}</ul>:<p className="material-pending">Đang xác minh nguyên liệu.</p>}</details>;}
 export function EquipmentProgressionPath({bossId}:{bossId:string}){const path=metadata.progressionPaths.find(p=>p.bosses.includes(bossId));if(!path)return null;return <nav className="equipment-progression-path" aria-label="Lộ trình tổng quan">{path.steps.map((name,i)=><span key={name}>{i>0&&<ArrowRight size={14} aria-hidden="true"/>}<strong>{name}</strong></span>)}</nav>;}

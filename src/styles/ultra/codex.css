@@ -170,6 +170,9 @@
 .ultra-boss-card:hover .ultra-card-art > :first-child {
   transform: scale(1.035);
 }
+.ultra-boss-card:hover .ultra-card-art > [data-asset-id="ultra-thaluneth-portrait"] {
+  transform: none;
+}
 .ultra-card-copy {
   min-width: 0;
   overflow-wrap: anywhere;

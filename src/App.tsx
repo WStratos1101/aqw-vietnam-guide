@@ -12,6 +12,7 @@ import './styles/ultra/v11.css';
 import './styles/classes/v12.css';
 import {findChallenge} from './content/ultra/challenge-catalog';
 import { NativeGuide } from "./features/NativeGuide";
+import { canonicalUltraPath } from "./lib/thaluneth-identity.mjs";
 import { resolveRoute } from "./lib/routes";
 import React, { useEffect, useState, Component, type ReactNode } from "react";
 import { Header, Footer, Breadcrumb, disclaimer } from "./components/Shell";
@@ -113,7 +114,19 @@ function NotFound() {
 export function App() {
   const [pathname, setPathname] = useState(location.pathname);
   useEffect(() => {
-    const update = async () => {await loadRouteViews(location.pathname);setPathname(location.pathname);};
+    const replaceLegacyPath = () => {
+      const canonical = canonicalUltraPath(location.pathname);
+      if (canonical !== location.pathname)
+        history.replaceState(history.state, "", canonical + location.search + location.hash);
+      return canonical;
+    };
+    const update = async () => {
+      const canonical = replaceLegacyPath();
+      await loadRouteViews(canonical);
+      setPathname(canonical);
+    };
+    const initial = replaceLegacyPath();
+    setPathname(initial);
     const click = async (event: MouseEvent) => {
       if (
         event.defaultPrevented ||
@@ -142,6 +155,7 @@ export function App() {
       )
         return;
       event.preventDefault();
+      url.pathname = canonicalUltraPath(url.pathname);
       try{await loadRouteViews(url.pathname);}catch{location.assign(url.href);return;}
       history.pushState(
         { aqwPrevious: location.pathname + location.search },

@@ -45,14 +45,14 @@ function EnhancementSlots({ choicesFor, selected, onSelect, missing }: {
 }
 
 function AegirEnhancements() {
-  const { builds, source } = aegirEnhancements;
+  const { builds, source, statModel } = aegirEnhancements;
   const recommended = builds.find(build => build.recommended) ?? builds[0];
   const [selected, setSelected] = useState(recommended.id);
   const build = builds.find(candidate => candidate.id === selected) ?? recommended;
   return (
     <section className="aqw-class-enh" data-class-enhancement={aegir.name}>
       <div className="aqw-class-enh__heading">
-        <div><h2>Enhancement</h2><p>Khuyến nghị Forge cho thiết kế fan-made.</p></div>
+        <div><h2>Enhancement</h2></div>
         <a href={source} target="_blank" rel="noreferrer">Tài liệu Artix ↗</a>
       </div>
       <div className="aqw-class-enh__modes" role="group" aria-label="Bộ Enhancement">
@@ -63,7 +63,10 @@ function AegirEnhancements() {
           </button>
         ))}
       </div>
-      <p className="aqw-class-enh__note">{build.description}</p>
+      <div className="aqw-class-enh__class">
+        <h3>Stat Model</h3>
+        <div className="aqw-class-enh__choices"><span>{statModel}</span></div>
+      </div>
       <div className="aqw-class-enh__class">
         <h3><FarmTypeIcon name="Classes" /> Class Enhancement</h3>
         <div className="aqw-class-enh__choices"><span>{build.class}</span></div>

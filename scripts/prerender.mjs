@@ -1,7 +1,10 @@
+import { THALUNETH_PATH } from "../src/lib/thaluneth-identity.mjs";
 import { build } from "esbuild";
 import { pathToFileURL } from "node:url";
 import fs from "node:fs";
 import path from "node:path";
+const siteOrigin = "https://aqwvnc.pages.dev";
+
 await build({
   external: ['/images/*'],
   entryPoints: ["src/server.tsx"],
@@ -54,6 +57,22 @@ try {
         /(<meta property="og:description" content=")[^"]*/,
         `$1${escape(rendered.description)}`,
       );
+    if (route === THALUNETH_PATH) {
+      const canonical = new URL(route, siteOrigin).href;
+      const metadata = JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        url: canonical,
+        name: rendered.title,
+        description: rendered.description,
+      }).replaceAll("<", "\\u003c");
+      html = html.replace("</head>", [
+        `<link rel="canonical" href="${escape(canonical)}">`,
+        `<meta property="og:url" content="${escape(canonical)}">`,
+        `<script type="application/ld+json">${metadata}</script>`,
+        "</head>",
+      ].join("\n"));
+    }
     if (globalThis.__AQW_BODY__)
       html = html.replace(
         "</body>",
@@ -70,6 +89,17 @@ try {
     );
   }
   fs.writeFileSync("dist/routes.json", JSON.stringify(routes, null, 2));
+  const sitemapUrls = routes.map(route => {
+    const url = new URL(route, siteOrigin).href.replaceAll("&", "&amp;");
+    return `  <url><loc>${url}</loc></url>`;
+  });
+  fs.writeFileSync("dist/sitemap.xml", [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...sitemapUrls,
+    "</urlset>",
+    "",
+  ].join("\n"));
   console.log(`Prerendered ${routes.length} routes and 404 HTML.`);
 } finally {
   fs.rmSync(".build-tmp", { recursive: true, force: true });

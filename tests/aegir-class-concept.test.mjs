@@ -29,8 +29,8 @@ test('standalone Endgame concept has all slots, passives and no acquisition step
   assert.equal(body.acquisition.methods.length, 1);
   assert.equal(method.verificationStatus, 'concept');
   assert.equal(method.merge.mergeShop, 'Hunter Song');
-  assert.equal(method.merge.map, "Ultra Ishar'mla");
-  assert.equal(method.merge.mapHref, '/ultra-boss/ultra-isharmla');
+  assert.equal(method.merge.map, "Ultra Thalu’neth");
+  assert.equal(method.merge.mapHref, '/ultra-boss/ultra-thaluneth');
   assert.equal(method.merge.materials, null);
   assert.deepEqual(method.merge.prerequisiteItems, []);
   assert.deepEqual(body.acquisition.reviewedPages, []);
@@ -54,7 +54,7 @@ test('standalone Endgame concept has all slots, passives and no acquisition step
   const effects = targetEffects(body.skills.find(s => s.skillNumber === 3));
   const sharedBurden = effects.find(e => e.name === 'Shared Burden');
   assert.deepEqual(sharedBurden.targets, ['ALLY']);
-  assert.equal(sharedBurden.text, 'Giảm 20% All Out và 30% Healing Intake, tăng 20% All In trong 4 giây. Không cộng dồn. Mỗi lần sử dụng làm mới thời hạn kể cả khi đánh hụt.');
+  assert.equal(sharedBurden.text, 'Giảm 10% All Out và 15% Healing Intake, tăng 10% All In của đồng minh trong 4 giây. Không cộng dồn. Mỗi lần sử dụng làm mới thời hạn kể cả khi đánh hụt.');
   assert.ok(effects.some(e => e.name === 'Oath of Drowning' && e.targets.includes('ENEMY')));
 });
 
@@ -108,9 +108,10 @@ test("ANH resource and item registry match the Class Codex export", () => {
   assert.equal(resource.automaticCombatRecovery, false);
   assert.equal(resource.naturalRecovery, "Rest");
   assert.ok(body.skills.filter(s => s.passive).every(s => s.humanityCost === 0));
-  const effects = body.skills.find(s => s.skillNumber === 5).effects.filter(e => /\nHồi .*Humanity/.test(e.text));
+  const effects = body.skills.find(s => s.skillNumber === 5).effects.filter(e => /^(?:Không hồi Humanity|Tiêu thụ toàn bộ Corrupted Hunter)/.test(e.text));
   assert.deepEqual(effects, [
-    { text: "Tiêu thụ toàn bộ Corrupted Hunter.\nHồi 10 Humanity nếu bản thân có dưới 20 stack Corrupted Hunter.", targets: ["SELF"] },
+    { text: "Không hồi Humanity nếu bản thân không có stack Corrupted Hunter.", targets: ["SELF"] },
+    { text: "Tiêu thụ toàn bộ Corrupted Hunter.\nHồi 10 Humanity nếu bản thân có từ 1 đến 19 stack Corrupted Hunter.", targets: ["SELF"] },
     { text: "Tiêu thụ toàn bộ Corrupted Hunter.\nHồi đầy Humanity nếu bản thân có đủ 20 stack Corrupted Hunter.", targets: ["SELF"] },
   ]);
   assert.equal(wish.id, "wish-of-hunter");
@@ -124,7 +125,7 @@ test("ANH resource and item registry match the Class Codex export", () => {
   assert.equal(wish.cooldownSeconds, 30);
   assert.equal(wish.image, "/images/aqw/class-items/tidal-elegy.png");
   assert.deepEqual([...fs.readFileSync("public" + wish.image).subarray(0, 8)], [137,80,78,71,13,10,26,10]);
-  const boss = read('src/content/ultra/isharmla-encounter.json').boss;
+  const boss = read('src/content/ultra/thaluneth-encounter.json').boss;
   assert.deepEqual(boss.accessRequirements, ["Hoàn thành Migration of Sea Saga. Level 80 trở lên."]);
 });
 
@@ -171,5 +172,49 @@ test('new timings and independent SELF effects match the exported specification'
   const builds = read('src/content/classes/aegir-enhancements.json').builds;
   assert.equal(builds.length, 5);
   assert.deepEqual(builds.filter(b => b.recommended).map(b => b.id), ['standard']);
-  assert.ok(builds.every(b => b.class === 'Hybrid' && b.cape === 'Penitence'));
+  assert.ok(builds.every(b => b.cape === 'Penitence'));
+  assert.deepEqual(builds.map(b => b.class), ['Lucky', 'Fighter', 'Lucky', 'Lucky', 'Lucky']);
+  assert.deepEqual(builds.map(b => [b.weapon, b.helm]), [
+    ['Valiance', 'Forge'], ['Valiance', 'Hearty'], ['Ravenous', 'Forge'],
+    ["Arcana's Concerto", 'Forge'], ['Lacerate', 'Forge'],
+  ]);
+  assert.equal(spec.identity.statModel, 'Full Hybrid');
+  assert.equal(read('src/content/classes/aegir-enhancements.json').statModel, spec.identity.statModel);
+  const panel = fs.readFileSync('src/features/classes/ClassEnhancementPanel.tsx', 'utf8');
+  const anhPanel = panel.split('function AegirEnhancements()')[1].split('export function ClassEnhancementPanel')[0];
+  assert.doesNotMatch(anhPanel, /build\.description|Khuyến nghị Forge cho thiết kế fan-made/);
+  assert.match(panel.split('export function ClassEnhancementPanel')[1], /aqw-class-enh__note/);
+});
+
+
+test('balance patch locks nuke power and resource protection in source and export', () => {
+  assert.equal(profile.id, 'aegirs-unnamed-hunter');
+  assert.equal(spec.stack.maxStacks, 20);
+  assert.equal(spec.stack.durationSeconds, 6);
+  assert.equal(spec.stack.target, 'self');
+  assert.equal(spec.stack.allInPerStack * spec.stack.maxStacks, 0.4);
+  assert.equal(spec.skill5.baseMultiplierAtFullStacks, 80);
+  assert.equal(spec.skill5.fullInsightMultiplier, 1.15);
+  assert.equal(spec.skill5.requiresInsightStacks, 6);
+  const maximum = spec.skill5.baseMultiplierAtFullStacks * spec.skill5.fullInsightMultiplier;
+  assert.ok(Math.abs(maximum - 92) < 1e-9);
+  assert.ok(Math.abs(maximum * 6000 - 552000) < 1e-6);
+  assert.equal(spec.skill5.baseMultiplierAtFullStacks * 6000, 480000);
+  assert.equal(humanity.resource.autoAttackHoldsAtOrBelow, 2);
+  assert.match(humanity.resource.description.join(' '), /tự chạy lại khi có trên 2/);
+  assert.deepEqual(humanity.resource.finisherRecovery, { zero: 0, partialMinStacks: 1, partial: 10, fullAtStacks: 20 });
+  const burden = spec.buffsDebuffs.find(a => a.id === 'shared-burden');
+  assert.deepEqual(burden.stats, { allOut: -.1, healingIntake: -.15, allIn: .1 });
+  assert.equal(burden.stackable, false);
+  assert.equal(burden.refreshOnCast, true);
+  assert.equal(burden.appliesOnMiss, true);
+  assert.equal(burden.appliesToSelf, false);
+  const erosion = spec.buffsDebuffs.find(a => a.id === 'erosion');
+  assert.equal(erosion.maxStacks, 6);
+  assert.equal(erosion.durationSeconds, 4);
+  assert.equal(erosion.refreshOnApply, true);
+  assert.equal(erosion.statsPerStack.dodge * erosion.maxStacks, -.06);
+  assert.equal(erosion.statsPerStack.allOut * erosion.maxStacks, -.18);
+  assert.match(body.skills.find(s => s.skillNumber === 4).effects.find(e => e.name === 'Erosion').text, /tối đa 6 stack/);
+  assert.ok(rotations.nuke.casts.filter(row => row.skill === 1).every(row => row.humanity_before > 2));
 });

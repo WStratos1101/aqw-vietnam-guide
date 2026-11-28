@@ -1,4 +1,4 @@
-import { normalizeIsharmlaDisplay } from '../../lib/isharmla-display';
+import { normalizeThalunethDisplay } from '../../lib/thaluneth-display';
 import { isUltraGuideContent } from "../../lib/ultra-progress";
 import { useEffect, useState } from "react";
 import type { ContentSection } from "../../types/content";
@@ -11,7 +11,7 @@ function initialContent(bossId: string) {
 }
 export function useUltraContent(boss: UltraBoss) {
   const [content, setContent] = useState<UltraGuideContent | null>(() =>
-    normalizeIsharmlaDisplay(initialContent(boss.id), boss.slug),
+    normalizeThalunethDisplay(initialContent(boss.id), boss.slug),
   );
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
@@ -26,7 +26,7 @@ export function useUltraContent(boss: UltraBoss) {
       .then((value) => {
         if (!isUltraGuideContent(value, boss.id))
           throw Error("Dữ liệu hướng dẫn chưa hợp lệ.");
-        setContent(normalizeIsharmlaDisplay(value, boss.slug));
+        setContent(normalizeThalunethDisplay(value, boss.slug));
         setError("");
       })
       .catch((e) => {

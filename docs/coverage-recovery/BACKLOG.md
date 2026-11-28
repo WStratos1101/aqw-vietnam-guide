@@ -124,3 +124,21 @@ The repo's `scripts/build-farm-v2.mjs` is the data generator, not a coverage-v1 
 
 - 20 ID, 288 khóa. Sau audit còn 16 missing, 208 in_progress, 64 complete. 19 boost hoàn tất, 5 availability có thêm chứng cứ, 2 Base Level hoàn tất. 5 khóa direct merge được chứng minh N/A và vẫn hiện missing theo scanner. [Báo cáo](BATCH-010.md) · [Ledger](BATCH-010-evidence.csv) · [Trường còn mở](BATCH-010-unresolved.csv)
 - QA PASS. 37/37 test sau build, Chromium 40/40, 20/20 ảnh khớp nguồn và hash, 703 record ngoài batch giữ nguyên. Batch 011 chưa chạy. [QA](../../artifacts/qa/batch-010/verification.json)
+
+
+## BATCH 012 — PARTIAL (2026-11-28)
+
+- 20 ID, 286 khóa. Audit sau sửa còn 22 missing, 131 in_progress và 133 complete. Chứng minh 16 khóa N/A ở bước nhận shop/merge. Còn thiếu xác minh tại game hoặc material leaf ở từng hồ sơ. [Báo cáo](BATCH-012.md) · [Ledger](BATCH-012-evidence.csv) · [Trường còn mở](BATCH-012-unresolved.csv)
+- QA PASS. git diff --check, typecheck, lint và production build PASS. Regenerate Farm, bundle và prerender cuối thành công. 17/17 test targeted, 40/40 test sau build và 40/40 ca Chromium tại 375px/1440px. Batch 013 chưa chạy.
+
+
+## BATCH 013 — PARTIAL (2026-11-28)
+
+- 20 ID, 395 khóa gốc. Sau audit có 19 missing, 182 in_progress, 193 complete và 1 unobserved. Có 10 khóa Merge có bằng chứng N/A. Khóa quest trống của Void BattleMage được thay bằng khóa Raask thật. [Báo cáo](BATCH-013.md) · [Ledger](BATCH-013-evidence.csv) · [Trường còn mở](BATCH-013-unresolved.csv)
+- QA PASS. git diff --check, typecheck, lint, production build và prerender PASS. 18/18 test targeted, 41/41 test sau build, Chromium 40/40 ca ở 375px và 1440px. Registry giữ nguyên 804 quest cũ, thêm đúng một quest Raask. Batch 014 chưa chạy.
+
+
+## BATCH 014 — PARTIAL (2026-11-28)
+
+- 20 ID, 296 khóa. Audit sau sửa còn 6 missing, 115 in_progress, 171 complete và 4 unobserved. Có 5 trường Shop/Merge có chứng cứ N/A. Hai tuyến Adept giữ đúng Artifact Hunting và Astral Mantle tách Valiance/Elysium. [Báo cáo](BATCH-014.md) · [Ledger](BATCH-014-evidence.csv) · [Trường còn mở](BATCH-014-unresolved.csv)
+- QA PASS. git diff --check, typecheck, lint, production build và prerender PASS. 18/18 test targeted, 41/41 test sau build, Chromium 40/40 ca ở 375px và 1440px. Batch 015 chưa chạy.

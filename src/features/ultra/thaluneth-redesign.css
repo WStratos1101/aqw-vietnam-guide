@@ -1,0 +1,296 @@
+/* Thalu’neth V6 — use the Ultra Nulgath component system, not a new visual theme.
+   All new rules are scoped. Header, hero, inspection, taunt and related bosses
+   inherit src/styles/ultra/codex.css without local overrides. */
+.ultra-codex.thaluneth-v6 {
+  --ish-n6-border: var(--ultra-border);
+  --ish-n6-panel: var(--u-panel);
+  --ish-n6-muted: var(--u-muted);
+  --ish-n6-ink: var(--u-text);
+  --ish-n6-accent: var(--boss-accent);
+}
+.ultra-codex.thaluneth-v6 :is(.ish-n6-tactics,.ish-n6-teams,.ish-n6-rewards) > h2 {
+  margin-bottom: 18px;
+}
+.ultra-codex.thaluneth-v6 :is(.ish-n6-tactics,.ish-n6-teams,.ish-n6-rewards) > .ultra-eyebrow {
+  margin-bottom: 6px;
+}
+.ultra-codex.thaluneth-v6 .ish-n6-origin {
+  display: block;
+  margin-top: 16px;
+  padding-left: 12px;
+  border-left: 2px solid var(--ish-n6-accent);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ish-n6-muted);
+}
+.ultra-codex.thaluneth-v6 .ish-n6-lore {
+  max-width: 540px;
+  margin-top: 18px;
+  border-top: 1px solid var(--ish-n6-border);
+  padding-top: 15px;
+}
+.ultra-codex.thaluneth-v6 .ish-n6-lore summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  cursor: pointer; font-weight: 700; font-size: 13px; list-style: none;
+}
+.ultra-codex.thaluneth-v6 .ish-n6-lore summary::-webkit-details-marker { display: none; }
+.ultra-codex.thaluneth-v6 .ish-n6-lore[open] summary svg { transform: rotate(180deg); }
+.ultra-codex.thaluneth-v6 .ish-n6-lore p {
+  color: var(--ish-n6-muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 15px 0 0;
+}
+.ultra-codex.thaluneth-v6 .ish-n6-phase-tabs,
+.ultra-codex.thaluneth-v6 .ish-n6-team-switch {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  border-bottom: 1px solid var(--ish-n6-border);
+  gap: 0;
+  margin: 28px 0 0;
+}
+.ultra-codex.thaluneth-v6 .ish-n6-phase-tabs button,
+.ultra-codex.thaluneth-v6 .ish-n6-team-switch button {
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--ish-n6-muted);
+  text-align: left;
+  padding: 18px 19px 14px;
+  min-width: 0;
+  transition: color var(--ultra-tab,var(--ultra-fast)),background var(--ultra-tab,var(--ultra-fast));
+}
+.ultra-codex.thaluneth-v6 .ish-n6-phase-tabs button + button,
+.ultra-codex.thaluneth-v6 .ish-n6-team-switch button + button {
+  border-left: 1px solid var(--ish-n6-border);
+}
+.ultra-codex.thaluneth-v6 .ish-n6-phase-tabs button[aria-selected=true],
+.ultra-codex.thaluneth-v6 .ish-n6-team-switch button[aria-selected=true] {
+  border-bottom-color: var(--ish-n6-accent);
+  background: var(--ish-n6-panel);
+  color: var(--ish-n6-ink);
+}
+.ultra-codex.thaluneth-v6 .ish-n6-phase-tabs small,
+.ultra-codex.thaluneth-v6 .ish-n6-index {
+  display: block;
+  font-size: 11px;
+  color: var(--ish-n6-accent);
+  letter-spacing: .12em;
+  font-weight: 800;
+}
+.ultra-codex.thaluneth-v6 .ish-n6-phase-tabs strong { display: block; font-size: clamp(17px,2.2vw,26px); line-height: 1.2; margin-top: 8px; }
+.ultra-codex.thaluneth-v6 .ish-n6-phase-body {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  gap: clamp(24px,5vw,60px);
+  padding: clamp(23px,3vw,39px);
+  border: 1px solid var(--ish-n6-border);
+  border-top: 0;
+  background: var(--ish-n6-panel);
+}
+.ultra-codex.thaluneth-v6 .ish-n6-phase-body h3 {
+  margin: 0 0 17px;
+  font-size: clamp(23px,2.5vw,35px);
+  line-height: 1.2;
+}
+.ultra-codex.thaluneth-v6 .ish-n6-phase-body h4 { margin: 0 0 12px; font-size: 15px; }
+.ultra-codex.thaluneth-v6 .ish-n6-phase-body p { margin: 0 0 14px; color: var(--ish-n6-muted); }
+.ultra-codex.thaluneth-v6 .ish-n6-phase-body .ish-n6-cue { color: var(--ish-n6-accent); font-style: italic; font-size: 17px; }
+.ultra-codex.thaluneth-v6 .ish-n6-protocol {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  margin: 18px 0 44px;
+  border: 1px solid var(--ish-n6-border);
+  background: var(--ish-n6-panel);
+}
+.ultra-codex.thaluneth-v6 .ish-n6-protocol > div {
+  min-width: 0;
+  padding: 18px 20px;
+  border-right: 1px solid var(--ish-n6-border);
+}
+.ultra-codex.thaluneth-v6 .ish-n6-protocol > div:last-child { border-right: 0; }
+.ultra-codex.thaluneth-v6 .ish-n6-protocol strong { display: block; font-size: clamp(22px,2.5vw,36px); color: var(--ish-n6-accent); font-variant-numeric: tabular-nums; }
+.ultra-codex.thaluneth-v6 .ish-n6-protocol span { font-size: 12px; color: var(--ish-n6-muted); }
+.ultra-codex.thaluneth-v6 .ish-n6-subtitle { margin: 0 0 20px; font-size: clamp(22px,2.2vw,30px); }
+.ultra-codex.thaluneth-v6 .ish-n6-duties,
+.ultra-codex.thaluneth-v6 .ish-n6-reward-layout { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; }
+.ultra-codex.thaluneth-v6 .ish-n6-duties article,
+.ultra-codex.thaluneth-v6 .ish-n6-reward-layout > article {
+  min-width: 0;
+  border: 1px solid var(--ish-n6-border);
+  background: var(--ish-n6-panel);
+  padding: clamp(20px,2.4vw,32px);
+}
+.ultra-codex.thaluneth-v6 .ish-n6-duty-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.ultra-codex.thaluneth-v6 .ish-n6-duty-heading svg { color: var(--ish-n6-accent); flex: 0 0 auto; }
+.ultra-codex.thaluneth-v6 .ish-n6-duty-heading h4 { margin: 0; font-size: 18px; }
+.ultra-codex.thaluneth-v6 .ish-n6-duties p { font-size: 14px; margin: 0 0 10px; color: var(--ish-n6-muted); }
+.ultra-codex.thaluneth-v6 .ish-n6-duty-target b { color: var(--ish-n6-ink); }
+.ultra-codex.thaluneth-v6 .ish-n6-warning {
+  border-bottom: 1px solid var(--ish-n6-border);
+  display: flex;
+  gap: 13px;
+  padding: 18px 2px;
+  margin-bottom: 28px;
+}
+.ultra-codex.thaluneth-v6 .ish-n6-warning svg { color: var(--ish-n6-accent); flex: 0 0 auto; }
+.ultra-codex.thaluneth-v6 .ish-n6-warning p { margin: 0; font-size: 14px; }
+.ultra-codex.thaluneth-v6 .ish-n6-disclosure {
+  border-bottom: 1px solid var(--ish-n6-border);
+}
+.ultra-codex.thaluneth-v6 .ish-n6-disclosure summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 15px;
+  padding: 22px 0; font-size: 17px; font-weight: 700; cursor: pointer; list-style: none;
+}
+.ultra-codex.thaluneth-v6 .ish-n6-disclosure summary::-webkit-details-marker { display: none; }
+.ultra-codex.thaluneth-v6 .ish-n6-disclosure[open] summary svg { transform: rotate(180deg); }
+.ultra-codex.thaluneth-v6 .ish-n6-disclosure-lead { color: var(--ish-n6-muted); }
+.ultra-codex.thaluneth-v6 .ish-n6-timeline {
+  display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 0;
+  list-style: none; margin: 10px 0 30px; padding: 0;
+  border: 1px solid var(--ish-n6-border);
+}
+.ultra-codex.thaluneth-v6 .ish-n6-timeline li { min-width: 0; padding: 18px; border-right: 1px solid var(--ish-n6-border); }
+.ultra-codex.thaluneth-v6 .ish-n6-timeline li:last-child { border-right: 0; }
+.ultra-codex.thaluneth-v6 .ish-n6-timeline strong { display: block; font-size: 13px; margin-bottom: 11px; }
+.ultra-codex.thaluneth-v6 .ish-n6-timeline span { display: block; font-size: 13px; color: var(--ish-n6-muted); }
+.ultra-codex.thaluneth-v6 .ish-n6-failure-list { padding-left: 25px; margin: 0 0 23px; }
+.ultra-codex.thaluneth-v6 .ish-n6-failure-list li { margin: 0 0 10px; }
+.ultra-codex.thaluneth-v6 .ish-n6-team-switch { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.ultra-codex.thaluneth-v6 .ish-n6-team-switch button { font-size: 14px; font-weight: 700; }
+.ultra-codex.thaluneth-v6 .ish-n6-team-panel { padding: 25px 0 0; }
+.ultra-codex.thaluneth-v6 .ish-n6-team-panel > h3 { font-size: clamp(22px,2.2vw,32px); margin: 0 0 10px; }
+.ultra-codex.thaluneth-v6 .ish-n6-team-panel > p { color: var(--ish-n6-muted); margin: 0 0 24px; max-width: 85ch; }
+.ultra-codex.thaluneth-v6 .ish-n6-roles { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.ultra-codex.thaluneth-v6 .ish-n6-roles article { min-width: 0; background: var(--ish-n6-panel); border: 1px solid var(--ish-n6-border); padding: 20px; }
+.ultra-codex.thaluneth-v6 .ish-n6-roles h4 { font-size: clamp(17px,1.5vw,23px); margin: 11px 0; line-height: 1.2; overflow-wrap: anywhere; }
+.ultra-codex.thaluneth-v6 .ish-n6-roles .ish-n6-role { min-height: 50px; color: var(--ish-n6-muted); font-size: 13px; }
+.ultra-codex.thaluneth-v6 .ish-n6-roles details { border-top: 1px solid var(--ish-n6-border); padding-top: 12px; }
+.ultra-codex.thaluneth-v6 .ish-n6-roles summary { cursor: pointer; display: flex; justify-content: space-between; font-size: 13px; list-style: none; font-weight: 700; }
+.ultra-codex.thaluneth-v6 .ish-n6-roles summary::-webkit-details-marker { display: none; }
+.ultra-codex.thaluneth-v6 .ish-n6-roles details p { font-size: 13px; color: var(--ish-n6-muted); margin-bottom: 0; }
+.ultra-codex.thaluneth-v6 .ish-n6-reward-layout h3 { font-size: clamp(23px,2.5vw,38px); margin: 14px 0 16px; line-height: 1.17; }
+.ultra-codex.thaluneth-v6 .ish-n6-reward-layout p { color: var(--ish-n6-muted); font-size: 14px; }
+.ultra-codex.thaluneth-v6 .ish-n6-unknown { display: inline-block; border-top: 2px solid var(--ish-n6-accent); padding-top: 15px; margin-top: 20px; font-size: 12px; color: var(--ish-n6-accent); font-weight: 800; }
+.ultra-codex.thaluneth-v6 .ish-n6-quest-steps { list-style: none; padding: 0; margin: 0; }
+.ultra-codex.thaluneth-v6 .ish-n6-quest-steps li { display: grid; grid-template-columns: 36px 1fr; gap: 15px; align-items: start; padding: 16px 0; border-top: 1px solid var(--ish-n6-border); font-size: 14px; }
+.ultra-codex.thaluneth-v6 .ish-n6-quest-steps li > strong { color: var(--ish-n6-accent); }
+.ultra-codex.thaluneth-v6 .ish-n6-footnote { font-size: 12px!important; line-height: 1.65; }
+@media (max-width: 1080px) {
+  .ultra-codex.thaluneth-v6 .ish-n6-roles { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ultra-codex.thaluneth-v6 .ish-n6-timeline { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .ultra-codex.thaluneth-v6 .ish-n6-timeline li { border-bottom: 1px solid var(--ish-n6-border); }
+}
+@media (max-width: 740px) {
+  .ultra-codex.thaluneth-v6 .ish-n6-phase-body,
+  .ultra-codex.thaluneth-v6 .ish-n6-duties,
+  .ultra-codex.thaluneth-v6 .ish-n6-reward-layout { grid-template-columns: 1fr; }
+  .ultra-codex.thaluneth-v6 .ish-n6-protocol { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .ultra-codex.thaluneth-v6 .ish-n6-protocol > div:nth-child(2) { border-right: 0; }
+  .ultra-codex.thaluneth-v6 .ish-n6-protocol > div:nth-child(-n+2) { border-bottom: 1px solid var(--ish-n6-border); }
+  .ultra-codex.thaluneth-v6 .ish-n6-timeline { grid-template-columns: 1fr; }
+  .ultra-codex.thaluneth-v6 .ish-n6-timeline li { border-right: 0; }
+}
+@media (max-width: 480px) {
+  .ultra-codex.thaluneth-v6 .ish-n6-phase-tabs button { padding: 13px 10px; }
+  .ultra-codex.thaluneth-v6 .ish-n6-phase-tabs strong { font-size: 15px; }
+  .ultra-codex.thaluneth-v6 .ish-n6-team-switch button { font-size: 12px; padding: 13px 10px; }
+  .ultra-codex.thaluneth-v6 .ish-n6-roles { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ultra-codex.thaluneth-v6 :is(.ish-n6-phase-body,.ish-n6-team-panel) { animation: none!important; }
+}
+
+/* V7: Thalu’neth-only upgrade. Uses the Speaker Taunt board, Darkon phase
+   language and the shared RPGEquipmentSelector without changing site globals. */
+.ultra-codex.thaluneth-v7 {
+  --ish-v7-border: var(--ultra-border);
+  --ish-v7-muted: var(--u-muted);
+  --ish-v7-accent: var(--boss-accent);
+}
+/* The two removed notes are generated in EnemyInspection's quick-note section.
+   Hide that redundant block only for Thalu’neth. V4 data remains untouched. */
+.ultra-codex.thaluneth-v7 .enemy-notes { display: none; }
+.ultra-codex.thaluneth-v7 .ish-v7-phases > .ultra-eyebrow,
+.ultra-codex.thaluneth-v7 .ish-v7-taunt > .ultra-eyebrow,
+.ultra-codex.thaluneth-v7 .ish-v7-equipment > .ultra-eyebrow { margin-bottom: 9px; }
+.ultra-codex.thaluneth-v7 .ish-v7-phase-selector {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+.ultra-codex.thaluneth-v7 .ish-v7-phase-selector::before {
+  width: calc((100% - 8px)/3);
+}
+.ultra-codex.thaluneth-v7 .ish-v7-phase-selector button {
+  font-size: clamp(10px,1vw,13px);
+  line-height: 1.25;
+  text-align: center;
+  padding: 10px 6px;
+  white-space: normal;
+}
+.ultra-codex.thaluneth-v7 .ish-v7-transition {
+  border: 1px solid var(--ish-v7-border);
+  border-top: 0;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  gap: 5px 16px;
+  padding: 16px 20px;
+}
+.ultra-codex.thaluneth-v7 .ish-v7-transition strong { color: var(--ish-v7-accent); font-size: 14px; letter-spacing: .045em; }
+.ultra-codex.thaluneth-v7 .ish-v7-transition span { color: var(--ish-v7-muted); font-size: 12px; }
+.ultra-codex.thaluneth-v7 .ish-v7-transition p { grid-column: 1/-1; margin: 3px 0 0; line-height: 1.6; }
+.ultra-codex.thaluneth-v7 .ish-v7-tactical { margin-top: 24px; }
+.ultra-codex.thaluneth-v7 .ish-v7-tactical .tactical-overview,
+.ultra-codex.thaluneth-v7 .ish-v7-tactical .tactical-formation {
+  border: 1px solid var(--ish-v7-border);
+}
+.ultra-codex.thaluneth-v7 .ish-v7-phase-lore { color: var(--ish-v7-muted); margin-bottom: 0; }
+.ultra-codex.thaluneth-v7 .ish-v7-phase-stats { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0; margin: 0 0 16px; }
+.ultra-codex.thaluneth-v7 .ish-v7-phase-stats > div { padding: 13px 11px; border-bottom: 1px solid var(--ish-v7-border); }
+.ultra-codex.thaluneth-v7 .ish-v7-phase-stats dt { font-size: 11px; color: var(--ish-v7-muted); margin: 0 0 5px; }
+.ultra-codex.thaluneth-v7 .ish-v7-phase-stats dd { margin: 0; font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ultra-codex.thaluneth-v7 .ish-v7-phase-task { border-left: 3px solid var(--ish-v7-accent); padding: 8px 0 8px 15px; color: var(--u-text); line-height: 1.65; }
+.ultra-codex.thaluneth-v7 .ish-v7-phases .ish-n6-protocol { margin-top: 20px; margin-bottom: 24px; }
+.ultra-codex.thaluneth-v7 .ish-v7-tutorial { border: 1px solid var(--ish-v7-border); background: var(--u-panel); padding: 20px; }
+.ultra-codex.thaluneth-v7 .ish-v7-tutorial > h3 { margin: 0 0 17px; font-size: 22px; }
+.ultra-codex.thaluneth-v7 .ish-v7-tutorial .speaker-lessons { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.ultra-codex.thaluneth-v7 .ish-v7-tutorial .speaker-lessons article { border: 1px solid var(--ish-v7-border); padding: 14px; min-width: 0; background: var(--u-bg); }
+.ultra-codex.thaluneth-v7 .ish-v7-tutorial .speaker-lessons h4 { margin: 0 0 9px; font-size: 12px; display: flex; gap: 8px; align-items: center; }
+.ultra-codex.thaluneth-v7 .ish-v7-tutorial .speaker-lessons h4 svg { color: var(--ish-v7-accent); flex: 0 0 auto; }
+.ultra-codex.thaluneth-v7 .ish-v7-tutorial .speaker-lessons p { margin: 0; color: var(--ish-v7-muted); font-size: 13px; line-height: 1.55; }
+.ultra-codex.thaluneth-v7 .ish-v7-swap-flow { display: grid; gap: 0; margin-top: 16px; border-top: 1px solid var(--ish-v7-border); }
+.ultra-codex.thaluneth-v7 .ish-v7-swap-flow > div { display: grid; gap: 4px; padding: 11px 0; border-bottom: 1px solid var(--ish-v7-border); font-size: 13px; }
+.ultra-codex.thaluneth-v7 .ish-v7-swap-flow strong { color: var(--u-text); }
+.ultra-codex.thaluneth-v7 .ish-v7-swap-flow span,
+.ultra-codex.thaluneth-v7 .ish-v7-swap-flow small { color: var(--ish-v7-muted); }
+.ultra-codex.thaluneth-v7 .ish-v7-swap-flow small { display: flex; align-items: flex-start; gap: 8px; padding-top: 12px; }
+.ultra-codex.thaluneth-v7 .ish-v7-board { border-color: var(--ish-v7-border); background: var(--u-bg); color: var(--u-text); }
+.ultra-codex.thaluneth-v7 .ish-v7-board > header { padding: 22px 18px 8px; }
+.ultra-codex.thaluneth-v7 .ish-v7-board h3 { font-size: 21px; }
+.ultra-codex.thaluneth-v7 .ish-v7-board header p { color: var(--ish-v7-muted); }
+.ultra-codex.thaluneth-v7 .ish-v7-board-tabs { padding: 12px; }
+.ultra-codex.thaluneth-v7 .ish-v7-board-tabs button { border-color: var(--ish-v7-border); background: var(--u-panel); color: var(--u-text); }
+.ultra-codex.thaluneth-v7 .ish-v7-board-tabs button[aria-pressed=true] { border-color: var(--ish-v7-accent); background: var(--ish-v7-accent); color: var(--u-bg); }
+.ultra-codex.thaluneth-v7 .ish-v7-board-tabs button[aria-pressed=true] small { color: inherit; }
+.ultra-codex.thaluneth-v7 .ish-v7-rotation { padding: 0 12px 16px; overflow-x: auto; }
+.ultra-codex.thaluneth-v7 .ish-v7-rotation .rotation-row { grid-template-columns: 32px minmax(110px,1fr) minmax(92px,.9fr) minmax(85px,.65fr); }
+.ultra-codex.thaluneth-v7 .ish-v7-rotation .rotation-row > * { overflow-wrap: anywhere; }
+.ultra-codex.thaluneth-v7 .ish-v7-rotation .rotation-row span { font-size: 12px; }
+.ultra-codex.thaluneth-v7 .ish-v7-note { border-top: 1px solid var(--ish-v7-border); }
+.ultra-codex.thaluneth-v7 .ish-v7-note summary { cursor: pointer; font-size: 12px; padding: 9px 5px; color: var(--ish-v7-accent); display: flex; justify-content: space-between; }
+.ultra-codex.thaluneth-v7 .ish-v7-note p { margin: 6px 5px 12px; font-size: 12px; line-height: 1.55; color: var(--ish-v7-muted); }
+.ultra-codex.thaluneth-v7 .ish-v7-board-caption { padding: 0 16px 18px; font-size: 11px; color: var(--ish-v7-muted); }
+/* Use the shared stat strip and material panel; obsolete V7 copies are gone. */
+.ultra-codex.thaluneth-v7 .ish-v7-equipment .ultra-quest-table { margin-top: 14px; }
+.ultra-codex.thaluneth-v7 .ish-v7-equipment .ultra-quest > div:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 980px) {
+  .ultra-codex.thaluneth-v7 .ish-v7-tutorial .speaker-lessons { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .ultra-codex.thaluneth-v7 .ish-v7-phase-selector button { font-size: 10px; }
+  .ultra-codex.thaluneth-v7 .ish-v7-transition { grid-template-columns: 1fr; }
+  .ultra-codex.thaluneth-v7 .ish-v7-rotation .rotation-row { min-width: 430px; }
+  .ultra-codex.thaluneth-v7 .ish-v7-tactical .tactical-layout { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ultra-codex.thaluneth-v7 :is(.ish-v7-tactical,.rotation-page) { animation: none !important; transition: none !important; }
+}

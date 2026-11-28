@@ -38,6 +38,13 @@ function applyStats(item, record, text) {
     boosts.push(targets[0] === 'All' ? { kind: 'damageToAll', percent }
       : { kind: 'damageToTagged', targets, percent });
   }
+  if (record.indexedDamage) {
+    const proof = record.indexedDamage;
+    if (proof.itemPath !== new URL(url).pathname || proof.tab !== 'All Monsters' ||
+        !text.includes(`damage boost ${proof.percent}%`))
+      throw new Error('Batch 012 indexed boost does not match the item: ' + record.id);
+    boosts.push({ kind: 'damageToAll', percent: proof.percent, targetSource: proof.url });
+  }
   for (const bonus of record.bonuses || []) {
     const terms = { gold: 'gold', experience: '(?:exp|xp)', reputation: 'rep', classPoints: 'class points' };
     if (!new RegExp(`${bonus.percent}% (?:boost to |more |)?[^.()]*\\b${terms[bonus.kind]}\\b`, 'i').test(text))
@@ -46,7 +53,7 @@ function applyStats(item, record, text) {
   }
   if (boosts.length) {
     item.boosts = boosts.map(boost => ({ ...boost, scope: 'equipped', source: url, sourceHash }));
-    item.boostReviewStatus = record.id === 'infernal-claws-runes' ? 'unverified' : 'verified';
+    item.boostReviewStatus = 'verified';
     item.fieldEvidence = { ...item.fieldEvidence, boosts: url };
   } else if (item.boostReviewStatus === 'none') {
     item.boostReviewStatus = 'unverified';

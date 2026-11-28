@@ -1,3 +1,4 @@
+import { canonicalUltraPath } from "./thaluneth-identity.mjs";
 import farmIndex from '../content/farm/index.json';
 import {farmItemId} from './farm-catalog.mjs';
 import {isComingSoon} from './site-feature-access.mjs';
@@ -13,7 +14,7 @@ export function resolveRoute(
 ) {
   let path: string;
   try {
-    path = decodeURI(pathname).replace(/\/$/, "") || "/";
+    path = canonicalUltraPath(decodeURI(pathname).replace(/\/$/, "") || "/");
   } catch {
     path = "/404";
   }

@@ -4,8 +4,9 @@ import type { GameAsset } from "../../types/ultra";
 import { useState, useEffect } from "react";
 import { ImageOff } from "lucide-react";
 import legacyAssets from '../../content/ultra/assets.json';
-import isharmla from '../../content/ultra/isharmla-presentation';
-const findAsset=(id:string)=>([...(legacyAssets as GameAsset[]),...(challengeAssets as GameAsset[]), isharmla.asset as GameAsset]).find(a=>a.id===id);
+const findAsset = (id: string) =>
+  (legacyAssets as GameAsset[]).find(asset => asset.id === id) ??
+  (challengeAssets as GameAsset[]).find(asset => asset.id === id);
 export function Asset({
   id,
   compact = false,
@@ -57,10 +58,11 @@ export function Asset({
   return (
     <img
       className={`ultra-game-art ${compact ? "compact" : ""}`}
+      data-asset-id={id}
       src={asset.localPath}
       alt={`${asset.name} — AdventureQuest Worlds`}
-      width={compact ? 64 : verified?.width || 640}
-      height={compact ? 64 : verified?.height || 640}
+      width={compact ? 64 : verified?.width || asset.width || 640}
+      height={compact ? 64 : verified?.height || asset.height || 640}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
       onError={() => setFailed(true)}

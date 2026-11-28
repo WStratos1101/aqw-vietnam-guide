@@ -10,7 +10,7 @@ import {
 import type { KeyboardEvent } from "react";
 import { useId, useState } from "react";
 import data from "../../content/ultra/inspection.json";
-import isharmla from "../../content/ultra/isharmla-presentation";
+import thaluneth from "../../content/ultra/thaluneth-presentation";
 import recovery from "../../content/ultra/recovery.json";
 import type {
   EncounterInspection,
@@ -37,7 +37,7 @@ import {
 import "../../styles/ultra/phases.css";
 
 export const inspectionFor = (slug: string) =>
-  slug === "ultra-isharmla" ? (isharmla.inspection as unknown as EncounterInspection) :
+  slug === "ultra-thaluneth" ? (thaluneth.inspection as unknown as EncounterInspection) :
   (
     ({ ...data, ...recovery.inspection }) as unknown as Record<
       string,
@@ -69,6 +69,7 @@ function MonsterStatuses({
           >
             <div className="monster-status-portrait">
               <MonsterPortrait
+                assetId={monster.imageAssetId}
                 source={monster.source}
                 name={monsterDisplayName(monster)}
               />
@@ -287,9 +288,9 @@ function InspectionSkill({
 }
 
 export function EnemyInspection({ slug, encounter: supplied, phaseStatus }: { slug: string; encounter?:EncounterInspection; phaseStatus?: {name: string; damageType: string} }) {
-  // AQWVNC ISHARMLA V10.8: boss level 100
+  // AQWVNC THALUNETH V10.8: boss level 100
   const rawEncounter = supplied || inspectionFor(slug);
-  const baseEncounter = rawEncounter && /ishar/i.test(slug)
+  const baseEncounter = rawEncounter && slug === "ultra-thaluneth"
     ? { ...rawEncounter, monsters: rawEncounter.monsters.map((monster) =>
         monster.id === "boss" ? { ...monster, level: 100 } : monster
       ) }
@@ -363,6 +364,7 @@ export function EnemyInspection({ slug, encounter: supplied, phaseStatus }: { sl
                 onClick={() => setMonsterId(m.id)}
               >
                 <MonsterPortrait
+                  assetId={m.imageAssetId}
                   source={m.source}
                   name={monsterDisplayName(m)}
                   compact

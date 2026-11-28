@@ -6,7 +6,7 @@ import {Asset} from './Asset';
 import {challengeLabels,type ChallengeCategory} from '../../content/ultra/categories';
 export interface BossDirectoryEntry {id:string;name:string;href:string;image:string;category:ChallengeCategory;location?:string;unlock?:string;reward?:string}
 function directoryReward({id,reward}: BossDirectoryEntry) {
-  if (id === 'ultra-isharmla' && /^The peace before \(Misc Drop\) → Weekly quest → Deep Insignia ×5$/.test(reward ?? '')) {
+  if (id === 'ultra-thaluneth' && /^The peace before \(Misc Drop\) → Weekly quest → Deep Insignia ×5$/.test(reward ?? '')) {
     return "Greatsword of Aegir Nameless Hunter";
   }
   if (id === 'ultra-dage' && /^Dage the Evil Insignia [·•] Trang bị Empowered$/.test(reward ?? '')) {

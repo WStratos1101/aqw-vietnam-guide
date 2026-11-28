@@ -1,0 +1,357 @@
+{
+  "checkedAt": "2026-11-28",
+  "sources": [
+    {
+      "url": "https://aqwwiki.wikidot.com/trissa-s-shop",
+      "path": "content-sources/farm/equipment-sets/wiki/trissa-s-shop.html",
+      "sha256": "139b07816fecdc382d7871c2d49e052ec15f196a6df9476a1b37236fd19dc6cc"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/trissa-s-quests",
+      "path": "content-sources/farm/equipment-sets/wiki/trissa-s-quests.html",
+      "sha256": "eedf42da33db6855937efef0a03782fe4fc2e156bac42b88adc9e3d8cb1958a6"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/ancient-doomknight-s-quests",
+      "path": "content-sources/farm/equipment-sets/wiki/ancient-doomknight-s-quests.html",
+      "sha256": "c354f8cc44a1f5a3ac49c08d0ea5f3a776f7b801ec2c8391a0ec880526999190"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/oblivion-s-quests",
+      "path": "content-sources/farm/equipment-sets/wiki/oblivion-s-quests.html",
+      "sha256": "6ed4155f67d1929e6eeacec02b6d9d693da7bc08bf4e621566a0438feed062f8"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/warlic-s-quests",
+      "path": "content-sources/class-acquisition/warlic-s-quests.html",
+      "sha256": "bd1e7a26975a60a4d4f9e5a035d1982cb4dfb3b724aa06486f61dbfd516ce2b5"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/aranx-s-quests",
+      "path": "content-sources/class-acquisition/aranx-s-quests.html",
+      "sha256": "424b2db1ec91336d80bc47c3f873307ef8e14113dd1451d02adf83c78743123b"
+    }
+  ],
+  "records": [
+    {
+      "id": "adept-of-awe",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/adept-of-awe",
+        "path": "content-sources/farm/equipment-sets/wiki/adept-of-awe.html",
+        "sha256": "78cc742afbd9fc2e7e025147511dc0c359672daca9b8f9aaa7478ef07e5c37a1"
+      },
+      "shopGate": "trissa-s-quests:artifact-hunting",
+      "damage": {
+        "percent": 10,
+        "targets": [
+          "Chaos",
+          "Dragon",
+          "Elemental",
+          "Human",
+          "Undead"
+        ],
+        "phrase": "Chaos, Dragon, Elemental, Human, and Undead monsters"
+      }
+    },
+    {
+      "id": "adept-of-awe-battle-armblades",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/adept-of-awe-battle-armblades",
+        "path": "content-sources/farm/equipment-sets/wiki/adept-of-awe-battle-armblades.html",
+        "sha256": "ef64a5b6d95119fa57cc62657a11bdaf738a717c0aaf7fb6062ca197b2b7b9db"
+      },
+      "shopGate": "trissa-s-quests:artifact-hunting",
+      "damage": {
+        "percent": 15,
+        "targets": [],
+        "phrase": "all monsters"
+      }
+    },
+    {
+      "id": "algie-s-bow",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/algie-s-bow",
+        "path": "content-sources/farm/equipment-sets/wiki/algie-s-bow.html",
+        "sha256": "43216c4fdd5b95524673ae4e6271b909174656c20946b9d41b60569c94b09496"
+      },
+      "mergeShop": "ultra-drago-merge",
+      "damage": {
+        "percent": 40,
+        "targets": [
+          "Human"
+        ],
+        "phrase": "Human Monsters"
+      }
+    },
+    {
+      "id": "ancient-shogun-back-arms",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/ancient-shogun-back-arms",
+        "path": "content-sources/farm/equipment-sets/wiki/ancient-shogun-back-arms.html",
+        "sha256": "2ecc24fc61dd2b89cd12fbbf240266a14bf1442749daa60f7a93f6f9fabebb08"
+      },
+      "mergeShop": "dilligas-merge-shop"
+    },
+    {
+      "id": "ancient-shogun-helm",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/ancient-shogun-helm",
+        "path": "content-sources/farm/review/wiki/ancient-shogun-helm.html",
+        "sha256": "96427641118613b35faafee704f48c332065877702422a336cb3c50b88534259"
+      },
+      "mergeShop": "dilligas-merge-shop"
+    },
+    {
+      "id": "arch-doomknight",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/arch-doomknight",
+        "path": "content-sources/farm/review/wiki/arch-doomknight.html",
+        "sha256": "bdf17a3ce61615e12cf28c953e8fc59cfcaf1754ebfdf0f633afc05721d48a70"
+      },
+      "questId": "ancient-doomknight-s-quests:a-means-to-an-end",
+      "damage": {
+        "percent": 30,
+        "targets": [
+          "Dragon",
+          "Human"
+        ],
+        "phrase": "Dragon Monsters and Human Monsters"
+      }
+    },
+    {
+      "id": "arch-doomknight-cape",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/arch-doomknight-cape",
+        "path": "content-sources/farm/equipment-sets/wiki/arch-doomknight-cape.html",
+        "sha256": "9401f10e73b11e0733e65cbdf2fadb5a8ba0882f6e61e14d70d6e0b599dd685c"
+      },
+      "questId": "ancient-doomknight-s-quests:gathering-power",
+      "damage": {
+        "percent": 25,
+        "targets": [
+          "Dragon",
+          "Human"
+        ],
+        "phrase": "Dragon Monsters and Human Monsters"
+      }
+    },
+    {
+      "id": "arch-doomknight-cape-sword",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/arch-doomknight-cape-sword",
+        "path": "content-sources/farm/equipment-sets/wiki/arch-doomknight-cape-sword.html",
+        "sha256": "2bd47c9983942758551df94b16d37c70adccec0bd8ee1dc53ac8e2c909f5642f"
+      },
+      "questId": "ancient-doomknight-s-quests:death-s-door",
+      "damage": {
+        "percent": 25,
+        "targets": [
+          "Dragon",
+          "Human"
+        ],
+        "phrase": "Dragon Monsters and Human Monsters"
+      }
+    },
+    {
+      "id": "arch-doomknight-helm",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/arch-doomknight-helm",
+        "path": "content-sources/farm/equipment-sets/wiki/arch-doomknight-helm.html",
+        "sha256": "f600fb2bf8ffa7f5fe4b491675cb89e7a79d33afa17be9671da44b34674034a0"
+      },
+      "questId": "ancient-doomknight-s-quests:a-means-to-an-end",
+      "damage": {
+        "percent": 25,
+        "targets": [
+          "Dragon",
+          "Human"
+        ],
+        "phrase": "Dragon Monsters and Human Monsters"
+      }
+    },
+    {
+      "id": "arch-doomknight-open-helm",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/arch-doomknight-open-helm",
+        "path": "content-sources/farm/equipment-sets/wiki/arch-doomknight-open-helm.html",
+        "sha256": "217a51a42fa55d571974d04e044591d6f1fc37fa7b0ddc2e7693bf0adc204460"
+      },
+      "questId": "ancient-doomknight-s-quests:a-means-to-an-end",
+      "damage": {
+        "percent": 25,
+        "targets": [
+          "Dragon",
+          "Human"
+        ],
+        "phrase": "Dragon Monsters and Human Monsters"
+      }
+    },
+    {
+      "id": "arch-doomknight-polearm",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/arch-doomknight-polearm",
+        "path": "content-sources/farm/equipment-sets/wiki/arch-doomknight-polearm.html",
+        "sha256": "ff21026b369865fdf7c262bee8b9529d47d733a59cfbdf3294a4d6579103c1c2"
+      },
+      "questId": "ancient-doomknight-s-quests:death-s-door",
+      "damage": {
+        "percent": 25,
+        "targets": [
+          "Dragon",
+          "Human"
+        ],
+        "phrase": "Dragon Monsters and Human Monsters"
+      }
+    },
+    {
+      "id": "arch-doomknight-sword",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/arch-doomknight-sword",
+        "path": "content-sources/farm/equipment-sets/wiki/arch-doomknight-sword.html",
+        "sha256": "5a0de2464bbfa03c55aa7d2f7012c27933826a688fd31a576a85947f089de7a0"
+      },
+      "questId": "ancient-doomknight-s-quests:chaotic-lords",
+      "damage": {
+        "percent": 25,
+        "targets": [
+          "Dragon",
+          "Human"
+        ],
+        "phrase": "Dragon Monsters and Human Monsters"
+      }
+    },
+    {
+      "id": "arch-doomknight-s-edge",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/arch-doomknight-s-edge",
+        "path": "content-sources/farm/equipment-sets/wiki/arch-doomknight-s-edge.html",
+        "sha256": "11a3452ac131424f0cfa5b2e35e49a67f46a8a7ceaa4518c9ad75650eb7ff337"
+      },
+      "questId": "ancient-doomknight-s-quests:chaotic-lords",
+      "damage": {
+        "percent": 25,
+        "targets": [
+          "Dragon",
+          "Human"
+        ],
+        "phrase": "Dragon Monsters and Human Monsters"
+      }
+    },
+    {
+      "id": "archangel-of-mysteries",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/archangel-of-mysteries",
+        "path": "content-sources/farm/equipment-sets/wiki/archangel-of-mysteries.html",
+        "sha256": "4c1601e4e1168c16d6af60eb2525b32109448114bd66f7ffa01dccb9f4ae5a1c"
+      },
+      "mergeShop": "infernal-paradise-merge",
+      "damage": {
+        "percent": 30,
+        "targets": [
+          "Elemental",
+          "Human"
+        ],
+        "phrase": "Elemental and Human monsters"
+      }
+    },
+    {
+      "id": "archangel-of-mysteries-companion",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/archangel-of-mysteries-companion",
+        "path": "content-sources/farm/equipment-sets/wiki/archangel-of-mysteries-companion.html",
+        "sha256": "819b3439ed3fe627b8a27bccf6e65060c9bdfd65264e8d14d68bf6f8f9e8713f"
+      },
+      "questId": "aranx-s-quests:luctus-in-perpetuum",
+      "damage": {
+        "percent": 25,
+        "targets": [],
+        "phrase": "all monsters"
+      }
+    },
+    {
+      "id": "archfiend-doomlord",
+      "routeId": "quest",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/archfiend-doomlord",
+        "path": "content-sources/farm/review/wiki/archfiend-doomlord.html",
+        "sha256": "ff8e880beabd9cf142d5fccc0b4bdf2f639160c17bc63524f9de23fa26ad610c"
+      },
+      "questId": "oblivion-s-quests:enough-doom-for-an-archfiend",
+      "damage": {
+        "percent": 35,
+        "targets": [],
+        "phrase": "any monster"
+      },
+      "resourceBoost": 25
+    },
+    {
+      "id": "archfiend-enchanted-orbs",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/archfiend-enchanted-orbs",
+        "path": "content-sources/farm/review/wiki/archfiend-enchanted-orbs.html",
+        "sha256": "a5f1d05e64cb37695631460e13db1a45fbccca0c7e0c5866e91d140e260d388c"
+      },
+      "mergeShop": "archfiend-warlord-merge"
+    },
+    {
+      "id": "archmage-class",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/archmage-class",
+        "path": "content-sources/farm/equipment-sets/wiki/archmage-class.html",
+        "sha256": "d3015f3ffd47e503b32284fc02321261689e806748bc93fe51db1f1acbec61aa"
+      },
+      "questId": "warlic-s-quests:archmage-s-ascension"
+    },
+    {
+      "id": "astral-mantle",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/astral-mantle",
+        "path": "content-sources/farm/review/wiki/astral-mantle.html",
+        "sha256": "0813f2db4349a97a9a89445cc2b4e9d662825821c3b32af7191c0f95622b33ae"
+      },
+      "questId": "warlic-s-quests:lumina-elementi",
+      "distinctEnhancements": [
+        "Valiance",
+        "Elysium"
+      ],
+      "damage": {
+        "percent": 35,
+        "targets": [],
+        "phrase": "all monsters"
+      }
+    },
+    {
+      "id": "avatar-of-death-s-scythe",
+      "routeId": "wiki-location",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/avatar-of-death-s-scythe",
+        "path": "content-sources/farm/review/wiki/avatar-of-death-s-scythe.html",
+        "sha256": "9afd78a3eefa5ccb302b7a86bc94fd9b2bb89a87934fa22f974db0e1f210f9b2"
+      },
+      "questId": "aranx-s-quests:avatar-of-death-s-scythe",
+      "damage": {
+        "percent": 15,
+        "targets": [],
+        "phrase": "all monsters"
+      }
+    }
+  ]
+}

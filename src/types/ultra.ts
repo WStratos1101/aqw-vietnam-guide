@@ -15,6 +15,8 @@ export interface GameAsset {
   usageStatus: "pending" | "approved";
   usageNote: string;
   localPath?: string;
+  width?: number;
+  height?: number;
 }
 export interface BossMechanic {
   id: string;
@@ -143,6 +145,7 @@ export interface BossCombatCodex {
 
 export interface EncounterMonster {
   id: string;
+  imageAssetId?: string;
   canonicalName: string;
   role: string;
   level: number | null;

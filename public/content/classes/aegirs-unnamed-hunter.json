@@ -129,7 +129,7 @@
           "name": "Oath of Drowning"
         },
         {
-          "text": "Giảm 20% All Out và 30% Healing Intake, tăng 20% All In trong 4 giây. Không cộng dồn. Mỗi lần sử dụng làm mới thời hạn kể cả khi đánh hụt.",
+          "text": "Giảm 10% All Out và 15% Healing Intake, tăng 10% All In của đồng minh trong 4 giây. Không cộng dồn. Mỗi lần sử dụng làm mới thời hạn kể cả khi đánh hụt.",
           "targets": [
             "ALLY"
           ],
@@ -178,7 +178,7 @@
           "name": "Equation Break"
         },
         {
-          "text": "Erosion tăng 1 stack khi đánh trúng. Mỗi stack giảm 1% Dodge và 3% All Out của mục tiêu. Stack tồn tại 4 giây, làm mới mỗi khi áp.",
+          "text": "Erosion tăng 1 stack khi đánh trúng. Mỗi stack giảm 1% Dodge và 3% All Out của mục tiêu, tối đa 6 stack. Stack tồn tại 4 giây và làm mới mỗi khi áp.",
           "targets": [
             "ENEMY"
           ],
@@ -263,7 +263,13 @@
           ]
         },
         {
-          "text": "Tiêu thụ toàn bộ Corrupted Hunter.\nHồi 10 Humanity nếu bản thân có dưới 20 stack Corrupted Hunter.",
+          "text": "Không hồi Humanity nếu bản thân không có stack Corrupted Hunter.",
+          "targets": [
+            "SELF"
+          ]
+        },
+        {
+          "text": "Tiêu thụ toàn bộ Corrupted Hunter.\nHồi 10 Humanity nếu bản thân có từ 1 đến 19 stack Corrupted Hunter.",
           "targets": [
             "SELF"
           ]
@@ -411,7 +417,7 @@
       "id": "burst",
       "title": "Nuke",
       "situation": "Nuke",
-      "explanation": "Để Auto Attack tự chạy. Mở đầu theo thứ tự icon, rồi ưu tiên kỹ năng đã hồi chiêu.",
+      "explanation": "Khi có trên 2 Humanity, để Auto Attack tự chạy. Mở đầu theo thứ tự icon, rồi ưu tiên kỹ năng đã hồi chiêu.",
       "notes": [],
       "sequence": [
         4,
@@ -429,7 +435,7 @@
               3
             ]
           ],
-          "sourceText": "Để Auto Attack tự chạy. Mở đầu theo thứ tự icon, rồi ưu tiên kỹ năng đã hồi chiêu.",
+          "sourceText": "Khi có trên 2 Humanity, để Auto Attack tự chạy. Mở đầu theo thứ tự icon, rồi ưu tiên kỹ năng đã hồi chiêu.",
           "showInstruction": true,
           "kind": "sequence"
         },
@@ -443,7 +449,7 @@
               3
             ]
           ],
-          "sourceText": "Lặp theo thứ tự ưu tiên dưới đây sau mỗi Skill 5. Giữ ít nhất 2 Humanity. Khi chơi cùng đội, cân nhắc hoãn Skill 3 lúc đồng minh cần dồn sát thương hoặc hồi máu.",
+          "sourceText": "Lặp theo thứ tự ưu tiên dưới đây sau mỗi Skill 5. Khi còn 2 Humanity, Auto Attack tự dừng. Giữ phần Humanity này cho Skill 5. Khi chơi cùng đội, cân nhắc hoãn Skill 3 lúc đồng minh cần dồn sát thương hoặc hồi máu.",
           "showInstruction": true,
           "kind": "loop"
         },
@@ -455,7 +461,7 @@
               5
             ]
           ],
-          "sourceText": "Canh đủ 20 Corrupted Hunter và 6 Predator’s Insight cho đòn nuke mạnh nhất. Duy trì Prey’s Smell và Erosion, rồi nuke khi còn 2–6 Humanity. Sau nuke, để Auto Attack tích lại Tidal Momentum. Nếu chỉ còn 2 Humanity và vật phẩm đang hồi, có thể nuke sớm khi Skill 5 đã hồi.",
+          "sourceText": "Canh đủ 20 Corrupted Hunter và 6 Predator’s Insight cho đòn nuke mạnh nhất. Duy trì Prey’s Smell và Erosion, rồi nuke khi còn 2–6 Humanity. Sau nuke, để Auto Attack tích lại Tidal Momentum. Nếu còn 2 Humanity và vật phẩm đang hồi, chỉ nuke sớm khi vẫn còn Corrupted Hunter. Với Ultra Boss, chờ cửa sổ hợp lệ và tránh Damage Reversal.",
           "showInstruction": true,
           "kind": "sequence"
         },
@@ -486,7 +492,7 @@
         "verificationStatus": "concept",
         "detailsStatus": "partial",
         "source": "AQWVNC fan-made concept",
-        "sourceHash": "8360c095fe983593bc54ef303a0b65fdf2eb8ecf7cf0349f78c37ba830d45951",
+        "sourceHash": "f15f990e0ad33c936cf3f1daa76931ca0be9176a2dd69ae147bdb576b1ec3705",
         "prerequisites": [],
         "notes": [],
         "membershipRequirement": null,
@@ -494,8 +500,8 @@
         "baseLevel": null,
         "merge": {
           "mergeShop": "Hunter Song",
-          "map": "Ultra Ishar'mla",
-          "mapHref": "/ultra-boss/ultra-isharmla",
+          "map": "Ultra Thalu’neth",
+          "mapHref": "/ultra-boss/ultra-thaluneth",
           "source": null,
           "npc": null,
           "materials": null,
@@ -507,7 +513,7 @@
           "classPage": "",
           "priceText": null,
           "locationText": [
-            "Ultra Ishar'mla"
+            "Ultra Thalu’neth"
           ],
           "issues": []
         }

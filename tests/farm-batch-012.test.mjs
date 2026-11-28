@@ -42,13 +42,16 @@ test('Hollowborn recipes are OR and Oversoul uses one choice reward', () => {
   assert.equal(JSON.stringify(registry), frozenRegistry);
 });
 
-test('boosts retain the exact equipment target and unspecified boost scope stays pending', () => {
+test('boosts retain exact equipment targets including the independently indexed Claws', () => {
   assert.deepEqual(item('infernal-archfiend').boosts[0].targets, ['Dragon', 'Human', 'Undead', 'Chaos', 'Elemental']);
   assert.equal(item('shadow-blade-of-despair').boosts[0].kind, 'experience');
   assert.equal(item('shadow-blade-of-despair').boosts[0].percent, 20);
   const claws = item('infernal-claws-runes');
-  assert.equal(claws.boosts.length, 4);
-  assert.equal(claws.boostReviewStatus, 'unverified');
+  assert.equal(claws.boosts.length, 5);
+  assert.equal(claws.boosts[0].percent, 15);
+  assert.equal(claws.boosts[0].kind, 'damageToAll');
+  assert.match(claws.boosts[0].targetSource, /boosted-items-sorted-by-boost/);
+  assert.equal(claws.boostReviewStatus, 'verified');
   assert.equal(item('hollowborn-vindicator').boostReviewStatus, 'unverified');
   assert.ok(route('legion-soul-devourer').guidePaths.length);
   assert.equal(route('scythe-of-scourge').ingredientApplicability.questIngredients, 'not_applicable');

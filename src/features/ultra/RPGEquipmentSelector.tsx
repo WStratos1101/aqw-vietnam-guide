@@ -1,5 +1,5 @@
 import { EquipmentTitle } from './EquipmentTitle';
-import {isharmlaEquipmentFor} from './isharmla-equipment';
+import {thalunethEquipmentFor} from './thaluneth-equipment';
 import challengeEquipment from '../../content/challenges/equipment.json';
 import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {ChevronLeft,ChevronRight,Swords,Shield,Shirt,Package} from 'lucide-react';
@@ -10,7 +10,7 @@ import {equipmentFor,EquipmentStatStrip,MaterialRequirements} from './EquipmentM
 
 function EquipmentArtwork({route,thumbnail=false,bossSlug}:{route:EquipmentRoute;thumbnail?:boolean;bossSlug?:string}){
  const [failed,setFailed]=useState(false);
- const editorialArtwork=isharmlaEquipmentFor(bossSlug,route.itemName)?.artwork;
+ const editorialArtwork=thalunethEquipmentFor(bossSlug,route.itemName)?.artwork;
  const asset=assets.find(a=>a.assetId===route.image&&a.verificationStatus==='verified'&&a.usageStatus==='approved'&&a.imagePath)||challengeEquipment.assets.find(a=>a.id===route.image&&a.verificationStatus==='verified'&&a.usageStatus==='approved')||(editorialArtwork?.id===route.image?editorialArtwork:undefined);
  const category=equipmentCategory(route.category),Icon=category==='weapon'?Swords:category==='armor'?Shirt:category==='helm'||category==='cape'?Shield:Package;
  return asset&&!failed?<img src={asset.imagePath!} alt={thumbnail?'':route.itemName} width={asset.width||320} height={asset.height||320} loading={thumbnail?'lazy':'eager'} decoding="async" onError={()=>setFailed(true)}/>:<span className="equipment-type-fallback" role={thumbnail?undefined:'img'} aria-label={thumbnail?undefined:route.itemName}><Icon size={thumbnail?28:80} aria-hidden="true"/></span>;

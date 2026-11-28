@@ -9,10 +9,10 @@ import type {
   UltraGuideContent,
 } from "../../types/ultra";
 import { readStored, writeStored } from "../../lib/storage";
-import { completedMilestones, progressKey } from "../../lib/ultra-progress";
+import { completedMilestones, progressKey, progressQuestId } from "../../lib/ultra-progress";
 import {MaterialTree} from './MaterialTree';
 import {EquipmentProgressionPath} from './EquipmentMetadata';
-import { isharmlaRouteWithProgression } from './isharmla-equipment';
+import { thalunethRouteWithProgression } from './thaluneth-equipment';
 const repeatLabels = {
   once: "Mốc progression",
   daily: "Nhật ký ngày",
@@ -101,7 +101,7 @@ function RouteQuests({
               readStored<string[]>(
                 progressKey(bossId, route.id, q),
                 [],
-              ).includes(q.id),
+              ).includes(progressQuestId(bossId, q)),
             )
             .map((q) => q.id),
         ),
@@ -167,7 +167,7 @@ function RouteQuests({
               setError(
                 writeStored(
                   progressKey(bossId, route.id, q),
-                  next.has(q.id) ? [q.id] : [],
+                  next.has(q.id) ? [progressQuestId(bossId, q)] : [],
                 )
                   ? ""
                   : "Bộ nhớ trình duyệt bị chặn; tiến độ hiện chỉ giữ trong phiên này.",
@@ -211,7 +211,7 @@ export function Equipment({
     >
       <h2 id={headingId}>{title}</h2>
       <EquipmentProgressionPath bossId={boss.id}/>
-      <RPGEquipmentSelector bossSlug={boss.slug} routes={boss.equipmentRoutes} renderDetails={route=><RouteQuests key={`${boss.id}:${route.id}`} bossId={boss.id} route={isharmlaRouteWithProgression(boss.slug, route)}/>}/>
+      <RPGEquipmentSelector bossSlug={boss.slug} routes={boss.equipmentRoutes} renderDetails={route=><RouteQuests key={`${boss.id}:${route.id}`} bossId={boss.id} route={thalunethRouteWithProgression(boss.slug, route)}/>}/>
       {guide?.progression.length && hasProgressionJournal(detailFor(boss.slug), allRoutes||boss.equipmentRoutes) ? (
         <details className="ultra-progression-reference">
           <summary>Chi tiết lộ trình và các món trang bị khác</summary>

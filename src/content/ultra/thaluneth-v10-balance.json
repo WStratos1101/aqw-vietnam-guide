@@ -1,0 +1,280 @@
+{
+  "schemaVersion": "10.2",
+  "status": "custom-fan-design-not-official-aqw-data",
+  "bossSlug": "ultra-thaluneth",
+  "references": [
+    "https://aqwwiki.wikidot.com/the-first-speaker",
+    "https://aqwwiki.wikidot.com/gramiel-the-graceful",
+    "https://aqwwiki.wikidot.com/darkon-the-conductor",
+    "https://aqwwiki.wikidot.com/nulgath-the-archfiend",
+    "https://aqwwiki.wikidot.com/dage-the-dark-lord"
+  ],
+  "phaseNames": [
+    "Still Sea",
+    "Abyssal Chorus",
+    "Tidal Calamity"
+  ],
+  "mechanics": {
+    "equation": {
+      "formerly": "Hunter's Mark",
+      "name": "Equation",
+      "durationSeconds": 18,
+      "maxStacksPerPlayer": 3,
+      "defenseLossPercentPerStack": 10,
+      "outgoingDamageLossPercentPerStack": 7,
+      "healingReceivedLossPercentPerStack": 5,
+      "zoneRemovesStacks": 2,
+      "overloadAtStacks": 3,
+      "migrationGainPerOverload": 1,
+      "overloadLimit": "Tối đa một Migration mỗi chu kỳ Equation 18 giây, chỉ ở Phase 3"
+    },
+    "migration": {
+      "formerly": "Wrath",
+      "name": "Migration",
+      "phase": 3,
+      "startsAtStacks": 0,
+      "maxStacks": 5,
+      "gains": [
+        "+1 nếu Zone không có người hợp lệ giữ liên tục 4 giây",
+        "+1 nếu Drowned Choir chưa bị hạ trong 18 giây",
+        "+1 khi Equation quá tải ở 3 tầng (tối đa một lần mỗi chu kỳ 18 giây)"
+      ],
+      "reductions": [
+        "-1 khi Zone được hoàn thành hợp lệ (mỗi lần Zone tối đa một lần)",
+        "-1 khi Drowned Choir được phá trong thời hạn (mỗi Drowned Choir tối đa một lần)"
+      ],
+      "atMaxStacks": "Migration đạt 5 stack, niệm 20 giây.",
+      "playerPenaltyPerStack": {
+        "outgoingDamageLossPercent": 30,
+        "incomingDamageTakenIncreasePercent": 20
+      }
+    },
+    "extinction": {
+      "phase": 3,
+      "name": "Extinction of Humanity",
+      "trigger": "Migration đạt 5 stack",
+      "castSeconds": 20,
+      "damage": 100000000,
+      "damageType": "True Damage",
+      "targets": 4,
+      "cannotDodge": true,
+      "alwaysHits": true,
+      "cannotCrit": true,
+      "ignoresFocus": true,
+      "dotAppliesTo": "Những người còn sống sau đòn nuke",
+      "dotTotalDamage": 10000000,
+      "dotDurationSeconds": 10,
+      "dotTickIntervalSeconds": 2,
+      "dotTickDamage": 2000000,
+      "castCanBeInterrupted": false,
+      "normalAttacksPausedWhileCasting": true,
+      "consumeMigrationStacksOnCast": 5,
+      "bossIncomingDamageIncreasePercent": 100,
+      "bossVulnerabilityWindow": "Trong 20 giây niệm"
+    }
+  },
+  "skills": {
+    "auto": {
+      "name": "Auto Attack",
+      "type": "Physical",
+      "cooldown": "2,5 giây",
+      "activation": "Tự động mỗi 2,5 giây khi không niệm Extinction.",
+      "phaseDamage": [
+        "850–1.150",
+        "1.100–1.450",
+        "1.300–1.750"
+      ],
+      "damageType": "Physical Damage",
+      "damageFormat": "range",
+      "targets": "4 người chơi",
+      "playerEffects": [
+        "Gây áp lực sát thương ổn định lên cả đội; không tự tăng Migration."
+      ],
+      "bossEffects": []
+    },
+    "hunter": {
+      "name": "Hunter of the Sunless Tide",
+      "type": "Physical / Debuff",
+      "cooldown": "8 giây",
+      "activation": "Mỗi 8 giây, ưu tiên người giữ Focus/Taunt.",
+      "phaseDamage": [
+        "1.250–1.600",
+        "1.450–1.950",
+        "1.700–2.200"
+      ],
+      "damageType": "Physical Damage",
+      "damageFormat": "range",
+      "targets": "1 người đang giữ Focus",
+      "playerEffects": [
+        "Áp Equation trong 18 giây, tối đa 3 tầng mỗi người.",
+        "Mỗi tầng Equation: -10% Defense, -7% sát thương gây ra, -5% hồi máu nhận vào.",
+        "Phase 3: đạt 3 tầng Equation tạo +1 Migration (tối đa một lần mỗi chu kỳ Equation 18 giây).",
+        "Zone hợp lệ có thể xóa tối đa 2 tầng Equation khỏi người đứng Zone."
+      ],
+      "bossEffects": []
+    },
+    "truth": {
+      "name": "Ones",
+      "type": "Status / Damage Reversal",
+      "cooldown": "37 giây",
+      "activation": "Mỗi 37 giây; hiệu ứng tồn tại 5 giây.",
+      "phaseDamage": [
+        "Không gây sát thương",
+        "Không gây sát thương",
+        "Không gây sát thương"
+      ],
+      "damageType": "Status",
+      "damageFormat": "conditional",
+      "targets": "Toàn bộ 4 người chơi",
+      "playerEffects": [
+        "Cả 4 người chơi nhận Ones trong 5 giây, bất kể Focus.",
+        "Trong 5 giây này, mỗi điểm sát thương gây lên Thalu’neth chuyển thành 1 điểm hồi máu cho boss (1:1).",
+        "Người có Ones có thể tấn công Drowned Choir, nhưng tuyệt đối không gây sát thương lên Thalu’neth."
+      ],
+      "bossEffects": []
+    },
+    "listen": {
+      "name": "The Call",
+      "type": "Magic / Disruption",
+      "cooldown": "22 giây",
+      "activation": "Mỗi 22 giây; cảnh báo đổi người chịu đòn.",
+      "phaseDamage": [
+        "1.500–1.900",
+        "1.800–2.300",
+        "2.200–2.800"
+      ],
+      "damageType": "Magical Damage",
+      "damageFormat": "range",
+      "targets": "2 người chơi (bao gồm người giữ Focus)",
+      "playerEffects": [
+        "Áp The Call trong 8 giây: -20% Haste và -20% hồi máu nhận vào.",
+        "Người mang The Call không được dùng để hoàn thành cửa sổ Zone 4 giây.",
+        "Người còn sạch dấu chuẩn bị Taunt thay trước Zone."
+      ],
+      "bossEffects": []
+    },
+    "zone": {
+      "name": "Sanctuary of the Sunless Sea",
+      "type": "Zone / Cleanse",
+      "cooldown": "29 giây",
+      "activation": "Zone mở mỗi 29 giây; cần đứng liên tục 4 giây.",
+      "phaseDamage": [
+        "Không gây sát thương",
+        "Không gây sát thương",
+        "Không gây sát thương"
+      ],
+      "damageType": "Mechanic",
+      "damageFormat": "conditional",
+      "targets": "Một người giữ Zone, hiệu ứng làm sạch áp dụng cả đội",
+      "playerEffects": [
+        "Một người không mang Ones hoặc The Call đứng trong Zone liên tục 4 giây.",
+        "Thành công: xóa 2 tầng Tide of Erosion trên cả đội và tối đa 2 tầng Equation khỏi người đứng Zone.",
+        "Phase 3: Zone hợp lệ giảm 1 Migration; thất bại tăng 1 Migration.",
+        "Khi Drowned Choir tồn tại: 1 người giữ Zone/Taunt boss; 3 người còn lại hạ Drowned Choir."
+      ],
+      "bossEffects": []
+    },
+    "song": {
+      "name": "Song of the We Many",
+      "type": "Magic / AoE",
+      "cooldown": "18 giây",
+      "activation": "Mỗi 18 giây, tạo một đợt thủy triều.",
+      "phaseDamage": [
+        "1.000–1.400",
+        "1.400–1.900",
+        "1.900–2.500"
+      ],
+      "damageType": "Magical Damage",
+      "damageFormat": "range",
+      "targets": "Toàn bộ 4 người chơi",
+      "playerEffects": [
+        "Áp 1 tầng Tide of Erosion trong 24 giây, tối đa 5 tầng.",
+        "Mỗi tầng Tide of Erosion: -6% Defense; Zone thành công xóa 2 tầng cho cả đội."
+      ],
+      "bossEffects": []
+    },
+    "drowned-choir": {
+      "name": "Drowned Choir",
+      "type": "Summon / Objective",
+      "cooldown": "42 giây",
+      "activation": "Triệu hồi Drowned Choir từ Phase 2, thời hạn phá là 18 giây.",
+      "phaseDamage": [
+        "Không xuất hiện",
+        "Không gây sát thương trực tiếp",
+        "Không gây sát thương trực tiếp"
+      ],
+      "damageType": "Summon",
+      "damageFormat": "conditional",
+      "targets": "Drowned Choir · mục tiêu phụ",
+      "playerEffects": [
+        "Một người giữ Thalu’neth/Zone; ba người khác hạ Drowned Choir trước 18 giây.",
+        "Phase 3: hạ Drowned Choir đúng hạn giảm 1 Migration. Để Drowned Choir tồn tại quá hạn tăng 1 Migration.",
+        "Không tự động suy diễn sát thương/HP của Drowned Choir; giữ thông số add từ V4."
+      ],
+      "bossEffects": [
+        "Drowned Choir còn sống có thể làm Catastrophe nguy hiểm hơn."
+      ]
+    },
+    "catastrophe": {
+      "name": "Catastrophe Beneath the Waves",
+      "type": "Charge / True Damage",
+      "cooldown": "34 giây",
+      "activation": "Niệm 3 giây trước khi gây sát thương.",
+      "phaseDamage": [
+        "Không xuất hiện",
+        "Không xuất hiện",
+        "2.900–3.800"
+      ],
+      "damageType": "True Damage",
+      "damageFormat": "range",
+      "targets": "Toàn bộ 4 người chơi",
+      "playerEffects": [
+        "Bỏ qua Focus, luôn trúng, không chí mạng.",
+        "Nếu Drowned Choir còn sống khi Catastrophe kích hoạt: tăng 50% sát thương Catastrophe.",
+        "Nếu Drowned Choir đã bị phá, Catastrophe giữ sát thương cơ bản."
+      ],
+      "bossEffects": []
+    },
+    "finale": {
+      "name": "Call of the Drowned Choir",
+      "type": "Charge / Final Trial",
+      "cooldown": "6 giây",
+      "activation": "Niệm 5 giây.",
+      "phaseDamage": [
+        "Không xuất hiện",
+        "Không xuất hiện",
+        "3.500–4.500"
+      ],
+      "damageType": "True Damage",
+      "damageFormat": "range",
+      "targets": "Toàn bộ 4 người chơi",
+      "playerEffects": [
+        "Bỏ qua Focus; không thể né; không chí mạng.",
+        "Mỗi stack Migration giảm 30% damage gây ra bởi người chơi, tăng damage nhận vào thêm 20% cho mỗi stack.",
+        "Không hồi máu cho boss nếu đội giải đúng Equation và Ones."
+      ],
+      "bossEffects": []
+    }
+  },
+  "additionalSkill": {
+    "id": "extinction-of-humanity",
+    "monsterId": "boss",
+    "name": "Extinction of Humanity",
+    "type": "Charge / True Damage / Nuke",
+    "activation": "Migration đạt 5 stack, niệm 20 giây.",
+    "cooldown": "Theo điều kiện kích hoạt",
+    "damage": "100.000.000",
+    "damageFormat": "fixed",
+    "damageType": "True Damage",
+    "targets": "Tất cả 4 người chơi",
+    "playerEffects": [
+      "Đòn nuke gây đúng 100.000.000 True Damage cho từng mục tiêu; luôn trúng, không thể né, không chí mạng, bỏ qua Focus/Taunt.",
+      "Sau nuke, những người còn sống nhận DoT Extinction."
+    ],
+    "bossEffects": [
+      "Xóa toàn bộ 5 stack Migration; sát thương nhận vào tăng 100%."
+    ],
+    "phase": "Tidal Calamity",
+    "source": "editor-designed-v10"
+  }
+}

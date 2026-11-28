@@ -1,0 +1,84 @@
+/* Ultra Thalu’neth V10.3: the redundant Equation/Migration callout was removed
+   at the React render source. Keep any future Thalu’neth-only styles here. */
+
+.ultra-codex.thaluneth-v7 {
+  --ultra-border: color-mix(in srgb, var(--boss-accent) 45%, var(--u-bg));
+}
+.thaluneth-v10 .ish9-phase-tabs button[aria-pressed=true] {
+  background: var(--ish9-accent);
+  color: var(--ish9-base);
+}
+.thaluneth-v10 .ish9-phase-counter { margin-top: 16px; }
+.thaluneth-v10 .ish10-rotation-badge {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding-inline: 2px;
+  background: #000;
+  color: #fff;
+  font-size: 10px;
+  line-height: 1;
+}
+
+.thaluneth-v10 .ish10-sequence {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  max-width: 100%;
+  margin: 20px 0;
+  padding: 4px 4px 8px;
+  list-style: none;
+}
+.thaluneth-v10 .ish10-sequence > li {
+  display: flex;
+  align-items: center;
+  flex: none;
+  gap: 8px;
+}
+.thaluneth-v10 .ish10-sequence button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 59px;
+  height: 59px;
+  padding: 0;
+  border: 1px solid var(--ish9-line);
+  background: var(--ish9-base);
+  color: var(--ish9-ink);
+}
+.thaluneth-v10 .ish10-sequence .ability-icon {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+}
+.thaluneth-v10 .ish10-sequence .ability-icon img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+/* Hide only the printed number on the identified source icons in this rotation. */
+.thaluneth-v10 .ish10-printed-slot .ability-icon img {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 24% 100%, 24% 70%, 0 70%);
+}
+
+
+/* Keep the full landscape artwork visible in the existing inspection slots. */
+.thaluneth-v10 .monster-selector .ultra-game-art.compact {
+  width: 100%;
+  object-fit: contain;
+}
+.thaluneth-v10 .monster-status-portrait:has(.ultra-game-art) {
+  width: min(260px, 45%);
+  max-width: 45%;
+}
+.thaluneth-v10 .monster-status-portrait .ultra-game-art {
+  display: block;
+  height: auto;
+  object-fit: contain;
+}

@@ -1,0 +1,1490 @@
+{
+  "schemaVersion": 2,
+  "boss": {
+    "id": "ultra-thaluneth",
+    "slug": "ultra-thaluneth",
+    "name": "Ultra Thalu’neth",
+    "subtitle": "Thalu’neth the Firstborn",
+    "description": "Thalu’neth the Firstborn, thực thể nguyên sơ của Migration of Sea, muốn hợp nhất mọi sinh mệnh thành một ý thức. Ở Pha 2 và Pha 3, hắn triệu hồi Drowned Choir. Một người giữ boss trong Zone và ba người ngoài Zone tập trung đánh Drowned Choir.",
+    "location": "ultrathaluneth",
+    "joinCommand": "/join ultrathaluneth",
+    "accessRequirements": [
+      "Hoàn thành Migration of Sea Saga. Level 80 trở lên."
+    ],
+    "questRequirements": [
+      "Quest Weekly 'Thalu’neth the Firstborn' yêu cầu The peace before ×1, đổi nhận Deep Insignia ×5."
+    ],
+    "images": {
+      "portrait": "ultra-thaluneth-portrait"
+    },
+    "accent": "#29b6bd",
+    "status": "Hướng dẫn cộng đồng",
+    "challengeCategory": "weekly",
+    "stats": [
+      {
+        "key": "hp",
+        "label": "HP",
+        "value": 10000000,
+        "explanation": "HP tối đa của Thalu’neth the Firstborn, không bao gồm 300.000 HP của Drowned Choir.",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "key": "party-size",
+        "label": "Tổ đội",
+        "value": 4,
+        "explanation": "Đề xuất cơ chế được cân bằng trên 4 vị trí chiến đấu.",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "key": "phase-1",
+        "label": "Pha 1",
+        "value": "100% → trên 70% HP",
+        "explanation": "Biển Tĩnh: tích tụ Tide of Erosion, trao đổi Taunt và học chu kỳ lời gọi.",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "key": "phase-2",
+        "label": "Pha 2",
+        "value": "70% → trên 35% HP",
+        "explanation": "Hợp Xướng Vực Sâu: triệu hồi Drowned Choir và làm dày chu kỳ.",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "key": "phase-3",
+        "label": "Pha 3",
+        "value": "35% → 0% HP",
+        "explanation": "Tai Ương Thủy Triều: Drowned Choir tái xuất, nhịp rút ngắn và giới hạn thời gian.",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "key": "core-hp",
+        "label": "Drowned Choir — HP",
+        "value": 300000,
+        "explanation": "Drowned Choir xuất hiện ngoài Zone; 3 người ở ngoài Zone đánh Drowned Choir, 1 người trong Zone Taunt boss.",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "key": "core-timeout",
+        "label": "Thời hạn hạ Drowned Choir",
+        "value": 18,
+        "explanation": "Nếu Drowned Choir còn sống sau 18 giây, team chịu sát thương và boss tăng Wrath.",
+        "source": "aqwvnc-spec",
+        "unit": "giây"
+      },
+      {
+        "key": "zone-players",
+        "label": "Số người trong Zone",
+        "value": 1,
+        "explanation": "Đúng một người sạch Ones/The Call ở trong Zone. Khi Drowned Choir tồn tại, người đó phải Taunt boss trong khi 3 đồng đội đứng ngoài đánh Drowned Choir.",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "key": "zone-duration",
+        "label": "Thời gian đứng Zone",
+        "value": 4,
+        "explanation": "Zone cần một người đứng đủ 4 giây để xử lý nhịp check; trong pha Drowned Choir, Zone tank phải tiếp tục giữ Taunt boss đến khi Drowned Choir bị hạ.",
+        "source": "aqwvnc-spec",
+        "unit": "giây"
+      },
+      {
+        "key": "cycle-p1",
+        "label": "Chu kỳ Pha 1",
+        "value": 30,
+        "explanation": "Một chu kỳ kỹ năng tiêu chuẩn.",
+        "source": "aqwvnc-spec",
+        "unit": "giây"
+      },
+      {
+        "key": "cycle-p2",
+        "label": "Chu kỳ Pha 2",
+        "value": 27,
+        "explanation": "Áp lực nhanh hơn so với Pha 1.",
+        "source": "aqwvnc-spec",
+        "unit": "giây"
+      },
+      {
+        "key": "cycle-p3",
+        "label": "Chu kỳ Pha 3",
+        "value": 24,
+        "explanation": "Áp lực cao nhất, cần luân phiên đúng.",
+        "source": "aqwvnc-spec",
+        "unit": "giây"
+      },
+      {
+        "key": "erosion-max",
+        "label": "Tide of Erosion — tối đa",
+        "value": 8,
+        "explanation": "Mỗi stack giảm 5% hồi máu nhận vào; vùng đứng đúng gỡ 2 stack cho toàn đội.",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "key": "shield",
+        "label": "Khiên boss khi Drowned Choir còn sống",
+        "value": "Giảm 80% sát thương",
+        "explanation": "Giảm 80% sát thương boss nhận vào trong Pha 2/3. Drowned Choir chỉ chịu sát thương từ người đứng ngoài Zone.",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "key": "final-check",
+        "label": "Giới hạn Pha 3",
+        "value": 150,
+        "explanation": "Giới hạn thời gian giao tranh trong Pha 3 theo cấu hình AQWVNC.",
+        "source": "aqwvnc-spec",
+        "unit": "giây"
+      },
+      {
+        "key": "drowned-choir-outside-dps",
+        "label": "Người đánh Drowned Choir bên ngoài Zone",
+        "value": 3,
+        "explanation": "Ba người ngoài Zone cùng tập trung Drowned Choir; người ở trong Zone chỉ giữ Taunt boss.",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "key": "drowned-choir-zone-tank",
+        "label": "Người giữ boss trong Zone",
+        "value": 1,
+        "explanation": "Giữ boss bằng Focus/Taunt trong suốt pha Drowned Choir; đổi người nếu đang mang Ones/The Call.",
+        "source": "aqwvnc-spec"
+      }
+    ],
+    "mechanics": [
+      {
+        "id": "we-many",
+        "name": "We Many Are One",
+        "phase": "Toàn trận",
+        "description": "Khi các thành viên cùng chịu một nhịp sát thương, mỗi người nhận thêm 6% HP tối đa nếu một đồng đội có trên 5 stack Tide of Erosion.",
+        "counterStrategy": "Không để Tide of Erosion vượt 5 stack lâu; đón Zone đúng nhịp và chia vai hồi phục.",
+        "severity": "danger",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "erosion",
+        "name": "Tide of Erosion",
+        "phase": "Toàn trận",
+        "description": "Mỗi 15 giây, cả đội nhận một stack Tide of Erosion (tối đa 8). Mỗi stack giảm 5% hồi máu nhận vào; ở 8 stack, đòn tiếp theo kích hoạt sóng diện rộng.",
+        "counterStrategy": "Đứng Zone chuẩn xác để giải 2 stack cho cả đội; điều tiết hồi máu và ưu tiên giảm stack.",
+        "severity": "danger",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "hunter",
+        "name": "Hunter of the Sunless Tide",
+        "phase": "Mọi pha",
+        "description": "Đánh mục tiêu đang giữ Focus/Aggro, gây 18% Max HP và đặt Hunter’s Mark 18 giây; nếu nhận hai dấu liên tiếp, sát thương Hunter tiếp theo tăng gấp đôi.",
+        "counterStrategy": "Taunter A/B đổi lượt sau đòn đã nhận; không giữ aggro qua hai lượt đòn này.",
+        "severity": "danger",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "truth",
+        "name": "Ones",
+        "phase": "Mọi pha",
+        "description": "Đòn phép 25% Max HP, đặt Ones lên một người trong 5 giây. Suốt thời gian mang Ones, 100% sát thương mà người này gây ra lên Thalu’neth trở thành hồi máu cho boss thay vì gây mất HP. Ones bỏ qua Focus hoàn toàn: không thể Taunt/Focus để chọn mục tiêu nhận đòn.",
+        "counterStrategy": "Bị Ones thì không đánh boss trong 5 giây để tránh hồi máu cho boss; có thể đánh Drowned Choir nếu đang đứng ngoài Zone. Ones bỏ qua Focus; người có dấu không giữ Zone.",
+        "severity": "danger",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "listen",
+        "name": "The Call",
+        "phase": "Mọi pha",
+        "description": "Đòn phép 10% Max HP, đặt The Call 5 giây; CÓ chịu tác dụng của Focus. Trong khi The Call tồn tại: các buff có thể chuyển từ đồng minh sang Thalu’neth; các debuff có thể chuyển từ boss sang đồng minh. Kích hoạt cả với trạng thái có sẵn hoặc trạng thái được áp dụng mới. Chỉ chuyển buff/debuff hợp lệ; không chuyển phase flags, Wrath, Drowned Choir shield hay passive bất biến. Không tự gây Stun.",
+        "counterStrategy": "Dùng Focus đúng nhịp để điều hướng The Call; tránh dồn buff lớn vào lúc hiệu ứng còn hoạt động, theo dõi debuff bị chuyển và không vào Zone.",
+        "severity": "danger",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "zone",
+        "name": "Sanctuary of the Sunless Sea",
+        "phase": "Mọi pha",
+        "description": "Zone check cần đúng 1 người sạch Ones/The Call trong Zone ít nhất 4 giây: thành công gỡ 2 stack Tide of Erosion toàn đội; thất bại gây 35% Max HP toàn đội và boss +1 Wrath. Khi Drowned Choir tồn tại, Zone tank còn phải giữ Taunt boss; các thành viên ngoài Zone hạ Drowned Choir.",
+        "counterStrategy": "Chỉ một người sạch dấu trong Zone; khi Drowned Choir xuất hiện người này Taunt boss, ba người ngoài Zone tập trung Drowned Choir. Đổi người trong Zone nếu tank nhận debuff.",
+        "severity": "danger",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "song",
+        "name": "Song of the We Many",
+        "phase": "Mọi pha",
+        "description": "Gây 14% HP tối đa toàn đội và tăng thêm một stack Tide of Erosion.",
+        "counterStrategy": "Hồi máu trước nhịp Song; đẩy nhanh xử lý Zone để chống tràn stack.",
+        "severity": "danger",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "drowned-choir",
+        "name": "Drowned Choir",
+        "phase": "70% và 35% HP",
+        "description": "Ở 70% và 35% HP, Drowned Choir (300.000 HP) xuất hiện bên ngoài Zone. Đúng 1 người sạch Ones/The Call ở trong Zone giữ Taunt Thalu’neth; 3 người còn lại đứng ngoài Zone đánh Drowned Choir (người trong Zone không thể gây sát thương Drowned Choir). Boss giảm 80% sát thương nhận vào khi Drowned Choir còn sống; không hạ Drowned Choir trong 18 giây: toàn đội chịu 55% Max HP và boss +2 Wrath.",
+        "counterStrategy": "Một Zone tank sạch dấu đứng trong Zone và giữ Focus/Taunt boss; cả 3 người ngoài Zone dồn sát thương Drowned Choir trong 18 giây. Nếu tank bị Ones/The Call, đổi Zone tank sạch dấu và chuyển Taunt.",
+        "severity": "danger",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "catastrophe",
+        "name": "Catastrophe Beneath the Waves",
+        "phase": "Pha 3",
+        "description": "Đòn niệm 8 giây, chỉ diễn ra khi Drowned Choir còn sống hoặc sau chu kỳ thứ hai. Nếu không hạ Drowned Choir, trận đấu kết thúc bởi cơn sóng; nếu phá đúng thời điểm, sóng gây 22% HP tối đa và có thể hồi phục.",
+        "counterStrategy": "Giữ Zone tank Taunt boss; 3 người ngoài Zone hạ Drowned Choir, phòng thủ chống Catastrophe và kết thúc trước giới hạn Pha 3.",
+        "severity": "danger",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "finale",
+        "name": "Call of the Drowned Choir",
+        "phase": "Pha 3",
+        "description": "Mỗi 24 giây boss tăng +1 stack Wrath of the Firstborn: tăng sát thương gây ra 6% mỗi stack; tối đa 5 stack. Đạt 5 stack sẽ lặp Catastrophe.",
+        "counterStrategy": "Tập trung damage trong pha cuối; ưu tiên giữ người sống để tránh kéo dài giao tranh.",
+        "severity": "danger",
+        "source": "aqwvnc-spec"
+      }
+    ],
+    "recommendedTeams": [
+      {
+        "id": "hunter-formation",
+        "title": "Đội hình khuyến nghị: 2 Taunt · 1 Zone · 1 DPS",
+        "description": "Đội hình 4 người: hai vị trí luân phiên Taunt, một vị trí xử lý Zone và một vị trí gây sát thương. Khi Drowned Choir xuất hiện, chuyển sang phân công 1 Zone tank giữ boss + 3 người ngoài Zone đánh Drowned Choir.",
+        "classes": [
+          {
+            "className": "Chaos Avenger",
+            "icon": "class-chaos-avenger",
+            "role": "Zone tank / Taunter A khi Drowned Choir tồn tại",
+            "enhancement": "",
+            "notes": "Vào Zone, giữ Focus/Taunt Thalu’neth trong pha Drowned Choir; không đánh Drowned Choir. Đổi người nếu dính Ones/The Call.",
+            "alternatives": [
+              "Verus DoomKnight"
+            ]
+          },
+          {
+            "className": "ArchPaladin",
+            "icon": "class-archpaladin",
+            "role": "Taunter B / hồi máu / người đánh Drowned Choir ngoài Zone",
+            "enhancement": "",
+            "notes": "Luân phiên Taunt ngoài pha Drowned Choir; khi Drowned Choir xuất hiện đứng ngoài Zone đánh Drowned Choir và hỗ trợ hồi máu. Nếu có Focus phù hợp, sẵn sàng nhận lượt Zone tank khi đổi.",
+            "alternatives": [
+              "Paladin Chronomancer"
+            ]
+          },
+          {
+            "className": "Lord of Order",
+            "icon": "class-lord-of-order",
+            "role": "Support / người đánh Drowned Choir ngoài Zone",
+            "enhancement": "",
+            "notes": "Đứng ngoài Zone và đánh Drowned Choir cùng đội trong pha Drowned Choir; kiểm soát buff trong 5 giây The Call. Chỉ nhận vai Zone tank nếu có khả năng Focus/Taunt phù hợp.",
+            "alternatives": []
+          },
+          {
+            "className": "Legion Revenant",
+            "icon": "",
+            "role": "DPS / người đánh Drowned Choir ngoài Zone",
+            "enhancement": "",
+            "notes": "Đứng ngoài Zone, dồn sát thương Drowned Choir trong 18 giây; nếu dính Ones vẫn đánh Drowned Choir được, nhưng không đánh boss.",
+            "alternatives": [
+              "Arcana Invoker"
+            ]
+          }
+        ],
+        "strategy": [
+          "Ngoài pha Drowned Choir: Taunter A/B xử lý Hunter và The Call; Ones bỏ qua Focus.",
+          "Ones 5 giây: ngừng đánh boss, tránh chuyển damage thành hồi máu. Có thể đánh Drowned Choir khi ở ngoài Zone.",
+          "The Call 5 giây: chủ động Focus khi cần, hạn chế buff/debuff chuyển giao.",
+          "Khi Drowned Choir spawn ngoài Zone ở 70%/35%: một Zone tank sạch dấu đứng trong Zone giữ Taunt boss, ba người khác ở ngoài Zone tập trung đánh Drowned Choir.",
+          "Hạ Drowned Choir 300.000 HP trong 18 giây, người trong Zone không đánh Drowned Choir; nếu Zone tank dính Ones/The Call thì đổi vị trí và Taunt an toàn.",
+          "Sau Drowned Choir, tiếp tục chu kỳ; Pha 3 chuẩn bị Catastrophe, tăng tốc kết thúc trước 150 giây."
+        ],
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "alternative-formation",
+        "title": "Đội hình thay thế: 2 Taunt · hồi máu mạnh · burst",
+        "description": "Đội hình thay thế để phân vai và thử chiến thuật trong những pha áp lực cao. Khi Drowned Choir xuất hiện, chuyển sang phân công 1 Zone tank giữ boss + 3 người ngoài Zone đánh Drowned Choir.",
+        "classes": [
+          {
+            "className": "Verus DoomKnight",
+            "icon": "",
+            "role": "Zone tank / Taunter A khi Drowned Choir tồn tại",
+            "notes": "Vào Zone, giữ Focus/Taunt Thalu’neth trong pha Drowned Choir; không đánh Drowned Choir. Đổi người nếu dính Ones/The Call.",
+            "alternatives": [
+              "Chaos Avenger"
+            ]
+          },
+          {
+            "className": "Paladin Chronomancer",
+            "icon": "",
+            "role": "Taunter B / hồi máu / người đánh Drowned Choir ngoài Zone",
+            "notes": "Luân phiên Taunt ngoài pha Drowned Choir; khi Drowned Choir xuất hiện đứng ngoài Zone đánh Drowned Choir và hỗ trợ hồi máu. Nếu có Focus phù hợp, sẵn sàng nhận lượt Zone tank khi đổi.",
+            "alternatives": [
+              "ArchPaladin"
+            ]
+          },
+          {
+            "className": "Lord of Order",
+            "icon": "class-lord-of-order",
+            "role": "Support / người đánh Drowned Choir ngoài Zone",
+            "notes": "Đứng ngoài Zone và đánh Drowned Choir cùng đội trong pha Drowned Choir; kiểm soát buff trong 5 giây The Call. Chỉ nhận vai Zone tank nếu có khả năng Focus/Taunt phù hợp.",
+            "alternatives": []
+          },
+          {
+            "className": "Legion Revenant",
+            "icon": "",
+            "role": "DPS / người đánh Drowned Choir ngoài Zone",
+            "notes": "Đứng ngoài Zone, dồn sát thương Drowned Choir trong 18 giây; nếu dính Ones vẫn đánh Drowned Choir được, nhưng không đánh boss.",
+            "alternatives": [
+              "Arcana Invoker"
+            ]
+          }
+        ],
+        "strategy": [
+          "Ngoài pha Drowned Choir: Taunter A/B xử lý Hunter và The Call; Ones bỏ qua Focus.",
+          "Ones 5 giây: ngừng đánh boss, tránh chuyển damage thành hồi máu. Có thể đánh Drowned Choir khi ở ngoài Zone.",
+          "The Call 5 giây: chủ động Focus khi cần, hạn chế buff/debuff chuyển giao.",
+          "Khi Drowned Choir spawn ngoài Zone ở 70%/35%: một Zone tank sạch dấu đứng trong Zone giữ Taunt boss, ba người khác ở ngoài Zone tập trung đánh Drowned Choir.",
+          "Hạ Drowned Choir 300.000 HP trong 18 giây, người trong Zone không đánh Drowned Choir; nếu Zone tank dính Ones/The Call thì đổi vị trí và Taunt an toàn.",
+          "Sau Drowned Choir, tiếp tục chu kỳ; Pha 3 chuẩn bị Catastrophe, tăng tốc kết thúc trước 150 giây."
+        ],
+        "source": "aqwvnc-spec"
+      }
+    ],
+    "equipmentRoutes": [
+      {
+        "id": "seaborn-insigina-weekly",
+        "canonicalId": "seaborn-insigina",
+        "itemName": "Deep Insignia",
+        "category": "Material",
+        "note": "Nhận Deep Insignia ×5 bằng cách dùng 1 The peace before trong quest Weekly. Boss không rơi Deep Insignia trực tiếp.",
+        "prerequisites": [
+          "Đánh bại Thalu’neth the Firstborn tại /join ultrathaluneth để nhận misc The peace before ×1.",
+          "Có thể turn-in quest Weekly sau khi nhận vật phẩm."
+        ],
+        "quests": [
+          {
+            "id": "thaluneth-the-firstborn-weekly",
+            "name": "Thalu’neth the Firstborn",
+            "requirements": [
+              "The peace before ×1"
+            ],
+            "items": [
+              "The peace before ×1"
+            ],
+            "reward": "Deep Insignia ×5",
+            "dependencies": [],
+            "repeatability": "weekly",
+            "source": "aqwvnc-spec"
+          }
+        ],
+        "rewards": [
+          "Deep Insignia ×5"
+        ],
+        "source": "aqwvnc-spec"
+      }
+    ],
+    "sources": [
+      {
+        "id": "aqwvnc-spec",
+        "title": "AQWVNC — Đặc tả Ultra Thalu’neth",
+        "url": "https://github.com/WStratos1101/aqw-vietnam-guide",
+        "kind": "community",
+        "verified": "user-specified-2026-11-25"
+      },
+      {
+        "id": "darkon-reference",
+        "title": "AQW Wiki — Darkon the Conductor (chỉ tham khảo cơ chế)",
+        "url": "https://aqwwiki.wikidot.com/darkon-the-conductor",
+        "kind": "community",
+        "verified": "reference-only"
+      },
+      {
+        "id": "speaker-reference",
+        "title": "AQW Wiki — The First Speaker (chỉ tham khảo cơ chế)",
+        "url": "https://aqwwiki.wikidot.com/the-first-speaker",
+        "kind": "community",
+        "verified": "reference-only"
+      },
+      {
+        "id": "speaker-drop-reference",
+        "title": "AQW Wiki — The First Speaker Silenced (misc drop)",
+        "url": "https://aqwwiki.wikidot.com/the-first-speaker-silenced",
+        "kind": "community",
+        "verified": "reward-flow-reference-only"
+      },
+      {
+        "id": "speaker-official-reference",
+        "title": "AQW Official Design Notes — ShadowFlame Ultra Boss (5 Insignia weekly)",
+        "url": "https://www.aq.com/gamedesignnotes/aqw-24mar23-malgorultraboss-9135",
+        "kind": "official",
+        "verified": "reward-flow-reference-only"
+      }
+    ],
+    "lastVerified": "2026-11-25",
+    "relatedGuides": [
+      {
+        "title": "Ultra Darkon — cơ chế gốc",
+        "url": "/ultra-boss/darkon-the-conductor"
+      },
+      {
+        "title": "Ultra Speaker — cơ chế gốc",
+        "url": "/ultra-boss/ultra-speaker"
+      }
+    ],
+    "rewardSummary": "The peace before (Misc Drop) → Weekly quest → Deep Insignia ×5"
+  },
+  "combat": {
+    "notes": [],
+    "nameVerification": {
+      "source": "aqwvnc-spec",
+      "skillNames": [
+        "Abyssal Claw",
+        "Hunter of the Sunless Tide",
+        "Ones",
+        "The Call",
+        "Sanctuary of the Sunless Sea",
+        "Song of the We Many",
+        "Drowned Choir",
+        "Catastrophe Beneath the Waves",
+        "Call of the Drowned Choir"
+      ],
+      "checkedAt": "2026-11-25"
+    },
+    "mechanics": [
+      {
+        "id": "we-many",
+        "name": "We Many Are One",
+        "type": "Cơ chế nền / Passive",
+        "trigger": "Toàn trận",
+        "effect": "Khi các thành viên cùng chịu một nhịp sát thương, mỗi người nhận thêm 6% HP tối đa nếu một đồng đội có trên 5 stack Tide of Erosion.",
+        "response": "Không để Tide of Erosion vượt 5 stack lâu; đón Zone đúng nhịp và chia vai hồi phục.",
+        "severity": "danger",
+        "notes": [],
+        "relatedStats": [
+          "hp"
+        ],
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "erosion",
+        "name": "Tide of Erosion",
+        "type": "Cơ chế nền / Passive",
+        "trigger": "Toàn trận",
+        "effect": "Mỗi 15 giây nhận một stack Tide of Erosion (tối đa 8). Mỗi stack làm giảm 5% hồi máu nhận vào; ở 8 stack đòn kế tiếp kích hoạt cơn sóng sát thương diện rộng.",
+        "response": "Đứng Zone chuẩn xác để giải 2 stack cho cả đội; điều tiết hồi máu và ưu tiên giảm stack.",
+        "severity": "danger",
+        "notes": [],
+        "relatedStats": [
+          "erosion-max"
+        ],
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "hunter",
+        "name": "Hunter of the Sunless Tide",
+        "type": "Taunt / Cleave",
+        "trigger": "T = 0 trong mỗi chu kỳ",
+        "effect": "Áp dụng Hunter’s Mark 18 giây. Nhận liên tiếp lần 2 gây gấp đôi. · 18% HP tối đa",
+        "response": "Taunter A/B đổi lượt sau đòn đã nhận; không giữ aggro qua hai lượt đòn này.",
+        "severity": "danger",
+        "notes": [
+          "Hunter’s Mark"
+        ],
+        "relatedStats": [
+          "hp"
+        ],
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "truth",
+        "name": "Ones",
+        "type": "Magic · Non-Focusable",
+        "trigger": "Giây 6 mỗi chu kỳ; bỏ qua Focus",
+        "effect": "Gây 25% Max HP. Ones tồn tại 5 giây: 100% damage mà người bị đánh dấu gây lên boss chuyển thành hồi HP cho boss, không trừ HP boss.",
+        "response": "Bị Ones thì không đánh boss trong 5 giây để tránh hồi máu cho boss; có thể đánh Drowned Choir nếu đang đứng ngoài Zone. Ones bỏ qua Focus; người có dấu không giữ Zone.",
+        "severity": "danger",
+        "notes": [
+          "Không thể Focus: chọn mục tiêu độc lập aggro.",
+          "Chuyển toàn bộ sát thương người mang Ones gây lên boss thành heal 1:1 trong 5 giây; damage lên Drowned Choir từ ngoài Zone không bị chuyển."
+        ],
+        "relatedStats": [
+          "ones-duration",
+          "ones-heal-conversion"
+        ],
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "listen",
+        "name": "The Call",
+        "type": "Magic · Focusable",
+        "trigger": "Giây 12 mỗi chu kỳ; chịu Focus",
+        "effect": "Gây 10% Max HP. Trong 5 giây, chuyển buff từ đồng minh sang Thalu’neth và chuyển debuff từ Thalu’neth sang đồng minh.",
+        "response": "Dùng Focus chọn người nhận The Call. Cẩn thận không buff dồn trong thời gian bị đánh dấu; xử lý debuff bị chuyển; tránh Zone.",
+        "severity": "danger",
+        "notes": [
+          "Có thể Focus/Taunt.",
+          "Trạng thái có sẵn và trạng thái tạo mới trong thời gian hiệu lực đều thuộc quy tắc chuyển.",
+          "Chỉ chuyển buff/debuff hợp lệ; không chuyển phase flags, Wrath, Drowned Choir shield hay passive bất biến. Không tự gây Stun."
+        ],
+        "relatedStats": [
+          "the-call-duration"
+        ],
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "zone",
+        "name": "Sanctuary of the Sunless Sea",
+        "type": "Zone / Raid Check",
+        "trigger": "T = 18 trong mỗi chu kỳ",
+        "effect": "Zone check cần đúng 1 người sạch Ones/The Call trong Zone ít nhất 4 giây: thành công gỡ 2 stack Tide of Erosion toàn đội; thất bại gây 35% Max HP toàn đội và boss +1 Wrath. Khi Drowned Choir tồn tại, Zone tank còn phải giữ Taunt boss; các thành viên ngoài Zone hạ Drowned Choir.",
+        "response": "Chỉ một người sạch dấu trong Zone; khi Drowned Choir xuất hiện người này Taunt boss, ba người ngoài Zone tập trung Drowned Choir. Đổi người trong Zone nếu tank nhận debuff.",
+        "severity": "danger",
+        "notes": [
+          "Giải Tide of Erosion 2 stack nếu thành công"
+        ],
+        "relatedStats": [
+          "hp"
+        ],
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "song",
+        "name": "Song of the We Many",
+        "type": "AoE / Debuff",
+        "trigger": "T = 24 trong mỗi chu kỳ",
+        "effect": "+1 Tide of Erosion cho toàn đội. · 14% HP tối đa",
+        "response": "Hồi máu trước nhịp Song; đẩy nhanh xử lý Zone để chống tràn stack.",
+        "severity": "danger",
+        "notes": [
+          "Tide of Erosion +1"
+        ],
+        "relatedStats": [
+          "hp"
+        ],
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "drowned-choir",
+        "name": "Drowned Choir",
+        "type": "Summon / Shield",
+        "trigger": "Khi boss vượt ngưỡng 70% và 35% HP",
+        "effect": "Ở 70% và 35% HP, Drowned Choir (300.000 HP) xuất hiện bên ngoài Zone. Đúng 1 người sạch Ones/The Call ở trong Zone giữ Taunt Thalu’neth; 3 người còn lại đứng ngoài Zone đánh Drowned Choir (người trong Zone không thể gây sát thương Drowned Choir). Boss giảm 80% sát thương nhận vào khi Drowned Choir còn sống; không hạ Drowned Choir trong 18 giây: toàn đội chịu 55% Max HP và boss +2 Wrath.",
+        "response": "Một Zone tank sạch dấu đứng trong Zone và giữ Focus/Taunt boss; cả 3 người ngoài Zone dồn sát thương Drowned Choir trong 18 giây. Nếu tank bị Ones/The Call, đổi Zone tank sạch dấu và chuyển Taunt.",
+        "severity": "danger",
+        "notes": [
+          "Wrath of the Firstborn +2 nếu thất bại"
+        ],
+        "relatedStats": [
+          "core-hp",
+          "core-timeout"
+        ],
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "catastrophe",
+        "name": "Catastrophe Beneath the Waves",
+        "type": "Finisher / Phase",
+        "trigger": "Pha 3; niệm trong 8 giây",
+        "effect": "Đòn kiểm tra pha, thành công cần hạ Drowned Choir đúng hạn. · 22% HP tối đa nếu Drowned Choir đã bị phá; wipe nếu chưa",
+        "response": "Giữ Zone tank Taunt boss; 3 người ngoài Zone hạ Drowned Choir, phòng thủ chống Catastrophe và kết thúc trước giới hạn Pha 3.",
+        "severity": "danger",
+        "notes": [
+          "Chấm dứt trận đấu nếu còn Drowned Choir"
+        ],
+        "relatedStats": [
+          "hp"
+        ],
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "finale",
+        "name": "Call of the Drowned Choir",
+        "type": "Self Buff",
+        "trigger": "Pha 3, mỗi 24 giây",
+        "effect": "+1 Wrath, tăng sát thương gây ra 6%/stack, tối đa 5 stack. · Không gây sát thương trực tiếp",
+        "response": "Tập trung damage trong pha cuối; ưu tiên giữ người sống để tránh kéo dài giao tranh.",
+        "severity": "danger",
+        "notes": [
+          "Wrath of the Firstborn"
+        ],
+        "relatedStats": [
+          "hp"
+        ],
+        "source": "aqwvnc-spec"
+      }
+    ],
+    "stats": [
+      {
+        "key": "hp",
+        "label": "HP",
+        "value": 10000000,
+        "explanation": "HP tối đa của Thalu’neth the Firstborn, không bao gồm Drowned Choir.",
+        "source": "aqwvnc-spec",
+        "group": "Cốt lõi",
+        "subject": "Ultra Thalu’neth"
+      },
+      {
+        "key": "party-size",
+        "label": "Tổ đội",
+        "value": 4,
+        "explanation": "Đề xuất cơ chế được cân bằng trên 4 vị trí chiến đấu.",
+        "source": "aqwvnc-spec",
+        "group": "Cốt lõi",
+        "subject": "Ultra Thalu’neth"
+      },
+      {
+        "key": "phase-1",
+        "label": "Pha 1",
+        "value": "100% → trên 70% HP",
+        "explanation": "Biển Tĩnh: tích tụ Tide of Erosion, trao đổi Taunt và học chu kỳ lời gọi.",
+        "source": "aqwvnc-spec",
+        "group": "Cốt lõi",
+        "subject": "Ultra Thalu’neth"
+      },
+      {
+        "key": "phase-2",
+        "label": "Pha 2",
+        "value": "70% → trên 35% HP",
+        "explanation": "Hợp Xướng Vực Sâu: triệu hồi Drowned Choir và làm dày chu kỳ.",
+        "source": "aqwvnc-spec",
+        "group": "Cốt lõi",
+        "subject": "Ultra Thalu’neth"
+      },
+      {
+        "key": "phase-3",
+        "label": "Pha 3",
+        "value": "35% → 0% HP",
+        "explanation": "Tai Ương Thủy Triều: Lõi tái xuất, nhịp rút ngắn và giới hạn thời gian.",
+        "source": "aqwvnc-spec",
+        "group": "Cốt lõi",
+        "subject": "Ultra Thalu’neth"
+      },
+      {
+        "key": "core-hp",
+        "label": "Drowned Choir — HP",
+        "value": 300000,
+        "explanation": "Drowned Choir xuất hiện ngoài Zone; 3 người ở ngoài Zone đánh Drowned Choir, 1 người trong Zone Taunt boss.",
+        "source": "aqwvnc-spec",
+        "group": "Cơ chế & hiệu ứng",
+        "subject": "Drowned Choir"
+      },
+      {
+        "key": "core-timeout",
+        "label": "Thời gian phá lõi",
+        "value": 18,
+        "explanation": "Nếu không phá lõi trong thời hạn, toàn đội chịu tai ương và boss tăng sức mạnh.",
+        "source": "aqwvnc-spec",
+        "unit": "giây",
+        "group": "Cơ chế & hiệu ứng",
+        "subject": "Ultra Thalu’neth"
+      },
+      {
+        "key": "zone-players",
+        "label": "Số người trong Zone",
+        "value": 1,
+        "explanation": "Đúng một người sạch Ones/The Call ở trong Zone. Khi Drowned Choir tồn tại, người đó phải Taunt boss trong khi 3 đồng đội đứng ngoài đánh Drowned Choir.",
+        "source": "aqwvnc-spec",
+        "group": "Cơ chế & hiệu ứng",
+        "subject": "Ultra Thalu’neth"
+      },
+      {
+        "key": "zone-duration",
+        "label": "Thời gian đứng Zone",
+        "value": 4,
+        "explanation": "Zone cần một người đứng đủ 4 giây để xử lý nhịp check; trong pha Drowned Choir, Zone tank phải tiếp tục giữ Taunt boss đến khi Drowned Choir bị hạ.",
+        "source": "aqwvnc-spec",
+        "unit": "giây",
+        "group": "Cơ chế & hiệu ứng",
+        "subject": "Ultra Thalu’neth"
+      },
+      {
+        "key": "cycle-p1",
+        "label": "Chu kỳ Pha 1",
+        "value": 30,
+        "explanation": "Một chu kỳ kỹ năng tiêu chuẩn.",
+        "source": "aqwvnc-spec",
+        "unit": "giây",
+        "group": "Cơ chế & hiệu ứng",
+        "subject": "Ultra Thalu’neth"
+      },
+      {
+        "key": "cycle-p2",
+        "label": "Chu kỳ Pha 2",
+        "value": 27,
+        "explanation": "Áp lực nhanh hơn so với Pha 1.",
+        "source": "aqwvnc-spec",
+        "unit": "giây",
+        "group": "Cơ chế & hiệu ứng",
+        "subject": "Ultra Thalu’neth"
+      },
+      {
+        "key": "cycle-p3",
+        "label": "Chu kỳ Pha 3",
+        "value": 24,
+        "explanation": "Áp lực cao nhất, cần luân phiên đúng.",
+        "source": "aqwvnc-spec",
+        "unit": "giây",
+        "group": "Cơ chế & hiệu ứng",
+        "subject": "Ultra Thalu’neth"
+      },
+      {
+        "key": "erosion-max",
+        "label": "Tide of Erosion — tối đa",
+        "value": 8,
+        "explanation": "Mỗi stack giảm 5% hồi máu nhận vào; vùng đứng đúng gỡ 2 stack cho toàn đội.",
+        "source": "aqwvnc-spec",
+        "group": "Cơ chế & hiệu ứng",
+        "subject": "Ultra Thalu’neth"
+      },
+      {
+        "key": "shield",
+        "label": "Khiên boss khi Drowned Choir còn sống",
+        "value": "Giảm 80% sát thương",
+        "explanation": "Giảm 80% sát thương boss nhận vào trong Pha 2/3. Drowned Choir chỉ chịu sát thương từ người đứng ngoài Zone.",
+        "source": "aqwvnc-spec",
+        "group": "Cơ chế & hiệu ứng",
+        "subject": "Ultra Thalu’neth"
+      },
+      {
+        "key": "final-check",
+        "label": "Giới hạn Pha 3",
+        "value": 150,
+        "explanation": "Thời hạn tối đa cho Pha 3 theo cấu hình giao tranh.",
+        "source": "aqwvnc-spec",
+        "unit": "giây",
+        "group": "Cơ chế & hiệu ứng",
+        "subject": "Ultra Thalu’neth"
+      },
+      {
+        "key": "ones-duration",
+        "label": "Ones — thời hạn",
+        "value": 5,
+        "unit": "giây",
+        "group": "Tấn công & hiệu ứng",
+        "subject": "Thalu’neth the Firstborn",
+        "explanation": "Debuff không thể bị Focus; ảnh hưởng người bị chọn trong 5 giây.",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "key": "ones-heal-conversion",
+        "label": "Ones — chuyển damage thành heal",
+        "value": "100%",
+        "group": "Tấn công & hiệu ứng",
+        "subject": "Thalu’neth the Firstborn",
+        "explanation": "Damage từ người dính Ones lên boss trở thành hồi máu với giá trị tương ứng thay vì mất HP.",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "key": "the-call-duration",
+        "label": "The Call — thời hạn",
+        "value": 5,
+        "unit": "giây",
+        "group": "Tấn công & hiệu ứng",
+        "subject": "Thalu’neth the Firstborn",
+        "explanation": "Có thể Focus; chuyển các buff/debuff có thể chuyển trong suốt thời gian hiệu lực.",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "key": "drowned-choir-outside-dps",
+        "label": "Người đánh Drowned Choir bên ngoài Zone",
+        "value": 3,
+        "explanation": "Ba người ngoài Zone cùng tập trung Drowned Choir; người ở trong Zone chỉ giữ Taunt boss.",
+        "source": "aqwvnc-spec",
+        "group": "Cơ chế & hiệu ứng",
+        "subject": "Ultra Thalu’neth"
+      },
+      {
+        "key": "drowned-choir-zone-tank",
+        "label": "Người giữ boss trong Zone",
+        "value": 1,
+        "explanation": "Giữ boss bằng Focus/Taunt trong suốt pha Drowned Choir; đổi người nếu đang mang Ones/The Call.",
+        "source": "aqwvnc-spec",
+        "group": "Cơ chế & hiệu ứng",
+        "subject": "Ultra Thalu’neth"
+      }
+    ],
+    "reference": []
+  },
+  "inspection": {
+    "encounterTitle": "Thalu’neth the Firstborn",
+    "locationName": "ultrathaluneth",
+    "monsters": [
+      {
+        "id": "boss",
+        "canonicalName": "Thalu’neth the Firstborn",
+        "role": "Boss chính · Vực Biển Sâu",
+        "level": 100,
+        "maxHp": 10000000,
+        "count": 1,
+        "source": "https://github.com/WStratos1101/aqw-vietnam-guide",
+        "imageAssetId": "ultra-thaluneth-portrait"
+      },
+      {
+        "id": "drowned-choir",
+        "canonicalName": "Drowned Choir",
+        "role": "Thợ săn đã đồng hóa · xuất hiện ngoài Zone (Pha 2 và Pha 3)",
+        "level": null,
+        "maxHp": 300000,
+        "count": 1,
+        "source": "aqwvnc-spec",
+        "imageAssetId": "ultra-thaluneth-drowned-choir"
+      }
+    ],
+    "activeSkills": [
+      {
+        "id": "auto",
+        "monsterId": "boss",
+        "name": "Abyssal Claw",
+        "type": "Auto Attack",
+        "activation": "Mỗi 3 giây",
+        "cooldown": null,
+        "damage": "12% HP tối đa",
+        "damageType": "Physical",
+        "damageFormat": "max-hp",
+        "targets": "1 người",
+        "playerEffects": [
+          "Nhận thêm 1 stack Tide of Erosion sau mỗi 5 Auto Attack."
+        ],
+        "bossEffects": [],
+        "phase": "Toàn trận",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "hunter",
+        "monsterId": "boss",
+        "name": "Hunter of the Sunless Tide",
+        "type": "Taunt / Cleave",
+        "activation": "T = 0 trong mỗi chu kỳ",
+        "cooldown": null,
+        "damage": "18% HP tối đa",
+        "damageType": "Physical",
+        "damageFormat": "max-hp",
+        "targets": "1 người",
+        "playerEffects": [
+          "Hunter’s Mark"
+        ],
+        "bossEffects": [],
+        "phase": "Toàn trận",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "truth",
+        "monsterId": "boss",
+        "name": "Ones",
+        "type": "Targeted magic / Taunt",
+        "activation": "T = 6 trong mỗi chu kỳ",
+        "cooldown": null,
+        "damage": "25% HP tối đa",
+        "damageType": "Magic",
+        "damageFormat": "max-hp",
+        "targets": "1 người chơi, chọn bất kể Focus",
+        "playerEffects": [
+          "Ones: 5 giây; damage người bị đánh dấu gây lên boss trở thành hồi máu cho boss, tỉ lệ 1:1",
+          "Ones không chịu Focus",
+          "Người đứng ngoài Zone vẫn gây damage lên Drowned Choir; Ones chỉ chuyển damage gây lên Thalu’neth."
+        ],
+        "bossEffects": [
+          "Ones chuyển 100% damage lên Thalu’neth từ người bị đánh dấu thành heal"
+        ],
+        "phase": "Toàn trận",
+        "source": "aqwvnc-spec",
+        "focusBehavior": "ignored"
+      },
+      {
+        "id": "listen",
+        "monsterId": "boss",
+        "name": "The Call",
+        "type": "Crowd Control / Taunt",
+        "activation": "T = 12 trong mỗi chu kỳ",
+        "cooldown": null,
+        "damage": "10% Max HP",
+        "damageType": "Magic",
+        "damageFormat": "max-hp",
+        "targets": "1 người chơi, chịu Focus",
+        "playerEffects": [
+          "The Call: 5 giây; chuyển buff hợp lệ của đồng minh cho boss",
+          "Chuyển debuff hợp lệ từ boss sang đồng minh khi The Call đang hoạt động"
+        ],
+        "bossEffects": [
+          "Nhận buff được chuyển từ người chơi",
+          "Không chuyển phase flags, Wrath, Drowned Choir shield hoặc passive bất biến."
+        ],
+        "phase": "Toàn trận",
+        "source": "aqwvnc-spec",
+        "focusBehavior": "respected"
+      },
+      {
+        "id": "zone",
+        "monsterId": "boss",
+        "name": "Sanctuary of the Sunless Sea",
+        "type": "Zone / Raid Check",
+        "activation": "T = 18 trong mỗi chu kỳ",
+        "cooldown": null,
+        "damage": "35% HP tối đa nếu thất bại",
+        "damageType": "True Damage",
+        "damageFormat": "max-hp",
+        "targets": "4 người khi thất bại",
+        "playerEffects": [
+          "Một người sạch Ones/The Call ở Zone đủ 4 giây: gỡ 2 stack Tide of Erosion cả team.",
+          "Khi Drowned Choir xuất hiện: người trong Zone giữ Taunt boss, 3 người ngoài Zone đánh Drowned Choir."
+        ],
+        "bossEffects": [],
+        "phase": "Toàn trận",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "song",
+        "monsterId": "boss",
+        "name": "Song of the We Many",
+        "type": "AoE / Debuff",
+        "activation": "T = 24 trong mỗi chu kỳ",
+        "cooldown": null,
+        "damage": "14% HP tối đa",
+        "damageType": "Magic",
+        "damageFormat": "max-hp",
+        "targets": "4 người",
+        "playerEffects": [
+          "Tide of Erosion +1"
+        ],
+        "bossEffects": [],
+        "phase": "Toàn trận",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "drowned-choir",
+        "monsterId": "boss",
+        "name": "Drowned Choir",
+        "type": "Summon / Shield",
+        "activation": "Khi boss chạm 70% và 35% HP; xuất hiện ngoài Zone",
+        "cooldown": null,
+        "damage": "55% HP tối đa nếu không hạ Drowned Choir",
+        "damageType": "True Damage",
+        "damageFormat": "conditional",
+        "targets": "4 người khi thất bại",
+        "playerEffects": [
+          "Một người trong Zone phải giữ Taunt boss, ba người ngoài Zone đánh Drowned Choir.",
+          "Người trong Zone không thể gây sát thương lên Drowned Choir.",
+          "Không hạ Drowned Choir trong 18 giây: team nhận 55% Max HP, boss +2 Wrath."
+        ],
+        "bossEffects": [
+          "Drowned Choir xuất hiện ngoài Zone, 300.000 HP, chỉ chịu damage từ 3 người ngoài Zone; boss giảm 80% sát thương nhận vào khi Drowned Choir còn sống."
+        ],
+        "phase": "Toàn trận",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "catastrophe",
+        "monsterId": "boss",
+        "name": "Catastrophe Beneath the Waves",
+        "type": "Finisher / Phase",
+        "activation": "Pha 3; niệm trong 8 giây",
+        "cooldown": null,
+        "damage": "22% HP tối đa nếu Drowned Choir đã bị phá; wipe nếu chưa",
+        "damageType": "True Damage",
+        "damageFormat": "max-hp",
+        "targets": "4 người",
+        "playerEffects": [
+          "Chấm dứt trận đấu nếu còn Drowned Choir"
+        ],
+        "bossEffects": [],
+        "phase": "Pha 3",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "finale",
+        "monsterId": "boss",
+        "name": "Call of the Drowned Choir",
+        "type": "Self Buff",
+        "activation": "Pha 3, mỗi 24 giây",
+        "cooldown": null,
+        "damage": "Không gây sát thương trực tiếp",
+        "damageType": "Buff",
+        "damageFormat": "conditional",
+        "targets": "Boss",
+        "playerEffects": [
+          "Wrath of the Firstborn"
+        ],
+        "bossEffects": [
+          "+1 Wrath, tăng sát thương gây ra 6%/stack, tối đa 5 stack."
+        ],
+        "phase": "Pha 3",
+        "source": "aqwvnc-spec"
+      }
+    ],
+    "passiveSkills": [
+      {
+        "id": "erosion",
+        "monsterId": "boss",
+        "name": "Tide of Erosion",
+        "label": "Tide of Erosion",
+        "condition": "Mỗi 15 giây và sau Song",
+        "effect": "-5% hồi máu nhận vào mỗi stack; tối đa 8; Zone thành công gỡ 2 stack.",
+        "values": [
+          "1–8 stack",
+          "Giới hạn 8"
+        ],
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "we-many",
+        "monsterId": "boss",
+        "name": "We Many Are One",
+        "label": "Liên kết sinh mệnh",
+        "condition": "Khi một đồng đội có trên 5 stack Tide of Erosion",
+        "effect": "Đòn diện rộng tăng thêm 6% HP tối đa trên từng người.",
+        "values": [
+          "+6% HP tối đa"
+        ],
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "wrath",
+        "monsterId": "boss",
+        "name": "Wrath of the Firstborn",
+        "label": "Cuồng nộ Firstborn",
+        "condition": "Zone thất bại hoặc Drowned Choir chưa phá; tăng mỗi chu kỳ trong Pha 3",
+        "effect": "+6% sát thương boss mỗi stack, tối đa 5.",
+        "values": [
+          "+6%/stack",
+          "Tối đa 5 stack"
+        ],
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "drowned-choir-shield",
+        "monsterId": "drowned-choir",
+        "name": "Drowned Choir Protection",
+        "label": "Khiên Drowned Choir",
+        "condition": "Drowned Choir còn tồn tại",
+        "effect": "Boss giảm 80% sát thương nhận vào; Drowned Choir có 300.000 HP và phải phá trong 18 giây.",
+        "values": [
+          "-80% sát thương lên boss",
+          "18 giây"
+        ],
+        "source": "aqwvnc-spec"
+      }
+    ]
+  },
+  "detail": {
+    "storyDescription": "Thalu’neth đã tồn tại dưới vực sâu từ trước khi những ngọn đèn đầu tiên được thắp trên bờ biển. Hắn muốn hợp nhất mọi sinh mệnh thành một ý thức. Với hắn, sự đồng hóa là cách chấm dứt cô độc, chia cách và xung đột giữa các cá thể. Drowned Choir từng là những Hunter chiến đấu chống lại sinh vật dưới vực. Sức mạnh đại dương tha hóa họ, cuốn ý thức độc lập của từng người vào ý thức Thalu’neth. Họ vẫn giữ hình hài, ký ức và khả năng chiến đấu năm xưa, nhưng không còn ý chí riêng. Không cần ai điều khiển từ bên ngoài, bởi chính họ đã trở thành một phần của Thalu’neth. Trong Pha 2 và Pha 3, hắn triệu hồi họ như những đồng loại cùng chiến đấu để bảo vệ ý thức hợp nhất.",
+    "storyStatus": "Lore và đặc tả giao tranh của Migration of Sea do AQWVNC biên soạn.",
+    "resetInfo": {
+      "label": "Weekly Boss",
+      "text": "Quest đổi The peace before ×1 nhận 5 Deep Insignia mỗi lần hoàn thành theo chu kỳ Weekly. Mốc reset thực tế chưa được khai báo.",
+      "source": "aqwvnc-spec"
+    },
+    "notes": [
+      {
+        "id": "misc-drop",
+        "icon": "target",
+        "label": "The peace before",
+        "text": "Boss rơi misc The peace before ×1. Dùng 1 trong quest Weekly để nhận Deep Insignia ×5. Deep Insignia không drop trực tiếp.",
+        "severity": "normal",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "taunt",
+        "icon": "taunt",
+        "label": "Ones bỏ qua Focus / The Call có Focus",
+        "text": "Ones bỏ qua mọi Taunt: dừng đánh boss 5 giây nếu dính. The Call có thể Taunt; tránh chuyển buff/debuff trong 5 giây.",
+        "severity": "danger",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "zone",
+        "icon": "zone",
+        "label": "Một người vào Zone",
+        "text": "Đúng 1 người sạch Ones/The Call phải đứng Zone đủ 4 giây; trong pha Drowned Choir, người này giữ Focus/Taunt boss cho tới khi Drowned Choir bị phá.",
+        "severity": "danger",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "drowned-choir",
+        "icon": "timer",
+        "label": "Drowned Choir: 18 giây",
+        "text": "Ở 70% và 35% HP, Drowned Choir 300.000 HP xuất hiện ngoài Zone. Ba người ngoài Zone phải phá trong 18 giây, Zone tank giữ boss.",
+        "severity": "danger",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "phase",
+        "icon": "heal",
+        "label": "Pha cuối",
+        "text": "Pha cuối có giới hạn 150 giây và cường hóa Wrath, tránh dây dưa.",
+        "severity": "danger",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "drowned-choir-zone-role",
+        "icon": "zone",
+        "label": "Drowned Choir ngoài Zone — tank trong Zone",
+        "text": "Ở 70%/35% HP, Drowned Choir xuất hiện bên ngoài Zone: đúng 1 Zone tank sạch Ones/The Call giữ Taunt boss; cả 3 thành viên ngoài Zone tập trung đánh Drowned Choir. Người trong Zone không đánh Drowned Choir.",
+        "severity": "danger",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "call-exclusions",
+        "icon": "taunt",
+        "label": "The Call — phạm vi chuyển",
+        "text": "Chỉ chuyển buff/debuff hợp lệ; không chuyển phase flags, Wrath, Drowned Choir shield hay passive bất biến. Không tự gây Stun.",
+        "severity": "normal",
+        "source": "aqwvnc-spec"
+      }
+    ],
+    "tauntGuide": [
+      {
+        "id": "taunt-a",
+        "target": "Hunter of the Sunless Tide",
+        "timing": "Đầu chu kỳ",
+        "role": "Taunter A",
+        "instruction": "Focus nhận Hunter, sau đó nhường aggro; lưu ý Ones bỏ qua Focus.",
+        "failureRisk": "Nhận liên tiếp hai Hunter gây gấp đôi sát thương.",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "taunt-b",
+        "target": "Ones",
+        "timing": "6 giây trong chu kỳ",
+        "role": "Không có taunter hợp lệ",
+        "instruction": "Ones hoàn toàn bỏ qua Focus. Người được chọn ngừng gây damage cho boss trong 5 giây.",
+        "failureRisk": "Damage lên boss từ người có Ones biến thành hồi máu cho Thalu’neth. Không đi Zone.",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "taunt-c",
+        "target": "The Call",
+        "timing": "12 giây trong chu kỳ",
+        "role": "Taunter B theo lịch Focus",
+        "instruction": "Dùng Focus để điều hướng The Call. Buff từ đồng minh sẽ bị chuyển sang boss và debuff từ boss bị chuyển sang đồng minh trong 5 giây. Chỉ chuyển trạng thái hợp lệ; loại trừ phase flags và passive bất biến.",
+        "failureRisk": "Mất buff đồng minh, boss nhận buff, team nhận debuff; người này không đi Zone.",
+        "source": "aqwvnc-spec"
+      },
+      {
+        "id": "taunt-drowned-choir-zone",
+        "target": "Thalu’neth the Firstborn (khi Drowned Choir xuất hiện)",
+        "timing": "Ngay mốc 70% và 35% HP, cho tới khi hạ Drowned Choir",
+        "role": "1 Zone tank giữ boss; 3 người đánh Drowned Choir đứng ngoài Zone",
+        "instruction": "Zone tank sạch Ones/The Call giữ Focus/Taunt Thalu’neth ở trong Zone. Ba đồng đội đứng ngoài Zone đánh Drowned Choir 300.000 HP; người trong Zone không đánh Drowned Choir.",
+        "failureRisk": "Không đủ DPS Drowned Choir trong 18 giây dẫn đến 55% Max HP toàn đội và +2 Wrath; nếu Zone tank mang dấu thì phải đổi người hợp lệ.",
+        "source": "aqwvnc-spec"
+      }
+    ],
+    "additionalEquipment": [],
+    "progressionTimelines": [],
+    "sources": [
+      "https://aqwwiki.wikidot.com/darkon-the-conductor",
+      "https://aqwwiki.wikidot.com/the-first-speaker"
+    ]
+  },
+  "design": {
+    "kind": "ultra-encounter",
+    "createdAt": "2026-11-25",
+    "attribution": "Đặc tả encounter Migration of Sea của AQWVNC. Cơ chế tham khảo Ultra Darkon và Ultra Speaker.",
+    "playerCount": 4,
+    "bossMaxHp": 10000000,
+    "phases": [
+      {
+        "id": "still-sea",
+        "order": 1,
+        "title": "Pha 1 — Biển Tĩnh",
+        "startHpPercent": 100,
+        "endHpPercent": 70,
+        "cycleSeconds": 30,
+        "telegraph": "Mặt nước lặng xuống. Những người thợ săn nghe một khúc hát từ dưới vực.",
+        "mechanics": [
+          "we-many",
+          "erosion",
+          "hunter",
+          "truth",
+          "listen",
+          "zone",
+          "song"
+        ],
+        "tactics": "Học nhịp 30 giây; phân công Taunt A/B và người nhận Zone."
+      },
+      {
+        "id": "abyssal-choir",
+        "order": 2,
+        "title": "Pha 2 — Hợp Xướng Vực Sâu",
+        "startHpPercent": 70,
+        "endHpPercent": 35,
+        "cycleSeconds": 27,
+        "telegraph": "Thalu’neth gọi những thợ săn đã hòa vào ý thức của hắn. Drowned Choir đáp lời từ bên ngoài Zone.",
+        "mechanics": [
+          "drowned-choir",
+          "we-many",
+          "erosion",
+          "hunter",
+          "truth",
+          "listen",
+          "zone",
+          "song"
+        ],
+        "tactics": "Drowned Choir xuất hiện ngoài Zone ở 70% HP; 1 Zone tank sạch dấu giữ Taunt boss, cả 3 người ngoài Zone đánh Drowned Choir trong 18 giây. Sau đó về chu kỳ 27 giây."
+      },
+      {
+        "id": "tidal-calamity",
+        "order": 3,
+        "title": "Pha 3 — Tai Ương Thủy Triều",
+        "startHpPercent": 35,
+        "endHpPercent": 0,
+        "cycleSeconds": 24,
+        "telegraph": "Drowned Choir trở lại, cùng Thalu’neth bảo vệ ý thức hợp nhất trước triều dữ.",
+        "mechanics": [
+          "drowned-choir",
+          "catastrophe",
+          "finale",
+          "hunter",
+          "truth",
+          "listen",
+          "zone",
+          "song",
+          "erosion"
+        ],
+        "tactics": "Drowned Choir lần hai xuất hiện ngoài Zone ở 35% HP; 1 Zone tank sạch Ones/The Call ở trong Zone giữ Taunt boss, 3 người ngoài Zone hạ Drowned Choir, sau đó vượt Catastrophe theo nhịp 24 giây và kết thúc trước 150 giây."
+      }
+    ],
+    "eventCycle": [
+      {
+        "relativeTimeSeconds": 0,
+        "mechanicId": "hunter",
+        "callout": "The Hunt Begins",
+        "target": "tank",
+        "counter": "Taunter A nhận Hunter, chuẩn bị đổi Taunt."
+      },
+      {
+        "relativeTimeSeconds": 6,
+        "mechanicId": "truth",
+        "callout": "We Are Many · Ones",
+        "target": "random-ignore-focus",
+        "counter": "Ones bỏ qua Focus. Trong 5 giây dính Ones, không gây sát thương lên boss; nếu ngoài Zone vẫn có thể đánh Drowned Choir."
+      },
+      {
+        "relativeTimeSeconds": 12,
+        "mechanicId": "listen",
+        "callout": "The Call",
+        "target": "focus-target",
+        "counter": "Focus hướng The Call về người phân công; trong 5 giây debuff hoạt động cần kiểm soát buff/debuff chuyển giao."
+      },
+      {
+        "relativeTimeSeconds": 18,
+        "mechanicId": "zone",
+        "callout": "The Deep Welcomes One",
+        "target": "one-clean-player",
+        "counter": "Một người sạch dấu giữ Zone đủ 4 giây; khi Drowned Choir còn sống, người này giữ Taunt boss, 3 người ngoài đánh Drowned Choir."
+      },
+      {
+        "relativeTimeSeconds": 24,
+        "mechanicId": "song",
+        "callout": "We Many Are One",
+        "target": "party",
+        "counter": "Hồi phục và giảm stack Tide of Erosion."
+      }
+    ],
+    "exceptions": [
+      "Chu kỳ Pha 2/3 được nén tương ứng 27/24 giây, các mốc thời gian trong eventCycle được nhân tỷ lệ theo độ dài chu kỳ.",
+      "Ngay 70%/35% HP, vòng bình thường tạm dừng để xử lý Drowned Choir xuất hiện NGOÀI Zone: 1 người sạch Ones/The Call ở trong Zone Taunt boss; 3 người ngoài Zone đánh Drowned Choir; Zone tank không thể đánh Drowned Choir.",
+      "Ones hoàn toàn bỏ qua Focus; không thể đổi người nhận Ones bằng Taunt. Damage của người dính Ones lên boss chuyển thành heal boss 1:1 trong 5 giây.",
+      "The Call chịu Focus; có thể Taunt để chọn người nhận. Trong 5 giây, các buff có thể chuyển của đồng minh trở thành buff boss, các debuff có thể chuyển trên boss chuyển cho người chơi; loại trừ phase flags và nội tại cố định.",
+      "Ones và The Call không có Stun tự động trong bản thiết kế hiện tại. Người mang hai hiệu ứng đều không hợp lệ để xử lý Zone.",
+      "Trong pha Drowned Choir, Ones không chặn sát thương lên Drowned Choir từ người ngoài Zone; hiệu ứng chỉ chuyển sát thương lên Thalu’neth thành heal. Nếu Zone tank bị dấu, hoán đổi vị trí và chuyển Focus cho người sạch dấu phù hợp."
+    ],
+    "debuffs": [
+      {
+        "id": "erosion",
+        "name": "Tide of Erosion",
+        "durationSeconds": null,
+        "maxStacks": 8,
+        "effect": "-5% hồi máu mỗi stack",
+        "clear": "Zone thành công: -2 stack cho toàn đội"
+      },
+      {
+        "id": "hunters-mark",
+        "name": "Hunter’s Mark",
+        "durationSeconds": 18,
+        "maxStacks": 2,
+        "effect": "Nhận hai lượt Hunter liên tiếp: x2 sát thương",
+        "clear": "Hết thời hạn hoặc thay Taunt"
+      },
+      {
+        "id": "wrath",
+        "name": "Wrath of the Firstborn",
+        "durationSeconds": null,
+        "maxStacks": 5,
+        "effect": "+6% sát thương gây ra của boss mỗi stack",
+        "clear": "Không tự giải; phải kết thúc trận đấu"
+      },
+      {
+        "id": "ones",
+        "name": "Ones",
+        "durationSeconds": 5,
+        "maxStacks": 1,
+        "focusable": false,
+        "focusBehavior": "ignore-focus",
+        "effect": "100% damage mà người mang Ones gây lên boss sẽ trở thành heal cho Thalu’neth với cùng giá trị (1:1) thay vì gây sát thương.",
+        "conversion": {
+          "from": "affected-player-damage-to-boss",
+          "to": "boss-healing",
+          "ratio": 1
+        },
+        "clear": "Hết thời hạn; không có cleanse riêng được thiết kế."
+      },
+      {
+        "id": "the-call",
+        "name": "The Call",
+        "durationSeconds": 5,
+        "maxStacks": 1,
+        "focusable": true,
+        "focusBehavior": "respects-focus",
+        "effect": "Trong 5 giây, chuyển buff có thể chuyển từ đồng minh sang Thalu’neth, đồng thời chuyển debuff có thể chuyển từ Thalu’neth sang đồng minh.",
+        "transfer": {
+          "alliedBuffsTo": "boss",
+          "bossDebuffsTo": "party",
+          "mode": "transfer-not-copy",
+          "during": "while-active",
+          "exclusions": [
+            "Không chuyển trạng thái hệ thống bất biến, ví dụ phase, Wrath, Drowned Choir shield."
+          ]
+        },
+        "clear": "Hết thời hạn."
+      }
+    ],
+    "failConditions": [
+      {
+        "id": "zone-failure",
+        "when": "0 người, từ 2 người trở lên, hoặc người mang Ones/The Call trong Zone.",
+        "result": "35% HP tối đa toàn đội, boss +1 Wrath"
+      },
+      {
+        "id": "drowned-choir-failure",
+        "when": "Drowned Choir vẫn sống sau 18 giây",
+        "result": "55% HP tối đa toàn đội, boss +2 Wrath"
+      },
+      {
+        "id": "final-wipe",
+        "when": "Catastrophe niệm xong mà Drowned Choir còn sống, hoặc Pha 3 vượt 150 giây",
+        "result": "Party wipe"
+      },
+      {
+        "id": "drowned-choir-zone-positioning",
+        "when": "Khi Drowned Choir tồn tại mà không duy trì được một Zone tank sạch dấu giữ Taunt boss, hoặc ba người ngoài Zone không đánh Drowned Choir",
+        "result": "Mất kiểm soát boss hoặc không kịp hạ Drowned Choir; áp dụng hình phạt Zone và/hoặc Drowned Choir đã quy định (không có hình phạt sát thương mới)."
+      }
+    ],
+    "inspirationSources": [
+      "https://aqwwiki.wikidot.com/darkon-the-conductor",
+      "https://aqwwiki.wikidot.com/the-first-speaker"
+    ],
+    "difficulty": "weekly",
+    "map": "ultrathaluneth",
+    "weeklyReward": "Deep Insignia ×5 (quest Weekly từ The peace before ×1)",
+    "weeklyQuest": {
+      "id": "thaluneth-the-firstborn-weekly",
+      "questName": "Thalu’neth the Firstborn",
+      "frequency": "weekly",
+      "requiredItems": [
+        {
+          "id": "the-peace-before",
+          "name": "The peace before",
+          "quantity": 1,
+          "role": "quest-turn-in"
+        }
+      ],
+      "rewards": [
+        {
+          "id": "seaborn-insigina",
+          "name": "Deep Insignia",
+          "quantity": 5,
+          "method": "quest-reward"
+        }
+      ],
+      "npc": null,
+      "location": "ultrathaluneth",
+      "resetTime": null,
+      "source": "aqwvnc-spec",
+      "notes": "Chỉ có misc drop từ boss; Deep Insignia ×5 nhận khi turn-in quest Weekly, không trực tiếp rơi từ boss."
+    },
+    "lastRevision": "2026-11-25",
+    "choirZoneProtocol": {
+      "triggerHpPercent": [
+        70,
+        35
+      ],
+      "choirSpawnPosition": "outside-zone",
+      "zoneActiveDuringChoir": true,
+      "zonePlayerCount": 1,
+      "outsidePlayerCount": 3,
+      "choirDamageEligiblePosition": "outside-zone",
+      "choirDamageFromInsideZone": false,
+      "zonePlayerMustTauntBoss": true,
+      "zonePlayerMustRemainCleanOf": [
+        "Ones",
+        "The Call"
+      ],
+      "choirHp": 300000,
+      "choirTimeoutSeconds": 18,
+      "zoneValidationSeconds": 4,
+      "normalAttackCyclePausedDuringChoir": true,
+      "positions": [
+        {
+          "role": "zone-tank",
+          "count": 1,
+          "position": "inside-zone",
+          "target": "Thalu’neth the Firstborn",
+          "action": "Giữ Focus/Taunt boss trong lúc ba đồng đội đứng ngoài Zone hạ Drowned Choir. Không đánh Drowned Choir. Phải là người không mang Ones hoặc The Call."
+        },
+        {
+          "role": "drowned-choir-breakers",
+          "count": 3,
+          "position": "outside-zone",
+          "target": "Drowned Choir",
+          "action": "Cả ba người ngoài Zone tấn công Drowned Choir; không giữ Taunt boss. Người mang Ones vẫn được đánh Drowned Choir vì hiệu ứng chỉ chuyển damage gây lên boss."
+        }
+      ],
+      "tauntSwap": "Nếu Zone tank nhận Ones/The Call trong lúc Drowned Choir tồn tại, chọn người sạch dấu có thể Taunt để thay vào Zone, chuyển Focus boss ngay; luôn giữ đúng một người trong Zone.",
+      "success": "Drowned Choir bị hạ trong 18 giây, boss mất 80% giảm sát thương và team tiếp tục chu kỳ.",
+      "failure": "Nếu Drowned Choir tồn tại quá 18 giây, toàn đội mất 55% Max HP và boss nhận 2 Wrath; Zone thất bại áp dụng hình phạt Zone cũ.",
+      "specStatus": "AQWVNC encounter design, not a statement of an implemented AQW server mechanic"
+    },
+    "revisionNotes": [
+      "Ones/The Call rút ngắn thời hạn còn 5 giây, quy tắc Focus không đổi.",
+      "Drowned Choir ở ngoài Zone; một Zone tank giữ boss; ba người đứng ngoài tập trung hạ Drowned Choir.",
+      "Người mang Ones có thể đánh Drowned Choir khi đứng ngoài Zone (chỉ damage lên boss bị chuyển thành heal)."
+    ]
+  },
+  "drops": [
+    {
+      "id": "the-peace-before",
+      "name": "The peace before",
+      "category": "Misc",
+      "method": "boss-drop",
+      "bossId": "ultra-thaluneth",
+      "quantity": 1,
+      "dropChance": null,
+      "weeklyReset": "weekly-quest",
+      "source": "aqwvnc-spec",
+      "description": "Chứng tích khi đánh bại Thalu’neth the Firstborn. Dùng 1 The peace before để hoàn thành quest Weekly đổi 5 Deep Insignia."
+    }
+  ],
+  "rewardExchange": {
+    "id": "thaluneth-the-firstborn-weekly",
+    "questName": "Thalu’neth the Firstborn",
+    "frequency": "weekly",
+    "requiredItems": [
+      {
+        "id": "the-peace-before",
+        "name": "The peace before",
+        "quantity": 1,
+        "role": "quest-turn-in"
+      }
+    ],
+    "rewards": [
+      {
+        "id": "seaborn-insigina",
+        "name": "Deep Insignia",
+        "quantity": 5,
+        "method": "quest-reward"
+      }
+    ],
+    "npc": null,
+    "location": "ultrathaluneth",
+    "resetTime": null,
+    "source": "aqwvnc-spec",
+    "notes": "Chỉ có misc drop từ boss; Deep Insignia ×5 nhận khi turn-in quest Weekly, không trực tiếp rơi từ boss."
+  }
+}

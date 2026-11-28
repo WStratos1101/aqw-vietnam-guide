@@ -4,6 +4,8 @@ import fs from 'node:fs';
 import { applyBatch009FarmRecovery } from '../scripts/lib/farm-batch009-recovery.mjs';
 import { applyBatch010FarmRecovery } from '../scripts/lib/farm-batch010-recovery.mjs';
 import { applyBatch012FarmRecovery } from '../scripts/lib/farm-batch012-recovery.mjs';
+import { applyBatch013FarmRecovery } from '../scripts/lib/farm-batch013-recovery.mjs';
+import { applyBatch014FarmRecovery } from '../scripts/lib/farm-batch014-recovery.mjs';
 import { mainWorkflowTasks, sumMaterials } from '../src/lib/farm-workflows.mjs';
 import { validateFarmV2 } from '../src/lib/farm-v2.mjs';
 const read = p => JSON.parse(fs.readFileSync(p));
@@ -104,12 +106,14 @@ test('generated catalog preserves outside-target records, old shared quests, and
  // Replay the later approved overlay on the frozen comparison fixture.
  applyBatch010FarmRecovery(old.items, generated, read('content-sources/farm/source-recovery/batch-010.json'));
  applyBatch012FarmRecovery(old.items, generated, read('content-sources/farm/source-recovery/batch-012.json'));
+ applyBatch013FarmRecovery(old.items, generated, read('content-sources/farm/source-recovery/batch-013.json'));
+ applyBatch014FarmRecovery(old.items, generated, read('content-sources/farm/source-recovery/batch-014.json'));
  assert.deepEqual(validateFarmV2(actual), []); const ids = new Set(recovery.records.map(r => r.id));
  for (const i of old.items.filter(i => !ids.has(i.id))) assert.deepEqual(actual.items.find(x => x.id === i.id), i, i.id);
  for (const i of items) assert.deepEqual(actual.items.find(x => x.id === i.id), i);
  for (const [id,q] of Object.entries(oldRegistry.quests)) assert.deepEqual(generated.quests[id], q, id);
  const added = Object.keys(generated.quests).filter(id => !oldRegistry.quests[id]);
- assert.deepEqual(added.sort(), ['ai-no-miko-s-quests:the-8-heads-of-orochi','cysero-s-quests:upgrade-sepulchure-s-undead-blade','darkside-orb-s-quest:darkside-gear']);
+ assert.deepEqual(added.sort(), ['ai-no-miko-s-quests:the-8-heads-of-orochi','cysero-s-quests:upgrade-sepulchure-s-undead-blade','darkside-orb-s-quest:darkside-gear','raask-s-quests:the-flame-dragon']);
  const images = read('artifacts/qa/batch-009/images.json'); assert.equal(images.length, 20);
  for (const image of images) { assert.ok(image.hashMatches, image.id); assert.ok(image.sourceImageLinkMatches, image.id); }
 });

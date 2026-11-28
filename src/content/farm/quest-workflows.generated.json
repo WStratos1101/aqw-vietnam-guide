@@ -62879,6 +62879,122 @@
           "sourceHash": "669165124c876b47f22361748aa554b3473798c3680c126731893a3da70d8e46"
         }
       ]
+    },
+    "raask-s-quests:the-flame-dragon": {
+      "id": "raask-s-quests:the-flame-dragon",
+      "quest": "The Flame Dragon",
+      "location": "Vasalkar Lair - Attack (2)",
+      "npc": "Raask",
+      "map": "/join lairattack",
+      "source": "https://aqwwiki.wikidot.com/raask-s-quests",
+      "sourceHash": "d7900ef7af28d781b6eb4e2398f413e7bbf2660b5a4babf6c0578d1cb12bf949",
+      "sectionIdentity": "nav-0/panel-4",
+      "requirements": [
+        "Must have completed The Dragon Defender."
+      ],
+      "rows": [
+        {
+          "name": "Flame Dragon General Defeated",
+          "itemId": "flame-dragon-general-defeated",
+          "quantity": 1,
+          "temporary": true,
+          "source": "https://aqwwiki.wikidot.com/flame-dragon-general",
+          "map": "/join lairattack",
+          "monster": "Flame Dragon General (Level 60)"
+        }
+      ],
+      "fixedRewards": [],
+      "randomRewards": [
+        {
+          "name": "Void BattleMage",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/void-battlemage"
+        },
+        {
+          "name": "Void BattleMage Stare",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/void-battlemage-stare"
+        },
+        {
+          "name": "Void BattleMage Male Morph",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/void-battlemage-male-morph"
+        },
+        {
+          "name": "Void BattleMage Male Hood",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/void-battlemage-male-hood"
+        },
+        {
+          "name": "Void BattleMage Locks",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/void-battlemage-locks"
+        },
+        {
+          "name": "Void BattleMage Female Morph",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/void-battlemage-female-morph"
+        },
+        {
+          "name": "Void BattleMage Female Hood",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/void-battlemage-female-hood"
+        },
+        {
+          "name": "Void BattleMage Male Crown",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/void-battlemage-male-crown"
+        },
+        {
+          "name": "Void BattleMage Female Crown",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/void-battlemage-female-crown"
+        },
+        {
+          "name": "Void BattleMage Crown",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/void-battlemage-crown"
+        },
+        {
+          "name": "Void BattleMage Runes",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/void-battlemage-runes"
+        },
+        {
+          "name": "Void BattleMage Wrap",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/void-battlemage-wrap"
+        },
+        {
+          "name": "Void BattleMage Wrap Runes",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/void-battlemage-wrap-runes"
+        },
+        {
+          "name": "Void BattleMage Spear",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/void-battlemage-spear"
+        },
+        {
+          "name": "Void BattleMage Nation Staff",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/void-battlemage-nation-staff"
+        }
+      ],
+      "rewardChoices": [],
+      "verificationStatus": "verified",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/raask-s-quests",
+          "sourceHash": "d7900ef7af28d781b6eb4e2398f413e7bbf2660b5a4babf6c0578d1cb12bf949"
+        },
+        {
+          "url": "https://aqwwiki.wikidot.com/vasalkar-lair-attack-2"
+        },
+        {
+          "url": "https://aqwwiki.wikidot.com/flame-dragon-general"
+        }
+      ]
     }
   },
   "materials": {

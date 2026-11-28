@@ -1,21 +1,21 @@
-import { isharmlaLabel } from "../src/lib/isharmla-label.mjs";
+import { THALUNETH_PATH, LEGACY_THALUNETH_PATH, canonicalUltraPath } from "../src/lib/thaluneth-identity.mjs";
 import { isComingSoon } from "../src/lib/site-feature-access.mjs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 const routes = JSON.parse(fs.readFileSync("dist/routes.json", "utf8"));
-const overlayBosses = [JSON.parse(fs.readFileSync("src/content/ultra/isharmla-encounter.json", "utf8")).boss];
+const overlayBosses = [JSON.parse(fs.readFileSync("src/content/ultra/thaluneth-encounter.json", "utf8")).boss];
 const loreRegionSlugs = ["battleon", "greenguard", "swordhaven", "shadowfall", "darkovia", "dwarfhold", "yokai-isle", "sandsea", "arcangrove", "doomwood", "chiral-valley", "mythsong", "bloodtusk", "thunderforge", "frozen-northlands", "throne-of-darkness", "chaos", "xans-lab", "mirror-realm", "skullholme", "oaklore-forest", "chronospan", "etherstorm-wastes", "dage-the-evil", "skull-punch", "northpointe-island", "fire-islands"];
 const htmlFor = (route) =>
   fs.readFileSync(
     route === "/" ? "dist/index.html" : path.join("dist", route, "index.html"),
     "utf8",
   );
-test('client route registry contains the Isharmla summary as well as the encounter payload',()=>{
+test('client route registry contains the Thaluneth summary as well as the encounter payload',()=>{
  const entry=htmlFor('/').match(/<script[^>]+src="([^"]+\.js)"/)[1];
  const bundle=fs.readFileSync('dist'+entry,'utf8').replaceAll('\\"','"');
- const summary=JSON.stringify(overlayBosses.map(({id,slug,subtitle,description})=>({id,slug,name:isharmlaLabel(subtitle),description:isharmlaLabel(description)}))[0]);
+ const summary=JSON.stringify(overlayBosses.map(({id,slug,subtitle,description})=>({id,slug,name:subtitle,description}))[0]);
  const minifiedObject=summary.replace(/"(id|slug|name|description)":/g,'$1:');
  assert.ok(bundle.includes(summary)||bundle.includes(minifiedObject),'Missing lightweight client routing summary; an encounter payload alone cannot resolve the route');
 });
@@ -213,10 +213,17 @@ test("Lore atlas hotspot, mobile links and regional prerender", () => {
 });
 
 
-test("Ishar’mla casing is updated in prerendered labels and source slug stays stable", () => {
- const html = htmlFor("/ultra-boss/ultra-isharmla");
- assert.match(html, /<title>Ishar(?:&#x27;|&#39;|')mla the Firstborn \| AQW Vietnam Guide<\/title>/);
+test("Thalu’neth casing is updated in prerendered labels and source slug stays stable", () => {
+ const html = htmlFor("/ultra-boss/ultra-thaluneth");
+ assert.match(html, /<title>Thalu’neth the Firstborn \| AQW Vietnam Guide<\/title>/);
  assert.doesNotMatch(html, /Ishar(?:&#x27;|['’])mla,? The Firstborn/);
- assert.equal(routes.filter(route => route === "/ultra-boss/ultra-isharmla").length, 1);
- assert.equal(isharmlaLabel("Ishar’mla The Firstborn"), "Ishar’mla the Firstborn");
+ assert.equal(routes.filter(route => route === "/ultra-boss/ultra-thaluneth").length, 1);
+ assert.equal(canonicalUltraPath(LEGACY_THALUNETH_PATH), THALUNETH_PATH);
+ assert.equal(routes.includes(LEGACY_THALUNETH_PATH), false);
+ assert.match(fs.readFileSync("dist/_redirects", "utf8"), new RegExp(`${LEGACY_THALUNETH_PATH} ${THALUNETH_PATH} 301`));
+ assert.ok(html.includes(`<link rel="canonical" href="https://aqwvnc.pages.dev${THALUNETH_PATH}">`));
+ assert.ok(html.includes('"@type":"WebPage"'));
+ const sitemap = fs.readFileSync("dist/sitemap.xml", "utf8");
+ assert.ok(sitemap.includes(THALUNETH_PATH));
+ assert.ok(!sitemap.includes(LEGACY_THALUNETH_PATH));
 });

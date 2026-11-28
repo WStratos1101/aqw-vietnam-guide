@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import ts from "typescript";
 const bosses = JSON.parse(
   fs.readFileSync("src/content/ultra/bosses.json", "utf8"),
@@ -18,7 +19,7 @@ const js = ts.transpileModule(
   },
 ).outputText;
 const lib = {};
-new Function("exports", js)(lib);
+new Function("exports", "require", js)(lib, createRequire(new URL("../src/lib/ultra-progress.ts", import.meta.url)));
 test("Ultra data resolves source, asset and quest dependencies without invented empty stats", () => {
   assert.equal(bosses.length, 8);
   assert.equal(new Set(bosses.map((b) => b.slug)).size, 8);
