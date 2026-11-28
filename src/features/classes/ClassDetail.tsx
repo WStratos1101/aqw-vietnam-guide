@@ -1,7 +1,10 @@
 import aegir from "../../content/classes/aegir-concept.json";
 import classIntroductions from "../../content/classes/story-introductions.json";
 import {classIdentity,classIdentityLabel} from "../../lib/class-identity";
+import playstyles from "../../content/classes/rpg-playstyles.json";
+import calendarMembership from "../../content/classes/calendar-membership.json";
 import { acquisitionSummary } from "../../lib/class-presentation.mjs";
+import { calendarCategory } from "../../lib/class-ui-v12-8.mjs";
 import {
   calendarFamily,
   primaryCalendarClass,
@@ -41,6 +44,9 @@ export function ClassDetail({ profile }: { profile: AqwClass }) {
     classProfiles.find((c) => c.id === family?.primaryClassId) ?? profile;
   const selectedProfile =
     classProfiles.find((c) => c.id === variant?.classId) ?? profile;
+  const category = calendarCategory(selectedProfile, calendarMembership);
+  const progression = category === "Calendar" ? "Calender"
+    : category === "HeroMart" ? category : selectedProfile.difficulty || "Newbie";
   const { body, error, retry } = useClassBody(sharedProfile);
   const familyAcquisition = variantRecord
     ? ((variantRecord.acquisition as ClassAcquisition | null) ?? undefined)
@@ -102,19 +108,13 @@ export function ClassDetail({ profile }: { profile: AqwClass }) {
           <dl>
             <div>
               <dt>Phong cách</dt>
-              <dd>
-                {/Xem tác dụng|đang bổ sung|theo trang Class Wiki/i.test(
-                  profile.playstyle,
-                )
-                  ? "Chưa xác minh"
-                  : profile.playstyle}
-              </dd>
+              <dd>{(playstyles as Record<string, string>)[selectedProfile.id] ?? selectedProfile.playstyle}</dd>
             </div>
             <div>
               <dt>Progression</dt>
               <dd>
                 <span className="difficulty-badge">
-                  {profile.displayCategory === "HeroMart" ? "HeroMart" : (profile.difficulty || "Newbie")}
+                  {progression}
                 </span>
               </dd>
             </div>

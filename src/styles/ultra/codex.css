@@ -1874,3 +1874,35 @@
 .boss-additional-items article {
   overflow-wrap: anywhere;
 }
+
+/* Apply narrative alignment without changing tactical prose or metadata. */
+.ultra-codex .ultra-hero .ultra-description {
+  text-align: justify;
+  text-align-last: start;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+/* Use the owning card or detail page's accent for the title alone. */
+html[data-theme="dark"] .ultra-codex :is(.boss-display-title, .ultra-card-copy h2) {
+  text-shadow: 0 0 0.16em color-mix(in srgb, var(--boss-accent) 32%, transparent);
+}
+html[data-theme="light"] .ultra-codex :is(.boss-display-title, .ultra-card-copy h2) {
+  text-shadow: none;
+}
+
+:is(.ultra-boss-card[data-boss-id="ultra-thaluneth"], .ultra-codex.thaluneth-v7) {
+  --thaluneth-secondary: var(--boss-accent-secondary-dark);
+}
+html[data-theme="light"] :is(.ultra-boss-card[data-boss-id="ultra-thaluneth"], .ultra-codex.thaluneth-v7) {
+  --thaluneth-secondary: var(--boss-accent-secondary-light);
+}
+html[data-theme] .ultra-boss-card[data-boss-id="ultra-thaluneth"] {
+  border-color: var(--thaluneth-secondary);
+}
+html[data-theme] .ultra-boss-card[data-boss-id="ultra-thaluneth"]:hover {
+  border-color: var(--boss-accent);
+}
+.ultra-boss-card[data-boss-id="ultra-thaluneth"] .ultra-card-art {
+  background: color-mix(in srgb, var(--thaluneth-secondary) 18%, var(--ultra-raised));
+}

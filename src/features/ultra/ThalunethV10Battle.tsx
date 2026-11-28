@@ -1,3 +1,4 @@
+import balance from "../../content/ultra/thaluneth-v10-balance.json";
 /**
  * Thalu’neth V10.3 — editorial combat rebalance for the V9 UI.
  * Reads V4 data and existing Class Codex bodies; never overwrites either.
@@ -17,7 +18,7 @@ import "./thaluneth-v9.css";
 import "./thaluneth-v10.css";
 import {
   EQUATION_PASSIVE,
-  THALUNETH_DAMAGE_TYPES,
+  THALUNETH_PHASE_DAMAGE_LABELS,
   EXTINCTION_SKILL,
   THALUNETH_V10_ALLOWED,
   rebalanceThalunethPassive,
@@ -86,7 +87,7 @@ function Encounter({phase,onChange,boss}:{phase:Phase;onChange:(p:Phase)=>void;b
     <div className="ultra-panel-heading"><div><p className="ultra-eyebrow">ENEMY INSPECTION · <span style={{ textTransform: "none" }}>Thalu’neth the Firstborn</span></p><h2 id="ish9-inspection-title">Thông tin chiến đấu</h2></div></div>
     <div className="ish9-inspection-inner">
       <PhaseControl phase={phase} onChange={onChange}/>
-      <EnemyInspection key={phase} slug={boss.slug} encounter={encounter} phaseStatus={{name: PHASE_NAMES[phase], damageType: THALUNETH_DAMAGE_TYPES[phase]}}/>
+      <EnemyInspection key={phase} slug={boss.slug} encounter={encounter} phaseStatus={{name: PHASE_NAMES[phase], damageType: THALUNETH_PHASE_DAMAGE_LABELS[phase]}}/>
     </div>
   </section>;
 }
@@ -99,7 +100,7 @@ const steps=[
   {id:"05",skill:"Song of the We Many",taunt:"Giữ Focus",zone:"Theo pha",notes:"Theo dõi Tide of Erosion và giữ nhịp hồi máu."},
   {id:"06",skill:"Drowned Choir",taunt:"01 giữ boss",zone:"03 ngoài",notes:"Khi Drowned Choir xuất hiện, ba người đứng ngoài Zone hạ Drowned Choir trong 18 giây; Phase 3 thành công giảm 1 Migration, thất bại tăng 1."},
   {id:"07",skill:"Catastrophe Beneath the Waves",taunt:"Giữ boss",zone:"Theo pha",notes:"Niệm 3 giây. Drowned Choir còn tồn tại làm Catastrophe mạnh thêm 50%."},
-  {id:"08",skill:"Call of the Drowned Choir",taunt:"Theo lượt",zone:"Xóa Equation",notes:"Cooldown 6 giây, niệm 5 giây. Mỗi tầng Migration giảm 30% sát thương người chơi gây ra và tăng 20% sát thương họ nhận vào."},
+  {id:"08",skill:"Call of the Drowned Choir",taunt:"Theo lượt",zone:"Xóa Equation",notes:`Cooldown ${balance.skills.finale.cooldown}, niệm 5 giây. Mỗi tầng Migration giảm 30% sát thương người chơi gây ra và tăng 20% sát thương họ nhận vào.`},
   {id:"09",skill:"Extinction of Humanity",taunt:"Không thể né",zone:"Wipe check",notes:"Migration đạt 5 stack → niệm 20 giây → 100.000.000 True Damage lên từng mục tiêu → người sống nhận DoT Extinction."},
 ];
 const rosterSteps=[steps.slice(0,5),steps.slice(0,6),steps] as const;

@@ -122,7 +122,7 @@ export async function runSuite() {
                 });
                 result.screenshots.push(directoryShot);
                 await page
-                  .getByRole("button", { name: "CALENDAR", exact: true })
+                  .getByRole("button", { name: "CALENDER", exact: true })
                   .click();
                 await expect(
                   page.locator(`.class-card[href="${css}"]`),

@@ -49,7 +49,7 @@ test('standalone Endgame concept has all slots, passives and no acquisition step
     assert.equal(skill.manaCost, undefined);
     assert.match(skill.conceptImage, new RegExp("/0" + expected.slot + "_"));
     assert.ok(fs.existsSync("public" + skill.conceptImage));
-    assert.equal(skill.rangeDisplay ?? skill.rangeCategory, expected.range);
+    assert.equal(skill.rangeDisplay ?? skill.rangeCategory, expected.range === "Short" ? "Close" : expected.range);
   }
   const effects = targetEffects(body.skills.find(s => s.skillNumber === 3));
   const sharedBurden = effects.find(e => e.name === 'Shared Burden');

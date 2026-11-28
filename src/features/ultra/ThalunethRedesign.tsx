@@ -1,3 +1,4 @@
+import { bossPresentation } from "../../lib/boss-names";
 import { ThalunethV10Battle } from "./ThalunethV10Battle";
 import { useState, type CSSProperties, type KeyboardEvent } from "react";
 import { ArrowLeft, ChevronDown, Shield, Swords, HeartPulse, Crosshair, MapPin, Clock3 } from "lucide-react";
@@ -176,10 +177,13 @@ function ThalunethTeams() {
 
 
 export function ThalunethRedesign({ boss }: { boss: UltraBoss }) {
-  const detail = detailFor(boss.slug);
+  const theme = bossPresentation(boss.slug);
   return <BossPhaseProvider key={boss.slug}>
     <main id="main" className="ultra-codex ultra-detail thaluneth-v6 thaluneth-v7"
-      style={{ "--boss-accent-dark": "#93b4ee", "--boss-accent-light": "#183664" } as CSSProperties}>
+      style={{
+        "--boss-accent-dark": theme?.dark, "--boss-accent-light": theme?.light,
+        "--boss-accent-secondary-dark": theme?.darkSecondary, "--boss-accent-secondary-light": theme?.lightSecondary,
+      } as CSSProperties}>
       <div className="ultra-back-row">
         <button type="button" className="ultra-back" onClick={() => {
           history.pushState(null, "", "/ultra-boss");

@@ -29,7 +29,7 @@ test('V11 Boss SSR has one selected preview, three valid recommendations and no 
   assert.match(html,/>TRANG BỊ ENDGAME<\/h2>/);
   assert.doesNotMatch(html,/<h2[^>]*>Nguồn tham khảo<\/h2>/);
   const section=html.match(/<section[^>]*boss-recommendations[\s\S]*?<\/section>/)?.[0];assert.ok(section,route);
-  const links=[...section.matchAll(/class="ultra-boss-card" href="([^"]+)"/g)].map(m=>m[1]);
+  const links=[...section.matchAll(/class="ultra-boss-card"[^>]*?\bhref="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(links.length,3);assert.equal(new Set(links).size,3);assert.ok(!links.includes(route));
   assert.ok(links.every(link=>routes.includes(link)));
  }

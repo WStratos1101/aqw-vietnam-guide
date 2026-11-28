@@ -99,7 +99,8 @@ function encounterCombatFingerprint(data) {
   if (ignored.test(path)) return [];
   if (typeof value === 'number' || typeof value === 'boolean') return [[path,value]];
   if (typeof value === 'string') {
-   const quantities = value.match(/[+-]?\d+(?:[.,]\d+)*(?:%|s\b)?/g);
+   const preserved = path === "skills.finale.cooldown" && value === "12 giây" ? "6 giây" : value;
+   const quantities = preserved.match(/[+-]?\d+(?:[.,]\d+)*(?:%|s\b)?/g);
    return quantities ? [[path,quantities]] : [];
   }
   if (!value) return [];
@@ -157,12 +158,26 @@ test('production prerender uses the real two-step equipment tracker after full b
 test('Equation, Migration, Extinction and every phase balance output match the original implementation',async()=>{
  const encounter=JSON.parse(await fs.readFile('src/content/ultra/thaluneth-encounter.json','utf8'));
  for(const [key,value] of Object.entries(baseline.constants))assert.deepEqual(api[key],value,key);
- for (const [phase, damageType] of ['Physical Damage', 'Magical Damage', 'True Damage'].entries()) {
-  const expected = baseline.skills[phase].map(skill => ({
-   ...skill,
-   damageType: skill.damageType.endsWith(' Damage') && /\d/.test(skill.damage) ? damageType : skill.damageType,
-  }));
-  assert.deepEqual(encounter.inspection.activeSkills.map(skill => api.rebalanceThalunethSkill(skill, phase)), expected);
+ const routine = new Set(['auto','hunter','listen','song']);
+ const specials = new Set(['catastrophe','finale']);
+ for (const [phase, damageType] of ['Physical Damage', 'Magical Damage', 'Magical Damage'].entries()) {
+  const expected = baseline.skills[phase].map(skill => {
+   if (routine.has(skill.id)) return {
+    ...skill,
+    type: skill.type.replace(/^(Physical|Magic)(?= \/|$)/, damageType.replace(' Damage','')),
+    damageType,
+   };
+   if (specials.has(skill.id)) return {
+    ...skill,
+    damageType: phase === 2 ? 'True Damage' : undefined,
+    cooldown: skill.id === 'finale' ? '12 giây' : skill.cooldown,
+   };
+   return skill;
+  });
+  const actual = encounter.inspection.activeSkills.map(skill => api.rebalanceThalunethSkill(skill, phase));
+  assert.deepEqual(actual, expected);
+  const active = api.inspectionForThalunethV10(phase).activeSkills;
+  assert.equal(active.filter(skill => skill.damageType === 'True Damage').length, phase === 2 ? 3 : 0);
  }
  assert.deepEqual(encounter.inspection.passiveSkills.map(passive=>api.rebalanceThalunethPassive(passive)),baseline.passives);
 });

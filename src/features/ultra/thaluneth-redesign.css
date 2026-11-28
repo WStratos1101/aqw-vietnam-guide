@@ -294,3 +294,5 @@
 @media (prefers-reduced-motion: reduce) {
   .ultra-codex.thaluneth-v7 :is(.ish-v7-tactical,.rotation-page) { animation: none !important; transition: none !important; }
 }
+
+.ultra-codex.thaluneth-v7 .ultra-portrait-frame { padding: 8px; }

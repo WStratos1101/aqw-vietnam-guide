@@ -114,7 +114,7 @@ test('Zone and Drowned Choir retain their specified failure penalties without a 
 });
 test('supplied PNGs are registered independently with original dimensions',()=>{
  for (const [monsterId, assetId, localPath, width, height] of [
-  ['boss','ultra-thaluneth-portrait','/art/ultra/thaluneth-the-firstborn.png',1920,1080],
+  ['boss','ultra-thaluneth-portrait','/art/ultra/thaluneth-the-firstborn.png',2620,1088],
   ['drowned-choir','ultra-thaluneth-drowned-choir','/art/ultra/drowned-choir.png',1200,784],
  ]) {
   const monster=j.inspection.monsters.find(monster=>monster.id===monsterId);

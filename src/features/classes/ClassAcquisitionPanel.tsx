@@ -1,3 +1,4 @@
+import aegir from "../../content/classes/aegir-concept.json";
 import { useId, useState } from "react";
 import {
   Coins,
@@ -81,7 +82,7 @@ function MethodPanel({
   const Icon = icons[method.type];
   const availability =
     method.verificationStatus === "concept"
-      ? "Thiết kế fan-made"
+      ? (profile.id === aegir.id ? "Không khả dụng" : "Thiết kế fan-made")
       : method.availability === "legacy"
       ? "Legacy · Không hiển thị như phương án đang mở"
       : method.availability === "seasonal"

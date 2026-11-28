@@ -8,7 +8,6 @@ import {
 import { calendarCategory, calendarOrder } from "../../lib/class-ui-v12-8.mjs";
 import { classColors } from "../../lib/entity-colors.mjs";
 import calendar from "../../content/classes/calendar-membership.json";
-import { ClassRoles } from "./ClassRoles";
 import { useEffect, useState, type CSSProperties } from "react";
 import { Search, ArrowRight } from "lucide-react";
 import { classProfiles } from "../../content/classes";
@@ -33,7 +32,7 @@ export function ClassCard({ profile }: { profile: AqwClass }) {
     >
       <ClassAsset id={profile.image} name={name} />
       <div>
-        <ClassRoles roles={profile.role} />
+        <p className="class-card-roles">{profile.role.join(" · ") || "Chưa phân loại"}</p>
         {calendar.some((e) => e.classId === profile.id) && (
           <small className="calendar-year">
             {family?.year ||
@@ -143,7 +142,7 @@ export function ClassDirectory() {
                   setPage(1);
                 }}
               >
-                {value === "all" ? "TẤT CẢ" : value.toUpperCase()}
+                {value === "all" ? "TẤT CẢ" : value === "Calendar" ? "CALENDER" : value.toUpperCase()}
               </button>
             ),
           )}

@@ -219,7 +219,7 @@ export function ClassSkills({
                 </div>
                 <div>
                   <dt>Range</dt>
-                  <dd>{selected.rangeDisplay ?? selected.rangeCategory ?? "—"}</dd>
+                  <dd>{(selected.rangeDisplay ?? selected.rangeCategory) === "Short" ? "Close" : selected.rangeDisplay ?? selected.rangeCategory ?? "—"}</dd>
                 </div>
                 <div>
                   <dt>Target</dt>

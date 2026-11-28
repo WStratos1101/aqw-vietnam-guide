@@ -8,7 +8,7 @@ import { thalunethDamageFormat } from "./thaluneth-skill-boundary";
 import balance from "../../content/ultra/thaluneth-v10-balance.json";
 
 export type ThalunethPhase = 0 | 1 | 2;
-export const THALUNETH_DAMAGE_TYPES = ["Physical Damage", "Magical Damage", "True Damage"] as const;
+export const THALUNETH_PHASE_DAMAGE_LABELS = ["Physical Damage", "Magical Damage", "Magical / True Damage"] as const;
 
 type SkillSpec = {
   name: string | null;
@@ -16,7 +16,9 @@ type SkillSpec = {
   cooldown: string;
   activation: string;
   phaseDamage: string[];
-  damageType: string;
+  damageType?: string;
+  phaseDamageTypes?: (string | null)[];
+  phaseTypes?: string[];
   damageFormat: EncounterSkill["damageFormat"];
   targets: string;
   playerEffects: string[];
@@ -45,14 +47,12 @@ export function rebalanceThalunethSkill(original: EncounterSkill, phase: Thalune
   return {
     ...original,
     name: renameThalunethAuras(spec.name || original.name),
-    type: spec.type,
+    type: spec.phaseTypes?.[phase] ?? spec.type,
     activation: spec.activation,
     cooldown: spec.cooldown,
     damage: spec.phaseDamage[phase],
     damageFormat: spec.damageFormat,
-    damageType: spec.damageType.endsWith(" Damage") && /\d/.test(spec.phaseDamage[phase])
-      ? THALUNETH_DAMAGE_TYPES[phase]
-      : spec.damageType,
+    damageType: spec.phaseDamageTypes?.[phase] ?? spec.damageType,
     targets: spec.targets,
     playerEffects: spec.playerEffects.map(renameThalunethAuras),
     bossEffects: spec.bossEffects.map(renameThalunethAuras),

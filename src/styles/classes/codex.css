@@ -202,6 +202,11 @@
   margin: 10px 0;
   font-weight: 700;
 }
+.class-card .class-card-roles {
+  font-size: 13px;
+  margin: 0;
+  color: var(--class-accent);
+}
 .class-card p {
   color: var(--class-muted);
   font-size: 14px;

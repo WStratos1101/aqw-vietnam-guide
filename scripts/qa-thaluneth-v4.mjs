@@ -28,7 +28,7 @@ await runQa('thaluneth-v4', async ({browser,base,result,dir,expect})=>{
    await expect(page.locator('main')).not.toContainText(/Fan Concept/i);
    const bossImage=page.locator('.ultra-hero-art img');
    await expect(bossImage).toHaveAttribute('src','/art/ultra/thaluneth-the-firstborn.png');
-   await expect.poll(()=>bossImage.evaluate(img=>img.complete&&img.naturalWidth===1920)).toBe(true);
+   await expect.poll(()=>bossImage.evaluate(img=>img.complete&&img.naturalWidth===2620)).toBe(true);
    const choirImage=page.locator('.enemy-status img');
    await expect(choirImage).toHaveAttribute('src','/art/ultra/drowned-choir.png');
    const diagnostics=await inspectPage(page);assert.equal(diagnostics.overflow,false);assert.deepEqual(errors,[]);
