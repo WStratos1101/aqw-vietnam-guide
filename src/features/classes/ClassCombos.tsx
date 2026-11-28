@@ -1,4 +1,5 @@
 import { ComboContext } from "./ComboContext";
+import aegir from "../../content/classes/aegir-concept.json";
 import { selectedComboContent } from "../../lib/class-ui-v12-8.mjs";
 import { comboFlow } from "../../lib/class-presentation.mjs";
 import { TargetEffects } from "./TargetEffects";
@@ -45,7 +46,7 @@ export function ClassCombos({
     <section className="class-section" id="combo" aria-labelledby="combo-title" data-class-id={classId}>
       <div className="class-section-title">
         <h2 id="combo-title" tabIndex={-1}>
-          Hướng dẫn combo
+          {classId === aegir.id && combos.length === 1 ? active?.title : "Hướng dẫn combo"}
         </h2>
       </div>
       {active ? (

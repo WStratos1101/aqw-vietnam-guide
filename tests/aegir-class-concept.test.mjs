@@ -25,7 +25,15 @@ test('standalone Endgame concept has all slots, passives and no acquisition step
   }
   assert.equal(profile.concept.levelRequirement, 100);
   assert.deepEqual(body.obtainSteps, []);
-  assert.equal(body.acquisition, undefined);
+  const [method] = body.acquisition.methods;
+  assert.equal(body.acquisition.methods.length, 1);
+  assert.equal(method.verificationStatus, 'concept');
+  assert.equal(method.merge.mergeShop, 'Hunter Song');
+  assert.equal(method.merge.map, "Ultra Ishar'mla");
+  assert.equal(method.merge.mapHref, '/ultra-boss/ultra-isharmla');
+  assert.equal(method.merge.materials, null);
+  assert.deepEqual(method.merge.prerequisiteItems, []);
+  assert.deepEqual(body.acquisition.reviewedPages, []);
   assert.equal(read('src/content/classes/catalog.json').some(c => c.id === profile.id || c.slug === profile.slug), false);
   assert.deepEqual(body.skills.filter(s => s.passive).map(s => s.name), spec.passives.map(s => s.name));
   assert.equal(body.skills.find(s => s.rankRequirement === 10).name, 'Hunter Song');
@@ -50,9 +58,9 @@ test('standalone Endgame concept has all slots, passives and no acquisition step
   assert.ok(effects.some(e => e.name === 'Oath of Drowning' && e.targets.includes('ENEMY')));
 });
 
-test('Class Codex exposes separate Nuke and DPS combos with simulated button priorities', () => {
-  assert.deepEqual(body.combos.map(combo => combo.title), ['Nuke', 'DPS']);
-  for (const [index, rotation] of Object.values(rotations).entries()) {
+test('Class Codex exposes only Nuke with simulated button priorities', () => {
+  assert.deepEqual(body.combos.map(combo => combo.title), ['Nuke']);
+  for (const [index, rotation] of [rotations.nuke].entries()) {
     const flows = comboFlow(body.combos[index]);
     const opening = rotation.casts.filter(row => row.skill !== 1).slice(0, 3).map(row => row.skill);
     assert.deepEqual(flows.find(flow => flow.id === 'opening').sequences, [opening]);
@@ -107,7 +115,7 @@ test("ANH resource and item registry match the Class Codex export", () => {
   ]);
   assert.equal(wish.id, "wish-of-hunter");
   assert.equal(wish.name, "Homeland Elegy");
-  assert.equal(profile.acquisitionSummary, "Merge tại: Hunter Song's Merge");
+  assert.equal(profile.acquisitionSummary, "Merge tại: Hunter Song");
   assert.equal(wish.classId, body.classId);
   assert.equal(wish.humanityBelow, 5);
   assert.equal(wish.humanityCost, 0);
@@ -144,4 +152,24 @@ test("ANH uses six local PNGs and isolates passive stats into SELF rows", () => 
   assert.equal(body.skills[0].damageDisplay, undefined);
   assert.equal(spec.skills[0].powerPercent, 130);
   assert.match(body.skills.find(s => s.skillNumber === 4).effects.find(e => e.name === 'Erosion').text, /3% All Out/);
+});
+
+
+test('new timings and independent SELF effects match the exported specification', () => {
+  assert.deepEqual(body.skills.filter(s => !s.passive).map(s => s.cooldownSeconds), [1, 1.75, 4, 2.5, 8]);
+  assert.equal(spec.stack.durationSeconds, 6);
+  assert.equal(spec.buffsDebuffs.find(a => a.id === 'shared-burden').durationSeconds, 4);
+  const effects = slot => body.skills.find(s => s.skillNumber === slot).effects;
+  assert.match(effects(1).find(e => e.name === 'Tidal Momentum').text, /1 stack cho mỗi đòn đánh trúng/);
+  assert.ok(effects(4).some(e => e.targets.join() === 'SELF' && /từ 3 stack/.test(e.text)));
+  assert.ok(effects(4).some(e => e.targets.join() === 'SELF' && /20% Hit Chance.*6 stack/.test(e.text)));
+  for (const pattern of [/50% Dodge/, /1000% All In/, /Tidal Momentum.*2% END/]) {
+    const row = effects(5).find(e => pattern.test(e.text));
+    assert.deepEqual(row?.targets, ['SELF']);
+  }
+  assert.ok(effects(5).every(effect => !/Nameless Blind|giảm [^.!]*Hit Chance/.test(effect.text)));
+  const builds = read('src/content/classes/aegir-enhancements.json').builds;
+  assert.equal(builds.length, 5);
+  assert.deepEqual(builds.filter(b => b.recommended).map(b => b.id), ['standard']);
+  assert.ok(builds.every(b => b.class === 'Hybrid' && b.cape === 'Penitence'));
 });

@@ -20,7 +20,7 @@
       "conceptImage": "/images/aqw/class-skills/auh/01_nameless_slash.png",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 4 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
+          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
           "targets": [
             "SELF"
           ]
@@ -30,7 +30,7 @@
           "targets": []
         },
         {
-          "text": "Tăng 2% Haste mỗi stack trong 4 giây, tối đa 5 stack. Áp lại làm mới thời hạn.",
+          "text": "Tidal Momentum tăng 1 stack cho mỗi đòn đánh trúng. Mỗi stack tăng 2% Haste trong 4 giây, tối đa 5 stack. Áp lại làm mới thời hạn.",
           "targets": [
             "SELF"
           ],
@@ -56,7 +56,7 @@
       "damageDisplay": "210% sức mạnh kỹ năng · Physical / Magical / True theo stack",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 4 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
+          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
           "targets": [
             "SELF"
           ]
@@ -87,7 +87,7 @@
       "skillNumber": 3,
       "rankRequired": 2,
       "name": "Covenant of the Still Sea",
-      "cooldownSeconds": 2.5,
+      "cooldownSeconds": 4,
       "humanityCost": 1,
       "rangeCategory": "Long",
       "targetCount": 1,
@@ -99,7 +99,7 @@
       "damageDisplay": "150% sức mạnh kỹ năng · Physical / Magical / True theo stack",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 4 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
+          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
           "targets": [
             "SELF"
           ]
@@ -155,7 +155,7 @@
       "damageDisplay": "280% sức mạnh kỹ năng · Physical / Magical / True theo stack",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 4 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
+          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
           "targets": [
             "SELF"
           ]
@@ -185,11 +185,17 @@
           "name": "Erosion"
         },
         {
-          "text": "Tăng 10% Crit Damage trong 6 giây khi mục tiêu có đủ 4 stack Prey's Smell.",
+          "text": "Tăng 10% Crit Damage trong 6 giây khi mục tiêu có từ 3 stack Prey's Smell trở lên. Áp lại làm mới thời hạn.",
           "targets": [
             "SELF"
           ],
           "name": "Abyssal Precision"
+        },
+        {
+          "text": "Tăng 20% Hit Chance trong 6 giây khi mục tiêu có đủ 6 stack Prey's Smell. Áp lại làm mới thời hạn.",
+          "targets": [
+            "SELF"
+          ]
         }
       ]
     },
@@ -199,7 +205,7 @@
       "skillNumber": 5,
       "rankRequired": 5,
       "name": "Extinction of the Nameless",
-      "cooldownSeconds": 6,
+      "cooldownSeconds": 8,
       "humanityCost": 2,
       "rangeCategory": "Infinite",
       "targetCount": 1,
@@ -227,25 +233,31 @@
           ]
         },
         {
-          "text": "Dưới 20 stack Corrupted Hunter, giảm 50% Hit Chance của mục tiêu trong 1.5 giây.",
+          "text": "Dưới 20 stack Corrupted Hunter, tăng 50% Dodge của bản thân trong 2 giây.",
           "targets": [
-            "ENEMY"
+            "SELF"
           ]
         },
         {
-          "text": "20 stack Corrupted Hunter, giảm 1000% Hit Chance của mục tiêu trong 1.5 giây.",
+          "text": "20 stack Corrupted Hunter, giảm 1000% All In của bản thân trong 2 giây.",
           "targets": [
-            "ENEMY"
+            "SELF"
           ]
         },
         {
-          "text": "Tiêu thụ toàn bộ Erosion và Prey's Smell để gây DoT lên mục tiêu.",
+          "text": "Tiêu thụ toàn bộ Erosion và Prey's Smell để gây DoT lên mục tiêu trong 4 giây.",
           "targets": [
             "ENEMY"
           ]
         },
         {
           "text": "Tiêu thụ toàn bộ Predator's Insight. Mỗi stack được tiêu thụ tăng 2% Crit Damage, 1% Crit Chance và 1% Hit Chance trong 15 giây.",
+          "targets": [
+            "SELF"
+          ]
+        },
+        {
+          "text": "Tiêu thụ toàn bộ Tidal Momentum, tăng 2% END trên mỗi stack được tiêu thụ trong 15 giây.",
           "targets": [
             "SELF"
           ]
@@ -443,7 +455,7 @@
               5
             ]
           ],
-          "sourceText": "Canh đủ 20 Corrupted Hunter và 6 Predator’s Insight cho đòn nuke mạnh nhất. Duy trì Prey’s Smell và Erosion, đủ 6 stack mỗi loại để tối đa DoT. Nếu chỉ còn 2 Humanity và vật phẩm đang hồi, có thể nuke sớm để tiếp tục vòng lặp.",
+          "sourceText": "Canh đủ 20 Corrupted Hunter và 6 Predator’s Insight cho đòn nuke mạnh nhất. Duy trì Prey’s Smell và Erosion, rồi nuke khi còn 2–6 Humanity. Sau nuke, để Auto Attack tích lại Tidal Momentum. Nếu chỉ còn 2 Humanity và vật phẩm đang hồi, có thể nuke sớm khi Skill 5 đã hồi.",
           "showInstruction": true,
           "kind": "sequence"
         },
@@ -451,71 +463,7 @@
           "id": "recovery",
           "label": "Hồi Humanity",
           "sequences": [],
-          "sourceText": "Homeland Elegy dùng được khi Humanity dưới 5. Trong vòng lặp, ưu tiên dùng khi còn dưới 3 và chưa thể dùng Skill 5 theo mốc combo. Vật phẩm giảm 5 Corrupted Hunter. Tích lại stack trước nuke nếu đủ Humanity.",
-          "showInstruction": true,
-          "kind": "setup",
-          "itemId": "wish-of-hunter"
-        }
-      ],
-      "source": "aqwvnc-aegir-v1.5-concept"
-    },
-    {
-      "id": "dps",
-      "title": "DPS",
-      "situation": "DPS",
-      "explanation": "Để Auto Attack tự chạy. Mở đầu theo thứ tự icon, rồi ưu tiên kỹ năng đã hồi chiêu.",
-      "notes": [],
-      "sequence": [
-        2,
-        3,
-        4
-      ],
-      "flow": [
-        {
-          "id": "opening",
-          "label": "Mở đầu",
-          "sequences": [
-            [
-              2,
-              3,
-              4
-            ]
-          ],
-          "sourceText": "Để Auto Attack tự chạy. Mở đầu theo thứ tự icon, rồi ưu tiên kỹ năng đã hồi chiêu.",
-          "showInstruction": true,
-          "kind": "sequence"
-        },
-        {
-          "id": "loop",
-          "label": "Combo lặp",
-          "sequences": [
-            [
-              2,
-              3,
-              4
-            ]
-          ],
-          "sourceText": "Lặp theo thứ tự ưu tiên dưới đây sau mỗi Skill 5. Giữ ít nhất 2 Humanity. Khi chơi cùng đội, cân nhắc hoãn Skill 3 lúc đồng minh cần dồn sát thương hoặc hồi máu.",
-          "showInstruction": true,
-          "kind": "loop"
-        },
-        {
-          "id": "finisher",
-          "label": "Dùng Skill 5",
-          "sequences": [
-            [
-              5
-            ]
-          ],
-          "sourceText": "Dùng Skill 5 ở 20 Corrupted Hunter khi còn 2–4 Humanity. Giữ nhịp nuke ngay cả khi chưa đủ 6 Predator’s Insight để hồi đầy Humanity và bắt đầu vòng mới.",
-          "showInstruction": true,
-          "kind": "sequence"
-        },
-        {
-          "id": "recovery",
-          "label": "Hồi Humanity",
-          "sequences": [],
-          "sourceText": "Homeland Elegy dùng được khi Humanity dưới 5. Trong vòng lặp, ưu tiên dùng khi còn dưới 3 và chưa thể dùng Skill 5 theo mốc combo. Vật phẩm giảm 5 Corrupted Hunter. Tích lại stack trước nuke nếu đủ Humanity.",
+          "sourceText": "Homeland Elegy dùng được khi Humanity dưới 5. Trong vòng lặp, ưu tiên dùng khi còn dưới 5 và chưa thể dùng Skill 5 theo mốc combo. Vật phẩm giảm 5 Corrupted Hunter. Tích lại stack trước nuke nếu đủ Humanity.",
           "showInstruction": true,
           "kind": "setup",
           "itemId": "wish-of-hunter"
@@ -524,6 +472,51 @@
       "source": "aqwvnc-aegir-v1.5-concept"
     }
   ],
+  "acquisition": {
+    "classId": "aegirs-unnamed-hunter",
+    "methods": [
+      {
+        "id": "hunter-song",
+        "classId": "aegirs-unnamed-hunter",
+        "type": "merge",
+        "acquisitionKind": "merge",
+        "variantName": "Aegir Nameless Hunter",
+        "isAvailable": null,
+        "availability": "unknown",
+        "verificationStatus": "concept",
+        "detailsStatus": "partial",
+        "source": "AQWVNC fan-made concept",
+        "sourceHash": "8360c095fe983593bc54ef303a0b65fdf2eb8ecf7cf0349f78c37ba830d45951",
+        "prerequisites": [],
+        "notes": [],
+        "membershipRequirement": null,
+        "levelRequirement": null,
+        "baseLevel": null,
+        "merge": {
+          "mergeShop": "Hunter Song",
+          "map": "Ultra Ishar'mla",
+          "mapHref": "/ultra-boss/ultra-isharmla",
+          "source": null,
+          "npc": null,
+          "materials": null,
+          "rawMaterials": [],
+          "prerequisiteItems": [],
+          "requiredQuests": []
+        },
+        "evidence": {
+          "classPage": "",
+          "priceText": null,
+          "locationText": [
+            "Ultra Ishar'mla"
+          ],
+          "issues": []
+        }
+      }
+    ],
+    "reviewStatus": "partial",
+    "reviewedPages": [],
+    "issues": []
+  },
   "obtainSteps": [],
   "obtainOverview": [],
   "notes": []

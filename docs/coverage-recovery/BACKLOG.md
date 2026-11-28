@@ -112,3 +112,15 @@ The repo's `scripts/build-farm-v2.mjs` is the data generator, not a coverage-v1 
 - Đã khắc phục parser heap retention bằng bounded loader và clone weekly receipts trước sửa target; final regression xác nhận toàn bộ 703 outside-target Farm records và old shared quests giữ nguyên. UltraBoss.tsx có external V5 edit được giữ nguyên, ghi exception trong preservation-check.json.
 - Scanner cuối: audits/batch-009-after-final/coverage-all.json, cùng bytes/schema gốc. Compare/checkpoint gốc bị sandbox chặn ghi ngoài repo; log gốc giữ lại, tracker byte-identical mirror và checkpoint repo lưu bằng chứng thực tế.
 - Batch tiếp theo 010, NOT RUN. Dừng sau 009; không commit/push/deploy, không tuyên bố toàn project DONE.
+
+
+### Cập nhật 2026-11-28
+
+- Xác nhận Empowered Bloodletter có điều kiện `pseudo-rare` từ Wiki và snapshot đã kiểm hash. Audit mới ghi 12 missing, 261 in_progress, 44 complete và 5 unobserved trên 322 khóa gốc. Cả 20 ID vẫn PARTIAL. [Báo cáo](BATCH-009.md) · [Evidence ledger](BATCH-009-evidence.csv) · [Trường còn mở](BATCH-009-unresolved.csv)
+- QA PASS với 36/36 ca sau build, Chromium 40/40 ca và hash khớp 20/20 ảnh local. Batch 010 chưa chạy. [Kết quả QA](../../artifacts/qa/batch-009/verification.json)
+
+
+## BATCH 010 — PARTIAL (2026-11-28)
+
+- 20 ID, 288 khóa. Sau audit còn 16 missing, 208 in_progress, 64 complete. 19 boost hoàn tất, 5 availability có thêm chứng cứ, 2 Base Level hoàn tất. 5 khóa direct merge được chứng minh N/A và vẫn hiện missing theo scanner. [Báo cáo](BATCH-010.md) · [Ledger](BATCH-010-evidence.csv) · [Trường còn mở](BATCH-010-unresolved.csv)
+- QA PASS. 37/37 test sau build, Chromium 40/40, 20/20 ảnh khớp nguồn và hash, 703 record ngoài batch giữ nguyên. Batch 011 chưa chạy. [QA](../../artifacts/qa/batch-010/verification.json)

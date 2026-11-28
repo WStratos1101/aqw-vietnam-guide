@@ -80,9 +80,13 @@ export function applyBatch009FarmRecovery(items, registry, recovery) {
       item.level = record.baseLevel; item.fieldEvidence.level = record.wikiUrl;
     }
     if (record.availability) {
-      if (record.availability !== 'rare' || !proof.page.text.includes('Rare Rarity'))
-        throw Error('Batch 009 availability lacks explicit retired evidence: ' + record.id);
-      item.availability = 'rare'; item.fieldEvidence.availability = item.wikiUrl;
+      const rare = record.availability === 'rare' && proof.page.text.includes('Rare Rarity');
+      const pseudoRare = record.availability === 'pseudo-rare' && !proof.format &&
+        /<img[^>]*\/image-tags\/pseudolarge\.png"[^>]*title="[^"]*no longer accessible\/purchasable/i.test(
+          fs.readFileSync(proof.path, 'utf8'));
+      if (!rare && !pseudoRare) throw Error('Batch 009 availability lacks an explicit source marker: ' + record.id);
+      item.availability = record.availability;
+      item.fieldEvidence.availability = item.wikiUrl;
     }
     item.batch009Review = { checkedAt: recovery.checkedAt, source: item.wikiUrl,
       sourceFile: proof.path, sourceHash: proof.sha256, status: 'PARTIAL',

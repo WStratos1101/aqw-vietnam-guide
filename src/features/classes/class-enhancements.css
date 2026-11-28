@@ -27,6 +27,7 @@
 .aqw-class-enh__slot { min-width: 0; padding: 16px; background: color-mix(in srgb, currentColor 5%, transparent); border-radius: 12px; }
 .aqw-class-enh__choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .aqw-class-enh__choices button { font-size: 13px; min-height: 39px; max-width: 100%; overflow-wrap: anywhere; }
+.aqw-class-enh__choices > span { display: inline-flex; align-items: center; min-height: 39px; max-width: 100%; padding: 9px 12px; border-radius: 9px; font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
 .aqw-class-enh__unknown { font-size: 13px; line-height: 1.6; opacity: .7; margin: 0; }
 .aqw-class-enh__note { line-height: 1.6; font-size: 13px; margin: 18px 0 0; opacity: .85; }
 .aqw-class-enh__credit { margin: 8px 0 0; opacity: .65; font-size: 12px; }

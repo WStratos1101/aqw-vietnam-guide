@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { applyBatch009FarmRecovery } from '../scripts/lib/farm-batch009-recovery.mjs';
+import { applyBatch010FarmRecovery } from '../scripts/lib/farm-batch010-recovery.mjs';
 import { mainWorkflowTasks, sumMaterials } from '../src/lib/farm-workflows.mjs';
 import { validateFarmV2 } from '../src/lib/farm-v2.mjs';
 const read = p => JSON.parse(fs.readFileSync(p));
@@ -69,6 +70,8 @@ test('Dual Caladbolgs never turns a random one-percent reward into a guaranteed 
  assert.deepEqual(sumMaterials([q]).map(x => [x.name,x.quantity]), [['Legion Token',5]]);
 });
 test('Empowered Bloodletter preserves owned base weapon and five weekly currency receipts', () => {
+ assert.equal(item('empowered-bloodletter').availability, 'pseudo-rare');
+ assert.equal(item('empowered-bloodletter').fieldEvidence.availability, 'https://aqwwiki.wikidot.com/empowered-bloodletter');
  const r = route('empowered-bloodletter'), mode = r.farmModes[0], main = mainWorkflowTasks(r, registry, mode.id);
  assert.equal(main.length, 1); assert.equal(main[0].quest, 'Empowered Bloodletter');
  assert.equal(main[0].ownedItems[0].name, 'Bloodletter of Nulgath');
@@ -96,10 +99,12 @@ test('Class equipment boosts remain unknown; explicit armor level80 stays separa
 });
 test('generated catalog preserves outside-target records, old shared quests, and all twenty exact local images', () => {
  const actual = read('src/content/farm/catalog-v2.generated.json'), old = read('artifacts/qa/batch-009/catalog-before.json');
+ const generated = read('src/content/farm/quest-workflows.generated.json');
+ // Replay the later approved overlay on the frozen comparison fixture.
+ applyBatch010FarmRecovery(old.items, generated, read('content-sources/farm/source-recovery/batch-010.json'));
  assert.deepEqual(validateFarmV2(actual), []); const ids = new Set(recovery.records.map(r => r.id));
  for (const i of old.items.filter(i => !ids.has(i.id))) assert.deepEqual(actual.items.find(x => x.id === i.id), i, i.id);
  for (const i of items) assert.deepEqual(actual.items.find(x => x.id === i.id), i);
- const generated = read('src/content/farm/quest-workflows.generated.json');
  for (const [id,q] of Object.entries(oldRegistry.quests)) assert.deepEqual(generated.quests[id], q, id);
  const added = Object.keys(generated.quests).filter(id => !oldRegistry.quests[id]);
  assert.deepEqual(added.sort(), ['ai-no-miko-s-quests:the-8-heads-of-orochi','cysero-s-quests:upgrade-sepulchure-s-undead-blade','darkside-orb-s-quest:darkside-gear']);

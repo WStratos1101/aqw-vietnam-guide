@@ -1,4 +1,5 @@
 import aegir from "../../content/classes/aegir-concept.json";
+import aegirEnhancements from "../../content/classes/aegir-enhancements.json";
 import { useEffect, useMemo, useState } from "react";
 import { FarmTypeIcon } from "../farm/FarmTypeIcon";
 import {
@@ -15,7 +16,76 @@ const slots: Array<{ id: EnhancementSlot; title: string; icon: string }> = [
   { id: "cape", title: "Cape", icon: "Capes / Back Items" },
 ];
 
+function EnhancementSlots({ choicesFor, selected, onSelect, missing }: {
+  choicesFor: (slot: EnhancementSlot) => string[];
+  selected: Record<EnhancementSlot, string>;
+  onSelect?: (slot: EnhancementSlot, choice: string) => void;
+  missing?: (slot: EnhancementSlot) => string;
+}) {
+  return (
+    <div className="aqw-class-enh__grid">
+      {slots.map(({ id, title, icon }) => {
+        const choices = choicesFor(id);
+        const current = choices.includes(selected[id]) ? selected[id] : choices[0];
+        return (
+          <section key={id} className="aqw-class-enh__slot">
+            <h3><FarmTypeIcon name={icon} /> {title}</h3>
+            {choices.length > 0 ? (
+              <div className="aqw-class-enh__choices" role="group" aria-label={`Lựa chọn ${title} Enhancement`}>
+                {choices.map(choice => onSelect
+                  ? <button key={choice} type="button" aria-pressed={current === choice} onClick={() => onSelect(id, choice)}>{choice}</button>
+                  : <span key={choice}>{choice}</span>)}
+              </div>
+            ) : <p className="aqw-class-enh__unknown">{missing?.(id)}</p>}
+          </section>
+        );
+      })}
+    </div>
+  );
+}
+
+function AegirEnhancements() {
+  const { builds, source } = aegirEnhancements;
+  const recommended = builds.find(build => build.recommended) ?? builds[0];
+  const [selected, setSelected] = useState(recommended.id);
+  const build = builds.find(candidate => candidate.id === selected) ?? recommended;
+  return (
+    <section className="aqw-class-enh" data-class-enhancement={aegir.name}>
+      <div className="aqw-class-enh__heading">
+        <div><h2>Enhancement</h2><p>Khuyến nghị Forge cho thiết kế fan-made.</p></div>
+        <a href={source} target="_blank" rel="noreferrer">Tài liệu Artix ↗</a>
+      </div>
+      <div className="aqw-class-enh__modes" role="group" aria-label="Bộ Enhancement">
+        {builds.map(candidate => (
+          <button key={candidate.id} type="button" aria-pressed={candidate.id === build.id}
+            onClick={() => setSelected(candidate.id)}>
+            {candidate.name}{candidate.recommended ? " · Khuyến nghị" : ""}
+          </button>
+        ))}
+      </div>
+      <p className="aqw-class-enh__note">{build.description}</p>
+      <div className="aqw-class-enh__class">
+        <h3><FarmTypeIcon name="Classes" /> Class Enhancement</h3>
+        <div className="aqw-class-enh__choices"><span>{build.class}</span></div>
+      </div>
+      <EnhancementSlots choicesFor={slot => [build[slot]]} selected={build} />
+    </section>
+  );
+}
+
 export function ClassEnhancementPanel({
+  profile,
+  variantName,
+}: {
+  profile: { id: string; name: string };
+  variantName?: string;
+}) {
+  return profile.id === aegir.id
+    ? <AegirEnhancements />
+    : <SourceClassEnhancementPanel profile={profile} variantName={variantName} />;
+}
+
+function SourceClassEnhancementPanel({
   profile,
   variantName,
 }: {
@@ -57,12 +127,8 @@ export function ClassEnhancementPanel({
       <div className="aqw-class-enh" data-class-enhancement="unverified">
         <h2>Enhancement</h2>
         <p>Chưa có dòng Enhancement khớp chính xác với <strong>{variantName || profile.name}</strong>.</p>
-        {profile.id !== aegir.id && (
-          <>
-            <p>Không tự gán cấu hình của Class khác hoặc biến thể khác.</p>
-            <a href={enhancementSourceUrl} target="_blank" rel="noreferrer">Đối chiếu bảng nguồn</a>
-          </>
-        )}
+        <p>Không tự gán cấu hình của Class khác hoặc biến thể khác.</p>
+        <a href={enhancementSourceUrl} target="_blank" rel="noreferrer">Đối chiếu bảng nguồn</a>
       </div>
     );
   }
@@ -92,26 +158,10 @@ export function ClassEnhancementPanel({
           </div>
         ) : <p className="aqw-class-enh__unknown">Chưa có khuyến nghị Class trong bảng nguồn.</p>}
       </div>
-      <div className="aqw-class-enh__grid">
-        {slots.map(({id, title, icon}) => {
-          const choices = optionsFor(id, row);
-          const selected = choices.includes(selectedSlots[id]) ? selectedSlots[id] : (choices[0] ?? "");
-          return (
-            <section key={`${identity}:${mode}:${id}`} className="aqw-class-enh__slot">
-              <h3><FarmTypeIcon name={icon} /> {title}</h3>
-              {choices.length ? (
-                <div className="aqw-class-enh__choices" role="group" aria-label={`Lựa chọn ${title} Enhancement`}>
-                  {choices.map((choice) => (
-                    <button key={choice} type="button" aria-pressed={selected === choice} onClick={() => setSelectedSlots((prev) => ({...prev, [id]: choice}))}>{choice}</button>
-                  ))}
-                </div>
-              ) : (
-                <p className="aqw-class-enh__unknown">{mode === "awe" && id !== "weapon" ? "Bảng nguồn chưa đề xuất slot này cho Awe." : "Chưa có dữ liệu xác minh."}</p>
-              )}
-            </section>
-          );
-        })}
-      </div>
+      <EnhancementSlots key={`${identity}:${mode}`} choicesFor={slot => optionsFor(slot, row)}
+        selected={selectedSlots}
+        onSelect={(slot, choice) => setSelectedSlots(prev => ({ ...prev, [slot]: choice }))}
+        missing={slot => mode === "awe" && slot !== "weapon" ? "Bảng nguồn chưa đề xuất slot này cho Awe." : "Chưa có dữ liệu xác minh."} />
     </section>
   );
 }

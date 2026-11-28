@@ -161422,7 +161422,8 @@
         "name": "https://aqwwiki.wikidot.com/fabled-doomknight",
         "category": "https://aqwwiki.wikidot.com/fabled-doomknight",
         "rarity": "https://aqwwiki.wikidot.com/fabled-doomknight",
-        "materials": "https://aqwwiki.wikidot.com/fabled-doomknight"
+        "materials": "https://aqwwiki.wikidot.com/fabled-doomknight",
+        "boosts": "https://aqwwiki.wikidot.com/fabled-doomknight"
       },
       "effects": [
         "When equipped, this item does 40% more damage to Human Monsters."
@@ -161561,6 +161562,11 @@
               }
             ],
             "equivalentCosts": []
+          },
+          "ingredientApplicability": {
+            "questIngredients": "not_applicable",
+            "source": "https://aqwwiki.wikidot.com/fabled-doomknight",
+            "reason": "The selected acquisition is a shop merge with a listed recipe."
           }
         }
       ],
@@ -161719,7 +161725,20 @@
           "An armor that seeps into your being, twists your flesh, and taints your soul. A small price to pay for power, survival, and claiming your fate."
         ],
         "absenceEvidence": null
-      }
+      },
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 40,
+          "targets": [
+            "Human"
+          ],
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/fabled-doomknight",
+          "sourceHash": "e9f4e0307365159642f17e7096091a66b5503ceb7195fba078abf9bcad54d9f1"
+        }
+      ],
+      "boostReviewStatus": "verified"
     },
     {
       "id": "fabled-doom-blade",
@@ -161750,7 +161769,8 @@
         "name": "https://aqwwiki.wikidot.com/fabled-doom-blade",
         "category": "https://aqwwiki.wikidot.com/fabled-doom-blade",
         "rarity": "https://aqwwiki.wikidot.com/fabled-doom-blade",
-        "materials": "https://aqwwiki.wikidot.com/fabled-doom-blade"
+        "materials": "https://aqwwiki.wikidot.com/fabled-doom-blade",
+        "boosts": "https://aqwwiki.wikidot.com/fabled-doom-blade"
       },
       "effects": [
         "When equipped, this item does 50% more damage to Human Monsters."
@@ -161889,6 +161909,11 @@
               }
             ],
             "equivalentCosts": []
+          },
+          "ingredientApplicability": {
+            "questIngredients": "not_applicable",
+            "source": "https://aqwwiki.wikidot.com/fabled-doom-blade",
+            "reason": "The selected acquisition is a shop merge with a listed recipe."
           }
         }
       ],
@@ -162049,7 +162074,20 @@
           "I SENSE IT! YOUR EAGERNESS TO EMBRACE THE SHADOWS! TAKE ME AND REND DESTINY. THE MASTER WILLS IT!"
         ],
         "absenceEvidence": null
-      }
+      },
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 50,
+          "targets": [
+            "Human"
+          ],
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/fabled-doom-blade",
+          "sourceHash": "f3abc0e23a89ca78f4cf4b0551a750b56b98cfc2469c6c34d8abb1fee82b2cab"
+        }
+      ],
+      "boostReviewStatus": "verified"
     },
     {
       "id": "legion-bonfire-altar",
@@ -203701,7 +203739,7 @@
       "originalName": "Enchanted Kisshoten Naginata",
       "category": "Weapons",
       "wikiUrl": "https://aqwwiki.wikidot.com/enchanted-kisshoten-naginata",
-      "level": null,
+      "level": 60,
       "membership": "non-member",
       "rarity": "Awesome Rarity",
       "availability": "unknown",
@@ -203724,7 +203762,9 @@
         "name": "https://aqwwiki.wikidot.com/enchanted-kisshoten-naginata",
         "category": "https://aqwwiki.wikidot.com/enchanted-kisshoten-naginata",
         "rarity": "https://aqwwiki.wikidot.com/enchanted-kisshoten-naginata",
-        "materials": "https://aqwwiki.wikidot.com/enchanted-kisshoten-naginata"
+        "materials": "https://aqwwiki.wikidot.com/enchanted-kisshoten-naginata",
+        "boosts": "https://aqwwiki.wikidot.com/enchanted-kisshoten-naginata",
+        "level": "https://aqwwiki.wikidot.com/enchanted-kisshoten-naginata"
       },
       "effects": [
         "When equipped, this item does 60% more damage to Dragon monsters."
@@ -203891,6 +203931,11 @@
               }
             ],
             "equivalentCosts": []
+          },
+          "ingredientApplicability": {
+            "questIngredients": "not_applicable",
+            "source": "https://aqwwiki.wikidot.com/enchanted-kisshoten-naginata",
+            "reason": "The selected acquisition is a shop merge with a listed recipe."
           }
         }
       ],
@@ -204060,7 +204105,20 @@
           "A spear that delivered an era of prosperity to the Yokai Isles when it was used to extinguish the life of an evil Dragon. Legends say that a new era of happiness will be delivered when it tastes the blood of a Dragon once more."
         ],
         "absenceEvidence": null
-      }
+      },
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 60,
+          "targets": [
+            "Dragon"
+          ],
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/enchanted-kisshoten-naginata",
+          "sourceHash": "d7517391fadfc2417345532db2c2191f43f52f44498b967c7a3edf696c871fd5"
+        }
+      ],
+      "boostReviewStatus": "verified"
     },
     {
       "id": "enchanted-yokai-dragonslayer",
@@ -204068,7 +204126,7 @@
       "originalName": "Enchanted Yokai Dragonslayer",
       "category": "Armors",
       "wikiUrl": "https://aqwwiki.wikidot.com/enchanted-yokai-dragonslayer",
-      "level": null,
+      "level": 60,
       "membership": "non-member",
       "rarity": "Awesome Rarity",
       "availability": "unknown",
@@ -204091,7 +204149,9 @@
         "name": "https://aqwwiki.wikidot.com/enchanted-yokai-dragonslayer",
         "category": "https://aqwwiki.wikidot.com/enchanted-yokai-dragonslayer",
         "rarity": "https://aqwwiki.wikidot.com/enchanted-yokai-dragonslayer",
-        "materials": "https://aqwwiki.wikidot.com/enchanted-yokai-dragonslayer"
+        "materials": "https://aqwwiki.wikidot.com/enchanted-yokai-dragonslayer",
+        "boosts": "https://aqwwiki.wikidot.com/enchanted-yokai-dragonslayer",
+        "level": "https://aqwwiki.wikidot.com/enchanted-yokai-dragonslayer"
       },
       "effects": [
         "When equipped, this item does 40% more damage to Dragon Monsters."
@@ -204258,6 +204318,11 @@
               }
             ],
             "equivalentCosts": []
+          },
+          "ingredientApplicability": {
+            "questIngredients": "not_applicable",
+            "source": "https://aqwwiki.wikidot.com/enchanted-yokai-dragonslayer",
+            "reason": "The selected acquisition is a shop merge with a listed recipe."
           }
         }
       ],
@@ -204427,7 +204492,20 @@
           "The fated death of Dragons, and bane of the Ayakashi. Yokai Dragonslayers are hunters that bring an end to the everlasting, be it the lives of wretched Dragons, or eras of stagnation."
         ],
         "absenceEvidence": null
-      }
+      },
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 40,
+          "targets": [
+            "Dragon"
+          ],
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/enchanted-yokai-dragonslayer",
+          "sourceHash": "0fe19dcedc7150f84058183113219eb7075554e4706bdb0362eb0ae0ba6bf2e4"
+        }
+      ],
+      "boostReviewStatus": "verified"
     },
     {
       "id": "staff-of-miracles",
@@ -264119,6 +264197,11 @@
               }
             ],
             "equivalentCosts": []
+          },
+          "ingredientApplicability": {
+            "questIngredients": "not_applicable",
+            "source": "https://aqwwiki.wikidot.com/evolved-leprechaun-merge",
+            "reason": "The selected acquisition is a shop merge with a listed recipe."
           }
         }
       ],
@@ -264304,7 +264387,7 @@
         ],
         "translationStatus": "reviewed_translation"
       },
-      "boostReviewStatus": "none",
+      "boostReviewStatus": "unverified",
       "recoveredMetadataEvidence": {
         "sourceUrl": "https://aqwwiki.wikidot.com/evolved-leprechaun-merge",
         "sourceFile": "content-sources/farm/equipment-sets/wiki/evolved-leprechaun-merge.html",
@@ -301296,8 +301379,8 @@
             },
             {
               "questId": "nulgath-s-quests:empowered-overfiend-blade",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
@@ -301308,7 +301391,64 @@
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
-          "directMaterials": [],
+          "directMaterials": [
+            {
+              "name": "Tainted Gem",
+              "quantity": 200,
+              "wikiUrl": "https://aqwwiki.wikidot.com/tainted-gem",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Dark Crystal Shard",
+              "quantity": 100,
+              "wikiUrl": "https://aqwwiki.wikidot.com/dark-crystal-shard",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Diamond of Nulgath",
+              "quantity": 400,
+              "wikiUrl": "https://aqwwiki.wikidot.com/diamond-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Voucher of Nulgath (non-mem)",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/voucher-of-nulgath-non-mem",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Totem of Nulgath",
+              "quantity": 30,
+              "wikiUrl": "https://aqwwiki.wikidot.com/totem-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Gem of Nulgath",
+              "quantity": 80,
+              "wikiUrl": "https://aqwwiki.wikidot.com/gem-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Nulgath Insignia",
+              "quantity": 25,
+              "wikiUrl": "https://aqwwiki.wikidot.com/nulgath-insignia",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            }
+          ],
           "acquisitionDefinitionIds": [],
           "isolationStatus": "UNVERIFIED"
         }
@@ -301401,6 +301541,19 @@
           "This item does 51% more damage to all monsters when equipped. Nulgath, Abyss General's monstrous form is the result of his original form shifting to another reality. His sword has also shifted."
         ],
         "absenceEvidence": null
+      },
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-overfiend-blade",
+          "sourceHash": "6b2c448e1fe0e55788624c7bc51b62e27061a3ce80a32dd7f53ccce4f720fc36"
+        }
+      ],
+      "boostReviewStatus": "verified",
+      "fieldEvidence": {
+        "boosts": "https://aqwwiki.wikidot.com/empowered-overfiend-blade"
       }
     },
     {
@@ -301874,8 +302027,8 @@
             },
             {
               "questId": "nulgath-s-quests:empowered-ungodly-reavers",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
@@ -301886,7 +302039,64 @@
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
-          "directMaterials": [],
+          "directMaterials": [
+            {
+              "name": "Tainted Gem",
+              "quantity": 200,
+              "wikiUrl": "https://aqwwiki.wikidot.com/tainted-gem",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Dark Crystal Shard",
+              "quantity": 100,
+              "wikiUrl": "https://aqwwiki.wikidot.com/dark-crystal-shard",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Diamond of Nulgath",
+              "quantity": 400,
+              "wikiUrl": "https://aqwwiki.wikidot.com/diamond-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Voucher of Nulgath (non-mem)",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/voucher-of-nulgath-non-mem",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Totem of Nulgath",
+              "quantity": 30,
+              "wikiUrl": "https://aqwwiki.wikidot.com/totem-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Gem of Nulgath",
+              "quantity": 80,
+              "wikiUrl": "https://aqwwiki.wikidot.com/gem-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Nulgath Insignia",
+              "quantity": 25,
+              "wikiUrl": "https://aqwwiki.wikidot.com/nulgath-insignia",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            }
+          ],
           "acquisitionDefinitionIds": [],
           "isolationStatus": "UNVERIFIED"
         }
@@ -301979,6 +302189,19 @@
           "This item does 51% more damage to all monsters when equipped. All will tremble before you when you wield this."
         ],
         "absenceEvidence": null
+      },
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-ungodly-reavers",
+          "sourceHash": "0bde6d192d8db7cd32e5c914bc4e1dd685592e1df8210f286f02e120fdb183b4"
+        }
+      ],
+      "boostReviewStatus": "verified",
+      "fieldEvidence": {
+        "boosts": "https://aqwwiki.wikidot.com/empowered-ungodly-reavers"
       }
     },
     {
@@ -301992,7 +302215,7 @@
       "membership": "non-member",
       "rarity": "Champion Rarity",
       "sellback": "0 AC",
-      "availability": null,
+      "availability": "pseudo-rare",
       "effects": [
         "51% Damage to all monsters"
       ],
@@ -302392,8 +302615,8 @@
             },
             {
               "questId": "nulgath-s-quests:empowered-shadow-spear",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
@@ -302404,7 +302627,48 @@
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
-          "directMaterials": [],
+          "directMaterials": [
+            {
+              "name": "Tainted Gem",
+              "quantity": 350,
+              "wikiUrl": "https://aqwwiki.wikidot.com/tainted-gem",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Dark Crystal Shard",
+              "quantity": 200,
+              "wikiUrl": "https://aqwwiki.wikidot.com/dark-crystal-shard",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Diamond of Nulgath",
+              "quantity": 500,
+              "wikiUrl": "https://aqwwiki.wikidot.com/diamond-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Voucher of Nulgath (non-mem)",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/voucher-of-nulgath-non-mem",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Nulgath Insignia",
+              "quantity": 25,
+              "wikiUrl": "https://aqwwiki.wikidot.com/nulgath-insignia",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            }
+          ],
           "acquisitionDefinitionIds": [],
           "isolationStatus": "UNVERIFIED"
         }
@@ -302497,6 +302761,20 @@
           "This item does 51% more damage to all monsters when equipped. A spear forged from the shadows of the underworld."
         ],
         "absenceEvidence": null
+      },
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-shadow-spear",
+          "sourceHash": "785176ce1988794583703ca7b7576c51626caba3caa1c60ce4d28fa55a358cc9"
+        }
+      ],
+      "boostReviewStatus": "verified",
+      "fieldEvidence": {
+        "boosts": "https://aqwwiki.wikidot.com/empowered-shadow-spear",
+        "availability": "https://aqwwiki.wikidot.com/empowered-shadow-spear"
       }
     },
     {
@@ -302510,7 +302788,7 @@
       "membership": "non-member",
       "rarity": "Champion Rarity",
       "sellback": "0 AC",
-      "availability": null,
+      "availability": "pseudo-rare",
       "effects": [
         "51% Damage to all monsters"
       ],
@@ -303054,7 +303332,8 @@
         "absenceEvidence": null
       },
       "fieldEvidence": {
-        "boosts": "https://aqwwiki.wikidot.com/empowered-bloodletter"
+        "boosts": "https://aqwwiki.wikidot.com/empowered-bloodletter",
+        "availability": "https://aqwwiki.wikidot.com/empowered-bloodletter"
       },
       "boosts": [
         {
@@ -303074,7 +303353,7 @@
         "status": "PARTIAL",
         "liveItemStatus": "READ",
         "unresolved": [
-          "Full material leaf yields/access and current availability remain unverified."
+          "Full material leaf yields/access remain unverified. Wiki marks the requirement as pseudo-rare; current turn-in for eligible owners was not tested."
         ]
       }
     },
@@ -303510,8 +303789,8 @@
             },
             {
               "questId": "nulgath-s-quests:empowered-prismatic-manslayers",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
@@ -303522,7 +303801,56 @@
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
-          "directMaterials": [],
+          "directMaterials": [
+            {
+              "name": "Tainted Gem",
+              "quantity": 400,
+              "wikiUrl": "https://aqwwiki.wikidot.com/tainted-gem",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Dark Crystal Shard",
+              "quantity": 250,
+              "wikiUrl": "https://aqwwiki.wikidot.com/dark-crystal-shard",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Diamond of Nulgath",
+              "quantity": 600,
+              "wikiUrl": "https://aqwwiki.wikidot.com/diamond-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Gem of Nulgath",
+              "quantity": 150,
+              "wikiUrl": "https://aqwwiki.wikidot.com/gem-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Blood Gem of the Archfiend",
+              "quantity": 70,
+              "wikiUrl": "https://aqwwiki.wikidot.com/blood-gem-of-the-archfiend",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Nulgath Insignia",
+              "quantity": 25,
+              "wikiUrl": "https://aqwwiki.wikidot.com/nulgath-insignia",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            }
+          ],
           "acquisitionDefinitionIds": [],
           "isolationStatus": "UNVERIFIED"
         }
@@ -303615,6 +303943,19 @@
           "Taro had fought over a 1000 battles in his lifetime. ( You can probably relate.) His spirit, experience and discipline are captured in this sword. Use it well… (Blade is CC. Weapon does 51% more damage to all monsters.)"
         ],
         "absenceEvidence": null
+      },
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-prismatic-manslayer",
+          "sourceHash": "c617630b5611bf5f4f964a33e9d5b04423b56f7a10c0d44efa43d2ba51f242de"
+        }
+      ],
+      "boostReviewStatus": "verified",
+      "fieldEvidence": {
+        "boosts": "https://aqwwiki.wikidot.com/empowered-prismatic-manslayer"
       }
     },
     {
@@ -304050,8 +304391,8 @@
             },
             {
               "questId": "nulgath-s-quests:empowered-prismatic-manslayers",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
@@ -304062,7 +304403,56 @@
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
-          "directMaterials": [],
+          "directMaterials": [
+            {
+              "name": "Tainted Gem",
+              "quantity": 400,
+              "wikiUrl": "https://aqwwiki.wikidot.com/tainted-gem",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Dark Crystal Shard",
+              "quantity": 250,
+              "wikiUrl": "https://aqwwiki.wikidot.com/dark-crystal-shard",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Diamond of Nulgath",
+              "quantity": 600,
+              "wikiUrl": "https://aqwwiki.wikidot.com/diamond-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Gem of Nulgath",
+              "quantity": 150,
+              "wikiUrl": "https://aqwwiki.wikidot.com/gem-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Blood Gem of the Archfiend",
+              "quantity": 70,
+              "wikiUrl": "https://aqwwiki.wikidot.com/blood-gem-of-the-archfiend",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Nulgath Insignia",
+              "quantity": 25,
+              "wikiUrl": "https://aqwwiki.wikidot.com/nulgath-insignia",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            }
+          ],
           "acquisitionDefinitionIds": [],
           "isolationStatus": "UNVERIFIED"
         }
@@ -304155,6 +304545,19 @@
           "Taro had fought over a 1000 battles in his lifetime. ( You can probably relate.) His spirit, experience and discipline are captured in this sword. Use it well… (Blade is CC. Weapon does 51% more damage to all monsters.)"
         ],
         "absenceEvidence": null
+      },
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-prismatic-manslayers",
+          "sourceHash": "63b09a86936c2e70f0c6077a514b18d971cc8b84119e183bfb0645a768bde5d5"
+        }
+      ],
+      "boostReviewStatus": "verified",
+      "fieldEvidence": {
+        "boosts": "https://aqwwiki.wikidot.com/empowered-prismatic-manslayers"
       }
     },
     {
@@ -304722,7 +305125,7 @@
       "membership": "non-member",
       "rarity": "Champion Rarity",
       "sellback": "0 AC",
-      "availability": null,
+      "availability": "pseudo-rare",
       "effects": [
         "51% Damage to all monsters"
       ],
@@ -305152,8 +305555,8 @@
             },
             {
               "questId": "nulgath-s-quests:empowered-charged-oblivion-blade",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
@@ -305164,7 +305567,56 @@
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
-          "directMaterials": [],
+          "directMaterials": [
+            {
+              "name": "Dark Crystal Shard",
+              "quantity": 150,
+              "wikiUrl": "https://aqwwiki.wikidot.com/dark-crystal-shard",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Diamond of Nulgath",
+              "quantity": 500,
+              "wikiUrl": "https://aqwwiki.wikidot.com/diamond-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Totem of Nulgath",
+              "quantity": 30,
+              "wikiUrl": "https://aqwwiki.wikidot.com/totem-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Voucher of Nulgath (non-mem)",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/voucher-of-nulgath-non-mem",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Bane of Nulgath",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/bane-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Nulgath Insignia",
+              "quantity": 25,
+              "wikiUrl": "https://aqwwiki.wikidot.com/nulgath-insignia",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            }
+          ],
           "acquisitionDefinitionIds": [],
           "isolationStatus": "UNVERIFIED"
         }
@@ -305257,6 +305709,20 @@
           "This mysterious, living blade has destroyed innumerable lives. You know of only one who has had the power to wield it, the old one. And now you may wield its power and live to tell about it… for now."
         ],
         "absenceEvidence": null
+      },
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-charged-oblivion-blade",
+          "sourceHash": "cbe22baade67931272ccdec70436a11db05a6a6b4fc2f4256657c9e0ab7a4c99"
+        }
+      ],
+      "boostReviewStatus": "verified",
+      "fieldEvidence": {
+        "boosts": "https://aqwwiki.wikidot.com/empowered-charged-oblivion-blade",
+        "availability": "https://aqwwiki.wikidot.com/empowered-charged-oblivion-blade"
       }
     },
     {
@@ -305270,7 +305736,7 @@
       "membership": "non-member",
       "rarity": "Champion Rarity",
       "sellback": "0 AC",
-      "availability": null,
+      "availability": "pseudo-rare",
       "effects": [
         "35% Damage to all monsters"
       ],
@@ -305604,8 +306070,8 @@
             },
             {
               "questId": "nulgath-s-quests:empowered-legacy-of-nulgath",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
@@ -305616,7 +306082,24 @@
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
-          "directMaterials": [],
+          "directMaterials": [
+            {
+              "name": "Diamond of Nulgath",
+              "quantity": 1000,
+              "wikiUrl": "https://aqwwiki.wikidot.com/diamond-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Nulgath Insignia",
+              "quantity": 25,
+              "wikiUrl": "https://aqwwiki.wikidot.com/nulgath-insignia",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            }
+          ],
           "acquisitionDefinitionIds": [],
           "isolationStatus": "UNVERIFIED"
         }
@@ -305705,6 +306188,48 @@
           "This item does 35% more damage to all monsters and gives 25% more gold/exp/rep/cp when equipped. No one knows who this armor belonged to before Nulgath came into power. But it still holds a sinister aura! Given to his loyal followers for victory in the Summer of Evil war! (Color custom)"
         ],
         "absenceEvidence": null
+      },
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 35,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-legacy-of-nulgath",
+          "sourceHash": "c2286b0d4fdfceb95b303f86b217413dcbc0a828c1a0a313de3592ac13de2a0f"
+        },
+        {
+          "kind": "gold",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-legacy-of-nulgath",
+          "sourceHash": "c2286b0d4fdfceb95b303f86b217413dcbc0a828c1a0a313de3592ac13de2a0f"
+        },
+        {
+          "kind": "experience",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-legacy-of-nulgath",
+          "sourceHash": "c2286b0d4fdfceb95b303f86b217413dcbc0a828c1a0a313de3592ac13de2a0f"
+        },
+        {
+          "kind": "reputation",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-legacy-of-nulgath",
+          "sourceHash": "c2286b0d4fdfceb95b303f86b217413dcbc0a828c1a0a313de3592ac13de2a0f"
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-legacy-of-nulgath",
+          "sourceHash": "c2286b0d4fdfceb95b303f86b217413dcbc0a828c1a0a313de3592ac13de2a0f"
+        }
+      ],
+      "boostReviewStatus": "verified",
+      "fieldEvidence": {
+        "boosts": "https://aqwwiki.wikidot.com/empowered-legacy-of-nulgath",
+        "availability": "https://aqwwiki.wikidot.com/empowered-legacy-of-nulgath"
       }
     },
     {
@@ -305718,7 +306243,7 @@
       "membership": "non-member",
       "rarity": "Champion Rarity",
       "sellback": "0 AC",
-      "availability": null,
+      "availability": "pseudo-rare",
       "effects": [
         "35% Damage to all monsters"
       ],
@@ -306052,8 +306577,8 @@
             },
             {
               "questId": "nulgath-s-quests:empowered-worshipper-of-nulgath",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
@@ -306064,7 +306589,24 @@
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
-          "directMaterials": [],
+          "directMaterials": [
+            {
+              "name": "Diamond of Nulgath",
+              "quantity": 1000,
+              "wikiUrl": "https://aqwwiki.wikidot.com/diamond-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Nulgath Insignia",
+              "quantity": 25,
+              "wikiUrl": "https://aqwwiki.wikidot.com/nulgath-insignia",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            }
+          ],
           "acquisitionDefinitionIds": [],
           "isolationStatus": "UNVERIFIED"
         }
@@ -306153,6 +306695,48 @@
           "This item does 35% more damage to all monsters and gives 25% more gold/exp/rep/cp when equipped. Any mortal who has devoted their soul to the obedience of Nulgath."
         ],
         "absenceEvidence": null
+      },
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 35,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-worshipper-of-nulgath",
+          "sourceHash": "1b5457f8d0f238453a44eb901da77da435f6b58b7bbe9e1e304f44ad8dec3c29"
+        },
+        {
+          "kind": "gold",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-worshipper-of-nulgath",
+          "sourceHash": "1b5457f8d0f238453a44eb901da77da435f6b58b7bbe9e1e304f44ad8dec3c29"
+        },
+        {
+          "kind": "experience",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-worshipper-of-nulgath",
+          "sourceHash": "1b5457f8d0f238453a44eb901da77da435f6b58b7bbe9e1e304f44ad8dec3c29"
+        },
+        {
+          "kind": "reputation",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-worshipper-of-nulgath",
+          "sourceHash": "1b5457f8d0f238453a44eb901da77da435f6b58b7bbe9e1e304f44ad8dec3c29"
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-worshipper-of-nulgath",
+          "sourceHash": "1b5457f8d0f238453a44eb901da77da435f6b58b7bbe9e1e304f44ad8dec3c29"
+        }
+      ],
+      "boostReviewStatus": "verified",
+      "fieldEvidence": {
+        "boosts": "https://aqwwiki.wikidot.com/empowered-worshipper-of-nulgath",
+        "availability": "https://aqwwiki.wikidot.com/empowered-worshipper-of-nulgath"
       }
     },
     {
@@ -306648,8 +307232,8 @@
             },
             {
               "questId": "nulgath-s-quests:empowered-evolved-void-armors-1",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
@@ -306660,7 +307244,72 @@
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
-          "directMaterials": [],
+          "directMaterials": [
+            {
+              "name": "Phoenix Blade",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/phoenix-blade",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Soul Scythe",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/soul-scythe",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Diamond of Nulgath",
+              "quantity": 1000,
+              "wikiUrl": "https://aqwwiki.wikidot.com/diamond-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Totem of Nulgath",
+              "quantity": 30,
+              "wikiUrl": "https://aqwwiki.wikidot.com/totem-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Shadow Warrior (Armor)",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/shadow-warrior-armor",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Unmoulded Fiend Essence",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/unmoulded-fiend-essence",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Chaos Tentacles",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/chaos-tentacles",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Nulgath Insignia",
+              "quantity": 25,
+              "wikiUrl": "https://aqwwiki.wikidot.com/nulgath-insignia",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            }
+          ],
           "acquisitionDefinitionIds": [],
           "isolationStatus": "UNVERIFIED"
         }
@@ -306749,6 +307398,47 @@
           "This item does 35% more damage to all monsters and gives 25% more gold/exp/rep/cp when equipped. After years of powering up, Nulgath's Fiend has evolved!"
         ],
         "absenceEvidence": null
+      },
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 35,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-void",
+          "sourceHash": "ed6147b023dcd0a12d930649e226e0ee13be0cad1bde4ed8965c3dcc6e3234a1"
+        },
+        {
+          "kind": "gold",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-void",
+          "sourceHash": "ed6147b023dcd0a12d930649e226e0ee13be0cad1bde4ed8965c3dcc6e3234a1"
+        },
+        {
+          "kind": "experience",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-void",
+          "sourceHash": "ed6147b023dcd0a12d930649e226e0ee13be0cad1bde4ed8965c3dcc6e3234a1"
+        },
+        {
+          "kind": "reputation",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-void",
+          "sourceHash": "ed6147b023dcd0a12d930649e226e0ee13be0cad1bde4ed8965c3dcc6e3234a1"
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-void",
+          "sourceHash": "ed6147b023dcd0a12d930649e226e0ee13be0cad1bde4ed8965c3dcc6e3234a1"
+        }
+      ],
+      "boostReviewStatus": "verified",
+      "fieldEvidence": {
+        "boosts": "https://aqwwiki.wikidot.com/empowered-evolved-void"
       }
     },
     {
@@ -307244,8 +307934,8 @@
             },
             {
               "questId": "nulgath-s-quests:empowered-evolved-void-armors-1",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
@@ -307256,7 +307946,72 @@
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
-          "directMaterials": [],
+          "directMaterials": [
+            {
+              "name": "Phoenix Blade",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/phoenix-blade",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Soul Scythe",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/soul-scythe",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Diamond of Nulgath",
+              "quantity": 1000,
+              "wikiUrl": "https://aqwwiki.wikidot.com/diamond-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Totem of Nulgath",
+              "quantity": 30,
+              "wikiUrl": "https://aqwwiki.wikidot.com/totem-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Shadow Warrior (Armor)",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/shadow-warrior-armor",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Unmoulded Fiend Essence",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/unmoulded-fiend-essence",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Chaos Tentacles",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/chaos-tentacles",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Nulgath Insignia",
+              "quantity": 25,
+              "wikiUrl": "https://aqwwiki.wikidot.com/nulgath-insignia",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            }
+          ],
           "acquisitionDefinitionIds": [],
           "isolationStatus": "UNVERIFIED"
         }
@@ -307345,6 +308100,47 @@
           "This item does 35% more damage to all monsters and gives 25% more gold/exp/rep/cp when equipped. After years of powering up, Nulgath's Fiend has evolved!"
         ],
         "absenceEvidence": null
+      },
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 35,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-fiend",
+          "sourceHash": "9fcd2f01328df12d71e845c3a70edecaf6f2af847b9143dae910732fd8ac83df"
+        },
+        {
+          "kind": "gold",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-fiend",
+          "sourceHash": "9fcd2f01328df12d71e845c3a70edecaf6f2af847b9143dae910732fd8ac83df"
+        },
+        {
+          "kind": "experience",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-fiend",
+          "sourceHash": "9fcd2f01328df12d71e845c3a70edecaf6f2af847b9143dae910732fd8ac83df"
+        },
+        {
+          "kind": "reputation",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-fiend",
+          "sourceHash": "9fcd2f01328df12d71e845c3a70edecaf6f2af847b9143dae910732fd8ac83df"
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-fiend",
+          "sourceHash": "9fcd2f01328df12d71e845c3a70edecaf6f2af847b9143dae910732fd8ac83df"
+        }
+      ],
+      "boostReviewStatus": "verified",
+      "fieldEvidence": {
+        "boosts": "https://aqwwiki.wikidot.com/empowered-evolved-fiend"
       }
     },
     {
@@ -307900,8 +308696,8 @@
             },
             {
               "questId": "nulgath-s-quests:empowered-evolved-void-armors-2",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
@@ -307912,7 +308708,72 @@
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
-          "directMaterials": [],
+          "directMaterials": [
+            {
+              "name": "Phoenix Blade",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/phoenix-blade",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Soul Scythe",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/soul-scythe",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Diamond of Nulgath",
+              "quantity": 1000,
+              "wikiUrl": "https://aqwwiki.wikidot.com/diamond-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Totem of Nulgath",
+              "quantity": 30,
+              "wikiUrl": "https://aqwwiki.wikidot.com/totem-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Shadow Warrior (Armor)",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/shadow-warrior-armor",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Unmoulded Fiend Essence",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/unmoulded-fiend-essence",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Chaos Tentacles",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/chaos-tentacles",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Nulgath Insignia",
+              "quantity": 25,
+              "wikiUrl": "https://aqwwiki.wikidot.com/nulgath-insignia",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            }
+          ],
           "acquisitionDefinitionIds": [],
           "isolationStatus": "UNVERIFIED"
         }
@@ -308001,6 +308862,47 @@
           "This item does 35% more damage to all monsters and gives 25% more gold/exp/rep/cp when equipped. Courtesy of Zee, Nulgath has empowered his oldest and most devoted Fiend's to further shape his very image. There is no purity left in their veins."
         ],
         "absenceEvidence": null
+      },
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 35,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-blood",
+          "sourceHash": "33583757bff630a25240f80a75b846893b666a8a3409b15f3c0f26e4a1ccb567"
+        },
+        {
+          "kind": "gold",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-blood",
+          "sourceHash": "33583757bff630a25240f80a75b846893b666a8a3409b15f3c0f26e4a1ccb567"
+        },
+        {
+          "kind": "experience",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-blood",
+          "sourceHash": "33583757bff630a25240f80a75b846893b666a8a3409b15f3c0f26e4a1ccb567"
+        },
+        {
+          "kind": "reputation",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-blood",
+          "sourceHash": "33583757bff630a25240f80a75b846893b666a8a3409b15f3c0f26e4a1ccb567"
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-blood",
+          "sourceHash": "33583757bff630a25240f80a75b846893b666a8a3409b15f3c0f26e4a1ccb567"
+        }
+      ],
+      "boostReviewStatus": "verified",
+      "fieldEvidence": {
+        "boosts": "https://aqwwiki.wikidot.com/empowered-evolved-blood"
       }
     },
     {
@@ -308556,8 +309458,8 @@
             },
             {
               "questId": "nulgath-s-quests:empowered-evolved-void-armors-2",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
@@ -308568,7 +309470,72 @@
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
-          "directMaterials": [],
+          "directMaterials": [
+            {
+              "name": "Phoenix Blade",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/phoenix-blade",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Soul Scythe",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/soul-scythe",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Diamond of Nulgath",
+              "quantity": 1000,
+              "wikiUrl": "https://aqwwiki.wikidot.com/diamond-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Totem of Nulgath",
+              "quantity": 30,
+              "wikiUrl": "https://aqwwiki.wikidot.com/totem-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Shadow Warrior (Armor)",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/shadow-warrior-armor",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Unmoulded Fiend Essence",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/unmoulded-fiend-essence",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Chaos Tentacles",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/chaos-tentacles",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Nulgath Insignia",
+              "quantity": 25,
+              "wikiUrl": "https://aqwwiki.wikidot.com/nulgath-insignia",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            }
+          ],
           "acquisitionDefinitionIds": [],
           "isolationStatus": "UNVERIFIED"
         }
@@ -308657,6 +309624,47 @@
           "This item does 35% more damage to all monsters and gives 25% more gold/exp/rep/cp when equipped. Courtesy of Zee, Nulgath has empowered his oldest and most devoted Fiend's to further shape his very image. There is no purity left in their veins."
         ],
         "absenceEvidence": null
+      },
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 35,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-hex",
+          "sourceHash": "08a78701bf11632ea3c318fae7be7cbe47797e758c1fd83547680add7fae7ac6"
+        },
+        {
+          "kind": "gold",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-hex",
+          "sourceHash": "08a78701bf11632ea3c318fae7be7cbe47797e758c1fd83547680add7fae7ac6"
+        },
+        {
+          "kind": "experience",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-hex",
+          "sourceHash": "08a78701bf11632ea3c318fae7be7cbe47797e758c1fd83547680add7fae7ac6"
+        },
+        {
+          "kind": "reputation",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-hex",
+          "sourceHash": "08a78701bf11632ea3c318fae7be7cbe47797e758c1fd83547680add7fae7ac6"
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-hex",
+          "sourceHash": "08a78701bf11632ea3c318fae7be7cbe47797e758c1fd83547680add7fae7ac6"
+        }
+      ],
+      "boostReviewStatus": "verified",
+      "fieldEvidence": {
+        "boosts": "https://aqwwiki.wikidot.com/empowered-evolved-hex"
       }
     },
     {
@@ -309212,8 +310220,8 @@
             },
             {
               "questId": "nulgath-s-quests:empowered-evolved-void-armors-2",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
@@ -309224,7 +310232,72 @@
               "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
             }
           ],
-          "directMaterials": [],
+          "directMaterials": [
+            {
+              "name": "Phoenix Blade",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/phoenix-blade",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Soul Scythe",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/soul-scythe",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Diamond of Nulgath",
+              "quantity": 1000,
+              "wikiUrl": "https://aqwwiki.wikidot.com/diamond-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Totem of Nulgath",
+              "quantity": 30,
+              "wikiUrl": "https://aqwwiki.wikidot.com/totem-of-nulgath",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Shadow Warrior (Armor)",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/shadow-warrior-armor",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Unmoulded Fiend Essence",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/unmoulded-fiend-essence",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Chaos Tentacles",
+              "quantity": 1,
+              "wikiUrl": "https://aqwwiki.wikidot.com/chaos-tentacles",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            },
+            {
+              "name": "Nulgath Insignia",
+              "quantity": 25,
+              "wikiUrl": "https://aqwwiki.wikidot.com/nulgath-insignia",
+              "monster": null,
+              "map": null,
+              "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
+            }
+          ],
           "acquisitionDefinitionIds": [],
           "isolationStatus": "UNVERIFIED"
         }
@@ -309313,6 +310386,47 @@
           "This item does 35% more damage to all monsters and gives 25% more gold/exp/rep/cp when equipped. Courtesy of Zee, Nulgath has empowered his oldest and most devoted Fiend's to further shape his very image. There is no purity left in their veins."
         ],
         "absenceEvidence": null
+      },
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 35,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-shadow",
+          "sourceHash": "384faa305c8e30e65d65c53d6762778194f99dc8f519ed0b210dcf4fcd3eea8f"
+        },
+        {
+          "kind": "gold",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-shadow",
+          "sourceHash": "384faa305c8e30e65d65c53d6762778194f99dc8f519ed0b210dcf4fcd3eea8f"
+        },
+        {
+          "kind": "experience",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-shadow",
+          "sourceHash": "384faa305c8e30e65d65c53d6762778194f99dc8f519ed0b210dcf4fcd3eea8f"
+        },
+        {
+          "kind": "reputation",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-shadow",
+          "sourceHash": "384faa305c8e30e65d65c53d6762778194f99dc8f519ed0b210dcf4fcd3eea8f"
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-evolved-shadow",
+          "sourceHash": "384faa305c8e30e65d65c53d6762778194f99dc8f519ed0b210dcf4fcd3eea8f"
+        }
+      ],
+      "boostReviewStatus": "verified",
+      "fieldEvidence": {
+        "boosts": "https://aqwwiki.wikidot.com/empowered-evolved-shadow"
       }
     },
     {
@@ -309326,7 +310440,7 @@
       "membership": "non-member",
       "rarity": "Champion Rarity",
       "sellback": "0 AC",
-      "availability": null,
+      "availability": "pseudo-rare",
       "effects": [
         "51% Damage to all monsters"
       ],
@@ -309782,44 +310896,50 @@
           "directMaterials": [
             {
               "name": "The Secret 1",
-              "itemId": "the-secret-1",
               "quantity": 1,
               "wikiUrl": "https://aqwwiki.wikidot.com/the-secret-1",
+              "monster": null,
+              "map": null,
               "source": "https://aqwwiki.wikidot.com/tercessuinotlim-s-quests"
             },
             {
               "name": "Tainted Gem",
-              "itemId": "tainted-gem",
               "quantity": 350,
               "wikiUrl": "https://aqwwiki.wikidot.com/tainted-gem",
+              "monster": null,
+              "map": null,
               "source": "https://aqwwiki.wikidot.com/tercessuinotlim-s-quests"
             },
             {
               "name": "Dark Crystal Shard",
-              "itemId": "dark-crystal-shard",
               "quantity": 200,
               "wikiUrl": "https://aqwwiki.wikidot.com/dark-crystal-shard",
+              "monster": null,
+              "map": null,
               "source": "https://aqwwiki.wikidot.com/tercessuinotlim-s-quests"
             },
             {
               "name": "Diamond of Nulgath",
-              "itemId": "diamond-of-nulgath",
               "quantity": 500,
               "wikiUrl": "https://aqwwiki.wikidot.com/diamond-of-nulgath",
+              "monster": null,
+              "map": null,
               "source": "https://aqwwiki.wikidot.com/tercessuinotlim-s-quests"
             },
             {
               "name": "Voucher of Nulgath (non-mem)",
-              "itemId": "voucher-of-nulgath-non-mem",
               "quantity": 1,
               "wikiUrl": "https://aqwwiki.wikidot.com/voucher-of-nulgath-non-mem",
+              "monster": null,
+              "map": null,
               "source": "https://aqwwiki.wikidot.com/tercessuinotlim-s-quests"
             },
             {
               "name": "Nulgath Insignia",
-              "itemId": "nulgath-insignia",
               "quantity": 25,
               "wikiUrl": "https://aqwwiki.wikidot.com/nulgath-insignia",
+              "monster": null,
+              "map": null,
               "source": "https://aqwwiki.wikidot.com/tercessuinotlim-s-quests"
             }
           ],
@@ -309948,6 +311068,20 @@
           "This item does 51% more damage to all monsters when equipped. The sole blades of the Blood Void."
         ],
         "absenceEvidence": null
+      },
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/empowered-sole-bloodletter",
+          "sourceHash": "b6c36b6dcf824e481c6dde6eef1388f63ef9330ff839d3490f3cae082ae2f96e"
+        }
+      ],
+      "boostReviewStatus": "verified",
+      "fieldEvidence": {
+        "boosts": "https://aqwwiki.wikidot.com/empowered-sole-bloodletter",
+        "availability": "https://aqwwiki.wikidot.com/empowered-sole-bloodletter"
       }
     },
     {
@@ -319020,6 +320154,11 @@
               }
             ],
             "equivalentCosts": []
+          },
+          "ingredientApplicability": {
+            "questIngredients": "not_applicable",
+            "source": "https://aqwwiki.wikidot.com/exalted-duality",
+            "reason": "The selected acquisition is a shop merge with a listed recipe."
           }
         }
       ],
@@ -319075,6 +320214,20 @@
           "Dual blades of Exalted design, brought together by a single purpose. (Item deals 40% more damage to all monsters when equipped.)"
         ],
         "absenceEvidence": null
+      },
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 40,
+          "scope": "equipped",
+          "source": "https://aqwwiki.wikidot.com/exalted-duality",
+          "sourceHash": "b23dd97ee1a3c1acc0e13a57a652b0ba3f4d1efe74cbc1cefbcf9a199597acf1"
+        }
+      ],
+      "boostReviewStatus": "verified",
+      "fieldEvidence": {
+        "boosts": "https://aqwwiki.wikidot.com/exalted-duality",
+        "level": "https://aqwwiki.wikidot.com/exalted-duality"
       }
     },
     {

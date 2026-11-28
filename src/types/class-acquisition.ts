@@ -38,7 +38,7 @@ export interface ClassAcquisitionMethod {
   variantName: string;
   isAvailable: boolean | null;
   availability: "available" | "legacy" | "seasonal" | "limited" | "unknown";
-  verificationStatus: "verified" | "needs_review";
+  verificationStatus: "verified" | "needs_review" | "concept";
   detailsStatus: "complete" | "partial";
   source: string;
   sourceHash: string;
@@ -73,6 +73,7 @@ export interface ClassAcquisitionMethod {
     source: string | null;
     npc: string | null;
     map: string | null;
+    mapHref?: string;
     materials: MaterialNode | null;
     rawMaterials: string[];
     prerequisiteItems: string[];

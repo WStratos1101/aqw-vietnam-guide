@@ -119,6 +119,10 @@ def main():
             source_status, decision = "VERIFIED_RETIRED_ITEM", "RETAIN_OR_RECOVER_EXPLICIT_RARE"
             note = "Exact item and quest reward both have Rare markers; item retirement note July14,2020. Historical reward list is not proof of current obtainability."
             next_action = "Retain retired status; independently finish historical recipe leaves without advertising current farm access."
+        elif field == "Thông số / Availability" and row["id"] == "empowered-bloodletter" and new.get("availability") == "pseudo-rare":
+            source_status, decision = "VERIFIED_CONDITIONAL_AVAILABILITY", "RECOVER_EXPLICIT_PSEUDO_RARE_MARKER"
+            note = "The exact Wiki item and hash-pinned snapshot show the pseudo-rare marker. The quest requires owning Bloodletter of Nulgath. The marker does not establish live turn-in or fresh ownership access."
+            next_action = "Verify the current turn-in in game for an eligible account and finish the material leaf review."
         elif field == "Thông số / Availability":
             note = "Wiki source/seasonal/pseudo-rare markers do not prove live availability. No currently-available claim added."
         elif field in ("Nguyên liệu", "Nguyên liệu từng quest", "Hướng dẫn farm"):
@@ -155,7 +159,8 @@ def main():
             "old_status": row["status"], "new_status": new_status,
             "before": json.dumps(old_value, ensure_ascii=False), "after": json.dumps(new_value, ensure_ascii=False),
             "evidence_url": "; ".join(urls), "source_url": "; ".join(urls), "source_title": row["name"] + " / exact Wiki sources",
-            "source_checked_at": recovery["checkedAt"], "doc_lines": "; ".join(
+            "source_checked_at": ("2026-11-28" if decision == "RECOVER_EXPLICIT_PSEUDO_RARE_MARKER"
+                                  else recovery["checkedAt"]), "doc_lines": "; ".join(
                 ["FARMING_ITEM_GUIDE.txt:" + str(n) for n in doc_lines] +
                 ["CLASS_GUIDE.txt:" + str(n) for n in class_lines]) or "NO_EXACT_NAME_MATCH; original guides searched",
             "evidence_excerpt": note, "source_excerpt_paraphrase": note,

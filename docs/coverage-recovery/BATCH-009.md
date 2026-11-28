@@ -1,5 +1,24 @@
 # BATCH 009 — PARTIAL
 
+## Lượt đối chiếu 2026-11-28
+
+Gói gốc nằm tại `/Users/wstratos/Desktop/AQWVN-Codex-Batch-Recovery-20261121`. CSV của gói khớp từng byte với bản lưu trong repo. Lượt này tiếp tục từ checkpoint PARTIAL ngày 25-11. Kết quả dưới đây cập nhật số liệu kiểm thử và audit của lượt trước.
+
+| Audit trên cùng 322 khóa | Missing | In progress | Complete | Not applicable | Unobserved |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Baseline từ gói | 40 | 244 | 30 | 8 | 0 |
+| Trước lượt này | 13 | 260 | 44 | 0 | 5 |
+| Sau lượt này | 12 | 261 | 44 | 0 | 5 |
+
+Thay đổi duy nhất trong catalog là bổ sung availability `pseudo-rare` cho `empowered-bloodletter`. Trang đúng vật phẩm và snapshot có hash đều ghi dấu này. Quest yêu cầu sở hữu Bloodletter of Nulgath. Khả năng nộp quest hiện tại của tài khoản đủ điều kiện và các nhánh nguyên liệu chưa được xác minh hết. Scanner chuyển riêng trường này từ missing sang in_progress. Không có field mới hoàn tất hoặc được chứng minh N/A trong lượt này. Cả 20 ID vẫn PARTIAL. Dòng `empowered-bloodletter` trong bảng lịch sử bên dưới nay còn 0 missing, 11 in_progress và 0 unobserved. [AQW Wiki](https://aqwwiki.wikidot.com/empowered-bloodletter)
+
+- **SOURCES_CHECKED.** Snapshot `content-sources/farm/review/wiki/empowered-bloodletter.html` dòng 557 chứa marker pseudo-rare. Hai tài liệu gốc Farming và Class guide không có tên chính xác để bổ sung bằng chứng cho trường này. Đã đối chiếu lại route merge của Crown of Wrath, hai route Dark Lord và các phương án DragonBlade of Nulgath. Năm trang class đã kiểm tra vẫn thiếu trường rarity rõ ràng. [Nguồn theo từng khóa](BATCH-009-evidence.csv)
+- **UNRESOLVED_FIELD_MATRIX.** Ledger giữ đủ 322 khóa trước/sau. Có 278 khóa cũ còn missing, in_progress hoặc unobserved và 14 khóa mới ghi riêng. Việc tiếp theo của Empowered Bloodletter là kiểm tra nộp quest trên tài khoản đủ điều kiện và đối chiếu các material leaf còn mở. [Ma trận theo trường](BATCH-009-unresolved.csv) · [14 khóa mới](BATCH-009-new-checks.csv)
+- **QA.** `git diff --check`, `npm run typecheck` và `npm run build` đều qua. Lượt sinh lại Farm V2, bundle và prerender cuối thành công với 1.161 route. Bốn nhóm test sau build qua 36/36 ca. Chromium qua 40/40 ca trên desktop và mobile, lưu 40 ảnh chụp. Hash khớp 20/20 ảnh item đã lưu. So sánh JSON trước/sau xác nhận 722 item còn lại giữ nguyên. [Kết quả QA](../../artifacts/qa/batch-009/verification.json) · [Chromium](../../artifacts/qa/batch-009/browser/results.json)
+- **Checkpoint.** Audit mới được chạy bằng scanner hiện có và đối chiếu bằng `batchctl.py compare 009` của gói gốc. Trạng thái batch PARTIAL, QA PASS. Batch 010 chưa chạy. [Audit mới](audits/batch-009-recheck-after-nov28/coverage-all.json) · [Log compare](../../artifacts/qa/batch-009/nov28-final-compare.log)
+
+## Lượt triển khai 2026-11-25
+
 Đối chiếu 2026-11-25. Chỉ 20 IDs / 322 composite keys của Batch009. Batch root thực tế: `/Volumes/WS-2/Project/Recovery Batch guide AQW/AQWVN-Codex-Batch-Recovery-20261121`. Bảo toàn các thay đổi có trước, gồm Batch008/Isharmla. Không commit/push/deploy/reset/restore/clean; không chạy batch010.
 
 ## Audit delta

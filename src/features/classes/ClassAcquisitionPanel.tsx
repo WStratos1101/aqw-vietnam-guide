@@ -80,7 +80,9 @@ function MethodPanel({
 }) {
   const Icon = icons[method.type];
   const availability =
-    method.availability === "legacy"
+    method.verificationStatus === "concept"
+      ? "Thiết kế fan-made"
+      : method.availability === "legacy"
       ? "Legacy · Không hiển thị như phương án đang mở"
       : method.availability === "seasonal"
         ? "Seasonal · Kiểm tra thời gian event"
@@ -215,18 +217,20 @@ function MethodPanel({
             {method.merge.map && (
               <div>
                 <dt>Location</dt>
-                <dd>{method.merge.map}</dd>
+                <dd>{method.merge.mapHref
+                  ? <a href={method.merge.mapHref}>{method.merge.map}</a>
+                  : method.merge.map}</dd>
               </div>
             )}
           </dl>
-          <Requirements method={method} />
+          {method.verificationStatus !== "concept" && <Requirements method={method} />}
           {method.merge.materials ? (
             <AcquisitionMaterials
               tree={method.merge.materials}
               scope={profile.id + ":" + method.id + ":merge"}
               title="Required Materials"
             />
-          ) : (
+          ) : method.verificationStatus !== "concept" && (
             <div className="acquisition-pending">
               <p>Nguyên liệu: Chưa xác minh.</p>
               {method.merge.rawMaterials.length > 0 && (
@@ -328,7 +332,9 @@ export function ClassAcquisitionPanel({
   body: ClassBody;
 }) {
   const methods = presentedCalendarMethods(profile.id,
-    body.acquisition?.methods.filter((m) => m.verificationStatus === "verified") || []
+    body.acquisition?.methods.filter((m) =>
+      m.verificationStatus === "verified" || (profile.concept && m.verificationStatus === "concept")
+    ) || []
   );
   const [selectedId, setSelectedId] = useState<string>();
   const method =
