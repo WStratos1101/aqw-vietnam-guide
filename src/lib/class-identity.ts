@@ -6,7 +6,7 @@ const identities = [...generatedIdentities, {
  primary: true,
  primaryAbbreviation: aegir.abbreviation,
  alternativeAbbreviations: [],
- nicknames: [],
+ nicknames: aegir.legacySearchNames,
  familyId: aegir.id,
 }];
 const key=(name:string)=>name.toLowerCase().replace(/[^a-z0-9]/g,'');

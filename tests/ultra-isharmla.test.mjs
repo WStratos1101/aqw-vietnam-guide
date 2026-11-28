@@ -12,7 +12,7 @@ test('identity weekly map 10M HP',()=>{
  assert.equal(j.boss.stats.find(s=>s.key==='hp').value,10_000_000);
  assert.equal(j.inspection.monsters.find(m=>m.id==='boss').maxHp,10_000_000);
 });
-test('boss drops only a misc, quest pays exactly five Insigina',()=>{
+test('boss drops only a misc, quest pays exactly five Deep Insignia',()=>{
  assert.equal(j.drops.length,1);
  const drop=j.drops[0];
  assert.equal(drop.name,'The peace before');assert.equal(drop.category,'Misc');assert.equal(drop.method,'boss-drop');
@@ -20,13 +20,13 @@ test('boss drops only a misc, quest pays exactly five Insigina',()=>{
  const q=j.rewardExchange;
  assert.equal(q.frequency,'weekly');
  assert.deepEqual(q.requiredItems.map(x=>[x.name,x.quantity]),[['The peace before',1]]);
- assert.deepEqual(q.rewards.map(x=>[x.name,x.quantity]),[['Seaborn Insigina',5]]);
+ assert.deepEqual(q.rewards.map(x=>[x.name,x.quantity]),[['Deep Insignia',5]]);
  assert.equal(j.boss.equipmentRoutes.length,1);
  const route=j.boss.equipmentRoutes[0];
- assert.equal(route.itemName,'Seaborn Insigina');
+ assert.equal(route.itemName,'Deep Insignia');
  assert.equal(route.quests.length,1); assert.equal(route.quests[0].repeatability,'weekly');
- assert.equal(route.quests[0].reward,'Seaborn Insigina ×5');
- assert(!j.drops.some(x=>x.name==='Seaborn Insigina'));
+ assert.equal(route.quests[0].reward,'Deep Insignia ×5');
+ assert(!j.drops.some(x=>x.name==='Deep Insignia'));
 });
 test('Ones is non-focusable, converts damage to healing for boss',()=>{
  const one=j.design.debuffs.find(x=>x.name==='Ones');
@@ -94,7 +94,7 @@ test('Ones-to-Heart exception and Weekly reward remain intact',()=>{
   assert(j.design.exceptions.some(x=>x.includes('Heart')&&x.includes('Ones')));
   assert.equal(j.drops[0].name,'The peace before');
   assert.equal(j.drops.length,1);
-  assert.deepEqual(j.rewardExchange.rewards,[{id:'seaborn-insigina',name:'Seaborn Insigina',quantity:5,method:'quest-reward'}]);
+  assert.deepEqual(j.rewardExchange.rewards,[{id:'seaborn-insigina',name:'Deep Insignia',quantity:5,method:'quest-reward'}]);
 });
 
 test('Zone and Heart retain their specified failure penalties without a new damage penalty',()=>{

@@ -20,9 +20,9 @@
       "conceptImage": "/images/aqw/class-skills/auh/01_nameless_slash.png",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới thời hạn 4 giây. Mỗi stack khiến mục tiêu nhận thêm 0,3% Incoming Damage, tối đa 6% từ chính số stack Corrupted Hunter.",
+          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 4 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
           "targets": [
-            "ENEMY"
+            "SELF"
           ]
         },
         {
@@ -56,9 +56,9 @@
       "damageDisplay": "210% sức mạnh kỹ năng · Physical / Magical / True theo stack",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới thời hạn 4 giây. Mỗi stack khiến mục tiêu nhận thêm 0,3% Incoming Damage, tối đa 6% từ chính số stack Corrupted Hunter.",
+          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 4 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
           "targets": [
-            "ENEMY"
+            "SELF"
           ]
         },
         {
@@ -66,14 +66,14 @@
           "targets": []
         },
         {
-          "text": "Predator's Insight tăng 1 stack khi đánh trúng. Mỗi stack tăng 3% Crit Chance và 2% Crit Damage trong 8 giây, tối đa 6 stack. Áp lại làm mới thời hạn. Đủ 6 stack sẽ tăng hệ số nuke của skill 5 thêm 30%.",
+          "text": "Predator's Insight tăng 1 stack khi đánh trúng. Mỗi stack tăng 3% Crit Chance và 2% Crit Damage trong 8 giây, tối đa 6 stack. Mỗi lần áp làm mới thời hạn.",
           "targets": [
             "SELF"
           ],
           "name": "Predator's Insight"
         },
         {
-          "text": "Prey's Smell tăng 1 stack khi đánh trúng. Mỗi stack giảm 3% Damage Resistance và 2% Hit Chance trong 8 giây, tối đa 6 stack. Áp lại làm mới thời hạn.",
+          "text": "Prey's Smell tăng 1 stack khi đánh trúng. Mỗi stack giảm 3% Damage Resistance và 2% Hit Chance trong 8 giây, tối đa 6 stack. Mỗi lần áp làm mới thời hạn.",
           "targets": [
             "ENEMY"
           ],
@@ -99,9 +99,9 @@
       "damageDisplay": "150% sức mạnh kỹ năng · Physical / Magical / True theo stack",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới thời hạn 4 giây. Mỗi stack khiến mục tiêu nhận thêm 0,3% Incoming Damage, tối đa 6% từ chính số stack Corrupted Hunter.",
+          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 4 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
           "targets": [
-            "ENEMY"
+            "SELF"
           ]
         },
         {
@@ -155,9 +155,9 @@
       "damageDisplay": "280% sức mạnh kỹ năng · Physical / Magical / True theo stack",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới thời hạn 4 giây. Mỗi stack khiến mục tiêu nhận thêm 0,3% Incoming Damage, tối đa 6% từ chính số stack Corrupted Hunter.",
+          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 4 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
           "targets": [
-            "ENEMY"
+            "SELF"
           ]
         },
         {
@@ -178,7 +178,7 @@
           "name": "Equation Break"
         },
         {
-          "text": "Erosion tăng 1 stack khi đánh trúng. Mỗi stack giảm 1% Dodge và 3% All In của mục tiêu. Stack tồn tại 4 giây, làm mới mỗi khi áp.",
+          "text": "Erosion tăng 1 stack khi đánh trúng. Mỗi stack giảm 1% Dodge và 3% All Out của mục tiêu. Stack tồn tại 4 giây, làm mới mỗi khi áp.",
           "targets": [
             "ENEMY"
           ],
@@ -204,54 +204,66 @@
       "rangeCategory": "Infinite",
       "targetCount": 1,
       "effectType": "Sát thương theo stack",
-      "description": "Dồn sát thương đã gây lên mục tiêu vào một đòn kết thúc.",
+      "description": "Giải phóng sức mạnh tha hóa đã tích trên bản thân.",
       "usageNotes": [],
       "source": "aqwvnc-aegir-v1.5-concept",
       "conceptImage": "/images/aqw/class-skills/auh/05_extinction_of_the_nameless.png",
-      "damageDisplay": "Nuke từ sát thương đã gây",
+      "damageDisplay": "Sát thương theo Corrupted Hunter trên bản thân",
       "effects": [
         {
           "text": "Damage thay đổi theo số lượng stack Corrupted Hunter: 0–6 stack gây Physical Damage, 7–13 stack gây Magical Damage, 14–20 stack gây True Damage.",
           "targets": []
         },
         {
-          "text": "Gây sát thương dựa trên tổng Damage đã gây ra trong 15 giây gần nhất khi Corrupted Hunter còn hiệu lực.",
+          "text": "Gây sát thương dựa trên số stack Corrupted Hunter mà bản thân sở hữu.",
           "targets": [
             "ENEMY"
           ]
         },
         {
-          "text": "Dưới 20 stack Corrupted Hunter, giảm 50% Hit Chance của mục tiêu trong 1,5 giây.",
+          "text": "Sát thương tăng thêm 15% khi có đủ 6 stack Predator's Insight.",
           "targets": [
             "ENEMY"
           ]
         },
         {
-          "text": "20 stack Corrupted Hunter, giảm 1000% Hit Chance của mục tiêu trong 1,5 giây.",
+          "text": "Dưới 20 stack Corrupted Hunter, giảm 50% Hit Chance của mục tiêu trong 1.5 giây.",
           "targets": [
             "ENEMY"
           ]
         },
         {
-          "text": "Tiêu thụ toàn bộ Predator's Insight và Erosion, gây DoT lên mục tiêu.",
+          "text": "20 stack Corrupted Hunter, giảm 1000% Hit Chance của mục tiêu trong 1.5 giây.",
           "targets": [
             "ENEMY"
           ]
         },
         {
-          "text": "Tiêu thụ toàn bộ Corrupted Hunter.\nHồi 10 Humanity nếu mục tiêu có dưới 20 stack Corrupted Hunter.",
+          "text": "Tiêu thụ toàn bộ Erosion và Prey's Smell để gây DoT lên mục tiêu.",
+          "targets": [
+            "ENEMY"
+          ]
+        },
+        {
+          "text": "Tiêu thụ toàn bộ Predator's Insight. Mỗi stack được tiêu thụ tăng 2% Crit Damage, 1% Crit Chance và 1% Hit Chance trong 15 giây.",
           "targets": [
             "SELF"
           ]
         },
         {
-          "text": "Tiêu thụ toàn bộ Corrupted Hunter.\nHồi đầy Humanity nếu mục tiêu có đủ 20 stack Corrupted Hunter.",
+          "text": "Tiêu thụ toàn bộ Corrupted Hunter.\nHồi 10 Humanity nếu bản thân có dưới 20 stack Corrupted Hunter.",
           "targets": [
             "SELF"
           ]
         },
         {
-          "text": "Tiêu thụ toàn bộ Equation Break. Heal 20% max HP, tăng 15% Hit Chance và 10% Crit Chance trong 5 giây.",
+          "text": "Tiêu thụ toàn bộ Corrupted Hunter.\nHồi đầy Humanity nếu bản thân có đủ 20 stack Corrupted Hunter.",
+          "targets": [
+            "SELF"
+          ]
+        },
+        {
+          "text": "Tiêu thụ toàn bộ Equation Break, Heal 20% Max HP và tăng 15% Hit Chance, 10% Crit Chance cho đồng minh trong 5 giây.",
           "targets": [
             "ALLY"
           ]
@@ -387,25 +399,25 @@
       "id": "burst",
       "title": "Nuke",
       "situation": "Nuke",
-      "explanation": "Mở đầu: Cho đánh thường tự chạy, rồi dùng các kỹ năng theo thứ tự dưới đây.",
+      "explanation": "Để Auto Attack tự chạy. Mở đầu theo thứ tự icon, rồi ưu tiên kỹ năng đã hồi chiêu.",
       "notes": [],
       "sequence": [
-        2,
         4,
+        2,
         3
       ],
       "flow": [
         {
           "id": "opening",
-          "label": "Nuke",
+          "label": "Mở đầu",
           "sequences": [
             [
-              2,
               4,
+              2,
               3
             ]
           ],
-          "sourceText": "Mở đầu: Cho đánh thường tự chạy, rồi dùng các kỹ năng theo thứ tự dưới đây.",
+          "sourceText": "Để Auto Attack tự chạy. Mở đầu theo thứ tự icon, rồi ưu tiên kỹ năng đã hồi chiêu.",
           "showInstruction": true,
           "kind": "sequence"
         },
@@ -414,12 +426,12 @@
           "label": "Combo lặp",
           "sequences": [
             [
-              2,
               4,
+              2,
               3
             ]
           ],
-          "sourceText": "Sau mỗi lần dùng Skill 5, ưu tiên kỹ năng theo thứ tự dưới đây khi hồi chiêu. Giữ 2 Humanity cho Skill 5. Đừng ngắt nhịp gây trúng quá 4 giây nếu cần giữ stack. Với đồng đội, cân nhắc hoãn Skill 3 lúc cần dồn sát thương hoặc hồi máu.",
+          "sourceText": "Lặp theo thứ tự ưu tiên dưới đây sau mỗi Skill 5. Giữ ít nhất 2 Humanity. Khi chơi cùng đội, cân nhắc hoãn Skill 3 lúc đồng minh cần dồn sát thương hoặc hồi máu.",
           "showInstruction": true,
           "kind": "loop"
         },
@@ -431,7 +443,7 @@
               5
             ]
           ],
-          "sourceText": "Canh đủ 20 Corrupted Hunter và 6 Predator’s Insight. Dùng khi còn 2 Humanity. Nếu chỉ còn 2 Humanity và vật phẩm đang hồi, dùng sớm khi Skill 5 sẵn sàng.",
+          "sourceText": "Canh đủ 20 Corrupted Hunter và 6 Predator’s Insight cho đòn nuke mạnh nhất. Duy trì Prey’s Smell và Erosion, đủ 6 stack mỗi loại để tối đa DoT. Nếu chỉ còn 2 Humanity và vật phẩm đang hồi, có thể nuke sớm để tiếp tục vòng lặp.",
           "showInstruction": true,
           "kind": "sequence"
         },
@@ -439,7 +451,71 @@
           "id": "recovery",
           "label": "Hồi Humanity",
           "sequences": [],
-          "sourceText": "Tidal Elegy dùng được khi Humanity dưới 5. Trong vòng lặp, ưu tiên dùng khi còn dưới 3 và chưa thể nuke đủ stack.",
+          "sourceText": "Homeland Elegy dùng được khi Humanity dưới 5. Trong vòng lặp, ưu tiên dùng khi còn dưới 3 và chưa thể dùng Skill 5 theo mốc combo. Vật phẩm giảm 5 Corrupted Hunter. Tích lại stack trước nuke nếu đủ Humanity.",
+          "showInstruction": true,
+          "kind": "setup",
+          "itemId": "wish-of-hunter"
+        }
+      ],
+      "source": "aqwvnc-aegir-v1.5-concept"
+    },
+    {
+      "id": "dps",
+      "title": "DPS",
+      "situation": "DPS",
+      "explanation": "Để Auto Attack tự chạy. Mở đầu theo thứ tự icon, rồi ưu tiên kỹ năng đã hồi chiêu.",
+      "notes": [],
+      "sequence": [
+        2,
+        3,
+        4
+      ],
+      "flow": [
+        {
+          "id": "opening",
+          "label": "Mở đầu",
+          "sequences": [
+            [
+              2,
+              3,
+              4
+            ]
+          ],
+          "sourceText": "Để Auto Attack tự chạy. Mở đầu theo thứ tự icon, rồi ưu tiên kỹ năng đã hồi chiêu.",
+          "showInstruction": true,
+          "kind": "sequence"
+        },
+        {
+          "id": "loop",
+          "label": "Combo lặp",
+          "sequences": [
+            [
+              2,
+              3,
+              4
+            ]
+          ],
+          "sourceText": "Lặp theo thứ tự ưu tiên dưới đây sau mỗi Skill 5. Giữ ít nhất 2 Humanity. Khi chơi cùng đội, cân nhắc hoãn Skill 3 lúc đồng minh cần dồn sát thương hoặc hồi máu.",
+          "showInstruction": true,
+          "kind": "loop"
+        },
+        {
+          "id": "finisher",
+          "label": "Dùng Skill 5",
+          "sequences": [
+            [
+              5
+            ]
+          ],
+          "sourceText": "Dùng Skill 5 ở 20 Corrupted Hunter khi còn 2–4 Humanity. Giữ nhịp nuke ngay cả khi chưa đủ 6 Predator’s Insight để hồi đầy Humanity và bắt đầu vòng mới.",
+          "showInstruction": true,
+          "kind": "sequence"
+        },
+        {
+          "id": "recovery",
+          "label": "Hồi Humanity",
+          "sequences": [],
+          "sourceText": "Homeland Elegy dùng được khi Humanity dưới 5. Trong vòng lặp, ưu tiên dùng khi còn dưới 3 và chưa thể dùng Skill 5 theo mốc combo. Vật phẩm giảm 5 Corrupted Hunter. Tích lại stack trước nuke nếu đủ Humanity.",
           "showInstruction": true,
           "kind": "setup",
           "itemId": "wish-of-hunter"

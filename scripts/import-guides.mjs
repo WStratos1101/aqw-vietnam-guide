@@ -554,6 +554,13 @@ fs.writeFileSync(
   "src/content/imported/catalog.json",
   JSON.stringify(catalog, null, 2) + "\n",
 );
+const hunter = JSON.parse(fs.readFileSync("src/content/classes/aegir-concept.json", "utf8"));
+const hunterItems = JSON.parse(fs.readFileSync("src/content/classes/aegir-humanity.json", "utf8"));
+search[hunter.id] = [
+  hunter.name, hunter.abbreviation, hunter.playstyle, hunter.longDescription,
+  hunter.acquisitionSummary, ...hunterItems.items.items.map(item => item.name),
+  `Greatsword of ${hunter.name}`, "Deep Insignia",
+].join(" ");
 fs.writeFileSync("public/content/search-index.json", JSON.stringify(search));
 fs.mkdirSync("docs", { recursive: true });
 fs.writeFileSync("docs/import-coverage.json", JSON.stringify(summary, null, 2));

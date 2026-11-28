@@ -7,7 +7,7 @@ import {targetEffects} from '../src/lib/class-ui-v12-8.mjs';
 const read = path => JSON.parse(fs.readFileSync(path, 'utf8'));
 const profile = read('src/content/classes/aegir-concept.json');
 const body = read('public' + profile.bodyUrl);
-const rotation = read('research/aegir-balance/nuke-rotation.json');
+const { rotations } = read('research/aegir-balance/nuke-rotation.json');
 const spec = read('research/aegir-balance/spec.json');
 const config = read('research/aegir-balance/balance-config.json');
 const humanity = read('src/content/classes/aegir-humanity.json');
@@ -15,6 +15,14 @@ const humanity = read('src/content/classes/aegir-humanity.json');
 test('standalone Endgame concept has all slots, passives and no acquisition steps', () => {
   assert.equal(displayClassCategory(profile, []), 'Endgame');
   assert.equal(body.classId, profile.id);
+  assert.equal(profile.slug, 'aegirs-unnamed-hunter');
+  assert.deepEqual(profile.aliases, []);
+  assert.equal(profile.name, 'Aegir Nameless Hunter');
+  assert.equal(profile.abbreviation, 'ANH');
+  assert.doesNotMatch(JSON.stringify(body), /Recorded Damage|ghi nhận|sát thương đã gây|Chronomancer/i);
+  for (const skill of body.skills.filter(s => s.skillNumber && s.skillNumber < 5)) {
+    assert.deepEqual(skill.effects.find(effect => /^Corrupted Hunter tăng/.test(effect.text)).targets, ['SELF']);
+  }
   assert.equal(profile.concept.levelRequirement, 100);
   assert.deepEqual(body.obtainSteps, []);
   assert.equal(body.acquisition, undefined);
@@ -42,26 +50,28 @@ test('standalone Endgame concept has all slots, passives and no acquisition step
   assert.ok(effects.some(e => e.name === 'Oath of Drowning' && e.targets.includes('ENEMY')));
 });
 
-test('Class Codex exposes only Nuke with the simulated button priority', () => {
-  assert.deepEqual(body.combos.map(combo => combo.title), ['Nuke']);
-  const flows = comboFlow(body.combos[0]);
-  const opening = rotation.casts.filter(row => row.skill !== 1).slice(0, 3).map(row => row.skill);
-  assert.deepEqual(flows.find(flow => flow.id === 'opening').sequences, [opening]);
-  assert.deepEqual(flows.find(flow => flow.id === 'loop').sequences, [rotation.policy.priority]);
-  assert.deepEqual(flows.find(flow => flow.id === 'finisher').sequences, [[5]]);
-  assert.ok(flows.every(flow => flow.showInstruction && !flow.sequences.flat().includes(1)));
-  assert.equal(flows.find(flow => flow.kind === 'setup').itemId, humanity.items.items[0].id);
+test('Class Codex exposes separate Nuke and DPS combos with simulated button priorities', () => {
+  assert.deepEqual(body.combos.map(combo => combo.title), ['Nuke', 'DPS']);
+  for (const [index, rotation] of Object.values(rotations).entries()) {
+    const flows = comboFlow(body.combos[index]);
+    const opening = rotation.casts.filter(row => row.skill !== 1).slice(0, 3).map(row => row.skill);
+    assert.deepEqual(flows.find(flow => flow.id === 'opening').sequences, [opening]);
+    assert.deepEqual(flows.find(flow => flow.id === 'loop').sequences, [rotation.policy.priority]);
+    assert.deepEqual(flows.find(flow => flow.id === 'finisher').sequences, [[5]]);
+    assert.ok(flows.every(flow => flow.showInstruction && !flow.sequences.flat().includes(1)));
+    assert.equal(flows.find(flow => flow.kind === 'setup').itemId, humanity.items.items[0].id);
+  }
   assert.doesNotMatch(JSON.stringify(body.combos), /Recorded Damage|Average DPS|Fan-made simulation|B · Dồn sát thương/);
 });
 
-test('Nuke rotation respects cooldowns, resets the damage ledger and sustains Humanity', () => {
-  const sustained = rotation.windows['180'];
+test('DPS rotation respects cooldowns, uses caster stacks and sustains Humanity', () => {
+  const rotation = rotations.dps;
+  const sustained = rotation.windows['120'];
   assert.ok(sustained.auto_attacks > 0 && sustained.finishers.length > 1);
   assert.equal(sustained.depleted_casts, 0);
-  assert.ok(sustained.full_nukes > 0 && sustained.full_nukes <= sustained.finishers.length);
+  assert.ok(sustained.finishers.every(row => row.pre === 20));
   assert.ok(sustained.finishers.every(row => row.humanity_after === 25));
   const last = {};
-  let ledger = [];
   for (const [i, row] of rotation.casts.entries()) {
     assert.ok(row.post <= 20);
     assert.equal(row.phase, row.pre <= 6 ? 'Physical' : row.pre <= 13 ? 'Magical' : 'True');
@@ -72,18 +82,17 @@ test('Nuke rotation respects cooldowns, resets the damage ledger and sustains Hu
       assert.ok(row.cast - previous.cast >= cooldown - 1e-6);
     }
     last[row.skill] = row;
-    ledger = ledger.filter(entry => entry.t >= row.t - spec.recordedDamage.windowSeconds);
     if (row.skill === 5) {
-      assert.ok(Math.abs(ledger.reduce((sum, entry) => sum + entry.damage, 0) - row.recorded) < 1e-6);
+      const coefficient = 80 * (row.pre / 20) ** 2 * (row.insight === 6 ? 1.15 : 1);
+      assert.ok(Math.abs(row.damage - 6000 * coefficient) < 1e-6);
       assert.equal(row.post, 0);
-      ledger = [];
-    } else if (row.pre && row.hit) {
-      ledger.push(row);
+      assert.equal(row.prey_after, 0);
+      assert.equal(row.erosion_after, 0);
     }
   }
 });
 
-test("AUH resource and item registry match the Class Codex export", () => {
+test("ANH resource and item registry match the Class Codex export", () => {
   const { resource, items: { items: [wish] } } = humanity;
   assert.equal(resource.initial, 25);
   assert.equal(resource.maximum, 25);
@@ -93,17 +102,17 @@ test("AUH resource and item registry match the Class Codex export", () => {
   assert.ok(body.skills.filter(s => s.passive).every(s => s.humanityCost === 0));
   const effects = body.skills.find(s => s.skillNumber === 5).effects.filter(e => /\nHồi .*Humanity/.test(e.text));
   assert.deepEqual(effects, [
-    { text: "Tiêu thụ toàn bộ Corrupted Hunter.\nHồi 10 Humanity nếu mục tiêu có dưới 20 stack Corrupted Hunter.", targets: ["SELF"] },
-    { text: "Tiêu thụ toàn bộ Corrupted Hunter.\nHồi đầy Humanity nếu mục tiêu có đủ 20 stack Corrupted Hunter.", targets: ["SELF"] },
+    { text: "Tiêu thụ toàn bộ Corrupted Hunter.\nHồi 10 Humanity nếu bản thân có dưới 20 stack Corrupted Hunter.", targets: ["SELF"] },
+    { text: "Tiêu thụ toàn bộ Corrupted Hunter.\nHồi đầy Humanity nếu bản thân có đủ 20 stack Corrupted Hunter.", targets: ["SELF"] },
   ]);
   assert.equal(wish.id, "wish-of-hunter");
-  assert.equal(wish.name, "Tidal Elegy");
+  assert.equal(wish.name, "Homeland Elegy");
   assert.equal(profile.acquisitionSummary, "Merge tại: Hunter Song's Merge");
   assert.equal(wish.classId, body.classId);
   assert.equal(wish.humanityBelow, 5);
   assert.equal(wish.humanityCost, 0);
   assert.equal(wish.humanityRecovery, 10);
-  assert.equal(wish.corruptedHunterStacks, 2);
+  assert.equal(wish.corruptedHunterLoss, 5);
   assert.equal(wish.cooldownSeconds, 30);
   assert.equal(wish.image, "/images/aqw/class-items/tidal-elegy.png");
   assert.deepEqual([...fs.readFileSync("public" + wish.image).subarray(0, 8)], [137,80,78,71,13,10,26,10]);
@@ -111,7 +120,7 @@ test("AUH resource and item registry match the Class Codex export", () => {
   assert.deepEqual(boss.accessRequirements, ["Hoàn thành Migration of Sea Saga. Level 80 trở lên."]);
 });
 
-test("AUH uses six local PNGs and isolates passive stats into SELF rows", () => {
+test("ANH uses six local PNGs and isolates passive stats into SELF rows", () => {
   assert.equal(new Set(body.skills.map(s => s.conceptImage)).size, 6);
   const passives = body.skills.filter(s => s.passive);
   assert.equal(new Set(passives.map(s => s.conceptImage)).size, 1);
@@ -129,9 +138,10 @@ test("AUH uses six local PNGs and isolates passive stats into SELF rows", () => 
   ]);
   const skill2 = body.skills.find(s => s.skillNumber === 2);
   assert.equal(skill2.effects.find(e => e.name === "Predator's Insight").text,
-    "Predator's Insight tăng 1 stack khi đánh trúng. Mỗi stack tăng 3% Crit Chance và 2% Crit Damage trong 8 giây, tối đa 6 stack. Áp lại làm mới thời hạn. Đủ 6 stack sẽ tăng hệ số nuke của skill 5 thêm 30%.");
+    "Predator's Insight tăng 1 stack khi đánh trúng. Mỗi stack tăng 3% Crit Chance và 2% Crit Damage trong 8 giây, tối đa 6 stack. Mỗi lần áp làm mới thời hạn.");
   assert.equal(skill2.effects.find(e => e.name === "Prey's Smell").text,
-    "Prey's Smell tăng 1 stack khi đánh trúng. Mỗi stack giảm 3% Damage Resistance và 2% Hit Chance trong 8 giây, tối đa 6 stack. Áp lại làm mới thời hạn.");
+    "Prey's Smell tăng 1 stack khi đánh trúng. Mỗi stack giảm 3% Damage Resistance và 2% Hit Chance trong 8 giây, tối đa 6 stack. Mỗi lần áp làm mới thời hạn.");
   assert.equal(body.skills[0].damageDisplay, undefined);
   assert.equal(spec.skills[0].powerPercent, 130);
+  assert.match(body.skills.find(s => s.skillNumber === 4).effects.find(e => e.name === 'Erosion').text, /3% All Out/);
 });
