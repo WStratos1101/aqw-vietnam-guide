@@ -1,11 +1,11 @@
 // V10.9.4 — Presentation-only normalization for the Ishar'mla page.
 // This does not mutate generated JSON, source records or persisted progress IDs.
-const GREAT_SWORD_LABEL = "Greatsword of Aegir's Unnamed Hunter";
+const GREAT_SWORD_LABEL = "Greatsword of Aegir Nameless Hunter";
 
 function replaceAcquisitionCaption(text: string): string {
   // Includes spaces/newlines and alternative arrow glyphs; leaves other captions intact.
   if (!/the peace before\s*\(\s*misc drop\s*\)/i.test(text)) return text;
-  if (!/weekly\s+quest|seaborn\s+insignia/i.test(text)) return text;
+  if (!/weekly\s+quest|deep\s+insignia/i.test(text)) return text;
   return GREAT_SWORD_LABEL;
 }
 

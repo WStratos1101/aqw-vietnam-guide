@@ -37,8 +37,8 @@ test('standalone Endgame concept has all slots, passives and no acquisition step
   }
   const effects = targetEffects(body.skills.find(s => s.skillNumber === 3));
   const sharedBurden = effects.find(e => e.name === 'Shared Burden');
-  assert.deepEqual(sharedBurden.targets, ['SELF', 'ALLY']);
-  assert.equal(sharedBurden.text, 'Giảm 20% kháng sát thương và 30% hồi máu nhận vào trong 3 giây. Không cộng dồn. Mỗi lần sử dụng làm mới thời hạn kể cả khi đánh hụt.');
+  assert.deepEqual(sharedBurden.targets, ['ALLY']);
+  assert.equal(sharedBurden.text, 'Giảm 20% All Out và 30% Healing Intake, tăng 20% All In trong 4 giây. Không cộng dồn. Mỗi lần sử dụng làm mới thời hạn kể cả khi đánh hụt.');
   assert.ok(effects.some(e => e.name === 'Oath of Drowning' && e.targets.includes('ENEMY')));
 });
 
@@ -58,7 +58,7 @@ test('Nuke rotation respects cooldowns, resets the damage ledger and sustains Hu
   const sustained = rotation.windows['180'];
   assert.ok(sustained.auto_attacks > 0 && sustained.finishers.length > 1);
   assert.equal(sustained.depleted_casts, 0);
-  assert.equal(sustained.full_nukes, sustained.finishers.length);
+  assert.ok(sustained.full_nukes > 0 && sustained.full_nukes <= sustained.finishers.length);
   assert.ok(sustained.finishers.every(row => row.humanity_after === 25));
   const last = {};
   let ledger = [];
@@ -75,7 +75,7 @@ test('Nuke rotation respects cooldowns, resets the damage ledger and sustains Hu
     ledger = ledger.filter(entry => entry.t >= row.t - spec.recordedDamage.windowSeconds);
     if (row.skill === 5) {
       assert.ok(Math.abs(ledger.reduce((sum, entry) => sum + entry.damage, 0) - row.recorded) < 1e-6);
-      assert.equal(row.post, 1);
+      assert.equal(row.post, 0);
       ledger = [];
     } else if (row.pre && row.hit) {
       ledger.push(row);
@@ -91,10 +91,10 @@ test("AUH resource and item registry match the Class Codex export", () => {
   assert.equal(resource.automaticCombatRecovery, false);
   assert.equal(resource.naturalRecovery, "Rest");
   assert.ok(body.skills.filter(s => s.passive).every(s => s.humanityCost === 0));
-  const effects = body.skills.find(s => s.skillNumber === 5).effects.filter(e => /^Hồi .*Humanity/.test(e.text));
+  const effects = body.skills.find(s => s.skillNumber === 5).effects.filter(e => /\nHồi .*Humanity/.test(e.text));
   assert.deepEqual(effects, [
-    { text: "Hồi 10 Humanity nếu mục tiêu có dưới 20 stack Corrupted Hunter.", targets: ["SELF"] },
-    { text: "Hồi đầy Humanity nếu mục tiêu có đủ 20 stack Corrupted Hunter.", targets: ["SELF"] },
+    { text: "Tiêu thụ toàn bộ Corrupted Hunter.\nHồi 10 Humanity nếu mục tiêu có dưới 20 stack Corrupted Hunter.", targets: ["SELF"] },
+    { text: "Tiêu thụ toàn bộ Corrupted Hunter.\nHồi đầy Humanity nếu mục tiêu có đủ 20 stack Corrupted Hunter.", targets: ["SELF"] },
   ]);
   assert.equal(wish.id, "wish-of-hunter");
   assert.equal(wish.name, "Tidal Elegy");
@@ -105,7 +105,10 @@ test("AUH resource and item registry match the Class Codex export", () => {
   assert.equal(wish.humanityRecovery, 10);
   assert.equal(wish.corruptedHunterStacks, 2);
   assert.equal(wish.cooldownSeconds, 30);
-  if (wish.image) assert.ok(fs.existsSync("public" + wish.image));
+  assert.equal(wish.image, "/images/aqw/class-items/tidal-elegy.png");
+  assert.deepEqual([...fs.readFileSync("public" + wish.image).subarray(0, 8)], [137,80,78,71,13,10,26,10]);
+  const boss = read('src/content/ultra/isharmla-encounter.json').boss;
+  assert.deepEqual(boss.accessRequirements, ["Hoàn thành Migration of Sea Saga. Level 80 trở lên."]);
 });
 
 test("AUH uses six local PNGs and isolates passive stats into SELF rows", () => {
@@ -126,9 +129,9 @@ test("AUH uses six local PNGs and isolates passive stats into SELF rows", () => 
   ]);
   const skill2 = body.skills.find(s => s.skillNumber === 2);
   assert.equal(skill2.effects.find(e => e.name === "Predator's Insight").text,
-    "Mỗi stack tăng 3% Crit Chance và 2% Crit Damage trong 8 giây, tối đa 6 stack. Áp lại làm mới thời hạn. Đủ 6 stack sẽ tăng hệ số nuke của skill 5 thêm 30%.");
-  assert.equal(skill2.effects.find(e => e.name === "Equation Break").text,
-    "Mỗi stack giảm 3% Damage Resistance và 2% Hit Chance trong 8 giây, tối đa 6 stack. Áp lại làm mới thời hạn.");
+    "Predator's Insight tăng 1 stack khi đánh trúng. Mỗi stack tăng 3% Crit Chance và 2% Crit Damage trong 8 giây, tối đa 6 stack. Áp lại làm mới thời hạn. Đủ 6 stack sẽ tăng hệ số nuke của skill 5 thêm 30%.");
+  assert.equal(skill2.effects.find(e => e.name === "Prey's Smell").text,
+    "Prey's Smell tăng 1 stack khi đánh trúng. Mỗi stack giảm 3% Damage Resistance và 2% Hit Chance trong 8 giây, tối đa 6 stack. Áp lại làm mới thời hạn.");
   assert.equal(body.skills[0].damageDisplay, undefined);
   assert.equal(spec.skills[0].powerPercent, 130);
 });

@@ -20,7 +20,7 @@
       "conceptImage": "/images/aqw/class-skills/auh/01_nameless_slash.png",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới thời hạn 18 giây. Mỗi stack khiến mục tiêu nhận thêm 0,3% Incoming Damage, tối đa 6% từ chính số stack Corrupted Hunter.",
+          "text": "Corrupted Hunter tăng 1 stack khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới thời hạn 4 giây. Mỗi stack khiến mục tiêu nhận thêm 0,3% Incoming Damage, tối đa 6% từ chính số stack Corrupted Hunter.",
           "targets": [
             "ENEMY"
           ]
@@ -49,14 +49,14 @@
       "rangeCategory": "Long",
       "targetCount": 1,
       "effectType": "Sát thương theo stack",
-      "description": "Khắc Equation Break lên mục tiêu và tích Predator's Insight.",
+      "description": "Khắc Prey's Smell lên mục tiêu và tích Predator's Insight.",
       "usageNotes": [],
       "source": "aqwvnc-aegir-v1.5-concept",
       "conceptImage": "/images/aqw/class-skills/auh/02_hunters_equation.png",
       "damageDisplay": "210% sức mạnh kỹ năng · Physical / Magical / True theo stack",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới thời hạn 18 giây. Mỗi stack khiến mục tiêu nhận thêm 0,3% Incoming Damage, tối đa 6% từ chính số stack Corrupted Hunter.",
+          "text": "Corrupted Hunter tăng 1 stack khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới thời hạn 4 giây. Mỗi stack khiến mục tiêu nhận thêm 0,3% Incoming Damage, tối đa 6% từ chính số stack Corrupted Hunter.",
           "targets": [
             "ENEMY"
           ]
@@ -66,18 +66,18 @@
           "targets": []
         },
         {
-          "text": "Mỗi stack tăng 3% Crit Chance và 2% Crit Damage trong 8 giây, tối đa 6 stack. Áp lại làm mới thời hạn. Đủ 6 stack sẽ tăng hệ số nuke của skill 5 thêm 30%.",
+          "text": "Predator's Insight tăng 1 stack khi đánh trúng. Mỗi stack tăng 3% Crit Chance và 2% Crit Damage trong 8 giây, tối đa 6 stack. Áp lại làm mới thời hạn. Đủ 6 stack sẽ tăng hệ số nuke của skill 5 thêm 30%.",
           "targets": [
             "SELF"
           ],
           "name": "Predator's Insight"
         },
         {
-          "text": "Mỗi stack giảm 3% Damage Resistance và 2% Hit Chance trong 8 giây, tối đa 6 stack. Áp lại làm mới thời hạn.",
+          "text": "Prey's Smell tăng 1 stack khi đánh trúng. Mỗi stack giảm 3% Damage Resistance và 2% Hit Chance trong 8 giây, tối đa 6 stack. Áp lại làm mới thời hạn.",
           "targets": [
             "ENEMY"
           ],
-          "name": "Equation Break"
+          "name": "Prey's Smell"
         }
       ]
     },
@@ -99,7 +99,7 @@
       "damageDisplay": "150% sức mạnh kỹ năng · Physical / Magical / True theo stack",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới thời hạn 18 giây. Mỗi stack khiến mục tiêu nhận thêm 0,3% Incoming Damage, tối đa 6% từ chính số stack Corrupted Hunter.",
+          "text": "Corrupted Hunter tăng 1 stack khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới thời hạn 4 giây. Mỗi stack khiến mục tiêu nhận thêm 0,3% Incoming Damage, tối đa 6% từ chính số stack Corrupted Hunter.",
           "targets": [
             "ENEMY"
           ]
@@ -115,7 +115,7 @@
           ]
         },
         {
-          "text": "Tăng 18% kháng sát thương trong 3 giây khi sử dụng.",
+          "text": "Tăng 18% Damage Resistance trong 4 giây khi sử dụng.",
           "targets": [
             "SELF"
           ],
@@ -129,9 +129,8 @@
           "name": "Oath of Drowning"
         },
         {
-          "text": "Giảm 20% kháng sát thương và 30% hồi máu nhận vào trong 3 giây. Không cộng dồn. Mỗi lần sử dụng làm mới thời hạn kể cả khi đánh hụt.",
+          "text": "Giảm 20% All Out và 30% Healing Intake, tăng 20% All In trong 4 giây. Không cộng dồn. Mỗi lần sử dụng làm mới thời hạn kể cả khi đánh hụt.",
           "targets": [
-            "SELF",
             "ALLY"
           ],
           "name": "Shared Burden"
@@ -156,7 +155,7 @@
       "damageDisplay": "280% sức mạnh kỹ năng · Physical / Magical / True theo stack",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới thời hạn 18 giây. Mỗi stack khiến mục tiêu nhận thêm 0,3% Incoming Damage, tối đa 6% từ chính số stack Corrupted Hunter.",
+          "text": "Corrupted Hunter tăng 1 stack khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới thời hạn 4 giây. Mỗi stack khiến mục tiêu nhận thêm 0,3% Incoming Damage, tối đa 6% từ chính số stack Corrupted Hunter.",
           "targets": [
             "ENEMY"
           ]
@@ -172,21 +171,21 @@
           ]
         },
         {
-          "text": "Tăng 20% sát thương gây ra và 15% Haste, đồng thời giảm 10% kháng sát thương trong 6 giây.",
+          "text": "Equation Break tăng 1 stack khi đánh trúng, tối đa 6 stack, thời hạn 4 giây. Mỗi lần áp làm mới thời hạn. Mỗi stack tăng 2% All Out, 2% Haste, giảm 2% All In. Tối đa tăng 12% All Out và 12% Haste, giảm 12% All In.",
           "targets": [
             "SELF"
           ],
-          "name": "Migration Surge"
+          "name": "Equation Break"
         },
         {
-          "text": "Giảm 10% né tránh và 8% kháng sát thương của mục tiêu trong 6 giây khi đánh trúng.",
+          "text": "Erosion tăng 1 stack khi đánh trúng. Mỗi stack giảm 1% Dodge và 3% All In của mục tiêu. Stack tồn tại 4 giây, làm mới mỗi khi áp.",
           "targets": [
             "ENEMY"
           ],
-          "name": "Migration Seal"
+          "name": "Erosion"
         },
         {
-          "text": "Tăng 10% Crit Damage trong 6 giây khi mục tiêu có đủ 4 stack Equation Break. Hiệu ứng này không trực tiếp thay đổi hệ số nuke của skill 5.",
+          "text": "Tăng 10% Crit Damage trong 6 giây khi mục tiêu có đủ 4 stack Prey's Smell.",
           "targets": [
             "SELF"
           ],
@@ -222,30 +221,40 @@
           ]
         },
         {
-          "text": "Hồi 10 Humanity nếu mục tiêu có dưới 20 stack Corrupted Hunter.",
+          "text": "Dưới 20 stack Corrupted Hunter, giảm 50% Hit Chance của mục tiêu trong 1,5 giây.",
+          "targets": [
+            "ENEMY"
+          ]
+        },
+        {
+          "text": "20 stack Corrupted Hunter, giảm 1000% Hit Chance của mục tiêu trong 1,5 giây.",
+          "targets": [
+            "ENEMY"
+          ]
+        },
+        {
+          "text": "Tiêu thụ toàn bộ Predator's Insight và Erosion, gây DoT lên mục tiêu.",
+          "targets": [
+            "ENEMY"
+          ]
+        },
+        {
+          "text": "Tiêu thụ toàn bộ Corrupted Hunter.\nHồi 10 Humanity nếu mục tiêu có dưới 20 stack Corrupted Hunter.",
           "targets": [
             "SELF"
           ]
         },
         {
-          "text": "Hồi đầy Humanity nếu mục tiêu có đủ 20 stack Corrupted Hunter.",
+          "text": "Tiêu thụ toàn bộ Corrupted Hunter.\nHồi đầy Humanity nếu mục tiêu có đủ 20 stack Corrupted Hunter.",
           "targets": [
             "SELF"
           ]
         },
         {
-          "text": "Tiêu thụ toàn bộ Predator's Insight và Corrupted Hunter, sau đó áp lại 1 stack Corrupted Hunter.",
+          "text": "Tiêu thụ toàn bộ Equation Break. Heal 20% max HP, tăng 15% Hit Chance và 10% Crit Chance trong 5 giây.",
           "targets": [
-            "SELF",
-            "ENEMY"
+            "ALLY"
           ]
-        },
-        {
-          "text": "Giảm 50% Hit Chance của mục tiêu trong 1 giây.",
-          "targets": [
-            "ENEMY"
-          ],
-          "name": "Nameless Blind"
         }
       ]
     },
@@ -410,7 +419,7 @@
               3
             ]
           ],
-          "sourceText": "Sau mỗi lần dùng Skill 5, ưu tiên kỹ năng theo thứ tự dưới đây khi hồi chiêu. Giữ 2 Humanity cho Skill 5.",
+          "sourceText": "Sau mỗi lần dùng Skill 5, ưu tiên kỹ năng theo thứ tự dưới đây khi hồi chiêu. Giữ 2 Humanity cho Skill 5. Đừng ngắt nhịp gây trúng quá 4 giây nếu cần giữ stack. Với đồng đội, cân nhắc hoãn Skill 3 lúc cần dồn sát thương hoặc hồi máu.",
           "showInstruction": true,
           "kind": "loop"
         },
@@ -422,7 +431,7 @@
               5
             ]
           ],
-          "sourceText": "Canh đủ 20 Corrupted Hunter và 6 Predator’s Insight. Dùng khi còn 2–4 Humanity. Nếu chỉ còn 2 Humanity và vật phẩm đang hồi, dùng sớm khi Skill 5 sẵn sàng.",
+          "sourceText": "Canh đủ 20 Corrupted Hunter và 6 Predator’s Insight. Dùng khi còn 2 Humanity. Nếu chỉ còn 2 Humanity và vật phẩm đang hồi, dùng sớm khi Skill 5 sẵn sàng.",
           "showInstruction": true,
           "kind": "sequence"
         },
@@ -430,7 +439,7 @@
           "id": "recovery",
           "label": "Hồi Humanity",
           "sequences": [],
-          "sourceText": "Dùng Tidal Elegy khi Humanity dưới 5 và chưa thể dùng Skill 5 ở đủ stack.",
+          "sourceText": "Tidal Elegy dùng được khi Humanity dưới 5. Trong vòng lặp, ưu tiên dùng khi còn dưới 3 và chưa thể nuke đủ stack.",
           "showInstruction": true,
           "kind": "setup",
           "itemId": "wish-of-hunter"

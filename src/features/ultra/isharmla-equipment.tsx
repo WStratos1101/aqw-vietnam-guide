@@ -16,16 +16,16 @@ const material = (itemId: string, name: string, quantity: number): IsharmlaMater
   ({ itemId, name, quantity, source: ISHARMLA_EQUIPMENT_SOURCE });
 const definitions: readonly Definition[] = [
   {
-    routeId: 'ish-v7-greatsword', name: "Unnamed Aegir's Hunter Greatsword", category: 'Weapons',
+    routeId: 'ish-v7-greatsword', name: "Greatsword of Aegir Nameless Hunter", category: 'Weapons',
     level: 95, boost: { value: 51, targetType: 'All Damage' }, stable: true, baseDamage: '30-30',
     // User-selected H01 Candidate A; editorial illustration, not verified AQW game art.
     artwork: { id: 'isharmla-greatsword-h01-a', imagePath: '/images/aqw/isharmla/unnamed-aegirs-hunter-greatsword-h01-a.png',
       width: 2172, height: 724, fileHash: '9d453e12904e9fde1bc05e58dfc78293d196cdf643ae5a4893ac08ea14ae6d5e', source: 'user-provided:H01_Candidate_A.png', originalFilename: 'H01_Candidate_A.png' },
-    materials: [material('seaborn-insignia', 'Seaborn Insignia', 5), material('nameless-sword-bag', 'Nameless Sword Bag', 1)],
+    materials: [material('seaborn-insignia', 'Deep Insignia', 5), material('nameless-sword-bag', 'Nameless Sword Bag', 1)],
   },
   {
     artwork: aegirPortrait,
-    routeId: 'ish-v7-armor', name: "Unnamed Aegir's Hunter", category: 'Armors',
+    routeId: 'ish-v7-armor', name: "Aegir Nameless Hunter", category: 'Armors',
     level: 80, boost: { value: 50, targetType: 'Chaos, Dragon, Elemental, Human, and Undead monsters' }, stable: false,
     materials: [material('endless-dream', 'Endless Dream', 1), material('hopeless-life', 'Hopeless Life', 1),
       material('loneliness-soul', 'Loneliness Soul', 1), material('pure-love', 'Pure Love', 1)],

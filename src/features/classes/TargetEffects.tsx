@@ -44,7 +44,7 @@ export function TargetEffects({ skill }: { skill: ClassSkill }) {
           </div>
           <div>
             {skill.classId !== "aegirs-unnamed-hunter" && effect.name && <strong>{effect.name}</strong>}
-            <p>{effect.text}</p>
+            <p style={skill.classId === "aegirs-unnamed-hunter" ? { whiteSpace: "pre-line" } : undefined}>{effect.text}</p>
           </div>
         </article>
       ))}

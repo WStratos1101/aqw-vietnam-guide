@@ -1,17 +1,20 @@
 {
   "id": "aegirs-unnamed-hunter",
   "slug": "aegirs-unnamed-hunter",
-  "aliases": [],
-  "name": "Aegir's Unnamed Hunter",
+  "aliases": [
+    "Aegir's Unnamed Hunter",
+    "AUH"
+  ],
+  "name": "Aegir Nameless Hunter",
   "shortDescription": "Dưới những ngọn đèn cuối cùng của bờ biển, một hội thợ săn từng canh giữ ranh giới giữa mặt nước và vực sâu. Họ giữ lời thề ấy qua nhiều thế hệ, cho đến cuộc săn mà cả đoàn biến mất giữa những tháp đá của một nền văn minh đã chìm. Chỉ một người trở về. Sổ trực vẫn còn tên kẻ đó, nhưng mỗi khi có ai đọc lên, kẻ đó chỉ nghe tiếng nước dội qua những hành lang rỗng. Từ đó, kẻ đó đi theo dấu Ishar'mla the Firstborn, lần về nơi lời thề đầu tiên được lập.",
-  "longDescription": "Thiết kế cộng đồng lấy cảm hứng từ Arcana Invoker, Hollowborn Vindicator, Chrono ShadowSlayer và Ishar'mla the Firstborn.",
+  "longDescription": "Thợ săn của Migration of Sea đánh đổi Humanity để tiếp nhận sức mạnh biển sâu. Mỗi đòn trúng làm Corrupted Hunter mạnh thêm và khiến bản thân dễ bị thương hơn. Extinction of the Nameless giải phóng sự tha hóa; Homeland Elegy níu giữ ký ức về quê hương đã chìm.",
   "image": "aegir-concept-portrait",
   "role": [
     "DPS",
     "Solo",
     "Utility"
   ],
-  "playstyle": "Hybrid DPS / Debuffer",
+  "playstyle": "Corruption-based Burst DPS / Offensive Debuffer",
   "difficulty": "Endgame",
   "progressionTier": "Endgame",
   "displayCategory": "Endgame",
@@ -29,7 +32,7 @@
   },
   "strengths": [],
   "weaknesses": [
-    "Shared Burden giảm phòng thủ và lượng hồi máu nhận vào của đội. Skill 4 tiêu hao HP."
+    "Shared Burden giảm All Out và lượng hồi máu nhận vào của đồng minh. Skill 4 tiêu hao HP."
   ],
   "skills": [],
   "obtainSteps": [],
@@ -45,5 +48,5 @@
   "accent": "#183664",
   "featured": false,
   "bodyUrl": "/content/classes/aegirs-unnamed-hunter.json",
-  "abbreviation": "AUH"
+  "abbreviation": "ANH"
 }

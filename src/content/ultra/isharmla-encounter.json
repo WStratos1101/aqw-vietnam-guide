@@ -9,10 +9,10 @@
     "location": "ultraIsharmla",
     "joinCommand": "/join ultraIsharmla",
     "accessRequirements": [
-      "Hoàn thành Mirgation of Sea Saga. Level 80 trở lên."
+      "Hoàn thành Migration of Sea Saga. Level 80 trở lên."
     ],
     "questRequirements": [
-      "Quest Weekly 'Ishar'mla, The Firstborn' yêu cầu The peace before ×1, đổi nhận Seaborn Insigina ×5."
+      "Quest Weekly 'Ishar'mla, The Firstborn' yêu cầu The peace before ×1, đổi nhận Deep Insignia ×5."
     ],
     "images": {
       "portrait": "ultra-isharmla-portrait"
@@ -349,9 +349,9 @@
       {
         "id": "seaborn-insigina-weekly",
         "canonicalId": "seaborn-insigina",
-        "itemName": "Seaborn Insigina",
+        "itemName": "Deep Insignia",
         "category": "Material",
-        "note": "Nhận Seaborn Insigina ×5 bằng cách dùng 1 The peace before trong quest Weekly. Boss không rơi Insigina trực tiếp.",
+        "note": "Nhận Deep Insignia ×5 bằng cách dùng 1 The peace before trong quest Weekly. Boss không rơi Deep Insignia trực tiếp.",
         "prerequisites": [
           "Đánh bại Ishar'mla The Firstborn tại /join ultraIsharmla để nhận misc The peace before ×1.",
           "Có thể turn-in quest Weekly sau khi nhận vật phẩm."
@@ -366,14 +366,14 @@
             "items": [
               "The peace before ×1"
             ],
-            "reward": "Seaborn Insigina ×5",
+            "reward": "Deep Insignia ×5",
             "dependencies": [],
             "repeatability": "weekly",
             "source": "aqwvnc-spec"
           }
         ],
         "rewards": [
-          "Seaborn Insigina ×5"
+          "Deep Insignia ×5"
         ],
         "source": "aqwvnc-spec"
       }
@@ -451,7 +451,7 @@
         "url": "https://arknights.wiki.gg/wiki/Abyssal_Hunters"
       }
     ],
-    "rewardSummary": "The peace before (Misc Drop) → Weekly quest → Seaborn Insigina ×5"
+    "rewardSummary": "The peace before (Misc Drop) → Weekly quest → Deep Insignia ×5"
   },
   "combat": {
     "notes": [],
@@ -1088,7 +1088,7 @@
     "storyStatus": "Bối cảnh chuyển thể từ lore Seaborn, Ishar'mla và Abyssal Hunters trong Arknights; luật giao tranh và quest reward theo đặc tả AQWVNC.",
     "resetInfo": {
       "label": "Weekly Boss",
-      "text": "Quest đổi The peace before ×1 nhận 5 Seaborn Insigina mỗi lần hoàn thành theo chu kỳ Weekly. Mốc reset thực tế chưa được khai báo.",
+      "text": "Quest đổi The peace before ×1 nhận 5 Deep Insignia mỗi lần hoàn thành theo chu kỳ Weekly. Mốc reset thực tế chưa được khai báo.",
       "source": "aqwvnc-spec"
     },
     "notes": [
@@ -1096,7 +1096,7 @@
         "id": "misc-drop",
         "icon": "target",
         "label": "The peace before",
-        "text": "Boss rơi misc The peace before ×1. Dùng 1 trong quest Weekly để nhận Seaborn Insigina ×5. Insigina không drop trực tiếp.",
+        "text": "Boss rơi misc The peace before ×1. Dùng 1 trong quest Weekly để nhận Deep Insignia ×5. Deep Insignia không drop trực tiếp.",
         "severity": "normal",
         "source": "aqwvnc-spec"
       },
@@ -1400,7 +1400,7 @@
     ],
     "difficulty": "weekly",
     "map": "ultraIsharmla",
-    "weeklyReward": "Seaborn Insigina ×5 (quest Weekly từ The peace before ×1)",
+    "weeklyReward": "Deep Insignia ×5 (quest Weekly từ The peace before ×1)",
     "weeklyQuest": {
       "id": "isharmla-the-firstborn-weekly",
       "questName": "Ishar'mla, The Firstborn",
@@ -1416,7 +1416,7 @@
       "rewards": [
         {
           "id": "seaborn-insigina",
-          "name": "Seaborn Insigina",
+          "name": "Deep Insignia",
           "quantity": 5,
           "method": "quest-reward"
         }
@@ -1425,7 +1425,7 @@
       "location": "ultraIsharmla",
       "resetTime": null,
       "source": "aqwvnc-spec",
-      "notes": "Chỉ có misc drop từ boss; Seaborn Insigina ×5 nhận khi turn-in quest Weekly, không trực tiếp rơi từ boss."
+      "notes": "Chỉ có misc drop từ boss; Deep Insignia ×5 nhận khi turn-in quest Weekly, không trực tiếp rơi từ boss."
     },
     "lastRevision": "2026-11-25",
     "heartZoneProtocol": {
@@ -1495,7 +1495,7 @@
       "dropChance": null,
       "weeklyReset": "weekly-quest",
       "source": "aqwvnc-spec",
-      "description": "Chứng tích khi đánh bại Ishar'mla The Firstborn. Dùng 1 The peace before để hoàn thành quest Weekly đổi 5 Seaborn Insigina."
+      "description": "Chứng tích khi đánh bại Ishar'mla The Firstborn. Dùng 1 The peace before để hoàn thành quest Weekly đổi 5 Deep Insignia."
     }
   ],
   "rewardExchange": {
@@ -1513,7 +1513,7 @@
     "rewards": [
       {
         "id": "seaborn-insigina",
-        "name": "Seaborn Insigina",
+        "name": "Deep Insignia",
         "quantity": 5,
         "method": "quest-reward"
       }
@@ -1522,6 +1522,6 @@
     "location": "ultraIsharmla",
     "resetTime": null,
     "source": "aqwvnc-spec",
-    "notes": "Chỉ có misc drop từ boss; Seaborn Insigina ×5 nhận khi turn-in quest Weekly, không trực tiếp rơi từ boss."
+    "notes": "Chỉ có misc drop từ boss; Deep Insignia ×5 nhận khi turn-in quest Weekly, không trực tiếp rơi từ boss."
   }
 }

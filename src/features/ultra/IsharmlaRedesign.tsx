@@ -198,7 +198,7 @@ export function IsharmlaRedesign({ boss }: { boss: UltraBoss }) {
           <p className="ultra-description">{heroText}</p>
           <dl className="ultra-hero-meta">
             <div><dt>Map</dt><dd>{boss.location}</dd></div>
-            <div><dt>Mở khóa</dt><dd>Hoàn thành Mirgation of Sea Saga, level 80 trở lên để vào map.</dd></div>
+            <div><dt>Mở khóa</dt><dd>{boss.accessRequirements[0]}</dd></div>
             <div><dt>Quest</dt><dd>{v4.rewardExchange.questName} · Weekly</dd></div>
             <div><dt>Reset</dt><dd>Quest tuần · Thứ Sáu, 12:01 AM EST theo giờ server trong cẩm nang</dd></div>
           </dl>

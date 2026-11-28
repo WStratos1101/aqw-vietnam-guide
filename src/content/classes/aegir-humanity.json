@@ -12,26 +12,27 @@
     "finisherRecovery": { "partial": 10, "fullAtStacks": 20 },
     "description": [
       "Class sử dụng Humanity thay cho Mana (tối đa 25). Skill 1–4 tiêu hao 1 Humanity, Skill 5 tiêu hao 2 Humanity.",
-      "Humanity được hồi phục thông qua Rest, Skill 5 và Tidal Elegy."
+      "Humanity được hồi phục thông qua Rest, Skill 5 và Homeland Elegy."
     ]
   },
   "items": {
-    "heading": "Aegir's Unnamed Hunter",
-    "description": "Item tiêu hao dành riêng cho AUH, cho phép hồi phục Humanity trong tình huống khẩn cấp.",
+    "heading": "Aegir Nameless Hunter",
+    "description": "Item tiêu hao dành riêng cho ANH, cho phép hồi phục Humanity trong tình huống khẩn cấp.",
     "items": [
       {
         "id": "wish-of-hunter",
-        "name": "Tidal Elegy",
+        "name": "Homeland Elegy",
         "type": "Class Consumption Item",
         "classId": "aegirs-unnamed-hunter",
-        "summary": "Chỉ có thể sử dụng khi Humanity dưới 5. Hồi 10 Humanity và áp thêm 2 stack Corrupted Hunter lên mục tiêu. Thời gian hồi: 30 giây.",
+        "summary": "Chỉ có thể sử dụng khi Humanity dưới 5. Hồi 10 Humanity và giảm 5 stack Corrupted Hunter của bản thân. Làm mới thời hạn Corrupted Hunter nếu vẫn còn stack. Thời gian hồi: 30 giây.",
         "group": "consumable",
-        "image": null,
+        "image": "/images/aqw/class-items/tidal-elegy.png",
         "cooldownSeconds": 30,
         "humanityCost": 0,
         "humanityBelow": 5,
         "humanityRecovery": 10,
-        "corruptedHunterStacks": 2
+        "corruptedHunterLoss": 5,
+        "lore": "Lời bi ca về quê hương đã chìm giúp người thợ săn nhớ lại mình và tạm chống lại sự tha hóa."
       }
     ]
   }
