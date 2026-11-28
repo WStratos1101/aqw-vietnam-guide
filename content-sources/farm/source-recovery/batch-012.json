@@ -1,0 +1,381 @@
+{
+  "checkedAt": "2026-11-28",
+  "sources": [
+    {
+      "url": "https://aqwwiki.wikidot.com/fiend-shard-shop",
+      "path": "content-sources/farm/equipment-sets/shop-research/fiend-shard-shop.html",
+      "sha256": "708ddb78941ace478bb0167cf5c284bbf2afbfff12c0ed6a7a2ca96689ce7e49"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/drakath-s-armor",
+      "path": "content-sources/farm/external-guide-evidence/wiki/drakath-s-armor.html",
+      "sha256": "40d167cbff6bee1e851c68effcd65714c5eee36db8be48797e7702e8ee2ab8ba"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/lae-s-quests",
+      "path": "content-sources/farm/external-guide-evidence/wiki/lae-s-quests.html",
+      "sha256": "76dbe6b61098c1a06fe068903e458ab78c6a93521069aae393efb13155d99580"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/oversoul-spirit-s-quests",
+      "path": "content-sources/farm/equipment-sets/seed-research/oversoul-spirit-s-quests.html",
+      "sha256": "8f8326b8bd2d09a5a1817e9926a7aa72591109ae8b365696c83f4cad893d822b"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/confrontation-s-quests",
+      "path": "content-sources/farm/external-guide-evidence/wiki/confrontation-s-quests.html",
+      "sha256": "a395abdc3205e8fb8a9ab49d8e117179cf50d7668e99231e6c0b6786d84b7df0"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/fiend-shard-s-quests",
+      "path": "content-sources/farm/equipment-sets/wiki/fiend-shard-s-quests.html",
+      "sha256": "90a6367a90a65c6bea2ca9200e03d1ac82415209c7b21f6fb915ef137f31e0b5"
+    }
+  ],
+  "records": [
+    {
+      "id": "hollowborn-oblivion-blade",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/hollowborn-oblivion-blade",
+        "path": "content-sources/farm/review/wiki/hollowborn-oblivion-blade.html",
+        "sha256": "1df2c66e58c4a889807e83638ef9e6c5524231d528b6ea705f24635b9c771d7d"
+      },
+      "routeId": "guide-verified-quest-rewards",
+      "damage": {
+        "percent": 30,
+        "targets": [
+          "All"
+        ]
+      },
+      "quests": [
+        "lae-s-quests:summoning-and-stuff",
+        "lae-s-quests:trading-and-stuff-dual",
+        "lae-s-quests:trading-and-stuff-single"
+      ],
+      "rewardKind": "fixedRewards"
+    },
+    {
+      "id": "hollowborn-vindicator",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/hollowborn-vindicator",
+        "path": "content-sources/farm/equipment-sets/wiki/hollowborn-vindicator.html",
+        "sha256": "26070ab3fac1067a80fb7aa481bce4924f8306c592feb00ee1e62b8e124342fe"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "gramiel-s-merge"
+    },
+    {
+      "id": "infernal-abyss-blade",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/infernal-abyss-blade",
+        "path": "content-sources/farm/equipment-sets/wiki/infernal-abyss-blade.html",
+        "sha256": "d149b3a4edeea47190be116b71768ab2b88c5bcede2ec9c6f4a38e07c586388f"
+      },
+      "routeId": "wiki-location",
+      "damage": {
+        "percent": 75,
+        "targets": [
+          "Human"
+        ]
+      },
+      "shop": "fiend-shard-shop",
+      "gate": "fiend-shard-s-quests:the-fiend-shard-s-finale"
+    },
+    {
+      "id": "infernal-archfiend",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/infernal-archfiend",
+        "path": "content-sources/farm/equipment-sets/wiki/infernal-archfiend.html",
+        "sha256": "9c631482eebf31f01033ec8cab0e072d64cf54474d528e0860e31c2ed478b8d3"
+      },
+      "routeId": "wiki-location",
+      "damage": {
+        "percent": 40,
+        "targets": [
+          "Dragon",
+          "Human",
+          "Undead",
+          "Chaos",
+          "Elemental"
+        ]
+      },
+      "shop": "fiend-shard-shop",
+      "gate": "fiend-shard-s-quests:the-fiend-shard-s-finale"
+    },
+    {
+      "id": "infernal-blade-of-judgement",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/infernal-blade-of-judgement",
+        "path": "content-sources/farm/equipment-sets/wiki/infernal-blade-of-judgement.html",
+        "sha256": "45bec1851ecd1df577511565685ae7f0378c86a65fa21cefcad703a5691eabda"
+      },
+      "routeId": "wiki-location",
+      "damage": {
+        "percent": 75,
+        "targets": [
+          "Human"
+        ]
+      },
+      "shop": "fiend-shard-shop",
+      "gate": "fiend-shard-s-quests:the-fiend-shard-s-finale"
+    },
+    {
+      "id": "infernal-claws-runes",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/infernal-claws-runes",
+        "path": "content-sources/farm/review/wiki/infernal-claws-runes.html",
+        "sha256": "42d2e8093b30ac12ca5b520112e8e41081ca7447e037bb8e54157bfae93d3484"
+      },
+      "routeId": "ultra-route-infernal-claws-runes",
+      "mergeShop": "fireavatar-merge",
+      "bonuses": [
+        {
+          "kind": "gold",
+          "percent": 25
+        },
+        {
+          "kind": "experience",
+          "percent": 25
+        },
+        {
+          "kind": "reputation",
+          "percent": 25
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "id": "infernal-flame-horns",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/infernal-flame-horns",
+        "path": "content-sources/farm/review/wiki/infernal-flame-horns.html",
+        "sha256": "07be7c15e268cccff08a5047a3598dbe0e207a3d1b24f56a52f3bfe4103bc573"
+      },
+      "routeId": "ultra-route-infernal-flame-horns",
+      "mergeShop": "fireavatar-merge",
+      "bonuses": [
+        {
+          "kind": "gold",
+          "percent": 25
+        },
+        {
+          "kind": "experience",
+          "percent": 25
+        },
+        {
+          "kind": "reputation",
+          "percent": 25
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "id": "legendary-elemental-warrior",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/legendary-elemental-warrior",
+        "path": "content-sources/farm/review/wiki/legendary-elemental-warrior.html",
+        "sha256": "f09482c848a726544cd42c2879bcf1adbd3d4c704e9db995040f30333a5268b8"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "legendary-elemental-class"
+    },
+    {
+      "id": "legion-bonfire-altar",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/legion-bonfire-altar",
+        "path": "content-sources/farm/equipment-sets/wiki/legion-bonfire-altar.html",
+        "sha256": "24a3499f07d4be906afcfb27fe3504656e8f4d046e79466c0fa56aafd42464aa"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "vulcar-s-merge",
+      "damage": {
+        "percent": 25,
+        "targets": [
+          "All"
+        ]
+      },
+      "bonuses": [
+        {
+          "kind": "gold",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "id": "legion-forge-spawn",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/legion-forge-spawn",
+        "path": "content-sources/farm/review/wiki/legion-forge-spawn.html",
+        "sha256": "83555f1d9d91c5f13d356cbfcb97ba7376e5ba703ab27fc9036ac40923d6a330"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "vulcar-s-merge",
+      "damage": {
+        "percent": 25,
+        "targets": [
+          "All"
+        ]
+      }
+    },
+    {
+      "id": "legion-soul-devourer",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/legion-soul-devourer",
+        "path": "content-sources/farm/review/wiki/legion-soul-devourer.html",
+        "sha256": "24f126a68b2affd12bd8b1f8d14d99f2a156a72a44c017eb0f5dffe4f3670e95"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "vulcar-s-merge",
+      "addDirectGuide": true
+    },
+    {
+      "id": "necrotic-blade-of-doom",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/necrotic-blade-of-doom",
+        "path": "content-sources/farm/review/wiki/necrotic-blade-of-doom.html",
+        "sha256": "50712b9694b5d95454c3d850b70aa19396658299c4e4f5a3ae7a3333e8081732"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "necrotic-sword-of-doom-shop",
+      "damage": {
+        "percent": 51,
+        "targets": [
+          "All"
+        ]
+      }
+    },
+    {
+      "id": "necrotic-sword-of-the-abyss",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/necrotic-sword-of-the-abyss",
+        "path": "content-sources/farm/review/wiki/necrotic-sword-of-the-abyss.html",
+        "sha256": "41f97f7605ca6e560a63aabc2ee0f124feeb92ea13313c989e630b7221ab4efc"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "void-highlord-merge-shop",
+      "damage": {
+        "percent": 51,
+        "targets": [
+          "All"
+        ]
+      },
+      "bonuses": [
+        {
+          "kind": "gold",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "id": "original-drakath-armor",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/original-drakath-armor",
+        "path": "content-sources/farm/review/wiki/original-drakath-armor.html",
+        "sha256": "bd04b5d2b102ec0c7f904a7e576b6038943714730aec438336785fe7a537707d"
+      },
+      "routeId": "shop",
+      "damage": {
+        "percent": 40,
+        "targets": [
+          "Chaos"
+        ]
+      },
+      "shop": "drakath-s-armor",
+      "gate": "confrontation-s-quests:build-drakath-s-armor"
+    },
+    {
+      "id": "ouroboros-warlock",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/ouroboros-warlock",
+        "path": "content-sources/farm/equipment-sets/wiki/ouroboros-warlock.html",
+        "sha256": "c033ffab26c99eace2aa5ee7bf2a69145c914970af51ca9f1c3f6a8fc0e67b7a"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "shadowduat-merge-shop",
+      "damage": {
+        "percent": 35,
+        "targets": [
+          "Chaos"
+        ]
+      }
+    },
+    {
+      "id": "scythe-of-scourge",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/scythe-of-scourge",
+        "path": "content-sources/farm/review/wiki/scythe-of-scourge.html",
+        "sha256": "df27183815a513b3bd3180704eaafac07968e992a1e7b8c91d1a5e9565634c64"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "doom-merge-1",
+      "addDirectGuide": true
+    },
+    {
+      "id": "shadow-blade-of-despair",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/shadow-blade-of-despair",
+        "path": "content-sources/farm/review/wiki/shadow-blade-of-despair.html",
+        "sha256": "9cd3cbe0ec6553684189b55cb0bec943939875f160042a05a37f0d229205382d"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "chest-shop",
+      "bonuses": [
+        {
+          "kind": "experience",
+          "percent": 20
+        }
+      ]
+    },
+    {
+      "id": "shadow-dragon-shinobi-class-merge",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/shadow-dragon-shinobi-class-merge",
+        "path": "content-sources/farm/equipment-sets/wiki/shadow-dragon-shinobi-class-merge.html",
+        "sha256": "a55ab67056652f56b293c66502f82cd0368bfb3a2e251ad76b9803b362bb8da2"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "shadow-dragon-shinobi-merge"
+    },
+    {
+      "id": "shadowscythe-general-class-merge",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/shadowscythe-general-class-merge",
+        "path": "content-sources/farm/equipment-sets/wiki/shadowscythe-general-class-merge.html",
+        "sha256": "19cf4dc568f1478d749250ab71907f1bdfc7ea40bece54a9de7001c3abd9c3c3"
+      },
+      "routeId": "wiki-location",
+      "mergeShop": "shadowscythe-general-merge"
+    },
+    {
+      "id": "soul-jacker-of-nulgath",
+      "item": {
+        "url": "https://aqwwiki.wikidot.com/soul-jacker-of-nulgath",
+        "path": "content-sources/farm/equipment-sets/wiki/soul-jacker-of-nulgath.html",
+        "sha256": "5a23dae28e66577c31628a85dfd870a82df744c0b0802f5517764b07af491ddf"
+      },
+      "routeId": "wiki-location",
+      "damage": {
+        "percent": 40,
+        "targets": [
+          "Chaos",
+          "Dragon",
+          "Elemental",
+          "Human",
+          "Undead"
+        ]
+      },
+      "quests": [
+        "oversoul-spirit-s-quests:it-calls-to-you"
+      ],
+      "rewardKind": "choiceRewards",
+      "npc": "Oversoul Spirit",
+      "map": "/join fiendshard"
+    }
+  ]
+}

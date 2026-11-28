@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { applyBatch009FarmRecovery } from '../scripts/lib/farm-batch009-recovery.mjs';
 import { applyBatch010FarmRecovery } from '../scripts/lib/farm-batch010-recovery.mjs';
+import { applyBatch012FarmRecovery } from '../scripts/lib/farm-batch012-recovery.mjs';
 import { mainWorkflowTasks, sumMaterials } from '../src/lib/farm-workflows.mjs';
 import { validateFarmV2 } from '../src/lib/farm-v2.mjs';
 const read = p => JSON.parse(fs.readFileSync(p));
@@ -102,6 +103,7 @@ test('generated catalog preserves outside-target records, old shared quests, and
  const generated = read('src/content/farm/quest-workflows.generated.json');
  // Replay the later approved overlay on the frozen comparison fixture.
  applyBatch010FarmRecovery(old.items, generated, read('content-sources/farm/source-recovery/batch-010.json'));
+ applyBatch012FarmRecovery(old.items, generated, read('content-sources/farm/source-recovery/batch-012.json'));
  assert.deepEqual(validateFarmV2(actual), []); const ids = new Set(recovery.records.map(r => r.id));
  for (const i of old.items.filter(i => !ids.has(i.id))) assert.deepEqual(actual.items.find(x => x.id === i.id), i, i.id);
  for (const i of items) assert.deepEqual(actual.items.find(x => x.id === i.id), i);

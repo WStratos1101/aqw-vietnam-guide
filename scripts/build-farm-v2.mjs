@@ -21,6 +21,7 @@ import { applyBatch006FarmRecovery } from "./lib/farm-batch006-recovery.mjs";
 import { applyBatch007FarmRecovery } from "./lib/farm-batch007-recovery.mjs";
 import { applyBatch009FarmRecovery } from "./lib/farm-batch009-recovery.mjs";
 import { applyBatch010FarmRecovery } from "./lib/farm-batch010-recovery.mjs";
+import { applyBatch012FarmRecovery } from "./lib/farm-batch012-recovery.mjs";
 import { applyBatch008FarmRecovery } from "./lib/farm-batch008-recovery.mjs";
 import { applyFarmRouteCorrections } from "./lib/farm-route-corrections.mjs";
 import { applyFarmPublicWorkflows } from "./lib/farm-public-workflows.mjs";
@@ -731,6 +732,7 @@ applyBatch007FarmRecovery(items, publicWorkflows.registry, read("content-sources
 applyBatch008FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-008.json"));
 applyBatch009FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-009.json"));
 applyBatch010FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-010.json"));
+applyBatch012FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-012.json"));
 write("src/content/farm/quest-workflows.generated.json", publicWorkflows.registry);
 // Canonical Enhancement profiles are researched objects, not physical gear.
 // This overlay is deliberately after the item import/recovery stages so normal
