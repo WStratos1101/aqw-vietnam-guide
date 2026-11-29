@@ -22,6 +22,13 @@ function verifyStats(item, record) {
     throw new Error('Batch 013 title mismatch: ' + item.id);
   const text = html.split('id="page-content"')[1].split('id="page-info-break"')[0]
     .replace(/<[^>]*>/g, '').replace(/\s+/g, ' ');
+  const tags = html.match(/<div class="page-tags">([\s\S]*?)<\/div>/)?.[1] || '';
+  const free = tags.includes('>freeplayer</a>');
+  const legend = tags.includes('>legend</a>');
+  if (free !== legend) {
+    item.membership = free ? 'non-member' : 'member';
+    item.fieldEvidence = { ...item.fieldEvidence, membership: url };
+  }
   const boosts = [];
   if (record.damage) {
     const { percent, targets } = record.damage;
@@ -95,6 +102,52 @@ function resolveQuest(registry, pages, record, id) {
   return task;
 }
 
+function applyMergeAccess(item, route, shop, access, pages) {
+  if (!pages.get(shop)?.shopInventory.some(entry => entry.url === item.wikiUrl))
+    throw new Error('Missing Batch 013 shop inventory proof: ' + item.id);
+  for (const [slug, excerpt] of access.proof) {
+    if (!pages.get(wiki + slug)?.text.includes(excerpt))
+      throw new Error('Changed Batch 013 merge access proof: ' + slug);
+  }
+  const sources = [...new Set([shop, ...access.proof.map(([slug]) => wiki + slug), ...(access.references || [])])];
+  route.sources = [...new Map([...route.sources, ...sources.map(cite)].map(row => [row.url, row])).values()];
+  route.location = access.location || route.location;
+  route.mapCommand = access.map || route.mapCommand;
+  route.npc = access.npc;
+
+  if (access.gold) {
+    const gold = { kind: 'item', itemId: 'gold', name: 'Gold', quantity: access.gold, source: shop };
+    route.directMaterials = [...route.directMaterials.filter(row => row.itemId !== gold.itemId), gold];
+    route.materialTree = treeFor(route.directMaterials);
+    if (route.materialPlan?.status === 'VERIFIED_PLAN') {
+      route.materialPlan.materials = [
+        ...route.materialPlan.materials.filter(row => row.itemId !== gold.itemId), gold,
+      ];
+    }
+    item.fieldEvidence = { ...item.fieldEvidence, materials: shop };
+  }
+  if (access.seasonal) {
+    item.availability = 'seasonal';
+    item.fieldEvidence = { ...item.fieldEvidence, availability: shop };
+  }
+  route.completionTasks = route.completionTasks?.map(task => ({
+    ...task, location: route.location, map: route.mapCommand, npc: route.npc, source: shop,
+    shopAccess: access.instruction,
+    preconditions: [...new Set([...(task.preconditions || []), ...(access.preconditions || [])])],
+    ...(access.gold ? { rows: structuredClone(route.directMaterials) } : {}),
+  }));
+  const step = { id: 'shop-access', title: route.location, text: access.instruction, sources };
+  const ultraGuide = route.guidePaths?.find(path => path.id === 'ultra-verified');
+  if (ultraGuide) {
+    ultraGuide.steps = [step, ...ultraGuide.steps.filter(existing => existing.id !== step.id)];
+  } else {
+    route.guidePaths = [{
+      id: 'batch-013-merge', label: 'Cách nhận qua Merge', coverage: 'acquisition_only',
+      verificationStatus: 'verified', steps: [step], ...(access.seasonal ? { availability: 'seasonal' } : {}),
+    }];
+  }
+}
+
 export function applyBatch013FarmRecovery(items, registry, recovery) {
   if (recovery.records.length !== 20 || new Set(recovery.records.map(record => record.id)).size !== 20)
     throw new Error('Batch 013 requires twenty unique identities');
@@ -110,16 +163,19 @@ export function applyBatch013FarmRecovery(items, registry, recovery) {
     verifyStats(item, record);
     if (record.mergeShop) {
       const page = pages.get(record.item.url), source = wiki + record.mergeShop;
+      const access = recovery.mergeAccess?.[record.mergeShop];
+      const itemRecipe = route.directMaterials?.filter(row => !(access?.gold && row.itemId === 'gold'));
       if (route.method !== 'Merge' || !route.directMaterials?.length ||
           !page.itemLinks.some(link => link.url === source) ||
           !page.mergeRecipes.some(({ tree }) => tree?.kind === 'allOf' &&
-            recipe(tree.requirements) === recipe(route.directMaterials)))
+            recipe(tree.requirements) === recipe(itemRecipe)))
         throw new Error('Batch 013 merge proof mismatch: ' + record.id);
       route.sources = [...new Map([...route.sources, cite(source)].map(row => [row.url, row])).values()];
       if (!route.questWorkflowIds?.length) route.ingredientApplicability = {
         questIngredients: 'not_applicable', source: record.item.url, reason: 'Direct recipe belongs to a merge shop.',
       };
-      if (record.addDirectGuide) route.guidePaths = [{
+      if (access) applyMergeAccess(item, route, source, access, pages);
+      else if (record.addDirectGuide) route.guidePaths = [{
         id: 'batch-013-merge', label: 'Cách nhận qua Merge', coverage: 'acquisition_only', verificationStatus: 'verified',
         steps: [{ id: 'merge', title: route.location, text: `Đổi ${item.name} bằng công thức của shop tại ${route.mapCommand}.`,
           sources: [record.item.url, source] }],

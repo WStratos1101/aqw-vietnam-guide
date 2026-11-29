@@ -30,6 +30,26 @@
       "url": "https://aqwwiki.wikidot.com/fiend-shard-s-quests",
       "path": "content-sources/farm/equipment-sets/wiki/fiend-shard-s-quests.html",
       "sha256": "90a6367a90a65c6bea2ca9200e03d1ac82415209c7b21f6fb915ef137f31e0b5"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/ultra-gramiel-hub",
+      "path": "content-sources/farm/external-guide-evidence/wiki/ultra-gramiel-hub.html",
+      "sha256": "a2578ee9726f6dd834cfbf7ae016b29e7f5415ea550a6dced57766a0a340cb5e"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/mysterious-figure-s-quests",
+      "path": "content-sources/farm/external-guide-evidence/wiki/mysterious-figure-s-quests.html",
+      "sha256": "fb709ff3f8d9bae788a4c270f7cd77207716ff9c6e4322cc926f71b67de7b884"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/fire-avatar",
+      "path": "content-sources/farm/external-guide-evidence/wiki/fire-avatar.html",
+      "sha256": "72edbf3631a806705cbe7d807d86eb85e2a8f09083754a733dd43ecf0f0b9aca"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/ultra-avatar-tyndarius-location",
+      "path": "content-sources/farm/review/wiki/ultra-avatar-tyndarius-location.html",
+      "sha256": "510386c39d0f49fed4fdfb09b0d98605a7c7d80f643149793282e6dc010b98f3"
     }
   ],
   "records": [
@@ -52,7 +72,8 @@
         "lae-s-quests:trading-and-stuff-dual",
         "lae-s-quests:trading-and-stuff-single"
       ],
-      "rewardKind": "fixedRewards"
+      "rewardKind": "fixedRewards",
+      "reverseExchange": true
     },
     {
       "id": "hollowborn-vindicator",
@@ -154,7 +175,8 @@
         "itemPath": "/infernal-claws-runes",
         "retrievedSnapshotSha256": "098f0017fe167df1e21259cf672f1077d7e9be507d141a2be6f6d94f178597cf",
         "checkedAt": "2026-11-28"
-      }
+      },
+      "availabilitySource": "https://www.aq.com/gamedesignnotes/date/2021/08"
     },
     {
       "id": "infernal-flame-horns",
@@ -182,7 +204,8 @@
           "kind": "classPoints",
           "percent": 25
         }
-      ]
+      ],
+      "availabilitySource": "https://www.aq.com/gamedesignnotes/date/2021/08"
     },
     {
       "id": "legendary-elemental-warrior",
@@ -192,7 +215,27 @@
         "sha256": "f09482c848a726544cd42c2879bcf1adbd3d4c704e9db995040f30333a5268b8"
       },
       "routeId": "wiki-location",
-      "mergeShop": "legendary-elemental-class"
+      "mergeShop": "legendary-elemental-class",
+      "mergeGuide": {
+        "location": "Legendary Elemental Class - Curiosities",
+        "map": "/join curio",
+        "npc": "Catalogue of Oddities",
+        "preconditions": ["Cần Membership để mua tám Legendary Orb."],
+        "steps": [
+          {
+            "id": "buy-orbs",
+            "title": "Mua tám Legendary Orb",
+            "text": "Mở Legendary Elemental Warrior Capes tại Catalogue of Oddities. Cần Rank 10 Necro Crypt (Darkness), Dwarfhold (Earth), ThunderForge (Energy), Dreadfire (Fire), Glacera (Ice), Aegis (Light), Arcangrove (Water) và Elemental Master (Wind). Wind giá 6.000.000 Gold, mỗi Orb còn lại 4.000.000 Gold. Tổng 34.000.000 Gold nếu chưa sở hữu Orb nào.",
+            "sources": ["https://aqwwiki.wikidot.com/legendary-elemental-capes"]
+          },
+          {
+            "id": "merge",
+            "title": "Đổi class tại Legendary Elemental Class",
+            "text": "Tại Catalogue of Oddities ở /join curio, chọn Legendary Elemental Warrior Class và nộp một Orb mỗi loại. Wiki cũng liệt kê shop này tại Class Hall C và 8-Bit Battleon Town.",
+            "sources": ["https://aqwwiki.wikidot.com/legendary-elemental-class"]
+          }
+        ]
+      }
     },
     {
       "id": "legion-bonfire-altar",
@@ -349,7 +392,34 @@
         "sha256": "a55ab67056652f56b293c66502f82cd0368bfb3a2e251ad76b9803b362bb8da2"
       },
       "routeId": "wiki-location",
-      "mergeShop": "shadow-dragon-shinobi-merge"
+      "mergeShop": "shadow-dragon-shinobi-merge",
+      "seasonalShop": "https://aqwwiki.wikidot.com/shadow-dragon-shinobi-merge",
+      "mergeGuide": {
+        "location": "Shadow Dragon Shinobi Merge - Black Friday War",
+        "map": "/join blackfridaywar",
+        "npc": "Twilly",
+        "preconditions": ["Shop mở trong sự kiện Black Friday."],
+        "steps": [
+          {
+            "id": "orochi",
+            "title": "Lựa chọn 1 · Lấy token tại Shadow Fortress",
+            "text": "Sau Defeat Jaaku, gặp Ai No Miko tại /join shadowfortress để làm The 8 Heads of Orochi. Mỗi lượt nộp 10 Perfect Orochi Scales từ Head of Orochi hoặc Orochi và nhận 30 Dragon Shinobi Token. Cần 10 lượt nếu chỉ farm theo nhánh này từ 0.",
+            "sources": ["https://aqwwiki.wikidot.com/ai-no-miko-s-quests", "https://aqwwiki.wikidot.com/perfect-orochi-scales"]
+          },
+          {
+            "id": "twilly",
+            "title": "Lựa chọn 2 · Lấy token trong sự kiện Black Friday",
+            "text": "Làm Dragon Shinobi Tokens của Twilly tại /join blackfridaywar. Mỗi lượt cần EbilCorp Bots Battled ×20 từ BOGOdrone, BOGOdrone Prime hoặc Deal Bot 2.0 và EbilCorp Shoppers Saved ×20 từ Hypnotized Shopper hoặc Executive Assistant Vordred. Nhận 10 Dragon Shinobi Token mỗi lượt. Cần 30 lượt nếu chỉ farm theo nhánh này từ 0.",
+            "sources": ["https://aqwwiki.wikidot.com/twilly-s-quests"]
+          },
+          {
+            "id": "merge",
+            "title": "Đổi 300 token tại Twilly",
+            "text": "Token từ hai nguồn cộng chung vào mốc 300. Gặp Twilly tại /join blackfridaywar khi shop Black Friday mở để đổi bản Merge.",
+            "sources": ["https://aqwwiki.wikidot.com/shadow-dragon-shinobi-merge", "https://aqwwiki.wikidot.com/dragon-shinobi-token"]
+          }
+        ]
+      }
     },
     {
       "id": "shadowscythe-general-class-merge",
@@ -359,7 +429,36 @@
         "sha256": "19cf4dc568f1478d749250ab71907f1bdfc7ea40bece54a9de7001c3abd9c3c3"
       },
       "routeId": "wiki-location",
-      "mergeShop": "shadowscythe-general-merge"
+      "mergeShop": "shadowscythe-general-merge",
+      "availabilitySource": "https://www.aq.com/gamedesignnotes/date/2018/10",
+      "mergeGuide": {
+        "location": "ShadowScythe General Merge - Shadowfall",
+        "map": "/join shadowfall",
+        "npc": "Gravelyn",
+        "minimumLevel": 50,
+        "levelSource": "https://www.aq.com/gamedesignnotes/AQW-ClassBalance-PatchNotes-9515",
+        "preconditions": ["Cần cấp 50 để mở mục ShadowScythe General của Gravelyn sau phần mở đầu."],
+        "steps": [
+          {
+            "id": "daily",
+            "title": "Làm nhiệm vụ hằng ngày của Gravelyn",
+            "text": "Sau phần mở đầu và ở cấp 50, nhận ShadowScythe Class Daily tại /join shadowfall (2 Shadow Shield). Người có Membership có thể làm thêm ShadowScythe Quest Legend (4 Shield). Mỗi quest dùng một Broken Blade, rơi từ Citadel Crusader, Lightguard Caster, Lightguard Paladin hoặc Sigrid Sunshield tại /join lightguardwar.",
+            "sources": ["https://aqwwiki.wikidot.com/gravelyn-s-quests", "https://www.aq.com/gamedesignnotes/AQW-ClassBalance-PatchNotes-9515"]
+          },
+          {
+            "id": "drop",
+            "title": "Farm Shadow Shield từ Sigrid Sunshield",
+            "text": "Sigrid Sunshield ở /join lightguardwar còn rơi Shadow Shield với tỷ lệ 3%. Có thể cộng Shield từ drop vào số đã nhận qua quest.",
+            "sources": ["https://aqwwiki.wikidot.com/shadow-shield", "https://aqwwiki.wikidot.com/sigrid-sunshield-monster"]
+          },
+          {
+            "id": "merge",
+            "title": "Đổi 100 Shadow Shield",
+            "text": "Đến Gravelyn tại /join shadowfall và đổi 100 Shadow Shield ở ShadowScythe General Merge.",
+            "sources": ["https://aqwwiki.wikidot.com/shadowscythe-general-merge"]
+          }
+        ]
+      }
     },
     {
       "id": "soul-jacker-of-nulgath",

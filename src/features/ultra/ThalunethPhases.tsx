@@ -24,19 +24,9 @@ export function ThalunethPhases() {
           </article>
         ))}
       </div>
-      <h3>Lịch hành động trong một chu kỳ</h3>
-      <p>Pha 1 kéo dài 30 giây mỗi chu kỳ; Pha 2 và 3 rút ngắn còn 27 và 24 giây. Khi chuyển pha, ưu tiên Drowned Choir.</p>
-      <ol className="thaluneth-timeline">
-        {design.eventCycle.map((event) => (
-          <li key={event.mechanicId}>
-            <strong>{event.relativeTimeSeconds}s · {event.callout}</strong>
-            <span>{event.counter}</span>
-          </li>
-        ))}
-      </ol>
       <h3>Drowned Choir — phân công theo Zone</h3>
-      <p><strong>Vị trí triệu hồi:</strong> Ngoài Zone · <strong>Thời hạn:</strong> {design.choirZoneProtocol.choirTimeoutSeconds} giây · <strong>Drowned Choir HP:</strong> {design.choirZoneProtocol.choirHp.toLocaleString("vi-VN")}.</p>
-      <p>Duy trì đúng 1 Zone tank sạch Ones/The Call trong Zone và Taunt boss trong suốt thời gian Drowned Choir tồn tại; cả 3 người ngoài Zone đánh Drowned Choir. Người trong Zone không gây damage lên Drowned Choir. Ones không chuyển damage lên Drowned Choir từ người đứng ngoài Zone.</p>
+      <p><strong>Drowned Choir HP:</strong> {design.choirZoneProtocol.choirHp.toLocaleString("vi-VN")} · <strong>Extinction of the Nameless:</strong> giây {design.choirZoneProtocol.choirTimeoutSeconds} nếu Choir còn sống.</p>
+      <p>{design.exceptions[0]} {design.choirZoneProtocol.success}</p>
       <div className="thaluneth-phase-grid">
         {design.choirZoneProtocol.positions.map((assignment) => (
           <article key={assignment.role} className="thaluneth-phase-card">

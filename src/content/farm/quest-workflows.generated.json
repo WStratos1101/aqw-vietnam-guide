@@ -5223,12 +5223,12 @@
     "dage-the-evil-s-champion-quests:legion-exercise-number-4": {
       "id": "dage-the-evil-s-champion-quests:legion-exercise-number-4",
       "quest": "Legion Exercise Number 4",
-      "npc": null,
+      "npc": "Dage the Evil (NPC)",
       "location": "8-Bit Battleon Town · Dage's House · Dark Birthday · Legion Castle · Underworld",
       "acceptanceMaps": [
         "/join underworld"
       ],
-      "map": null,
+      "map": "/join underworld",
       "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-champion-quests",
       "sourceHash": "180307adf11a111faecac76ba6e13b2803f28c7ea7f1b1d2e663fb432ca4776e",
       "sectionIdentity": "nav-0/panel-3",
@@ -5249,25 +5249,28 @@
           "name": "Soul Scythe",
           "quantity": 1,
           "wikiUrl": "https://aqwwiki.wikidot.com/soul-scythe",
-          "monster": null,
-          "map": null,
-          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-champion-quests"
+          "monster": "Soulseeker",
+          "map": "/join marsh2",
+          "source": "https://aqwwiki.wikidot.com/soulseeker",
+          "itemId": "soul-scythe"
         },
         {
           "name": "Frostbit Skull",
           "quantity": 15,
           "monster": "Skeletal Ice Mage (Level 2)",
           "monsterWikiUrl": "https://aqwwiki.wikidot.com/skeletal-ice-mage",
-          "map": null,
-          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-champion-quests"
+          "map": "/join doomhaven",
+          "source": "https://aqwwiki.wikidot.com/skeletal-ice-mage",
+          "itemId": "frostbit-skull"
         },
         {
           "name": "Potent Viper's Blood",
           "quantity": 1,
           "monster": "Lesser Shadow Serpent",
           "monsterWikiUrl": "https://aqwwiki.wikidot.com/lesser-shadow-serpent",
-          "map": null,
-          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-champion-quests"
+          "map": "/join marsh2",
+          "source": "https://aqwwiki.wikidot.com/lesser-shadow-serpent",
+          "itemId": "potent-viper-s-blood"
         }
       ],
       "reward": "Legion Token ×25",
@@ -5317,7 +5320,8 @@
           "sourceFile": "content-sources/farm/refinement/wiki/underworld.html",
           "sourceHash": "f3ec79d1d1a40f19d062d1d786c2615681b8017d2278e07aacecb969040043c8"
         }
-      ]
+      ],
+      "verificationStatus": "verified"
     },
     "dage-the-evil-s-champion-quests:daily-exercise-1-ultra-aeacus": {
       "id": "dage-the-evil-s-champion-quests:daily-exercise-1-ultra-aeacus",
@@ -15373,8 +15377,9 @@
           "source": "https://aqwwiki.wikidot.com/nulgath-s-quests"
         }
       ],
-      "reward": "DragonBlade of Nulgath ×1; Ebony DragonBlade of Nulgath ×1",
-      "fixedRewards": [
+      "reward": "Chọn một: DragonBlade of Nulgath / Ebony DragonBlade of Nulgath",
+      "fixedRewards": [],
+      "rewardChoices": [
         {
           "name": "DragonBlade of Nulgath",
           "quantity": 1,
@@ -15386,7 +15391,6 @@
           "wikiUrl": "https://aqwwiki.wikidot.com/ebony-dragonblade-of-nulgath"
         }
       ],
-      "rewardChoices": [],
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
@@ -28787,7 +28791,7 @@
     "sword-of-nulgath-s-quests:demanding-items-of-nulgath": {
       "id": "sword-of-nulgath-s-quests:demanding-items-of-nulgath",
       "quest": "Demanding Items Of Nulgath",
-      "npc": null,
+      "npc": "Sword of Nulgath",
       "location": "N/A",
       "acceptanceMaps": [],
       "map": null,
@@ -28862,8 +28866,9 @@
           "source": "https://aqwwiki.wikidot.com/sword-of-nulgath-s-quests"
         }
       ],
-      "reward": "Dragonblade of Nulgath ×1; Ebony DragonBlade of Nulgath ×1",
-      "fixedRewards": [
+      "reward": "Chọn một: Dragonblade of Nulgath / Ebony DragonBlade of Nulgath",
+      "fixedRewards": [],
+      "rewardChoices": [
         {
           "name": "Dragonblade of Nulgath",
           "quantity": 1,
@@ -28875,7 +28880,6 @@
           "wikiUrl": "https://aqwwiki.wikidot.com/ebony-dragonblade-of-nulgath"
         }
       ],
-      "rewardChoices": [],
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
@@ -62880,6 +62884,180 @@
         }
       ]
     },
+    "queen-lynaria-s-quests:learn-from-the-past": {
+      "id": "queen-lynaria-s-quests:learn-from-the-past",
+      "quest": "Learn from the Past",
+      "npc": "Queen Lynaria",
+      "location": "Darkplane",
+      "map": "/join darkplane",
+      "source": "https://aqwwiki.wikidot.com/queen-lynaria-s-quests",
+      "preconditions": [
+        "Hoàn thành Destroy the Beast."
+      ],
+      "requirements": [],
+      "rows": [
+        {
+          "name": "Crystallized Memory",
+          "itemId": "crystallized-memory",
+          "quantity": 10,
+          "source": "https://aqwwiki.wikidot.com/queen-lynaria-s-quests",
+          "map": "/join darkplane",
+          "monster": "Guardian Knight, Light Spirit, Shadow Beast (1), Shadow Beast (2), Victorious"
+        }
+      ],
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [
+        {
+          "name": "Fiend of Light",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/fiend-of-light"
+        },
+        {
+          "name": "Fiend of Light Helm",
+          "quantity": 1
+        },
+        {
+          "name": "Fiend of Light Hair",
+          "quantity": 1
+        },
+        {
+          "name": "Fiend of Light Winged Hair",
+          "quantity": 1
+        },
+        {
+          "name": "Fiend of Light Blinded Hair",
+          "quantity": 1
+        },
+        {
+          "name": "Fiend of Light Locks",
+          "quantity": 1
+        },
+        {
+          "name": "Fiend of Light Helm + Locks",
+          "quantity": 1
+        },
+        {
+          "name": "Fiend of Light Backblades",
+          "quantity": 1
+        },
+        {
+          "name": "Fiend of Light Wings",
+          "quantity": 1
+        },
+        {
+          "name": "Fiend of Light Wings + Tail",
+          "quantity": 1
+        },
+        {
+          "name": "Fiend of Light Tail",
+          "quantity": 1
+        },
+        {
+          "name": "Fiend of Light Blade",
+          "quantity": 1
+        },
+        {
+          "name": "Doomed Fiend of Light Blade",
+          "quantity": 1
+        },
+        {
+          "name": "Fiend of Light Blades",
+          "quantity": 1
+        }
+      ],
+      "reward": "Fiend of Light là phần thưởng ngẫu nhiên.",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/queen-lynaria-s-quests"
+        },
+        {
+          "url": "https://aqwwiki.wikidot.com/darkplane"
+        }
+      ]
+    },
+    "abel-s-quests:cold-hearted-frost-spiritreaver-rewards": {
+      "id": "abel-s-quests:cold-hearted-frost-spiritreaver-rewards",
+      "quest": "Cold Hearted",
+      "source": "https://aqwwiki.wikidot.com/abel-s-quests",
+      "npc": "Abel (NPC)",
+      "map": "/join icedungeon",
+      "requirements": [],
+      "preconditions": [
+        "Must be Level 60.",
+        "Must have the following items in your inventory: Frost Sigil Fallen Scythe of Vengeance"
+      ],
+      "ownedItems": [
+        {
+          "name": "Frost Sigil",
+          "wikiUrl": "https://aqwwiki.wikidot.com/frost-sigil"
+        },
+        {
+          "name": "Fallen Scythe of Vengeance",
+          "wikiUrl": "https://aqwwiki.wikidot.com/fallen-scythe-of-vengeance"
+        }
+      ],
+      "rows": [
+        {
+          "name": "Ice Needle",
+          "quantity": 30,
+          "wikiUrl": "https://aqwwiki.wikidot.com/ice-needle",
+          "itemId": "ice-needle",
+          "source": "https://aqwwiki.wikidot.com/abel-s-quests"
+        },
+        {
+          "name": "Northern Crown",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/northern-crown",
+          "itemId": "northern-crown",
+          "source": "https://aqwwiki.wikidot.com/abel-s-quests"
+        },
+        {
+          "name": "Ice Diamond",
+          "quantity": 3,
+          "wikiUrl": "https://aqwwiki.wikidot.com/ice-diamond",
+          "itemId": "ice-diamond",
+          "source": "https://aqwwiki.wikidot.com/abel-s-quests"
+        }
+      ],
+      "fixedRewards": [
+        {
+          "name": "Ice-Ninth",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/ice-ninth"
+        }
+      ],
+      "reward": "Ice-Ninth ×1 và chọn một trong ba phần thưởng Frost SpiritReaver.",
+      "quantityScope": "perTurn",
+      "verificationStatus": "verified",
+      "sourceHash": "62d6081de31c3f2fd05c4abb718e2a2d99ae2fa3d78706f920e1240d3a7068de",
+      "sectionIdentity": "nav-7/panel-0",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/abel-s-quests",
+          "sourceFile": "content-sources/class-acquisition/abel-s-quests.html",
+          "sourceHash": "62d6081de31c3f2fd05c4abb718e2a2d99ae2fa3d78706f920e1240d3a7068de"
+        }
+      ],
+      "rewardChoices": [
+        {
+          "name": "Frost SpiritReaver's Locks",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/frost-spiritreaver-s-locks"
+        },
+        {
+          "name": "Frost SpiritReaver's Hair",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/frost-spiritreaver-s-hair"
+        },
+        {
+          "name": "Frost SpiritReaver's Cloak",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/frost-spiritreaver-s-cloak"
+        }
+      ],
+      "location": "Ice Dungeon"
+    },
     "raask-s-quests:the-flame-dragon": {
       "id": "raask-s-quests:the-flame-dragon",
       "quest": "The Flame Dragon",
@@ -62995,6 +63173,51 @@
           "url": "https://aqwwiki.wikidot.com/flame-dragon-general"
         }
       ]
+    },
+    "zoshi-s-quests:find-the-eternity-blade": {
+      "id": "zoshi-s-quests:find-the-eternity-blade",
+      "quest": "Find the Eternity Blade",
+      "npc": "Zoshi",
+      "location": "Tower of Doom (1)",
+      "map": "/join towerofdoom",
+      "source": "https://aqwwiki.wikidot.com/zoshi-s-quests",
+      "sourceHash": "74060a3827b6aa89edb08b09f6dce23e905a461ba6a9683531d6453bc9e7d98f",
+      "sectionIdentity": "Find the Eternity Blade",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/zoshi-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/batch-018-eternity-quest.json",
+          "sourceHash": "74060a3827b6aa89edb08b09f6dce23e905a461ba6a9683531d6453bc9e7d98f",
+          "kind": "wiki-reader-facts"
+        }
+      ],
+      "preconditions": [
+        "Level 30 trở lên."
+      ],
+      "requirements": [
+        "Level 30 trở lên."
+      ],
+      "rows": [
+        {
+          "itemId": "quest-item:eternity-blade",
+          "name": "Eternity Blade (vật phẩm nộp quest)",
+          "quantity": 1,
+          "monster": "Creel, Dread Arradia, Dread Avatar, Dread Fang, Dread Kathool, Dread Klunk, Dread Moganth, Dread Terror, Dread Warrior, Slugbutter",
+          "source": "https://aqwwiki.wikidot.com/zoshi-s-quests"
+        }
+      ],
+      "reward": "Eternity Blade ×1",
+      "fixedRewards": [
+        {
+          "name": "Eternity Blade",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/eternity-blade"
+        }
+      ],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "repeatability": null,
+      "dependencies": []
     }
   },
   "materials": {

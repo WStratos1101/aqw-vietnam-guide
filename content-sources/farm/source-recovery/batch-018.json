@@ -1,0 +1,647 @@
+{
+  "checkedAt": "2026-11-29",
+  "items": {
+    "dual-exalted-apotheosis": {
+      "url": "https://aqwwiki.wikidot.com/dual-exalted-apotheosis",
+      "path": "content-sources/farm/review/wiki/dual-exalted-apotheosis.html",
+      "sha256": "305ef0648d57e4bde7f80296748f37b3101690827433e44a710dfd50ab7431d5",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51,
+          "needle": "51% more to all monsters"
+        }
+      ],
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/exaltia-merge",
+          "https://aqwwiki.wikidot.com/inn-at-the-edge-of-time",
+          "https://aqwwiki.wikidot.com/sir-cole-s-quests"
+        ],
+        "location": "Exaltia Merge · Inn at the Edge of Time",
+        "npc": "Sir Cole",
+        "mapCommand": "/join timeinn",
+        "guide": "Gặp Sir Cole tại /join timeinn hoặc các map Ultra Engineer, Ultra Ezrajal và Ultra Warden. Dùng bảng đổi trực tiếp khi đã có vũ khí tiền nhiệm, hoặc xem tổng chuỗi Exaltia để farm từ đầu.",
+        "prerequisites": []
+      }
+    },
+    "dual-fatal-keraunos": {
+      "url": "https://aqwwiki.wikidot.com/dual-fatal-keraunos",
+      "path": "content-sources/farm/equipment-sets/wiki/dual-fatal-keraunos.html",
+      "sha256": "117b1b9b549359c5156b728f9f97ad140df4a65dd7632ab402cfb7eda6cbdce2",
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/soulforge",
+          "https://aqwwiki.wikidot.com/dage-the-evil-s-quests"
+        ],
+        "location": "SoulForge · Underworld / Dark Birthday",
+        "npc": "Soul Forge",
+        "mapCommand": "/join underworld",
+        "guide": "Mang SoulForge Hammer trong túi rồi bấm Soul Forge ở /join underworld. Dark Birthday cũng có shop khi sự kiện mở. Lấy Obsidian Rock và Solidified Soul theo quest ở Underworld hoặc đổi bằng Legion Token tại SoulForge.",
+        "prerequisites": [
+          "Có SoulForge Hammer trong túi."
+        ]
+      }
+    },
+    "dual-hollowborn-caladbolgs": {
+      "url": "https://aqwwiki.wikidot.com/dual-hollowborn-caladbolgs",
+      "path": "content-sources/farm/equipment-sets/wiki/dual-hollowborn-caladbolgs.html",
+      "sha256": "cb734280cd14c8d6d9af1748515542a37d6dd0704072e6ab03aec3f8b592276b",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 45,
+          "needle": "45% more damage to all monsters"
+        }
+      ],
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/altar-of-the-hollowborn-caladbolg-s-quests"
+        ],
+        "location": "Altar Of the Hollowborn Caladbolg",
+        "npc": "Altar Of the Hollowborn Caladbolg",
+        "mapCommand": null,
+        "guide": "Giữ Caladbolg và Altar Of the Hollowborn Caladbolg. Đặt Altar trong nhà, bấm vào để mở Pay Homage to Caladbolg (Again). Mỗi lượt nộp 5 Legion Token và 1 Hollow Soul, rồi nhận thưởng ngẫu nhiên.",
+        "prerequisites": []
+      },
+      "questId": "altar-of-the-hollowborn-caladbolg-s-quests:pay-homage-to-caladbolg-again"
+    },
+    "dual-hollowborn-shadows-of-fate": {
+      "url": "https://aqwwiki.wikidot.com/dual-hollowborn-shadows-of-fate",
+      "path": "content-sources/farm/review/wiki/dual-hollowborn-shadows-of-fate.html",
+      "sha256": "a65b610fa96e7e616bfeb378a2ad1718f9001046b746a087278964d9bafc0e39",
+      "boosts": [
+        {
+          "kind": "gold",
+          "percent": 25,
+          "needle": "25% bonus to Gold"
+        },
+        {
+          "kind": "damageToTagged",
+          "percent": 75,
+          "needle": "75% more damage to Undead Monsters",
+          "targets": [
+            "Undead"
+          ]
+        }
+      ],
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/lae-s-quests"
+        ],
+        "location": "Hollowdeep",
+        "npc": "Lae",
+        "mapCommand": "/join hollowdeep",
+        "guide": "Ở Level 100, giữ Lae's Hardcore Contract và Hollowborn Shadow of Fate. Nộp Shadow Seal ×1 và Human Soul ×50 cho Lae rồi chọn Dual Hollowborn Shadows of Fate.",
+        "prerequisites": []
+      },
+      "questId": "lae-s-quests:the-post-summoning"
+    },
+    "dual-legion-soul-devourers": {
+      "url": "https://aqwwiki.wikidot.com/dual-legion-soul-devourers",
+      "path": "content-sources/farm/review/wiki/dual-legion-soul-devourers.html",
+      "sha256": "22bfc7cf48bfc77db7d07d6333c7d9a6150ddfc5896de9c813188e0874880c86",
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/vulcar-s-merge"
+        ],
+        "location": "Vulcar's Merge · Underworld",
+        "npc": "Vulcar",
+        "mapCommand": "/join underworld",
+        "guide": "Đổi Legion Soul Devourer và 10 Soul Essence tại Vulcar. Nếu chưa có kiếm đơn, dùng 2 Soul Sand và 200.000 Gold tại cùng shop.",
+        "prerequisites": []
+      }
+    },
+    "dual-skullbreaker-s-reaver": {
+      "url": "https://aqwwiki.wikidot.com/dual-skullbreaker-s-reaver",
+      "path": "content-sources/farm/equipment-sets/wiki/dual-skullbreaker-s-reaver.html",
+      "sha256": "ede8fa9e9c4b01bf0c68bd6c2bb8fbe73348debe69b7c5ab422b20e720a0260d",
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/skullbreaker-knight-shop",
+          "https://aqwwiki.wikidot.com/especially-unbroken-skull",
+          "https://aqwwiki.wikidot.com/stonewood"
+        ],
+        "location": "Skullbreaker Knight · Stonewood",
+        "npc": "VORDRED",
+        "mapCommand": "/join stonewood",
+        "guide": "Đổi 20 Especially Unbroken Skull và Skullbreaker's Reaver. Nếu chưa có Reaver, đổi thêm 20 sọ ở cùng shop.",
+        "prerequisites": []
+      }
+    },
+    "ebony-dragonblade-of-nulgath": {
+      "url": "https://aqwwiki.wikidot.com/ebony-dragonblade-of-nulgath",
+      "path": "content-sources/farm/review/wiki/ebony-dragonblade-of-nulgath.html",
+      "sha256": "dec3c027f07438059da3285c7898ae8101202c154b5a8b8acbdc8c8ed39ef526",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 75,
+          "needle": "75% more damage to Dragon Monsters",
+          "targets": [
+            "Dragon"
+          ]
+        }
+      ],
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/nulgath-s-quests",
+          "https://aqwwiki.wikidot.com/sword-of-nulgath-s-quests"
+        ],
+        "location": "Tercessuinotlim · Enchanted Nulgath Nation House",
+        "npc": "Nulgath (NPC) / Sword of Nulgath",
+        "mapCommand": null,
+        "guide": "Nộp một lần Demanding Items of Nulgath ở Nulgath hoặc Sword of Nulgath và chọn Ebony trong thời gian sự kiện Wiki ghi từ 1/11 đến 31/12.",
+        "prerequisites": []
+      }
+    },
+    "empowered-chaos-avenger-s-greatsword": {
+      "url": "https://aqwwiki.wikidot.com/empowered-chaos-avenger-s-greatsword",
+      "path": "content-sources/farm/equipment-sets/wiki/empowered-chaos-avenger-s-greatsword.html",
+      "sha256": "e9fd9ce3b297809279fdb9ece505593c4170bf0c1b377d488a695510bb0aa39a",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 75,
+          "needle": "75% more damage to Chaos monsters",
+          "targets": [
+            "Chaos"
+          ]
+        }
+      ],
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/champion-drakath-merge",
+          "https://aqwwiki.wikidot.com/champion-drakath-location",
+          "https://aqwwiki.wikidot.com/chaos-avenger-s-greatsword"
+        ],
+        "location": "Champion Drakath Merge",
+        "npc": "Hero (NPC)",
+        "mapCommand": "/join championdrakath",
+        "guide": "Đổi Chaos Avenger's Greatsword và 5 Champion Drakath Insignia tại Hero. Shop yêu cầu Rank 10 Chaos Militia. Kiếm thường có giá 0 AC ở shop Chaos Avenger Class sau khi mở shop.",
+        "prerequisites": [
+          "Rank 10 Chaos Militia.",
+          "Vào map từ Level 80 và sau khi hoàn thành The Final Showdown!."
+        ]
+      }
+    },
+    "empowered-undead-champion": {
+      "url": "https://aqwwiki.wikidot.com/empowered-undead-champion",
+      "path": "content-sources/farm/review/wiki/empowered-undead-champion.html",
+      "sha256": "a98eeddff385263bbeab1c06e87cad30d695d19486ee18bb8072f427a4ebe860",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 50,
+          "needle": "50% more damage to Undead monsters",
+          "targets": [
+            "Undead"
+          ]
+        }
+      ],
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/calamitus-quests",
+          "https://aqwwiki.wikidot.com/ultra-dage"
+        ],
+        "location": "Ultra Dage",
+        "npc": "Calamitus",
+        "mapCommand": "/join ultradage",
+        "guide": "Đạt Level 80 và hoàn thành Power of the Undead Legion. Nộp công thức Empowered Undead Champion cho Calamitus.",
+        "prerequisites": []
+      },
+      "questId": "calamitus-quests:empowered-undead-champion"
+    },
+    "eternal-chaos-tassels": {
+      "url": "https://aqwwiki.wikidot.com/eternal-chaos-tassels",
+      "path": "content-sources/farm/equipment-sets/wiki/eternal-chaos-tassels.html",
+      "sha256": "e589f701aa45e4c905ab6ec28e435df30b3b8587cc1ddbf7c5ef339f1df7235a",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 30,
+          "needle": "30% more damage to Chaos",
+          "targets": [
+            "Chaos"
+          ]
+        }
+      ],
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/hero-s-quests",
+          "https://aqwwiki.wikidot.com/eternal-chaos"
+        ],
+        "location": "Eternal Chaos",
+        "npc": "Hero (NPC)",
+        "mapCommand": "/join eternalchaos",
+        "guide": "Giữ Drakath's Sword (Free Player) và Drakath Armor (Permanent) trong túi. Nộp Eternal Drakath Set cho Hero. Cả hai món thuộc cùng một lần nhận thưởng.",
+        "prerequisites": []
+      },
+      "questId": "hero-s-quests:eternal-drakath-set"
+    },
+    "eternity-blade": {
+      "url": "https://aqwwiki.wikidot.com/eternity-blade",
+      "path": "content-sources/farm/review/wiki/eternity-blade.html",
+      "sha256": "698f5b1546086bd40fff4ef2faf5f2ca3d13fe54c2f9cc96a14ed9fc03615b2f",
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-drop-off",
+          "https://aqwwiki.wikidot.com/nostalgia-quest"
+        ],
+        "location": "Yulgar's Dual Wield Drop Off · Nostalgia Quest",
+        "npc": "Yulgar",
+        "mapCommand": "/join nostalgiaquest",
+        "guide": "Đổi Dual Eternity Blade lấy kiếm đơn ở Yulgar. Để lấy kiếm từ đầu, chọn tuyến Find the Eternity Blade của Zoshi.",
+        "prerequisites": [
+          "Có Golden 8th Birthday Candle để vào Nostalgia Quest."
+        ]
+      }
+    },
+    "everlasting-blade-of-chaos": {
+      "url": "https://aqwwiki.wikidot.com/everlasting-blade-of-chaos",
+      "path": "content-sources/farm/equipment-sets/wiki/everlasting-blade-of-chaos.html",
+      "sha256": "f8e8a545bc4452ff920e1c52d14764c34f027d5d91bc243c380d264e99480a18",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 60,
+          "needle": "60% more damage to Chaos",
+          "targets": [
+            "Chaos"
+          ]
+        }
+      ],
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/hero-s-quests",
+          "https://aqwwiki.wikidot.com/eternal-chaos"
+        ],
+        "location": "Eternal Chaos",
+        "npc": "Hero (NPC)",
+        "mapCommand": "/join eternalchaos",
+        "guide": "Giữ Drakath's Sword (Free Player) và Drakath Armor (Permanent) trong túi. Nộp Eternal Drakath Set cho Hero. Cả hai món thuộc cùng một lần nhận thưởng.",
+        "prerequisites": []
+      },
+      "questId": "hero-s-quests:eternal-drakath-set"
+    },
+    "evolved-blood-of-nulgath": {
+      "url": "https://aqwwiki.wikidot.com/evolved-blood-of-nulgath",
+      "path": "content-sources/farm/review/wiki/evolved-blood-of-nulgath.html",
+      "sha256": "8b8f5bca81bc675c533a7d208c447f939b09acbd30c213899ca937aa972203f0",
+      "alternatives": "evolved-blood-orb-s-quests",
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/evolved-blood-orb-s-quests"
+        ],
+        "location": "Evolved Blood Orb",
+        "npc": "Evolved Blood Orb",
+        "mapCommand": null,
+        "guide": "Mở quest từ pet của chính mình. Chọn một quest phù hợp với vật phẩm đang sở hữu. Mỗi nhánh dùng bảng nguyên liệu riêng. Giữ pet và Platinum Coin of Nulgath: 2500 trong túi.",
+        "prerequisites": []
+      }
+    },
+    "evolved-blood-orb": {
+      "url": "https://aqwwiki.wikidot.com/evolved-blood-orb",
+      "path": "content-sources/farm/review/wiki/evolved-blood-orb.html",
+      "sha256": "5f5eeff7f6dfca4e375ad26de9a002a93a976c8b9dccabf87479cc8ca28f995c",
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/dirtlicker-s-shop",
+          "https://aqwwiki.wikidot.com/arch-portal"
+        ],
+        "location": "Dirtlicker's Shop · Arch Portal",
+        "npc": "Dirtlicker",
+        "mapCommand": "/join archportal",
+        "guide": "Đổi pet với Dirtlicker tại /join archportal. Chỉ chủ pet mở được quest của nó.",
+        "prerequisites": []
+      }
+    },
+    "evolved-hex-of-nulgath": {
+      "url": "https://aqwwiki.wikidot.com/evolved-hex-of-nulgath",
+      "path": "content-sources/farm/equipment-sets/wiki/evolved-hex-of-nulgath.html",
+      "sha256": "41ddaa8b5d32ede0484dc1349548cef7b1eb75c75bc3cb64896bddf2f25de9d7",
+      "alternatives": "evolved-hex-orb-s-quests",
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/evolved-hex-orb-s-quests"
+        ],
+        "location": "Evolved Hex Orb",
+        "npc": "Evolved Hex Orb",
+        "mapCommand": null,
+        "guide": "Mở quest từ pet của chính mình. Chọn một quest phù hợp với vật phẩm đang sở hữu. Mỗi nhánh dùng bảng nguyên liệu riêng. Giữ pet và Platinum Coin of Nulgath: 2500 trong túi.",
+        "prerequisites": []
+      }
+    },
+    "evolved-primal-orb": {
+      "url": "https://aqwwiki.wikidot.com/evolved-primal-orb",
+      "path": "content-sources/farm/review/wiki/evolved-primal-orb.html",
+      "sha256": "241861d576b9d188b110f50126a725028662a967cfd0d6fd7b8be8ba4b5562c8",
+      "boosts": [
+        {
+          "kind": "classPoints",
+          "percent": 25,
+          "needle": "25% bonus to Class Points, EXP, Gold and Reputation"
+        },
+        {
+          "kind": "experience",
+          "percent": 25,
+          "needle": "25% bonus to Class Points, EXP, Gold and Reputation"
+        },
+        {
+          "kind": "gold",
+          "percent": 25,
+          "needle": "25% bonus to Class Points, EXP, Gold and Reputation"
+        },
+        {
+          "kind": "reputation",
+          "percent": 25,
+          "needle": "25% bonus to Class Points, EXP, Gold and Reputation"
+        }
+      ],
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/6-year-upgrade-badge"
+        ],
+        "location": "6 Year Upgrade Badge · Book of Lore",
+        "npc": null,
+        "mapCommand": null,
+        "guide": "Mở shop 6 Year Upgrade Badge trong Book of Lore và nhận pet với giá 0 AC. Chỉ chủ pet mở được quest của nó.",
+        "prerequisites": [
+          "Có huy hiệu 6 Year Upgrade."
+        ]
+      }
+    },
+    "evolved-shadow-of-nulgath": {
+      "url": "https://aqwwiki.wikidot.com/evolved-shadow-of-nulgath",
+      "path": "content-sources/farm/review/wiki/evolved-shadow-of-nulgath.html",
+      "sha256": "6b8e815fea594872272992baf04b8248bd67924230d7169070b3047ec2579d60",
+      "alternatives": "evolved-shadow-orb-s-quests",
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/evolved-shadow-orb-s-quests"
+        ],
+        "location": "Evolved Shadow Orb",
+        "npc": "Evolved Shadow Orb",
+        "mapCommand": null,
+        "guide": "Mở quest từ pet của chính mình. Chọn một quest phù hợp với vật phẩm đang sở hữu. Mỗi nhánh dùng bảng nguyên liệu riêng. Giữ pet và Platinum Coin of Nulgath: 2500 trong túi.",
+        "prerequisites": []
+      }
+    },
+    "evolved-shadow-orb": {
+      "url": "https://aqwwiki.wikidot.com/evolved-shadow-orb",
+      "path": "content-sources/farm/review/wiki/evolved-shadow-orb.html",
+      "sha256": "dad9ac300adc71114e15719f37b7334020eacadfa496a8a81b382ccfcc79b303",
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/dirtlicker-s-shop",
+          "https://aqwwiki.wikidot.com/arch-portal"
+        ],
+        "location": "Dirtlicker's Shop · Arch Portal",
+        "npc": "Dirtlicker",
+        "mapCommand": "/join archportal",
+        "guide": "Đổi pet với Dirtlicker tại /join archportal. Chỉ chủ pet mở được quest của nó.",
+        "prerequisites": [
+          "Cần Membership để lấy và sử dụng pet."
+        ]
+      }
+    },
+    "exalted-apotheosis": {
+      "url": "https://aqwwiki.wikidot.com/exalted-apotheosis",
+      "path": "content-sources/farm/review/wiki/exalted-apotheosis.html",
+      "sha256": "f420ad13934708c269f6c88a96b30a2fc4f4bde328dfddec5a77a903e48cf644",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51,
+          "needle": "51% more to all monsters"
+        }
+      ],
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/exaltia-merge",
+          "https://aqwwiki.wikidot.com/inn-at-the-edge-of-time",
+          "https://aqwwiki.wikidot.com/sir-cole-s-quests"
+        ],
+        "location": "Exaltia Merge · Inn at the Edge of Time",
+        "npc": "Sir Cole",
+        "mapCommand": "/join timeinn",
+        "guide": "Gặp Sir Cole tại /join timeinn hoặc các map Ultra Engineer, Ultra Ezrajal và Ultra Warden. Dùng bảng đổi trực tiếp khi đã có vũ khí tiền nhiệm, hoặc xem tổng chuỗi Exaltia để farm từ đầu.",
+        "prerequisites": []
+      }
+    },
+    "fatal-keraunos": {
+      "url": "https://aqwwiki.wikidot.com/fatal-keraunos",
+      "path": "content-sources/farm/equipment-sets/wiki/fatal-keraunos.html",
+      "sha256": "172816757da46455a63592bbc99efba040cd2ca20fe32498ba35cc1ff3d617fc",
+      "route": {
+        "sources": [
+          "https://aqwwiki.wikidot.com/soulforge",
+          "https://aqwwiki.wikidot.com/dage-the-evil-s-quests"
+        ],
+        "location": "SoulForge · Underworld / Dark Birthday",
+        "npc": "Soul Forge",
+        "mapCommand": "/join underworld",
+        "guide": "Mang SoulForge Hammer trong túi rồi bấm Soul Forge ở /join underworld. Dark Birthday cũng có shop khi sự kiện mở. Lấy Obsidian Rock và Solidified Soul theo quest ở Underworld hoặc đổi bằng Legion Token tại SoulForge.",
+        "prerequisites": [
+          "Có SoulForge Hammer trong túi."
+        ]
+      }
+    }
+  },
+  "questSources": {
+    "evolved-blood-orb-s-quests": {
+      "url": "https://aqwwiki.wikidot.com/evolved-blood-orb-s-quests",
+      "path": "content-sources/farm/equipment-sets/wiki/evolved-blood-orb-s-quests.html",
+      "sha256": "44e94abd9310ff3432ce69da6fbf6b73dd1c7f38417fd5ddb59beaf4bb75d82f"
+    },
+    "evolved-hex-orb-s-quests": {
+      "url": "https://aqwwiki.wikidot.com/evolved-hex-orb-s-quests",
+      "path": "content-sources/farm/equipment-sets/wiki/evolved-hex-orb-s-quests.html",
+      "sha256": "3183abfbce6116adb1c62ee0c4cdae27483c09fbd4265149266cf1903a9f5cea"
+    },
+    "evolved-shadow-orb-s-quests": {
+      "url": "https://aqwwiki.wikidot.com/evolved-shadow-orb-s-quests",
+      "path": "content-sources/farm/equipment-sets/wiki/evolved-shadow-orb-s-quests.html",
+      "sha256": "f62e0c3f36ef637415fcfe34825d901371b3f1662f3172fc994411c99440be2f"
+    },
+    "sir-cole-s-quests": {
+      "url": "https://aqwwiki.wikidot.com/sir-cole-s-quests",
+      "path": "content-sources/farm/review/wiki/sir-cole-s-quests.html",
+      "sha256": "44aa588b1488eafc6daaacdc69b679f58e303009f460b291bd9ea600d90f8343"
+    },
+    "vulcar-s-merge": {
+      "url": "https://aqwwiki.wikidot.com/vulcar-s-merge",
+      "path": "content-sources/farm/equipment-sets/wiki/vulcar-s-merge.html",
+      "sha256": "8a601184077677c654e34db88c28769a1cec1315bfdfade5bed99e9c8792a4b4"
+    },
+    "lae-s-quests": {
+      "url": "https://aqwwiki.wikidot.com/lae-s-quests",
+      "path": "content-sources/farm/equipment-sets/wiki/lae-s-quests.html",
+      "sha256": "5b56a5e4ae2293bc427a8bb435750d1e5bf2b4752ccc5445b571d27e650ee69d"
+    },
+    "calamitus-quests": {
+      "url": "https://aqwwiki.wikidot.com/calamitus-quests",
+      "path": "content-sources/farm/review/wiki/calamitus-quests.html",
+      "sha256": "5cc66bb99d53978e29495ce7e3eafcee637461a21d3b502a2cbc0f300361f27c"
+    },
+    "hero-s-quests": {
+      "url": "https://aqwwiki.wikidot.com/hero-s-quests",
+      "path": "content-sources/farm/equipment-sets/wiki/hero-s-quests.html",
+      "sha256": "abbb35cf40282a089d0e1185f82fc58fe56c21f1ab8d2d8709ef92342c142e45"
+    },
+    "altar-of-the-hollowborn-caladbolg-s-quests": {
+      "url": "https://aqwwiki.wikidot.com/altar-of-the-hollowborn-caladbolg-s-quests",
+      "path": "content-sources/farm/equipment-sets/wiki/altar-of-the-hollowborn-caladbolg-s-quests.html",
+      "sha256": "2b3742fc3adf5e11f911bb275330c4cde23fec1577bd6611293150aa41b318c4"
+    },
+    "nulgath-s-quests": {
+      "url": "https://aqwwiki.wikidot.com/nulgath-s-quests",
+      "path": "content-sources/farm/review/wiki/nulgath-s-quests.html",
+      "sha256": "4ad58f289ba172b19e07459b79a94906f52c4ec9bd7ae26b40dad5991def2e72"
+    },
+    "sword-of-nulgath-s-quests": {
+      "url": "https://aqwwiki.wikidot.com/sword-of-nulgath-s-quests",
+      "path": "content-sources/farm/external-guide-evidence/wiki/sword-of-nulgath-s-quests.html",
+      "sha256": "cabbaef78037954ee18c5bd2f55d4a22ac337076030dbbb3aa6cdc8c95d998e7"
+    }
+  },
+  "exaltiaRecipes": {
+    "Exalted Penultima": [
+      [
+        "Exalted Unity",
+        1
+      ],
+      [
+        "Ezrajal Insignia",
+        4
+      ],
+      [
+        "Warden Insignia",
+        4
+      ],
+      [
+        "Engineer Insignia",
+        4
+      ]
+    ],
+    "Exalted Unity": [
+      [
+        "Thaumaturgus Ultima",
+        1
+      ],
+      [
+        "Apostate Ultima",
+        1
+      ],
+      [
+        "Ezrajal Insignia",
+        4
+      ],
+      [
+        "Warden Insignia",
+        4
+      ],
+      [
+        "Engineer Insignia",
+        4
+      ]
+    ],
+    "Thaumaturgus Ultima": [
+      [
+        "Thaumaturgus Omega",
+        1
+      ],
+      [
+        "Ezrajal Insignia",
+        4
+      ],
+      [
+        "Warden Insignia",
+        6
+      ]
+    ],
+    "Thaumaturgus Omega": [
+      [
+        "Thaumaturgus Alpha",
+        1
+      ],
+      [
+        "Ezrajal Insignia",
+        2
+      ],
+      [
+        "Exalted Node",
+        150
+      ]
+    ],
+    "Thaumaturgus Alpha": [
+      [
+        "Exalted Node",
+        150
+      ],
+      [
+        "Exalted Relic Piece",
+        5
+      ],
+      [
+        "Exalted Artillery Shard",
+        5
+      ],
+      [
+        "Exalted Forgemetal",
+        5
+      ]
+    ],
+    "Apostate Ultima": [
+      [
+        "Apostate Omega",
+        1
+      ],
+      [
+        "Ezrajal Insignia",
+        4
+      ],
+      [
+        "Warden Insignia",
+        6
+      ]
+    ],
+    "Apostate Omega": [
+      [
+        "Apostate Alpha",
+        1
+      ],
+      [
+        "Ezrajal Insignia",
+        2
+      ],
+      [
+        "Exalted Node",
+        150
+      ]
+    ],
+    "Apostate Alpha": [
+      [
+        "Exalted Node",
+        150
+      ],
+      [
+        "Exalted Relic Piece",
+        5
+      ],
+      [
+        "Exalted Artillery Shard",
+        5
+      ],
+      [
+        "Exalted Forgemetal",
+        5
+      ]
+    ]
+  },
+  "eternityQuest": {
+    "url": "https://aqwwiki.wikidot.com/zoshi-s-quests",
+    "path": "content-sources/farm/source-recovery/batch-018-eternity-quest.json",
+    "sha256": "74060a3827b6aa89edb08b09f6dce23e905a461ba6a9683531d6453bc9e7d98f"
+  }
+}

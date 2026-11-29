@@ -1,0 +1,632 @@
+{
+  "checkedAt": "2026-11-29",
+  "items": {
+    "cyber-crystal-phoenix-blade": {
+      "url": "https://aqwwiki.wikidot.com/cyber-crystal-phoenix-blade",
+      "path": "content-sources/farm/review/wiki/cyber-crystal-phoenix-blade.html",
+      "sha256": "d023dd5fa26f353796346db55fee757206aad70cad444b36b6077afa7383f57b",
+      "route": {
+        "method": "Merge",
+        "location": "Nulgath Diamond Shop - Dreadrock Citadel",
+        "npc": "Enn'tröpy",
+        "mapCommand": "/join dreadrock",
+        "sources": [
+          "https://aqwwiki.wikidot.com/nulgath-diamond-shop",
+          "https://aqwwiki.wikidot.com/dreadrock-citadel",
+          "https://aqwwiki.wikidot.com/crystal-phoenix-blade-of-nulgath",
+          "https://aqwwiki.wikidot.com/diamond-of-nulgath"
+        ],
+        "guide": "Một điểm đổi là Nulgath Diamond Shop của En'ntröpy tại /join dreadrock. Đổi Crystal Phoenix Blade of Nulgath ×1 và Diamond of Nulgath ×100.",
+        "gaps": [
+          "crystal-phoenix-blade-of-nulgath"
+        ]
+      }
+    },
+    "cyber-void-light-of-destiny": {
+      "url": "https://aqwwiki.wikidot.com/cyber-void-light-of-destiny",
+      "path": "content-sources/farm/review/wiki/cyber-void-light-of-destiny.html",
+      "sha256": "07ab70352ce9a3bd8a20a8fc897756e14a1187aa95b3b6c2e135df6b2a3da609",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 75,
+          "targets": [
+            "Undead"
+          ]
+        }
+      ],
+      "route": {
+        "method": "Quest",
+        "location": "Tercessuinotlim",
+        "npc": "Oblivion",
+        "mapCommand": "/join tercessuinotlim",
+        "sources": [
+          "https://aqwwiki.wikidot.com/oblivion-s-quests",
+          "https://aqwwiki.wikidot.com/undead-space-warrior"
+        ],
+        "guide": "Hoàn thành Contract With the Abyss, mang đủ năm món Void Paladin được yêu cầu trong túi đồ, rồi giao Powerpack ×5 cho Oblivion. Cyber Void Paladin Set trao cả bốn món cùng lượt.",
+        "gates": [
+          "Hoàn thành Contract With the Abyss và mang Void Paladin, Void Paladin Helm, Void Paladin Katana Cape, Void Paladin Katana và Void Light of Destiny."
+        ],
+        "gaps": [
+          "void-light-of-destiny"
+        ]
+      }
+    },
+    "daggers-of-destruction": {
+      "url": "https://aqwwiki.wikidot.com/daggers-of-destruction",
+      "path": "content-sources/farm/review/wiki/daggers-of-destruction.html",
+      "sha256": "d3617c987e705f9a98a23a184b02e11322bb2c4071cfb6a633774055b96d675d",
+      "route": {
+        "method": "Merge",
+        "location": "Doom Merge (1) - Necropolis",
+        "npc": "Vayle",
+        "mapCommand": "/join necropolis",
+        "sources": [
+          "https://aqwwiki.wikidot.com/doom-merge-1",
+          "https://aqwwiki.wikidot.com/necropolis",
+          "https://aqwwiki.wikidot.com/dark-spirit-orb"
+        ],
+        "guide": "Gặp Vayle tại /join necropolis. Merge DoomSquire Weapon Kit ×1, Accursed Arsenic of Doom ×1 và Dark Spirit Orb ×50. Daggers of Destruction yêu cầu Legend.",
+        "gaps": [
+          "doomsquire-weapon-kit",
+          "accursed-arsenic-of-doom",
+          "dark-spirit-orb"
+        ]
+      }
+    },
+    "darkon-s-debris-1": {
+      "url": "https://aqwwiki.wikidot.com/darkon-s-debris-1",
+      "path": "content-sources/farm/equipment-sets/wiki/darkon-s-debris-1.html",
+      "sha256": "a7dfb0b263860cce7cb11f467a8c41acf114395daabe3f114c57feb8b5c60b14",
+      "route": {
+        "method": "Merge",
+        "location": "The World Merge - The World",
+        "npc": "Song Rivale",
+        "mapCommand": "/join theworld",
+        "sources": [
+          "https://aqwwiki.wikidot.com/the-world-merge",
+          "https://aqwwiki.wikidot.com/the-world",
+          "https://aqwwiki.wikidot.com/re-s-quests",
+          "https://aqwwiki.wikidot.com/unfinished-musical-score"
+        ],
+        "guide": "Sau quest The World, gặp Song Rivale ở /join theworld. Đổi Gold Voucher 25k ×3 và Unfinished Musical Score ×22. Encore Darkon rơi Unfinished Musical Score.",
+        "gates": [
+          "Hoàn thành quest The World."
+        ],
+        "voucherQuantity": 3
+      }
+    },
+    "darkon-s-debris-2-reconstructed": {
+      "url": "https://aqwwiki.wikidot.com/darkon-s-debris-2-reconstructed",
+      "path": "content-sources/farm/review/wiki/darkon-s-debris-2-reconstructed.html",
+      "sha256": "18adf9509fabb1be5d62a5f5f6985af86cd7f8140cba26cd812dead6dfaffb37",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 75,
+          "targets": [
+            "Human"
+          ]
+        }
+      ],
+      "route": {
+        "method": "Merge",
+        "location": "Darkon Ultra Merge - Ultra Darkon",
+        "npc": "La (NPC)",
+        "mapCommand": "/join ultradarkon",
+        "sources": [
+          "https://aqwwiki.wikidot.com/darkon-ultra-merge",
+          "https://aqwwiki.wikidot.com/ultra-darkon",
+          "https://aqwwiki.wikidot.com/la-s-quests",
+          "https://aqwwiki.wikidot.com/the-world-merge",
+          "https://aqwwiki.wikidot.com/unfinished-musical-score"
+        ],
+        "guide": "Gặp La tại /join ultradarkon. Cần Darkon Insignia ×20, tức 4 lượt weekly nếu bắt đầu từ 0. Darkon’s Debris 2 (Recovered) cần Gold Voucher 25k ×2 và Unfinished Musical Score ×22 ở The World Merge. Tổng quy đổi tính công thức Recovered một lần.",
+        "gates": [
+          "Hoàn thành quest The World để nhận quest weekly Darkon, the Conductor."
+        ],
+        "voucherQuantity": 2,
+        "gaps": [
+          "bandit-s-correspondence",
+          "suki-s-prestige-misc",
+          "ancient-remnant",
+          "mourning-flower"
+        ]
+      }
+    },
+    "darkon-s-debris-2-recovered": {
+      "url": "https://aqwwiki.wikidot.com/darkon-s-debris-2-recovered",
+      "path": "content-sources/farm/equipment-sets/wiki/darkon-s-debris-2-recovered.html",
+      "sha256": "e88b4c084bec16addf3c27a08c2cf1ac5e38303a192342322f5f5ccd6eeb9e43",
+      "route": {
+        "method": "Merge",
+        "location": "The World Merge - The World",
+        "npc": "Song Rivale",
+        "mapCommand": "/join theworld",
+        "sources": [
+          "https://aqwwiki.wikidot.com/the-world-merge",
+          "https://aqwwiki.wikidot.com/the-world",
+          "https://aqwwiki.wikidot.com/re-s-quests",
+          "https://aqwwiki.wikidot.com/unfinished-musical-score"
+        ],
+        "guide": "Sau quest The World, gặp Song Rivale ở /join theworld. Đổi Gold Voucher 25k ×2 và Unfinished Musical Score ×22. Encore Darkon rơi Unfinished Musical Score.",
+        "gates": [
+          "Hoàn thành quest The World."
+        ],
+        "voucherQuantity": 2
+      }
+    },
+    "dene-s-axe": {
+      "url": "https://aqwwiki.wikidot.com/dene-s-axe",
+      "path": "content-sources/farm/equipment-sets/wiki/dene-s-axe.html",
+      "sha256": "be6451b38d308e5b898113f319cc64595a34d2a0dd6d6d8ac115fee36363c1e5",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 40,
+          "targets": [
+            "Human"
+          ]
+        }
+      ],
+      "route": {
+        "method": "Merge",
+        "location": "Ultra Drago Merge - Ultra Drago",
+        "npc": "Re (NPC)",
+        "mapCommand": "/join ultradrago",
+        "sources": [
+          "https://aqwwiki.wikidot.com/ultra-drago-merge",
+          "https://aqwwiki.wikidot.com/ultra-drago",
+          "https://aqwwiki.wikidot.com/re-s-quests",
+          "https://aqwwiki.wikidot.com/king-drago-insignia"
+        ],
+        "guide": "Gặp Re tại /join ultradrago và đổi 5 King Drago Insignia. Quest weekly Drago, Tyrant of Astravia cho 5 Insignia mỗi lượt.",
+        "gates": [
+          "Hoàn thành Mahapadma để nhận quest weekly Drago, Tyrant of Astravia."
+        ]
+      }
+    },
+    "divine-mantle": {
+      "url": "https://aqwwiki.wikidot.com/divine-mantle",
+      "path": "content-sources/farm/review/wiki/divine-mantle.html",
+      "sha256": "e4632cadb99c1ac8cb2a0dd209fc4898bde894ef42b3fb78a02d7e6db6f7cbb4",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 30,
+          "targets": [
+            "Dragon",
+            "Human",
+            "Undead",
+            "Chaos",
+            "Elemental"
+          ]
+        }
+      ],
+      "route": {
+        "method": "Quest",
+        "location": "ArchMage (Location)",
+        "npc": "Warlic",
+        "mapCommand": "/join archmage",
+        "sources": [
+          "https://aqwwiki.wikidot.com/warlic-s-quests",
+          "https://aqwwiki.wikidot.com/archmage-location",
+          "https://aqwwiki.wikidot.com/forge-weapon-enhancements"
+        ],
+        "guide": "Sau Archmage’s Ascension, gặp Warlic tại /join archmage để làm Lumina Elementi. Một lượt nhận đồng thời tám món. Công thức cần Valiance ×1 và Elysium ×1.",
+        "gates": [
+          "Hoàn thành Archmage’s Ascension."
+        ],
+        "gaps": [
+          "valiance",
+          "elysium"
+        ]
+      }
+    },
+    "divine-veil": {
+      "url": "https://aqwwiki.wikidot.com/divine-veil",
+      "path": "content-sources/farm/review/wiki/divine-veil.html",
+      "sha256": "50c4aa24268af99b172056b0060f206c14a9f71d4155156ebb772b237189a0ef",
+      "boosts": [
+        {
+          "kind": "classPoints",
+          "percent": 50
+        },
+        {
+          "kind": "reputation",
+          "percent": 50
+        },
+        {
+          "kind": "gold",
+          "percent": 30
+        }
+      ],
+      "route": {
+        "method": "Quest",
+        "location": "ArchMage (Location)",
+        "npc": "Warlic",
+        "mapCommand": "/join archmage",
+        "sources": [
+          "https://aqwwiki.wikidot.com/warlic-s-quests",
+          "https://aqwwiki.wikidot.com/archmage-location",
+          "https://aqwwiki.wikidot.com/forge-weapon-enhancements"
+        ],
+        "guide": "Sau Archmage’s Ascension, gặp Warlic tại /join archmage để làm Lumina Elementi. Một lượt nhận đồng thời tám món. Công thức cần Valiance ×1 và Elysium ×1.",
+        "gates": [
+          "Hoàn thành Archmage’s Ascension."
+        ],
+        "gaps": [
+          "valiance",
+          "elysium"
+        ]
+      }
+    },
+    "divine-veil-and-locks": {
+      "url": "https://aqwwiki.wikidot.com/divine-veil-and-locks",
+      "path": "content-sources/farm/review/wiki/divine-veil-and-locks.html",
+      "sha256": "10a1c725226996bdee56149a061540cada2037172690aba6577ed91d1662f773",
+      "boosts": [
+        {
+          "kind": "classPoints",
+          "percent": 50
+        },
+        {
+          "kind": "reputation",
+          "percent": 50
+        },
+        {
+          "kind": "gold",
+          "percent": 30
+        }
+      ],
+      "route": {
+        "method": "Quest",
+        "location": "ArchMage (Location)",
+        "npc": "Warlic",
+        "mapCommand": "/join archmage",
+        "sources": [
+          "https://aqwwiki.wikidot.com/warlic-s-quests",
+          "https://aqwwiki.wikidot.com/archmage-location",
+          "https://aqwwiki.wikidot.com/forge-weapon-enhancements"
+        ],
+        "guide": "Sau Archmage’s Ascension, gặp Warlic tại /join archmage để làm Lumina Elementi. Một lượt nhận đồng thời tám món. Công thức cần Valiance ×1 và Elysium ×1.",
+        "gates": [
+          "Hoàn thành Archmage’s Ascension."
+        ],
+        "gaps": [
+          "valiance",
+          "elysium"
+        ]
+      }
+    },
+    "doom-metal-necro": {
+      "url": "https://aqwwiki.wikidot.com/doom-metal-necro",
+      "path": "content-sources/farm/equipment-sets/wiki/doom-metal-necro.html",
+      "sha256": "dae82b3b93a8fd29432830375bc4d8eef04f78718bd083553042bc4c8d5973c4",
+      "route": {
+        "method": "Quest",
+        "location": "Skull Dome",
+        "npc": "Johnny Trax",
+        "mapCommand": "/join skulldome",
+        "sources": [
+          "https://aqwwiki.wikidot.com/johnny-trax-s-quest",
+          "https://aqwwiki.wikidot.com/skull-dome"
+        ],
+        "guide": "Ở cấp 60, đạt Rank 10 Mythsong và có Neo Metal Necro Rank 10 trong túi. Gặp Johnny Trax ở /join skulldome, nộp bảy nguyên liệu để nhận Doom Metal Necro.",
+        "gates": [
+          "Cấp 60, Rank 10 Mythsong và Neo Metal Necro Rank 10 trong túi đồ."
+        ],
+        "gaps": [
+          "neo-metal-necro",
+          "arch-doomknight",
+          "neverborn-ritual"
+        ]
+      }
+    },
+    "doomblade-of-destruction": {
+      "url": "https://aqwwiki.wikidot.com/doomblade-of-destruction",
+      "path": "content-sources/farm/equipment-sets/wiki/doomblade-of-destruction.html",
+      "sha256": "70491f346c9fc72756e7a57fbac70c55e68a36c1fbc21a53333771a3933c3ed9",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 15
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25
+        },
+        {
+          "kind": "experience",
+          "percent": 25
+        },
+        {
+          "kind": "gold",
+          "percent": 25
+        },
+        {
+          "kind": "reputation",
+          "percent": 25
+        }
+      ],
+      "route": {
+        "method": "Quest",
+        "location": "Tercessuinotlim",
+        "npc": "Oblivion",
+        "mapCommand": "/join tercessuinotlim",
+        "sources": [
+          "https://aqwwiki.wikidot.com/oblivion-s-quests",
+          "https://aqwwiki.wikidot.com/nulgath-s-quests"
+        ],
+        "guide": "Sau Contract With the Abyss và ở cấp 75 trở lên, gặp Oblivion để làm Nulgath Demands Work. Mỗi lần chỉ chọn một trang bị. Muốn lấy cả kiếm và mũ cần nộp công thức hai lượt.",
+        "gates": [
+          "Cấp 75 và đã hoàn thành Contract With the Abyss."
+        ],
+        "gaps": [
+          "golden-hanzo-void",
+          "ball-of-malignant-essence"
+        ]
+      }
+    },
+    "doomlord-s-war-mask": {
+      "url": "https://aqwwiki.wikidot.com/doomlord-s-war-mask",
+      "path": "content-sources/farm/equipment-sets/wiki/doomlord-s-war-mask.html",
+      "sha256": "c121fd7c2a1220b24febcf3533fe1b4aed2547e4148a7a30cab168442047a6a1",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 15
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25
+        },
+        {
+          "kind": "experience",
+          "percent": 25
+        },
+        {
+          "kind": "gold",
+          "percent": 25
+        },
+        {
+          "kind": "reputation",
+          "percent": 25
+        }
+      ],
+      "route": {
+        "method": "Quest",
+        "location": "Tercessuinotlim",
+        "npc": "Oblivion",
+        "mapCommand": "/join tercessuinotlim",
+        "sources": [
+          "https://aqwwiki.wikidot.com/oblivion-s-quests",
+          "https://aqwwiki.wikidot.com/nulgath-s-quests"
+        ],
+        "guide": "Sau Contract With the Abyss và ở cấp 75 trở lên, gặp Oblivion để làm Nulgath Demands Work. Mỗi lần chỉ chọn một trang bị. Muốn lấy cả kiếm và mũ cần nộp công thức hai lượt.",
+        "gates": [
+          "Cấp 75 và đã hoàn thành Contract With the Abyss."
+        ],
+        "gaps": [
+          "golden-hanzo-void",
+          "ball-of-malignant-essence"
+        ]
+      }
+    },
+    "doomtech-doomknight": {
+      "url": "https://aqwwiki.wikidot.com/doomtech-doomknight",
+      "path": "content-sources/farm/review/wiki/doomtech-doomknight.html",
+      "sha256": "a3c26bc26b7f67cc14311fa3757fd67d5c4842208c7704e2da15fea134433fbd",
+      "route": {
+        "method": "Merge",
+        "location": "DoomPirate Haul - Doom Pirate",
+        "npc": "Dusk",
+        "mapCommand": "/join doompirate",
+        "sources": [
+          "https://aqwwiki.wikidot.com/doompirate-haul",
+          "https://aqwwiki.wikidot.com/doom-pirate",
+          "https://aqwwiki.wikidot.com/dusk-s-quests",
+          "https://aqwwiki.wikidot.com/gallaeon-s-piece-of-eight"
+        ],
+        "guide": "Trong mùa Talk Like a Pirate Day, gặp Dusk ở /join doompirate. Sau Chasing Crimson October, làm Dead Men’s Jumping 8 lượt. Mỗi lượt cần 8 Hydra Crew Defeated và 1 Commander Gallaeon Defeated, nhận 1 Gallaeon’s Piece of Eight. Đổi 8 mảnh tại DoomPirate Haul.",
+        "gates": [
+          "Map và shop thuộc mùa Talk Like a Pirate Day."
+        ]
+      }
+    },
+    "drago-s-royal-guard": {
+      "url": "https://aqwwiki.wikidot.com/drago-s-royal-guard",
+      "path": "content-sources/farm/review/wiki/drago-s-royal-guard.html",
+      "sha256": "c0ee23a5a7895e909be800723de1e15da2553823002fe2e3dc488da588e7b19a",
+      "boosts": [
+        {
+          "kind": "classPoints",
+          "percent": 35
+        },
+        {
+          "kind": "experience",
+          "percent": 35
+        }
+      ],
+      "route": {
+        "method": "Merge",
+        "location": "Ultra Drago Merge - Ultra Drago",
+        "npc": "Re (NPC)",
+        "mapCommand": "/join ultradrago",
+        "sources": [
+          "https://aqwwiki.wikidot.com/ultra-drago-merge",
+          "https://aqwwiki.wikidot.com/ultra-drago",
+          "https://aqwwiki.wikidot.com/re-s-quests",
+          "https://aqwwiki.wikidot.com/king-drago-insignia"
+        ],
+        "guide": "Gặp Re tại /join ultradrago và đổi 5 King Drago Insignia. Quest weekly Drago, Tyrant of Astravia cho 5 Insignia mỗi lượt.",
+        "gates": [
+          "Hoàn thành Mahapadma để nhận quest weekly Drago, Tyrant of Astravia."
+        ]
+      }
+    },
+    "dragon-of-time-class": {
+      "url": "https://aqwwiki.wikidot.com/dragon-of-time-class",
+      "path": "content-sources/farm/review/wiki/dragon-of-time-class.html",
+      "sha256": "9b09c4314f8f0b766f19b57f982e11ef70960b1c4bd8eb2d7f5362b2effe1822",
+      "route": {
+        "method": "Quest",
+        "location": "Inn at the Edge of Time",
+        "npc": "Kro'nar",
+        "mapCommand": "/join timeinn",
+        "sources": [
+          "https://aqwwiki.wikidot.com/kro-nar-s-quests",
+          "https://aqwwiki.wikidot.com/inn-at-the-edge-of-time"
+        ],
+        "guide": "Ở cấp 75, mang Blade of Awe trong túi. Hoàn thành chuỗi Kro’nar tới Hero’s Heartbeat. Nộp bốn nguyên liệu để nhận Class và hai phụ kiện cùng lượt.",
+        "gates": [
+          "Cấp 75, đã hoàn thành quest trước và có Blade of Awe trong túi đồ."
+        ],
+        "gaps": [
+          "blade-of-awe",
+          "mysterious-egg-pet",
+          "conquered-past"
+        ]
+      }
+    },
+    "dragonlord-of-evil": {
+      "url": "https://aqwwiki.wikidot.com/dragonlord-of-evil",
+      "path": "content-sources/farm/review/wiki/dragonlord-of-evil.html",
+      "sha256": "0dddaefa4aa5e451a2ceec0c426cb428e2e5f701e199f175959a73d83424dc70",
+      "route": {
+        "method": "Merge",
+        "location": "Termina Temple Merge - Termina Temple",
+        "npc": "Lady Celestia",
+        "mapCommand": "/join terminatemple",
+        "sources": [
+          "https://aqwwiki.wikidot.com/termina-temple-merge",
+          "https://aqwwiki.wikidot.com/termina-temple",
+          "https://aqwwiki.wikidot.com/termina-sigil",
+          "https://aqwwiki.wikidot.com/void-aura"
+        ],
+        "guide": "Gặp Lady Celestia tại /join terminatemple. Đổi Void Aura ×60, Gold Voucher 25k ×4 và Termina Sigil ×60.",
+        "voucherQuantity": 4,
+        "gaps": [
+          "void-aura",
+          "termina-sigil"
+        ]
+      }
+    },
+    "drakath-the-eternal": {
+      "url": "https://aqwwiki.wikidot.com/drakath-the-eternal",
+      "path": "content-sources/farm/review/wiki/drakath-the-eternal.html",
+      "sha256": "50b8744585f9dcdfa752e67f50a164619984cfea95072355fefabc27a605dc66",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 40,
+          "targets": [
+            "Chaos"
+          ]
+        }
+      ],
+      "route": {
+        "method": "Quest",
+        "location": "Eternal Chaos",
+        "npc": "Hero (NPC)",
+        "mapCommand": "/join eternalchaos",
+        "sources": [
+          "https://aqwwiki.wikidot.com/hero-s-quests",
+          "https://aqwwiki.wikidot.com/eternal-chaos",
+          "https://aqwwiki.wikidot.com/reality-shard"
+        ],
+        "guide": "Mang Drakath’s Sword (Free Player) và Drakath Armor (Permanent) trong túi. Gặp Hero ở /join eternalchaos để làm Eternal Drakath Set. Một lượt nhận cả năm món. Có thể lấy Reality Shard qua What Could Have Been, mỗi lượt nhận 3.",
+        "gates": [
+          "Mang Drakath’s Sword (Free Player) và Drakath Armor (Permanent) trong túi đồ."
+        ],
+        "gaps": [
+          "drakath-s-sword-free-player",
+          "drakath-armor-permanent",
+          "star-fragment",
+          "death-s-oversight",
+          "reality-shard"
+        ]
+      }
+    },
+    "drakath-the-eternal-s-visor": {
+      "url": "https://aqwwiki.wikidot.com/drakath-the-eternal-s-visor",
+      "path": "content-sources/farm/equipment-sets/wiki/drakath-the-eternal-s-visor.html",
+      "sha256": "6054c4a6acbfaf7d9eb5b25469071d913c1efb6421568d24b462047536428e82",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 30,
+          "targets": [
+            "Chaos"
+          ]
+        }
+      ],
+      "route": {
+        "method": "Quest",
+        "location": "Eternal Chaos",
+        "npc": "Hero (NPC)",
+        "mapCommand": "/join eternalchaos",
+        "sources": [
+          "https://aqwwiki.wikidot.com/hero-s-quests",
+          "https://aqwwiki.wikidot.com/eternal-chaos",
+          "https://aqwwiki.wikidot.com/reality-shard"
+        ],
+        "guide": "Mang Drakath’s Sword (Free Player) và Drakath Armor (Permanent) trong túi. Gặp Hero ở /join eternalchaos để làm Eternal Drakath Set. Một lượt nhận cả năm món. Có thể lấy Reality Shard qua What Could Have Been, mỗi lượt nhận 3.",
+        "gates": [
+          "Mang Drakath’s Sword (Free Player) và Drakath Armor (Permanent) trong túi đồ."
+        ],
+        "gaps": [
+          "drakath-s-sword-free-player",
+          "drakath-armor-permanent",
+          "star-fragment",
+          "death-s-oversight",
+          "reality-shard"
+        ]
+      }
+    },
+    "dual-everlasting-blades-of-chaos": {
+      "url": "https://aqwwiki.wikidot.com/dual-everlasting-blades-of-chaos",
+      "path": "content-sources/farm/equipment-sets/wiki/dual-everlasting-blades-of-chaos.html",
+      "sha256": "6069c2c2408f1f87d7693bb18f1c6802c46a01ce923b0d2de6080efcfb782d71",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 60,
+          "targets": [
+            "Chaos"
+          ]
+        }
+      ],
+      "route": {
+        "method": "Quest",
+        "location": "Eternal Chaos",
+        "npc": "Hero (NPC)",
+        "mapCommand": "/join eternalchaos",
+        "sources": [
+          "https://aqwwiki.wikidot.com/hero-s-quests",
+          "https://aqwwiki.wikidot.com/eternal-chaos",
+          "https://aqwwiki.wikidot.com/reality-shard"
+        ],
+        "guide": "Mang Drakath’s Sword (Free Player) và Drakath Armor (Permanent) trong túi. Gặp Hero ở /join eternalchaos để làm Eternal Drakath Set. Một lượt nhận cả năm món. Có thể lấy Reality Shard qua What Could Have Been, mỗi lượt nhận 3.",
+        "gates": [
+          "Mang Drakath’s Sword (Free Player) và Drakath Armor (Permanent) trong túi đồ."
+        ],
+        "gaps": [
+          "drakath-s-sword-free-player",
+          "drakath-armor-permanent",
+          "star-fragment",
+          "death-s-oversight",
+          "reality-shard"
+        ]
+      }
+    }
+  },
+  "questSources": {
+    "lumina": {
+      "url": "https://aqwwiki.wikidot.com/warlic-s-quests",
+      "path": "content-sources/class-acquisition/warlic-s-quests.html",
+      "sha256": "bd1e7a26975a60a4d4f9e5a035d1982cb4dfb3b724aa06486f61dbfd516ce2b5"
+    }
+  }
+}

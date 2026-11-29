@@ -61,3 +61,41 @@ test('compiled War recipes preserve one base blade and the exact boost targets',
   assert.equal(item('stonecrusher-merge').boostReviewStatus, 'unverified');
   assert.equal(route('undead-spawn-minion').ingredientApplicability.questIngredients, 'not_applicable');
 });
+
+test('StoneCrusher pays the shop fee once and keeps reputation gates out of the recipe', () => {
+  const stone = route('stonecrusher-merge');
+  const fees = rows => rows.filter(row => row.itemId === 'gold').map(row => row.quantity);
+  assert.deepEqual(fees(stone.directMaterials), [100000]);
+  assert.deepEqual(fees(stone.materialTree.requirements), [100000]);
+  assert.deepEqual(fees(stone.materialPlan.materials), [100000]);
+  assert.deepEqual(fees(stone.completionTasks[0].rows), [100000]);
+  assert.deepEqual(stone.materialPlan.equivalentCosts.map(cost => [cost.total, cost.includeInMaterialTotal]),
+    [[50000, false], [50000, false]]);
+  assert.equal(stone.completionTasks[0].npc, 'Ravinos Brightglade');
+  assert.deepEqual(stone.completionTasks[0].preconditions, ['Hoàn thành Defeat the Gaiazor.', 'Brightoak Rank 10.']);
+  assert.deepEqual(mainWorkflowTasks(stone, registry), []);
+});
+
+test('shared merge shops keep one recipe and the correct final merchant and gate', () => {
+  const storm = route('storm-knight');
+  assert.equal(storm.mapCommand, '/join evilwarnul');
+  assert.equal(storm.npc, 'Dilligas');
+  assert.equal(storm.directMaterials.length, 5);
+  assert.equal(item('storm-knight').acquisitionRoutes.length, 1);
+  assert.match(storm.guidePaths[0].steps[0].text, /Event Hub theo mùa/);
+  for (const entry of source.records.filter(record => record.mergeShop === 'ultra-speaker-merge')) {
+    const target = route(entry.id);
+    assert.equal(target.npc, 'Vohu');
+    assert.equal(target.completionTasks[0].npc, 'Vohu');
+    assert.match(target.guidePaths[0].steps[0].text, /Your Hero.*Level 90/);
+    assert.equal(item(entry.id).level, null);
+    assert.ok(target.questWorkflowIds.some(id => id.startsWith('tara-s-quests:')));
+  }
+  for (const entry of source.records.filter(record => record.mergeShop === 'titan-strike-gear')) {
+    const target = route(entry.id);
+    assert.equal(target.npc, 'Alteon');
+    assert.deepEqual(target.completionTasks[0].preconditions, ['Hoàn thành The BIG Finish.']);
+  }
+  assert.equal(item('vampire-lord-class-merge').availability, 'seasonal');
+  assert.equal(route('vampire-lord-class-merge').npc, 'Barnabus');
+});

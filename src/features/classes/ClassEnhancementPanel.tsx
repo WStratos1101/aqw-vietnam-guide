@@ -45,7 +45,7 @@ function EnhancementSlots({ choicesFor, selected, onSelect, missing }: {
 }
 
 function AegirEnhancements() {
-  const { builds, source, statModel } = aegirEnhancements;
+  const { builds, statModel } = aegirEnhancements;
   const recommended = builds.find(build => build.recommended) ?? builds[0];
   const [selected, setSelected] = useState(recommended.id);
   const build = builds.find(candidate => candidate.id === selected) ?? recommended;
@@ -53,7 +53,6 @@ function AegirEnhancements() {
     <section className="aqw-class-enh" data-class-enhancement={aegir.name}>
       <div className="aqw-class-enh__heading">
         <div><h2>Enhancement</h2></div>
-        <a href={source} target="_blank" rel="noreferrer">Tài liệu Artix ↗</a>
       </div>
       <div className="aqw-class-enh__modes" role="group" aria-label="Bộ Enhancement">
         {builds.map(candidate => (

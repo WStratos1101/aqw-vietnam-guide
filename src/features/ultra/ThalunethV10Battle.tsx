@@ -1,13 +1,8 @@
 import balance from "../../content/ultra/thaluneth-v10-balance.json";
-/**
- * Thalu’neth V10.3 — editorial combat rebalance for the V9 UI.
- * Reads V4 data and existing Class Codex bodies; never overwrites either.
- * All custom values are editable in thaluneth-v10-balance.json; NOT official AQW values.
- */
 import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, ChevronDown, ChevronRight, Crosshair, Heart, MapPin, Shield, Swords } from "lucide-react";
 import type { AqwClass, ClassCombo, ClassSkill } from "../../types/classes";
-import type { EncounterInspection, EncounterPassive, EncounterSkill, UltraBoss } from "../../types/ultra";
+import type { UltraBoss } from "../../types/ultra";
 import v4 from "../../content/ultra/thaluneth-presentation";
 import { classProfiles } from "../../content/classes";
 import { classIdentity } from "../../lib/class-identity";
@@ -16,51 +11,16 @@ import { SkillIcon } from "../classes/SkillIcon";
 import { EnemyInspection } from "./EnemyInspection";
 import "./thaluneth-v9.css";
 import "./thaluneth-v10.css";
-import {
-  EQUATION_PASSIVE,
-  THALUNETH_PHASE_DAMAGE_LABELS,
-  EXTINCTION_SKILL,
-  THALUNETH_V10_ALLOWED,
-  rebalanceThalunethPassive,
-  rebalanceThalunethSkill,
-  renameThalunethAuras,
-} from "./thaluneth-v10-balance";
+import { inspectionForThalunethV10, renameThalunethAuras, type ThalunethPhase } from "./thaluneth-v10-balance";
+import { choir, choirBaseline, choirFullPower, choirFullStack } from "./thaluneth-choir";
 
-import { normalizeThalunethSkill } from "./thaluneth-skill-boundary";
+export { inspectionForThalunethV10 } from "./thaluneth-v10-balance";
 
-type Phase = 0 | 1 | 2;
+type Phase = ThalunethPhase;
 type Gear = {className: string; icon?: string; role: string; enhancement?: string; notes: string; alternatives: string[]};
-const PHASE_NAMES = ["Still Sea", "Abyssal Chorus", "Tidal Calamity"] as const;
-const PHASE_LEADS = [
-  "Biển lặng trước cơn bão. Tiếng gọi đầu tiên vang lên từ vực thẳm.",
-  "Khúc hợp xướng dội về từ đáy sâu. Drowned Choir thức tỉnh khi thủy triều đổi hướng.",
-  "Cơn đại hồng thủy trỗi dậy. Đội phải giữ vững chiến tuyến trước hồi kết.",
-] as const;
 const PHASES = v4.design.phases;
+const PHASE_NAMES = balance.phaseNames;
 const ROSTERS = v4.boss.recommendedTeams;
-const BOSS_SHIELD: EncounterPassive = {
-  id:"v10-boss-shield",monsterId:"boss",name:"Boss Shield",label:"Ngưỡng hấp thụ sát thương",
-  condition:"Áp dụng khi một đòn vượt 150.000 damage",
-  effect:"Ngưỡng 150.000; hệ số lũy thừa 0,1. Giữ nguyên từ cấu hình V9 do quản trị cung cấp.",
-  values:["Ngưỡng: 150.000","Hệ số lũy thừa: 0,1"],source:"editor-provided-v9"
-};
-
-export function inspectionForThalunethV10(phase: Phase): EncounterInspection {
-  const activeSkills: EncounterSkill[] = v4.inspection.activeSkills
-    .filter(s => THALUNETH_V10_ALLOWED[phase].some(id => id === s.id))
-    .map(s => rebalanceThalunethSkill(normalizeThalunethSkill(s), phase));
-  if (phase === 2) activeSkills.push(EXTINCTION_SKILL);
-
-  const passiveSkills: EncounterPassive[] = v4.inspection.passiveSkills
-    .filter(p => (p.id !== "drowned-choir-shield" || phase > 0) && (p.id !== "wrath" || phase === 2))
-    .map(p => rebalanceThalunethPassive(p));
-  passiveSkills.unshift(BOSS_SHIELD, EQUATION_PASSIVE);
-  return {
-    ...v4.inspection,
-    monsters: phase > 0 ? v4.inspection.monsters : v4.inspection.monsters.filter(m => m.id === "boss"),
-    activeSkills, passiveSkills,
-  } satisfies EncounterInspection;
-}
 
 function PhaseControl({phase,onChange}:{phase:Phase;onChange:(p:Phase)=>void}) {
   const p=PHASES[phase];
@@ -71,13 +31,16 @@ function PhaseControl({phase,onChange}:{phase:Phase;onChange:(p:Phase)=>void}) {
       </button>)}
     </div>
     <div className="ish9-hp-inspection" aria-live="polite">
-      <div className="ish9-hp-top"><strong>{PHASE_NAMES[phase]}</strong><span>Chu kỳ {p.cycleSeconds} giây</span></div>
+      <div className="ish9-hp-top"><strong>{PHASE_NAMES[phase]}</strong><span>{p.damageType}</span></div>
       <div className="ish9-hp-track" role="meter" aria-label={`HP boss · ${PHASE_NAMES[phase]}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={p.startHpPercent} aria-valuetext={`HP ${p.startHpPercent}%; thang 0–100%; chuyển pha ở ${p.endHpPercent}%`}>
         <span style={{width:`${p.startHpPercent}%`, left:"0"}}/>
         <i style={{left:`${p.endHpPercent}%`}} aria-hidden="true"/>
       </div>
       <div className="ish9-hp-labels"><b>0% HP</b><span>Chuyển pha ở {p.endHpPercent}%</span><b>100% HP</b></div>
-      <details><summary>Điều kiện chuyển phase <ChevronDown size={17}/></summary><p>{renameThalunethAuras(p.telegraph)}</p></details>
+      <details><summary>Điều kiện chuyển phase <ChevronDown size={17}/></summary>
+        <p>{p.startHp.toLocaleString("vi-VN")} → {p.endHp.toLocaleString("vi-VN")} HP · {p.damageType}</p>
+        <p>{p.telegraph} {p.tactics}</p>
+      </details>
     </div>
   </div>;
 }
@@ -87,7 +50,7 @@ function Encounter({phase,onChange,boss}:{phase:Phase;onChange:(p:Phase)=>void;b
     <div className="ultra-panel-heading"><div><p className="ultra-eyebrow">ENEMY INSPECTION · <span style={{ textTransform: "none" }}>Thalu’neth the Firstborn</span></p><h2 id="ish9-inspection-title">Thông tin chiến đấu</h2></div></div>
     <div className="ish9-inspection-inner">
       <PhaseControl phase={phase} onChange={onChange}/>
-      <EnemyInspection key={phase} slug={boss.slug} encounter={encounter} phaseStatus={{name: PHASE_NAMES[phase], damageType: THALUNETH_PHASE_DAMAGE_LABELS[phase]}}/>
+      <EnemyInspection slug={boss.slug} encounter={encounter} phaseStatus={{name: PHASE_NAMES[phase], damageType: PHASES[phase].damageType}}/>
     </div>
   </section>;
 }
@@ -96,14 +59,16 @@ const steps=[
   {id:"01",skill:"Hunter of the Sunless Tide",taunt:"Taunter A",zone:"Chờ",notes:"Nhận Equation (18 giây; 3 tầng tối đa). Luân phiên Focus/Taunt để tránh quá tải Equation."},
   {id:"02",skill:"Ones",taunt:"Chặn damage lên boss",zone:"Tránh",notes:"Cả đội chịu cơ chế Ones; trong 5 giây, người bị đánh dấu không gây sát thương lên Thalu’neth."},
   {id:"03",skill:"The Call",taunt:"Taunter B",zone:"Tránh",notes:"The Call kéo dài 8 giây và giảm Haste/hồi máu; chọn người sạch dấu để giải Zone."},
-  {id:"04",skill:"Sanctuary of the Sunless Sea",taunt:"Người sạch dấu",zone:"01 trong",notes:"Giữ Zone 4 giây, xóa tối đa 2 Equation trên người đứng Zone và 2 Tide toàn đội; Phase 3 giảm 1 Migration nếu thành công, tăng 1 nếu thất bại."},
+  {id:"04",skill:"Sanctuary of the Sunless Sea",taunt:"Người sạch dấu",zone:"01 trong",notes:"Giữ Zone 4 giây, xóa tối đa 2 Equation trên người đứng Zone và 2 Tide toàn đội. Dời kiểm tra nếu trùng Ones toàn đội. Pha 3 giảm 1 Migration khi thành công hoặc tăng 1 khi thất bại."},
   {id:"05",skill:"Song of the We Many",taunt:"Giữ Focus",zone:"Theo pha",notes:"Theo dõi Tide of Erosion và giữ nhịp hồi máu."},
-  {id:"06",skill:"Drowned Choir",taunt:"01 giữ boss",zone:"03 ngoài",notes:"Khi Drowned Choir xuất hiện, ba người đứng ngoài Zone hạ Drowned Choir trong 18 giây; Phase 3 thành công giảm 1 Migration, thất bại tăng 1."},
-  {id:"07",skill:"Catastrophe Beneath the Waves",taunt:"Giữ boss",zone:"Theo pha",notes:"Niệm 3 giây. Drowned Choir còn tồn tại làm Catastrophe mạnh thêm 50%."},
-  {id:"08",skill:"Call of the Drowned Choir",taunt:"Theo lượt",zone:"Xóa Equation",notes:`Cooldown ${balance.skills.finale.cooldown}, niệm 5 giây. Mỗi tầng Migration giảm 30% sát thương người chơi gây ra và tăng 20% sát thương họ nhận vào.`},
-  {id:"09",skill:"Extinction of Humanity",taunt:"Không thể né",zone:"Wipe check",notes:"Migration đạt 5 stack → niệm 20 giây → 100.000.000 True Damage lên từng mục tiêu → người sống nhận DoT Extinction."},
+  {id:"06",skill:"Drowned Choir",taunt:"01 giữ boss",zone:"03 ngoài",notes:"Choir có mặt ngay khi mở trận, rồi trở lại sau mỗi lần chuyển pha thành công. Chỉ người ngoài Zone có thể đánh Choir. Pha 3 hạ trước giây 18 giảm 1 Migration."},
+  {id:"07",skill:"Extinction of the Nameless",taunt:"Bỏ qua Focus",zone:"Mọi vị trí",notes:v4.design.choirZoneProtocol.failure},
+  {id:"08",skill:"Evolution",taunt:"Bỏ qua Focus",zone:"Mọi vị trí",notes:v4.design.failConditions.find(rule=>rule.id==="evolution")!.result},
+  {id:"09",skill:"Catastrophe Beneath the Waves",taunt:"Giữ boss",zone:"Theo pha",notes:"Niệm 3 giây. Drowned Choir còn tồn tại làm Catastrophe mạnh thêm 50%."},
+  {id:"10",skill:"Call of the Drowned Choir",taunt:"Theo lượt",zone:"Xóa Equation",notes:`Cooldown ${balance.skills.finale.cooldown}, niệm 5 giây. Mỗi tầng Migration giảm 30% sát thương người chơi gây ra và tăng 20% sát thương họ nhận vào.`},
+  {id:"11",skill:"Extinction of Humanity",taunt:"Không thể né",zone:"Wipe check",notes:"Migration đạt 5 stack → niệm 20 giây → 100.000.000 True Damage lên từng mục tiêu → người sống nhận DoT Extinction."},
 ];
-const rosterSteps=[steps.slice(0,5),steps.slice(0,6),steps] as const;
+const rosterSteps=[steps.slice(0,8),steps.slice(0,8),steps] as const;
 const ROLE_ICONS=[Shield,Heart,Crosshair,Swords] as const;
 const normalized=(s:string)=>s.toLowerCase().replace(/\([^)]*\)/g,"").replace(/[^a-z0-9]/g,"");
 function findProfile(name:string):AqwClass|undefined {
@@ -185,8 +150,29 @@ function PhaseCounter({phase}:{phase:Phase}) {
   const p=PHASES[phase];
   return <section className="ish9-phase-counter" aria-labelledby="ish9-counter-title">
     <span>PHASE {phase+1} / ĐỐI SÁCH</span><h3 id="ish9-counter-title">Chiến thuật theo pha</h3>
-    <p>{PHASE_LEADS[phase]}</p><p>{renameThalunethAuras(p.tactics)}</p>
-    {phase>0&&<div className="ish9-drowned-choir-protocol"><b>01 trong Zone</b><span>Giữ Focus và Taunt Thalu’neth</span><b>03 ngoài Zone</b><span>Hạ Drowned Choir trong {v4.design.choirZoneProtocol.choirTimeoutSeconds} giây</span></div>}
+    <p>{p.telegraph}</p><p>{p.tactics}</p>
+    <div className="ish9-drowned-choir-protocol"><b>1 trong Zone</b><span>Giữ Thalu’neth</span><b>3 ngoài Zone</b><span>Ưu tiên hạ Drowned Choir</span></div>
+    <details>
+      <summary>{choir.fullStackSeconds} giây · Full Stack Drowned Choir</summary>
+      <p>Nhịp cơ bản kể từ lúc Choir kích hoạt, khi mọi đòn đều trúng và chưa tính Haste.</p>
+      <p>{choirFullStack.map(effect => `${effect.second}s · ${effect.name} ${effect.stacks}/${effect.stacks}`).join(" · ")}</p>
+      <p>Prey’s Smell và Erosion đạt 3 tầng trên từng người trúng đủ đòn. Hai bonus Abyssal Precision có thể cùng được kích hoạt ở giây {choir.fullStackSeconds}.</p>
+      <p><b>Choir:</b> {choirFullPower.self}. <b>Mỗi người trúng đủ đòn:</b> {choirFullPower.players}.</p>
+      <ol>{choirBaseline.map(attack => <li key={attack.second}>{attack.second}s · {attack.name}</li>)}</ol>
+    </details>
+    <details>
+      <summary>Các đòn Nuke và điều kiện thất bại</summary>
+      <ul>
+        {v4.design.failConditions.filter(rule => phase === 2 || !["extinction-of-humanity", "final-wipe"].includes(rule.id)).map(rule =>
+          <li key={rule.id}><strong>{rule.when}.</strong> {rule.result}</li>
+        )}
+      </ul>
+    </details>
+    <details>
+      <summary>Chuyển pha và phân công Zone</summary>
+      <ul>{v4.design.exceptions.slice(0,4).map(rule => <li key={rule}>{rule}</li>)}</ul>
+      <p>{v4.design.choirZoneProtocol.tauntSwap}</p>
+    </details>
   </section>;
 }
 function TauntBoard({phase}:{phase:Phase}) {

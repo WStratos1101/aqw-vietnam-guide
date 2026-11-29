@@ -3,9 +3,9 @@ import { useId, useState } from "react";
 import { Clock, GitBranch } from "lucide-react";
 
 // src/lib/combo-context.mjs
-function comboContext(text) {
+function comboContext(text2) {
   const timing = [], conditions = [];
-  for (const line of (text || "").split(/\n+|(?<=[.!?;])\s+/u).map((s) => s.trim()).filter(Boolean)) {
+  for (const line of (text2 || "").split(/\n+|(?<=[.!?;])\s+/u).map((s) => s.trim()).filter(Boolean)) {
     (/\b(?:mana|hp|buff|debuff|stack|target|vantage)\b|nếu|khi đủ|chỉ dùng|chỉ sử dụng|điều kiện|duy trì|mục tiêu|hết|còn|thiếu|tích tầng|đạt /i.test(
       line
     ) ? conditions : timing).push(line);
@@ -15,9 +15,9 @@ function comboContext(text) {
 
 // src/features/classes/ComboContext.tsx
 import { jsx, jsxs } from "react/jsx-runtime";
-function ComboContext({ text }) {
+function ComboContext({ text: text2 }) {
   const id = useId(), [open, setOpen] = useState({});
-  const content = comboContext(text);
+  const content = comboContext(text2);
   const entries = [
     { key: "timing", label: "Timing", Icon: Clock },
     { key: "conditions", label: "\u0110i\u1EC1u ki\u1EC7n", Icon: GitBranch }
@@ -53,6 +53,66 @@ function ComboContext({ text }) {
   ] });
 }
 
+// src/content/classes/aegir-concept.json
+var aegir_concept_default = {
+  id: "aegirs-unnamed-hunter",
+  slug: "aegirs-unnamed-hunter",
+  aliases: [],
+  name: "Aegir Nameless Hunter",
+  shortDescription: "Bi\u1EC3n s\xE2u \u0111\xE3 nu\u1ED1t ch\u1EEDng t\xEAn tu\u1ED5i, \u0111\u1ED3ng \u0111\u1ED9i v\xE0 qu\xEA h\u01B0\u01A1ng c\u1EE7a ng\u01B0\u1EDDi th\u1EE3 s\u0103n, nh\u01B0ng ch\u01B0a th\u1EC3 khu\u1EA5t ph\u1EE5c \xFD ch\xED c\u1EE7a k\u1EBB \u0111\xF3. Mang trong m\xECnh s\u1EE9c m\u1EA1nh c\u1EE7a ch\xEDnh nh\u1EEFng sinh v\u1EADt t\u1EEBng s\u0103n \u0111u\u1ED5i, ng\u01B0\u1EDDi th\u1EE3 s\u0103n v\xF4 danh ti\u1EBFp t\u1EE5c h\xE0nh tr\xECnh gi\u1EEFa ranh gi\u1EDBi c\u1EE7a nh\xE2n t\xEDnh v\xE0 s\u1EF1 tha h\xF3a. M\u1ED7i b\u01B0\u1EDBc ch\xE2n \u0111\u01B0a k\u1EBB \u0111\xF3 \u0111\u1EBFn g\u1EA7n h\u01A1n v\u1EDBi v\u1EF1c th\u1EB3m, n\u01A1i ti\u1EBFng g\u1ECDi c\u1EE7a \u0111\u1EA1i d\u01B0\u01A1ng kh\xF4ng ng\u1EEBng m\u1EDDi g\u1ECDi m\u1ECDi sinh m\u1EC7nh h\xF2a l\xE0m m\u1ED9t. Khi c\u1EA3 th\u1EBF gi\u1EDBi d\u1EA7n ch\xECm v\xE0o kh\xFAc ca c\u1EE7a bi\u1EC3n s\xE2u, thanh \u0111\u1EA1i ki\u1EBFm v\u1EABn \u0111\u01B0\u1EE3c gi\u01B0\u01A1ng l\xEAn, nh\u01B0 l\u1EDDi th\u1EC1 cu\u1ED1i c\xF9ng c\u1EE7a m\u1ED9t ng\u01B0\u1EDDi con Aegir ch\u01B0a t\u1EEBng t\u1EEB b\u1ECF qu\xEA h\u01B0\u01A1ng.",
+  longDescription: "Th\u1EE3 s\u0103n m\u1EA5t t\xEAn c\u1EE7a Migration of Sea gi\u1EEF b\u1EA3n ng\xE3 khi \u0111\u1ED1i \u0111\u1EA7u Thalu\u2019neth. Drowned Choir, nh\u1EEFng \u0111\u1ED3ng \u0111\u1ED9i \u0111\xE3 h\xF2a v\xE0o \xFD th\u1EE9c c\u1EE7a h\u1EAFn, v\u1EABn mang k\xFD \u1EE9c c\u1EE7a h\u1ED9i. M\u1ED7i \u0111\xF2n tr\xFAng l\xE0m Corrupted Hunter m\u1EA1nh th\xEAm v\xE0 khi\u1EBFn b\u1EA3n th\xE2n d\u1EC5 b\u1ECB th\u01B0\u01A1ng h\u01A1n. Extinction of the Nameless gi\u1EA3i ph\xF3ng s\u1EF1 tha h\xF3a; Homeland Elegy n\xEDu gi\u1EEF k\xFD \u1EE9c v\u1EC1 qu\xEA h\u01B0\u01A1ng \u0111\xE3 ch\xECm.",
+  image: "aegir-concept-portrait",
+  role: [
+    "DPS",
+    "Solo",
+    "Utility"
+  ],
+  playstyle: "Corruption-based Burst DPS / Offensive Debuffer",
+  difficulty: "Endgame",
+  progressionTier: "Endgame",
+  displayCategory: "Endgame",
+  acquisitionType: [],
+  acquisitionSummary: "Merge t\u1EA1i: Hunter Song",
+  concept: {
+    levelRequirement: 100,
+    lore: [
+      "D\u01B0\u1EDBi nh\u1EEFng ng\u1ECDn \u0111\xE8n cu\u1ED1i c\xF9ng c\u1EE7a b\u1EDD bi\u1EC3n, m\u1ED9t h\u1ED9i th\u1EE3 s\u0103n t\u1EEBng canh gi\u1EEF ranh gi\u1EDBi gi\u1EEFa m\u1EB7t n\u01B0\u1EDBc v\xE0 v\u1EF1c s\xE2u. H\u1ECD gi\u1EEF l\u1EDDi th\u1EC1 \u1EA5y qua nhi\u1EC1u th\u1EBF h\u1EC7, cho \u0111\u1EBFn cu\u1ED9c s\u0103n m\xE0 c\u1EA3 \u0111o\xE0n bi\u1EBFn m\u1EA5t gi\u1EEFa nh\u1EEFng th\xE1p \u0111\xE1 c\u1EE7a m\u1ED9t n\u1EC1n v\u0103n minh \u0111\xE3 ch\xECm. Ch\u1EC9 m\u1ED9t ng\u01B0\u1EDDi tr\u1EDF v\u1EC1. S\u1ED5 tr\u1EF1c v\u1EABn c\xF2n t\xEAn k\u1EBB \u0111\xF3, nh\u01B0ng m\u1ED7i khi c\xF3 ai \u0111\u1ECDc l\xEAn, k\u1EBB \u0111\xF3 ch\u1EC9 nghe ti\u1EBFng n\u01B0\u1EDBc d\u1ED9i qua nh\u1EEFng h\xE0nh lang r\u1ED7ng. T\u1EEB \u0111\xF3, k\u1EBB \u0111\xF3 \u0111i theo d\u1EA5u Thalu\u2019neth the Firstborn, l\u1EA7n v\u1EC1 n\u01A1i l\u1EDDi th\u1EC1 \u0111\u1EA7u ti\xEAn \u0111\u01B0\u1EE3c l\u1EADp.",
+      "Thu\u1EDF h\u1ED9i c\xF2n ng\u01B0\u1EDDi gi\u1EEF s\u1ED5, m\u1ED7i cu\u1ED9c s\u0103n \u0111\u1EC1u k\u1EBFt th\xFAc b\u1EB1ng vi\u1EC7c \u0111\u1ED1t \u0111\xE8n tr\xEAn b\u1EDD v\xE0 \u0111\u1EBFm \u0111\u1EE7 s\u1ED1 ng\u01B0\u1EDDi tr\u1EDF l\u1EA1i. T\u1EA5m bia d\u01B0\u1EDBi ch\xE2n th\xE1p vi\u1EBFt b\u1EB1ng th\u1EE9 ch\u1EEF \u0111\xE3 m\u1EA5t, ch\u1EC9 c\xF2n m\u1ED9t l\u1EDDi d\u1EB7n \u0111\u01B0\u1EE3c truy\u1EC1n mi\u1EC7ng: \u0111\u1EEBng \u0111\u1EC3 v\u1EADt t\u1EEB d\u01B0\u1EDBi v\u1EF1c v\u01B0\u1EE3t qua m\u1EB7t bi\u1EC3n. Nh\u1EEFng ng\u01B0\u1EDDi gi\u1EEF l\u1EDDi th\u1EC1 ch\u01B0a t\u1EEBng th\u1ED1ng nh\u1EA5t \u0111\u01B0\u1EE3c ch\u1EEF v\u1EADt ch\u1EC9 con m\u1ED3i, hay ch\u1EC9 b\u1EA5t c\u1EE9 ai \u0111\xE3 xu\u1ED1ng \u0111\u1EE7 s\xE2u.",
+      "\u0110\xEAm \u1EA5y, h\u1ECD s\u0103n m\u1ED9t \u0111\xE0n sinh v\u1EADt mang x\u01B0\u01A1ng s\u1ED1ng cong nh\u01B0 nh\u1EEFng chi\u1EBFc m\xF3c. D\u1EA5u m\xE1u d\u1EABn v\xE0o th\xE0nh ph\u1ED1 ch\xECm. \u1EDE c\u1EEDa th\xE0nh, d\xE2y bu\u1ED9c gi\u1EEFa nh\u1EEFng ng\u01B0\u1EDDi \u0111i \u0111\u1EA7u l\u1EA7n l\u01B0\u1EE3t c\u0103ng l\xEAn, r\u1ED3i ch\xF9ng xu\u1ED1ng. Ng\u01B0\u1EDDi tr\u1EDF v\u1EC1 nh\u1EDB m\xECnh \u0111\xE3 ch\xE9m \u0111\u1EE9t s\u1EE3i cu\u1ED1i c\xF9ng. \xD4ng ch\u01B0a bao gi\u1EDD nh\u1EDB \u0111\u01B0\u1EE3c ng\u01B0\u1EDDi n\xE0o \u0111\u1EE9ng \u1EDF \u0111\u1EA7u b\xEAn kia, c\u0169ng ch\u01B0a t\u1EEBng t\xECm th\u1EA5y x\xE1c c\u1EE7a h\u1ECD.",
+      "C\xE0ng truy \u0111u\u1ED5i nh\u1EEFng con m\u1ED3i \u0111\xE3 \u0111\u1ED5i d\u1EA1ng, \xF4ng c\xE0ng kh\xF3 s\u1ED1ng l\xE2u tr\xEAn \u0111\u1EA5t kh\xF4. Mu\u1ED1i \u0111\xF3ng trong v\u1EBFt th\u01B0\u01A1ng m\xE0 kh\xF4ng l\xE0m \xF4ng \u0111au. C\xF3 \u0111\xEAm \xF4ng nghe ti\u1EBFng ch\xE2n c\u1EE7a \u0111\u1ED3ng \u0111\u1ED9i t\u1EEB \u0111\xE1y gi\u1EBFng v\xE0 su\xFDt m\u1EDF n\u1EAFp. \xD4ng v\u1EABn \u0111\u1ED1t \u0111\xE8n theo l\u1EC7 c\u0169, d\xF9 \u0111\xE3 th\xF4i \u0111\u1EBFm, b\u1EDFi \u0111\xF4i l\u1EA7n m\u1EB7t bi\u1EC3n tr\u1EA3 l\u1EA1i nhi\u1EC1u \xE1nh \u0111\xE8n h\u01A1n s\u1ED1 \xF4ng th\u1EAFp.",
+      "\u1EDE nh\u1EEFng \u0111o\u1EA1n bia c\xF2n \u0111\u1ECDc \u0111\u01B0\u1EE3c, Thalu\u2019neth the Firstborn ch\u1EC9 hi\u1EC7n ra c\u1EA1nh l\u1EDDi th\u1EC1, nh\u01B0 m\u1ED9t nh\xE2n ch\u1EE9ng ho\u1EB7c k\u1EBB \u0111ang \u0111\u1EE3i ng\u01B0\u1EDDi \u0111\u1EBFn tr\u1EA3 n\u1EE3. \xD4ng kh\xF4ng bi\u1EBFt s\u1EF1 im l\u1EB7ng su\u1ED1t bao \u0111\u1EDDi l\xE0 do h\u1ED9i \u0111\xE3 canh gi\u1EEF th\xE0nh c\xF4ng, hay v\xEC th\u1EE9 d\u01B0\u1EDBi kia ch\u01B0a \u0111\u1EBFn k\u1EF3 g\u1ECDi t\xEAn. Khi tr\u1EDF l\u1EA1i c\u1EEDa th\xE0nh, k\u1EBB \u0111\xF3 nh\u1EADn ra Drowned Choir qua nh\u1EEFng t\xEDn hi\u1EC7u c\u0169 c\u1EE7a h\u1ED9i. Nh\u1EEFng ng\u01B0\u1EDDi \u1EA5y nh\u1EDB c\xE1ch \u0111\xE1p l\u1EDDi, nh\u01B0ng m\u1ECDi c\xE2u tr\u1EA3 l\u1EDDi \u0111\u1EC1u mang c\xF9ng m\u1ED9t \xFD mu\u1ED1n. K\u1EBB \u0111\xF3 c\u1EA5t l\u1EDDi Homeland Elegy \u0111\u1EC3 nh\u1EDB v\u1EC1 qu\xEA h\u01B0\u01A1ng v\xE0 \u0111i\u1EC1u m\xECnh v\u1EABn c\xF3 th\u1EC3 t\u1EF1 quy\u1EBFt, d\xF9 t\xEAn c\u0169 ch\u1EB3ng c\xF2n ai g\u1ECDi."
+    ]
+  },
+  strengths: [],
+  weaknesses: [
+    "Shared Burden gi\u1EA3m All Out v\xE0 l\u01B0\u1EE3ng h\u1ED3i m\xE1u nh\u1EADn v\xE0o c\u1EE7a \u0111\u1ED3ng minh. Skill 4 ti\xEAu hao HP."
+  ],
+  skills: [],
+  obtainSteps: [],
+  combos: [],
+  relatedClasses: [
+    "arcana-invoker-ai",
+    "hollowborn-vindicator-hbv",
+    "calendar-chrono-shadowslayer"
+  ],
+  sources: [],
+  lastVerified: "",
+  status: "H\u1ED3 s\u01A1 bi\xEAn so\u1EA1n",
+  accent: "#183664",
+  featured: false,
+  bodyUrl: "/content/classes/aegirs-unnamed-hunter.json",
+  abbreviation: "ANH",
+  legacySearchNames: [
+    "Aegir's Unnamed Hunter",
+    "AUH"
+  ],
+  acquisitionDesign: {
+    shop: "Hunter Song",
+    location: "Ultra Thalu\u2019neth",
+    href: "/ultra-boss/ultra-thaluneth"
+  }
+};
+
 // src/lib/class-presentation.mjs
 var aqwvnHeroMartIds = /* @__PURE__ */ new Set([
   "cardclasher-cc",
@@ -69,11 +129,11 @@ function displayClassCategory(profile, membership) {
 }
 function cooldownRule(flow) {
   if (flow.sequences.length) return flow;
-  const text = flow.sourceText;
-  const cooldown = /(?:sử dụng|dùng)\s+skill\s+mỗi khi\s+(?:CD|hồi chiêu)/i.test(text);
-  const priority = text.match(/ưu tiên\s+(?:loop\s+)?skill\s+([1-5])\s+để có\s+Haste buff/i);
-  if (!cooldown || !priority || /không|ngoại trừ|trừ\s+[1-5]/i.test(text)) return flow;
-  return { ...flow, kind: "cooldown", label: "Khi h\u1ED3i chi\xEAu", prioritySkill: Number(priority[1]), priorityLabel: "\u01AFu ti\xEAn / Haste", afterOpening: /sau khi mở đầu/i.test(text) };
+  const text2 = flow.sourceText;
+  const cooldown = /(?:sử dụng|dùng)\s+skill\s+mỗi khi\s+(?:CD|hồi chiêu)/i.test(text2);
+  const priority = text2.match(/ưu tiên\s+(?:loop\s+)?skill\s+([1-5])\s+để có\s+Haste buff/i);
+  if (!cooldown || !priority || /không|ngoại trừ|trừ\s+[1-5]/i.test(text2)) return flow;
+  return { ...flow, kind: "cooldown", label: "Khi h\u1ED3i chi\xEAu", prioritySkill: Number(priority[1]), priorityLabel: "\u01AFu ti\xEAn / Haste", afterOpening: /sau khi mở đầu/i.test(text2) };
 }
 function comboFlow(combo) {
   if (combo.flow?.length) return combo.flow.map(cooldownRule);
@@ -137,16 +197,16 @@ function selectedComboContent(combos, active) {
 function targetEffects(skill) {
   if (Array.isArray(skill.effects)) return skill.effects;
   const chunks = [skill.description, ...skill.usageNotes].filter(Boolean).flatMap((s) => s.split(/\n+/).filter(Boolean));
-  return chunks.map((text) => {
+  return chunks.map((text2) => {
     const targets = [];
     const targetNames = "Self|Allies|Ally|Enemies|Enemy|B\u1EA3n th\xE2n|\u0110\u1ED3ng minh|K\u1EBB \u0111\u1ECBch|C\u1EA3 team";
-    const subject = text.replace(/^[→◆*\s]+/, "").match(new RegExp(String.raw`^(?:${targetNames})(?:\s*(?:,|/|và|and|&)\s*(?:${targetNames}))*`, "i"))?.[0] || "";
+    const subject = text2.replace(/^[→◆*\s]+/, "").match(new RegExp(String.raw`^(?:${targetNames})(?:\s*(?:,|/|và|and|&)\s*(?:${targetNames}))*`, "i"))?.[0] || "";
     if (/\bself\b|bản thân/i.test(subject)) targets.push("SELF");
     if (/\ball(?:y|ies)\b|đồng minh|cả team/i.test(subject)) targets.push("ALLY");
     if (/\benem(?:y|ies)\b|kẻ địch/i.test(subject)) targets.push("ENEMY");
-    const source = skill.officialDescription || "";
-    const name = targets.length === 1 && targets[0] === "SELF" ? source.match(/applies ([A-Z][A-Za-z '’-]+?) to yourself[,\.]/i)?.[1] : targets.length === 1 && targets[0] === "ENEMY" ? source.match(/applies ([A-Z][A-Za-z '’-]+?) to your target[,\.]/i)?.[1] : void 0;
-    return { targets, text, name };
+    const source2 = skill.officialDescription || "";
+    const name = targets.length === 1 && targets[0] === "SELF" ? source2.match(/applies ([A-Z][A-Za-z '’-]+?) to yourself[,\.]/i)?.[1] : targets.length === 1 && targets[0] === "ENEMY" ? source2.match(/applies ([A-Z][A-Za-z '’-]+?) to your target[,\.]/i)?.[1] : void 0;
+    return { targets, text: text2, name };
   });
 }
 
@@ -177,11 +237,53 @@ function TargetEffects({ skill }) {
       /^(?:Note:|Lưu ý|Nếu|Khi)/i.test(effect.text) ? "\u0110I\u1EC0U KI\u1EC6N" : "HI\u1EC6U \u1EE8NG"
     ] }) }),
     /* @__PURE__ */ jsxs2("div", { children: [
-      effect.name && /* @__PURE__ */ jsx2("strong", { children: effect.name }),
-      /* @__PURE__ */ jsx2("p", { children: effect.text })
+      skill.classId !== "aegirs-unnamed-hunter" && effect.name && /* @__PURE__ */ jsx2("strong", { children: effect.name }),
+      /* @__PURE__ */ jsx2("p", { style: skill.classId === "aegirs-unnamed-hunter" ? { whiteSpace: "pre-line" } : void 0, children: effect.text })
     ] })
   ] }, i)) });
 }
+
+// src/content/classes/aegir-humanity.json
+var aegir_humanity_default = {
+  classId: "aegirs-unnamed-hunter",
+  resource: {
+    name: "Humanity",
+    minimum: 0,
+    maximum: 25,
+    initial: 25,
+    automaticCombatRecovery: false,
+    naturalRecovery: "Rest",
+    skillCosts: { "1": 1, "2": 1, "3": 1, "4": 1, "5": 2 },
+    autoAttackHoldsAtOrBelow: 2,
+    passiveCost: 0,
+    finisherRecovery: { zero: 0, partialMinStacks: 1, partial: 10, fullAtStacks: 20 },
+    description: [
+      "Class s\u1EED d\u1EE5ng Humanity thay cho Mana (t\u1ED1i \u0111a 25). Skill 1\u20134 ti\xEAu hao 1 Humanity, Skill 5 ti\xEAu hao 2 Humanity.",
+      "Auto Attack t\u1EA1m d\u1EEBng khi c\xF2n 2 Humanity tr\u1EDF xu\u1ED1ng v\xE0 t\u1EF1 ch\u1EA1y l\u1EA1i khi c\xF3 tr\xEAn 2. Humanity \u0111\u01B0\u1EE3c h\u1ED3i ph\u1EE5c th\xF4ng qua Rest, Skill 5 v\xE0 Homeland Elegy."
+    ]
+  },
+  items: {
+    heading: "Aegir Nameless Hunter",
+    description: "Item ti\xEAu hao d\xE0nh ri\xEAng cho ANH, cho ph\xE9p h\u1ED3i ph\u1EE5c Humanity trong t\xECnh hu\u1ED1ng kh\u1EA9n c\u1EA5p.",
+    items: [
+      {
+        id: "wish-of-hunter",
+        name: "Homeland Elegy",
+        type: "Class Consumption Item",
+        classId: "aegirs-unnamed-hunter",
+        summary: "Ch\u1EC9 c\xF3 th\u1EC3 s\u1EED d\u1EE5ng khi Humanity d\u01B0\u1EDBi 5. H\u1ED3i 10 Humanity v\xE0 gi\u1EA3m 5 stack Corrupted Hunter c\u1EE7a b\u1EA3n th\xE2n. L\xE0m m\u1EDBi th\u1EDDi h\u1EA1n Corrupted Hunter th\xE0nh 6 gi\xE2y n\u1EBFu v\u1EABn c\xF2n stack. Th\u1EDDi gian h\u1ED3i: 30 gi\xE2y.",
+        group: "consumable",
+        image: "/images/aqw/class-items/tidal-elegy.png",
+        cooldownSeconds: 30,
+        humanityCost: 0,
+        humanityBelow: 5,
+        humanityRecovery: 10,
+        corruptedHunterLoss: 5,
+        lore: "L\u1EDDi bi ca v\u1EC1 qu\xEA h\u01B0\u01A1ng \u0111\xE3 ch\xECm gi\xFAp ng\u01B0\u1EDDi th\u1EE3 s\u0103n nh\u1EDB l\u1EA1i m\xECnh v\xE0 t\u1EA1m ch\u1ED1ng l\u1EA1i s\u1EF1 tha h\xF3a."
+      }
+    ]
+  }
+};
 
 // src/content/classes/calendar-items.json
 var calendar_items_default = {
@@ -436,7 +538,7 @@ var calendar_items_default = {
 // src/features/classes/CalendarConsumables.tsx
 import {
   Zap,
-  Flame as Flame2,
+  Flame as Flame3,
   ShieldAlert,
   CircleHelp,
   Hourglass,
@@ -446,20 +548,36 @@ import {
 import { useId as useId2, useState as useState3 } from "react";
 
 // src/features/classes/SkillSequenceFlow.tsx
-import { ArrowRight, Repeat2, Flame, TriangleAlert } from "lucide-react";
+import { ArrowRight, Repeat2, Flame as Flame2, TriangleAlert } from "lucide-react";
 
 // src/features/classes/SkillIcon.tsx
 import { useEffect, useState as useState2 } from "react";
+import { Sword, Sigma, Shield, Waves, Flame } from "lucide-react";
 import { jsx as jsx3 } from "react/jsx-runtime";
+var conceptIcons = { slash: Sword, equation: Sigma, covenant: Shield, migration: Waves, extinction: Flame };
 function SkillIcon({
   skill,
   eager = false
 }) {
   const [failed, setFailed] = useState2(false);
   const a = skill.iconAsset;
-  useEffect(() => setFailed(false), [a?.imagePath]);
+  const conceptImage = skill.conceptImage;
+  useEffect(() => setFailed(false), [a?.imagePath, conceptImage]);
   const usable = a?.verificationStatus === "verified" && a.usageStatus === "approved_noncommercial" && a.skillId === skill.id && a.classId === skill.classId;
-  return /* @__PURE__ */ jsx3("span", { className: "ability-icon", "data-skill-id": skill.id, children: usable && !failed ? /* @__PURE__ */ jsx3(
+  const ConceptIcon = skill.conceptIcon && conceptIcons[skill.conceptIcon];
+  return /* @__PURE__ */ jsx3("span", { className: "ability-icon", "data-skill-id": skill.id, children: conceptImage && !failed ? /* @__PURE__ */ jsx3(
+    "img",
+    {
+      src: conceptImage,
+      alt: skill.name,
+      width: 256,
+      height: 256,
+      style: { border: 0, objectFit: "contain" },
+      loading: eager ? "eager" : "lazy",
+      decoding: "async",
+      onError: () => setFailed(true)
+    }
+  ) : usable && !failed ? /* @__PURE__ */ jsx3(
     "img",
     {
       src: a.imagePath,
@@ -471,7 +589,7 @@ function SkillIcon({
       onError: () => setFailed(true)
     },
     a.imagePath
-  ) : /* @__PURE__ */ jsx3(
+  ) : ConceptIcon ? /* @__PURE__ */ jsx3("span", { className: "ability-icon-pending", role: "img", "aria-label": skill.name, children: /* @__PURE__ */ jsx3(ConceptIcon, { size: 20, "aria-hidden": "true" }) }) : /* @__PURE__ */ jsx3(
     "span",
     {
       className: "ability-icon-pending",
@@ -526,7 +644,7 @@ function SkillSequenceFlow({
   }) });
 }
 function FlowLabel({ label, kind }) {
-  const Icon = kind === "warning" ? TriangleAlert : kind === "loop" || kind === "spam" || kind === "cooldown" ? Repeat2 : Flame;
+  const Icon = kind === "warning" ? TriangleAlert : kind === "loop" || kind === "spam" || kind === "cooldown" ? Repeat2 : Flame2;
   return /* @__PURE__ */ jsxs3("h4", { className: "combo-flow-label", children: [
     /* @__PURE__ */ jsx4(Icon, { size: 15 }),
     label
@@ -534,8 +652,9 @@ function FlowLabel({ label, kind }) {
 }
 
 // src/features/classes/CalendarConsumables.tsx
-import { jsx as jsx5, jsxs as jsxs4 } from "react/jsx-runtime";
+import { Fragment, jsx as jsx5, jsxs as jsxs4 } from "react/jsx-runtime";
 var itemSets = calendar_items_default;
+var aegirItems = aegir_humanity_default.items.items.map((item) => ({ ...item, group: "consumable" }));
 function yearFor(classId) {
   if (/^calendar-(?:corrupted|timeless)-chronomancer$/.test(classId ?? ""))
     return "2019";
@@ -555,7 +674,7 @@ function IconArt({ item }) {
       decoding: "async",
       width: 42,
       height: 42,
-      onError: () => setFailedImage(item.image)
+      onError: () => setFailedImage(item.image ?? void 0)
     }
   ) : /* @__PURE__ */ jsx5(
     "span",
@@ -571,37 +690,45 @@ function findSetupItems(classId, comboTitle, sourceText) {
   const year = yearFor(classId);
   if (!year) return [];
   const items = itemSets[year].items;
-  const source = sourceText.toLowerCase();
+  const source2 = sourceText.toLowerCase();
   const title = comboTitle.toLowerCase();
-  const matches = (item, text) => {
+  const matches = (item, text2) => {
     const short = item.name.replace(/^Hourglass of |^Timepiece of /i, "").toLowerCase();
-    return text.includes(item.name.toLowerCase()) || new RegExp(
+    return text2.includes(item.name.toLowerCase()) || new RegExp(
       `\\b${short.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`,
       "i"
-    ).test(text);
+    ).test(text2);
   };
-  const hourglass = items.find((item) => item.group === "hourglass" && matches(item, source)) || (/hourglass/i.test(source) ? items.find((item) => item.group === "hourglass" && matches(item, title)) : void 0);
-  const other = items.find((item) => item.group === "other" && matches(item, source)) || (/corruption|timepiece/i.test(source) ? items.find((item) => item.group === "other" && matches(item, title)) : void 0);
+  const hourglass = items.find((item) => item.group === "hourglass" && matches(item, source2)) || (/hourglass/i.test(source2) ? items.find((item) => item.group === "hourglass" && matches(item, title)) : void 0);
+  const other = items.find((item) => item.group === "other" && matches(item, source2)) || (/corruption|timepiece/i.test(source2) ? items.find((item) => item.group === "other" && matches(item, title)) : void 0);
   return [hourglass, other].filter((item) => !!item).sort(
-    (a, b) => source.indexOf(a.name.toLowerCase()) - source.indexOf(b.name.toLowerCase())
+    (a, b) => source2.indexOf(a.name.toLowerCase()) - source2.indexOf(b.name.toLowerCase())
   );
 }
 function CalendarSetup({
   classId,
   comboTitle,
-  text
+  text: text2,
+  itemId
 }) {
+  const conceptItem = classId === aegir_humanity_default.classId ? aegirItems.find((item) => item.id === itemId) : void 0;
+  if (conceptItem) {
+    return /* @__PURE__ */ jsx5("div", { className: "calendar-item-setup", children: /* @__PURE__ */ jsxs4("span", { className: "calendar-item-chip", children: [
+      /* @__PURE__ */ jsx5(IconArt, { item: conceptItem }),
+      conceptItem.name
+    ] }) });
+  }
   const year = yearFor(classId);
-  if (!year) return /* @__PURE__ */ jsx5("p", { children: text });
-  const items = findSetupItems(classId, comboTitle, text);
-  if (!items.length) return /* @__PURE__ */ jsx5("p", { children: text });
+  if (!year) return /* @__PURE__ */ jsx5("p", { children: text2 });
+  const items = findSetupItems(classId, comboTitle, text2);
+  if (!items.length) return /* @__PURE__ */ jsx5("p", { children: text2 });
   return /* @__PURE__ */ jsxs4(
     "div",
     {
       className: "calendar-item-setup",
       "aria-label": "Class items d\xF9ng \u0111\u1EC3 kh\u1EDFi \u0111\u1ED9ng combo",
       children: [
-        /* @__PURE__ */ jsx5("small", { children: /lại/i.test(text) ? "D\xF9ng l\u1EA1i t\u1EA1i b\u01B0\u1EDBc n\xE0y:" : /trang bị/i.test(text) ? "Tr\u01B0\u1EDBc tr\u1EADn: k\xEDch ho\u1EA1t \u2192 trang b\u1ECB" : "D\xF9ng t\u1EA1i b\u01B0\u1EDBc n\xE0y:" }),
+        /* @__PURE__ */ jsx5("small", { children: /lại/i.test(text2) ? "D\xF9ng l\u1EA1i t\u1EA1i b\u01B0\u1EDBc n\xE0y:" : /trang bị/i.test(text2) ? "Tr\u01B0\u1EDBc tr\u1EADn: k\xEDch ho\u1EA1t \u2192 trang b\u1ECB" : "D\xF9ng t\u1EA1i b\u01B0\u1EDBc n\xE0y:" }),
         items.map((item) => /* @__PURE__ */ jsxs4("span", { className: "calendar-item-chip", children: [
           /* @__PURE__ */ jsx5(IconArt, { item }),
           item.name
@@ -612,7 +739,7 @@ function CalendarSetup({
 }
 function AbyssalConditionIcons({
   classId,
-  text,
+  text: text2,
   skills,
   onSelect
 }) {
@@ -630,11 +757,11 @@ function AbyssalConditionIcons({
       effect: "Skill 3 \u2192 Haste",
       Icon: Zap
     },
-    { slot: 5, when: "Thi\u1EBFu mana", effect: "Ng\u1EEBng d\xF9ng skill 5", Icon: Flame2 },
+    { slot: 5, when: "Thi\u1EBFu mana", effect: "Ng\u1EEBng d\xF9ng skill 5", Icon: Flame3 },
     { slot: 4, when: "C\u1EA7n h\u1ED3i m\xE1u", effect: "D\xF9ng skill 4", Icon: CircleHelp }
   ];
   const supported = cases.filter(
-    ({ slot }) => slot === 3 ? /vantage.point/i.test(text) : slot === 5 ? /mana.*ngưng sử dụng 5/i.test(text) : /heal.*sử dụng 4/i.test(text)
+    ({ slot }) => slot === 3 ? /vantage.point/i.test(text2) : slot === 5 ? /mana.*ngưng sử dụng 5/i.test(text2) : /heal.*sử dụng 4/i.test(text2)
   );
   if (!supported.length) return null;
   return /* @__PURE__ */ jsx5("div", { className: "combo-conditional-guide", "aria-label": "\u0110i\u1EC1u ki\u1EC7n d\xF9ng skill", children: supported.map(({ slot, when, effect, Icon }, i) => /* @__PURE__ */ jsxs4("div", { children: [
@@ -678,8 +805,8 @@ function ClassCombos({
     const normalized2 = canonical(note);
     return normalized2.length > 0 && !flowText.has(normalized2) && normalized2 !== canonical(active?.explanation || "") && all.findIndex((n) => canonical(n) === normalized2) === index;
   });
-  return /* @__PURE__ */ jsxs5("section", { className: "class-section", id: "combo", "aria-labelledby": "combo-title", children: [
-    /* @__PURE__ */ jsx6("div", { className: "class-section-title", children: /* @__PURE__ */ jsx6("h2", { id: "combo-title", tabIndex: -1, children: "H\u01B0\u1EDBng d\u1EABn combo" }) }),
+  return /* @__PURE__ */ jsxs5("section", { className: "class-section", id: "combo", "aria-labelledby": "combo-title", "data-class-id": classId, children: [
+    /* @__PURE__ */ jsx6("div", { className: "class-section-title", children: /* @__PURE__ */ jsx6("h2", { id: "combo-title", tabIndex: -1, children: classId === aegir_concept_default.id && combos.length === 1 ? active?.title : "H\u01B0\u1EDBng d\u1EABn combo" }) }),
     active ? /* @__PURE__ */ jsxs5("div", { className: "class-combo-book", "data-ui": "class-codex", children: [
       combos.length > 1 && /* @__PURE__ */ jsx6(
         "div",
@@ -765,7 +892,8 @@ function ClassCombos({
                     {
                       classId,
                       comboTitle: active.title,
-                      text: flow.label
+                      text: flow.label,
+                      itemId: flow.itemId
                     }
                   ),
                   flow.sequences.map((sequence, i) => /* @__PURE__ */ jsxs5("div", { children: [
@@ -795,7 +923,7 @@ function ClassCombos({
                       }
                     }
                   ),
-                  flows.find((f) => f.sourceText === flow.sourceText)?.id === flow.id && /* @__PURE__ */ jsx6(ComboContext, { text: flow.sourceText })
+                  flow.showInstruction ? /* @__PURE__ */ jsx6("p", { className: "combo-flow-condition", children: flow.sourceText }) : flows.find((f) => f.sourceText === flow.sourceText)?.id === flow.id && /* @__PURE__ */ jsx6(ComboContext, { text: flow.sourceText })
                 ]
               },
               flow.id
@@ -827,9 +955,18 @@ var class_roles_default = ["DPS", "Tank", "Support", "Healer", "Solo", "Farming"
 var abbreviations_runtime_default = [{ classId: "abyssal-angel-aa-abyssal-angel-s-shadow-aas", officialName: "Abyssal Angel", primary: true, primaryAbbreviation: "AA", alternativeAbbreviations: [], nicknames: [], familyId: "abyssal-angel-aa-abyssal-angel-s-shadow-aas" }, { classId: "alpha-omega-doommega-ao", officialName: "Alpha Omega", primary: true, primaryAbbreviation: "AO", alternativeAbbreviations: [], nicknames: [], familyId: "alpha-omega-doommega-ao" }, { classId: "alpha-pirate-pirate", officialName: "Alpha Pirate", primary: true, primaryAbbreviation: "AP", alternativeAbbreviations: [], nicknames: [], familyId: "alpha-pirate-pirate" }, { classId: "alpha-pirate-pirate", officialName: "Pirate", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "alpha-pirate-pirate" }, { classId: "arachnomancer-arach", officialName: "Arachnomancer", primary: true, primaryAbbreviation: "Arach", alternativeAbbreviations: [], nicknames: [], familyId: "arachnomancer-arach" }, { classId: "arcana-invoker-ai", officialName: "Arcana Invoker", primary: true, primaryAbbreviation: "AI", alternativeAbbreviations: [], nicknames: [], familyId: "arcana-invoker-ai" }, { classId: "archfiend-af", officialName: "ArchFiend", primary: true, primaryAbbreviation: "AF", alternativeAbbreviations: [], nicknames: [], familyId: "archfiend-af" }, { classId: "archmage-am", officialName: "ArchMage", primary: true, primaryAbbreviation: "AM", alternativeAbbreviations: [], nicknames: [], familyId: "archmage-am" }, { classId: "archpaladin-ap", officialName: "ArchPaladin", primary: true, primaryAbbreviation: "AP", alternativeAbbreviations: [], nicknames: [], familyId: "archpaladin-ap" }, { classId: "artifact-antique-hunter-ah", officialName: "Artifact Hunter", primary: true, primaryAbbreviation: "AH", alternativeAbbreviations: [], nicknames: [], familyId: "artifact-antique-hunter-ah" }, { classId: "artifact-antique-hunter-ah", officialName: "Antique Hunter", primary: false, primaryAbbreviation: "AH", alternativeAbbreviations: [], nicknames: [], familyId: "artifact-antique-hunter-ah" }, { classId: "bard-troubador-of-love", officialName: "Bard", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "bard-troubador-of-love" }, { classId: "barber", officialName: "Barber", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "barber" }, { classId: "battlemage-dark-royal-battlemage-dbm-rbm", officialName: "BattleMage", primary: true, primaryAbbreviation: "RBM", alternativeAbbreviations: [], nicknames: [], familyId: "battlemage-dark-royal-battlemage-dbm-rbm" }, { classId: "beastmaster", officialName: "BeastMaster", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "beastmaster" }, { classId: "berserker-beta-berserker-brutal-berserker", officialName: "Berserker", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: ["Zerker"], familyId: "berserker-beta-berserker-brutal-berserker" }, { classId: "berserker-beta-berserker-brutal-berserker", officialName: "Brutal Berserker", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "berserker-beta-berserker-brutal-berserker" }, { classId: "blaze-binder-bb-firelord-summoner-fls", officialName: "Blaze Binder", primary: true, primaryAbbreviation: "BB", alternativeAbbreviations: [], nicknames: [], familyId: "blaze-binder-bb-firelord-summoner-fls" }, { classId: "blood-ancient-ba", officialName: "Blood Ancient", primary: true, primaryAbbreviation: "BA", alternativeAbbreviations: [], nicknames: [], familyId: "blood-ancient-ba" }, { classId: "blood-titan-bt-frostblood-titan-fbt", officialName: "Blood Titan", primary: true, primaryAbbreviation: "BT", alternativeAbbreviations: [], nicknames: [], familyId: "blood-titan-bt-frostblood-titan-fbt" }, { classId: "blood-titan-bt-frostblood-titan-fbt", officialName: "Frostblood Titan", primary: false, primaryAbbreviation: "FBT", alternativeAbbreviations: [], nicknames: [], familyId: "blood-titan-bt-frostblood-titan-fbt" }, { classId: "chaos-avenger-cav", officialName: "Chaos Avenger", primary: true, primaryAbbreviation: "CAv", alternativeAbbreviations: [], nicknames: [], familyId: "chaos-avenger-cav" }, { classId: "chaos-shaper-csp", officialName: "Chaos Shaper", primary: true, primaryAbbreviation: "CSP", alternativeAbbreviations: [], nicknames: [], familyId: "chaos-shaper-csp" }, { classId: "chaos-slayer-cs-chaos-champion-prime-ccp", officialName: "Chaos Slayer Berserker", primary: true, primaryAbbreviation: "CS", alternativeAbbreviations: [], nicknames: [], familyId: "chaos-slayer-cs-chaos-champion-prime-ccp" }, { classId: "chrono-assassin-ca", officialName: "Chrono Assassin", primary: true, primaryAbbreviation: "CA", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-assassin-ca" }, { classId: "chunin-imperial-chunin-imc", officialName: "Chunin", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "chunin-imperial-chunin-imc" }, { classId: "chunin-imperial-chunin-imc", officialName: "Imperial Chunin", primary: false, primaryAbbreviation: "ImC", alternativeAbbreviations: [], nicknames: [], familyId: "chunin-imperial-chunin-imc" }, { classId: "classic-legion-doomknight-cldk", officialName: "Classic Legion DoomKnight", primary: true, primaryAbbreviation: "CLDK", alternativeAbbreviations: [], nicknames: [], familyId: "classic-legion-doomknight-cldk" }, { classId: "classic-ninja", officialName: "Classic Ninja", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "classic-ninja" }, { classId: "cryomancer-cryo-dark-sakura-cryomancer", officialName: "Cryomancer", primary: true, primaryAbbreviation: "Cryo", alternativeAbbreviations: [], nicknames: [], familyId: "cryomancer-cryo-dark-sakura-cryomancer" }, { classId: "cryomancer-cryo-dark-sakura-cryomancer", officialName: "Sakura Cryomancer", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "cryomancer-cryo-dark-sakura-cryomancer" }, { classId: "daimon", officialName: "Daimon", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "daimon" }, { classId: "dark-lord-dl-darkside", officialName: "Dark Lord", primary: true, primaryAbbreviation: "DL", alternativeAbbreviations: [], nicknames: [], familyId: "dark-lord-dl-darkside" }, { classId: "darkblood-stormking-dbsk", officialName: "Darkblood StormKing", primary: true, primaryAbbreviation: "DBSK", alternativeAbbreviations: [], nicknames: [], familyId: "darkblood-stormking-dbsk" }, { classId: "deathknight-dk", officialName: "DeathKnight", primary: true, primaryAbbreviation: "DK", alternativeAbbreviations: [], nicknames: [], familyId: "deathknight-dk" }, { classId: "deathknight-lord-dkl", officialName: "DeathKnight Lord", primary: true, primaryAbbreviation: "DKL", alternativeAbbreviations: [], nicknames: [], familyId: "deathknight-lord-dkl" }, { classId: "doomknight-dmk", officialName: "DoomKnight", primary: true, primaryAbbreviation: "DmK", alternativeAbbreviations: [], nicknames: [], familyId: "doomknight-dmk" }, { classId: "dragon-drakkar-draco-knight-drk", officialName: "Dragon Knight", primary: true, primaryAbbreviation: "DrK", alternativeAbbreviations: [], nicknames: [], familyId: "dragon-drakkar-draco-knight-drk" }, { classId: "dragon-of-time-dt-edot", officialName: "Dragon of Time", primary: true, primaryAbbreviation: "DT", alternativeAbbreviations: ["EDoT"], nicknames: [], familyId: "dragon-of-time-dt-edot" }, { classId: "dragon-dragonsoul-shadow-dragon-shinobi-dss-sds", officialName: "Dragon Shinobi", primary: true, primaryAbbreviation: "DSS", alternativeAbbreviations: [], nicknames: [], familyId: "dragon-dragonsoul-shadow-dragon-shinobi-dss-sds" }, { classId: "dragonlord-drl", officialName: "Dragonlord", primary: true, primaryAbbreviation: "DrL", alternativeAbbreviations: [], nicknames: [], familyId: "dragonlord-drl" }, { classId: "dragonslayer-ds", officialName: "Dragonslayer", primary: true, primaryAbbreviation: "DS", alternativeAbbreviations: [], nicknames: [], familyId: "dragonslayer-ds" }, { classId: "dragonslayer-ds", officialName: "Dragonslayer (Infinity)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "dragonslayer-ds" }, { classId: "drakel-warlord-dw", officialName: "Drakel Warlord", primary: true, primaryAbbreviation: "DW", alternativeAbbreviations: [], nicknames: [], familyId: "drakel-warlord-dw" }, { classId: "elemental-dracomancer-ed-love-caster", officialName: "Elemental Dracomancer", primary: true, primaryAbbreviation: "ED", alternativeAbbreviations: [], nicknames: [], familyId: "elemental-dracomancer-ed-love-caster" }, { classId: "enforcer-protosartorium", officialName: "Enforcer", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "enforcer-protosartorium" }, { classId: "eternal-inversionist-ei", officialName: "Eternal Inversionist", primary: true, primaryAbbreviation: "EI", alternativeAbbreviations: [], nicknames: [], familyId: "eternal-inversionist-ei" }, { classId: "evolved-leprechaun-el", officialName: "Evolved Leprechaun", primary: true, primaryAbbreviation: "EL", alternativeAbbreviations: [], nicknames: [], familyId: "evolved-leprechaun-el" }, { classId: "evolved-pumpkin-lord-epl", officialName: "Evolved Pumpkin Lord", primary: true, primaryAbbreviation: "EPL", alternativeAbbreviations: [], nicknames: [], familyId: "evolved-pumpkin-lord-epl" }, { classId: "evolved-shaman-es", officialName: "Evolved Shaman", primary: true, primaryAbbreviation: "ES", alternativeAbbreviations: [], nicknames: [], familyId: "evolved-shaman-es" }, { classId: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh", officialName: "Exalted Soul Cleaver", primary: true, primaryAbbreviation: "ESC", alternativeAbbreviations: [], nicknames: [], familyId: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh" }, { classId: "flame-dragon-warrior-fdw", officialName: "Flame Dragon Warrior", primary: true, primaryAbbreviation: "FDW", alternativeAbbreviations: [], nicknames: [], familyId: "flame-dragon-warrior-fdw" }, { classId: "frost-spiritreaver-fsr", officialName: "Frost SpiritReaver", primary: true, primaryAbbreviation: "FSR", alternativeAbbreviations: [], nicknames: [], familyId: "frost-spiritreaver-fsr" }, { classId: "frostval-barbarian-fb", officialName: "Frostval Barbarian", primary: true, primaryAbbreviation: "FB", alternativeAbbreviations: [], nicknames: [], familyId: "frostval-barbarian-fb" }, { classId: "glacial-berserker-gb", officialName: "Glacial Berserker", primary: true, primaryAbbreviation: "GB", alternativeAbbreviations: [], nicknames: [], familyId: "glacial-berserker-gb" }, { classId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw", officialName: "Glacial Warlord", primary: true, primaryAbbreviation: "GW", alternativeAbbreviations: [], nicknames: [], familyId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw" }, { classId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw", officialName: "Glaceran Warlord", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw" }, { classId: "grim-necromancer-gn", officialName: "Grim Necromancer", primary: true, primaryAbbreviation: "GN", alternativeAbbreviations: [], nicknames: [], familyId: "grim-necromancer-gn" }, { classId: "guardian", officialName: "Guardian", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "guardian" }, { classId: "healer-acolyte-witch", officialName: "Healer", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "healer-acolyte-witch" }, { classId: "highseas-commander-hsc", officialName: "HighSeas Commander", primary: true, primaryAbbreviation: "HSC", alternativeAbbreviations: [], nicknames: [], familyId: "highseas-commander-hsc" }, { classId: "hollowborn-vindicator-hbv", officialName: "Hollowborn Vindicator", primary: true, primaryAbbreviation: "HBV", alternativeAbbreviations: [], nicknames: [], familyId: "hollowborn-vindicator-hbv" }, { classId: "horc-evader-he", officialName: "Horc Evader", primary: true, primaryAbbreviation: "HE", alternativeAbbreviations: [], nicknames: [], familyId: "horc-evader-he" }, { classId: "kathool-adept-ka", officialName: "Kathool Adept", primary: true, primaryAbbreviation: "KA", alternativeAbbreviations: [], nicknames: [], familyId: "kathool-adept-ka" }, { classId: "king-s-echo-ke", officialName: "King's Echo", primary: true, primaryAbbreviation: "KE", alternativeAbbreviations: [], nicknames: [], familyId: "king-s-echo-ke" }, { classId: "legendary-hero-lh-dark-legendary-hero-dlh", officialName: "Legendary Hero", primary: true, primaryAbbreviation: "LH", alternativeAbbreviations: [], nicknames: [], familyId: "legendary-hero-lh-dark-legendary-hero-dlh" }, { classId: "legendary-hero-lh-dark-legendary-hero-dlh", officialName: "Dark Legendary Hero", primary: false, primaryAbbreviation: "DLH", alternativeAbbreviations: [], nicknames: [], familyId: "legendary-hero-lh-dark-legendary-hero-dlh" }, { classId: "legendary-ultra-mythic-elemental-warrior-lew-uew-mew", officialName: "Legendary Elemental Warrior", primary: true, primaryAbbreviation: "LEW", alternativeAbbreviations: [], nicknames: [], familyId: "legendary-ultra-mythic-elemental-warrior-lew-uew-mew" }, { classId: "legion-doomknight-ldk", officialName: "Legion DoomKnight", primary: true, primaryAbbreviation: "LDK", alternativeAbbreviations: [], nicknames: [], familyId: "legion-doomknight-ldk" }, { classId: "legion-revenant-lr", officialName: "Legion Revenant", primary: true, primaryAbbreviation: "LR", alternativeAbbreviations: [], nicknames: [], familyId: "legion-revenant-lr" }, { classId: "lich", officialName: "Lich", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "lich" }, { classId: "lightcaster-lc", officialName: "LightCaster", primary: true, primaryAbbreviation: "LC", alternativeAbbreviations: [], nicknames: [], familyId: "lightcaster-lc" }, { classId: "lord-of-order-loo", officialName: "Lord Of Order", primary: true, primaryAbbreviation: "LoO", alternativeAbbreviations: ["LOO"], nicknames: ["Lorder"], familyId: "lord-of-order-loo" }, { classId: "lycan", officialName: "Lycan", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "lycan" }, { classId: "mage-sorcerer", officialName: "Mage", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "mage-sorcerer" }, { classId: "martial-artist-ma-master-martial-artist-mma", officialName: "Martial Artist", primary: true, primaryAbbreviation: "MA", alternativeAbbreviations: [], nicknames: [], familyId: "martial-artist-ma-master-martial-artist-mma" }, { classId: "martial-artist-ma-master-martial-artist-mma", officialName: "Master Martial Artist", primary: false, primaryAbbreviation: "MMA", alternativeAbbreviations: [], nicknames: [], familyId: "martial-artist-ma-master-martial-artist-mma" }, { classId: "master-ranger-mr-ranger", officialName: "Master Ranger", primary: true, primaryAbbreviation: "MR", alternativeAbbreviations: [], nicknames: [], familyId: "master-ranger-mr-ranger" }, { classId: "master-ranger-mr-ranger", officialName: "Ranger", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "master-ranger-mr-ranger" }, { classId: "mechajouster-mj", officialName: "MechaJouster", primary: true, primaryAbbreviation: "MJ", alternativeAbbreviations: [], nicknames: [], familyId: "mechajouster-mj" }, { classId: "mindbreaker-mb", officialName: "MindBreaker", primary: true, primaryAbbreviation: "MB", alternativeAbbreviations: [], nicknames: [], familyId: "mindbreaker-mb" }, { classId: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc", officialName: "Naval Commander", primary: true, primaryAbbreviation: "NC", alternativeAbbreviations: [], nicknames: [], familyId: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc" }, { classId: "necromancer-necro-pinkomancer", officialName: "Necromancer", primary: true, primaryAbbreviation: "Necro", alternativeAbbreviations: [], nicknames: [], familyId: "necromancer-necro-pinkomancer" }, { classId: "ninja-assassin-ninja-warrior", officialName: "Ninja", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "ninja-assassin-ninja-warrior" }, { classId: "northlands-monk-nlm", officialName: "Northlands Monk", primary: true, primaryAbbreviation: "NLM", alternativeAbbreviations: [], nicknames: [], familyId: "northlands-monk-nlm" }, { classId: "northlands-monk-nlm", officialName: "Northlands Monk (Free Player)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "northlands-monk-nlm" }, { classId: "oracle", officialName: "Oracle", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "oracle" }, { classId: "paladin-silver-paladin", officialName: "Paladin", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: ["Pally"], familyId: "paladin-silver-paladin" }, { classId: "paladin-silver-paladin", officialName: "Silver Paladin", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "paladin-silver-paladin" }, { classId: "prismatic-evolved-clawsuit-pcs-ecs", officialName: "Prismatic ClawSuit", primary: true, primaryAbbreviation: "PCS", alternativeAbbreviations: [], nicknames: [], familyId: "prismatic-evolved-clawsuit-pcs-ecs" }, { classId: "psionic-mindbreaker-pmb", officialName: "Psionic MindBreaker", primary: true, primaryAbbreviation: "PMB", alternativeAbbreviations: [], nicknames: [], familyId: "psionic-mindbreaker-pmb" }, { classId: "pyromancer-pyro-pink-romancer-pr", officialName: "Pyromancer", primary: true, primaryAbbreviation: "Pyro", alternativeAbbreviations: [], nicknames: [], familyId: "pyromancer-pyro-pink-romancer-pr" }, { classId: "rogue-renegade", officialName: "Rogue", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "rogue-renegade" }, { classId: "scarlet-sorceress-ss", officialName: "Scarlet Sorceress", primary: true, primaryAbbreviation: "SS", alternativeAbbreviations: [], nicknames: [], familyId: "scarlet-sorceress-ss" }, { classId: "scion-of-flames-sof", officialName: "Scion of Flames", primary: true, primaryAbbreviation: "SoF", alternativeAbbreviations: [], nicknames: [], familyId: "scion-of-flames-sof" }, { classId: "sentinel", officialName: "Sentinel", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "sentinel" }, { classId: "shadowscythe-general-ssg", officialName: "ShadowScythe General", primary: true, primaryAbbreviation: "SSG", alternativeAbbreviations: [], nicknames: [], familyId: "shadowscythe-general-ssg" }, { classId: "shaman", officialName: "Shaman", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "shaman" }, { classId: "skycharged-grenadier-scg", officialName: "SkyCharged Grenadier", primary: true, primaryAbbreviation: "SCG", alternativeAbbreviations: [], nicknames: [], familyId: "skycharged-grenadier-scg" }, { classId: "skyguard-grenadier-sgg", officialName: "SkyGuard Grenadier", primary: true, primaryAbbreviation: "SGG", alternativeAbbreviations: [], nicknames: [], familyId: "skyguard-grenadier-sgg" }, { classId: "sovereign-of-storms-sos", officialName: "Sovereign of Storms", primary: true, primaryAbbreviation: "SoS", alternativeAbbreviations: [], nicknames: [], familyId: "sovereign-of-storms-sos" }, { classId: "star-captain-stc", officialName: "Star Captain", primary: true, primaryAbbreviation: "StC", alternativeAbbreviations: [], nicknames: [], familyId: "star-captain-stc" }, { classId: "stone-crusher-sc-infinity-titan-it", officialName: "StoneCrusher", primary: true, primaryAbbreviation: "SC", alternativeAbbreviations: [], nicknames: [], familyId: "stone-crusher-sc-infinity-titan-it" }, { classId: "thief-of-hours-toh", officialName: "Thief of Hours", primary: true, primaryAbbreviation: "ToH", alternativeAbbreviations: [], nicknames: [], familyId: "thief-of-hours-toh" }, { classId: "troll-spellsmith-tss", officialName: "Troll Spellsmith", primary: true, primaryAbbreviation: "TSS", alternativeAbbreviations: [], nicknames: [], familyId: "troll-spellsmith-tss" }, { classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", officialName: "Ultra OmniKnight", primary: true, primaryAbbreviation: "UOK", alternativeAbbreviations: [], nicknames: [], familyId: "ultra-omniknight-uok-dark-ultra-omninight-duon" }, { classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", officialName: "Dark Ultra OmniNight", primary: false, primaryAbbreviation: "DUON", alternativeAbbreviations: [], nicknames: [], familyId: "ultra-omniknight-uok-dark-ultra-omninight-duon" }, { classId: "undead-goat-unundead-goat-ug", officialName: "Undead Goat", primary: true, primaryAbbreviation: "UG", alternativeAbbreviations: [], nicknames: [], familyId: "undead-goat-unundead-goat-ug" }, { classId: "undeadslayer-us", officialName: "UndeadSlayer", primary: true, primaryAbbreviation: "US", alternativeAbbreviations: [], nicknames: [], familyId: "undeadslayer-us" }, { classId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl", officialName: "Vampire Lord", primary: true, primaryAbbreviation: "VL", alternativeAbbreviations: [], nicknames: [], familyId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl" }, { classId: "verus-doomknight-vdk", officialName: "Verus DoomKnight", primary: true, primaryAbbreviation: "VDK", alternativeAbbreviations: [], nicknames: [], familyId: "verus-doomknight-vdk" }, { classId: "vindicator-of-they-vot-the-collector-tc", officialName: "Vindicator Of They", primary: true, primaryAbbreviation: "VoT", alternativeAbbreviations: [], nicknames: [], familyId: "vindicator-of-they-vot-the-collector-tc" }, { classId: "void-highlord-vhl-debris-highlord-dhl", officialName: "Void Highlord", primary: true, primaryAbbreviation: "VHL", alternativeAbbreviations: [], nicknames: [], familyId: "void-highlord-vhl-debris-highlord-dhl" }, { classId: "void-highlord-vhl-debris-highlord-dhl", officialName: "Debris Highlord", primary: false, primaryAbbreviation: "DHL", alternativeAbbreviations: [], nicknames: [], familyId: "void-highlord-vhl-debris-highlord-dhl" }, { classId: "warrior-beast-warrior-pumpkin-lord-warlord", officialName: "Warrior", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "warrior-beast-warrior-pumpkin-lord-warlord" }, { classId: "yami-no-ronin-ynr", officialName: "Yami no Ronin", primary: true, primaryAbbreviation: "YnR", alternativeAbbreviations: [], nicknames: [], familyId: "yami-no-ronin-ynr" }, { classId: "chronomancer-cm-chronomancer-prime-cmp", officialName: "Chronomancer", primary: true, primaryAbbreviation: "CM", alternativeAbbreviations: [], nicknames: [], familyId: "chronomancer-cm-chronomancer-prime-cmp" }, { classId: "chronomancer-cm-chronomancer-prime-cmp", officialName: "Chronomancer Prime", primary: false, primaryAbbreviation: "CMP", alternativeAbbreviations: [], nicknames: [], familyId: "chronomancer-cm-chronomancer-prime-cmp" }, { classId: "infinity-interstellar-knight-ik", officialName: "Infinity Knight", primary: true, primaryAbbreviation: "IK", alternativeAbbreviations: [], nicknames: [], familyId: "infinity-interstellar-knight-ik" }, { classId: "shadowwalker-stalker-weaver-of-time-swot-ssot", officialName: "ShadowWalker of Time", primary: true, primaryAbbreviation: "SWoT", alternativeAbbreviations: [], nicknames: [], familyId: "shadow-of-time" }, { classId: "shadowwalker-stalker-weaver-of-time-swot-ssot", officialName: "ShadowStalker of Time", primary: false, primaryAbbreviation: "SSoT", alternativeAbbreviations: [], nicknames: [], familyId: "shadow-of-time" }, { classId: "shadowwalker-stalker-weaver-of-time-swot-ssot", officialName: "ShadowWeaver of Time", primary: false, primaryAbbreviation: "SWoT", alternativeAbbreviations: [], nicknames: [], familyId: "shadow-of-time" }, { classId: "eternal-immortal-empyrean-chronomancer-ecm-icm", officialName: "Eternal Chronomancer", primary: true, primaryAbbreviation: "IC", alternativeAbbreviations: ["ECM"], nicknames: [], familyId: "eternal-immortal-empyrean-chronomancer-ecm-icm" }, { classId: "phantom-phantasm-chronomancer-phcm", officialName: "Phantom Chronomancer", primary: true, primaryAbbreviation: "PhCM", alternativeAbbreviations: [], nicknames: [], familyId: "phantom-phantasm-chronomancer-phcm" }, { classId: "phantom-phantasm-chronomancer-phcm", officialName: "Phantasm Chronomancer", primary: false, primaryAbbreviation: "PhCM", alternativeAbbreviations: [], nicknames: [], familyId: "phantom-phantasm-chronomancer-phcm" }, { classId: "archivist-of-time-temporis-aot", officialName: "Archivist of Time", primary: true, primaryAbbreviation: "AoT", alternativeAbbreviations: [], nicknames: [], familyId: "archivist-of-time-temporis-aot" }, { classId: "cardclasher-cc", officialName: "CardClasher", primary: true, primaryAbbreviation: "CC", alternativeAbbreviations: [], nicknames: [], familyId: "cardclasher-cc" }, { classId: "great-thief-gt", officialName: "Great Thief", primary: true, primaryAbbreviation: "GT", alternativeAbbreviations: [], nicknames: [], familyId: "great-thief-gt" }, { classId: "legion-paladin-lp", officialName: "Legion Paladin", primary: true, primaryAbbreviation: "LP", alternativeAbbreviations: [], nicknames: [], familyId: "legion-paladin-lp" }, { classId: "master-of-moglins-mom-dark-master-of-moglins-dmom", officialName: "Master of Moglins", primary: true, primaryAbbreviation: "MoM", alternativeAbbreviations: [], nicknames: [], familyId: "master-of-moglins-mom-dark-master-of-moglins-dmom" }, { classId: "not-a-mod-nam", officialName: "NOT A MOD", primary: true, primaryAbbreviation: "NAM", alternativeAbbreviations: [], nicknames: [], familyId: "not-a-mod-nam" }, { classId: "paladinslayer-ps", officialName: "PaladinSlayer", primary: true, primaryAbbreviation: "PS", alternativeAbbreviations: [], nicknames: [], familyId: "paladinslayer-ps" }, { classId: "calendar-chrono-commandant", officialName: "Chrono Commandant", primary: true, primaryAbbreviation: "CMD", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-command" }, { classId: "calendar-necrotic-chronomancer", officialName: "Necrotic Chronomancer", primary: true, primaryAbbreviation: "NCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-necrotic" }, { classId: "calendar-quantum-chronomancer", officialName: "Quantum Chronomancer", primary: true, primaryAbbreviation: "QCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-quantum" }, { classId: "calendar-chronocommander", officialName: "ChronoCommander", primary: true, primaryAbbreviation: "CMD", alternativeAbbreviations: ["CC"], nicknames: [], familyId: "chrono-command" }, { classId: "calendar-continuum-chronomancer", officialName: "Continuum Chronomancer", primary: true, primaryAbbreviation: "QCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-quantum" }, { classId: "calendar-corrupted-chronomancer", officialName: "Corrupted Chronomancer", primary: true, primaryAbbreviation: "CCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-corrupted" }, { classId: "calendar-nechronomancer", officialName: "Nechronomancer", primary: true, primaryAbbreviation: "NCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-necrotic" }, { classId: "calendar-overworld-chronomancer", officialName: "Overworld Chronomancer", primary: true, primaryAbbreviation: "OCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-underworld" }, { classId: "calendar-timekeeper", officialName: "TimeKeeper", primary: true, primaryAbbreviation: "TK", alternativeAbbreviations: [], nicknames: [], familyId: "timekeeper-timekiller" }, { classId: "calendar-timekiller", officialName: "TimeKiller", primary: true, primaryAbbreviation: "TK", alternativeAbbreviations: [], nicknames: [], familyId: "timekeeper-timekiller" }, { classId: "calendar-timeless-chronomancer", officialName: "Timeless Chronomancer", primary: true, primaryAbbreviation: "TCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-corrupted" }, { classId: "calendar-underworld-chronomancer", officialName: "Underworld Chronomancer", primary: true, primaryAbbreviation: "UCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-underworld" }, { classId: "calendar-chrono-chaorruptor", officialName: "Chrono Chaorruptor", primary: true, primaryAbbreviation: "CCR", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-chaos" }, { classId: "calendar-chronocorruptor", officialName: "ChronoCorruptor", primary: true, primaryAbbreviation: "CCR", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-chaos" }, { classId: "calendar-chrono-dataknight", officialName: "Chrono DataKnight", primary: true, primaryAbbreviation: "CDK", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-dragon" }, { classId: "calendar-chrono-shadowslayer", officialName: "Chrono ShadowSlayer", primary: true, primaryAbbreviation: "CSS", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-shadow-gunslinger" }, { classId: "calendar-chrono-shadowhunter", officialName: "Chrono ShadowHunter", primary: true, primaryAbbreviation: "CSH", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-shadow-gunslinger" }, { classId: "calendar-chrono-dragonknight", officialName: "Chrono DragonKnight", primary: true, primaryAbbreviation: "CDK", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-dragon" }, { classId: "calendar-obsidian-paladin-chronomancer", officialName: "Obsidian Paladin Chronomancer", primary: true, primaryAbbreviation: "PCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-paladin" }, { classId: "calendar-paladin-chronomancer", officialName: "Paladin Chronomancer", primary: true, primaryAbbreviation: "PCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-paladin" }];
 
 // src/lib/class-identity.ts
+var identities = [...abbreviations_runtime_default, {
+  classId: aegir_concept_default.id,
+  officialName: aegir_concept_default.name,
+  primary: true,
+  primaryAbbreviation: aegir_concept_default.abbreviation,
+  alternativeAbbreviations: [],
+  nicknames: aegir_concept_default.legacySearchNames,
+  familyId: aegir_concept_default.id
+}];
 var key = (name) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
 function classIdentity(classId, variantName) {
-  const rows = abbreviations_runtime_default.filter((r) => r.classId === classId);
+  const rows = identities.filter((r) => r.classId === classId);
   if (variantName) return rows.find((r) => key(r.officialName) === key(variantName));
   return rows.find((r) => r.primary) ?? rows[0];
 }
@@ -839,7 +976,7 @@ function classIdentityLabel(classId, variantName) {
   return row.officialName + (row.primaryAbbreviation ? " (" + row.primaryAbbreviation + ")" : "");
 }
 function classIdentityAliases(classId) {
-  return abbreviations_runtime_default.filter((r) => r.classId === classId).flatMap((r) => [r.officialName, ...r.primaryAbbreviation ? [r.primaryAbbreviation] : [], ...r.alternativeAbbreviations, ...r.nicknames]);
+  return identities.filter((r) => r.classId === classId).flatMap((r) => [r.officialName, ...r.primaryAbbreviation ? [r.primaryAbbreviation] : [], ...r.alternativeAbbreviations, ...r.nicknames]);
 }
 
 // src/content/classes/calendar-families.json
@@ -1086,6 +1223,18 @@ function calendarFamily(classId) {
 }
 function primaryCalendarClass(classId) {
   return calendarFamily(classId)?.primaryClassId ?? classId;
+}
+
+// src/lib/class-card-name.ts
+function classCardPresentation(profile) {
+  const family = calendarFamily(profile.id);
+  const variantName = family?.variants[0]?.name;
+  const identity = classIdentity(profile.id, variantName);
+  return { family, identity, name: identity?.officialName ?? variantName ?? profile.name };
+}
+var alphabet = new Intl.Collator("en", { sensitivity: "base", numeric: true });
+function compareClassCards(a, b) {
+  return alphabet.compare(classCardPresentation(a).name, classCardPresentation(b).name) || a.id.localeCompare(b.id, "en");
 }
 
 // src/lib/entity-colors.mjs
@@ -1339,45 +1488,6 @@ var calendar_membership_default = [
     yearSource: "https://aqwwiki.wikidot.com/2023-calendar"
   }
 ];
-
-// src/features/classes/ClassRoles.tsx
-import {
-  Shield,
-  Swords,
-  HeartPulse,
-  HandHelping,
-  Wheat,
-  Compass,
-  BookOpen,
-  Crosshair
-} from "lucide-react";
-import { jsx as jsx7, jsxs as jsxs6 } from "react/jsx-runtime";
-var icons = {
-  Tank: Shield,
-  DPS: Swords,
-  Healer: HeartPulse,
-  Support: HandHelping,
-  Farming: Wheat,
-  Utility: Compass,
-  Solo: Compass,
-  PvP: Crosshair
-};
-function ClassRoles({
-  roles: roles2,
-  primaryOnly = false
-}) {
-  const list = primaryOnly ? roles2.slice(0, 1) : roles2;
-  return /* @__PURE__ */ jsx7("span", { className: "class-role-icons", children: list.length ? list.map((r, i) => {
-    const Icon = icons[r] || BookOpen;
-    return /* @__PURE__ */ jsxs6("span", { "data-primary": i === 0, children: [
-      /* @__PURE__ */ jsx7(Icon, { size: 16, "aria-hidden": "true" }),
-      r
-    ] }, r);
-  }) : /* @__PURE__ */ jsxs6("span", { children: [
-    /* @__PURE__ */ jsx7(BookOpen, { size: 16, "aria-hidden": "true" }),
-    "Ch\u01B0a ph\xE2n lo\u1EA1i"
-  ] }) });
-}
 
 // src/features/classes/ClassDirectory.tsx
 import { useEffect as useEffect2, useState as useState6 } from "react";
@@ -11409,7 +11519,14 @@ var catalog_default = [
 ];
 
 // src/content/classes/index.ts
-var classProfiles = catalog_default;
+var aegirProfile = {
+  ...aegir_concept_default,
+  role: ["DPS", "Solo", "Utility"],
+  difficulty: "Endgame",
+  progressionTier: "Endgame",
+  status: "H\u1ED3 s\u01A1 bi\xEAn so\u1EA1n"
+};
+var classProfiles = [...catalog_default, aegirProfile];
 
 // src/lib/search.ts
 var normalize = (value) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
@@ -11434,6 +11551,17 @@ function isClassBody(value, id) {
 // src/features/classes/ClassAsset.tsx
 import { useState as useState5 } from "react";
 import { UserRound as UserRound2 } from "lucide-react";
+
+// src/content/classes/aegir-portrait.json
+var aegir_portrait_default = {
+  id: "aegir-concept-portrait",
+  imagePath: "/images/aqw/classes/auh-concept-portrait.png",
+  width: 752,
+  height: 1142,
+  fileHash: "f0b7f3c320bcea4a3a236da431f0b24c3a8e31ddac4af971e282eb04b65dddc7",
+  source: "user-provided:Skadi-Test.png",
+  originalFilename: "Skadi-Test.png"
+};
 
 // src/content/classes/portraits.json
 var portraits_default = [
@@ -12766,7 +12894,7 @@ var home_starters_default = [
 ];
 
 // src/features/classes/ClassAsset.tsx
-import { jsx as jsx8, jsxs as jsxs7 } from "react/jsx-runtime";
+import { jsx as jsx7, jsxs as jsxs6 } from "react/jsx-runtime";
 function ClassAsset({
   id,
   name,
@@ -12774,34 +12902,42 @@ function ClassAsset({
   eager = false
 }) {
   const modernWarrior = id === "class-warrior-beast-warrior-pumpkin-lord-warlord" ? home_starters_default.find((a) => a.classId === "warrior-beast-warrior-pumpkin-lord-warlord")?.portrait : void 0;
-  const asset = modernWarrior ?? portraits_default.find((a) => a.id === id);
+  const editorial = id === aegir_portrait_default.id;
+  const asset = editorial ? aegir_portrait_default : modernWarrior ?? portraits_default.find((a) => a.id === id);
   const [failed, setFailed] = useState5(false);
-  return /* @__PURE__ */ jsx8("div", { className: `class-art ${compact ? "class-art-compact" : ""}`, children: asset && !failed ? /* @__PURE__ */ jsx8(
-    "img",
-    {
-      className: "class-character-art",
-      src: asset.imagePath,
-      alt: `${name} \u2014 AdventureQuest Worlds`,
-      width: asset.width,
-      height: asset.height,
-      style: { maxWidth: asset.width, maxHeight: asset.height },
-      loading: eager ? "eager" : "lazy",
-      decoding: "async",
-      onError: () => setFailed(true)
-    },
-    asset.imagePath
-  ) : /* @__PURE__ */ jsxs7(
+  return /* @__PURE__ */ jsx7(
     "div",
     {
-      className: "class-portrait-pending",
-      role: "img",
-      "aria-label": `${name}: portrait ch\u01B0a x\xE1c minh`,
-      children: [
-        /* @__PURE__ */ jsx8(UserRound2, { size: compact ? 24 : 48, "aria-hidden": "true" }),
-        /* @__PURE__ */ jsx8("small", { children: "Portrait \u0111ang \u0111\u1ED1i chi\u1EBFu" })
-      ]
+      className: `class-art ${compact ? "class-art-compact" : ""}`,
+      style: editorial ? { gridTemplateRows: "minmax(0, 1fr)" } : void 0,
+      children: asset && !failed ? /* @__PURE__ */ jsx7(
+        "img",
+        {
+          className: "class-character-art",
+          src: asset.imagePath,
+          alt: editorial ? name : `${name} \u2014 AdventureQuest Worlds`,
+          width: asset.width,
+          height: asset.height,
+          style: { maxWidth: asset.width, maxHeight: asset.height },
+          loading: eager ? "eager" : "lazy",
+          decoding: "async",
+          onError: () => setFailed(true)
+        },
+        asset.imagePath
+      ) : /* @__PURE__ */ jsxs6(
+        "div",
+        {
+          className: "class-portrait-pending",
+          role: "img",
+          "aria-label": `${name}: portrait ch\u01B0a x\xE1c minh`,
+          children: [
+            /* @__PURE__ */ jsx7(UserRound2, { size: compact ? 24 : 48, "aria-hidden": "true" }),
+            /* @__PURE__ */ jsx7("small", { children: "Portrait \u0111ang \u0111\u1ED1i chi\u1EBFu" })
+          ]
+        }
+      )
     }
-  ) });
+  );
 }
 
 // src/features/classes/class-directory-history-v4.ts
@@ -12864,12 +13000,10 @@ function restoreClassDirectoryScroll() {
 }
 
 // src/features/classes/ClassDirectory.tsx
-import { jsx as jsx9, jsxs as jsxs8 } from "react/jsx-runtime";
+import { jsx as jsx8, jsxs as jsxs7 } from "react/jsx-runtime";
 function ClassCard({ profile }) {
-  const family = calendarFamily(profile.id);
-  const identity = classIdentity(profile.id, family?.variants[0].name);
-  const name = identity?.officialName ?? family?.variants[0].name ?? profile.name;
-  return /* @__PURE__ */ jsxs8(
+  const { family, identity, name } = classCardPresentation(profile);
+  return /* @__PURE__ */ jsxs7(
     "a",
     {
       href: `/class/${profile.slug}`,
@@ -12880,13 +13014,13 @@ function ClassCard({ profile }) {
         "--class-accent-light": classColors(profile).light
       },
       children: [
-        /* @__PURE__ */ jsx9(ClassAsset, { id: profile.image, name }),
-        /* @__PURE__ */ jsxs8("div", { children: [
-          /* @__PURE__ */ jsx9(ClassRoles, { roles: profile.role }),
-          calendar_membership_default.some((e) => e.classId === profile.id) && /* @__PURE__ */ jsx9("small", { className: "calendar-year", children: family?.year || calendar_membership_default.filter((e) => e.classId === profile.id && e.year).map((e) => e.year).sort((a, b) => (a || 0) - (b || 0))[0] || "N\u0103m ch\u01B0a x\xE1c minh" }),
-          /* @__PURE__ */ jsx9("h2", { children: name }),
-          identity?.primaryAbbreviation && /* @__PURE__ */ jsx9("small", { className: "class-abbreviation", children: identity.primaryAbbreviation }),
-          /* @__PURE__ */ jsx9(ArrowRight2, { size: 18 })
+        /* @__PURE__ */ jsx8(ClassAsset, { id: profile.image, name }),
+        /* @__PURE__ */ jsxs7("div", { children: [
+          /* @__PURE__ */ jsx8("p", { className: "class-card-roles", children: profile.role.join(" \xB7 ") || "Ch\u01B0a ph\xE2n lo\u1EA1i" }),
+          calendar_membership_default.some((e) => e.classId === profile.id) && /* @__PURE__ */ jsx8("small", { className: "calendar-year", children: family?.year || calendar_membership_default.filter((e) => e.classId === profile.id && e.year).map((e) => e.year).sort((a, b) => (a || 0) - (b || 0))[0] || "N\u0103m ch\u01B0a x\xE1c minh" }),
+          /* @__PURE__ */ jsx8("h2", { children: name }),
+          identity?.primaryAbbreviation && /* @__PURE__ */ jsx8("small", { className: "class-abbreviation", children: identity.primaryAbbreviation }),
+          /* @__PURE__ */ jsx8(ArrowRight2, { size: 18 })
         ] })
       ]
     }
@@ -12929,9 +13063,10 @@ function ClassDirectory() {
       acquisition
     }
   );
-  const pages = Math.max(1, Math.ceil(filtered.length / 24));
+  const ordered = category === "Calendar" ? filtered : filtered.sort(compareClassCards);
+  const pages = Math.max(1, Math.ceil(ordered.length / 24));
   const current = Math.min(page, pages);
-  const list = filtered.slice((current - 1) * 24, current * 24);
+  const list = ordered.slice((current - 1) * 24, current * 24);
   useEffect2(() => {
     persistClassDirectoryState({ category, query, role, acquisition, page: current });
   }, [category, query, role, acquisition, current]);
@@ -12942,17 +13077,17 @@ function ClassDirectory() {
     fn(v);
     setPage(1);
   };
-  return /* @__PURE__ */ jsxs8("main", { id: "main", className: "class-codex class-directory", children: [
-    /* @__PURE__ */ jsx9("header", { className: "class-intro", children: /* @__PURE__ */ jsxs8("div", { children: [
-      /* @__PURE__ */ jsx9("p", { className: "class-label", children: "ADVENTURE QUEST WORLD / CLASS CODEX" }),
-      /* @__PURE__ */ jsx9("h1", { className: "codex-heading", children: "Class Codex" })
+  return /* @__PURE__ */ jsxs7("main", { id: "main", className: "class-codex class-directory", children: [
+    /* @__PURE__ */ jsx8("header", { className: "class-intro", children: /* @__PURE__ */ jsxs7("div", { children: [
+      /* @__PURE__ */ jsx8("p", { className: "class-label", children: "ADVENTURE QUEST WORLD / CLASS CODEX" }),
+      /* @__PURE__ */ jsx8("h1", { className: "codex-heading", children: "Class Codex" })
     ] }) }),
-    /* @__PURE__ */ jsx9("p", { className: "aqwvn-page-quip", "data-aqwvn-typo": "v1", children: "Ki\u1EBFm, ph\xE9p, khi\xEAn hay dao g\u0103m? Ch\u1ECDn Class cho h\u1EE3p tay tr\u01B0\u1EDBc \u0111\xE3. Boss kh\xF4ng quan t\xE2m b\u1EA1n m\u1EB7c \u0111\u1ED3 \u0111\u1EB9p \u0111\u1EBFn \u0111\xE2u \u0111\xE2u." }),
-    /* @__PURE__ */ jsxs8("section", { className: "class-filter-panel", "aria-label": "T\xECm v\xE0 l\u1ECDc Class", children: [
-      /* @__PURE__ */ jsxs8("label", { className: "class-search", children: [
-        /* @__PURE__ */ jsx9(Search, { size: 20 }),
-        /* @__PURE__ */ jsx9("span", { className: "sr-only", children: "T\xECm t\xEAn Class" }),
-        /* @__PURE__ */ jsx9(
+    /* @__PURE__ */ jsx8("p", { className: "aqwvn-page-quip", "data-aqwvn-typo": "v1", children: "Ki\u1EBFm, ph\xE9p, khi\xEAn hay dao g\u0103m? Ch\u1ECDn Class cho h\u1EE3p tay tr\u01B0\u1EDBc \u0111\xE3. Boss kh\xF4ng quan t\xE2m b\u1EA1n m\u1EB7c \u0111\u1ED3 \u0111\u1EB9p \u0111\u1EBFn \u0111\xE2u \u0111\xE2u." }),
+    /* @__PURE__ */ jsxs7("section", { className: "class-filter-panel", "aria-label": "T\xECm v\xE0 l\u1ECDc Class", children: [
+      /* @__PURE__ */ jsxs7("label", { className: "class-search", children: [
+        /* @__PURE__ */ jsx8(Search, { size: 20 }),
+        /* @__PURE__ */ jsx8("span", { className: "sr-only", children: "T\xECm t\xEAn Class" }),
+        /* @__PURE__ */ jsx8(
           "input",
           {
             type: "search",
@@ -12962,14 +13097,14 @@ function ClassDirectory() {
           }
         )
       ] }),
-      /* @__PURE__ */ jsx9(
+      /* @__PURE__ */ jsx8(
         "div",
         {
           className: "class-role-filters",
           role: "group",
           "aria-label": "Ph\xE2n lo\u1EA1i Class",
           children: ["all", "Newbie", "Midgame", "Lategame", "Endgame", "Calendar", "HeroMart"].map(
-            (value) => /* @__PURE__ */ jsx9(
+            (value) => /* @__PURE__ */ jsx8(
               "button",
               {
                 "aria-pressed": category === value,
@@ -12978,40 +13113,40 @@ function ClassDirectory() {
                   setDifficulty("all");
                   setPage(1);
                 },
-                children: value === "all" ? "T\u1EA4T C\u1EA2" : value.toUpperCase()
+                children: value === "all" ? "T\u1EA4T C\u1EA2" : value === "Calendar" ? "CALENDER" : value.toUpperCase()
               },
               value
             )
           )
         }
       ),
-      /* @__PURE__ */ jsxs8("div", { className: "class-filters", children: [
-        /* @__PURE__ */ jsxs8("label", { children: [
+      /* @__PURE__ */ jsxs7("div", { className: "class-filters", children: [
+        /* @__PURE__ */ jsxs7("label", { children: [
           "Vai tr\xF2",
-          /* @__PURE__ */ jsxs8(
+          /* @__PURE__ */ jsxs7(
             "select",
             {
               "aria-label": "Vai tr\xF2",
               value: role,
               onChange: (e) => update(setRole, e.target.value),
               children: [
-                /* @__PURE__ */ jsx9("option", { value: "all", children: "M\u1ECDi vai tr\xF2" }),
-                class_roles_default.map((r) => /* @__PURE__ */ jsx9("option", { value: r, children: r }, r)),
-                /* @__PURE__ */ jsx9("option", { value: "unknown", children: "Ch\u01B0a ph\xE2n lo\u1EA1i" })
+                /* @__PURE__ */ jsx8("option", { value: "all", children: "M\u1ECDi vai tr\xF2" }),
+                class_roles_default.map((r) => /* @__PURE__ */ jsx8("option", { value: r, children: r }, r)),
+                /* @__PURE__ */ jsx8("option", { value: "unknown", children: "Ch\u01B0a ph\xE2n lo\u1EA1i" })
               ]
             }
           )
         ] }),
-        /* @__PURE__ */ jsxs8("label", { children: [
+        /* @__PURE__ */ jsxs7("label", { children: [
           "C\xE1ch s\u1EDF h\u1EEFu",
-          /* @__PURE__ */ jsxs8(
+          /* @__PURE__ */ jsxs7(
             "select",
             {
               "aria-label": "C\xE1ch s\u1EDF h\u1EEFu",
               value: acquisition,
               onChange: (e) => update(setAcquisition, e.target.value),
               children: [
-                /* @__PURE__ */ jsx9("option", { value: "all", children: "M\u1ECDi h\xECnh th\u1EE9c" }),
+                /* @__PURE__ */ jsx8("option", { value: "all", children: "M\u1ECDi h\xECnh th\u1EE9c" }),
                 [
                   ["free", "Free"],
                   ["reputation", "Reputation"],
@@ -13020,25 +13155,25 @@ function ClassDirectory() {
                   ["seasonal", "Seasonal"],
                   ["token", "Boss / Token shop"],
                   ["ac-shop", "AC / Shop"]
-                ].map(([v, label]) => /* @__PURE__ */ jsx9("option", { value: v, children: label }, v)),
-                /* @__PURE__ */ jsx9("option", { value: "unknown", children: "Ch\u01B0a \u0111\u1ED1i chi\u1EBFu" })
+                ].map(([v, label]) => /* @__PURE__ */ jsx8("option", { value: v, children: label }, v)),
+                /* @__PURE__ */ jsx8("option", { value: "unknown", children: "Ch\u01B0a \u0111\u1ED1i chi\u1EBFu" })
               ]
             }
           )
         ] })
       ] })
     ] }),
-    /* @__PURE__ */ jsxs8("div", { className: "class-results", role: "status", children: [
+    /* @__PURE__ */ jsxs7("div", { className: "class-results", role: "status", children: [
       filtered.length,
       " h\u1ED3 s\u01A1 ph\xF9 h\u1EE3p \xB7 Trang ",
       current,
       "/",
       pages
     ] }),
-    list.length ? /* @__PURE__ */ jsx9("section", { className: "class-grid", "aria-label": "Danh s\xE1ch Class", children: list.map((c) => /* @__PURE__ */ jsx9(ClassCard, { profile: c }, c.id)) }) : /* @__PURE__ */ jsxs8("section", { className: "class-empty", children: [
-      /* @__PURE__ */ jsx9("h2", { children: "Ch\u01B0a c\xF3 Class ph\xF9 h\u1EE3p" }),
-      /* @__PURE__ */ jsx9("p", { children: "Th\u1EED t\xEAn kh\xE1c ho\u1EB7c m\u1EDF r\u1ED9ng b\u1ED9 l\u1ECDc." }),
-      /* @__PURE__ */ jsx9(
+    list.length ? /* @__PURE__ */ jsx8("section", { className: "class-grid", "aria-label": "Danh s\xE1ch Class", children: list.map((c) => /* @__PURE__ */ jsx8(ClassCard, { profile: c }, c.id)) }) : /* @__PURE__ */ jsxs7("section", { className: "class-empty", children: [
+      /* @__PURE__ */ jsx8("h2", { children: "Ch\u01B0a c\xF3 Class ph\xF9 h\u1EE3p" }),
+      /* @__PURE__ */ jsx8("p", { children: "Th\u1EED t\xEAn kh\xE1c ho\u1EB7c m\u1EDF r\u1ED9ng b\u1ED9 l\u1ECDc." }),
+      /* @__PURE__ */ jsx8(
         "button",
         {
           onClick: () => {
@@ -13053,14 +13188,14 @@ function ClassDirectory() {
         }
       )
     ] }),
-    pages > 1 && /* @__PURE__ */ jsxs8("nav", { className: "class-pagination", "aria-label": "Ph\xE2n trang Class", children: [
-      /* @__PURE__ */ jsx9("button", { disabled: current === 1, onClick: () => setPage(current - 1), children: "Trang tr\u01B0\u1EDBc" }),
-      /* @__PURE__ */ jsxs8("span", { children: [
+    pages > 1 && /* @__PURE__ */ jsxs7("nav", { className: "class-pagination", "aria-label": "Ph\xE2n trang Class", children: [
+      /* @__PURE__ */ jsx8("button", { disabled: current === 1, onClick: () => setPage(current - 1), children: "Trang tr\u01B0\u1EDBc" }),
+      /* @__PURE__ */ jsxs7("span", { children: [
         current,
         " / ",
         pages
       ] }),
-      /* @__PURE__ */ jsx9(
+      /* @__PURE__ */ jsx8(
         "button",
         {
           disabled: current === pages,
@@ -13079,28 +13214,28 @@ import { useState as useState7 } from "react";
 var art_runtime_default = [{ id: "alpha-omega-doommega-ao-male", classId: "alpha-omega-doommega-ao", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/5bdae3c751ba2b66bba97c6d.png", width: 329, height: 522, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/alpha-omega-legend" }, { id: "alpha-omega-doommega-ao-female", classId: "alpha-omega-doommega-ao", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/d51ce7b62183bd8e6bdd1f54.png", width: 324, height: 512, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/alpha-omega-legend" }, { id: "archfiend-af-male", classId: "archfiend-af", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/50fa99a8bfd3a38d251c43c3.png", width: 319, height: 540, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archfiend-0-ac" }, { id: "arachnomancer-arach-male", classId: "arachnomancer-arach", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/babcdc6ced699a97ac016235.png", width: 342, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/arachnomancer-ac" }, { id: "arcana-invoker-ai-male", classId: "arcana-invoker-ai", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/f7872646a544e48e88e76440.png", width: 314, height: 605, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/arcana-invoker" }, { id: "archfiend-af-female", classId: "archfiend-af", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/7986c54e54b9dbc52ba27748.png", width: 308, height: 530, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archfiend-0-ac" }, { id: "arcana-invoker-ai-female", classId: "arcana-invoker-ai", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/5318d5f083c1084671b72ca2.png", width: 275, height: 598, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/arcana-invoker" }, { id: "arachnomancer-arach-female", classId: "arachnomancer-arach", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/707fe259ef599105e4aee2ab.png", width: 304, height: 558, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/arachnomancer-ac" }, { id: "archmage-am-male", classId: "archmage-am", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/c017de0a4953e9042e0d3a48.png", width: 374, height: 582, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archmage-class" }, { id: "artifact-antique-hunter-ah-male", classId: "artifact-antique-hunter-ah", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/0c3ad2c76156fb2ae31b7b9b.png", width: 314, height: 577, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/artifact-hunter-class-ac" }, { id: "archmage-am-female", classId: "archmage-am", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/b6b35fdd257094482a76a0d5.png", width: 354, height: 565, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archmage-class" }, { id: "artifact-antique-hunter-ah-female", classId: "artifact-antique-hunter-ah", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/331d9787c023703fe4b533a4.png", width: 304, height: 562, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/artifact-hunter-class-ac" }, { id: "barber-male", classId: "barber", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/6556a8735742089ccb60adf0.png", width: 279, height: 609, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/barber" }, { id: "bard-troubador-of-love-male", classId: "bard-troubador-of-love", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/45fba02114dcde108caf6061.png", width: 306, height: 526, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/bard" }, { id: "battlemage-dark-royal-battlemage-dbm-rbm-male", classId: "battlemage-dark-royal-battlemage-dbm-rbm", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/e04eded73aec70049dc0b95d.png", width: 348, height: 634, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/battlemage-class" }, { id: "barber-female", classId: "barber", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/788a935c17dcf3f9d7245535.png", width: 263, height: 604, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/barber" }, { id: "bard-troubador-of-love-female", classId: "bard-troubador-of-love", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/57982ae5d77c12ac788b4fab.png", width: 286, height: 516, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/bard" }, { id: "battlemage-dark-royal-battlemage-dbm-rbm-female", classId: "battlemage-dark-royal-battlemage-dbm-rbm", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/d4d78c93fd0990a49aadee38.png", width: 368, height: 628, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/battlemage-class" }, { id: "berserker-beta-berserker-brutal-berserker-male", classId: "berserker-beta-berserker-brutal-berserker", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/56ec9d790c17ec17a8a099ae.png", width: 347, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/berserker" }, { id: "beastmaster-male", classId: "beastmaster", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/55da6a7ec4fbe7b40a163f6c.png", width: 339, height: 566, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/beastmaster-ac" }, { id: "berserker-beta-berserker-brutal-berserker-female", classId: "berserker-beta-berserker-brutal-berserker", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/d47b361e2ac9e8e0a38fdd14.png", width: 347, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/berserker" }, { id: "beastmaster-female", classId: "beastmaster", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/de582318880f8e8800634eb3.png", width: 357, height: 628, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/beastmaster-ac" }, { id: "chaos-avenger-cav-male", classId: "chaos-avenger-cav", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/fee490079e1e4eaa83828f81.png", width: 330, height: 580, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chaos-avenger" }, { id: "blood-ancient-ba-male", classId: "blood-ancient-ba", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/789ca1a7a0e5d075c150ee50.png", width: 304, height: 566, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/blood-ancient-ac" }, { id: "blood-ancient-ba-female", classId: "blood-ancient-ba", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/45a33179236e3523da834b1e.png", width: 358, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/blood-ancient-ac" }, { id: "chaos-avenger-cav-female", classId: "chaos-avenger-cav", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/92321b2d1809522548b387eb.png", width: 322, height: 568, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chaos-avenger" }, { id: "chrono-assassin-ca-male", classId: "chrono-assassin-ca", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/2638952fba0899dca826c32f.png", width: 290, height: 525, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chrono-assassin-ac" }, { id: "chrono-assassin-ca-female", classId: "chrono-assassin-ca", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/b17fc3dc051be55ad4606b45.png", width: 290, height: 595, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chrono-assassin-ac" }, { id: "chunin-imperial-chunin-imc-male", classId: "chunin-imperial-chunin-imc", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/3da4b71fe3d0fe21e5df74d9.png", width: 346, height: 622, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chunin-ac" }, { id: "classic-legion-doomknight-cldk-male", classId: "classic-legion-doomknight-cldk", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.png", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-2" }, { id: "classic-legion-doomknight-cldk-female", classId: "classic-legion-doomknight-cldk", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.png", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-2" }, { id: "chunin-imperial-chunin-imc-female", classId: "chunin-imperial-chunin-imc", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/0b3263865c3436e7012cb1b6.png", width: 337, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chunin-ac" }, { id: "dark-lord-dl-darkside-male", classId: "dark-lord-dl-darkside", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8e2b142cc245a0d6f9dda06c.png", width: 324, height: 580, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-lord" }, { id: "cryomancer-cryo-dark-sakura-cryomancer-male", classId: "cryomancer-cryo-dark-sakura-cryomancer", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/efb4b5fd0f0c9b16ce067bc5.png", width: 315, height: 552, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/cryomancer-merge" }, { id: "dark-lord-dl-darkside-female", classId: "dark-lord-dl-darkside", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/891db5d86e64ce7bbbcae8a9.png", width: 294, height: 581, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-lord" }, { id: "cryomancer-cryo-dark-sakura-cryomancer-female", classId: "cryomancer-cryo-dark-sakura-cryomancer", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/4b85f7bd3cdcb05ecef40107.png", width: 301, height: 563, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/cryomancer-merge" }, { id: "deathknight-dk-male", classId: "deathknight-dk", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/1d7448e9621f92e22c2a9462.png", width: 276, height: 508, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/deathknight-class-ac" }, { id: "deathknight-dk-female", classId: "deathknight-dk", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/fe4ef7d71ab538ae48d8e743.png", width: 265, height: 519, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/deathknight-class-ac" }, { id: "dragon-drakkar-draco-knight-drk-male", classId: "dragon-drakkar-draco-knight-drk", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/31311af5da5496cebd53aec9.png", width: 296, height: 517, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragon-knight-class" }, { id: "dragon-of-time-dt-edot-male", classId: "dragon-of-time-dt-edot", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/5b95fad548430be49e22ea07.png", width: 458, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragon-of-time-class" }, { id: "doomknight-dmk-male", classId: "doomknight-dmk", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/f7be6d489f0d11c3077f63d1.png", width: 368, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/doomknight-ac" }, { id: "dragon-of-time-dt-edot-female", classId: "dragon-of-time-dt-edot", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/b4347f1cc22f1e781841349b.png", width: 431, height: 645, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragon-of-time-class" }, { id: "dragon-drakkar-draco-knight-drk-female", classId: "dragon-drakkar-draco-knight-drk", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/7700968e72416ffd0a7d2732.png", width: 284, height: 501, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragon-knight-class" }, { id: "doomknight-dmk-female", classId: "doomknight-dmk", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/c3214332bd51c6ee7272f18f.png", width: 501, height: 687, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/doomknight-ac" }, { id: "dragonlord-drl-male", classId: "dragonlord-drl", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/f11113578ab4260fd159067e.png", width: 350, height: 574, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragonlord-class" }, { id: "dragonslayer-ds-male", classId: "dragonslayer-ds", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/72e1de3114192d9b67602a2d.png", width: 326, height: 538, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragonslayer-class" }, { id: "dragonslayer-ds-female", classId: "dragonslayer-ds", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/4ef5af0826223940fc4af99c.png", width: 308, height: 528, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragonslayer-class" }, { id: "dragonlord-drl-female", classId: "dragonlord-drl", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/93948d3445b722bd65caf085.png", width: 296, height: 536, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragonlord-class" }, { id: "drakel-warlord-dw-male", classId: "drakel-warlord-dw", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/c2ff0f66a87278bf89a683ac.png", width: 295, height: 539, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/drakel-warlord-legend" }, { id: "drakel-warlord-dw-female", classId: "drakel-warlord-dw", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/50eebe7d89815d5fde2759b0.png", width: 297, height: 532, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/drakel-warlord-legend" }, { id: "eternal-inversionist-ei-male", classId: "eternal-inversionist-ei", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8858dd1e5ff53fe209d3ca36.png", width: 304, height: 552, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/eternal-inversionist-class-0-ac" }, { id: "evolved-leprechaun-el-male", classId: "evolved-leprechaun-el", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/c2c877a3dddd28e110f3c436.png", width: 310, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-leprechaun-ac" }, { id: "evolved-pumpkin-lord-epl-male", classId: "evolved-pumpkin-lord-epl", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8bcc63e864f24b9766678838.png", width: 372, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-pumpkin-lord-non-legend" }, { id: "eternal-inversionist-ei-female", classId: "eternal-inversionist-ei", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/4da5dd5d6daf117860f81ef9.png", width: 292, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/eternal-inversionist-class-0-ac" }, { id: "evolved-leprechaun-el-female", classId: "evolved-leprechaun-el", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/27b64fc1b93a9ffe74350ab0.png", width: 310, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-leprechaun-ac" }, { id: "evolved-pumpkin-lord-epl-female", classId: "evolved-pumpkin-lord-epl", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/f8f1cd6ed1e6131906cd20e1.png", width: 352, height: 637, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-pumpkin-lord-non-legend" }, { id: "flame-dragon-warrior-fdw-male", classId: "flame-dragon-warrior-fdw", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8d061ceed26a791bf2fc9663.png", width: 447, height: 601, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/flame-dragon-warrior-class" }, { id: "evolved-shaman-es-male", classId: "evolved-shaman-es", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/9c3cac7bbb97cdbedcc48535.png", width: 373, height: 593, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-shaman-ac" }, { id: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh-male", classId: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/060b325f96c7c477bc0faf0e.png", width: 341, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/exalted-soul-cleaver" }, { id: "flame-dragon-warrior-fdw-female", classId: "flame-dragon-warrior-fdw", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/0b1d418fba8d8d4a8b78f140.png", width: 410, height: 641, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/flame-dragon-warrior-class" }, { id: "evolved-shaman-es-female", classId: "evolved-shaman-es", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/e7ef1ff9131c1be93bdc0f3a.png", width: 343, height: 594, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-shaman-ac" }, { id: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh-female", classId: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/0a4cc9971fcbc35ee144c181.png", width: 302, height: 560, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/exalted-soul-cleaver" }, { id: "frostval-barbarian-fb-male", classId: "frostval-barbarian-fb", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/2e24223caf66e53eed425663.png", width: 353, height: 610, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frostval-barbarian-ac" }, { id: "frost-spiritreaver-fsr-male", classId: "frost-spiritreaver-fsr", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/f2b7137f8a7dc04cca4c9b17.png", width: 352, height: 593, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frost-spiritreaver-class" }, { id: "glacial-berserker-gb-male", classId: "glacial-berserker-gb", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/ce144fd1036ec62139749e8c.png", width: 358, height: 698, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/glacial-berserker-class-ac" }, { id: "frostval-barbarian-fb-female", classId: "frostval-barbarian-fb", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/1e35a943eef797b969f5c388.png", width: 328, height: 604, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frostval-barbarian-ac" }, { id: "frost-spiritreaver-fsr-female", classId: "frost-spiritreaver-fsr", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/eca6c81b6938f632dac04513.png", width: 351, height: 597, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frost-spiritreaver-class" }, { id: "glacial-berserker-gb-female", classId: "glacial-berserker-gb", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/bf4de9d16e9385e6a071d770.png", width: 339, height: 645, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/glacial-berserker-class-ac" }, { id: "grim-necromancer-gn-male", classId: "grim-necromancer-gn", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/af249a91d1bd917db4fa1b6f.png", width: 443, height: 632, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/grim-necromancer-class" }, { id: "guardian-male", classId: "guardian", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/27cb94d0d7490d63b7cfb36b.png", width: 348, height: 539, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/guardian-class" }, { id: "grim-necromancer-gn-female", classId: "grim-necromancer-gn", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/3fb7c02719fe6e23d1ec0b76.png", width: 367, height: 601, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/grim-necromancer-class" }, { id: "guardian-female", classId: "guardian", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/c9c13aeb1fc825162eb530ef.png", width: 291, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/guardian-class" }, { id: "highseas-commander-hsc-male", classId: "highseas-commander-hsc", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/bdcf026d8d4bdf8838b9f78d.png", width: 393, height: 623, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/highseas-commander" }, { id: "hollowborn-vindicator-hbv-male", classId: "hollowborn-vindicator-hbv", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/dbf068a3a207ad995bb1aad7.png", width: 541, height: 587, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/hollowborn-vindicator" }, { id: "healer-acolyte-witch-male", classId: "healer-acolyte-witch", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8b8ea1247d372ab67da9f8ba.png", width: 340, height: 606, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/healer" }, { id: "highseas-commander-hsc-female", classId: "highseas-commander-hsc", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/37292ea90d87b0cb1c4506eb.png", width: 360, height: 614, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/highseas-commander" }, { id: "hollowborn-vindicator-hbv-female", classId: "hollowborn-vindicator-hbv", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/d16ba647bbe21bbaa274b368.png", width: 508, height: 558, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/hollowborn-vindicator" }, { id: "healer-acolyte-witch-female", classId: "healer-acolyte-witch", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/2080f59268d76dffeae1be41.png", width: 281, height: 591, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/healer" }, { id: "horc-evader-he-male", classId: "horc-evader-he", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/c81bb7059e42f87df8a03a94.png", width: 341, height: 595, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/horc-evader-ac" }, { id: "king-s-echo-ke-male", classId: "king-s-echo-ke", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/ba76819ebe799b36b0de9943.png", width: 346, height: 564, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/king-s-echo" }, { id: "king-s-echo-ke-female", classId: "king-s-echo-ke", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/610b298ac3dea100346d4bcd.png", width: 326, height: 569, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/king-s-echo" }, { id: "horc-evader-he-female", classId: "horc-evader-he", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/aa9d99461923bcf668871525.png", width: 338, height: 595, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/horc-evader-ac" }, { id: "legion-doomknight-ldk-male", classId: "legion-doomknight-ldk", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.png", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-0-ac" }, { id: "legion-doomknight-ldk-female", classId: "legion-doomknight-ldk", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.png", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-0-ac" }, { id: "legendary-hero-lh-dark-legendary-hero-dlh-male", classId: "legendary-hero-lh-dark-legendary-hero-dlh", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/bc91a5c17832414a48275866.png", width: 334, height: 597, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legendary-hero-class" }, { id: "legendary-hero-lh-dark-legendary-hero-dlh-female", classId: "legendary-hero-lh-dark-legendary-hero-dlh", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/5382bfbb5b743d4823a323fd.png", width: 296, height: 582, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legendary-hero-class" }, { id: "lightcaster-lc-male", classId: "lightcaster-lc", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/d09dd89c2e60e10dad4cce6c.png", width: 380, height: 614, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lightcaster-class" }, { id: "lich-male", classId: "lich", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/e91b834a3d2257836765e404.png", width: 577, height: 600, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lich-class" }, { id: "lich-female", classId: "lich", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/5cbc565ac2493a636a6938bc.png", width: 556, height: 606, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lich-class" }, { id: "lightcaster-lc-female", classId: "lightcaster-lc", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/19f7029c01c9364096180a0e.png", width: 358, height: 594, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lightcaster-class" }, { id: "mage-sorcerer-male", classId: "mage-sorcerer", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/e44816bd8cb3ccc06ebe0cd8.png", width: 341, height: 586, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/mage" }, { id: "lord-of-order-loo-male", classId: "lord-of-order-loo", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/808deccdcc20c40b33d73c9c.png", width: 417, height: 649, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lord-of-order-quest" }, { id: "lycan-male", classId: "lycan", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/053032c73b0aac1212841deb.png", width: 449, height: 639, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lycan-class-ac" }, { id: "mage-sorcerer-female", classId: "mage-sorcerer", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/969a147e63e94fc29d4a54c4.png", width: 302, height: 578, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/mage" }, { id: "lycan-female", classId: "lycan", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/16c7d4119c0c05f275153d50.png", width: 379, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lycan-class-ac" }, { id: "lord-of-order-loo-female", classId: "lord-of-order-loo", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/5ef3efc120d0255394efed92.png", width: 398, height: 579, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lord-of-order-quest" }, { id: "martial-artist-ma-master-martial-artist-mma-male", classId: "martial-artist-ma-master-martial-artist-mma", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/85052bbeb0fc241778f26bee.png", width: 321, height: 571, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/martial-artist-class" }, { id: "master-ranger-mr-ranger-male", classId: "master-ranger-mr-ranger", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/9d811e4392b60bf0d3a4c80d.png", width: 302, height: 515, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-ranger" }, { id: "martial-artist-ma-master-martial-artist-mma-female", classId: "martial-artist-ma-master-martial-artist-mma", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/ca1167e61b7f4d6f69fc22fd.png", width: 291, height: 569, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/martial-artist-class" }, { id: "master-ranger-mr-ranger-female", classId: "master-ranger-mr-ranger", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/1ffca8d2cfd4cc4c43fb4c56.png", width: 266, height: 510, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-ranger" }, { id: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc-male", classId: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/d4308e8864d6ba47b7cd56bd.png", width: 359, height: 608, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/naval-commander-class" }, { id: "mindbreaker-mb-male", classId: "mindbreaker-mb", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/98c2bb15b89e24076e1c2035.png", width: 301, height: 493, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/mindbreaker" }, { id: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc-female", classId: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/b39e30e4be151d176c277c17.png", width: 359, height: 631, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/naval-commander-class" }, { id: "mindbreaker-mb-female", classId: "mindbreaker-mb", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/0d6e78d90fcd5301867153b5.png", width: 291, height: 542, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/mindbreaker" }, { id: "ninja-assassin-ninja-warrior-male", classId: "ninja-assassin-ninja-warrior", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/3620d75df0e4497e3bcd2f83.png", width: 296, height: 510, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ninja-class" }, { id: "northlands-monk-nlm-male", classId: "northlands-monk-nlm", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/ca261019ff58d5a12ecc2784.png", width: 362, height: 630, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/northlands-monk-class-0-ac" }, { id: "ninja-assassin-ninja-warrior-female", classId: "ninja-assassin-ninja-warrior", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/ed2cb99d3e1719315efe69d5.png", width: 352, height: 623, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ninja-class" }, { id: "oracle-male", classId: "oracle", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/033df3b039c4579f2766c33e.png", width: 293, height: 532, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/oracle" }, { id: "northlands-monk-nlm-female", classId: "northlands-monk-nlm", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/1e9e760a5fa2f364c6cb3d2b.png", width: 356, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/northlands-monk-class-0-ac" }, { id: "oracle-female", classId: "oracle", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/c0a39828852d527162b3ef0e.png", width: 284, height: 539, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/oracle" }, { id: "psionic-mindbreaker-pmb-male", classId: "psionic-mindbreaker-pmb", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/ce4e22c52d63b1bbb1f72b4c.png", width: 298, height: 577, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/psionic-mindbreaker" }, { id: "paladin-silver-paladin-male", classId: "paladin-silver-paladin", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/499756d937a90f4bfa12349e.png", width: 351, height: 569, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/paladin-class" }, { id: "prismatic-evolved-clawsuit-pcs-ecs-male", classId: "prismatic-evolved-clawsuit-pcs-ecs", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8f5ccef8a71cee5973c6247f.png", width: 357, height: 573, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/prismatic-clawsuit-class" }, { id: "paladin-silver-paladin-female", classId: "paladin-silver-paladin", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/0e27ae97b74c5f0b3a5c03d2.png", width: 289, height: 533, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/paladin-class" }, { id: "psionic-mindbreaker-pmb-female", classId: "psionic-mindbreaker-pmb", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/a23808f8215adbb3bd1da0fd.png", width: 306, height: 578, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/psionic-mindbreaker" }, { id: "prismatic-evolved-clawsuit-pcs-ecs-female", classId: "prismatic-evolved-clawsuit-pcs-ecs", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/dfff73fd34c7f54d689cba24.png", width: 341, height: 579, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/prismatic-clawsuit-class" }, { id: "pyromancer-pyro-pink-romancer-pr-male", classId: "pyromancer-pyro-pink-romancer-pr", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/f212ad76bfc504f721b7497c.png", width: 302, height: 541, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/pyromancer-class-ac" }, { id: "rogue-renegade-male", classId: "rogue-renegade", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/f88690ed56560991dacdb2e8.png", width: 297, height: 533, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/rogue" }, { id: "pyromancer-pyro-pink-romancer-pr-female", classId: "pyromancer-pyro-pink-romancer-pr", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/e5d73be9d615b17983a8dd8b.png", width: 275, height: 538, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/pyromancer-class-ac" }, { id: "rogue-renegade-female", classId: "rogue-renegade", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/2bcbf9de2121597dd0ecf35d.png", width: 282, height: 534, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/rogue" }, { id: "shadowscythe-general-ssg-male", classId: "shadowscythe-general-ssg", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/3bf484b43e510bdfcb68d6f0.png", width: 413, height: 685, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/shadowscythe-general-class-ac" }, { id: "scion-of-flames-sof-male", classId: "scion-of-flames-sof", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/b194db013f3ba7a8abed8bca.png", width: 522, height: 631, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/scion-of-flames-class" }, { id: "shadowscythe-general-ssg-female", classId: "shadowscythe-general-ssg", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/17896760986e32935d4e6f3c.png", width: 385, height: 642, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/shadowscythe-general-class-ac" }, { id: "scion-of-flames-sof-female", classId: "scion-of-flames-sof", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/d8c11fd53ed2d9dca308097b.png", width: 492, height: 620, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/scion-of-flames-class" }, { id: "shaman-male", classId: "shaman", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/d5afc021cb0c69008d72f906.png", width: 324, height: 539, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/shaman" }, { id: "skycharged-grenadier-scg-male", classId: "skycharged-grenadier-scg", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/65b3ee2dd19d6acc6fab5888.png", width: 339, height: 611, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/skycharged-grenadier" }, { id: "skyguard-grenadier-sgg-male", classId: "skyguard-grenadier-sgg", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/0a5a1c85dd91bb1171630cf9.png", width: 295, height: 548, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/skyguard-grenadier-ac" }, { id: "skycharged-grenadier-scg-female", classId: "skycharged-grenadier-scg", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/ef58babb07083b7c5dbbcda4.png", width: 335, height: 613, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/skycharged-grenadier" }, { id: "shaman-female", classId: "shaman", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/c4b4def2af9f78bdd6c255b5.png", width: 289, height: 542, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/shaman" }, { id: "skyguard-grenadier-sgg-female", classId: "skyguard-grenadier-sgg", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/50b7053d2fb8e8ec6c427ced.png", width: 309, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/skyguard-grenadier-ac" }, { id: "stone-crusher-sc-infinity-titan-it-male", classId: "stone-crusher-sc-infinity-titan-it", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/221ef43c4365e4a77a137f8c.png", width: 328, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/stonecrusher-ac" }, { id: "stone-crusher-sc-infinity-titan-it-female", classId: "stone-crusher-sc-infinity-titan-it", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/36dfd53efbe48a680fd21004.png", width: 325, height: 617, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/stonecrusher-ac" }, { id: "troll-spellsmith-tss-male", classId: "troll-spellsmith-tss", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/5527972dea4978eefdb76c7b.png", width: 301, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/troll-spellsmith-ac" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-male", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/663040bfb46e8015fc10f89a.png", width: 315, height: 568, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ultra-omniknight-ac" }, { id: "troll-spellsmith-tss-female", classId: "troll-spellsmith-tss", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/38d0e34e76e07740cafa3e17.png", width: 301, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/troll-spellsmith-ac" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-female", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/9b8cdf042a487e21fb27b7c8.png", width: 315, height: 546, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ultra-omniknight-ac" }, { id: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl-male", classId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/0b5524e333fd1592a78080d9.png", width: 334, height: 622, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vampire-lord-class-ac" }, { id: "undeadslayer-us-male", classId: "undeadslayer-us", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/b9eb1f0e6ca5ef83d3617860.png", width: 292, height: 499, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/undeadslayer-ac" }, { id: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl-female", classId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/675b8537983c58017b7a5458.png", width: 424, height: 628, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vampire-lord-class-ac" }, { id: "undead-goat-unundead-goat-ug-male", classId: "undead-goat-unundead-goat-ug", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/7222d11a78f4c2892d083c00.png", width: 351, height: 613, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/undead-goat" }, { id: "undeadslayer-us-female", classId: "undeadslayer-us", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/acc26ef92f899571ca11998e.png", width: 304, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/undeadslayer-ac" }, { id: "verus-doomknight-vdk-male", classId: "verus-doomknight-vdk", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/3168f78cf2074a452f2c78bc.png", width: 337, height: 645, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/verus-doomknight-class" }, { id: "void-highlord-vhl-debris-highlord-dhl-male", classId: "void-highlord-vhl-debris-highlord-dhl", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/0f298209b73522383e2c82da.png", width: 337, height: 642, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/void-highlord-class" }, { id: "vindicator-of-they-vot-the-collector-tc-male", classId: "vindicator-of-they-vot-the-collector-tc", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/452913fa9e73443a1b50e50d.png", width: 326, height: 597, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vindicator-of-they-ac" }, { id: "verus-doomknight-vdk-female", classId: "verus-doomknight-vdk", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/3bed535bd9f377300ba4834c.png", width: 315, height: 619, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/verus-doomknight-class" }, { id: "void-highlord-vhl-debris-highlord-dhl-female", classId: "void-highlord-vhl-debris-highlord-dhl", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/c88268adffc0395d4208cace.png", width: 306, height: 593, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/void-highlord-class" }, { id: "vindicator-of-they-vot-the-collector-tc-female", classId: "vindicator-of-they-vot-the-collector-tc", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/34ab770dd131f7a70033be42.png", width: 299, height: 526, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vindicator-of-they-ac" }, { id: "yami-no-ronin-ynr-male", classId: "yami-no-ronin-ynr", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/10f7b7f8d30d35ad384cdd9e.png", width: 340, height: 618, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/yami-no-ronin-class" }, { id: "chronomancer-cm-chronomancer-prime-cmp-male", classId: "chronomancer-cm-chronomancer-prime-cmp", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/850c2036683d597df54b3f64.png", width: 363, height: 557, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chronomancer" }, { id: "yami-no-ronin-ynr-female", classId: "yami-no-ronin-ynr", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/54ef9925bf3136c25a64a734.png", width: 346, height: 612, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/yami-no-ronin-class" }, { id: "infinity-interstellar-knight-ik-male", classId: "infinity-interstellar-knight-ik", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/138ca705b2b83e302c7c9806.png", width: 300, height: 600, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/infinity-knight" }, { id: "infinity-interstellar-knight-ik-female", classId: "infinity-interstellar-knight-ik", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/ea837db72764b24f2d49138a.png", width: 322, height: 569, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/infinity-knight" }, { id: "cardclasher-cc-male", classId: "cardclasher-cc", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/dd06ef0d352516181b9c4523.png", width: 330, height: 564, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/cardclasher-class" }, { id: "phantom-phantasm-chronomancer-phcm-male", classId: "phantom-phantasm-chronomancer-phcm", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8aa23cb90091b53dee65d574.png", width: 319, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/phantom-chronomancer-class" }, { id: "archivist-of-time-temporis-aot-male", classId: "archivist-of-time-temporis-aot", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/e5d078333094d133006b1be6.png", width: 359, height: 606, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archivist-of-time" }, { id: "cardclasher-cc-female", classId: "cardclasher-cc", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/6ec32795d47034bdd08d37a3.png", width: 330, height: 564, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/cardclasher-class" }, { id: "phantom-phantasm-chronomancer-phcm-female", classId: "phantom-phantasm-chronomancer-phcm", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/6f737249412cc0ea69a62ae1.png", width: 315, height: 577, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/phantom-chronomancer-class" }, { id: "archivist-of-time-temporis-aot-female", classId: "archivist-of-time-temporis-aot", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/2fd0172c85b6185415050094.png", width: 343, height: 593, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archivist-of-time" }, { id: "great-thief-gt-male", classId: "great-thief-gt", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/7bdfcf20db9458363ed90f5c.png", width: 309, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/great-thief" }, { id: "master-of-moglins-mom-dark-master-of-moglins-dmom-male", classId: "master-of-moglins-mom-dark-master-of-moglins-dmom", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/95af93f2e9b0623b7c4ca7eb.png", width: 316, height: 528, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-of-moglins-class-2" }, { id: "legion-paladin-lp-male", classId: "legion-paladin-lp", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/99a5e0367538bbceaeeede20.png", width: 397, height: 632, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-paladin-class" }, { id: "great-thief-gt-female", classId: "great-thief-gt", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/f322e5df24abb6fc7b6d5f12.png", width: 300, height: 540, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/great-thief" }, { id: "master-of-moglins-mom-dark-master-of-moglins-dmom-female", classId: "master-of-moglins-mom-dark-master-of-moglins-dmom", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/90a664a839408c0e63962968.png", width: 378, height: 633, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-of-moglins-class-2" }, { id: "legion-paladin-lp-female", classId: "legion-paladin-lp", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/a1edb85e4dcdb28d8ce16d47.png", width: 358, height: 611, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-paladin-class" }, { id: "calendar-chrono-commandant-male", classId: "calendar-chrono-commandant", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/e91cdbc676ac9331ba7182df.png", width: 313, height: 577, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chrono-commandant" }, { id: "not-a-mod-nam-male", classId: "not-a-mod-nam", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/dcd43717f7b468a049d6daf0.png", width: 330, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/not-a-mod" }, { id: "paladinslayer-ps-male", classId: "paladinslayer-ps", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/c71f373edd6a0e1fdeffa2e9.png", width: 315, height: 574, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/paladinslayer" }, { id: "calendar-chrono-commandant-female", classId: "calendar-chrono-commandant", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/e9182c05b7e76526e270e987.png", width: 328, height: 570, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chrono-commandant" }, { id: "not-a-mod-nam-female", classId: "not-a-mod-nam", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/a49cc4a053a725c6d270f137.png", width: 330, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/not-a-mod" }, { id: "paladinslayer-ps-female", classId: "paladinslayer-ps", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/3071806529498bc16f8dd157.png", width: 315, height: 574, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/paladinslayer" }, { id: "calendar-necrotic-chronomancer-male", classId: "calendar-necrotic-chronomancer", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/83bc2d2cc10ab43943f5b8b3.png", width: 397, height: 614, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/necrotic-chronomancer" }, { id: "calendar-necrotic-chronomancer-female", classId: "calendar-necrotic-chronomancer", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/d46dfc9377f499c7ad0644c0.png", width: 350, height: 604, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/necrotic-chronomancer" }, { id: "calendar-nechronomancer-male", classId: "calendar-nechronomancer", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/54427568e9331e1e31424d22.png", width: 376, height: 576, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/nechronomancer" }, { id: "calendar-corrupted-chronomancer-male", classId: "calendar-corrupted-chronomancer", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/dcbc765c5d113e1dcdb84ffd.png", width: 453, height: 652, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class" }, { id: "calendar-nechronomancer-female", classId: "calendar-nechronomancer", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/e9b3f4beb7f0381ede06fd20.png", width: 343, height: 577, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/nechronomancer" }, { id: "calendar-corrupted-chronomancer-female", classId: "calendar-corrupted-chronomancer", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/736a07f9ea8bee9d054932c3.png", width: 378, height: 626, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class" }, { id: "calendar-timekeeper-male", classId: "calendar-timekeeper", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/d3f24fb75bcc2faf0f97a053.png", width: 360, height: 597, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timekeeper" }, { id: "calendar-timekiller-male", classId: "calendar-timekiller", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/91aef4d17deafbee7567dec9.png", width: 296, height: 559, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timekiller" }, { id: "calendar-timekeeper-female", classId: "calendar-timekeeper", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/0cacb6f9141e035f05d79a58.png", width: 337, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timekeeper" }, { id: "calendar-timeless-chronomancer-male", classId: "calendar-timeless-chronomancer", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/edc8f67fabcc3044570d6c84.png", width: 397, height: 591, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac" }, { id: "calendar-timeless-chronomancer-female", classId: "calendar-timeless-chronomancer", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/5b4d9b331f47ce436ac1d30c.png", width: 373, height: 582, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac" }, { id: "alpha-pirate-pirate-pirate-male", classId: "alpha-pirate-pirate", variantName: "Pirate \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/06fce0fe800e0bec7a08635a.png", width: 290, height: 522, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/pirate" }, { id: "alpha-omega-doommega-ao-alpha-omega-non-legend-male", classId: "alpha-omega-doommega-ao", variantName: "Alpha Omega (Non-Legend) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/5bdae3c751ba2b66bba97c6d.png", width: 329, height: 522, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/alpha-omega-non-legend" }, { id: "abyssal-angel-aa-abyssal-angel-s-shadow-aas-abyssal-angel-non-legend-male", classId: "abyssal-angel-aa-abyssal-angel-s-shadow-aas", variantName: "Abyssal Angel (Non-Legend) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/f0dc001ccf86b016af531349.png", width: 327, height: 570, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/abyssal-angel-non-legend" }, { id: "alpha-omega-doommega-ao-alpha-omega-non-legend-female", classId: "alpha-omega-doommega-ao", variantName: "Alpha Omega (Non-Legend) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/d51ce7b62183bd8e6bdd1f54.png", width: 324, height: 512, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/alpha-omega-non-legend" }, { id: "alpha-pirate-pirate-pirate-female", classId: "alpha-pirate-pirate", variantName: "Pirate \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/b01da059c2c7a2522d9a9ac4.png", width: 281, height: 544, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/pirate" }, { id: "archfiend-af-archfiend-ac-male", classId: "archfiend-af", variantName: "ArchFiend (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/50fa99a8bfd3a38d251c43c3.png", width: 319, height: 540, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archfiend-ac" }, { id: "archfiend-af-archfiend-ac-female", classId: "archfiend-af", variantName: "ArchFiend (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/7986c54e54b9dbc52ba27748.png", width: 308, height: 530, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archfiend-ac" }, { id: "artifact-antique-hunter-ah-antique-hunter-class-0-ac-male", classId: "artifact-antique-hunter-ah", variantName: "Antique Hunter (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/dc6db7c18605d309941c4e54.png", width: 314, height: 576, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/antique-hunter-class-0-ac" }, { id: "archpaladin-ap-archpaladin-ac-male", classId: "archpaladin-ap", variantName: "ArchPaladin (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/82467bb0cd10a5f4893a007d.png", width: 370, height: 623, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archpaladin-ac" }, { id: "artifact-antique-hunter-ah-antique-hunter-class-0-ac-female", classId: "artifact-antique-hunter-ah", variantName: "Antique Hunter (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/7ae7e5c03c3a90319050e7d2.png", width: 290, height: 571, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/antique-hunter-class-0-ac" }, { id: "artifact-antique-hunter-ah-antique-hunter-class-ac-male", classId: "artifact-antique-hunter-ah", variantName: "Antique Hunter (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/dc6db7c18605d309941c4e54.png", width: 314, height: 576, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/antique-hunter-class-ac" }, { id: "artifact-antique-hunter-ah-antique-hunter-class-ac-female", classId: "artifact-antique-hunter-ah", variantName: "Antique Hunter (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/7ae7e5c03c3a90319050e7d2.png", width: 290, height: 571, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/antique-hunter-class-ac" }, { id: "archpaladin-ap-archpaladin-ac-female", classId: "archpaladin-ap", variantName: "ArchPaladin (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/3f3de1f0e3e9a31cb864d889.png", width: 306, height: 563, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archpaladin-ac" }, { id: "berserker-beta-berserker-brutal-berserker-brutal-berserker-class-male", classId: "berserker-beta-berserker-brutal-berserker", variantName: "Brutal Berserker \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/43ccaaf874925e469cb8d712.png", width: 354, height: 562, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/brutal-berserker-class" }, { id: "beastmaster-beastmaster-0-ac-male", classId: "beastmaster", variantName: "BeastMaster (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/55da6a7ec4fbe7b40a163f6c.png", width: 339, height: 566, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/beastmaster-0-ac" }, { id: "berserker-beta-berserker-brutal-berserker-brutal-berserker-class-female", classId: "berserker-beta-berserker-brutal-berserker", variantName: "Brutal Berserker \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/5c25196a322f8ace635355c1.png", width: 332, height: 580, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/brutal-berserker-class" }, { id: "beastmaster-beastmaster-0-ac-female", classId: "beastmaster", variantName: "BeastMaster (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/de582318880f8e8800634eb3.png", width: 357, height: 628, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/beastmaster-0-ac" }, { id: "blood-titan-bt-frostblood-titan-fbt-frostblood-titan-male", classId: "blood-titan-bt-frostblood-titan-fbt", variantName: "Frostblood Titan \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/d56d8b72b015a5a9c46837cc.png", width: 482, height: 633, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frostblood-titan" }, { id: "blood-ancient-ba-blood-ancient-merge-male", classId: "blood-ancient-ba", variantName: "Blood Ancient (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/789ca1a7a0e5d075c150ee50.png", width: 304, height: 566, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/blood-ancient-merge" }, { id: "blood-titan-bt-frostblood-titan-fbt-frostblood-titan-female", classId: "blood-titan-bt-frostblood-titan-fbt", variantName: "Frostblood Titan \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/7ed229f354537ac0cce7c141.png", width: 430, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frostblood-titan" }, { id: "blood-ancient-ba-blood-ancient-merge-female", classId: "blood-ancient-ba", variantName: "Blood Ancient (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/45a33179236e3523da834b1e.png", width: 358, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/blood-ancient-merge" }, { id: "chrono-assassin-ca-chrono-assassin-merge-male", classId: "chrono-assassin-ca", variantName: "Chrono Assassin (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/2638952fba0899dca826c32f.png", width: 290, height: 525, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chrono-assassin-merge" }, { id: "chrono-assassin-ca-chrono-assassin-merge-female", classId: "chrono-assassin-ca", variantName: "Chrono Assassin (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/b17fc3dc051be55ad4606b45.png", width: 290, height: 595, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chrono-assassin-merge" }, { id: "classic-legion-doomknight-cldk-classic-legion-doomknight-ac-male", classId: "classic-legion-doomknight-cldk", variantName: "Classic Legion DoomKnight (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.png", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/classic-legion-doomknight-ac" }, { id: "chunin-imperial-chunin-imc-chunin-merge-male", classId: "chunin-imperial-chunin-imc", variantName: "Chunin (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/efa10ce33fb6a274acbd4851.png", width: 346, height: 622, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chunin-merge" }, { id: "classic-legion-doomknight-cldk-classic-legion-doomknight-ac-female", classId: "classic-legion-doomknight-cldk", variantName: "Classic Legion DoomKnight (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.png", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/classic-legion-doomknight-ac" }, { id: "classic-legion-doomknight-cldk-classic-legion-doomknight-merge-1-male", classId: "classic-legion-doomknight-cldk", variantName: "Classic Legion DoomKnight (Merge) (1) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.png", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-1" }, { id: "classic-legion-doomknight-cldk-classic-legion-doomknight-merge-1-female", classId: "classic-legion-doomknight-cldk", variantName: "Classic Legion DoomKnight (Merge) (1) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.png", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-1" }, { id: "chunin-imperial-chunin-imc-chunin-merge-female", classId: "chunin-imperial-chunin-imc", variantName: "Chunin (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/897190d533778eb078110034.png", width: 337, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chunin-merge" }, { id: "chunin-imperial-chunin-imc-imperial-chunin-male", classId: "chunin-imperial-chunin-imc", variantName: "Imperial Chunin \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/0bd09f4b8318714442faabcd.png", width: 362, height: 643, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/imperial-chunin" }, { id: "chunin-imperial-chunin-imc-imperial-chunin-female", classId: "chunin-imperial-chunin-imc", variantName: "Imperial Chunin \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/7c478697c032f3a6cd170d05.png", width: 341, height: 627, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/imperial-chunin" }, { id: "cryomancer-cryo-dark-sakura-cryomancer-cryomancer-ac-male", classId: "cryomancer-cryo-dark-sakura-cryomancer", variantName: "Cryomancer (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/efb4b5fd0f0c9b16ce067bc5.png", width: 315, height: 552, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/cryomancer-ac" }, { id: "cryomancer-cryo-dark-sakura-cryomancer-cryomancer-ac-female", classId: "cryomancer-cryo-dark-sakura-cryomancer", variantName: "Cryomancer (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/4b85f7bd3cdcb05ecef40107.png", width: 301, height: 563, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/cryomancer-ac" }, { id: "cryomancer-cryo-dark-sakura-cryomancer-sakura-cryomancer-class-male", classId: "cryomancer-cryo-dark-sakura-cryomancer", variantName: "Sakura Cryomancer \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/29df29de8b92ba359f685db8.png", width: 323, height: 547, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/sakura-cryomancer-class" }, { id: "cryomancer-cryo-dark-sakura-cryomancer-sakura-cryomancer-class-female", classId: "cryomancer-cryo-dark-sakura-cryomancer", variantName: "Sakura Cryomancer \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/d14c07bfed93c0278ed13274.png", width: 299, height: 569, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/sakura-cryomancer-class" }, { id: "deathknight-dk-deathknight-class-0-ac-male", classId: "deathknight-dk", variantName: "DeathKnight (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/1d7448e9621f92e22c2a9462.png", width: 276, height: 508, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/deathknight-class-0-ac" }, { id: "deathknight-dk-deathknight-class-0-ac-female", classId: "deathknight-dk", variantName: "DeathKnight (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/fe4ef7d71ab538ae48d8e743.png", width: 265, height: 519, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/deathknight-class-0-ac" }, { id: "doomknight-dmk-doomknight-0-ac-male", classId: "doomknight-dmk", variantName: "DoomKnight (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/f7be6d489f0d11c3077f63d1.png", width: 368, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/doomknight-0-ac" }, { id: "doomknight-dmk-doomknight-0-ac-female", classId: "doomknight-dmk", variantName: "DoomKnight (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/c3214332bd51c6ee7272f18f.png", width: 501, height: 687, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/doomknight-0-ac" }, { id: "dragonslayer-ds-dragonslayer-infinity-male", classId: "dragonslayer-ds", variantName: "Dragonslayer (Infinity) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/3a8fcf76c1f3b4be6d47b9b3.png", width: 360, height: 535, verificationStatus: "excluded_wrong_game", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragonslayer-infinity" }, { id: "dragonslayer-ds-dragonslayer-infinity-female", classId: "dragonslayer-ds", variantName: "Dragonslayer (Infinity) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/14d01e928ddfaf0c7af4ffc2.png", width: 345, height: 525, verificationStatus: "excluded_wrong_game", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragonslayer-infinity" }, { id: "drakel-warlord-dw-drakel-warlord-non-legend-male", classId: "drakel-warlord-dw", variantName: "Drakel Warlord (Non-Legend) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/c2ff0f66a87278bf89a683ac.png", width: 295, height: 539, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/drakel-warlord-non-legend" }, { id: "drakel-warlord-dw-drakel-warlord-non-legend-female", classId: "drakel-warlord-dw", variantName: "Drakel Warlord (Non-Legend) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/50eebe7d89815d5fde2759b0.png", width: 297, height: 532, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/drakel-warlord-non-legend" }, { id: "eternal-inversionist-ei-eternal-inversionist-class-ac-male", classId: "eternal-inversionist-ei", variantName: "Eternal Inversionist (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/8858dd1e5ff53fe209d3ca36.png", width: 304, height: 552, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/eternal-inversionist-class-ac" }, { id: "evolved-leprechaun-el-evolved-leprechaun-merge-male", classId: "evolved-leprechaun-el", variantName: "Evolved Leprechaun (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/c2c877a3dddd28e110f3c436.png", width: 310, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-leprechaun-merge" }, { id: "evolved-pumpkin-lord-epl-evolved-pumpkin-lord-legend-male", classId: "evolved-pumpkin-lord-epl", variantName: "Evolved Pumpkin Lord (Legend) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/8bcc63e864f24b9766678838.png", width: 372, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-pumpkin-lord-legend" }, { id: "eternal-inversionist-ei-eternal-inversionist-class-ac-female", classId: "eternal-inversionist-ei", variantName: "Eternal Inversionist (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/4da5dd5d6daf117860f81ef9.png", width: 292, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/eternal-inversionist-class-ac" }, { id: "evolved-leprechaun-el-evolved-leprechaun-merge-female", classId: "evolved-leprechaun-el", variantName: "Evolved Leprechaun (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/27b64fc1b93a9ffe74350ab0.png", width: 310, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-leprechaun-merge" }, { id: "evolved-pumpkin-lord-epl-evolved-pumpkin-lord-legend-female", classId: "evolved-pumpkin-lord-epl", variantName: "Evolved Pumpkin Lord (Legend) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/f8f1cd6ed1e6131906cd20e1.png", width: 352, height: 637, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-pumpkin-lord-legend" }, { id: "evolved-shaman-es-evolved-shaman-0-ac-male", classId: "evolved-shaman-es", variantName: "Evolved Shaman (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/9c3cac7bbb97cdbedcc48535.png", width: 373, height: 593, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-shaman-0-ac" }, { id: "evolved-shaman-es-evolved-shaman-0-ac-female", classId: "evolved-shaman-es", variantName: "Evolved Shaman (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/e7ef1ff9131c1be93bdc0f3a.png", width: 343, height: 594, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-shaman-0-ac" }, { id: "frostval-barbarian-fb-frostval-barbarian-0-ac-male", classId: "frostval-barbarian-fb", variantName: "Frostval Barbarian (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/2e24223caf66e53eed425663.png", width: 353, height: 610, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frostval-barbarian-0-ac" }, { id: "frostval-barbarian-fb-frostval-barbarian-0-ac-female", classId: "frostval-barbarian-fb", variantName: "Frostval Barbarian (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1e35a943eef797b969f5c388.png", width: 328, height: 604, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frostval-barbarian-0-ac" }, { id: "glacial-berserker-gb-glacial-berserker-class-0-ac-male", classId: "glacial-berserker-gb", variantName: "Glacial Berserker (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/ce144fd1036ec62139749e8c.png", width: 358, height: 698, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/glacial-berserker-class-0-ac" }, { id: "glacial-berserker-gb-glacial-berserker-class-0-ac-female", classId: "glacial-berserker-gb", variantName: "Glacial Berserker (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/bf4de9d16e9385e6a071d770.png", width: 339, height: 645, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/glacial-berserker-class-0-ac" }, { id: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw-glaceran-warlord-male", classId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw", variantName: "Glaceran Warlord \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/b5bf2ef282146587377b19de.png", width: 370, height: 618, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/glaceran-warlord" }, { id: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw-glaceran-warlord-female", classId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw", variantName: "Glaceran Warlord \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/aed9a694a25a215642640201.png", width: 318, height: 579, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/glaceran-warlord" }, { id: "horc-evader-he-horc-evader-0-ac-male", classId: "horc-evader-he", variantName: "Horc Evader (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/c81bb7059e42f87df8a03a94.png", width: 341, height: 595, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/horc-evader-0-ac" }, { id: "horc-evader-he-horc-evader-0-ac-female", classId: "horc-evader-he", variantName: "Horc Evader (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/aa9d99461923bcf668871525.png", width: 338, height: 595, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/horc-evader-0-ac" }, { id: "legion-doomknight-ldk-legion-doomknight-class-ac-male", classId: "legion-doomknight-ldk", variantName: "Legion Doomknight (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.png", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-ac" }, { id: "legion-doomknight-ldk-legion-doomknight-class-ac-female", classId: "legion-doomknight-ldk", variantName: "Legion Doomknight (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.png", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-ac" }, { id: "legion-doomknight-ldk-legion-doomknight-class-merge-1-male", classId: "legion-doomknight-ldk", variantName: "Legion DoomKnight (Merge) (1) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.png", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-1" }, { id: "legion-doomknight-ldk-legion-doomknight-class-merge-1-female", classId: "legion-doomknight-ldk", variantName: "Legion DoomKnight (Merge) (1) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.png", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-1" }, { id: "legion-doomknight-ldk-legion-doomknight-class-merge-2-male", classId: "legion-doomknight-ldk", variantName: "Legion DoomKnight (Merge) (2) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.png", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-2" }, { id: "legion-doomknight-ldk-legion-doomknight-class-merge-2-female", classId: "legion-doomknight-ldk", variantName: "Legion DoomKnight (Merge) (2) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.png", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-2" }, { id: "legendary-hero-lh-dark-legendary-hero-dlh-dark-legendary-hero-male", classId: "legendary-hero-lh-dark-legendary-hero-dlh", variantName: "Dark Legendary Hero \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/ae5aad98596b85288e432e0b.png", width: 325, height: 605, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-legendary-hero" }, { id: "legendary-hero-lh-dark-legendary-hero-dlh-dark-legendary-hero-female", classId: "legendary-hero-lh-dark-legendary-hero-dlh", variantName: "Dark Legendary Hero \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/ecb8fe56252c8dfac7604a77.png", width: 283, height: 578, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-legendary-hero" }, { id: "lord-of-order-loo-lord-of-order-0-ac-male", classId: "lord-of-order-loo", variantName: "Lord Of Order (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/808deccdcc20c40b33d73c9c.png", width: 417, height: 649, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lord-of-order-0-ac" }, { id: "lord-of-order-loo-lord-of-order-0-ac-female", classId: "lord-of-order-loo", variantName: "Lord Of Order (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/5ef3efc120d0255394efed92.png", width: 398, height: 579, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lord-of-order-0-ac" }, { id: "lord-of-order-loo-lord-of-order-ac-male", classId: "lord-of-order-loo", variantName: "Lord Of Order (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/808deccdcc20c40b33d73c9c.png", width: 417, height: 649, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lord-of-order-ac" }, { id: "lord-of-order-loo-lord-of-order-ac-female", classId: "lord-of-order-loo", variantName: "Lord Of Order (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/5ef3efc120d0255394efed92.png", width: 398, height: 579, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lord-of-order-ac" }, { id: "mage-sorcerer-mage-rare-male", classId: "mage-sorcerer", variantName: "Mage (Rare) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/2221f3683ee83703d4861dc2.png", width: 350, height: 606, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/mage-rare" }, { id: "lycan-lycan-class-0-ac-male", classId: "lycan", variantName: "Lycan (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/053032c73b0aac1212841deb.png", width: 449, height: 639, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lycan-class-0-ac" }, { id: "mage-sorcerer-mage-rare-female", classId: "mage-sorcerer", variantName: "Mage (Rare) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/0794d66e09179f734a55adeb.png", width: 345, height: 611, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/mage-rare" }, { id: "lycan-lycan-class-0-ac-female", classId: "lycan", variantName: "Lycan (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/16c7d4119c0c05f275153d50.png", width: 379, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lycan-class-0-ac" }, { id: "martial-artist-ma-master-martial-artist-mma-master-martial-artist-class-0-ac-male", classId: "martial-artist-ma-master-martial-artist-mma", variantName: "Master Martial Artist (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/8784a2f4e9c1cf0a1d7b66e6.png", width: 298, height: 580, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-martial-artist-class-0-ac" }, { id: "master-ranger-mr-ranger-ranger-male", classId: "master-ranger-mr-ranger", variantName: "Ranger \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/9d811e4392b60bf0d3a4c80d.png", width: 302, height: 515, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ranger" }, { id: "master-ranger-mr-ranger-ranger-female", classId: "master-ranger-mr-ranger", variantName: "Ranger \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1ffca8d2cfd4cc4c43fb4c56.png", width: 266, height: 510, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ranger" }, { id: "martial-artist-ma-master-martial-artist-mma-master-martial-artist-class-0-ac-female", classId: "martial-artist-ma-master-martial-artist-mma", variantName: "Master Martial Artist (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1a787bef4b3cbf86bc102fd3.png", width: 296, height: 572, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-martial-artist-class-0-ac" }, { id: "martial-artist-ma-master-martial-artist-mma-master-martial-artist-class-ac-male", classId: "martial-artist-ma-master-martial-artist-mma", variantName: "Master Martial Artist (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/8784a2f4e9c1cf0a1d7b66e6.png", width: 298, height: 580, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-martial-artist-class-ac" }, { id: "martial-artist-ma-master-martial-artist-mma-master-martial-artist-class-ac-female", classId: "martial-artist-ma-master-martial-artist-mma", variantName: "Master Martial Artist (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1a787bef4b3cbf86bc102fd3.png", width: 296, height: 572, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-martial-artist-class-ac" }, { id: "northlands-monk-nlm-northlands-monk-class-ac-male", classId: "northlands-monk-nlm", variantName: "Northlands Monk (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/ca261019ff58d5a12ecc2784.png", width: 362, height: 630, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/northlands-monk-class-ac" }, { id: "northlands-monk-nlm-northlands-monk-class-ac-female", classId: "northlands-monk-nlm", variantName: "Northlands Monk (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1e9e760a5fa2f364c6cb3d2b.png", width: 356, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/northlands-monk-class-ac" }, { id: "northlands-monk-nlm-northlands-monk-class-free-player-male", classId: "northlands-monk-nlm", variantName: "Northlands Monk (Free Player) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/ca261019ff58d5a12ecc2784.png", width: 362, height: 630, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/northlands-monk-class-free-player" }, { id: "northlands-monk-nlm-northlands-monk-class-free-player-female", classId: "northlands-monk-nlm", variantName: "Northlands Monk (Free Player) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1e9e760a5fa2f364c6cb3d2b.png", width: 356, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/northlands-monk-class-free-player" }, { id: "paladin-silver-paladin-silver-paladin-male", classId: "paladin-silver-paladin", variantName: "Silver Paladin \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/499756d937a90f4bfa12349e.png", width: 351, height: 569, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/silver-paladin" }, { id: "paladin-silver-paladin-silver-paladin-female", classId: "paladin-silver-paladin", variantName: "Silver Paladin \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/87c296d402c6a84f5e3bbc01.png", width: 269, height: 520, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/silver-paladin" }, { id: "pyromancer-pyro-pink-romancer-pr-pyromancer-class-merge-male", classId: "pyromancer-pyro-pink-romancer-pr", variantName: "Pyromancer (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/f212ad76bfc504f721b7497c.png", width: 302, height: 541, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/pyromancer-class-merge" }, { id: "pyromancer-pyro-pink-romancer-pr-pyromancer-class-merge-female", classId: "pyromancer-pyro-pink-romancer-pr", variantName: "Pyromancer (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/e5d73be9d615b17983a8dd8b.png", width: 275, height: 538, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/pyromancer-class-merge" }, { id: "rogue-renegade-rogue-rare-male", classId: "rogue-renegade", variantName: "Rogue (Rare) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/796a0008ea1b415055a1b8ff.png", width: 355, height: 603, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/rogue-rare" }, { id: "rogue-renegade-rogue-rare-female", classId: "rogue-renegade", variantName: "Rogue (Rare) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/891750ffe20c21344f104e2e.png", width: 324, height: 636, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/rogue-rare" }, { id: "shadowscythe-general-ssg-shadowscythe-general-class-merge-male", classId: "shadowscythe-general-ssg", variantName: "ShadowScythe General (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/3bf484b43e510bdfcb68d6f0.png", width: 413, height: 685, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/shadowscythe-general-class-merge" }, { id: "shadowscythe-general-ssg-shadowscythe-general-class-merge-female", classId: "shadowscythe-general-ssg", variantName: "ShadowScythe General (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/17896760986e32935d4e6f3c.png", width: 385, height: 642, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/shadowscythe-general-class-merge" }, { id: "skyguard-grenadier-sgg-skyguard-grenadier-0-ac-male", classId: "skyguard-grenadier-sgg", variantName: "SkyGuard Grenadier (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/0a5a1c85dd91bb1171630cf9.png", width: 295, height: 548, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/skyguard-grenadier-0-ac" }, { id: "skyguard-grenadier-sgg-skyguard-grenadier-0-ac-female", classId: "skyguard-grenadier-sgg", variantName: "SkyGuard Grenadier (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/50b7053d2fb8e8ec6c427ced.png", width: 309, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/skyguard-grenadier-0-ac" }, { id: "stone-crusher-sc-infinity-titan-it-stonecrusher-merge-male", classId: "stone-crusher-sc-infinity-titan-it", variantName: "StoneCrusher (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/221ef43c4365e4a77a137f8c.png", width: 328, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/stonecrusher-merge" }, { id: "stone-crusher-sc-infinity-titan-it-stonecrusher-merge-female", classId: "stone-crusher-sc-infinity-titan-it", variantName: "StoneCrusher (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/36dfd53efbe48a680fd21004.png", width: 325, height: 617, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/stonecrusher-merge" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-dark-ultra-omninight-0-ac-male", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Dark Ultra OmniNight (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/79b0f625e7b445d86e8e4e31.png", width: 383, height: 634, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-ultra-omninight-0-ac" }, { id: "troll-spellsmith-tss-troll-spellsmith-0-ac-male", classId: "troll-spellsmith-tss", variantName: "Troll Spellsmith (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/5527972dea4978eefdb76c7b.png", width: 301, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/troll-spellsmith-0-ac" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-dark-ultra-omninight-0-ac-female", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Dark Ultra OmniNight (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1ee4b9e1d2772105fb7013c9.png", width: 353, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-ultra-omninight-0-ac" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-dark-ultra-omninight-ac-male", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Dark Ultra OmniNight (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/79b0f625e7b445d86e8e4e31.png", width: 383, height: 634, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-ultra-omninight-ac" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-dark-ultra-omninight-ac-female", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Dark Ultra OmniNight (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1ee4b9e1d2772105fb7013c9.png", width: 353, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-ultra-omninight-ac" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-ultra-omniknight-merge-male", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Ultra OmniKnight (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/663040bfb46e8015fc10f89a.png", width: 315, height: 568, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ultra-omniknight-merge" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-ultra-omniknight-merge-female", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Ultra OmniKnight (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/9b8cdf042a487e21fb27b7c8.png", width: 315, height: 546, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ultra-omniknight-merge" }, { id: "troll-spellsmith-tss-troll-spellsmith-0-ac-female", classId: "troll-spellsmith-tss", variantName: "Troll Spellsmith (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/38d0e34e76e07740cafa3e17.png", width: 301, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/troll-spellsmith-0-ac" }, { id: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl-vampire-lord-class-merge-male", classId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl", variantName: "Vampire Lord (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/0b5524e333fd1592a78080d9.png", width: 334, height: 622, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vampire-lord-class-merge" }, { id: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl-vampire-lord-class-merge-female", classId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl", variantName: "Vampire Lord (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/675b8537983c58017b7a5458.png", width: 424, height: 628, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vampire-lord-class-merge" }, { id: "undeadslayer-us-undeadslayer-0-ac-male", classId: "undeadslayer-us", variantName: "UndeadSlayer (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/b9eb1f0e6ca5ef83d3617860.png", width: 292, height: 499, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/undeadslayer-0-ac" }, { id: "undeadslayer-us-undeadslayer-0-ac-female", classId: "undeadslayer-us", variantName: "UndeadSlayer (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/acc26ef92f899571ca11998e.png", width: 304, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/undeadslayer-0-ac" }, { id: "vindicator-of-they-vot-the-collector-tc-vindicator-of-they-merge-male", classId: "vindicator-of-they-vot-the-collector-tc", variantName: "Vindicator Of They (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/452913fa9e73443a1b50e50d.png", width: 326, height: 597, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vindicator-of-they-merge" }, { id: "vindicator-of-they-vot-the-collector-tc-vindicator-of-they-merge-female", classId: "vindicator-of-they-vot-the-collector-tc", variantName: "Vindicator Of They (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/34ab770dd131f7a70033be42.png", width: 299, height: 526, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vindicator-of-they-merge" }, { id: "void-highlord-vhl-debris-highlord-dhl-debris-highlord-class-male", classId: "void-highlord-vhl-debris-highlord-dhl", variantName: "Debris Highlord \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/78051e766a19dffb474ba4e4.png", width: 348, height: 598, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/debris-highlord-class" }, { id: "void-highlord-vhl-debris-highlord-dhl-debris-highlord-class-female", classId: "void-highlord-vhl-debris-highlord-dhl", variantName: "Debris Highlord \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/6bff0810659291fa527db871.png", width: 332, height: 568, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/debris-highlord-class" }, { id: "void-highlord-vhl-debris-highlord-dhl-void-highlord-ioda-class-male", classId: "void-highlord-vhl-debris-highlord-dhl", variantName: "Void Highlord (IoDA) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/0f298209b73522383e2c82da.png", width: 337, height: 642, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/void-highlord-ioda-class" }, { id: "void-highlord-vhl-debris-highlord-dhl-void-highlord-ioda-class-female", classId: "void-highlord-vhl-debris-highlord-dhl", variantName: "Void Highlord (IoDA) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/c88268adffc0395d4208cace.png", width: 306, height: 593, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/void-highlord-ioda-class" }, { id: "warrior-beast-warrior-pumpkin-lord-warlord-warrior-class-male", classId: "warrior-beast-warrior-pumpkin-lord-warlord", variantName: "Warrior \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/350c5b824d3cd19417ce5935.png", width: 333, height: 563, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/warrior-class" }, { id: "chronomancer-cm-chronomancer-prime-cmp-chronomancer-prime-male", classId: "chronomancer-cm-chronomancer-prime-cmp", variantName: "Chronomancer Prime \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/63b2a05770f04dffeb6c8ac8.png", width: 409, height: 623, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chronomancer-prime" }, { id: "chronomancer-cm-chronomancer-prime-cmp-chronomancer-prime-female", classId: "chronomancer-cm-chronomancer-prime-cmp", variantName: "Chronomancer Prime \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/df734ee67e309229d4dd0736.png", width: 370, height: 609, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chronomancer-prime" }, { id: "warrior-beast-warrior-pumpkin-lord-warlord-warrior-class-female", classId: "warrior-beast-warrior-pumpkin-lord-warlord", variantName: "Warrior \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/0ae1a5678c211d2e8a914e4f.png", width: 276, height: 536, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/warrior-class" }, { id: "phantom-phantasm-chronomancer-phcm-phantasm-chronomancer-male", classId: "phantom-phantasm-chronomancer-phcm", variantName: "Phantasm Chronomancer \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/213b432787f8085fbe555149.png", width: 305, height: 562, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/phantasm-chronomancer" }, { id: "phantom-phantasm-chronomancer-phcm-phantasm-chronomancer-female", classId: "phantom-phantasm-chronomancer-phcm", variantName: "Phantasm Chronomancer \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/aebe90af21a41b3d51c03e74.png", width: 308, height: 567, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/phantasm-chronomancer" }, { id: "calendar-timeless-chronomancer-timeless-chronomancer-class-merge-male", classId: "calendar-timeless-chronomancer", variantName: "Timeless Chronomancer (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/edc8f67fabcc3044570d6c84.png", width: 397, height: 591, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-merge" }, { id: "calendar-timeless-chronomancer-timeless-chronomancer-class-merge-female", classId: "calendar-timeless-chronomancer", variantName: "Timeless Chronomancer (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/5b4d9b331f47ce436ac1d30c.png", width: 373, height: 582, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-merge" }];
 
 // src/features/classes/ClassArtSelector.tsx
-import { jsx as jsx10, jsxs as jsxs9 } from "react/jsx-runtime";
+import { jsx as jsx9, jsxs as jsxs8 } from "react/jsx-runtime";
 function ClassArtSelector({ classId, image, name, onSelect }) {
   const arts = alternativeChoices(art_runtime_default, classId, name);
   const [selected, setSelected] = useState7(0);
-  if (arts.length < 2) return /* @__PURE__ */ jsx10(ClassAsset, { id: image, name, eager: true });
+  if (arts.length < 2) return /* @__PURE__ */ jsx9(ClassAsset, { id: image, name, eager: true });
   const art = arts[selected % arts.length];
-  return /* @__PURE__ */ jsxs9("div", { className: "class-art-selector", children: [
-    /* @__PURE__ */ jsx10("div", { className: "class-art-switch", role: "group", "aria-label": "\u0110\u1ED5i Art", children: arts.map((a, i) => /* @__PURE__ */ jsx10("button", { type: "button", "aria-pressed": i === selected, onClick: () => {
+  return /* @__PURE__ */ jsxs8("div", { className: "class-art-selector", children: [
+    /* @__PURE__ */ jsx9("div", { className: "class-art-switch", role: "group", "aria-label": "\u0110\u1ED5i Art", children: arts.map((a, i) => /* @__PURE__ */ jsx9("button", { type: "button", "aria-pressed": i === selected, onClick: () => {
       setSelected(i);
       onSelect?.({ name: a.variantName, source: a.source });
     }, children: a.variantName }, a.id)) }),
-    /* @__PURE__ */ jsx10("div", { className: "class-art", children: /* @__PURE__ */ jsx10("img", { className: "class-character-art", src: art.imagePath, width: art.width, height: art.height, style: { maxWidth: art.width, maxHeight: art.height }, alt: `${art.variantName} \u2014 AdventureQuest Worlds`, decoding: "async" }, art.imagePath) }),
-    /* @__PURE__ */ jsx10("span", { className: "class-art-caption", children: classIdentityLabel(classId, art.variantName) })
+    /* @__PURE__ */ jsx9("div", { className: "class-art", children: /* @__PURE__ */ jsx9("img", { className: "class-character-art", src: art.imagePath, width: art.width, height: art.height, style: { maxWidth: art.width, maxHeight: art.height }, alt: `${art.variantName} \u2014 AdventureQuest Worlds`, decoding: "async" }, art.imagePath) }),
+    /* @__PURE__ */ jsx9("span", { className: "class-art-caption", children: classIdentityLabel(classId, art.variantName) })
   ] });
 }
 
 // src/features/ultra/BossOfficialTitle.tsx
 import { useEffect as useEffect3, useRef as useRef2 } from "react";
-import { jsx as jsx11, jsxs as jsxs10 } from "react/jsx-runtime";
-function BossOfficialTitle({ name, eyebrow = "ULTRA BOSS" }) {
+import { jsx as jsx10, jsxs as jsxs9 } from "react/jsx-runtime";
+function BossOfficialTitle({ name, eyebrow = "ULTRA BOSS", preserveCase = false }) {
   const ref = useRef2(null);
-  const text = name.toUpperCase();
+  const text2 = preserveCase ? name : name.toUpperCase();
   useEffect3(() => {
     const el = ref.current;
     if (!el) return;
@@ -13122,10 +13257,10 @@ function BossOfficialTitle({ name, eyebrow = "ULTRA BOSS" }) {
       live = false;
       observer?.disconnect();
     };
-  }, [text]);
-  return /* @__PURE__ */ jsxs10("header", { className: "boss-official-heading", children: [
-    /* @__PURE__ */ jsx11("p", { className: "ultra-eyebrow", children: eyebrow }),
-    /* @__PURE__ */ jsx11("h1", { id: "boss-name", ref, className: "boss-display-title boss-title-fit", style: { "--title-length": text.length }, children: text })
+  }, [text2]);
+  return /* @__PURE__ */ jsxs9("header", { className: "boss-official-heading", children: [
+    /* @__PURE__ */ jsx10("p", { className: "ultra-eyebrow", children: eyebrow }),
+    /* @__PURE__ */ jsx10("h1", { id: "boss-name", ref, className: "boss-display-title boss-title-fit", style: { "--title-length": text2.length, ...preserveCase ? { textTransform: "none" } : {} }, children: text2 })
   ] });
 }
 
@@ -13134,9 +13269,9 @@ import { useState as useState8 } from "react";
 import {
   Shield as Shield2,
   Heart,
-  HandHelping as HandHelping2,
-  Swords as Swords2,
-  Crosshair as Crosshair2,
+  HandHelping,
+  Swords,
+  Crosshair,
   Wrench,
   ChevronDown
 } from "lucide-react";
@@ -21210,7 +21345,7 @@ var recovery_default = {
         "Level 90 tr\u1EDF l\xEAn \u0111\u1EC3 v\xE0o map."
       ],
       questRequirements: [
-        "Darkon, the Conductor: Ho\xE0n th\xE0nh The World."
+        "Darkon, the Conductor: Ho\xE0n th\xE0nh The World. Level 90 tr\u1EDF l\xEAn."
       ],
       images: {
         portrait: "challenge-darkon-the-conductor"
@@ -58884,13 +59019,13 @@ var team_ui_default = {
 };
 
 // src/features/ultra/TeamAssignments.tsx
-import { Fragment, jsx as jsx12, jsxs as jsxs11 } from "react/jsx-runtime";
+import { Fragment as Fragment2, jsx as jsx11, jsxs as jsxs10 } from "react/jsx-runtime";
 var roles = [
-  { pattern: /taunt/i, label: "Taunter", Icon: Crosshair2 },
+  { pattern: /taunt/i, label: "Taunter", Icon: Crosshair },
   { pattern: /heal|hồi máu/i, label: "Healer", Icon: Heart },
-  { pattern: /buff|hỗ trợ|support/i, label: "Support", Icon: HandHelping2 },
+  { pattern: /buff|hỗ trợ|support/i, label: "Support", Icon: HandHelping },
   { pattern: /tank|đỡ đòn/i, label: "Tank", Icon: Shield2 },
-  { pattern: /DPS|damage dealer/i, label: "DPS", Icon: Swords2 }
+  { pattern: /DPS|damage dealer/i, label: "DPS", Icon: Swords }
 ];
 function roleFor(choice) {
   const normalized2 = (name) => name.replace(/\([^)]*\)/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -58898,8 +59033,8 @@ function roleFor(choice) {
     (p) => p.name.split(" - ").some((n) => normalized2(n) === normalized2(choice.name))
   );
   const resolvedRoles = choice.roles?.length ? choice.roles : profile?.role || [];
-  const text = resolvedRoles.length ? resolvedRoles.join(" ") : choice.instructions.filter((t) => !/không.*(?:taunt|heal)/i.test(t)).join(" ");
-  const role = roles.find((r) => r.pattern.test(text)) || {
+  const text2 = resolvedRoles.length ? resolvedRoles.join(" ") : choice.instructions.filter((t) => !/không.*(?:taunt|heal)/i.test(t)).join(" ");
+  const role = roles.find((r) => r.pattern.test(text2)) || {
     label: "Theo ph\xE2n c\xF4ng",
     Icon: Wrench
   };
@@ -58911,10 +59046,10 @@ function Enhancement({ value }) {
   if (parts.length === 4) slots = parts;
   else if (parts.length === 3 && /class\/helm/i.test(parts[1]))
     slots = [parts[0], parts[1], parts[1], parts[2]];
-  return /* @__PURE__ */ jsx12("div", { children: slots.length ? /* @__PURE__ */ jsx12("dl", { className: "loadout-slots", children: ["Weapon", "Class", "Helm", "Cape"].map((name, i) => /* @__PURE__ */ jsxs11("div", { children: [
-    /* @__PURE__ */ jsx12("dt", { children: name }),
-    /* @__PURE__ */ jsx12("dd", { children: slots[i] })
-  ] }, name)) }) : /* @__PURE__ */ jsx12("p", { children: value }) });
+  return /* @__PURE__ */ jsx11("div", { children: slots.length ? /* @__PURE__ */ jsx11("dl", { className: "loadout-slots", children: ["Weapon", "Class", "Helm", "Cape"].map((name, i) => /* @__PURE__ */ jsxs10("div", { children: [
+    /* @__PURE__ */ jsx11("dt", { children: name }),
+    /* @__PURE__ */ jsx11("dd", { children: slots[i] })
+  ] }, name)) }) : /* @__PURE__ */ jsx11("p", { children: value }) });
 }
 function AssignmentCard({
   assignment,
@@ -58931,41 +59066,41 @@ function AssignmentCard({
   const rotation = c.instructions.filter(
     (t) => !/^Potion(?:\/Scroll)?:/i.test(t)
   );
-  return /* @__PURE__ */ jsxs11("article", { className: "team-role-card", children: [
-    /* @__PURE__ */ jsx12("small", { children: c.classId === assignment.primaryClass.classId ? "CLASS CH\xCDNH" : "CLASS THAY TH\u1EBE" }),
-    /* @__PURE__ */ jsxs11("details", { children: [
-      /* @__PURE__ */ jsxs11("summary", { children: [
-        /* @__PURE__ */ jsx12(Icon, { size: 20, "aria-hidden": "true" }),
-        /* @__PURE__ */ jsxs11("span", { children: [
-          /* @__PURE__ */ jsx12("strong", { children: c.name }),
-          /* @__PURE__ */ jsxs11("small", { children: [
+  return /* @__PURE__ */ jsxs10("article", { className: "team-role-card", children: [
+    /* @__PURE__ */ jsx11("small", { children: c.classId === assignment.primaryClass.classId ? "CLASS CH\xCDNH" : "CLASS THAY TH\u1EBE" }),
+    /* @__PURE__ */ jsxs10("details", { children: [
+      /* @__PURE__ */ jsxs10("summary", { children: [
+        /* @__PURE__ */ jsx11(Icon, { size: 20, "aria-hidden": "true" }),
+        /* @__PURE__ */ jsxs10("span", { children: [
+          /* @__PURE__ */ jsx11("strong", { children: c.name }),
+          /* @__PURE__ */ jsxs10("small", { children: [
             c.abbreviation,
             " \xB7 ",
             label
           ] })
         ] }),
-        /* @__PURE__ */ jsx12(ChevronDown, { size: 16 })
+        /* @__PURE__ */ jsx11(ChevronDown, { size: 16 })
       ] }),
-      /* @__PURE__ */ jsxs11("div", { className: "team-loadout", children: [
-        /* @__PURE__ */ jsx12("h5", { children: "Enhancement" }),
-        c.enhancement.length ? c.enhancement.map((e, i) => /* @__PURE__ */ jsx12(Enhancement, { value: e }, i)) : /* @__PURE__ */ jsx12("p", { children: "\u0110ang c\u1EADp nh\u1EADt" }),
-        /* @__PURE__ */ jsx12("h5", { children: "Rotation & nhi\u1EC7m v\u1EE5 trong \u0111\u1ED9i" }),
-        rotation.length ? rotation.map((line, i) => /* @__PURE__ */ jsx12("p", { children: line.replace(/^→\s*/, "") }, i)) : /* @__PURE__ */ jsx12("p", { children: "\u0110ang c\u1EADp nh\u1EADt c\u1EA5u h\xECnh ri\xEAng cho l\u1EF1a ch\u1ECDn n\xE0y." }),
-        consumables.length > 0 && /* @__PURE__ */ jsxs11(Fragment, { children: [
-          /* @__PURE__ */ jsx12("h5", { children: "Consumables" }),
-          consumables.map((t) => /* @__PURE__ */ jsx12("p", { children: t.replace(/^Potion(?:\/Scroll)?:\s*/i, "") }, t))
+      /* @__PURE__ */ jsxs10("div", { className: "team-loadout", children: [
+        /* @__PURE__ */ jsx11("h5", { children: "Enhancement" }),
+        c.enhancement.length ? c.enhancement.map((e, i) => /* @__PURE__ */ jsx11(Enhancement, { value: e }, i)) : /* @__PURE__ */ jsx11("p", { children: "\u0110ang c\u1EADp nh\u1EADt" }),
+        /* @__PURE__ */ jsx11("h5", { children: "Rotation & nhi\u1EC7m v\u1EE5 trong \u0111\u1ED9i" }),
+        rotation.length ? rotation.map((line, i) => /* @__PURE__ */ jsx11("p", { children: line.replace(/^→\s*/, "") }, i)) : /* @__PURE__ */ jsx11("p", { children: "\u0110ang c\u1EADp nh\u1EADt c\u1EA5u h\xECnh ri\xEAng cho l\u1EF1a ch\u1ECDn n\xE0y." }),
+        consumables.length > 0 && /* @__PURE__ */ jsxs10(Fragment2, { children: [
+          /* @__PURE__ */ jsx11("h5", { children: "Consumables" }),
+          consumables.map((t) => /* @__PURE__ */ jsx11("p", { children: t.replace(/^Potion(?:\/Scroll)?:\s*/i, "") }, t))
         ] })
       ] })
     ] }, c.classId),
-    choices.length > 1 && /* @__PURE__ */ jsxs11(
+    choices.length > 1 && /* @__PURE__ */ jsxs10(
       "div",
       {
         className: "team-slot-alternatives",
         role: "group",
         "aria-label": `Class thay th\u1EBF ${assignment.id}`,
         children: [
-          /* @__PURE__ */ jsx12("span", { children: "Thay th\u1EBF:" }),
-          choices.map((option, i) => /* @__PURE__ */ jsxs11(
+          /* @__PURE__ */ jsx11("span", { children: "Thay th\u1EBF:" }),
+          choices.map((option, i) => /* @__PURE__ */ jsxs10(
             "button",
             {
               type: "button",
@@ -59014,7 +59149,7 @@ function assignmentsFor(slug, teamId) {
 
 // src/features/challenges/ChallengeCodex.tsx
 import { useEffect as useEffect8, useState as useState19 } from "react";
-import { ArrowLeft, Check as Check2, MapPin as MapPin3, ChevronRight as ChevronRight4, Swords as Swords9, ScrollText } from "lucide-react";
+import { ArrowLeft, Check as Check2, MapPin as MapPin3, ChevronRight as ChevronRight4, Swords as Swords8, ScrollText } from "lucide-react";
 
 // src/content/challenges/catalog.json
 var catalog_default2 = [
@@ -70346,12 +70481,36 @@ var assets_default2 = [
     usageStatus: "pending",
     usageNote: "Ch\u1EC9 l\u1EA5y \u1EA3nh t\u1EEB Google Sites Vietnam Collector do ng\u01B0\u1EDDi d\xF9ng ch\u1EC9 \u0111\u1ECBnh. Ch\u01B0a \u0111\u1ECDc ho\u1EB7c t\u1EA3i \u0111\u01B0\u1EE3c \u1EA3nh t\u1EEB trang; ch\u1EDD \u0111\u1ED1i chi\u1EBFu \u0111\xFAng \u0111\u1ED1i t\u01B0\u1EE3ng v\xE0 l\u01B0u b\u1EA3n local.",
     referencePageUrl: "https://aqwwiki.wikidot.com/ultra-warden-location"
+  },
+  {
+    id: "ultra-thaluneth-portrait",
+    name: "Thalu\u2019neth the Firstborn",
+    entity: "ultra-thaluneth",
+    sourceUrl: "https://github.com/WStratos1101/aqw-vietnam-guide",
+    credit: "Artwork Migration of Sea do ng\u01B0\u1EDDi d\xF9ng cung c\u1EA5p.",
+    usageStatus: "approved",
+    usageNote: "\u1EA2nh c\u1EADn c\u1EA3nh Thalu\u2019neth do ng\u01B0\u1EDDi d\xF9ng cung c\u1EA5p, 28/11/2026.",
+    localPath: "/art/ultra/thaluneth-the-firstborn.png",
+    width: 2620,
+    height: 1088
+  },
+  {
+    id: "ultra-thaluneth-drowned-choir",
+    name: "Drowned Choir",
+    entity: "drowned-choir",
+    sourceUrl: "https://github.com/WStratos1101/aqw-vietnam-guide",
+    credit: "Artwork Migration of Sea do ng\u01B0\u1EDDi d\xF9ng cung c\u1EA5p.",
+    usageStatus: "approved",
+    usageNote: "B\u1EA3n PNG g\u1ED1c do ng\u01B0\u1EDDi d\xF9ng cung c\u1EA5p (B03_7_1_Drowned_Choir_In_Scene_Closeup.png).",
+    localPath: "/art/ultra/drowned-choir.png",
+    width: 1200,
+    height: 784
   }
 ];
 
 // src/features/ultra/Asset.tsx
-import { Fragment as Fragment2, jsx as jsx13, jsxs as jsxs12 } from "react/jsx-runtime";
-var findAsset = (id) => [...assets_default2, ...assets_default].find((a) => a.id === id);
+import { Fragment as Fragment3, jsx as jsx12, jsxs as jsxs11 } from "react/jsx-runtime";
+var findAsset = (id) => assets_default2.find((asset) => asset.id === id) ?? assets_default.find((asset) => asset.id === id);
 function Asset({
   id,
   compact = false,
@@ -70372,29 +70531,30 @@ function Asset({
   const [failed, setFailed] = useState9(false);
   useEffect4(() => setFailed(false), [id, asset?.localPath]);
   if (!asset || asset.usageStatus !== "approved" || !asset.localPath || failed)
-    return /* @__PURE__ */ jsxs12(
+    return /* @__PURE__ */ jsxs11(
       "div",
       {
         className: `ultra-asset-placeholder ${compact ? "compact" : ""}`,
         role: "img",
         "aria-label": `${asset?.name || label || "\u1EA2nh game"}: asset c\u1EA7n b\u1ED5 sung`,
         children: [
-          /* @__PURE__ */ jsx13(ImageOff, { size: compact ? 18 : 32, "aria-hidden": "true" }),
-          !compact && /* @__PURE__ */ jsxs12(Fragment2, { children: [
-            /* @__PURE__ */ jsx13("strong", { children: asset?.name || label || "\u1EA2nh game" }),
-            /* @__PURE__ */ jsx13("span", { children: "Asset c\u1EA7n b\u1ED5 sung" })
+          /* @__PURE__ */ jsx12(ImageOff, { size: compact ? 18 : 32, "aria-hidden": "true" }),
+          !compact && /* @__PURE__ */ jsxs11(Fragment3, { children: [
+            /* @__PURE__ */ jsx12("strong", { children: asset?.name || label || "\u1EA2nh game" }),
+            /* @__PURE__ */ jsx12("span", { children: "Asset c\u1EA7n b\u1ED5 sung" })
           ] })
         ]
       }
     );
-  return /* @__PURE__ */ jsx13(
+  return /* @__PURE__ */ jsx12(
     "img",
     {
       className: `ultra-game-art ${compact ? "compact" : ""}`,
+      "data-asset-id": id,
       src: asset.localPath,
       alt: `${asset.name} \u2014 AdventureQuest Worlds`,
-      width: compact ? 64 : verified?.width || 640,
-      height: compact ? 64 : verified?.height || 640,
+      width: compact ? 64 : verified?.width || asset.width || 640,
+      height: compact ? 64 : verified?.height || asset.height || 640,
       loading: eager ? "eager" : "lazy",
       decoding: "async",
       onError: () => setFailed(true)
@@ -70412,9 +70572,9 @@ function monsterDisplayName(monster) {
 import {
   ChevronDown as ChevronDown3,
   Clock3 as Clock33,
-  HeartPulse as HeartPulse3,
+  HeartPulse as HeartPulse2,
   Shield as Shield8,
-  Swords as Swords7,
+  Swords as Swords6,
   Zap as Zap2
 } from "lucide-react";
 import { useId as useId7, useState as useState17 } from "react";
@@ -71639,11 +71799,2626 @@ var inspection_default = {
   }
 };
 
+// src/features/ultra/thaluneth-skill-boundary.ts
+function thalunethDamageFormat(value) {
+  if (value == null) return void 0;
+  switch (value) {
+    case "fixed":
+      return "fixed";
+    case "range":
+      return "range";
+    case "current-hp":
+      return "current-hp";
+    case "max-hp":
+      return "max-hp";
+    case "before-crit":
+      return "before-crit";
+    case "conditional":
+      return "conditional";
+    default:
+      throw new Error(`Invalid Thalu\u2019neth damageFormat: ${String(value)}`);
+  }
+}
+function text(value, field) {
+  if (typeof value !== "string") throw new Error(`Invalid Thalu\u2019neth ${field}`);
+  return value;
+}
+function optionalText(value, field) {
+  return value == null ? void 0 : text(value, field);
+}
+function effects(value, field) {
+  if (value == null) return void 0;
+  if (!Array.isArray(value)) throw new Error(`Invalid Thalu\u2019neth ${field}`);
+  return value.map((v) => text(v, field));
+}
+function phaseEffects(value) {
+  if (value == null) return void 0;
+  if (!Array.isArray(value)) throw new Error("Invalid Thalu\u2019neth phaseEffects");
+  return value.map((entry) => {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) throw new Error("Invalid Thalu\u2019neth phaseEffects entry");
+    const fields = Object.fromEntries(Object.entries(entry));
+    const playerEffects = effects(fields.playerEffects, "phaseEffects.playerEffects");
+    if (!playerEffects) throw new Error("Missing Thalu\u2019neth phaseEffects.playerEffects");
+    return { phase: text(fields.phase, "phaseEffects.phase"), playerEffects };
+  });
+}
+function normalizeThalunethSkill(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Invalid Thalu\u2019neth skill");
+  const v = Object.fromEntries(Object.entries(input));
+  const focus = v.focusBehavior;
+  if (focus != null && focus !== "ignored" && focus !== "respected") throw new Error("Invalid Thalu\u2019neth focusBehavior");
+  return {
+    id: text(v.id, "id"),
+    monsterId: text(v.monsterId, "monsterId"),
+    name: text(v.name, "name"),
+    source: text(v.source, "source"),
+    type: optionalText(v.type, "type"),
+    activation: optionalText(v.activation, "activation"),
+    cooldown: optionalText(v.cooldown, "cooldown"),
+    damage: optionalText(v.damage, "damage"),
+    damageFormat: thalunethDamageFormat(v.damageFormat),
+    damageType: optionalText(v.damageType, "damageType"),
+    targets: optionalText(v.targets, "targets"),
+    phase: optionalText(v.phase, "phase"),
+    playerEffects: effects(v.playerEffects, "playerEffects"),
+    bossEffects: effects(v.bossEffects, "bossEffects"),
+    nextSkillId: optionalText(v.nextSkillId, "nextSkillId"),
+    focusBehavior: focus ?? void 0,
+    phaseEffects: phaseEffects(v.phaseEffects)
+  };
+}
+
+// src/content/ultra/thaluneth-v10-balance.json
+var thaluneth_v10_balance_default = {
+  schemaVersion: "11",
+  status: "custom-fan-design-not-official-aqw-data",
+  bossSlug: "ultra-thaluneth",
+  references: [
+    "https://aqwwiki.wikidot.com/the-first-speaker",
+    "https://aqwwiki.wikidot.com/gramiel-the-graceful",
+    "https://aqwwiki.wikidot.com/darkon-the-conductor",
+    "https://aqwwiki.wikidot.com/nulgath-the-archfiend",
+    "https://aqwwiki.wikidot.com/dage-the-dark-lord"
+  ],
+  phaseNames: [
+    "Still Sea",
+    "Abyssal Chorus",
+    "Tidal Calamity"
+  ],
+  mechanics: {
+    equation: {
+      formerly: "Hunter's Mark",
+      name: "Equation",
+      durationSeconds: 18,
+      maxStacksPerPlayer: 3,
+      defenseLossPercentPerStack: 10,
+      outgoingDamageLossPercentPerStack: 7,
+      healingReceivedLossPercentPerStack: 5,
+      zoneRemovesStacks: 2,
+      overloadAtStacks: 3,
+      migrationGainPerOverload: 1,
+      overloadLimit: "T\u1ED1i \u0111a m\u1ED9t Migration m\u1ED7i chu k\u1EF3 Equation 18 gi\xE2y, ch\u1EC9 \u1EDF Phase 3"
+    },
+    migration: {
+      formerly: "Wrath",
+      name: "Migration",
+      phase: 3,
+      startsAtStacks: 0,
+      maxStacks: 5,
+      gains: [
+        "+1 n\u1EBFu Zone kh\xF4ng c\xF3 ng\u01B0\u1EDDi h\u1EE3p l\u1EC7 gi\u1EEF li\xEAn t\u1EE5c 4 gi\xE2y",
+        "+1 n\u1EBFu Drowned Choir ch\u01B0a b\u1ECB h\u1EA1 trong 18 gi\xE2y",
+        "+1 khi Equation qu\xE1 t\u1EA3i \u1EDF 3 t\u1EA7ng (t\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i chu k\u1EF3 18 gi\xE2y)"
+      ],
+      reductions: [
+        "-1 khi Zone \u0111\u01B0\u1EE3c ho\xE0n th\xE0nh h\u1EE3p l\u1EC7 (m\u1ED7i l\u1EA7n Zone t\u1ED1i \u0111a m\u1ED9t l\u1EA7n)",
+        "-1 khi Drowned Choir \u0111\u01B0\u1EE3c ph\xE1 trong th\u1EDDi h\u1EA1n (m\u1ED7i Drowned Choir t\u1ED1i \u0111a m\u1ED9t l\u1EA7n)"
+      ],
+      atMaxStacks: "Migration \u0111\u1EA1t 5 stack, ni\u1EC7m 20 gi\xE2y.",
+      playerPenaltyPerStack: {
+        outgoingDamageLossPercent: 30,
+        incomingDamageTakenIncreasePercent: 20
+      }
+    },
+    extinction: {
+      phase: 3,
+      name: "Extinction of Humanity",
+      trigger: "Migration \u0111\u1EA1t 5 stack",
+      castSeconds: 20,
+      damage: 1e8,
+      damageType: "True Damage",
+      targets: 4,
+      cannotDodge: true,
+      alwaysHits: true,
+      cannotCrit: true,
+      ignoresFocus: true,
+      dotAppliesTo: "Nh\u1EEFng ng\u01B0\u1EDDi c\xF2n s\u1ED1ng sau \u0111\xF2n nuke",
+      dotTotalDamage: 1e7,
+      dotDurationSeconds: 10,
+      dotTickIntervalSeconds: 2,
+      dotTickDamage: 2e6,
+      castCanBeInterrupted: false,
+      normalAttacksPausedWhileCasting: true,
+      consumeMigrationStacksOnCast: 5,
+      bossIncomingDamageIncreasePercent: 100,
+      bossVulnerabilityWindow: "Trong 20 gi\xE2y ni\u1EC7m",
+      ignoresTaunt: true,
+      exclusiveWith: "evolution",
+      controller: "boss"
+    },
+    rotations: {
+      independentControllers: [
+        "boss",
+        "drowned-choir"
+      ],
+      statePerController: [
+        "rotation",
+        "cooldowns",
+        "target",
+        "focus",
+        "buffs",
+        "debuffs",
+        "special-triggers"
+      ],
+      bossPausesWhileChoirAlive: false,
+      choirNukePausesBoss: false
+    },
+    zone: {
+      cooldownSeconds: 29,
+      requiredEligiblePlayers: 1,
+      continuousOccupancySeconds: 4,
+      ineligibleEffects: [
+        "Ones",
+        "The Call"
+      ],
+      deferWindowUntilClearOfPartyWideOnes: true,
+      pausesCombat: false,
+      success: {
+        partyTideOfErosionRemoved: 2,
+        holderEquationRemovedUpTo: 2,
+        phase3MigrationDelta: -1
+      },
+      failure: {
+        partyMaxHpDamagePercent: 35,
+        phase3MigrationDelta: 1
+      }
+    },
+    transition: {
+      irreversible: true,
+      advancesAtMostOnePhasePerEvent: true,
+      order: [
+        "resolve-all-damage-in-event",
+        "resolve-choir-death-and-remove-owned-effects",
+        "evaluate-current-phase-hp-gate",
+        "arm-evolution-if-choir-alive",
+        "otherwise-advance-one-phase-or-complete",
+        "activate-choir-once-after-successful-transition"
+      ],
+      gates: [
+        {
+          phase: 1,
+          bossHpAtOrBelow: 56e5,
+          success: "phase-2"
+        },
+        {
+          phase: 2,
+          bossHpAtOrBelow: 28e5,
+          success: "phase-3"
+        },
+        {
+          phase: 3,
+          bossHpAtOrBelow: 0,
+          success: "encounter-complete"
+        }
+      ],
+      newlyActivatedChoirAffectedByCompletedEvent: false,
+      phaseGateEvaluation: "once-per-fully-resolved-damage-event",
+      cannotCompleteWhileEvolutionArmed: true
+    },
+    evolution: {
+      name: "Evolution",
+      controller: "boss",
+      type: "Charge / Nuke",
+      damageType: "True Damage",
+      damage: 1e8,
+      castSeconds: 5,
+      targets: "all-active-players",
+      alwaysHits: true,
+      cannotDodge: true,
+      cannotCrit: true,
+      ignoresFocus: true,
+      ignoresTaunt: true,
+      interruptible: false,
+      conditionalCooldown: true,
+      trigger: "reach-current-hp-gate-with-choir-alive",
+      finalPhaseHpLock: 1,
+      lockPendingTransition: true,
+      blockExtraSummons: true,
+      pausesBossOrdinaryRotation: true,
+      maxCastsPerEncounter: 1,
+      cancelledByChoirDeath: false,
+      cancelledByHealing: false,
+      healingClearsHpLock: false,
+      vulnerabilityPercent: 0,
+      appliesExtinctionDot: false,
+      exclusiveWith: "extinction-of-humanity",
+      castPriority: "evolution",
+      preemption: "end-humanity-cast-and-vulnerability-without-refunding-consumed-migration",
+      message: "All life shall return to the One."
+    }
+  },
+  skills: {
+    auto: {
+      name: "Auto Attack",
+      type: "Physical",
+      cooldown: "2,5 gi\xE2y",
+      activation: "T\u1EF1 \u0111\u1ED9ng m\u1ED7i 2,5 gi\xE2y, t\u1EA1m d\u1EEBng khi boss ni\u1EC7m Evolution ho\u1EB7c Extinction of Humanity.",
+      phaseDamage: [
+        "850\u20131.150",
+        "1.100\u20131.450",
+        "1.300\u20131.750"
+      ],
+      damageFormat: "range",
+      targets: "4 ng\u01B0\u1EDDi ch\u01A1i",
+      playerEffects: [
+        "G\xE2y \xE1p l\u1EF1c s\xE1t th\u01B0\u01A1ng \u1ED5n \u0111\u1ECBnh l\xEAn c\u1EA3 \u0111\u1ED9i; kh\xF4ng t\u1EF1 t\u0103ng Migration."
+      ],
+      bossEffects: [],
+      phaseDamageTypes: [
+        "Physical Damage",
+        "Magical Damage",
+        "Magical Damage"
+      ],
+      phaseTypes: [
+        "Physical",
+        "Magical",
+        "Magical"
+      ]
+    },
+    hunter: {
+      name: "Hunter of the Sunless Tide",
+      type: "Physical / Debuff",
+      cooldown: "8 gi\xE2y",
+      activation: "M\u1ED7i 8 gi\xE2y, \u01B0u ti\xEAn ng\u01B0\u1EDDi gi\u1EEF Focus/Taunt.",
+      phaseDamage: [
+        "1.250\u20131.600",
+        "1.450\u20131.950",
+        "1.700\u20132.200"
+      ],
+      damageFormat: "range",
+      targets: "1 ng\u01B0\u1EDDi \u0111ang gi\u1EEF Focus",
+      playerEffects: [
+        "\xC1p Equation trong 18 gi\xE2y, t\u1ED1i \u0111a 3 t\u1EA7ng m\u1ED7i ng\u01B0\u1EDDi.",
+        "M\u1ED7i t\u1EA7ng Equation: -10% Defense, -7% s\xE1t th\u01B0\u01A1ng g\xE2y ra, -5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o.",
+        "Phase 3: \u0111\u1EA1t 3 t\u1EA7ng Equation t\u1EA1o +1 Migration (t\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i chu k\u1EF3 Equation 18 gi\xE2y).",
+        "Zone h\u1EE3p l\u1EC7 c\xF3 th\u1EC3 x\xF3a t\u1ED1i \u0111a 2 t\u1EA7ng Equation kh\u1ECFi ng\u01B0\u1EDDi \u0111\u1EE9ng Zone."
+      ],
+      bossEffects: [],
+      phaseDamageTypes: [
+        "Physical Damage",
+        "Magical Damage",
+        "Magical Damage"
+      ],
+      phaseTypes: [
+        "Physical / Debuff",
+        "Magical / Debuff",
+        "Magical / Debuff"
+      ]
+    },
+    truth: {
+      name: "Ones",
+      type: "Status / Damage Reversal",
+      cooldown: "37 gi\xE2y",
+      activation: "M\u1ED7i 37 gi\xE2y; hi\u1EC7u \u1EE9ng t\u1ED3n t\u1EA1i 5 gi\xE2y.",
+      phaseDamage: [
+        "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng",
+        "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng",
+        "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng"
+      ],
+      damageType: "Status",
+      damageFormat: "conditional",
+      targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+      playerEffects: [
+        "C\u1EA3 4 ng\u01B0\u1EDDi ch\u01A1i nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus.",
+        "Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1).",
+        "Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt."
+      ],
+      bossEffects: []
+    },
+    listen: {
+      name: "The Call",
+      type: "Magic / Disruption",
+      cooldown: "22 gi\xE2y",
+      activation: "M\u1ED7i 22 gi\xE2y; c\u1EA3nh b\xE1o \u0111\u1ED5i ng\u01B0\u1EDDi ch\u1ECBu \u0111\xF2n.",
+      phaseDamage: [
+        "1.500\u20131.900",
+        "1.800\u20132.300",
+        "2.200\u20132.800"
+      ],
+      damageFormat: "range",
+      targets: "2 ng\u01B0\u1EDDi ch\u01A1i (bao g\u1ED3m ng\u01B0\u1EDDi gi\u1EEF Focus)",
+      playerEffects: [
+        "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o.",
+        "Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y.",
+        "Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone.",
+        "Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun."
+      ],
+      bossEffects: [],
+      phaseDamageTypes: [
+        "Physical Damage",
+        "Magical Damage",
+        "Magical Damage"
+      ],
+      phaseTypes: [
+        "Physical / Disruption",
+        "Magical / Disruption",
+        "Magical / Disruption"
+      ]
+    },
+    zone: {
+      name: "Sanctuary of the Sunless Sea",
+      type: "Zone / Cleanse",
+      cooldown: "29 gi\xE2y",
+      activation: "H\u1ED3i chi\xEAu 29 gi\xE2y. D\u1EDDi c\u1EEDa s\u1ED5 ki\u1EC3m tra 4 gi\xE2y n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i, giao tranh v\u1EABn ti\u1EBFp di\u1EC5n.",
+      phaseDamage: [
+        "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng",
+        "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng",
+        "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng"
+      ],
+      damageType: "Mechanic",
+      damageFormat: "conditional",
+      targets: "M\u1ED9t ng\u01B0\u1EDDi gi\u1EEF Zone, hi\u1EC7u \u1EE9ng l\xE0m s\u1EA1ch \xE1p d\u1EE5ng c\u1EA3 \u0111\u1ED9i",
+      playerEffects: [
+        "M\u1ED9t ng\u01B0\u1EDDi kh\xF4ng mang Ones ho\u1EB7c The Call \u0111\u1EE9ng trong Zone li\xEAn t\u1EE5c 4 gi\xE2y.",
+        "Th\xE0nh c\xF4ng: x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation kh\u1ECFi ng\u01B0\u1EDDi \u0111\u1EE9ng Zone.",
+        "Phase 3: Zone h\u1EE3p l\u1EC7 gi\u1EA3m 1 Migration; th\u1EA5t b\u1EA1i t\u0103ng 1 Migration.",
+        "Th\u1EA5t b\u1EA1i: c\u1EA3 \u0111\u1ED9i ch\u1ECBu 35% HP t\u1ED1i \u0111a.",
+        "\u0110\u1ED9i h\xECnh \u0111\u1EC1 xu\u1EA5t khi Choir c\xF2n s\u1ED1ng: 1 ng\u01B0\u1EDDi gi\u1EEF boss trong Zone, 3 ng\u01B0\u1EDDi \u0111\xE1nh Choir ngo\xE0i Zone."
+      ],
+      bossEffects: []
+    },
+    song: {
+      name: "Song of the We Many",
+      type: "Magic / AoE",
+      cooldown: "18 gi\xE2y",
+      activation: "M\u1ED7i 18 gi\xE2y, t\u1EA1o m\u1ED9t \u0111\u1EE3t th\u1EE7y tri\u1EC1u.",
+      phaseDamage: [
+        "1.000\u20131.400",
+        "1.400\u20131.900",
+        "1.900\u20132.500"
+      ],
+      damageFormat: "range",
+      targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+      playerEffects: [
+        "\xC1p 1 t\u1EA7ng Tide of Erosion trong 24 gi\xE2y. Song c\u1ED9ng t\u1EA7ng \u0111\u1EBFn ng\u01B0\u1EE1ng 5.",
+        "M\u1ED7i t\u1EA7ng Tide of Erosion: -6% Defense. Zone th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng cho c\u1EA3 \u0111\u1ED9i."
+      ],
+      bossEffects: [],
+      phaseDamageTypes: [
+        "Physical Damage",
+        "Magical Damage",
+        "Magical Damage"
+      ],
+      phaseTypes: [
+        "Physical / AoE",
+        "Magical / AoE",
+        "Magical / AoE"
+      ]
+    },
+    catastrophe: {
+      name: "Catastrophe Beneath the Waves",
+      type: "Charge / True Damage",
+      cooldown: "34 gi\xE2y",
+      activation: "Ni\u1EC7m 3 gi\xE2y tr\u01B0\u1EDBc khi g\xE2y s\xE1t th\u01B0\u01A1ng.",
+      phaseDamage: [
+        "Kh\xF4ng xu\u1EA5t hi\u1EC7n",
+        "Kh\xF4ng xu\u1EA5t hi\u1EC7n",
+        "2.900\u20133.800"
+      ],
+      damageFormat: "range",
+      targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+      playerEffects: [
+        "B\u1ECF qua Focus, lu\xF4n tr\xFAng, kh\xF4ng ch\xED m\u1EA1ng.",
+        "N\u1EBFu Drowned Choir c\xF2n s\u1ED1ng khi Catastrophe k\xEDch ho\u1EA1t: t\u0103ng 50% s\xE1t th\u01B0\u01A1ng Catastrophe.",
+        "N\u1EBFu Drowned Choir \u0111\xE3 b\u1ECB ph\xE1, Catastrophe gi\u1EEF s\xE1t th\u01B0\u01A1ng c\u01A1 b\u1EA3n."
+      ],
+      bossEffects: [],
+      phaseDamageTypes: [
+        null,
+        null,
+        "True Damage"
+      ]
+    },
+    finale: {
+      name: "Call of the Drowned Choir",
+      type: "Charge / Final Trial",
+      cooldown: "12 gi\xE2y",
+      activation: "Ni\u1EC7m 5 gi\xE2y.",
+      phaseDamage: [
+        "Kh\xF4ng xu\u1EA5t hi\u1EC7n",
+        "Kh\xF4ng xu\u1EA5t hi\u1EC7n",
+        "3.500\u20134.500"
+      ],
+      damageFormat: "range",
+      targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+      playerEffects: [
+        "B\u1ECF qua Focus; kh\xF4ng th\u1EC3 n\xE9; kh\xF4ng ch\xED m\u1EA1ng.",
+        "M\u1ED7i stack Migration gi\u1EA3m 30% damage g\xE2y ra b\u1EDFi ng\u01B0\u1EDDi ch\u01A1i, t\u0103ng damage nh\u1EADn v\xE0o th\xEAm 20% cho m\u1ED7i stack.",
+        "Kh\xF4ng h\u1ED3i m\xE1u cho boss n\u1EBFu \u0111\u1ED9i gi\u1EA3i \u0111\xFAng Equation v\xE0 Ones."
+      ],
+      bossEffects: [],
+      phaseDamageTypes: [
+        null,
+        null,
+        "True Damage"
+      ]
+    }
+  },
+  additionalSkill: {
+    id: "extinction-of-humanity",
+    monsterId: "boss",
+    name: "Extinction of Humanity",
+    type: "Charge / True Damage / Nuke",
+    activation: "Migration \u0111\u1EA1t 5 stack, ni\u1EC7m 20 gi\xE2y.",
+    cooldown: "Theo \u0111i\u1EC1u ki\u1EC7n k\xEDch ho\u1EA1t",
+    damage: "100.000.000",
+    damageFormat: "fixed",
+    damageType: "True Damage",
+    targets: "T\u1EA5t c\u1EA3 ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng",
+    playerEffects: [
+      "\u0110\xF2n nuke g\xE2y \u0111\xFAng 100.000.000 True Damage cho t\u1EEBng m\u1EE5c ti\xEAu; lu\xF4n tr\xFAng, kh\xF4ng th\u1EC3 n\xE9, kh\xF4ng ch\xED m\u1EA1ng, b\u1ECF qua Focus/Taunt.",
+      "Sau nuke, ng\u01B0\u1EDDi s\u1ED1ng s\xF3t nh\u1EADn DoT Extinction: 2.000.000 s\xE1t th\u01B0\u01A1ng m\u1ED7i 2 gi\xE2y trong 10 gi\xE2y."
+    ],
+    bossEffects: [
+      "X\xF3a 5 stack Migration khi b\u1EAFt \u0111\u1EA7u ni\u1EC7m. Thalu\u2019neth nh\u1EADn th\xEAm 100% s\xE1t th\u01B0\u01A1ng trong 20 gi\xE2y ni\u1EC7m."
+    ],
+    phase: "Tidal Calamity",
+    source: "editor-designed-v10"
+  },
+  choir: {
+    monsterId: "drowned-choir",
+    level: 100,
+    maxHp: 2e5,
+    baseDamageResistancePercent: 25,
+    primaryDamageType: "Physical Damage",
+    specialDamageType: "True Damage",
+    lifecycle: {
+      activationPhases: [
+        1,
+        2,
+        3
+      ],
+      startsActive: true,
+      requiresSuccessfulTransition: true,
+      sharedSlot: true,
+      maxActive: 1,
+      maxActivationsPerPhase: 1,
+      maxActivationsPerEncounter: 3,
+      resetOnActivation: [
+        "hp-to-max",
+        "stacks",
+        "temporary-effects",
+        "cooldowns",
+        "target",
+        "focus",
+        "full-stack-timer",
+        "nuke-timer"
+      ],
+      respawnsWithinPhase: false
+    },
+    protection: {
+      bossIncomingDamageMultiplier: 0.5,
+      bossTargetable: true,
+      activeWhileChoirAlive: true
+    },
+    damageEligibility: {
+      position: "outside-zone",
+      requiresBossFocus: false,
+      requiresLivingTank: false,
+      minimumActivePlayers: null
+    },
+    effects: {
+      lifetime: "choir-instance",
+      stackDecay: false,
+      refreshRequired: false,
+      nukeConsumesStacks: false,
+      removeOwnedEffectsOnDeathFrom: [
+        "self",
+        "boss",
+        "affected-players"
+      ],
+      transferable: false,
+      preserveUnrelatedEffects: true,
+      reverseCompletedDamageOrHealing: false
+    },
+    fullStackSeconds: 15,
+    objectiveSeconds: 18,
+    baselineAssumes: [
+      "successful-hits",
+      "uninterrupted-combat",
+      "no-additional-haste"
+    ],
+    attacks: {
+      "nameless-slash": {
+        name: "Nameless Slash",
+        damageType: "Physical Damage",
+        damage: {
+          min: 400,
+          max: 550
+        },
+        cooldownSeconds: 3,
+        initialSeconds: 1,
+        targets: 1,
+        focus: "respected",
+        effects: {
+          "Tidal Momentum": {
+            target: "self",
+            stacks: 5,
+            modifiers: {
+              Haste: 1
+            },
+            trigger: "hit"
+          }
+        }
+      },
+      "hunters-equation": {
+        name: "Hunter's Equation",
+        damageType: "Physical Damage",
+        damage: {
+          min: 500,
+          max: 700
+        },
+        cooldownSeconds: 6,
+        initialSeconds: 2,
+        targets: 1,
+        focus: "respected",
+        effects: {
+          "Predator's Insight": {
+            target: "self",
+            stacks: 3,
+            modifiers: {
+              "Crit Chance": 2,
+              "Crit Damage": 1
+            },
+            trigger: "hit"
+          },
+          "Prey's Smell": {
+            target: "hit-player",
+            stacks: 3,
+            modifiers: {
+              "Damage Resistance": -2,
+              "Hit Chance": -1
+            },
+            trigger: "hit"
+          }
+        }
+      },
+      "covenant-of-the-still-sea": {
+        name: "Covenant of the Still Sea",
+        damageType: "Physical Damage",
+        damage: {
+          min: 550,
+          max: 750
+        },
+        cooldownSeconds: 7,
+        initialSeconds: 5,
+        targets: 1,
+        focus: "respected",
+        effects: {
+          "Life Steal": {
+            target: "self",
+            inflictedDamagePercent: 15,
+            maxHealPercentOfOwnMaxHp: 1
+          },
+          "Abyssal Sanctuary": {
+            target: "self",
+            stacks: 1,
+            modifiers: {
+              "Damage Resistance": 8
+            },
+            trigger: "activation"
+          },
+          "Oath of Drowning": {
+            target: "hit-player",
+            stacks: 1,
+            modifiers: {
+              "All Out": -4
+            },
+            trigger: "hit"
+          }
+        }
+      },
+      "migration-of-the-firstborn": {
+        name: "Migration of the Firstborn",
+        damageType: "Physical Damage",
+        damage: {
+          min: 650,
+          max: 900
+        },
+        cooldownSeconds: 6,
+        initialSeconds: 3,
+        targets: 2,
+        focus: "respected",
+        effects: {
+          "Equation Break": {
+            target: "self",
+            stacks: 3,
+            modifiers: {
+              "All Out": 1,
+              Haste: 1,
+              "All In": -1
+            },
+            trigger: "successful-activation",
+            maxStacksPerCast: 1
+          },
+          Erosion: {
+            target: "hit-player",
+            stacks: 3,
+            modifiers: {
+              Dodge: -1,
+              "All Out": -1
+            },
+            trigger: "hit"
+          },
+          "Abyssal Precision (Crit Damage)": {
+            target: "self",
+            stacks: 1,
+            modifiers: {
+              "Crit Damage": 5
+            },
+            trigger: "hit",
+            requiresPreySmellStacks: 2
+          },
+          "Abyssal Precision (Hit Chance)": {
+            target: "self",
+            stacks: 1,
+            modifiers: {
+              "Hit Chance": 10
+            },
+            trigger: "hit",
+            requiresPreySmellStacks: 3
+          }
+        }
+      }
+    },
+    nuke: {
+      id: "extinction-of-the-nameless",
+      name: "Extinction of the Nameless",
+      controller: "drowned-choir",
+      triggerSecondsAfterActivation: 18,
+      requiresAlive: true,
+      maxActivationsPerPhase: 1,
+      damage: {
+        type: "True Damage",
+        targetMaxHpPercent: 20,
+        fixed: true
+      },
+      targets: "all-active-players",
+      alwaysHits: true,
+      cannotDodge: true,
+      cannotCrit: true,
+      ignoresFocus: true,
+      ignoresTaunt: true,
+      conditionalCooldown: true,
+      stackRead: "snapshot-at-activation",
+      consumesStacks: false,
+      predatorInsight: {
+        perStack: {
+          "Crit Damage": 1,
+          "Crit Chance": 0.5,
+          "Hit Chance": 0.5
+        },
+        maxStacks: 3
+      },
+      dot: {
+        type: "Damage over Time",
+        trueDamage: false,
+        tickSeconds: 2,
+        damagePerCombinedStack: 50,
+        maxCombinedStacks: 6,
+        effects: [
+          "Erosion",
+          "Prey's Smell"
+        ],
+        target: "each-affected-player"
+      },
+      tidalMomentum: {
+        damageResistancePercentPerStack: 1,
+        maxStacks: 5
+      },
+      equationBreak: {
+        target: "boss",
+        healHp: 1e6,
+        capHealingAtMaxHp: true,
+        scalesWithStacks: false,
+        modifiers: {
+          "Hit Chance": 5,
+          "Crit Chance": 5
+        }
+      },
+      migration: {
+        phase: 3,
+        delta: 1
+      },
+      despawnsChoir: false,
+      repeats: false,
+      pausesBossRotation: false
+    },
+    timelyClear: {
+      phase: 3,
+      beforeSeconds: 18,
+      migrationDelta: -1
+    },
+    passives: {
+      "fathomless-instinct": {
+        name: "Fathomless Instinct",
+        modifiers: {
+          "Hit Chance": 10,
+          "Crit Chance": 5
+        }
+      },
+      "corrupted-covenant": {
+        name: "Corrupted Covenant",
+        usesBaseDamageResistance: true
+      },
+      "hunter-song": {
+        name: "Hunter Song",
+        modifiers: {
+          "Crit Damage": 15
+        }
+      }
+    }
+  }
+};
+
+// src/content/ultra/thaluneth-encounter.json
+var thaluneth_encounter_default = {
+  schemaVersion: 2,
+  boss: {
+    id: "ultra-thaluneth",
+    slug: "ultra-thaluneth",
+    name: "Ultra Thalu\u2019neth",
+    subtitle: "Thalu\u2019neth the Firstborn",
+    description: "Thalu\u2019neth the Firstborn, th\u1EF1c th\u1EC3 nguy\xEAn s\u01A1 c\u1EE7a Migration of Sea, mu\u1ED1n h\u1EE3p nh\u1EA5t m\u1ECDi sinh m\u1EC7nh th\xE0nh m\u1ED9t \xFD th\u1EE9c. Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song.",
+    location: "ultrathaluneth",
+    joinCommand: "/join ultrathaluneth",
+    accessRequirements: [
+      "Ho\xE0n th\xE0nh Migration of Sea Saga. Level 80 tr\u1EDF l\xEAn."
+    ],
+    questRequirements: [
+      "Quest Weekly 'Thalu\u2019neth the Firstborn' y\xEAu c\u1EA7u The peace before \xD71, \u0111\u1ED5i nh\u1EADn Deep Insignia \xD75."
+    ],
+    images: {
+      portrait: "ultra-thaluneth-portrait"
+    },
+    accent: "#29b6bd",
+    status: "H\u01B0\u1EDBng d\u1EABn c\u1ED9ng \u0111\u1ED3ng",
+    challengeCategory: "weekly",
+    stats: [
+      {
+        key: "hp",
+        label: "HP",
+        value: 8e6,
+        explanation: "HP t\u1ED1i \u0111a c\u1EE7a Thalu\u2019neth the Firstborn.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "party-size",
+        label: "T\u1ED5 \u0111\u1ED9i",
+        value: 4,
+        explanation: "B\u1ED1n v\u1ECB tr\xED chi\u1EBFn \u0111\u1EA5u.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "phase-1",
+        label: "Pha 1",
+        value: "100% \u2192 tr\xEAn 70% HP",
+        explanation: "Still Sea",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "phase-2",
+        label: "Pha 2",
+        value: "70% \u2192 tr\xEAn 35% HP",
+        explanation: "Abyssal Chorus",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "phase-3",
+        label: "Pha 3",
+        value: "35% \u2192 0% HP",
+        explanation: "Tidal Calamity",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "core-hp",
+        label: "Drowned Choir \u2014 HP",
+        value: 2e5,
+        explanation: "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "core-timeout",
+        label: "Th\u1EDDi h\u1EA1n h\u1EA1 Drowned Choir",
+        value: 18,
+        explanation: "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y"
+      },
+      {
+        key: "zone-players",
+        label: "S\u1ED1 ng\u01B0\u1EDDi trong Zone",
+        value: 1,
+        explanation: "M\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call trong c\u1EEDa s\u1ED5 ki\u1EC3m tra Zone.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "zone-duration",
+        label: "Th\u1EDDi gian \u0111\u1EE9ng Zone",
+        value: 4,
+        explanation: "\u0110\u1EE9ng Zone li\xEAn t\u1EE5c 4 gi\xE2y v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call. Th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi gi\u1EEF Zone. Pha 3 gi\u1EA3m 1 Migration.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y"
+      },
+      {
+        key: "cycle-p1",
+        label: "Chu k\u1EF3 Pha 1",
+        value: 30,
+        explanation: "M\u1ED9t chu k\u1EF3 k\u1EF9 n\u0103ng ti\xEAu chu\u1EA9n.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y"
+      },
+      {
+        key: "cycle-p2",
+        label: "Chu k\u1EF3 Pha 2",
+        value: 27,
+        explanation: "\xC1p l\u1EF1c nhanh h\u01A1n so v\u1EDBi Pha 1.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y"
+      },
+      {
+        key: "cycle-p3",
+        label: "Chu k\u1EF3 Pha 3",
+        value: 24,
+        explanation: "\xC1p l\u1EF1c cao nh\u1EA5t, c\u1EA7n lu\xE2n phi\xEAn \u0111\xFAng.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y"
+      },
+      {
+        key: "erosion-max",
+        label: "Tide of Erosion \u2014 t\u1ED1i \u0111a",
+        value: 8,
+        explanation: "M\u1ED7i stack gi\u1EA3m 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o; v\xF9ng \u0111\u1EE9ng \u0111\xFAng g\u1EE1 2 stack cho to\xE0n \u0111\u1ED9i.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "shield",
+        label: "Khi\xEAn boss khi Drowned Choir c\xF2n s\u1ED1ng",
+        value: "Nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng",
+        explanation: "Thalu\u2019neth v\u1EABn c\xF3 th\u1EC3 b\u1ECB \u0111\xE1nh khi Choir c\xF2n s\u1ED1ng.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "final-check",
+        label: "Gi\u1EDBi h\u1EA1n Pha 3",
+        value: 150,
+        explanation: "Gi\u1EDBi h\u1EA1n th\u1EDDi gian giao tranh trong Pha 3.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y"
+      },
+      {
+        key: "drowned-choir-outside-dps",
+        label: "Ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir b\xEAn ngo\xE0i Zone",
+        value: 3,
+        explanation: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "drowned-choir-zone-tank",
+        label: "Ng\u01B0\u1EDDi gi\u1EEF boss trong Zone",
+        value: 1,
+        explanation: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        source: "aqwvnc-spec"
+      }
+    ],
+    mechanics: [
+      {
+        id: "we-many",
+        name: "We Many Are One",
+        phase: "To\xE0n tr\u1EADn",
+        description: "Khi c\xE1c th\xE0nh vi\xEAn c\xF9ng ch\u1ECBu m\u1ED9t nh\u1ECBp s\xE1t th\u01B0\u01A1ng, m\u1ED7i ng\u01B0\u1EDDi nh\u1EADn th\xEAm 6% HP t\u1ED1i \u0111a n\u1EBFu m\u1ED9t \u0111\u1ED3ng \u0111\u1ED9i c\xF3 tr\xEAn 5 stack Tide of Erosion.",
+        counterStrategy: "Kh\xF4ng \u0111\u1EC3 Tide of Erosion v\u01B0\u1EE3t 5 stack l\xE2u; \u0111\xF3n Zone \u0111\xFAng nh\u1ECBp v\xE0 chia vai h\u1ED3i ph\u1EE5c.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "erosion",
+        name: "Tide of Erosion",
+        phase: "To\xE0n tr\u1EADn",
+        description: "M\u1ED7i 15 gi\xE2y, c\u1EA3 \u0111\u1ED9i nh\u1EADn m\u1ED9t stack Tide of Erosion (t\u1ED1i \u0111a 8). M\u1ED7i stack gi\u1EA3m 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o; \u1EDF 8 stack, \u0111\xF2n ti\u1EBFp theo k\xEDch ho\u1EA1t s\xF3ng di\u1EC7n r\u1ED9ng.",
+        counterStrategy: "\u0110\u1EE9ng Zone chu\u1EA9n x\xE1c \u0111\u1EC3 gi\u1EA3i 2 stack cho c\u1EA3 \u0111\u1ED9i; \u0111i\u1EC1u ti\u1EBFt h\u1ED3i m\xE1u v\xE0 \u01B0u ti\xEAn gi\u1EA3m stack.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "hunter",
+        name: "Hunter of the Sunless Tide",
+        phase: "M\u1ECDi pha",
+        description: "\xC1p Equation trong 18 gi\xE2y, t\u1ED1i \u0111a 3 t\u1EA7ng m\u1ED7i ng\u01B0\u1EDDi. M\u1ED7i t\u1EA7ng Equation: -10% Defense, -7% s\xE1t th\u01B0\u01A1ng g\xE2y ra, -5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Phase 3: \u0111\u1EA1t 3 t\u1EA7ng Equation t\u1EA1o +1 Migration (t\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i chu k\u1EF3 Equation 18 gi\xE2y). Zone h\u1EE3p l\u1EC7 c\xF3 th\u1EC3 x\xF3a t\u1ED1i \u0111a 2 t\u1EA7ng Equation kh\u1ECFi ng\u01B0\u1EDDi \u0111\u1EE9ng Zone.",
+        counterStrategy: "Lu\xE2n phi\xEAn Taunt \u0111\u1EC3 tr\xE1nh qu\xE1 t\u1EA3i Equation.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "truth",
+        name: "Ones",
+        phase: "M\u1ECDi pha",
+        description: "C\u1EA3 4 ng\u01B0\u1EDDi ch\u01A1i nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus. Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1). Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt.",
+        counterStrategy: "Ng\u1EEBng \u0111\xE1nh boss trong 5 gi\xE2y. Ng\u01B0\u1EDDi ngo\xE0i Zone v\u1EABn \u0111\xE1nh \u0111\u01B0\u1EE3c Drowned Choir.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "listen",
+        name: "The Call",
+        phase: "M\u1ECDi pha",
+        description: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+        counterStrategy: "\u0110i\u1EC1u h\u01B0\u1EDBng The Call b\u1EB1ng Focus. Ch\u1ECDn ng\u01B0\u1EDDi s\u1EA1ch d\u1EA5u \u0111\u1EC3 gi\u1EEF Zone.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "zone",
+        name: "Sanctuary of the Sunless Sea",
+        phase: "M\u1ECDi pha",
+        description: "\u0110\u1EE9ng Zone li\xEAn t\u1EE5c 4 gi\xE2y v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call. Th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi gi\u1EEF Zone. Pha 3 gi\u1EA3m 1 Migration. Th\u1EA5t b\u1EA1i g\xE2y 35% HP t\u1ED1i \u0111a l\xEAn c\u1EA3 \u0111\u1ED9i. Pha 3 t\u0103ng 1 Migration. H\u1ED3i chi\xEAu 29 gi\xE2y. D\u1EDDi c\u1EEDa s\u1ED5 ki\u1EC3m tra 4 gi\xE2y n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i, giao tranh v\u1EABn ti\u1EBFp di\u1EC5n.",
+        counterStrategy: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "song",
+        name: "Song of the We Many",
+        phase: "M\u1ECDi pha",
+        description: "\xC1p 1 t\u1EA7ng Tide of Erosion trong 24 gi\xE2y. Song c\u1ED9ng t\u1EA7ng \u0111\u1EBFn ng\u01B0\u1EE1ng 5. M\u1ED7i t\u1EA7ng Tide of Erosion: -6% Defense. Zone th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng cho c\u1EA3 \u0111\u1ED9i.",
+        counterStrategy: "H\u1ED3i m\xE1u tr\u01B0\u1EDBc nh\u1ECBp Song v\xE0 d\xF9ng Zone \u0111\u1EC3 gi\u1EA3m Tide of Erosion.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "drowned-choir",
+        name: "Drowned Choir",
+        phase: "M\u1ECDi pha",
+        description: "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song. \u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
+        counterStrategy: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "catastrophe",
+        name: "Catastrophe Beneath the Waves",
+        phase: "Pha 3",
+        description: "Ni\u1EC7m 3 gi\xE2y tr\u01B0\u1EDBc khi g\xE2y s\xE1t th\u01B0\u01A1ng. B\u1ECF qua Focus, lu\xF4n tr\xFAng, kh\xF4ng ch\xED m\u1EA1ng. N\u1EBFu Drowned Choir c\xF2n s\u1ED1ng khi Catastrophe k\xEDch ho\u1EA1t: t\u0103ng 50% s\xE1t th\u01B0\u01A1ng Catastrophe. N\u1EBFu Drowned Choir \u0111\xE3 b\u1ECB ph\xE1, Catastrophe gi\u1EEF s\xE1t th\u01B0\u01A1ng c\u01A1 b\u1EA3n.",
+        counterStrategy: "Chu\u1EA9n b\u1ECB gi\u1EA3m s\xE1t th\u01B0\u01A1ng. \u01AFu ti\xEAn h\u1EA1 Drowned Choir.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "finale",
+        name: "Call of the Drowned Choir",
+        phase: "Pha 3",
+        description: "Ni\u1EC7m 5 gi\xE2y. H\u1ED3i chi\xEAu 12 gi\xE2y. B\u1ECF qua Focus; kh\xF4ng th\u1EC3 n\xE9; kh\xF4ng ch\xED m\u1EA1ng. M\u1ED7i stack Migration gi\u1EA3m 30% damage g\xE2y ra b\u1EDFi ng\u01B0\u1EDDi ch\u01A1i, t\u0103ng damage nh\u1EADn v\xE0o th\xEAm 20% cho m\u1ED7i stack. Kh\xF4ng h\u1ED3i m\xE1u cho boss n\u1EBFu \u0111\u1ED9i gi\u1EA3i \u0111\xFAng Equation v\xE0 Ones.",
+        counterStrategy: "Gi\u1EA3i Equation v\xE0 ng\u1EEBng \u0111\xE1nh boss khi mang Ones.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "evolution",
+        name: "Evolution",
+        phase: "M\u1ECDi pha",
+        description: "Ni\u1EC7m 5 gi\xE2y, g\xE2y 100.000.000 True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        counterStrategy: "H\u1EA1 Choir tr\u01B0\u1EDBc khi ch\u1EA1m ng\u01B0\u1EE1ng HP.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "extinction-of-humanity",
+        name: "Extinction of Humanity",
+        phase: "Pha 3",
+        description: "Pha 3: m\u1ED7i t\u1EA7ng Migration gi\u1EA3m 30% s\xE1t th\u01B0\u01A1ng ng\u01B0\u1EDDi ch\u01A1i g\xE2y ra v\xE0 t\u0103ng 20% s\xE1t th\u01B0\u01A1ng nh\u1EADn v\xE0o. \u0110\u1EA1t 5 t\u1EA7ng k\xEDch ho\u1EA1t Extinction of Humanity, ti\xEAu 5 t\u1EA7ng v\xE0 m\u1EDF c\u1EEDa s\u1ED5 boss nh\u1EADn th\xEAm 100% s\xE1t th\u01B0\u01A1ng trong 20 gi\xE2y ni\u1EC7m. \u0110\xF2n nuke g\xE2y \u0111\xFAng 100.000.000 True Damage cho t\u1EEBng m\u1EE5c ti\xEAu; lu\xF4n tr\xFAng, kh\xF4ng th\u1EC3 n\xE9, kh\xF4ng ch\xED m\u1EA1ng, b\u1ECF qua Focus/Taunt. Sau nuke, ng\u01B0\u1EDDi s\u1ED1ng s\xF3t nh\u1EADn DoT Extinction: 2.000.000 s\xE1t th\u01B0\u01A1ng m\u1ED7i 2 gi\xE2y trong 10 gi\xE2y.",
+        counterStrategy: "D\u1ED3n s\xE1t th\u01B0\u01A1ng trong c\u1EEDa s\u1ED5 20 gi\xE2y.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      }
+    ],
+    recommendedTeams: [
+      {
+        id: "hunter-formation",
+        title: "\u0110\u1ED9i h\xECnh khuy\u1EBFn ngh\u1ECB: 2 Taunt \xB7 1 Zone \xB7 1 DPS",
+        description: "\u0110\u1ED9i h\xECnh 4 ng\u01B0\u1EDDi: hai v\u1ECB tr\xED lu\xE2n phi\xEAn Taunt, m\u1ED9t v\u1ECB tr\xED x\u1EED l\xFD Zone v\xE0 m\u1ED9t v\u1ECB tr\xED g\xE2y s\xE1t th\u01B0\u01A1ng. \u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        classes: [
+          {
+            className: "Chaos Avenger",
+            icon: "class-chaos-avenger",
+            role: "Zone tank / Taunter A khi Drowned Choir t\u1ED3n t\u1EA1i",
+            enhancement: "",
+            notes: "V\xE0o Zone, gi\u1EEF Focus/Taunt Thalu\u2019neth trong pha Drowned Choir; kh\xF4ng \u0111\xE1nh Drowned Choir. \u0110\u1ED5i ng\u01B0\u1EDDi n\u1EBFu d\xEDnh Ones/The Call.",
+            alternatives: [
+              "Verus DoomKnight"
+            ]
+          },
+          {
+            className: "ArchPaladin",
+            icon: "class-archpaladin",
+            role: "Taunter B / h\u1ED3i m\xE1u / ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir ngo\xE0i Zone",
+            enhancement: "",
+            notes: "Lu\xE2n phi\xEAn Taunt ngo\xE0i pha Drowned Choir; khi Drowned Choir xu\u1EA5t hi\u1EC7n \u0111\u1EE9ng ngo\xE0i Zone \u0111\xE1nh Drowned Choir v\xE0 h\u1ED7 tr\u1EE3 h\u1ED3i m\xE1u. N\u1EBFu c\xF3 Focus ph\xF9 h\u1EE3p, s\u1EB5n s\xE0ng nh\u1EADn l\u01B0\u1EE3t Zone tank khi \u0111\u1ED5i.",
+            alternatives: [
+              "Paladin Chronomancer"
+            ]
+          },
+          {
+            className: "Lord of Order",
+            icon: "class-lord-of-order",
+            role: "Support / ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir ngo\xE0i Zone",
+            enhancement: "",
+            notes: "\u0110\u1EE9ng ngo\xE0i Zone v\xE0 \u0111\xE1nh Drowned Choir c\xF9ng \u0111\u1ED9i trong pha Drowned Choir; ki\u1EC3m so\xE1t buff khi mang The Call. Ch\u1EC9 nh\u1EADn vai Zone tank n\u1EBFu c\xF3 kh\u1EA3 n\u0103ng Focus/Taunt ph\xF9 h\u1EE3p.",
+            alternatives: []
+          },
+          {
+            className: "Legion Revenant",
+            icon: "",
+            role: "DPS / ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir ngo\xE0i Zone",
+            enhancement: "",
+            notes: "\u0110\u1EE9ng ngo\xE0i Zone, d\u1ED3n s\xE1t th\u01B0\u01A1ng Drowned Choir trong 18 gi\xE2y; n\u1EBFu d\xEDnh Ones v\u1EABn \u0111\xE1nh Drowned Choir \u0111\u01B0\u1EE3c, nh\u01B0ng kh\xF4ng \u0111\xE1nh boss.",
+            alternatives: [
+              "Arcana Invoker"
+            ]
+          }
+        ],
+        strategy: [
+          "Ngo\xE0i pha Drowned Choir: Taunter A/B x\u1EED l\xFD Hunter v\xE0 The Call; Ones b\u1ECF qua Focus.",
+          "Ones 5 gi\xE2y: ng\u1EEBng \u0111\xE1nh boss, tr\xE1nh chuy\u1EC3n damage th\xE0nh h\u1ED3i m\xE1u. C\xF3 th\u1EC3 \u0111\xE1nh Drowned Choir khi \u1EDF ngo\xE0i Zone.",
+          "The Call k\xE9o d\xE0i 8 gi\xE2y. D\xF9ng Focus \u0111\u1EC3 \u0111i\u1EC1u h\u01B0\u1EDBng \u0111\xF2n v\xE0 h\u1EA1n ch\u1EBF chuy\u1EC3n tr\u1EA1ng th\xE1i trong 5 gi\xE2y \u0111\u1EA7u.",
+          "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song.",
+          "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+          "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3."
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "alternative-formation",
+        title: "\u0110\u1ED9i h\xECnh thay th\u1EBF: 2 Taunt \xB7 h\u1ED3i m\xE1u m\u1EA1nh \xB7 burst",
+        description: "\u0110\u1ED9i h\xECnh thay th\u1EBF \u0111\u1EC3 ph\xE2n vai v\xE0 th\u1EED chi\u1EBFn thu\u1EADt trong nh\u1EEFng pha \xE1p l\u1EF1c cao. \u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        classes: [
+          {
+            className: "Verus DoomKnight",
+            icon: "",
+            role: "Zone tank / Taunter A khi Drowned Choir t\u1ED3n t\u1EA1i",
+            notes: "V\xE0o Zone, gi\u1EEF Focus/Taunt Thalu\u2019neth trong pha Drowned Choir; kh\xF4ng \u0111\xE1nh Drowned Choir. \u0110\u1ED5i ng\u01B0\u1EDDi n\u1EBFu d\xEDnh Ones/The Call.",
+            alternatives: [
+              "Chaos Avenger"
+            ]
+          },
+          {
+            className: "Paladin Chronomancer",
+            icon: "",
+            role: "Taunter B / h\u1ED3i m\xE1u / ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir ngo\xE0i Zone",
+            notes: "Lu\xE2n phi\xEAn Taunt ngo\xE0i pha Drowned Choir; khi Drowned Choir xu\u1EA5t hi\u1EC7n \u0111\u1EE9ng ngo\xE0i Zone \u0111\xE1nh Drowned Choir v\xE0 h\u1ED7 tr\u1EE3 h\u1ED3i m\xE1u. N\u1EBFu c\xF3 Focus ph\xF9 h\u1EE3p, s\u1EB5n s\xE0ng nh\u1EADn l\u01B0\u1EE3t Zone tank khi \u0111\u1ED5i.",
+            alternatives: [
+              "ArchPaladin"
+            ]
+          },
+          {
+            className: "Lord of Order",
+            icon: "class-lord-of-order",
+            role: "Support / ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir ngo\xE0i Zone",
+            notes: "\u0110\u1EE9ng ngo\xE0i Zone v\xE0 \u0111\xE1nh Drowned Choir c\xF9ng \u0111\u1ED9i trong pha Drowned Choir; ki\u1EC3m so\xE1t buff khi mang The Call. Ch\u1EC9 nh\u1EADn vai Zone tank n\u1EBFu c\xF3 kh\u1EA3 n\u0103ng Focus/Taunt ph\xF9 h\u1EE3p.",
+            alternatives: []
+          },
+          {
+            className: "Legion Revenant",
+            icon: "",
+            role: "DPS / ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir ngo\xE0i Zone",
+            notes: "\u0110\u1EE9ng ngo\xE0i Zone, d\u1ED3n s\xE1t th\u01B0\u01A1ng Drowned Choir trong 18 gi\xE2y; n\u1EBFu d\xEDnh Ones v\u1EABn \u0111\xE1nh Drowned Choir \u0111\u01B0\u1EE3c, nh\u01B0ng kh\xF4ng \u0111\xE1nh boss.",
+            alternatives: [
+              "Arcana Invoker"
+            ]
+          }
+        ],
+        strategy: [
+          "Ngo\xE0i pha Drowned Choir: Taunter A/B x\u1EED l\xFD Hunter v\xE0 The Call; Ones b\u1ECF qua Focus.",
+          "Ones 5 gi\xE2y: ng\u1EEBng \u0111\xE1nh boss, tr\xE1nh chuy\u1EC3n damage th\xE0nh h\u1ED3i m\xE1u. C\xF3 th\u1EC3 \u0111\xE1nh Drowned Choir khi \u1EDF ngo\xE0i Zone.",
+          "The Call k\xE9o d\xE0i 8 gi\xE2y. D\xF9ng Focus \u0111\u1EC3 \u0111i\u1EC1u h\u01B0\u1EDBng \u0111\xF2n v\xE0 h\u1EA1n ch\u1EBF chuy\u1EC3n tr\u1EA1ng th\xE1i trong 5 gi\xE2y \u0111\u1EA7u.",
+          "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song.",
+          "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+          "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3."
+        ],
+        source: "aqwvnc-spec"
+      }
+    ],
+    equipmentRoutes: [
+      {
+        id: "seaborn-insigina-weekly",
+        canonicalId: "seaborn-insigina",
+        itemName: "Deep Insignia",
+        category: "Material",
+        note: "Nh\u1EADn Deep Insignia \xD75 b\u1EB1ng c\xE1ch d\xF9ng 1 The peace before trong quest Weekly. Boss kh\xF4ng r\u01A1i Deep Insignia tr\u1EF1c ti\u1EBFp.",
+        prerequisites: [
+          "\u0110\xE1nh b\u1EA1i Thalu\u2019neth the Firstborn t\u1EA1i /join ultrathaluneth \u0111\u1EC3 nh\u1EADn misc The peace before \xD71.",
+          "C\xF3 th\u1EC3 turn-in quest Weekly sau khi nh\u1EADn v\u1EADt ph\u1EA9m."
+        ],
+        quests: [
+          {
+            id: "thaluneth-the-firstborn-weekly",
+            name: "Thalu\u2019neth the Firstborn",
+            requirements: [
+              "The peace before \xD71"
+            ],
+            items: [
+              "The peace before \xD71"
+            ],
+            reward: "Deep Insignia \xD75",
+            dependencies: [],
+            repeatability: "weekly",
+            source: "aqwvnc-spec"
+          }
+        ],
+        rewards: [
+          "Deep Insignia \xD75"
+        ],
+        source: "aqwvnc-spec"
+      }
+    ],
+    sources: [
+      {
+        id: "aqwvnc-spec",
+        title: "AQWVNC \u2014 \u0110\u1EB7c t\u1EA3 Ultra Thalu\u2019neth",
+        url: "https://github.com/WStratos1101/aqw-vietnam-guide",
+        kind: "community",
+        verified: "user-specified-2026-11-25"
+      },
+      {
+        id: "darkon-reference",
+        title: "AQW Wiki \u2014 Darkon the Conductor (ch\u1EC9 tham kh\u1EA3o c\u01A1 ch\u1EBF)",
+        url: "https://aqwwiki.wikidot.com/darkon-the-conductor",
+        kind: "community",
+        verified: "reference-only"
+      },
+      {
+        id: "speaker-reference",
+        title: "AQW Wiki \u2014 The First Speaker (ch\u1EC9 tham kh\u1EA3o c\u01A1 ch\u1EBF)",
+        url: "https://aqwwiki.wikidot.com/the-first-speaker",
+        kind: "community",
+        verified: "reference-only"
+      },
+      {
+        id: "speaker-drop-reference",
+        title: "AQW Wiki \u2014 The First Speaker Silenced (misc drop)",
+        url: "https://aqwwiki.wikidot.com/the-first-speaker-silenced",
+        kind: "community",
+        verified: "reward-flow-reference-only"
+      },
+      {
+        id: "speaker-official-reference",
+        title: "AQW Official Design Notes \u2014 ShadowFlame Ultra Boss (5 Insignia weekly)",
+        url: "https://www.aq.com/gamedesignnotes/aqw-24mar23-malgorultraboss-9135",
+        kind: "official",
+        verified: "reward-flow-reference-only"
+      }
+    ],
+    lastVerified: "2026-11-25",
+    relatedGuides: [
+      {
+        title: "Ultra Darkon \u2014 c\u01A1 ch\u1EBF g\u1ED1c",
+        url: "/ultra-boss/darkon-the-conductor"
+      },
+      {
+        title: "Ultra Speaker \u2014 c\u01A1 ch\u1EBF g\u1ED1c",
+        url: "/ultra-boss/ultra-speaker"
+      }
+    ],
+    rewardSummary: "The peace before (Misc Drop) \u2192 Weekly quest \u2192 Deep Insignia \xD75"
+  },
+  combat: {
+    notes: [],
+    nameVerification: {
+      source: "aqwvnc-spec",
+      skillNames: [
+        "Auto Attack",
+        "Hunter of the Sunless Tide",
+        "Ones",
+        "The Call",
+        "Sanctuary of the Sunless Sea",
+        "Song of the We Many",
+        "Catastrophe Beneath the Waves",
+        "Call of the Drowned Choir",
+        "Evolution",
+        "Extinction of Humanity"
+      ],
+      checkedAt: "2026-11-25"
+    },
+    mechanics: [
+      {
+        id: "we-many",
+        name: "We Many Are One",
+        type: "C\u01A1 ch\u1EBF n\u1EC1n / Passive",
+        trigger: "To\xE0n tr\u1EADn",
+        effect: "Khi c\xE1c th\xE0nh vi\xEAn c\xF9ng ch\u1ECBu m\u1ED9t nh\u1ECBp s\xE1t th\u01B0\u01A1ng, m\u1ED7i ng\u01B0\u1EDDi nh\u1EADn th\xEAm 6% HP t\u1ED1i \u0111a n\u1EBFu m\u1ED9t \u0111\u1ED3ng \u0111\u1ED9i c\xF3 tr\xEAn 5 stack Tide of Erosion.",
+        response: "Kh\xF4ng \u0111\u1EC3 Tide of Erosion v\u01B0\u1EE3t 5 stack l\xE2u; \u0111\xF3n Zone \u0111\xFAng nh\u1ECBp v\xE0 chia vai h\u1ED3i ph\u1EE5c.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "hp"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "erosion",
+        name: "Tide of Erosion",
+        type: "C\u01A1 ch\u1EBF n\u1EC1n / Passive",
+        trigger: "To\xE0n tr\u1EADn",
+        effect: "M\u1ED7i 15 gi\xE2y nh\u1EADn m\u1ED9t stack Tide of Erosion (t\u1ED1i \u0111a 8). M\u1ED7i stack l\xE0m gi\u1EA3m 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o; \u1EDF 8 stack \u0111\xF2n k\u1EBF ti\u1EBFp k\xEDch ho\u1EA1t c\u01A1n s\xF3ng s\xE1t th\u01B0\u01A1ng di\u1EC7n r\u1ED9ng.",
+        response: "\u0110\u1EE9ng Zone chu\u1EA9n x\xE1c \u0111\u1EC3 gi\u1EA3i 2 stack cho c\u1EA3 \u0111\u1ED9i; \u0111i\u1EC1u ti\u1EBFt h\u1ED3i m\xE1u v\xE0 \u01B0u ti\xEAn gi\u1EA3m stack.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "erosion-max"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "hunter",
+        name: "Hunter of the Sunless Tide",
+        type: "Taunt / Cleave",
+        trigger: "M\u1ED7i 8 gi\xE2y, \u01B0u ti\xEAn ng\u01B0\u1EDDi gi\u1EEF Focus/Taunt.",
+        effect: "\xC1p Equation trong 18 gi\xE2y, t\u1ED1i \u0111a 3 t\u1EA7ng m\u1ED7i ng\u01B0\u1EDDi. M\u1ED7i t\u1EA7ng Equation: -10% Defense, -7% s\xE1t th\u01B0\u01A1ng g\xE2y ra, -5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Phase 3: \u0111\u1EA1t 3 t\u1EA7ng Equation t\u1EA1o +1 Migration (t\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i chu k\u1EF3 Equation 18 gi\xE2y). Zone h\u1EE3p l\u1EC7 c\xF3 th\u1EC3 x\xF3a t\u1ED1i \u0111a 2 t\u1EA7ng Equation kh\u1ECFi ng\u01B0\u1EDDi \u0111\u1EE9ng Zone.",
+        response: "Lu\xE2n phi\xEAn Taunt \u0111\u1EC3 tr\xE1nh qu\xE1 t\u1EA3i Equation.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "hp"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "truth",
+        name: "Ones",
+        type: "Magic \xB7 Non-Focusable",
+        trigger: "M\u1ED7i 37 gi\xE2y; hi\u1EC7u \u1EE9ng t\u1ED3n t\u1EA1i 5 gi\xE2y.",
+        effect: "C\u1EA3 4 ng\u01B0\u1EDDi ch\u01A1i nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus. Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1). Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt.",
+        response: "Ng\u1EEBng \u0111\xE1nh boss trong 5 gi\xE2y. Ng\u01B0\u1EDDi ngo\xE0i Zone v\u1EABn \u0111\xE1nh \u0111\u01B0\u1EE3c Drowned Choir.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "ones-duration",
+          "ones-heal-conversion"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "listen",
+        name: "The Call",
+        type: "Magic \xB7 Focusable",
+        trigger: "M\u1ED7i 22 gi\xE2y; c\u1EA3nh b\xE1o \u0111\u1ED5i ng\u01B0\u1EDDi ch\u1ECBu \u0111\xF2n.",
+        effect: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+        response: "\u0110i\u1EC1u h\u01B0\u1EDBng The Call b\u1EB1ng Focus. Ch\u1ECDn ng\u01B0\u1EDDi s\u1EA1ch d\u1EA5u \u0111\u1EC3 gi\u1EEF Zone.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "the-call-duration"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "zone",
+        name: "Sanctuary of the Sunless Sea",
+        type: "Zone / Raid Check",
+        trigger: "H\u1ED3i chi\xEAu 29 gi\xE2y. D\u1EDDi c\u1EEDa s\u1ED5 ki\u1EC3m tra 4 gi\xE2y n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i, giao tranh v\u1EABn ti\u1EBFp di\u1EC5n.",
+        effect: "\u0110\u1EE9ng Zone li\xEAn t\u1EE5c 4 gi\xE2y v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call. Th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi gi\u1EEF Zone. Pha 3 gi\u1EA3m 1 Migration. Th\u1EA5t b\u1EA1i g\xE2y 35% HP t\u1ED1i \u0111a l\xEAn c\u1EA3 \u0111\u1ED9i. Pha 3 t\u0103ng 1 Migration. H\u1ED3i chi\xEAu 29 gi\xE2y. D\u1EDDi c\u1EEDa s\u1ED5 ki\u1EC3m tra 4 gi\xE2y n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i, giao tranh v\u1EABn ti\u1EBFp di\u1EC5n.",
+        response: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "hp"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "song",
+        name: "Song of the We Many",
+        type: "AoE / Debuff",
+        trigger: "M\u1ED7i 18 gi\xE2y, t\u1EA1o m\u1ED9t \u0111\u1EE3t th\u1EE7y tri\u1EC1u.",
+        effect: "\xC1p 1 t\u1EA7ng Tide of Erosion trong 24 gi\xE2y. Song c\u1ED9ng t\u1EA7ng \u0111\u1EBFn ng\u01B0\u1EE1ng 5. M\u1ED7i t\u1EA7ng Tide of Erosion: -6% Defense. Zone th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng cho c\u1EA3 \u0111\u1ED9i.",
+        response: "H\u1ED3i m\xE1u tr\u01B0\u1EDBc nh\u1ECBp Song v\xE0 d\xF9ng Zone \u0111\u1EC3 gi\u1EA3m Tide of Erosion.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "hp"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "drowned-choir",
+        name: "Drowned Choir",
+        type: "Summon / Shield",
+        trigger: "M\u1EDF tr\u1EADn, chuy\u1EC3n pha th\xE0nh c\xF4ng \u1EDF 70% v\xE0 35% HP",
+        effect: "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song. \u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
+        response: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "core-hp",
+          "core-timeout"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "catastrophe",
+        name: "Catastrophe Beneath the Waves",
+        type: "Finisher / Phase",
+        trigger: "Ni\u1EC7m 3 gi\xE2y tr\u01B0\u1EDBc khi g\xE2y s\xE1t th\u01B0\u01A1ng.",
+        effect: "Ni\u1EC7m 3 gi\xE2y tr\u01B0\u1EDBc khi g\xE2y s\xE1t th\u01B0\u01A1ng. B\u1ECF qua Focus, lu\xF4n tr\xFAng, kh\xF4ng ch\xED m\u1EA1ng. N\u1EBFu Drowned Choir c\xF2n s\u1ED1ng khi Catastrophe k\xEDch ho\u1EA1t: t\u0103ng 50% s\xE1t th\u01B0\u01A1ng Catastrophe. N\u1EBFu Drowned Choir \u0111\xE3 b\u1ECB ph\xE1, Catastrophe gi\u1EEF s\xE1t th\u01B0\u01A1ng c\u01A1 b\u1EA3n.",
+        response: "Chu\u1EA9n b\u1ECB gi\u1EA3m s\xE1t th\u01B0\u01A1ng. \u01AFu ti\xEAn h\u1EA1 Drowned Choir.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "hp"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "finale",
+        name: "Call of the Drowned Choir",
+        type: "Self Buff",
+        trigger: "Ni\u1EC7m 5 gi\xE2y.",
+        effect: "Ni\u1EC7m 5 gi\xE2y. H\u1ED3i chi\xEAu 12 gi\xE2y. B\u1ECF qua Focus; kh\xF4ng th\u1EC3 n\xE9; kh\xF4ng ch\xED m\u1EA1ng. M\u1ED7i stack Migration gi\u1EA3m 30% damage g\xE2y ra b\u1EDFi ng\u01B0\u1EDDi ch\u01A1i, t\u0103ng damage nh\u1EADn v\xE0o th\xEAm 20% cho m\u1ED7i stack. Kh\xF4ng h\u1ED3i m\xE1u cho boss n\u1EBFu \u0111\u1ED9i gi\u1EA3i \u0111\xFAng Equation v\xE0 Ones.",
+        response: "Gi\u1EA3i Equation v\xE0 ng\u1EEBng \u0111\xE1nh boss khi mang Ones.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "hp"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "evolution",
+        name: "Evolution",
+        type: "Charge / Nuke",
+        trigger: "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        effect: "Ni\u1EC7m 5 gi\xE2y, g\xE2y 100.000.000 True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        response: "H\u1EA1 Choir tr\u01B0\u1EDBc khi ch\u1EA1m ng\u01B0\u1EE1ng HP.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "hp"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "extinction-of-humanity",
+        name: "Extinction of Humanity",
+        type: "Charge / Nuke",
+        trigger: "Migration \u0111\u1EA1t 5 t\u1EA7ng",
+        effect: "Pha 3: m\u1ED7i t\u1EA7ng Migration gi\u1EA3m 30% s\xE1t th\u01B0\u01A1ng ng\u01B0\u1EDDi ch\u01A1i g\xE2y ra v\xE0 t\u0103ng 20% s\xE1t th\u01B0\u01A1ng nh\u1EADn v\xE0o. \u0110\u1EA1t 5 t\u1EA7ng k\xEDch ho\u1EA1t Extinction of Humanity, ti\xEAu 5 t\u1EA7ng v\xE0 m\u1EDF c\u1EEDa s\u1ED5 boss nh\u1EADn th\xEAm 100% s\xE1t th\u01B0\u01A1ng trong 20 gi\xE2y ni\u1EC7m. \u0110\xF2n nuke g\xE2y \u0111\xFAng 100.000.000 True Damage cho t\u1EEBng m\u1EE5c ti\xEAu; lu\xF4n tr\xFAng, kh\xF4ng th\u1EC3 n\xE9, kh\xF4ng ch\xED m\u1EA1ng, b\u1ECF qua Focus/Taunt. Sau nuke, ng\u01B0\u1EDDi s\u1ED1ng s\xF3t nh\u1EADn DoT Extinction: 2.000.000 s\xE1t th\u01B0\u01A1ng m\u1ED7i 2 gi\xE2y trong 10 gi\xE2y.",
+        response: "D\u1ED3n s\xE1t th\u01B0\u01A1ng trong c\u1EEDa s\u1ED5 20 gi\xE2y.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "hp"
+        ],
+        source: "aqwvnc-spec"
+      }
+    ],
+    stats: [
+      {
+        key: "hp",
+        label: "HP",
+        value: 8e6,
+        explanation: "HP t\u1ED1i \u0111a c\u1EE7a Thalu\u2019neth the Firstborn.",
+        source: "aqwvnc-spec",
+        group: "C\u1ED1t l\xF5i",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "party-size",
+        label: "T\u1ED5 \u0111\u1ED9i",
+        value: 4,
+        explanation: "B\u1ED1n v\u1ECB tr\xED chi\u1EBFn \u0111\u1EA5u.",
+        source: "aqwvnc-spec",
+        group: "C\u1ED1t l\xF5i",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "phase-1",
+        label: "Pha 1",
+        value: "100% \u2192 tr\xEAn 70% HP",
+        explanation: "Still Sea",
+        source: "aqwvnc-spec",
+        group: "C\u1ED1t l\xF5i",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "phase-2",
+        label: "Pha 2",
+        value: "70% \u2192 tr\xEAn 35% HP",
+        explanation: "Abyssal Chorus",
+        source: "aqwvnc-spec",
+        group: "C\u1ED1t l\xF5i",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "phase-3",
+        label: "Pha 3",
+        value: "35% \u2192 0% HP",
+        explanation: "Tidal Calamity",
+        source: "aqwvnc-spec",
+        group: "C\u1ED1t l\xF5i",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "core-hp",
+        label: "Drowned Choir \u2014 HP",
+        value: 2e5,
+        explanation: "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song.",
+        source: "aqwvnc-spec",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Drowned Choir"
+      },
+      {
+        key: "core-timeout",
+        label: "Th\u1EDDi gian ph\xE1 l\xF5i",
+        value: 18,
+        explanation: "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "zone-players",
+        label: "S\u1ED1 ng\u01B0\u1EDDi trong Zone",
+        value: 1,
+        explanation: "M\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call trong c\u1EEDa s\u1ED5 ki\u1EC3m tra Zone.",
+        source: "aqwvnc-spec",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "zone-duration",
+        label: "Th\u1EDDi gian \u0111\u1EE9ng Zone",
+        value: 4,
+        explanation: "\u0110\u1EE9ng Zone li\xEAn t\u1EE5c 4 gi\xE2y v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call. Th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi gi\u1EEF Zone. Pha 3 gi\u1EA3m 1 Migration.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "cycle-p1",
+        label: "Chu k\u1EF3 Pha 1",
+        value: 30,
+        explanation: "M\u1ED9t chu k\u1EF3 k\u1EF9 n\u0103ng ti\xEAu chu\u1EA9n.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "cycle-p2",
+        label: "Chu k\u1EF3 Pha 2",
+        value: 27,
+        explanation: "\xC1p l\u1EF1c nhanh h\u01A1n so v\u1EDBi Pha 1.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "cycle-p3",
+        label: "Chu k\u1EF3 Pha 3",
+        value: 24,
+        explanation: "\xC1p l\u1EF1c cao nh\u1EA5t, c\u1EA7n lu\xE2n phi\xEAn \u0111\xFAng.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "erosion-max",
+        label: "Tide of Erosion \u2014 t\u1ED1i \u0111a",
+        value: 8,
+        explanation: "M\u1ED7i stack gi\u1EA3m 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o; v\xF9ng \u0111\u1EE9ng \u0111\xFAng g\u1EE1 2 stack cho to\xE0n \u0111\u1ED9i.",
+        source: "aqwvnc-spec",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "shield",
+        label: "Khi\xEAn boss khi Drowned Choir c\xF2n s\u1ED1ng",
+        value: "Nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng",
+        explanation: "Thalu\u2019neth v\u1EABn c\xF3 th\u1EC3 b\u1ECB \u0111\xE1nh khi Choir c\xF2n s\u1ED1ng.",
+        source: "aqwvnc-spec",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "final-check",
+        label: "Gi\u1EDBi h\u1EA1n Pha 3",
+        value: 150,
+        explanation: "Gi\u1EDBi h\u1EA1n th\u1EDDi gian giao tranh trong Pha 3.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "ones-duration",
+        label: "Ones \u2014 th\u1EDDi h\u1EA1n",
+        value: 5,
+        unit: "gi\xE2y",
+        group: "T\u1EA5n c\xF4ng & hi\u1EC7u \u1EE9ng",
+        subject: "Thalu\u2019neth the Firstborn",
+        explanation: "Debuff kh\xF4ng th\u1EC3 b\u1ECB Focus; \u1EA3nh h\u01B0\u1EDFng ng\u01B0\u1EDDi b\u1ECB ch\u1ECDn trong 5 gi\xE2y.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "ones-heal-conversion",
+        label: "Ones \u2014 chuy\u1EC3n damage th\xE0nh heal",
+        value: "100%",
+        group: "T\u1EA5n c\xF4ng & hi\u1EC7u \u1EE9ng",
+        subject: "Thalu\u2019neth the Firstborn",
+        explanation: "Damage t\u1EEB ng\u01B0\u1EDDi d\xEDnh Ones l\xEAn boss tr\u1EDF th\xE0nh h\u1ED3i m\xE1u v\u1EDBi gi\xE1 tr\u1ECB t\u01B0\u01A1ng \u1EE9ng thay v\xEC m\u1EA5t HP.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "the-call-duration",
+        label: "The Call \u2014 th\u1EDDi h\u1EA1n",
+        value: 8,
+        unit: "gi\xE2y",
+        group: "T\u1EA5n c\xF4ng & hi\u1EC7u \u1EE9ng",
+        subject: "Thalu\u2019neth the Firstborn",
+        explanation: "Gi\u1EA3m Haste v\xE0 h\u1ED3i m\xE1u trong 8 gi\xE2y, chuy\u1EC3n tr\u1EA1ng th\xE1i h\u1EE3p l\u1EC7 trong 5 gi\xE2y \u0111\u1EA7u.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "drowned-choir-outside-dps",
+        label: "Ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir b\xEAn ngo\xE0i Zone",
+        value: 3,
+        explanation: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        source: "aqwvnc-spec",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "drowned-choir-zone-tank",
+        label: "Ng\u01B0\u1EDDi gi\u1EEF boss trong Zone",
+        value: 1,
+        explanation: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        source: "aqwvnc-spec",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      }
+    ],
+    reference: []
+  },
+  inspection: {
+    encounterTitle: "Thalu\u2019neth the Firstborn",
+    locationName: "ultrathaluneth",
+    monsters: [
+      {
+        id: "boss",
+        canonicalName: "Thalu\u2019neth the Firstborn",
+        role: "Boss ch\xEDnh \xB7 V\u1EF1c Bi\u1EC3n S\xE2u",
+        level: 100,
+        maxHp: 8e6,
+        count: 1,
+        source: "https://github.com/WStratos1101/aqw-vietnam-guide",
+        imageAssetId: "ultra-thaluneth-portrait"
+      },
+      {
+        id: "drowned-choir",
+        canonicalName: "Drowned Choir",
+        role: "Th\u1EE3 s\u0103n \u0111\xE3 \u0111\u1ED3ng h\xF3a",
+        level: 100,
+        maxHp: 2e5,
+        count: 1,
+        source: "aqwvnc-spec",
+        imageAssetId: "ultra-thaluneth-drowned-choir",
+        baseDamageResistancePercent: 25,
+        damageType: "Physical Damage",
+        specialDamageType: "True Damage"
+      }
+    ],
+    activeSkills: [
+      {
+        id: "auto",
+        monsterId: "boss",
+        name: "Auto Attack",
+        type: "Physical",
+        activation: "T\u1EF1 \u0111\u1ED9ng m\u1ED7i 2,5 gi\xE2y, t\u1EA1m d\u1EEBng khi boss ni\u1EC7m Evolution ho\u1EB7c Extinction of Humanity.",
+        cooldown: "2,5 gi\xE2y",
+        damage: "850\u20131.150",
+        damageType: "Physical Damage",
+        damageFormat: "range",
+        targets: "4 ng\u01B0\u1EDDi ch\u01A1i",
+        playerEffects: [
+          "G\xE2y \xE1p l\u1EF1c s\xE1t th\u01B0\u01A1ng \u1ED5n \u0111\u1ECBnh l\xEAn c\u1EA3 \u0111\u1ED9i; kh\xF4ng t\u1EF1 t\u0103ng Migration."
+        ],
+        bossEffects: [],
+        phase: "M\u1ECDi pha",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "hunter",
+        monsterId: "boss",
+        name: "Hunter of the Sunless Tide",
+        type: "Physical / Debuff",
+        activation: "M\u1ED7i 8 gi\xE2y, \u01B0u ti\xEAn ng\u01B0\u1EDDi gi\u1EEF Focus/Taunt.",
+        cooldown: "8 gi\xE2y",
+        damage: "1.250\u20131.600",
+        damageType: "Physical Damage",
+        damageFormat: "range",
+        targets: "1 ng\u01B0\u1EDDi \u0111ang gi\u1EEF Focus",
+        playerEffects: [
+          "\xC1p Equation trong 18 gi\xE2y, t\u1ED1i \u0111a 3 t\u1EA7ng m\u1ED7i ng\u01B0\u1EDDi.",
+          "M\u1ED7i t\u1EA7ng Equation: -10% Defense, -7% s\xE1t th\u01B0\u01A1ng g\xE2y ra, -5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o.",
+          "Phase 3: \u0111\u1EA1t 3 t\u1EA7ng Equation t\u1EA1o +1 Migration (t\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i chu k\u1EF3 Equation 18 gi\xE2y).",
+          "Zone h\u1EE3p l\u1EC7 c\xF3 th\u1EC3 x\xF3a t\u1ED1i \u0111a 2 t\u1EA7ng Equation kh\u1ECFi ng\u01B0\u1EDDi \u0111\u1EE9ng Zone."
+        ],
+        bossEffects: [],
+        phase: "M\u1ECDi pha",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "truth",
+        monsterId: "boss",
+        name: "Ones",
+        type: "Status / Damage Reversal",
+        activation: "M\u1ED7i 37 gi\xE2y; hi\u1EC7u \u1EE9ng t\u1ED3n t\u1EA1i 5 gi\xE2y.",
+        cooldown: "37 gi\xE2y",
+        damage: "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng",
+        damageType: "Status",
+        damageFormat: "conditional",
+        targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+        playerEffects: [
+          "C\u1EA3 4 ng\u01B0\u1EDDi ch\u01A1i nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus.",
+          "Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1).",
+          "Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt."
+        ],
+        bossEffects: [],
+        phase: "M\u1ECDi pha",
+        source: "aqwvnc-spec",
+        focusBehavior: "ignored"
+      },
+      {
+        id: "listen",
+        monsterId: "boss",
+        name: "The Call",
+        type: "Physical / Disruption",
+        activation: "M\u1ED7i 22 gi\xE2y; c\u1EA3nh b\xE1o \u0111\u1ED5i ng\u01B0\u1EDDi ch\u1ECBu \u0111\xF2n.",
+        cooldown: "22 gi\xE2y",
+        damage: "1.500\u20131.900",
+        damageType: "Physical Damage",
+        damageFormat: "range",
+        targets: "2 ng\u01B0\u1EDDi ch\u01A1i (bao g\u1ED3m ng\u01B0\u1EDDi gi\u1EEF Focus)",
+        playerEffects: [
+          "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o.",
+          "Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y.",
+          "Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone.",
+          "Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun."
+        ],
+        bossEffects: [],
+        phase: "M\u1ECDi pha",
+        source: "aqwvnc-spec",
+        focusBehavior: "respected"
+      },
+      {
+        id: "zone",
+        monsterId: "boss",
+        name: "Sanctuary of the Sunless Sea",
+        type: "Zone / Cleanse",
+        activation: "H\u1ED3i chi\xEAu 29 gi\xE2y. D\u1EDDi c\u1EEDa s\u1ED5 ki\u1EC3m tra 4 gi\xE2y n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i, giao tranh v\u1EABn ti\u1EBFp di\u1EC5n.",
+        cooldown: "29 gi\xE2y",
+        damage: "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng",
+        damageType: "Mechanic",
+        damageFormat: "conditional",
+        targets: "M\u1ED9t ng\u01B0\u1EDDi gi\u1EEF Zone, hi\u1EC7u \u1EE9ng l\xE0m s\u1EA1ch \xE1p d\u1EE5ng c\u1EA3 \u0111\u1ED9i",
+        playerEffects: [
+          "M\u1ED9t ng\u01B0\u1EDDi kh\xF4ng mang Ones ho\u1EB7c The Call \u0111\u1EE9ng trong Zone li\xEAn t\u1EE5c 4 gi\xE2y.",
+          "Th\xE0nh c\xF4ng: x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation kh\u1ECFi ng\u01B0\u1EDDi \u0111\u1EE9ng Zone.",
+          "Phase 3: Zone h\u1EE3p l\u1EC7 gi\u1EA3m 1 Migration; th\u1EA5t b\u1EA1i t\u0103ng 1 Migration.",
+          "Th\u1EA5t b\u1EA1i: c\u1EA3 \u0111\u1ED9i ch\u1ECBu 35% HP t\u1ED1i \u0111a.",
+          "\u0110\u1ED9i h\xECnh \u0111\u1EC1 xu\u1EA5t khi Choir c\xF2n s\u1ED1ng: 1 ng\u01B0\u1EDDi gi\u1EEF boss trong Zone, 3 ng\u01B0\u1EDDi \u0111\xE1nh Choir ngo\xE0i Zone."
+        ],
+        bossEffects: [],
+        phase: "M\u1ECDi pha",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "song",
+        monsterId: "boss",
+        name: "Song of the We Many",
+        type: "Physical / AoE",
+        activation: "M\u1ED7i 18 gi\xE2y, t\u1EA1o m\u1ED9t \u0111\u1EE3t th\u1EE7y tri\u1EC1u.",
+        cooldown: "18 gi\xE2y",
+        damage: "1.000\u20131.400",
+        damageType: "Physical Damage",
+        damageFormat: "range",
+        targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+        playerEffects: [
+          "\xC1p 1 t\u1EA7ng Tide of Erosion trong 24 gi\xE2y. Song c\u1ED9ng t\u1EA7ng \u0111\u1EBFn ng\u01B0\u1EE1ng 5.",
+          "M\u1ED7i t\u1EA7ng Tide of Erosion: -6% Defense. Zone th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng cho c\u1EA3 \u0111\u1ED9i."
+        ],
+        bossEffects: [],
+        phase: "M\u1ECDi pha",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "catastrophe",
+        monsterId: "boss",
+        name: "Catastrophe Beneath the Waves",
+        type: "Charge / True Damage",
+        activation: "Ni\u1EC7m 3 gi\xE2y tr\u01B0\u1EDBc khi g\xE2y s\xE1t th\u01B0\u01A1ng.",
+        cooldown: "34 gi\xE2y",
+        damage: "2.900\u20133.800",
+        damageType: "True Damage",
+        damageFormat: "range",
+        targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+        playerEffects: [
+          "B\u1ECF qua Focus, lu\xF4n tr\xFAng, kh\xF4ng ch\xED m\u1EA1ng.",
+          "N\u1EBFu Drowned Choir c\xF2n s\u1ED1ng khi Catastrophe k\xEDch ho\u1EA1t: t\u0103ng 50% s\xE1t th\u01B0\u01A1ng Catastrophe.",
+          "N\u1EBFu Drowned Choir \u0111\xE3 b\u1ECB ph\xE1, Catastrophe gi\u1EEF s\xE1t th\u01B0\u01A1ng c\u01A1 b\u1EA3n."
+        ],
+        bossEffects: [],
+        phase: "Pha 3",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "finale",
+        monsterId: "boss",
+        name: "Call of the Drowned Choir",
+        type: "Charge / Final Trial",
+        activation: "Ni\u1EC7m 5 gi\xE2y.",
+        cooldown: "12 gi\xE2y",
+        damage: "3.500\u20134.500",
+        damageType: "True Damage",
+        damageFormat: "range",
+        targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+        playerEffects: [
+          "B\u1ECF qua Focus; kh\xF4ng th\u1EC3 n\xE9; kh\xF4ng ch\xED m\u1EA1ng.",
+          "M\u1ED7i stack Migration gi\u1EA3m 30% damage g\xE2y ra b\u1EDFi ng\u01B0\u1EDDi ch\u01A1i, t\u0103ng damage nh\u1EADn v\xE0o th\xEAm 20% cho m\u1ED7i stack.",
+          "Kh\xF4ng h\u1ED3i m\xE1u cho boss n\u1EBFu \u0111\u1ED9i gi\u1EA3i \u0111\xFAng Equation v\xE0 Ones."
+        ],
+        bossEffects: [],
+        phase: "Pha 3",
+        source: "aqwvnc-spec"
+      }
+    ],
+    passiveSkills: [
+      {
+        id: "erosion",
+        monsterId: "boss",
+        name: "Tide of Erosion",
+        label: "Tide of Erosion",
+        condition: "M\u1ED7i 15 gi\xE2y v\xE0 sau Song",
+        effect: "Tide of Erosion gi\u1EA3m 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o m\u1ED7i t\u1EA7ng, t\u1ED1i \u0111a 8 t\u1EA7ng t\u1EEB c\u01A1 ch\u1EBF n\u1EC1n. Song of the We Many c\u1ED9ng t\u1EA7ng \u0111\u1EBFn ng\u01B0\u1EE1ng 5 v\xE0 m\u1ED7i t\u1EA7ng gi\u1EA3m 6% Defense trong 24 gi\xE2y. Zone h\u1EE3p l\u1EC7 x\xF3a 2 t\u1EA7ng cho c\u1EA3 \u0111\u1ED9i.",
+        values: [
+          "1\u20138 stack",
+          "Gi\u1EDBi h\u1EA1n 8"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "we-many",
+        monsterId: "boss",
+        name: "We Many Are One",
+        label: "Li\xEAn k\u1EBFt sinh m\u1EC7nh",
+        condition: "Khi m\u1ED9t \u0111\u1ED3ng \u0111\u1ED9i c\xF3 tr\xEAn 5 stack Tide of Erosion",
+        effect: "\u0110\xF2n di\u1EC7n r\u1ED9ng t\u0103ng th\xEAm 6% HP t\u1ED1i \u0111a tr\xEAn t\u1EEBng ng\u01B0\u1EDDi.",
+        values: [
+          "+6% HP t\u1ED1i \u0111a"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "wrath",
+        monsterId: "boss",
+        name: "Migration",
+        label: "Migration \xB7 0\u20135 t\u1EA7ng",
+        condition: "Ch\u1EC9 Pha 3",
+        effect: "Pha 3: m\u1ED7i t\u1EA7ng Migration gi\u1EA3m 30% s\xE1t th\u01B0\u01A1ng ng\u01B0\u1EDDi ch\u01A1i g\xE2y ra v\xE0 t\u0103ng 20% s\xE1t th\u01B0\u01A1ng nh\u1EADn v\xE0o. \u0110\u1EA1t 5 t\u1EA7ng k\xEDch ho\u1EA1t Extinction of Humanity, ti\xEAu 5 t\u1EA7ng v\xE0 m\u1EDF c\u1EEDa s\u1ED5 boss nh\u1EADn th\xEAm 100% s\xE1t th\u01B0\u01A1ng trong 20 gi\xE2y ni\u1EC7m.",
+        values: [
+          "T\u1ED1i \u0111a 5 t\u1EA7ng",
+          "-30% s\xE1t th\u01B0\u01A1ng g\xE2y ra / t\u1EA7ng",
+          "+20% s\xE1t th\u01B0\u01A1ng nh\u1EADn v\xE0o / t\u1EA7ng"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "drowned-choir-shield",
+        monsterId: "boss",
+        name: "Drowned Choir Protection",
+        label: "B\u1EA3o v\u1EC7 Thalu\u2019neth",
+        condition: "Drowned Choir c\xF2n s\u1ED1ng trong b\u1EA5t k\u1EF3 pha n\xE0o.",
+        effect: "Thalu\u2019neth v\u1EABn c\xF3 th\u1EC3 b\u1ECB \u0111\xE1nh v\xE0 ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng. H\u1EA1 Choir s\u1EBD g\u1EE1 b\u1EA3o v\u1EC7 ngay.",
+        values: [
+          "H\u1EC7 s\u1ED1 s\xE1t th\u01B0\u01A1ng: 0,5"
+        ],
+        source: "aqwvnc-spec"
+      }
+    ]
+  },
+  detail: {
+    storyDescription: "Thalu\u2019neth \u0111\xE3 t\u1ED3n t\u1EA1i d\u01B0\u1EDBi v\u1EF1c s\xE2u t\u1EEB tr\u01B0\u1EDBc khi nh\u1EEFng ng\u1ECDn \u0111\xE8n \u0111\u1EA7u ti\xEAn \u0111\u01B0\u1EE3c th\u1EAFp tr\xEAn b\u1EDD bi\u1EC3n. H\u1EAFn mu\u1ED1n h\u1EE3p nh\u1EA5t m\u1ECDi sinh m\u1EC7nh th\xE0nh m\u1ED9t \xFD th\u1EE9c. V\u1EDBi h\u1EAFn, s\u1EF1 \u0111\u1ED3ng h\xF3a l\xE0 c\xE1ch ch\u1EA5m d\u1EE9t c\xF4 \u0111\u1ED9c, chia c\xE1ch v\xE0 xung \u0111\u1ED9t gi\u1EEFa c\xE1c c\xE1 th\u1EC3. Drowned Choir t\u1EEBng l\xE0 nh\u1EEFng Hunter chi\u1EBFn \u0111\u1EA5u ch\u1ED1ng l\u1EA1i sinh v\u1EADt d\u01B0\u1EDBi v\u1EF1c. S\u1EE9c m\u1EA1nh \u0111\u1EA1i d\u01B0\u01A1ng tha h\xF3a h\u1ECD, cu\u1ED1n \xFD th\u1EE9c \u0111\u1ED9c l\u1EADp c\u1EE7a t\u1EEBng ng\u01B0\u1EDDi v\xE0o \xFD th\u1EE9c Thalu\u2019neth. H\u1ECD v\u1EABn gi\u1EEF h\xECnh h\xE0i, k\xFD \u1EE9c v\xE0 kh\u1EA3 n\u0103ng chi\u1EBFn \u0111\u1EA5u n\u0103m x\u01B0a, nh\u01B0ng kh\xF4ng c\xF2n \xFD ch\xED ri\xEAng. Kh\xF4ng c\u1EA7n ai \u0111i\u1EC1u khi\u1EC3n t\u1EEB b\xEAn ngo\xE0i, b\u1EDFi ch\xEDnh h\u1ECD \u0111\xE3 tr\u1EDF th\xE0nh m\u1ED9t ph\u1EA7n c\u1EE7a Thalu\u2019neth.",
+    storyStatus: "Lore v\xE0 \u0111\u1EB7c t\u1EA3 giao tranh c\u1EE7a Migration of Sea do AQWVNC bi\xEAn so\u1EA1n.",
+    resetInfo: {
+      label: "Weekly Boss",
+      text: "Quest \u0111\u1ED5i The peace before \xD71 nh\u1EADn 5 Deep Insignia m\u1ED7i l\u1EA7n ho\xE0n th\xE0nh theo chu k\u1EF3 Weekly. M\u1ED1c reset th\u1EF1c t\u1EBF ch\u01B0a \u0111\u01B0\u1EE3c khai b\xE1o.",
+      source: "aqwvnc-spec"
+    },
+    notes: [
+      {
+        id: "misc-drop",
+        icon: "target",
+        label: "The peace before",
+        text: "Boss r\u01A1i misc The peace before \xD71. D\xF9ng 1 trong quest Weekly \u0111\u1EC3 nh\u1EADn Deep Insignia \xD75. Deep Insignia kh\xF4ng drop tr\u1EF1c ti\u1EBFp.",
+        severity: "normal",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "taunt",
+        icon: "taunt",
+        label: "Ones b\u1ECF qua Focus / The Call c\xF3 Focus",
+        text: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "zone",
+        icon: "zone",
+        label: "M\u1ED9t ng\u01B0\u1EDDi v\xE0o Zone",
+        text: "\u0110\u1EE9ng Zone li\xEAn t\u1EE5c 4 gi\xE2y v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call. Th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi gi\u1EEF Zone. Pha 3 gi\u1EA3m 1 Migration. Th\u1EA5t b\u1EA1i g\xE2y 35% HP t\u1ED1i \u0111a l\xEAn c\u1EA3 \u0111\u1ED9i. Pha 3 t\u0103ng 1 Migration.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "drowned-choir",
+        icon: "timer",
+        label: "Drowned Choir: 18 gi\xE2y",
+        text: "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song. \u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "phase",
+        icon: "heal",
+        label: "Pha cu\u1ED1i",
+        text: "Pha cu\u1ED1i c\xF3 gi\u1EDBi h\u1EA1n 150 gi\xE2y v\xE0 c\u01B0\u1EDDng h\xF3a Migration, tr\xE1nh d\xE2y d\u01B0a.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "drowned-choir-zone-role",
+        icon: "zone",
+        label: "Drowned Choir ngo\xE0i Zone \u2014 tank trong Zone",
+        text: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "call-exclusions",
+        icon: "taunt",
+        label: "The Call \u2014 ph\u1EA1m vi chuy\u1EC3n",
+        text: "Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+        severity: "normal",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "choir-full-stack",
+        icon: "clock",
+        label: "15 gi\xE2y \xB7 Full Stack",
+        text: "N\u1EBFu c\xE1c \u0111\xF2n \u0111\u1EC1u tr\xFAng v\xE0 nh\u1ECBp c\u01A1 b\u1EA3n kh\xF4ng gi\xE1n \u0111o\u1EA1n, Tidal Momentum \u0111\u1EA1t 5 t\u1EA7ng \u1EDF gi\xE2y 13, Predator\u2019s Insight \u0111\u1EA1t 3 t\u1EA7ng \u1EDF gi\xE2y 14 v\xE0 Equation Break \u0111\u1EA1t 3 t\u1EA7ng \u1EDF gi\xE2y 15.",
+        source: "aqwvnc-spec",
+        severity: "normal"
+      },
+      {
+        id: "evolution",
+        icon: "alert",
+        label: "5 gi\xE2y ni\u1EC7m \xB7 Evolution",
+        text: "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y. \u0110\xF2n g\xE2y 100.000.000 True Damage m\u1ED7i ng\u01B0\u1EDDi. H\u1EA1 Choir sau khi b\u1EAFt \u0111\u1EA7u ni\u1EC7m v\u1EABn kh\xF4ng ng\u0103n \u0111\u01B0\u1EE3c \u0111\xF2n. Pha 3 kh\xF3a boss \u1EDF 1 HP.",
+        source: "aqwvnc-spec",
+        severity: "danger"
+      },
+      {
+        id: "extinction-of-humanity",
+        icon: "alert",
+        label: "20 gi\xE2y ni\u1EC7m \xB7 Extinction of Humanity",
+        text: "Pha 3: m\u1ED7i t\u1EA7ng Migration gi\u1EA3m 30% s\xE1t th\u01B0\u01A1ng ng\u01B0\u1EDDi ch\u01A1i g\xE2y ra v\xE0 t\u0103ng 20% s\xE1t th\u01B0\u01A1ng nh\u1EADn v\xE0o. \u0110\u1EA1t 5 t\u1EA7ng k\xEDch ho\u1EA1t Extinction of Humanity, ti\xEAu 5 t\u1EA7ng v\xE0 m\u1EDF c\u1EEDa s\u1ED5 boss nh\u1EADn th\xEAm 100% s\xE1t th\u01B0\u01A1ng trong 20 gi\xE2y ni\u1EC7m. Sau nuke, ng\u01B0\u1EDDi s\u1ED1ng s\xF3t nh\u1EADn DoT Extinction: 2.000.000 s\xE1t th\u01B0\u01A1ng m\u1ED7i 2 gi\xE2y trong 10 gi\xE2y.",
+        source: "aqwvnc-spec",
+        severity: "danger"
+      }
+    ],
+    tauntGuide: [
+      {
+        id: "taunt-a",
+        target: "Hunter of the Sunless Tide",
+        timing: "\u0110\u1EA7u chu k\u1EF3",
+        role: "Taunter A",
+        instruction: "Focus nh\u1EADn Hunter, sau \u0111\xF3 nh\u01B0\u1EDDng aggro; l\u01B0u \xFD Ones b\u1ECF qua Focus.",
+        failureRisk: "Nh\u1EADn li\xEAn ti\u1EBFp hai Hunter g\xE2y g\u1EA5p \u0111\xF4i s\xE1t th\u01B0\u01A1ng.",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "taunt-b",
+        target: "Ones",
+        timing: "6 gi\xE2y trong chu k\u1EF3",
+        role: "Kh\xF4ng c\xF3 taunter h\u1EE3p l\u1EC7",
+        instruction: "C\u1EA3 4 ng\u01B0\u1EDDi ch\u01A1i nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus. Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1). Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt.",
+        failureRisk: "Damage l\xEAn boss t\u1EEB ng\u01B0\u1EDDi c\xF3 Ones bi\u1EBFn th\xE0nh h\u1ED3i m\xE1u cho Thalu\u2019neth. Kh\xF4ng \u0111i Zone.",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "taunt-c",
+        target: "The Call",
+        timing: "12 gi\xE2y trong chu k\u1EF3",
+        role: "Taunter B theo l\u1ECBch Focus",
+        instruction: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+        failureRisk: "M\u1EA5t buff \u0111\u1ED3ng minh, boss nh\u1EADn buff, team nh\u1EADn debuff; ng\u01B0\u1EDDi n\xE0y kh\xF4ng \u0111i Zone.",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "taunt-drowned-choir-zone",
+        target: "Thalu\u2019neth the Firstborn (khi Drowned Choir xu\u1EA5t hi\u1EC7n)",
+        timing: "Ngay khi b\u1EAFt \u0111\u1EA7u v\xE0 sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng",
+        role: "1 Zone tank gi\u1EEF boss; 3 ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir \u0111\u1EE9ng ngo\xE0i Zone",
+        instruction: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        failureRisk: "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
+        source: "aqwvnc-spec"
+      }
+    ],
+    additionalEquipment: [],
+    progressionTimelines: [],
+    sources: [
+      "https://aqwwiki.wikidot.com/darkon-the-conductor",
+      "https://aqwwiki.wikidot.com/the-first-speaker"
+    ]
+  },
+  design: {
+    kind: "ultra-encounter",
+    createdAt: "2026-11-25",
+    attribution: "\u0110\u1EB7c t\u1EA3 encounter Migration of Sea c\u1EE7a AQWVNC. C\u01A1 ch\u1EBF tham kh\u1EA3o Ultra Darkon v\xE0 Ultra Speaker.",
+    playerCount: 4,
+    bossMaxHp: 8e6,
+    phases: [
+      {
+        id: "still-sea",
+        order: 1,
+        title: "Pha 1 \u2014 Still Sea",
+        startHpPercent: 100,
+        endHpPercent: 70,
+        cycleSeconds: 30,
+        telegraph: "Drowned Choir xu\u1EA5t hi\u1EC7n ngay khi m\u1EDF tr\u1EADn.",
+        mechanics: [
+          "drowned-choir",
+          "evolution",
+          "we-many",
+          "erosion",
+          "hunter",
+          "truth",
+          "listen",
+          "zone",
+          "song"
+        ],
+        tactics: "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc khi ch\u1EA1m 70% HP (5.600.000 HP). N\u1EBFu Choir c\xF2n s\u1ED1ng t\u1EA1i m\u1ED1c n\xE0y, Thalu\u2019neth ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        startHp: 8e6,
+        endHp: 56e5,
+        damageType: "Physical Damage"
+      },
+      {
+        id: "abyssal-choir",
+        order: 2,
+        title: "Pha 2 \u2014 Abyssal Chorus",
+        startHpPercent: 70,
+        endHpPercent: 35,
+        cycleSeconds: 27,
+        telegraph: "Drowned Choir tr\u1EDF l\u1EA1i sau khi chuy\u1EC3n pha th\xE0nh c\xF4ng \u1EDF 70% HP.",
+        mechanics: [
+          "drowned-choir",
+          "evolution",
+          "we-many",
+          "erosion",
+          "hunter",
+          "truth",
+          "listen",
+          "zone",
+          "song"
+        ],
+        tactics: "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc khi ch\u1EA1m 35% HP (2.800.000 HP). N\u1EBFu Choir c\xF2n s\u1ED1ng t\u1EA1i m\u1ED1c n\xE0y, Thalu\u2019neth ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        startHp: 56e5,
+        endHp: 28e5,
+        damageType: "Magical Damage"
+      },
+      {
+        id: "tidal-calamity",
+        order: 3,
+        title: "Pha 3 \u2014 Tidal Calamity",
+        startHpPercent: 35,
+        endHpPercent: 0,
+        cycleSeconds: 24,
+        telegraph: "Drowned Choir tr\u1EDF l\u1EA1i l\u1EA7n cu\u1ED1i sau khi chuy\u1EC3n pha th\xE0nh c\xF4ng \u1EDF 35% HP.",
+        mechanics: [
+          "drowned-choir",
+          "evolution",
+          "catastrophe",
+          "finale",
+          "hunter",
+          "truth",
+          "listen",
+          "zone",
+          "song",
+          "erosion",
+          "extinction-of-humanity"
+        ],
+        tactics: "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc khi g\xE2y \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng t\u1EA1i m\u1ED1c n\xE0y, Thalu\u2019neth ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        startHp: 28e5,
+        endHp: 0,
+        damageType: "Magical / True Damage"
+      }
+    ],
+    eventCycle: [
+      {
+        relativeTimeSeconds: 0,
+        mechanicId: "hunter",
+        callout: "The Hunt Begins",
+        target: "tank",
+        counter: "Taunter A nh\u1EADn Hunter, chu\u1EA9n b\u1ECB \u0111\u1ED5i Taunt."
+      },
+      {
+        relativeTimeSeconds: 6,
+        mechanicId: "truth",
+        callout: "We Are Many \xB7 Ones",
+        target: "party-ignore-focus",
+        counter: "Ng\u1EEBng \u0111\xE1nh boss trong 5 gi\xE2y. Ng\u01B0\u1EDDi ngo\xE0i Zone v\u1EABn \u0111\xE1nh \u0111\u01B0\u1EE3c Drowned Choir."
+      },
+      {
+        relativeTimeSeconds: 12,
+        mechanicId: "listen",
+        callout: "The Call",
+        target: "focus-target",
+        counter: "\u0110i\u1EC1u h\u01B0\u1EDBng The Call b\u1EB1ng Focus. Ch\u1ECDn ng\u01B0\u1EDDi s\u1EA1ch d\u1EA5u \u0111\u1EC3 gi\u1EEF Zone. \xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun."
+      },
+      {
+        relativeTimeSeconds: 18,
+        mechanicId: "zone",
+        callout: "The Deep Welcomes One",
+        target: "one-clean-player",
+        counter: "\u0110\u1EE9ng Zone li\xEAn t\u1EE5c 4 gi\xE2y v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call. Th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi gi\u1EEF Zone. Pha 3 gi\u1EA3m 1 Migration."
+      },
+      {
+        relativeTimeSeconds: 24,
+        mechanicId: "song",
+        callout: "We Many Are One",
+        target: "party",
+        counter: "H\u1ED3i ph\u1EE5c v\xE0 gi\u1EA3m stack Tide of Erosion."
+      }
+    ],
+    exceptions: [
+      "M\u1ED7i monster c\xF3 v\xF2ng k\u1EF9 n\u0103ng, h\u1ED3i chi\xEAu, m\u1EE5c ti\xEAu, Focus v\xE0 hi\u1EC7u \u1EE9ng ri\xEAng. Drowned Choir v\xE0 Thalu\u2019neth t\u1EA5n c\xF4ng \u0111\u1ED3ng th\u1EDDi.",
+      "Gi\u1EA3i quy\u1EBFt to\xE0n b\u1ED9 s\xE1t th\u01B0\u01A1ng trong m\u1ED9t \u0111\xF2n, r\u1ED3i ki\u1EC3m tra Choir \u0111\xE3 b\u1ECB h\u1EA1 ch\u01B0a tr\u01B0\u1EDBc khi x\xE9t ng\u01B0\u1EE1ng. M\u1ED9t \u0111\xF2n di\u1EC7n r\u1ED9ng c\xF3 th\u1EC3 h\u1EA1 Choir c\xF9ng l\xFAc ch\u1EA1m ng\u01B0\u1EE1ng.",
+      "M\u1ED7i \u0111\xF2n ch\u1EC9 chuy\u1EC3n t\u1ED1i \u0111a m\u1ED9t pha. H\u1ED3i m\xE1u kh\xF4ng quay l\u1EA1i pha c\u0169, h\u1EE7y Evolution hay m\u1EDF kh\xF3a HP.",
+      "H\u1ED3i chi\xEAu 29 gi\xE2y. D\u1EDDi c\u1EEDa s\u1ED5 ki\u1EC3m tra 4 gi\xE2y n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i, giao tranh v\u1EABn ti\u1EBFp di\u1EC5n.",
+      "C\u1EA3 4 ng\u01B0\u1EDDi ch\u01A1i nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus. Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1). Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt.",
+      "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+      "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus."
+    ],
+    debuffs: [
+      {
+        id: "erosion",
+        name: "Tide of Erosion",
+        durationSeconds: null,
+        maxStacks: 8,
+        effect: "-5% h\u1ED3i m\xE1u m\u1ED7i stack",
+        clear: "Zone th\xE0nh c\xF4ng: -2 stack cho to\xE0n \u0111\u1ED9i"
+      },
+      {
+        id: "ones",
+        name: "Ones",
+        durationSeconds: 5,
+        maxStacks: 1,
+        focusable: false,
+        focusBehavior: "ignore-focus",
+        effect: "100% damage m\xE0 ng\u01B0\u1EDDi mang Ones g\xE2y l\xEAn boss s\u1EBD tr\u1EDF th\xE0nh heal cho Thalu\u2019neth v\u1EDBi c\xF9ng gi\xE1 tr\u1ECB (1:1) thay v\xEC g\xE2y s\xE1t th\u01B0\u01A1ng.",
+        conversion: {
+          from: "affected-player-damage-to-boss",
+          to: "boss-healing",
+          ratio: 1
+        },
+        clear: "H\u1EBFt th\u1EDDi h\u1EA1n; kh\xF4ng c\xF3 cleanse ri\xEAng \u0111\u01B0\u1EE3c thi\u1EBFt k\u1EBF."
+      },
+      {
+        id: "the-call",
+        name: "The Call",
+        durationSeconds: 8,
+        maxStacks: 1,
+        focusable: true,
+        focusBehavior: "respects-focus",
+        effect: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+        transfer: {
+          alliedBuffsTo: "boss",
+          bossDebuffsTo: "party",
+          mode: "transfer-not-copy",
+          during: "while-active",
+          exclusions: [
+            "Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun."
+          ]
+        },
+        clear: "H\u1EBFt th\u1EDDi h\u1EA1n.",
+        transferDurationSeconds: 5
+      },
+      {
+        id: "equation",
+        formerly: "Equation",
+        name: "Equation",
+        durationSeconds: 18,
+        maxStacksPerPlayer: 3,
+        defenseLossPercentPerStack: 10,
+        outgoingDamageLossPercentPerStack: 7,
+        healingReceivedLossPercentPerStack: 5,
+        zoneRemovesStacks: 2,
+        overloadAtStacks: 3,
+        migrationGainPerOverload: 1,
+        overloadLimit: "T\u1ED1i \u0111a m\u1ED9t Migration m\u1ED7i chu k\u1EF3 Equation 18 gi\xE2y, ch\u1EC9 \u1EDF Phase 3"
+      },
+      {
+        id: "migration",
+        formerly: "Migration",
+        name: "Migration",
+        phase: 3,
+        startsAtStacks: 0,
+        maxStacks: 5,
+        gains: [
+          "+1 n\u1EBFu Zone kh\xF4ng c\xF3 ng\u01B0\u1EDDi h\u1EE3p l\u1EC7 gi\u1EEF li\xEAn t\u1EE5c 4 gi\xE2y",
+          "+1 n\u1EBFu Drowned Choir ch\u01B0a b\u1ECB h\u1EA1 trong 18 gi\xE2y",
+          "+1 khi Equation qu\xE1 t\u1EA3i \u1EDF 3 t\u1EA7ng (t\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i chu k\u1EF3 18 gi\xE2y)"
+        ],
+        reductions: [
+          "-1 khi Zone \u0111\u01B0\u1EE3c ho\xE0n th\xE0nh h\u1EE3p l\u1EC7 (m\u1ED7i l\u1EA7n Zone t\u1ED1i \u0111a m\u1ED9t l\u1EA7n)",
+          "-1 khi Drowned Choir \u0111\u01B0\u1EE3c ph\xE1 trong th\u1EDDi h\u1EA1n (m\u1ED7i Drowned Choir t\u1ED1i \u0111a m\u1ED9t l\u1EA7n)"
+        ],
+        atMaxStacks: "Migration \u0111\u1EA1t 5 stack, ni\u1EC7m 20 gi\xE2y.",
+        playerPenaltyPerStack: {
+          outgoingDamageLossPercent: 30,
+          incomingDamageTakenIncreasePercent: 20
+        }
+      }
+    ],
+    failConditions: [
+      {
+        id: "zone-failure",
+        when: "Thi\u1EBFu \u0111\xFAng m\u1ED9t ng\u01B0\u1EDDi h\u1EE3p l\u1EC7 \u0111\u1EE9ng li\xEAn t\u1EE5c 4 gi\xE2y trong c\u1EEDa s\u1ED5 Zone.",
+        result: "Th\u1EA5t b\u1EA1i g\xE2y 35% HP t\u1ED1i \u0111a l\xEAn c\u1EA3 \u0111\u1ED9i. Pha 3 t\u0103ng 1 Migration."
+      },
+      {
+        id: "drowned-choir-failure",
+        when: "Drowned Choir c\xF2n s\u1ED1ng \u1EDF gi\xE2y 18",
+        result: "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3."
+      },
+      {
+        id: "evolution",
+        when: "Thalu\u2019neth ch\u1EA1m ng\u01B0\u1EE1ng HP hi\u1EC7n t\u1EA1i khi Choir c\xF2n s\u1ED1ng sau \u0111\xF2n \u0111\xE1nh",
+        result: "Kh\xF3a chuy\u1EC3n pha, ni\u1EC7m Evolution 5 gi\xE2y r\u1ED3i g\xE2y 100.000.000 True Damage m\u1ED7i ng\u01B0\u1EDDi. Pha cu\u1ED1i kh\xF3a boss \u1EDF 1 HP. H\u1EA1 Choir ho\u1EB7c h\u1ED3i HP sau khi b\u1EAFt \u0111\u1EA7u ni\u1EC7m kh\xF4ng h\u1EE7y Evolution."
+      },
+      {
+        id: "extinction-of-humanity",
+        when: "Migration \u0111\u1EA1t 5 t\u1EA7ng",
+        result: "Pha 3: m\u1ED7i t\u1EA7ng Migration gi\u1EA3m 30% s\xE1t th\u01B0\u01A1ng ng\u01B0\u1EDDi ch\u01A1i g\xE2y ra v\xE0 t\u0103ng 20% s\xE1t th\u01B0\u01A1ng nh\u1EADn v\xE0o. \u0110\u1EA1t 5 t\u1EA7ng k\xEDch ho\u1EA1t Extinction of Humanity, ti\xEAu 5 t\u1EA7ng v\xE0 m\u1EDF c\u1EEDa s\u1ED5 boss nh\u1EADn th\xEAm 100% s\xE1t th\u01B0\u01A1ng trong 20 gi\xE2y ni\u1EC7m."
+      },
+      {
+        id: "final-wipe",
+        when: "Pha 3 v\u01B0\u1EE3t 150 gi\xE2y",
+        result: "Party wipe"
+      }
+    ],
+    inspirationSources: [
+      "https://aqwwiki.wikidot.com/darkon-the-conductor",
+      "https://aqwwiki.wikidot.com/the-first-speaker"
+    ],
+    difficulty: "weekly",
+    map: "ultrathaluneth",
+    weeklyReward: "Deep Insignia \xD75 (quest Weekly t\u1EEB The peace before \xD71)",
+    weeklyQuest: {
+      id: "thaluneth-the-firstborn-weekly",
+      questName: "Thalu\u2019neth the Firstborn",
+      frequency: "weekly",
+      requiredItems: [
+        {
+          id: "the-peace-before",
+          name: "The peace before",
+          quantity: 1,
+          role: "quest-turn-in"
+        }
+      ],
+      rewards: [
+        {
+          id: "seaborn-insigina",
+          name: "Deep Insignia",
+          quantity: 5,
+          method: "quest-reward"
+        }
+      ],
+      npc: null,
+      location: "ultrathaluneth",
+      resetTime: null,
+      source: "aqwvnc-spec",
+      notes: "Ch\u1EC9 c\xF3 misc drop t\u1EEB boss; Deep Insignia \xD75 nh\u1EADn khi turn-in quest Weekly, kh\xF4ng tr\u1EF1c ti\u1EBFp r\u01A1i t\u1EEB boss."
+    },
+    lastRevision: "2026-11-25",
+    choirZoneProtocol: {
+      triggerHpPercent: [
+        100,
+        70,
+        35
+      ],
+      choirSpawnPosition: "outside-zone",
+      zoneActiveDuringChoir: true,
+      zonePlayerCount: 1,
+      outsidePlayerCount: 3,
+      choirDamageEligiblePosition: "outside-zone",
+      choirDamageFromInsideZone: false,
+      zonePlayerMustTauntBoss: false,
+      zonePlayerMustRemainCleanOf: [
+        "Ones",
+        "The Call"
+      ],
+      choirHp: 2e5,
+      choirTimeoutSeconds: 18,
+      zoneValidationSeconds: 4,
+      normalAttackCyclePausedDuringChoir: false,
+      positions: [
+        {
+          role: "zone-tank",
+          count: 1,
+          position: "inside-zone",
+          target: "Thalu\u2019neth the Firstborn",
+          action: "Gi\u1EEF Focus/Taunt boss trong l\xFAc ba \u0111\u1ED3ng \u0111\u1ED9i \u0111\u1EE9ng ngo\xE0i Zone h\u1EA1 Drowned Choir. Kh\xF4ng \u0111\xE1nh Drowned Choir. Ph\u1EA3i l\xE0 ng\u01B0\u1EDDi kh\xF4ng mang Ones ho\u1EB7c The Call."
+        },
+        {
+          role: "drowned-choir-breakers",
+          count: 3,
+          position: "outside-zone",
+          target: "Drowned Choir",
+          action: "C\u1EA3 ba ng\u01B0\u1EDDi ngo\xE0i Zone t\u1EA5n c\xF4ng Drowned Choir; kh\xF4ng gi\u1EEF Taunt boss. Ng\u01B0\u1EDDi mang Ones v\u1EABn \u0111\u01B0\u1EE3c \u0111\xE1nh Drowned Choir v\xEC hi\u1EC7u \u1EE9ng ch\u1EC9 chuy\u1EC3n damage g\xE2y l\xEAn boss."
+        }
+      ],
+      tauntSwap: "N\u1EBFu ng\u01B0\u1EDDi gi\u1EEF Zone nh\u1EADn Ones/The Call, \u0111\u1ED5i sang ng\u01B0\u1EDDi s\u1EA1ch d\u1EA5u. Lu\xE2n phi\xEAn Focus/Taunt theo m\u1EE5c ti\xEAu c\u1EE7a t\u1EEBng monster.",
+      success: "H\u1EA1 Choir g\u1EE1 b\u1EA3o v\u1EC7 boss v\xE0 m\u1ECDi hi\u1EC7u \u1EE9ng do Choir t\u1EA1o ra. Pha 3 h\u1EA1 tr\u01B0\u1EDBc gi\xE2y 18 gi\u1EA3m 1 Migration.",
+      failure: "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
+      specStatus: "AQWVNC encounter design, not a statement of an implemented AQW server mechanic"
+    },
+    revisionNotes: [
+      "Drowned Choir k\xEDch ho\u1EA1t m\u1ED9t l\u1EA7n m\u1ED7i pha.",
+      "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y."
+    ],
+    bossShield: {
+      threshold: 15e4,
+      exponent: 0.1
+    }
+  },
+  drops: [
+    {
+      id: "the-peace-before",
+      name: "The peace before",
+      category: "Misc",
+      method: "boss-drop",
+      bossId: "ultra-thaluneth",
+      quantity: 1,
+      dropChance: null,
+      weeklyReset: "weekly-quest",
+      source: "aqwvnc-spec",
+      description: "Ch\u1EE9ng t\xEDch khi \u0111\xE1nh b\u1EA1i Thalu\u2019neth the Firstborn. D\xF9ng 1 The peace before \u0111\u1EC3 ho\xE0n th\xE0nh quest Weekly \u0111\u1ED5i 5 Deep Insignia."
+    }
+  ],
+  rewardExchange: {
+    id: "thaluneth-the-firstborn-weekly",
+    questName: "Thalu\u2019neth the Firstborn",
+    frequency: "weekly",
+    requiredItems: [
+      {
+        id: "the-peace-before",
+        name: "The peace before",
+        quantity: 1,
+        role: "quest-turn-in"
+      }
+    ],
+    rewards: [
+      {
+        id: "seaborn-insigina",
+        name: "Deep Insignia",
+        quantity: 5,
+        method: "quest-reward"
+      }
+    ],
+    npc: null,
+    location: "ultrathaluneth",
+    resetTime: null,
+    source: "aqwvnc-spec",
+    notes: "Ch\u1EC9 c\xF3 misc drop t\u1EEB boss; Deep Insignia \xD75 nh\u1EADn khi turn-in quest Weekly, kh\xF4ng tr\u1EF1c ti\u1EBFp r\u01A1i t\u1EEB boss."
+  }
+};
+
+// src/features/ultra/thaluneth-choir.ts
+var choir = thaluneth_v10_balance_default.choir;
+var source = "aqwvnc-spec";
+var persists = "T\u1ED3n t\u1EA1i cho \u0111\u1EBFn khi Drowned Choir b\u1ECB ti\xEAu di\u1EC7t.";
+var conditional = "Theo \u0111i\u1EC1u ki\u1EC7n k\xEDch ho\u1EA1t";
+var number = new Intl.NumberFormat("vi-VN");
+var signed = (value) => (value > 0 ? "+" : "") + number.format(value) + "%";
+function modifiers(values) {
+  return Object.entries(values).map(([stat, value]) => `${signed(value)} ${stat}`).join(", ");
+}
+function describeEffect(name, effect) {
+  if ("inflictedDamagePercent" in effect) {
+    return `${name} (SELF): h\u1ED3i ${effect.inflictedDamagePercent}% s\xE1t th\u01B0\u01A1ng th\u1EF1c g\xE2y ra, t\u1ED1i \u0111a ${effect.maxHealPercentOfOwnMaxHp}% HP t\u1ED1i \u0111a m\u1ED7i l\u1EA7n d\xF9ng.`;
+  }
+  const target = effect.target === "self" ? "SELF" : "ENEMY";
+  const trigger = effect.requiresPreySmellStacks ? `Khi \u0111\xE1nh tr\xFAng ng\u01B0\u1EDDi c\xF3 \xEDt nh\u1EA5t ${effect.requiresPreySmellStacks} t\u1EA7ng Prey's Smell.` : effect.trigger === "activation" ? "Khi d\xF9ng k\u1EF9 n\u0103ng." : effect.trigger === "successful-activation" ? "Khi k\u1EF9 n\u0103ng \u0111\xE1nh tr\xFAng \xEDt nh\u1EA5t m\u1ED9t m\u1EE5c ti\xEAu. Ch\u1EC9 nh\u1EADn 1 t\u1EA7ng m\u1ED7i l\u1EA7n d\xF9ng." : "Khi \u0111\xE1nh tr\xFAng.";
+  const values = modifiers(effect.modifiers);
+  const cap = effect.stacks === 1 ? `${values}. Kh\xF4ng c\u1ED9ng d\u1ED3n.` : `+1 t\u1EA7ng, t\u1ED1i \u0111a ${effect.stacks} t\u1EA7ng${target === "ENEMY" ? " tr\xEAn m\u1ED7i ng\u01B0\u1EDDi tr\xFAng" : ""}. M\u1ED7i t\u1EA7ng: ${values}.`;
+  return `${name} (${target}): ${trigger} ${cap} ${persists}`;
+}
+var ordinary = Object.entries(choir.attacks).map(([id, skill]) => {
+  const effects2 = Object.entries(skill.effects);
+  return {
+    id,
+    monsterId: choir.monsterId,
+    source,
+    name: skill.name,
+    type: skill.damageType,
+    damageType: skill.damageType,
+    damageFormat: "range",
+    damage: `${number.format(skill.damage.min)}\u2013${number.format(skill.damage.max)}`,
+    activation: `L\u1EA7n \u0111\u1EA7u \u1EDF gi\xE2y ${skill.initialSeconds} k\u1EC3 t\u1EEB khi Choir k\xEDch ho\u1EA1t.`,
+    cooldown: `${skill.cooldownSeconds} gi\xE2y`,
+    targets: `${skill.targets} ng\u01B0\u1EDDi ch\u01A1i`,
+    focusBehavior: "respected",
+    playerEffects: effects2.filter(([, effect]) => effect.target === "hit-player").map(([name, effect]) => describeEffect(name, effect)),
+    bossEffects: effects2.filter(([, effect]) => effect.target === "self").map(([name, effect]) => describeEffect(name, effect))
+  };
+});
+var nuke = choir.nuke;
+var choirCombatSkills = [...ordinary, {
+  id: nuke.id,
+  monsterId: choir.monsterId,
+  source,
+  name: nuke.name,
+  type: "Conditional Nuke",
+  damageType: nuke.damage.type,
+  damageFormat: "max-hp",
+  damage: `${nuke.damage.targetMaxHpPercent}% HP t\u1ED1i \u0111a m\u1ED7i ng\u01B0\u1EDDi`,
+  activation: `\u0110\xFAng gi\xE2y ${nuke.triggerSecondsAfterActivation} k\u1EC3 t\u1EEB khi Choir k\xEDch ho\u1EA1t, n\u1EBFu c\xF2n s\u1ED1ng. T\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i pha.`,
+  cooldown: conditional,
+  targets: "T\u1EA5t c\u1EA3 ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng",
+  focusBehavior: "ignored",
+  playerEffects: [
+    "Lu\xF4n tr\xFAng, kh\xF4ng th\u1EC3 n\xE9, kh\xF4ng ch\xED m\u1EA1ng v\xE0 b\u1ECF qua Taunt. S\xE1t th\u01B0\u01A1ng tr\u1EF1c ti\u1EBFp c\u1ED1 \u0111\u1ECBnh theo HP t\u1ED1i \u0111a c\u1EE7a t\u1EEBng m\u1EE5c ti\xEAu.",
+    `Erosion + Prey's Smell (ENEMY): ch\u1ED1t s\u1ED1 t\u1EA7ng ri\xEAng c\u1EE7a t\u1EEBng ng\u01B0\u1EDDi khi nuke k\xEDch ho\u1EA1t. DoT g\xE2y ${nuke.dot.damagePerCombinedStack} s\xE1t th\u01B0\u01A1ng \xD7 t\u1ED5ng s\u1ED1 t\u1EA7ng m\u1ED7i ${nuke.dot.tickSeconds} gi\xE2y, t\u1ED1i \u0111a ${nuke.dot.maxCombinedStacks} t\u1EA7ng v\xE0 ${nuke.dot.damagePerCombinedStack * nuke.dot.maxCombinedStacks} s\xE1t th\u01B0\u01A1ng m\u1ED7i nh\u1ECBp. Lo\u1EA1i s\xE1t th\u01B0\u01A1ng: DoT. ${persists}`,
+    "Pha 3: +1 Migration m\u1ED9t l\u1EA7n."
+  ],
+  bossEffects: [
+    "Gi\u1EEF nguy\xEAn t\u1EA5t c\u1EA3 c\xE1c t\u1EA7ng hi\u1EC7n c\xF3. C\xE1c hi\u1EC7u \u1EE9ng b\u1ED5 sung \u0111\u01B0\u1EE3c ch\u1ED1t t\u1EA1i th\u1EDDi \u0111i\u1EC3m k\xEDch ho\u1EA1t.",
+    `Predator's Insight (SELF): m\u1ED7i t\u1EA7ng hi\u1EC7n c\xF3 c\u1ED9ng th\xEAm ${modifiers(nuke.predatorInsight.perStack)}, t\u1ED1i \u0111a ${nuke.predatorInsight.maxStacks} t\u1EA7ng. ${persists}`,
+    `Tidal Momentum (SELF): +${nuke.tidalMomentum.damageResistancePercentPerStack}% Damage Resistance m\u1ED7i t\u1EA7ng hi\u1EC7n c\xF3, t\u1ED1i \u0111a +${nuke.tidalMomentum.maxStacks * nuke.tidalMomentum.damageResistancePercentPerStack}%. ${persists}`,
+    `Equation Break (ALLY \xB7 Thalu\u2019neth): h\u1ED3i ngay ${number.format(nuke.equationBreak.healHp)} HP, gi\u1EDBi h\u1EA1n \u1EDF HP t\u1ED1i \u0111a. L\u01B0\u1EE3ng h\u1ED3i c\u1ED1 \u0111\u1ECBnh. Boss nh\u1EADn ${modifiers(nuke.equationBreak.modifiers)}. ${persists}`
+  ]
+}];
+var choirPassives = Object.entries(choir.passives).map(([id, passive]) => ({
+  id,
+  monsterId: choir.monsterId,
+  source,
+  name: passive.name,
+  label: "SELF",
+  condition: "Lu\xF4n c\xF3 khi Drowned Choir c\xF2n s\u1ED1ng.",
+  effect: "modifiers" in passive ? modifiers(passive.modifiers) : `+${choir.baseDamageResistancePercent}% Damage Resistance c\u01A1 b\u1EA3n. T\xEDnh m\u1ED9t l\u1EA7n.`
+}));
+var evolution = thaluneth_v10_balance_default.mechanics.evolution;
+var evolutionSkill = {
+  id: "evolution",
+  monsterId: "boss",
+  source,
+  name: evolution.name,
+  type: evolution.type,
+  activation: `Ch\u1EA1m ng\u01B0\u1EE1ng HP c\u1EE7a pha hi\u1EC7n t\u1EA1i khi Drowned Choir c\xF2n s\u1ED1ng sau \u0111\xF2n \u0111\xE1nh. Ni\u1EC7m ${evolution.castSeconds} gi\xE2y.`,
+  cooldown: conditional,
+  damage: number.format(evolution.damage),
+  damageFormat: "fixed",
+  damageType: evolution.damageType,
+  targets: "T\u1EA5t c\u1EA3 ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng",
+  focusBehavior: "ignored",
+  playerEffects: ["Lu\xF4n tr\xFAng, kh\xF4ng th\u1EC3 n\xE9, kh\xF4ng ch\xED m\u1EA1ng v\xE0 b\u1ECF qua Taunt.", evolution.message],
+  bossEffects: [
+    "Kh\xF3a chuy\u1EC3n pha v\xE0 tri\u1EC7u h\u1ED3i m\u1EDBi. Boss d\u1EEBng v\xF2ng t\u1EA5n c\xF4ng th\u01B0\u1EDDng trong l\xFAc ni\u1EC7m.",
+    `Pha cu\u1ED1i: kh\xF3a boss \u1EDF ${evolution.finalPhaseHpLock} HP. H\u1EA1 Choir ho\u1EB7c h\u1ED3i m\xE1u sau khi b\u1EAFt \u0111\u1EA7u ni\u1EC7m \u0111\u1EC1u kh\xF4ng h\u1EE7y \u0111\xF2n.`,
+    "Ch\u1EC9 m\u1ED9t \u0111\xF2n ni\u1EC7m \u0111\u1EB7c bi\u1EC7t c\u1EE7a boss \u0111\u01B0\u1EE3c duy tr\xEC t\u1EA1i m\u1ED9t th\u1EDDi \u0111i\u1EC3m. Evolution \u0111\u01B0\u1EE3c \u01B0u ti\xEAn."
+  ]
+};
+var attacks = Object.entries(choir.attacks);
+var choirBaseline = attacks.flatMap(([id, attack]) => {
+  const times = [];
+  for (let second = attack.initialSeconds; second <= choir.fullStackSeconds; second += attack.cooldownSeconds) {
+    times.push({ id, name: attack.name, second });
+  }
+  return times;
+}).sort((a, b) => a.second - b.second);
+var choirFullStack = attacks.flatMap(
+  ([id, attack]) => Object.entries(attack.effects).flatMap(([name, effect]) => effect.target === "self" && "stacks" in effect && effect.stacks > 1 ? [{ id, name, stacks: effect.stacks, second: attack.initialSeconds + (effect.stacks - 1) * attack.cooldownSeconds }] : [])
+);
+var coreEffects = attacks.flatMap(([, attack]) => Object.values(attack.effects));
+function fullPower(target, initial = {}) {
+  const totals = { ...initial };
+  for (const effect of coreEffects) {
+    if (effect.target !== target || !("modifiers" in effect)) continue;
+    for (const [stat, value] of Object.entries(effect.modifiers)) {
+      totals[stat] = (totals[stat] ?? 0) + value * effect.stacks;
+    }
+  }
+  return modifiers(totals);
+}
+var choirFullPower = {
+  self: fullPower("self", {
+    "Damage Resistance": choir.baseDamageResistancePercent,
+    ...choir.passives["fathomless-instinct"].modifiers,
+    ...choir.passives["hunter-song"].modifiers
+  }),
+  players: fullPower("hit-player")
+};
+
+// src/features/ultra/thaluneth-v10-balance.ts
+var THALUNETH_PHASE_DAMAGE_LABELS = thaluneth_encounter_default.design.phases.map((phase) => phase.damageType);
+var specs = Object.fromEntries(
+  Object.entries(thaluneth_v10_balance_default.skills).map(([id, spec]) => [id, { ...spec, damageFormat: thalunethDamageFormat(spec.damageFormat) }])
+);
+var THALUNETH_V10_ALLOWED = [
+  ["auto", "hunter", "truth", "listen", "zone", "song"],
+  ["auto", "hunter", "truth", "listen", "zone", "song"],
+  ["auto", "hunter", "truth", "listen", "zone", "song", "catastrophe", "finale"]
+];
+function renameThalunethAuras(value) {
+  return value.replace(/Hunter['’]s Mark/gi, "Equation").replace(/\bWrath of the Firstborn\b/g, "Migration").replace(/\bWrath\b/g, "Migration").replace(/\s*\(tùy chỉnh\)/gi, "");
+}
+function rebalanceThalunethSkill(original, phase) {
+  const spec = specs[original.id];
+  if (!spec) throw new Error(`Thalu\u2019neth V10 missing skill config: ${original.id}`);
+  return {
+    ...original,
+    name: renameThalunethAuras(spec.name || original.name),
+    type: spec.phaseTypes?.[phase] ?? spec.type,
+    activation: spec.activation,
+    cooldown: spec.cooldown,
+    damage: spec.phaseDamage[phase],
+    damageFormat: spec.damageFormat,
+    damageType: spec.phaseDamageTypes?.[phase] ?? spec.damageType,
+    targets: spec.targets,
+    playerEffects: spec.playerEffects.map(renameThalunethAuras),
+    bossEffects: spec.bossEffects.map(renameThalunethAuras),
+    phase: thaluneth_v10_balance_default.phaseNames[phase],
+    source: "editor-designed-v10.2"
+  };
+}
+function rebalanceThalunethPassive(original) {
+  if (original.id === "wrath") {
+    return {
+      ...original,
+      name: "Migration",
+      label: "Migration \xB7 0\u20135 t\u1EA7ng",
+      condition: "Ch\u1EC9 Phase 3 \xB7 thay \u0111\u1ED5i theo Zone, Drowned Choir v\xE0 Equation.",
+      effect: "M\u1ED7i stack Migration gi\u1EA3m 30% damage g\xE2y ra b\u1EDFi ng\u01B0\u1EDDi ch\u01A1i v\xE0 t\u0103ng damage nh\u1EADn v\xE0o th\xEAm 20% cho m\u1ED7i stack. Khi Migration \u0111\u1EA1t 5 stack, Thalu\u2019neth ni\u1EC7m Extinction of Humanity trong 20 gi\xE2y.",
+      values: [
+        "B\u1EAFt \u0111\u1EA7u: 0 t\u1EA7ng",
+        "Ng\u01B0\u1EE1ng k\xEDch ho\u1EA1t: 5 stack",
+        "Ni\u1EC7m: 20 gi\xE2y",
+        "-30% damage g\xE2y ra / stack",
+        "+20% damage nh\u1EADn v\xE0o / stack",
+        "\u0110\u1EA1t 5 t\u1EA7ng: x\xF3a 5 t\u1EA7ng khi nuke b\u1EAFt \u0111\u1EA7u",
+        "Thalu\u2019neth nh\u1EADn th\xEAm 100% s\xE1t th\u01B0\u01A1ng khi ni\u1EC7m"
+      ],
+      source: "editor-designed-v10.2"
+    };
+  }
+  return {
+    ...original,
+    name: original.name ? renameThalunethAuras(original.name) : original.name,
+    label: renameThalunethAuras(original.label),
+    condition: renameThalunethAuras(original.condition),
+    effect: renameThalunethAuras(original.effect),
+    values: original.values?.map(renameThalunethAuras)
+  };
+}
+var EQUATION_PASSIVE = {
+  id: "v10-equation",
+  monsterId: "boss",
+  name: "Equation",
+  label: "Debuff l\xEAn ng\u01B0\u1EDDi ch\u01A1i \xB7 0\u20133 t\u1EA7ng",
+  condition: "Hunter of the Sunless Tide \u0111\xE1nh tr\xFAng ng\u01B0\u1EDDi gi\u1EEF Focus.",
+  effect: "M\u1ED7i t\u1EA7ng gi\u1EA3m 10% Defense, 7% outgoing damage v\xE0 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o; 18 gi\xE2y, t\u1ED1i \u0111a 3 t\u1EA7ng. Phase 3: qu\xE1 t\u1EA3i 3 t\u1EA7ng t\u1EA1o +1 Migration, t\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i chu k\u1EF3 Equation 18 gi\xE2y.",
+  values: ["18 gi\xE2y", "T\u1ED1i \u0111a 3 t\u1EA7ng", "-10% Defense / t\u1EA7ng", "-7% s\xE1t th\u01B0\u01A1ng g\xE2y ra / t\u1EA7ng", "-5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o / t\u1EA7ng"],
+  source: "editor-designed-v10.2"
+};
+var EXTINCTION_SKILL = {
+  ...thaluneth_v10_balance_default.additionalSkill,
+  damageFormat: "fixed",
+  focusBehavior: "ignored"
+};
+var THALUNETH_V10_MIGRATION_RULES = thaluneth_v10_balance_default.mechanics.migration;
+var THALUNETH_V10_EXTINCTION_RULES = thaluneth_v10_balance_default.mechanics.extinction;
+var { threshold, exponent } = thaluneth_encounter_default.design.bossShield;
+var shieldThreshold = threshold.toLocaleString("vi-VN");
+var shieldExponent = exponent.toLocaleString("vi-VN");
+var bossShield = {
+  id: "v10-boss-shield",
+  monsterId: "boss",
+  name: "Boss Shield",
+  label: "Ng\u01B0\u1EE1ng h\u1EA5p th\u1EE5 s\xE1t th\u01B0\u01A1ng",
+  condition: `\xC1p d\u1EE5ng khi m\u1ED9t \u0111\xF2n v\u01B0\u1EE3t ${shieldThreshold} s\xE1t th\u01B0\u01A1ng.`,
+  effect: `Ng\u01B0\u1EE1ng ${shieldThreshold}, h\u1EC7 s\u1ED1 l\u0169y th\u1EEBa ${shieldExponent}.`,
+  values: [`Ng\u01B0\u1EE1ng: ${shieldThreshold}`, `H\u1EC7 s\u1ED1 l\u0169y th\u1EEBa: ${shieldExponent}`],
+  source: "aqwvnc-spec"
+};
+function inspectionForThalunethV10(phase) {
+  const activeSkills = thaluneth_encounter_default.inspection.activeSkills.filter((skill) => THALUNETH_V10_ALLOWED[phase].some((id) => id === skill.id)).map((skill) => rebalanceThalunethSkill(normalizeThalunethSkill(skill), phase));
+  activeSkills.push({ ...evolutionSkill, phase: thaluneth_v10_balance_default.phaseNames[phase] });
+  if (phase === 2) activeSkills.push(EXTINCTION_SKILL);
+  const passiveSkills = thaluneth_encounter_default.inspection.passiveSkills.filter((passive) => passive.id !== "wrath" || phase === 2).map(rebalanceThalunethPassive);
+  return {
+    ...thaluneth_encounter_default.inspection,
+    activeSkills: [...activeSkills, ...choirCombatSkills],
+    passiveSkills: [bossShield, EQUATION_PASSIVE, ...passiveSkills, ...choirPassives]
+  };
+}
+
+// src/lib/thaluneth-display.ts
+var GREAT_SWORD_LABEL = "Greatsword of Aegir Nameless Hunter";
+function replaceAcquisitionCaption(text2) {
+  if (!/the peace before\s*\(\s*misc drop\s*\)/i.test(text2)) return text2;
+  if (!/weekly\s+quest|deep\s+insignia/i.test(text2)) return text2;
+  return GREAT_SWORD_LABEL;
+}
+function normalizeUnknown(value) {
+  if (typeof value === "string") return replaceAcquisitionCaption(value);
+  if (Array.isArray(value)) {
+    let changed = false;
+    const result = value.map((part) => {
+      const next = normalizeUnknown(part);
+      if (next !== part) changed = true;
+      return next;
+    });
+    return changed ? result : value;
+  }
+  if (value !== null && typeof value === "object") {
+    const current = value;
+    let changed = false;
+    const patch = {};
+    for (const [key2, entry] of Object.entries(current)) {
+      const next = normalizeUnknown(entry);
+      if (next !== entry) {
+        patch[key2] = next;
+        changed = true;
+      }
+    }
+    return changed ? { ...current, ...patch } : value;
+  }
+  return value;
+}
+function normalizeThalunethDisplay(value, slug) {
+  if (slug !== "ultra-thaluneth") return value;
+  return normalizeUnknown(value);
+}
+
 // src/features/ultra/BossTactics.tsx
 import {
   AlertTriangle as AlertTriangle2,
   Heart as Heart2,
-  Crosshair as Crosshair7,
+  Crosshair as Crosshair6,
   Shield as Shield6,
   Clock as Clock4,
   MapPin as MapPin2
@@ -79800,12 +82575,12 @@ function readStoredValue(key2, fallback, validate) {
 }
 
 // src/features/Interactions.tsx
-import { Fragment as Fragment3, jsx as jsx14, jsxs as jsxs13 } from "react/jsx-runtime";
+import { Fragment as Fragment4, jsx as jsx13, jsxs as jsxs12 } from "react/jsx-runtime";
 function CopyCommand({ command }) {
   const [message, setMessage] = useState10("");
-  return /* @__PURE__ */ jsxs13("div", { className: "command", children: [
-    /* @__PURE__ */ jsx14("code", { children: command }),
-    /* @__PURE__ */ jsxs13(
+  return /* @__PURE__ */ jsxs12("div", { className: "command", children: [
+    /* @__PURE__ */ jsx13("code", { children: command }),
+    /* @__PURE__ */ jsxs12(
       "button",
       {
         onClick: async () => {
@@ -79819,33 +82594,33 @@ function CopyCommand({ command }) {
           }
         },
         children: [
-          message === "\u0110\xE3 sao ch\xE9p" ? /* @__PURE__ */ jsx14(Check, { size: 18 }) : /* @__PURE__ */ jsx14(Copy, { size: 18 }),
+          message === "\u0110\xE3 sao ch\xE9p" ? /* @__PURE__ */ jsx13(Check, { size: 18 }) : /* @__PURE__ */ jsx13(Copy, { size: 18 }),
           " ",
           "Sao ch\xE9p"
         ]
       }
     ),
-    /* @__PURE__ */ jsx14("span", { className: "copy-status", role: "status", children: message })
+    /* @__PURE__ */ jsx13("span", { className: "copy-status", role: "status", children: message })
   ] });
 }
 
 // src/features/RichContent.tsx
-import { Fragment as Fragment4, jsx as jsx15, jsxs as jsxs14 } from "react/jsx-runtime";
+import { Fragment as Fragment5, jsx as jsx14, jsxs as jsxs13 } from "react/jsx-runtime";
 function Runs({ runs }) {
-  return /* @__PURE__ */ jsx15(Fragment4, { children: runs.map((run, i) => {
-    let text = /* @__PURE__ */ jsx15(Fragment4, { children: run.text });
-    if (run.bold) text = /* @__PURE__ */ jsx15("strong", { children: text });
-    if (run.italic) text = /* @__PURE__ */ jsx15("em", { children: text });
-    if (run.sup) text = /* @__PURE__ */ jsx15("sup", { children: text });
-    return run.href && !/^https?:/.test(run.href) ? /* @__PURE__ */ jsx15(
+  return /* @__PURE__ */ jsx14(Fragment5, { children: runs.map((run, i) => {
+    let text2 = /* @__PURE__ */ jsx14(Fragment5, { children: run.text });
+    if (run.bold) text2 = /* @__PURE__ */ jsx14("strong", { children: text2 });
+    if (run.italic) text2 = /* @__PURE__ */ jsx14("em", { children: text2 });
+    if (run.sup) text2 = /* @__PURE__ */ jsx14("sup", { children: text2 });
+    return run.href && !/^https?:/.test(run.href) ? /* @__PURE__ */ jsx14(
       "a",
       {
         href: run.href,
         .../^https?:/.test(run.href) ? { target: "_blank", rel: "noreferrer" } : {},
-        children: text
+        children: text2
       },
       i
-    ) : /* @__PURE__ */ jsx15("span", { children: text }, i);
+    ) : /* @__PURE__ */ jsx14("span", { children: text2 }, i);
   }) });
 }
 var knownCommands = /* @__PURE__ */ new Set([
@@ -79873,12 +82648,12 @@ function RichContent({
       groups[groups.length - 1].push(block);
     }
     if (groups.length > 1)
-      return /* @__PURE__ */ jsx15("div", { className: "guide-subtopics", children: groups.map((group, index) => /* @__PURE__ */ jsx15(
+      return /* @__PURE__ */ jsx14("div", { className: "guide-subtopics", children: groups.map((group, index) => /* @__PURE__ */ jsx14(
         "section",
         {
           className: "guide-subtopic",
           "aria-label": `Chi ti\u1EBFt ${index + 1}`,
-          children: /* @__PURE__ */ jsx15(RichContent, { blocks: group, grouped: true, parentId })
+          children: /* @__PURE__ */ jsx14(RichContent, { blocks: group, grouped: true, parentId })
         },
         group[0].id
       )) });
@@ -79888,7 +82663,7 @@ function RichContent({
     const block = blocks[i];
     if (block.type === "table") {
       rendered.push(
-        /* @__PURE__ */ jsx15(
+        /* @__PURE__ */ jsx14(
           "div",
           {
             id: block.id,
@@ -79896,9 +82671,9 @@ function RichContent({
             role: "region",
             "aria-label": "B\u1EA3ng h\u01B0\u1EDBng d\u1EABn",
             tabIndex: 0,
-            children: /* @__PURE__ */ jsxs14("table", { children: [
-              /* @__PURE__ */ jsx15("caption", { className: "sr-only", children: "B\u1EA3ng d\u1EEF li\u1EC7u trong h\u01B0\u1EDBng d\u1EABn" }),
-              /* @__PURE__ */ jsx15("tbody", { children: block.rows.map((row, ri) => /* @__PURE__ */ jsx15("tr", { children: row.cells.map((cell, ci) => /* @__PURE__ */ jsx15("td", { colSpan: cell.colSpan, rowSpan: cell.rowSpan, children: /* @__PURE__ */ jsx15(RichContent, { blocks: cell.blocks, depth: depth + 1 }) }, ci)) }, ri)) })
+            children: /* @__PURE__ */ jsxs13("table", { children: [
+              /* @__PURE__ */ jsx14("caption", { className: "sr-only", children: "B\u1EA3ng d\u1EEF li\u1EC7u trong h\u01B0\u1EDBng d\u1EABn" }),
+              /* @__PURE__ */ jsx14("tbody", { children: block.rows.map((row, ri) => /* @__PURE__ */ jsx14("tr", { children: row.cells.map((cell, ci) => /* @__PURE__ */ jsx14("td", { colSpan: cell.colSpan, rowSpan: cell.rowSpan, children: /* @__PURE__ */ jsx14(RichContent, { blocks: cell.blocks, depth: depth + 1 }) }, ci)) }, ri)) })
             ] })
           },
           block.id
@@ -79915,14 +82690,14 @@ function RichContent({
         i++;
       }
       rendered.push(
-        /* @__PURE__ */ jsx15("ul", { className: "source-list", children: items.map((item) => /* @__PURE__ */ jsx15(
+        /* @__PURE__ */ jsx14("ul", { className: "source-list", children: items.map((item) => /* @__PURE__ */ jsx14(
           "li",
           {
             id: item.id,
             style: {
               marginInlineStart: Math.min(item.listDepth || 0, 4) * 16
             },
-            children: /* @__PURE__ */ jsx15(Runs, { runs: item.runs })
+            children: /* @__PURE__ */ jsx14(Runs, { runs: item.runs })
           },
           item.id
         )) }, block.id)
@@ -79933,25 +82708,25 @@ function RichContent({
     if (block.type === "heading") {
       const Heading = plain.length > 140 ? "p" : "h3";
       rendered.push(
-        /* @__PURE__ */ jsx15(Heading, { id: block.id, children: /* @__PURE__ */ jsx15(Runs, { runs: block.runs }) }, block.id)
+        /* @__PURE__ */ jsx14(Heading, { id: block.id, children: /* @__PURE__ */ jsx14(Runs, { runs: block.runs }) }, block.id)
       );
     } else {
       rendered.push(
-        /* @__PURE__ */ jsx15("p", { id: block.id, children: /* @__PURE__ */ jsx15(Runs, { runs: block.runs }) }, block.id)
+        /* @__PURE__ */ jsx14("p", { id: block.id, children: /* @__PURE__ */ jsx14(Runs, { runs: block.runs }) }, block.id)
       );
       const command = knownCommands.has(plain) ? plain : plain.split(/\s+/)[0];
       if (depth === 0 && knownCommands.has(command))
         rendered.push(
-          /* @__PURE__ */ jsx15(CopyCommand, { command }, block.id + "-copy")
+          /* @__PURE__ */ jsx14(CopyCommand, { command }, block.id + "-copy")
         );
     }
   }
-  return /* @__PURE__ */ jsx15("div", { className: "rich-content", children: rendered });
+  return /* @__PURE__ */ jsx14("div", { className: "rich-content", children: rendered });
 }
 
 // src/features/ultra/TacticalBoard.tsx
 import { useState as useState15 } from "react";
-import { Info, Crosshair as Crosshair5, MapPin } from "lucide-react";
+import { Info, Crosshair as Crosshair4, MapPin } from "lucide-react";
 
 // src/content/ultra/darkon-phases.json
 var darkon_phases_default = {
@@ -81715,9 +84490,9 @@ var darkon_phases_default = {
 
 // src/lib/boss-phases.ts
 var phaseSystemFor = (slug) => slug === darkon_phases_default.bossId ? darkon_phases_default : null;
-function encounterForPhase(encounter, phase, attacks) {
+function encounterForPhase(encounter, phase, attacks2) {
   const activeSkills = phase.activeSkillIds.map((id) => {
-    const a = attacks.find((a2) => a2.id === id);
+    const a = attacks2.find((a2) => a2.id === id);
     const e = a.phaseEffects.find((e2) => e2.phaseId === phase.id);
     return {
       id: a.id,
@@ -81739,76 +84514,72 @@ function encounterForPhase(encounter, phase, attacks) {
 }
 
 // src/features/ultra/PhaseTransitionIndicator.tsx
-import { Clock3, HeartPulse as HeartPulse2, ChevronRight } from "lucide-react";
-import { Fragment as Fragment5, jsx as jsx16, jsxs as jsxs15 } from "react/jsx-runtime";
+import { Clock3, HeartPulse, ChevronRight } from "lucide-react";
+import { Fragment as Fragment6, jsx as jsx15, jsxs as jsxs14 } from "react/jsx-runtime";
 var indicators = {
   overture: { from: 100, to: 70, next: "Recitative" },
   recitative: { from: 70, to: 20, next: "Aria" }
 };
+function PhaseHp({ hp, marker, label, rush = false }) {
+  return /* @__PURE__ */ jsxs14("div", { className: rush ? "darkon-hp darkon-hp-rush" : "darkon-hp", children: [
+    /* @__PURE__ */ jsx15("strong", { children: label }),
+    /* @__PURE__ */ jsxs14("div", { className: "darkon-hp-track", role: "meter", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": hp, "aria-valuetext": marker === void 0 ? `${hp}% HP` : `${hp}% HP, m\u1ED1c ${marker}%`, children: [
+      /* @__PURE__ */ jsx15("span", { style: { width: `${hp}%` } }),
+      marker !== void 0 && /* @__PURE__ */ jsx15("i", { style: { left: `${marker}%` }, "data-hp-marker": marker })
+    ] }),
+    /* @__PURE__ */ jsxs14("div", { className: "darkon-hp-scale", children: [
+      /* @__PURE__ */ jsx15("span", { children: "0% HP" }),
+      /* @__PURE__ */ jsx15("span", { children: "100% HP" })
+    ] })
+  ] });
+}
 function PhaseTransitionIndicator({
   phase,
   id
 }) {
   const hp = indicators[phase.id];
-  return /* @__PURE__ */ jsxs15(
+  return /* @__PURE__ */ jsxs14(
     "div",
     {
       className: "boss-phase-transition phase-transition-status",
       id,
       "data-phase-indicator": phase.id,
       children: [
-        /* @__PURE__ */ jsxs15("div", { className: "phase-status-heading", children: [
-          /* @__PURE__ */ jsx16("strong", { children: phase.name }),
-          /* @__PURE__ */ jsx16("small", { children: "Minh h\u1ECDa \xB7 ch\u1ECDn phase th\u1EE7 c\xF4ng" })
+        /* @__PURE__ */ jsxs14("div", { className: "phase-status-heading", children: [
+          /* @__PURE__ */ jsx15("strong", { children: phase.name }),
+          /* @__PURE__ */ jsx15("small", { children: "Minh h\u1ECDa \xB7 ch\u1ECDn phase th\u1EE7 c\xF4ng" })
         ] }),
-        hp ? /* @__PURE__ */ jsxs15(Fragment5, { children: [
-          /* @__PURE__ */ jsxs15(
-            "div",
-            {
-              className: "phase-hp-track",
-              "aria-label": `${hp.from}% \u0111\u1EBFn ${hp.to}% HP`,
-              children: [
-                /* @__PURE__ */ jsxs15("span", { children: [
-                  hp.from,
-                  "%"
-                ] }),
-                /* @__PURE__ */ jsx16("div", { children: /* @__PURE__ */ jsx16("i", { style: { width: hp.to + "%" }, "data-hp-marker": hp.to }) }),
-                /* @__PURE__ */ jsxs15("b", { children: [
-                  hp.to,
-                  "%"
-                ] })
-              ]
-            }
-          ),
-          /* @__PURE__ */ jsxs15("p", { children: [
+        hp ? /* @__PURE__ */ jsxs14(Fragment6, { children: [
+          /* @__PURE__ */ jsx15(PhaseHp, { hp: hp.from, marker: hp.to, label: `${hp.from}% HP \xB7 m\u1ED1c ${hp.to}%` }),
+          /* @__PURE__ */ jsxs14("p", { children: [
             hp.to,
             "% HP ",
-            /* @__PURE__ */ jsx16(ChevronRight, { size: 14 }),
+            /* @__PURE__ */ jsx15(ChevronRight, { size: 14 }),
             hp.next
           ] })
-        ] }) : phase.id === "madness" ? /* @__PURE__ */ jsxs15(Fragment5, { children: [
-          /* @__PURE__ */ jsxs15("div", { className: "phase-aria-event", children: [
-            /* @__PURE__ */ jsx16("span", { children: "20% HP" }),
-            /* @__PURE__ */ jsx16(ChevronRight, { size: 16 }),
-            /* @__PURE__ */ jsx16(HeartPulse2, { size: 22 }),
-            /* @__PURE__ */ jsx16("strong", { children: "ARIA" }),
-            /* @__PURE__ */ jsx16(ChevronRight, { size: 16 }),
-            /* @__PURE__ */ jsx16("b", { children: "90% HP" })
+        ] }) : phase.id === "madness" ? /* @__PURE__ */ jsxs14(Fragment6, { children: [
+          /* @__PURE__ */ jsx15(PhaseHp, { hp: 20, marker: 20, label: "Tr\u01B0\u1EDBc Aria \xB7 20% HP" }),
+          /* @__PURE__ */ jsxs14("div", { className: "phase-aria-event", children: [
+            /* @__PURE__ */ jsx15(HeartPulse, { size: 22 }),
+            /* @__PURE__ */ jsx15("strong", { children: "Aria h\u1ED3i m\xE1u" }),
+            /* @__PURE__ */ jsx15(ChevronRight, { size: 16 })
           ] }),
-          /* @__PURE__ */ jsx16("p", { children: "S\u1ED1ng s\xF3t trong Aria \u2192 c\xE1c buff ch\u1EE7 ch\u1ED1t h\u1EBFt h\u1EA1n \u2192 Rush" })
-        ] }) : /* @__PURE__ */ jsxs15(Fragment5, { children: [
-          /* @__PURE__ */ jsxs15("div", { className: "phase-aria-event", children: [
-            /* @__PURE__ */ jsx16(Clock3, { size: 22 }),
-            /* @__PURE__ */ jsx16("span", { children: "Aria Buffs Expire" }),
-            /* @__PURE__ */ jsx16(ChevronRight, { size: 16 }),
-            /* @__PURE__ */ jsx16("strong", { children: "RUSH" })
+          /* @__PURE__ */ jsx15(PhaseHp, { hp: 90, marker: 90, label: "Sau Aria \xB7 90% HP" }),
+          /* @__PURE__ */ jsx15("p", { children: "S\u1ED1ng s\xF3t trong Aria \u2192 c\xE1c buff ch\u1EE7 ch\u1ED1t h\u1EBFt h\u1EA1n \u2192 Rush" })
+        ] }) : /* @__PURE__ */ jsxs14(Fragment6, { children: [
+          /* @__PURE__ */ jsxs14("div", { className: "phase-aria-event", children: [
+            /* @__PURE__ */ jsx15(Clock3, { size: 22 }),
+            /* @__PURE__ */ jsx15("span", { children: "50 gi\xE2y t\u1EEB Aria" }),
+            /* @__PURE__ */ jsx15(ChevronRight, { size: 16 }),
+            /* @__PURE__ */ jsx15("strong", { children: "RUSH" })
           ] }),
-          /* @__PURE__ */ jsx16("p", { children: "K\u1EBFt th\xFAc tr\u1EADn tr\u01B0\u1EDBc Curtain Call \xB7 kh\xF4ng c\xF3 ng\u01B0\u1EE1ng HP ri\xEAng" })
+          /* @__PURE__ */ jsx15(PhaseHp, { hp: 90, rush: true, label: "HP minh h\u1ECDa theo m\u1EE9c h\u1ED3i c\u1EE7a Aria" }),
+          /* @__PURE__ */ jsx15("p", { children: "K\u1EBFt th\xFAc tr\u1EADn tr\u01B0\u1EDBc Curtain Call \xB7 kh\xF4ng c\xF3 ng\u01B0\u1EE1ng HP ri\xEAng" })
         ] }),
-        /* @__PURE__ */ jsxs15("details", { children: [
-          /* @__PURE__ */ jsx16("summary", { children: "\u0110i\u1EC1u ki\u1EC7n chuy\u1EC3n phase" }),
-          /* @__PURE__ */ jsx16("p", { children: phase.trigger }),
-          /* @__PURE__ */ jsx16("p", { children: phase.exitCondition })
+        /* @__PURE__ */ jsxs14("details", { children: [
+          /* @__PURE__ */ jsx15("summary", { children: "\u0110i\u1EC1u ki\u1EC7n chuy\u1EC3n phase" }),
+          /* @__PURE__ */ jsx15("p", { children: phase.trigger }),
+          /* @__PURE__ */ jsx15("p", { children: phase.exitCondition })
         ] })
       ]
     }
@@ -81818,12 +84589,12 @@ function PhaseTransitionIndicator({
 // src/features/ultra/DarkonTacticalInspection.tsx
 import { useState as useState12 } from "react";
 import {
-  Compass as Compass2,
-  Crosshair as Crosshair3,
+  Compass,
+  Crosshair as Crosshair2,
   Shield as Shield3,
   AlertTriangle,
   Repeat2 as Repeat22,
-  Swords as Swords3,
+  Swords as Swords2,
   ChevronRight as ChevronRight2,
   ArrowUpRight
 } from "lucide-react";
@@ -83910,7 +86681,7 @@ var bosses_default = [
     location: "ultradage",
     joinCommand: "/join ultradage",
     accessRequirements: [
-      "Level 80 tr\u1EDF l\xEAn; ho\xE0n th\xE0nh 'Fail to the King' \u0111\u1EC3 v\xE0o map."
+      "Ho\xE0n th\xE0nh 'Fail to the King'. Level 80 tr\u1EDF l\xEAn."
     ],
     questRequirements: [
       "Quest tu\u1EA7n v\xE0 m\u1ED9t s\u1ED1 quest empower y\xEAu c\u1EA7u ho\xE0n th\xE0nh 'Power of the Undead Legion'."
@@ -84670,7 +87441,7 @@ var bosses_default = [
     location: "ultradrago",
     joinCommand: "/join ultradrago",
     accessRequirements: [
-      "Level 80 tr\u1EDF l\xEAn; ho\xE0n th\xE0nh Mahapadma."
+      "Ho\xE0n th\xE0nh Mahapadma. Level 80 tr\u1EDF l\xEAn."
     ],
     images: {
       portrait: "ultra-drago-portrait"
@@ -84989,7 +87760,7 @@ var bosses_default = [
     location: "ultraspeaker",
     joinCommand: "/join ultraspeaker",
     accessRequirements: [
-      "Level 90 tr\u1EDF l\xEAn; ho\xE0n th\xE0nh Your Hero."
+      "Ho\xE0n th\xE0nh Your Hero. Level 90 tr\u1EDF l\xEAn."
     ],
     images: {
       portrait: "ultra-speaker-portrait"
@@ -85384,10 +88155,30 @@ var bosses_default = [
   }
 ];
 
+// src/content/ultra/thaluneth-boss.ts
+function literal(value, allowed) {
+  const result = allowed.find((candidate) => candidate === value);
+  if (result === void 0) throw new Error(`Invalid Thalu\u2019neth overlay value: ${value}`);
+  return result;
+}
+var boss = thaluneth_encounter_default.boss;
+var thalunethBoss = {
+  ...boss,
+  status: literal(boss.status, ["\u0110\xE3 bi\xEAn so\u1EA1n", "\u0110ang c\u1EADp nh\u1EADt", "H\u01B0\u1EDBng d\u1EABn c\u1ED9ng \u0111\u1ED3ng"]),
+  challengeCategory: literal(boss.challengeCategory, ["daily", "weekly", "seasonal", "other"]),
+  mechanics: boss.mechanics.map((m) => ({ ...m, severity: literal(m.severity, ["normal", "danger"]) })),
+  sources: boss.sources.map((s) => ({ ...s, kind: literal(s.kind, ["community", "official"]) })),
+  equipmentRoutes: boss.equipmentRoutes.map((r) => ({ ...r, quests: r.quests.map((q) => ({
+    ...q,
+    repeatability: literal(q.repeatability, ["once", "daily", "weekly", "repeatable"])
+  })) }))
+};
+
 // src/content/ultra/index.ts
 var overrides = recovery_default.routeOverrides;
-var ultraBosses = [...bosses_default, ...recovery_default.bosses].map((b) => ({ ...b, ...b.slug === "ultra-drago" ? { name: bossNameMappings["ultra-drago"].displayName, subtitle: bossNameMappings["ultra-drago"].displayName, nameMapping: bossNameMappings["ultra-drago"] } : {}, equipmentRoutes: [...overrides[b.slug] || [], ...b.equipmentRoutes.filter((r) => !(overrides[b.slug] || []).some((x) => x.itemName === r.itemName))] }));
-var findBoss = (slug) => ultraBosses.find((boss) => boss.slug === slug);
+var importedUltraBosses = [...bosses_default, ...recovery_default.bosses].map((b) => ({ ...b, ...b.slug === "ultra-drago" ? { name: bossNameMappings["ultra-drago"].displayName, subtitle: bossNameMappings["ultra-drago"].displayName, nameMapping: bossNameMappings["ultra-drago"] } : {}, equipmentRoutes: [...overrides[b.slug] || [], ...b.equipmentRoutes.filter((r) => !(overrides[b.slug] || []).some((x) => x.itemName === r.itemName))] }));
+var ultraBosses = [...importedUltraBosses.filter((b) => b.slug !== thalunethBoss.slug), thalunethBoss];
+var findBoss = (slug) => ultraBosses.find((boss2) => boss2.slug === slug);
 
 // src/features/classes/useClassBody.ts
 import { useEffect as useEffect5, useState as useState11 } from "react";
@@ -85432,7 +88223,7 @@ function useClassBody(profile) {
 }
 
 // src/features/ultra/DarkonTacticalInspection.tsx
-import { Fragment as Fragment6, jsx as jsx17, jsxs as jsxs16 } from "react/jsx-runtime";
+import { Fragment as Fragment7, jsx as jsx16, jsxs as jsxs15 } from "react/jsx-runtime";
 var normalized = (s) => s.toLowerCase().replace(/\([^)]*\)/g, "").replace(/[^a-z0-9]/g, "");
 function profileForTacticalClass(name) {
   return classProfiles.find(
@@ -85447,8 +88238,8 @@ function ResolvedRotation({
 }) {
   const { body } = useClassBody(profile);
   const [selected, setSelected] = useState12();
-  return /* @__PURE__ */ jsxs16(Fragment6, { children: [
-    /* @__PURE__ */ jsx17(
+  return /* @__PURE__ */ jsxs15(Fragment7, { children: [
+    /* @__PURE__ */ jsx16(
       "ol",
       {
         className: "tactical-rotation-sequence",
@@ -85458,9 +88249,9 @@ function ResolvedRotation({
             (s) => !s.passive && !s.quarantined && s.skillNumber === Number(n)
           ) || [];
           const skill = matches.length === 1 ? matches[0] : null;
-          return /* @__PURE__ */ jsxs16("li", { children: [
-            i > 0 && /* @__PURE__ */ jsx17(ChevronRight2, { size: 14, "aria-hidden": "true" }),
-            /* @__PURE__ */ jsxs16(
+          return /* @__PURE__ */ jsxs15("li", { children: [
+            i > 0 && /* @__PURE__ */ jsx16(ChevronRight2, { size: 14, "aria-hidden": "true" }),
+            /* @__PURE__ */ jsxs15(
               "button",
               {
                 type: "button",
@@ -85468,8 +88259,8 @@ function ResolvedRotation({
                 "aria-label": skill ? `Xem ${skill.name}` : `Slot ${n}: ch\u01B0a \u0111\u1ED1i chi\u1EBFu icon`,
                 onClick: () => skill && setSelected(skill),
                 children: [
-                  skill ? /* @__PURE__ */ jsx17(SkillIcon, { skill }, skill.id) : /* @__PURE__ */ jsx17("span", { className: "tactical-slot-pending", children: n }),
-                  /* @__PURE__ */ jsx17("span", { children: n })
+                  skill ? /* @__PURE__ */ jsx16(SkillIcon, { skill }, skill.id) : /* @__PURE__ */ jsx16("span", { className: "tactical-slot-pending", children: n }),
+                  /* @__PURE__ */ jsx16("span", { children: n })
                 ]
               }
             )
@@ -85477,13 +88268,13 @@ function ResolvedRotation({
         })
       }
     ),
-    selected && /* @__PURE__ */ jsxs16("div", { className: "tactical-skill-preview", children: [
-      /* @__PURE__ */ jsx17("strong", { children: selected.name }),
-      /* @__PURE__ */ jsx17("p", { children: selected.description })
+    selected && /* @__PURE__ */ jsxs15("div", { className: "tactical-skill-preview", children: [
+      /* @__PURE__ */ jsx16("strong", { children: selected.name }),
+      /* @__PURE__ */ jsx16("p", { children: selected.description })
     ] }),
-    /* @__PURE__ */ jsxs16("a", { href: "/class/" + profile.slug, className: "tactical-source", children: [
+    /* @__PURE__ */ jsxs15("a", { href: "/class/" + profile.slug, className: "tactical-source", children: [
       "M\u1EDF Class Codex ",
-      /* @__PURE__ */ jsx17(ArrowUpRight, { size: 13 })
+      /* @__PURE__ */ jsx16(ArrowUpRight, { size: 13 })
     ] })
   ] });
 }
@@ -85496,52 +88287,52 @@ function Rotation({
     (r) => r.teamIds.includes(teamId) && r.className.split(" / ").some((n) => normalized(n) === normalized(choice.name))
   );
   const profile = profileForTacticalClass(choice.name);
-  return /* @__PURE__ */ jsxs16(
+  return /* @__PURE__ */ jsxs15(
     "section",
     {
       className: "tactical-class-inspection",
       "aria-label": "Class Rotation theo phase",
       children: [
-        /* @__PURE__ */ jsxs16("header", { children: [
-          /* @__PURE__ */ jsxs16("div", { children: [
-            /* @__PURE__ */ jsxs16("span", { children: [
+        /* @__PURE__ */ jsxs15("header", { children: [
+          /* @__PURE__ */ jsxs15("div", { children: [
+            /* @__PURE__ */ jsxs15("span", { children: [
               "Nhi\u1EC7m v\u1EE5 \xB7 ",
               phase.name
             ] }),
-            /* @__PURE__ */ jsx17("h4", { children: choice.name })
+            /* @__PURE__ */ jsx16("h4", { children: choice.name })
           ] }),
-          /* @__PURE__ */ jsx17(Swords3, { size: 20 })
+          /* @__PURE__ */ jsx16(Swords2, { size: 20 })
         ] }),
-        rotation ? /* @__PURE__ */ jsxs16(Fragment6, { children: [
-          /* @__PURE__ */ jsx17("p", { className: "tactical-assignment", children: rotation.notes }),
-          rotation.sequence.length ? profile ? /* @__PURE__ */ jsx17(
+        rotation ? /* @__PURE__ */ jsxs15(Fragment7, { children: [
+          /* @__PURE__ */ jsx16("p", { className: "tactical-assignment", children: rotation.notes }),
+          rotation.sequence.length ? profile ? /* @__PURE__ */ jsx16(
             ResolvedRotation,
             {
               profile,
               sequence: rotation.sequence
             },
             choice.classId + phase.id
-          ) : /* @__PURE__ */ jsxs16(Fragment6, { children: [
-            /* @__PURE__ */ jsx17("div", { className: "tactical-rotation-fallback", children: rotation.sequence.join(" \u2192 ") }),
-            /* @__PURE__ */ jsx17("p", { className: "tactical-muted", children: "Ch\u01B0a c\xF3 h\u1ED3 s\u01A1 Class t\u01B0\u01A1ng \u1EE9ng \u0111\u1EC3 l\u1EA5y icon; gi\u1EEF slot theo h\u01B0\u1EDBng d\u1EABn." })
-          ] }) : /* @__PURE__ */ jsx17("p", { className: "tactical-muted", children: "Canh th\u1EDDi \u0111i\u1EC3m theo nhi\u1EC7m v\u1EE5; ch\u01B0a c\xF3 chu\u1ED7i ph\xEDm ri\xEAng cho phase n\xE0y." })
-        ] }) : /* @__PURE__ */ jsx17("p", { children: "Ch\u01B0a c\xF3 rotation ri\xEAng cho l\u1EF1a ch\u1ECDn n\xE0y trong phase hi\u1EC7n t\u1EA1i." }),
-        choice.enhancement.length > 0 && /* @__PURE__ */ jsxs16("div", { className: "tactical-enhancement", children: [
-          /* @__PURE__ */ jsx17("strong", { children: "Enhancement" }),
-          choice.enhancement.map((e) => /* @__PURE__ */ jsx17("p", { children: e }, e))
+          ) : /* @__PURE__ */ jsxs15(Fragment7, { children: [
+            /* @__PURE__ */ jsx16("div", { className: "tactical-rotation-fallback", children: rotation.sequence.join(" \u2192 ") }),
+            /* @__PURE__ */ jsx16("p", { className: "tactical-muted", children: "Ch\u01B0a c\xF3 h\u1ED3 s\u01A1 Class t\u01B0\u01A1ng \u1EE9ng \u0111\u1EC3 l\u1EA5y icon; gi\u1EEF slot theo h\u01B0\u1EDBng d\u1EABn." })
+          ] }) : /* @__PURE__ */ jsx16("p", { className: "tactical-muted", children: "Canh th\u1EDDi \u0111i\u1EC3m theo nhi\u1EC7m v\u1EE5; ch\u01B0a c\xF3 chu\u1ED7i ph\xEDm ri\xEAng cho phase n\xE0y." })
+        ] }) : /* @__PURE__ */ jsx16("p", { children: "Ch\u01B0a c\xF3 rotation ri\xEAng cho l\u1EF1a ch\u1ECDn n\xE0y trong phase hi\u1EC7n t\u1EA1i." }),
+        choice.enhancement.length > 0 && /* @__PURE__ */ jsxs15("div", { className: "tactical-enhancement", children: [
+          /* @__PURE__ */ jsx16("strong", { children: "Enhancement" }),
+          choice.enhancement.map((e) => /* @__PURE__ */ jsx16("p", { children: e }, e))
         ] })
       ]
     }
   );
 }
 function DarkonTacticalInspection({ phase }) {
-  const boss = findBoss("darkon-the-conductor");
-  const [teamId, setTeamId] = useState12(boss.recommendedTeams[0].id);
+  const boss2 = findBoss("darkon-the-conductor");
+  const [teamId, setTeamId] = useState12(boss2.recommendedTeams[0].id);
   const [slot, setSlot] = useState12(0);
   const [alternatives, setAlternatives] = useState12({});
   const [tauntMethod, setTauntMethod] = useState12("docs");
-  const team = boss.recommendedTeams.find((t) => t.id === teamId) || boss.recommendedTeams[0];
-  const assignments = assignmentsFor(boss.slug, team.id);
+  const team = boss2.recommendedTeams.find((t) => t.id === teamId) || boss2.recommendedTeams[0];
+  const assignments = assignmentsFor(boss2.slug, team.id);
   const activeSlot = assignments[Math.min(slot, assignments.length - 1)];
   const selected = (assignment) => [assignment.primaryClass, ...assignment.alternativeClasses].find(
     (c) => c.classId === alternatives[assignment.id]
@@ -85549,32 +88340,32 @@ function DarkonTacticalInspection({ phase }) {
   const active = activeSlot && selected(activeSlot);
   const tauntNames = team.id.endsWith("-4") ? [assignments[2], assignments[3]].map((a) => selected(a).name) : [assignments[1], assignments[2]].map((a) => selected(a).name);
   const risk = phase.id === "overture" ? "Stun l\u1EB7p v\xE0 Do Dusk" : phase.id === "recitative" ? "Grown \u2192 Harvested" : phase.id === "madness" ? "Heal In \u221280% v\xE0 ng\u01B0\u1EDDi Taunt t\u1EED vong" : "The Last Symphony v\xE0 Mana Cost t\xEDch l\u0169y";
-  return /* @__PURE__ */ jsxs16(
+  return /* @__PURE__ */ jsxs15(
     "section",
     {
       className: "darkon-tactical-inspection",
       "aria-labelledby": "darkon-tactical-title",
       "data-ui": "darkon-tactical",
       children: [
-        /* @__PURE__ */ jsxs16("header", { className: "tactical-heading", children: [
-          /* @__PURE__ */ jsx17("h3", { id: "darkon-tactical-title", children: "Tactical Inspection" }),
-          /* @__PURE__ */ jsx17("span", { children: phase.name === phase.officialState ? phase.name : `${phase.name} \xB7 ${phase.officialState}` })
+        /* @__PURE__ */ jsxs15("header", { className: "tactical-heading", children: [
+          /* @__PURE__ */ jsx16("h3", { id: "darkon-tactical-title", children: "Tactical Inspection" }),
+          /* @__PURE__ */ jsx16("span", { children: phase.name === phase.officialState ? phase.name : `${phase.name} \xB7 ${phase.officialState}` })
         ] }),
-        /* @__PURE__ */ jsxs16("div", { className: "tactical-layout", children: [
-          /* @__PURE__ */ jsxs16("div", { className: "tactical-overview", children: [
-            /* @__PURE__ */ jsxs16("h4", { children: [
-              /* @__PURE__ */ jsx17(Compass2, { size: 18 }),
+        /* @__PURE__ */ jsxs15("div", { className: "tactical-layout", children: [
+          /* @__PURE__ */ jsxs15("div", { className: "tactical-overview", children: [
+            /* @__PURE__ */ jsxs15("h4", { children: [
+              /* @__PURE__ */ jsx16(Compass, { size: 18 }),
               "Tactical Overview"
             ] }),
-            /* @__PURE__ */ jsxs16("div", { className: "tactical-objective", children: [
-              /* @__PURE__ */ jsx17("strong", { children: "Phase Objective" }),
-              /* @__PURE__ */ jsx17("p", { children: phase.objective })
+            /* @__PURE__ */ jsxs15("div", { className: "tactical-objective", children: [
+              /* @__PURE__ */ jsx16("strong", { children: "Phase Objective" }),
+              /* @__PURE__ */ jsx16("p", { children: phase.objective })
             ] }),
-            /* @__PURE__ */ jsxs16("section", { className: "tactical-focus", "aria-label": "Focus / Taunt", children: [
-              /* @__PURE__ */ jsxs16("header", { children: [
-                /* @__PURE__ */ jsx17("h5", { children: "Focus / Taunt" }),
-                /* @__PURE__ */ jsxs16("div", { role: "group", "aria-label": "Ph\u01B0\u01A1ng \xE1n Taunt", children: [
-                  /* @__PURE__ */ jsx17(
+            /* @__PURE__ */ jsxs15("section", { className: "tactical-focus", "aria-label": "Focus / Taunt", children: [
+              /* @__PURE__ */ jsxs15("header", { children: [
+                /* @__PURE__ */ jsx16("h5", { children: "Focus / Taunt" }),
+                /* @__PURE__ */ jsxs15("div", { role: "group", "aria-label": "Ph\u01B0\u01A1ng \xE1n Taunt", children: [
+                  /* @__PURE__ */ jsx16(
                     "button",
                     {
                       "aria-pressed": tauntMethod === "docs",
@@ -85582,7 +88373,7 @@ function DarkonTacticalInspection({ phase }) {
                       children: "2 ng\u01B0\u1EDDi ch\xEDnh"
                     }
                   ),
-                  /* @__PURE__ */ jsx17(
+                  /* @__PURE__ */ jsx16(
                     "button",
                     {
                       "aria-pressed": tauntMethod === "site",
@@ -85592,69 +88383,69 @@ function DarkonTacticalInspection({ phase }) {
                   )
                 ] })
               ] }),
-              /* @__PURE__ */ jsxs16("div", { className: "tactical-focus-row", children: [
-                /* @__PURE__ */ jsx17(Crosshair3, { size: 18 }),
-                /* @__PURE__ */ jsxs16("div", { children: [
-                  /* @__PURE__ */ jsx17("strong", { children: "Focus" }),
-                  /* @__PURE__ */ jsx17("p", { children: "Target: Darkon. Auto Attack b\u1ECF qua Focus." })
+              /* @__PURE__ */ jsxs15("div", { className: "tactical-focus-row", children: [
+                /* @__PURE__ */ jsx16(Crosshair2, { size: 18 }),
+                /* @__PURE__ */ jsxs15("div", { children: [
+                  /* @__PURE__ */ jsx16("strong", { children: "Focus" }),
+                  /* @__PURE__ */ jsx16("p", { children: "Target: Darkon. Auto Attack b\u1ECF qua Focus." })
                 ] })
               ] }),
-              /* @__PURE__ */ jsxs16("div", { className: "tactical-focus-row", children: [
-                /* @__PURE__ */ jsx17(Shield3, { size: 18 }),
-                /* @__PURE__ */ jsxs16("div", { children: [
-                  /* @__PURE__ */ jsx17("strong", { children: "Taunt assignment" }),
-                  tauntMethod === "docs" ? /* @__PURE__ */ jsxs16("ul", { children: [
-                    /* @__PURE__ */ jsxs16("li", { children: [
+              /* @__PURE__ */ jsxs15("div", { className: "tactical-focus-row", children: [
+                /* @__PURE__ */ jsx16(Shield3, { size: 18 }),
+                /* @__PURE__ */ jsxs15("div", { children: [
+                  /* @__PURE__ */ jsx16("strong", { children: "Taunt assignment" }),
+                  tauntMethod === "docs" ? /* @__PURE__ */ jsxs15("ul", { children: [
+                    /* @__PURE__ */ jsxs15("li", { children: [
                       tauntNames.join(" \u2194 "),
                       " \xB7 hai ng\u01B0\u1EDDi Taunt ch\xEDnh."
                     ] }),
-                    /* @__PURE__ */ jsx17("li", { children: "B\u1EADt Class Actives/Auras UI; d\xF9ng SoE so le khi Focus c\xF2n kho\u1EA3ng 1/8." }),
-                    /* @__PURE__ */ jsx17("li", { children: team.id.endsWith("-4") ? "\u0110\u1ED9i Speedrun: LR v\xE0 LoO gi\u1EEF ph\xE2n c\xF4ng Taunt ch\xEDnh." : "LoO c\xF3 th\u1EC3 d\u1EF1 b\u1ECB khi m\u1ED9t ng\u01B0\u1EDDi ch\xEDnh ch\u1EBFt, \u0111\u1EBFn khi h\u1ECD tr\u1EDF l\u1EA1i." }),
-                    /* @__PURE__ */ jsx17("li", { children: "DPS ch\xEDnh kh\xF4ng Taunt th\u01B0\u1EDDng quy." })
-                  ] }) : /* @__PURE__ */ jsxs16("ul", { children: [
-                    /* @__PURE__ */ jsx17("li", { children: "LoO m\u1EDF \u0111\u1EA7u v\xE0 d\xF9ng Scroll of Enrage khi h\u1ED3i xong." }),
-                    /* @__PURE__ */ jsx17("li", { children: "Hai Support c\xF2n l\u1EA1i so le khi Focus c\xF2n kho\u1EA3ng 1/8\u20131/10." }),
-                    /* @__PURE__ */ jsx17("li", { children: "N\u1EBFu LoO ch\u1EBFt ho\u1EB7c Stun: hai Support b\xF9 nh\u1ECBp \u0111\u1EBFn khi LoO tr\u1EDF l\u1EA1i." }),
-                    /* @__PURE__ */ jsx17("li", { children: "Kh\xF4ng nh\u1EA7m icon Decay c\u1EE7a LR v\u1EDBi Focus." })
+                    /* @__PURE__ */ jsx16("li", { children: "B\u1EADt Class Actives/Auras UI; d\xF9ng SoE so le khi Focus c\xF2n kho\u1EA3ng 1/8." }),
+                    /* @__PURE__ */ jsx16("li", { children: team.id.endsWith("-4") ? "\u0110\u1ED9i Speedrun: LR v\xE0 LoO gi\u1EEF ph\xE2n c\xF4ng Taunt ch\xEDnh." : "LoO c\xF3 th\u1EC3 d\u1EF1 b\u1ECB khi m\u1ED9t ng\u01B0\u1EDDi ch\xEDnh ch\u1EBFt, \u0111\u1EBFn khi h\u1ECD tr\u1EDF l\u1EA1i." }),
+                    /* @__PURE__ */ jsx16("li", { children: "DPS ch\xEDnh kh\xF4ng Taunt th\u01B0\u1EDDng quy." })
+                  ] }) : /* @__PURE__ */ jsxs15("ul", { children: [
+                    /* @__PURE__ */ jsx16("li", { children: "LoO m\u1EDF \u0111\u1EA7u v\xE0 d\xF9ng Scroll of Enrage khi h\u1ED3i xong." }),
+                    /* @__PURE__ */ jsx16("li", { children: "Hai Support c\xF2n l\u1EA1i so le khi Focus c\xF2n kho\u1EA3ng 1/8\u20131/10." }),
+                    /* @__PURE__ */ jsx16("li", { children: "N\u1EBFu LoO ch\u1EBFt ho\u1EB7c Stun: hai Support b\xF9 nh\u1ECBp \u0111\u1EBFn khi LoO tr\u1EDF l\u1EA1i." }),
+                    /* @__PURE__ */ jsx16("li", { children: "Kh\xF4ng nh\u1EA7m icon Decay c\u1EE7a LR v\u1EDBi Focus." })
                   ] })
                 ] })
               ] }),
-              /* @__PURE__ */ jsxs16("div", { className: "tactical-focus-row", children: [
-                /* @__PURE__ */ jsx17(Repeat22, { size: 18 }),
-                /* @__PURE__ */ jsxs16("div", { children: [
-                  /* @__PURE__ */ jsx17("strong", { children: "Tactical Sequence" }),
-                  /* @__PURE__ */ jsx17("p", { children: tauntMethod === "docs" ? "Taunter 1 \u2192 Focus g\u1EA7n h\u1EBFt \u2192 Taunter 2 \u2192 l\u1EB7p; LoO d\u1EF1 b\u1ECB theo \u0111\u1ED9i h\xECnh." : "LoO \u2192 Support 2 \u2192 LoO \u2192 Support 3 \u2192 l\u1EB7p." })
+              /* @__PURE__ */ jsxs15("div", { className: "tactical-focus-row", children: [
+                /* @__PURE__ */ jsx16(Repeat22, { size: 18 }),
+                /* @__PURE__ */ jsxs15("div", { children: [
+                  /* @__PURE__ */ jsx16("strong", { children: "Tactical Sequence" }),
+                  /* @__PURE__ */ jsx16("p", { children: tauntMethod === "docs" ? "Taunter 1 \u2192 Focus g\u1EA7n h\u1EBFt \u2192 Taunter 2 \u2192 l\u1EB7p; LoO d\u1EF1 b\u1ECB theo \u0111\u1ED9i h\xECnh." : "LoO \u2192 Support 2 \u2192 LoO \u2192 Support 3 \u2192 l\u1EB7p." })
                 ] })
               ] }),
-              /* @__PURE__ */ jsxs16("div", { className: "tactical-focus-row is-threat", children: [
-                /* @__PURE__ */ jsx17(AlertTriangle, { size: 18 }),
-                /* @__PURE__ */ jsxs16("div", { children: [
-                  /* @__PURE__ */ jsxs16("strong", { children: [
+              /* @__PURE__ */ jsxs15("div", { className: "tactical-focus-row is-threat", children: [
+                /* @__PURE__ */ jsx16(AlertTriangle, { size: 18 }),
+                /* @__PURE__ */ jsxs15("div", { children: [
+                  /* @__PURE__ */ jsxs15("strong", { children: [
                     "Nguy c\u01A1 \xB7 ",
                     risk
                   ] }),
-                  /* @__PURE__ */ jsx17("p", { children: "Kh\xF4ng \u0111\u1EC3 kho\u1EA3ng tr\u1ED1ng Focus; thay ng\u01B0\u1EDDi d\u1EF1 b\u1ECB theo ph\xE2n c\xF4ng khi ng\u01B0\u1EDDi ch\xEDnh ch\u1EBFt." })
+                  /* @__PURE__ */ jsx16("p", { children: "Kh\xF4ng \u0111\u1EC3 kho\u1EA3ng tr\u1ED1ng Focus; thay ng\u01B0\u1EDDi d\u1EF1 b\u1ECB theo ph\xE2n c\xF4ng khi ng\u01B0\u1EDDi ch\xEDnh ch\u1EBFt." })
                 ] })
               ] })
             ] }),
-            /* @__PURE__ */ jsxs16("div", { className: "tactical-mechanics", children: [
-              /* @__PURE__ */ jsx17("h5", { children: "Important Mechanics / Phase Response" }),
-              /* @__PURE__ */ jsx17("ul", { children: phase.combatNotes.map((n) => /* @__PURE__ */ jsx17("li", { children: n }, n)) }),
-              /* @__PURE__ */ jsx17("p", { className: "tactical-warning", children: "Khuy\u1EBFn c\xE1o: Tr\xE1nh Vainglory n\u1EBFu g\xE2y b\u1EA5t l\u1EE3i cho h\u1ED3i m\xE1u trong Aria. M\u1ED9t s\u1ED1 loadout v\u1EABn li\u1EC7t k\xEA Vainglory; \u01B0u ti\xEAn kh\u1EA3 n\u0103ng s\u1ED1ng s\xF3t c\u1EE7a \u0111\u1ED9i." })
+            /* @__PURE__ */ jsxs15("div", { className: "tactical-mechanics", children: [
+              /* @__PURE__ */ jsx16("h5", { children: "Important Mechanics / Phase Response" }),
+              /* @__PURE__ */ jsx16("ul", { children: phase.combatNotes.map((n) => /* @__PURE__ */ jsx16("li", { children: n }, n)) }),
+              /* @__PURE__ */ jsx16("p", { className: "tactical-warning", children: "Khuy\u1EBFn c\xE1o: Tr\xE1nh Vainglory n\u1EBFu g\xE2y b\u1EA5t l\u1EE3i cho h\u1ED3i m\xE1u trong Aria. M\u1ED9t s\u1ED1 loadout v\u1EABn li\u1EC7t k\xEA Vainglory; \u01B0u ti\xEAn kh\u1EA3 n\u0103ng s\u1ED1ng s\xF3t c\u1EE7a \u0111\u1ED9i." })
             ] })
           ] }),
-          /* @__PURE__ */ jsxs16("section", { className: "tactical-formation", "aria-label": "Team Formation", children: [
-            /* @__PURE__ */ jsxs16("h4", { children: [
-              /* @__PURE__ */ jsx17(Swords3, { size: 18 }),
+          /* @__PURE__ */ jsxs15("section", { className: "tactical-formation", "aria-label": "Team Formation", children: [
+            /* @__PURE__ */ jsxs15("h4", { children: [
+              /* @__PURE__ */ jsx16(Swords2, { size: 18 }),
               "Team Formation"
             ] }),
-            /* @__PURE__ */ jsx17(
+            /* @__PURE__ */ jsx16(
               "div",
               {
                 className: "tactical-team-selector",
                 role: "group",
                 "aria-label": "Ch\u1ECDn \u0111\u1ED9i h\xECnh Darkon",
-                children: boss.recommendedTeams.map((t, i) => /* @__PURE__ */ jsxs16(
+                children: boss2.recommendedTeams.map((t, i) => /* @__PURE__ */ jsxs15(
                   "button",
                   {
                     "aria-pressed": t.id === team.id,
@@ -85671,44 +88462,44 @@ function DarkonTacticalInspection({ phase }) {
                 ))
               }
             ),
-            /* @__PURE__ */ jsx17("p", { className: "tactical-team-summary", children: team.description }),
-            /* @__PURE__ */ jsx17("div", { className: "tactical-formation-slots", children: assignments.map((a, i) => {
+            /* @__PURE__ */ jsx16("p", { className: "tactical-team-summary", children: team.description }),
+            /* @__PURE__ */ jsx16("div", { className: "tactical-formation-slots", children: assignments.map((a, i) => {
               const c = selected(a);
               const { Icon, label } = roleFor(c);
-              return /* @__PURE__ */ jsxs16(
+              return /* @__PURE__ */ jsxs15(
                 "div",
                 {
                   className: "formation-slot " + (i === slot ? "is-selected" : ""),
                   children: [
-                    /* @__PURE__ */ jsxs16(
+                    /* @__PURE__ */ jsxs15(
                       "button",
                       {
                         className: "formation-primary",
                         "aria-pressed": i === slot,
                         onClick: () => setSlot(i),
                         children: [
-                          /* @__PURE__ */ jsx17(Icon, { size: 18 }),
-                          /* @__PURE__ */ jsxs16("span", { children: [
-                            /* @__PURE__ */ jsxs16("small", { children: [
+                          /* @__PURE__ */ jsx16(Icon, { size: 18 }),
+                          /* @__PURE__ */ jsxs15("span", { children: [
+                            /* @__PURE__ */ jsxs15("small", { children: [
                               "V\u1ECB tr\xED ",
                               i + 1
                             ] }),
-                            /* @__PURE__ */ jsx17("strong", { children: c.name }),
-                            /* @__PURE__ */ jsx17("small", { children: label })
+                            /* @__PURE__ */ jsx16("strong", { children: c.name }),
+                            /* @__PURE__ */ jsx16("small", { children: label })
                           ] })
                         ]
                       }
                     ),
-                    a.alternativeClasses.length > 0 && /* @__PURE__ */ jsxs16(
+                    a.alternativeClasses.length > 0 && /* @__PURE__ */ jsxs15(
                       "div",
                       {
                         className: "formation-alternatives",
                         role: "group",
                         "aria-label": `Class thay th\u1EBF v\u1ECB tr\xED ${i + 1}`,
                         children: [
-                          /* @__PURE__ */ jsx17("span", { className: "formation-alternatives-label", children: "Thay th\u1EBF:" }),
+                          /* @__PURE__ */ jsx16("span", { className: "formation-alternatives-label", children: "Thay th\u1EBF:" }),
                           [a.primaryClass, ...a.alternativeClasses].map(
-                            (option) => /* @__PURE__ */ jsxs16(
+                            (option) => /* @__PURE__ */ jsxs15(
                               "button",
                               {
                                 title: option.name,
@@ -85737,7 +88528,7 @@ function DarkonTacticalInspection({ phase }) {
                 a.id
               );
             }) }),
-            active && /* @__PURE__ */ jsx17(Rotation, { choice: active, phase, teamId: team.id })
+            active && /* @__PURE__ */ jsx16(Rotation, { choice: active, phase, teamId: team.id })
           ] })
         ] })
       ]
@@ -85746,14 +88537,14 @@ function DarkonTacticalInspection({ phase }) {
 }
 
 // src/features/ultra/BossPhaseInspection.tsx
-import { Clock3 as Clock32, Repeat2 as Repeat23, Flame as Flame3, Skull as Skull2 } from "lucide-react";
+import { Clock3 as Clock32, Repeat2 as Repeat23, Flame as Flame4, Skull as Skull2 } from "lucide-react";
 import {
   createContext,
   useContext,
   useState as useState13,
   useId as useId4
 } from "react";
-import { jsx as jsx18, jsxs as jsxs17 } from "react/jsx-runtime";
+import { jsx as jsx17, jsxs as jsxs16 } from "react/jsx-runtime";
 var PhaseContext = createContext({
   phaseId: "overture",
   selectPhase: (_id) => {
@@ -85766,8 +88557,8 @@ function BossPhaseSelector({
   onChange
 }) {
   const id = useId4();
-  return /* @__PURE__ */ jsxs17("section", { className: "boss-phase-control", "aria-label": "Boss Phase Selection", children: [
-    /* @__PURE__ */ jsx18(
+  return /* @__PURE__ */ jsxs16("section", { className: "boss-phase-control", "aria-label": "Boss Phase Selection", children: [
+    /* @__PURE__ */ jsx17(
       "div",
       {
         className: "boss-phase-selector",
@@ -85782,7 +88573,7 @@ function BossPhaseSelector({
           onChange(phases[index].id);
           e.currentTarget.querySelectorAll("button")[index]?.focus();
         },
-        children: phases.map((p) => /* @__PURE__ */ jsxs17(
+        children: phases.map((p) => /* @__PURE__ */ jsxs16(
           "button",
           {
             type: "button",
@@ -85790,7 +88581,7 @@ function BossPhaseSelector({
             "aria-describedby": id,
             onClick: () => onChange(p.id),
             children: [
-              /* @__PURE__ */ jsx18("span", { children: p.phaseOrder }),
+              /* @__PURE__ */ jsx17("span", { children: p.phaseOrder }),
               p.name.toUpperCase()
             ]
           },
@@ -85798,38 +88589,38 @@ function BossPhaseSelector({
         ))
       }
     ),
-    /* @__PURE__ */ jsx18(PhaseTransitionIndicator, { phase, id })
+    /* @__PURE__ */ jsx17(PhaseTransitionIndicator, { phase, id })
   ] });
 }
 function PhaseStrategy({
   phase
 }) {
-  return /* @__PURE__ */ jsx18(DarkonTacticalInspection, { phase });
+  return /* @__PURE__ */ jsx17(DarkonTacticalInspection, { phase });
 }
 function BossGlobalTimeline({ slug }) {
   const system = phaseSystemFor(slug);
   if (!system) return null;
-  return /* @__PURE__ */ jsxs17(
+  return /* @__PURE__ */ jsxs16(
     "aside",
     {
       className: "boss-global-timeline tactical-encounter-timeline",
       "aria-label": "Encounter Timeline",
       children: [
-        /* @__PURE__ */ jsxs17("h3", { children: [
-          /* @__PURE__ */ jsx18(Clock32, { size: 17 }),
+        /* @__PURE__ */ jsxs16("h3", { children: [
+          /* @__PURE__ */ jsx17(Clock32, { size: 17 }),
           "Encounter Timeline"
         ] }),
-        /* @__PURE__ */ jsx18("ol", { children: system.timeline.map((event, i) => {
-          const Icon = [Repeat23, Flame3, Skull2][i];
+        /* @__PURE__ */ jsx17("ol", { children: system.timeline.map((event, i) => {
+          const Icon = [Repeat23, Flame4, Skull2][i];
           const name = system.attacks.find((a) => a.id === event.id)?.officialName || event.id;
-          return /* @__PURE__ */ jsxs17("li", { children: [
-            /* @__PURE__ */ jsx18(Icon, { size: 18 }),
-            /* @__PURE__ */ jsxs17("strong", { children: [
+          return /* @__PURE__ */ jsxs16("li", { children: [
+            /* @__PURE__ */ jsx17(Icon, { size: 18 }),
+            /* @__PURE__ */ jsxs16("strong", { children: [
               event.triggerValue,
               "s"
             ] }),
-            /* @__PURE__ */ jsx18("span", { children: name }),
-            /* @__PURE__ */ jsxs17(
+            /* @__PURE__ */ jsx17("span", { children: name }),
+            /* @__PURE__ */ jsxs16(
               "button",
               {
                 type: "button",
@@ -85837,14 +88628,14 @@ function BossGlobalTimeline({ slug }) {
                 "aria-label": `Chi ti\u1EBFt ${name}`,
                 "aria-describedby": `timeline-${event.id}`,
                 children: [
-                  /* @__PURE__ */ jsx18("span", { "aria-hidden": "true", children: "i" }),
-                  /* @__PURE__ */ jsx18("span", { role: "tooltip", id: `timeline-${event.id}`, children: event.description })
+                  /* @__PURE__ */ jsx17("span", { "aria-hidden": "true", children: "i" }),
+                  /* @__PURE__ */ jsx17("span", { role: "tooltip", id: `timeline-${event.id}`, children: event.description })
                 ]
               }
             )
           ] }, event.id);
         }) }),
-        /* @__PURE__ */ jsx18("p", { children: "M\u1ED1c t\xEDnh t\u1EEB \u0111\u1EA7u tr\u1EADn \xB7 Tham kh\u1EA3o th\u1EE7 c\xF4ng, kh\xF4ng \u0111\u1ED3ng b\u1ED9 v\u1EDBi game." })
+        /* @__PURE__ */ jsx17("p", { children: "M\u1ED1c t\xEDnh t\u1EEB \u0111\u1EA7u tr\u1EADn \xB7 Tham kh\u1EA3o th\u1EE7 c\xF4ng, kh\xF4ng \u0111\u1ED3ng b\u1ED9 v\u1EDBi game." })
       ]
     }
   );
@@ -85852,15 +88643,111 @@ function BossGlobalTimeline({ slug }) {
 
 // src/features/ultra/Teams.tsx
 import { useState as useState14, useId as useId5 } from "react";
-import { ChevronDown as ChevronDown2, Crosshair as Crosshair4 } from "lucide-react";
-import { Fragment as Fragment7, jsx as jsx19, jsxs as jsxs18 } from "react/jsx-runtime";
+import { ChevronDown as ChevronDown2, Crosshair as Crosshair3 } from "lucide-react";
+import { Fragment as Fragment8, jsx as jsx18, jsxs as jsxs17 } from "react/jsx-runtime";
 
 // src/features/ultra/TacticalBoard.tsx
-import { jsx as jsx20, jsxs as jsxs19 } from "react/jsx-runtime";
+import { jsx as jsx19, jsxs as jsxs18 } from "react/jsx-runtime";
 
 // src/features/ultra/SpeakerTutorial.tsx
-import { Crosshair as Crosshair6, TriangleAlert as TriangleAlert2, Shield as Shield4, Repeat, ArrowDown } from "lucide-react";
+import { Crosshair as Crosshair5, TriangleAlert as TriangleAlert2, Shield as Shield4, Repeat, ArrowDown } from "lucide-react";
+import { jsx as jsx20, jsxs as jsxs19 } from "react/jsx-runtime";
+
+// src/features/ultra/thaluneth-equipment.tsx
+import { Package } from "lucide-react";
 import { jsx as jsx21, jsxs as jsxs20 } from "react/jsx-runtime";
+var THALUNETH_EQUIPMENT_SOURCE = "aqwvnc-editor-thaluneth-progression";
+var material = (itemId, name, quantity) => ({ itemId, name, quantity, source: THALUNETH_EQUIPMENT_SOURCE });
+var definitions = [
+  {
+    routeId: "ish-v7-greatsword",
+    name: "Greatsword of Aegir Nameless Hunter",
+    category: "Weapons",
+    level: 95,
+    boost: { value: 51, targetType: "All Damage" },
+    stable: true,
+    baseDamage: "30-30",
+    // User-selected H01 Candidate A; editorial illustration, not verified AQW game art.
+    artwork: {
+      id: "thaluneth-greatsword-h01-a",
+      imagePath: "/images/aqw/thaluneth/unnamed-aegirs-hunter-greatsword-h01-a.png",
+      width: 2172,
+      height: 724,
+      fileHash: "9d453e12904e9fde1bc05e58dfc78293d196cdf643ae5a4893ac08ea14ae6d5e",
+      source: "user-provided:H01_Candidate_A.png",
+      originalFilename: "H01_Candidate_A.png"
+    },
+    materials: [material("seaborn-insignia", "Deep Insignia", 5), material("nameless-sword-bag", "Nameless Sword Bag", 1)]
+  },
+  {
+    artwork: aegir_portrait_default,
+    routeId: "ish-v7-armor",
+    name: "Aegir Nameless Hunter",
+    category: "Armors",
+    level: 80,
+    boost: { value: 50, targetType: "Chaos, Dragon, Elemental, Human, and Undead monsters" },
+    stable: false,
+    materials: [
+      material("endless-dream", "Endless Dream", 1),
+      material("hopeless-life", "Hopeless Life", 1),
+      material("loneliness-soul", "Loneliness Soul", 1),
+      material("pure-love", "Pure Love", 1)
+    ]
+  }
+];
+var normalize2 = (name) => name.normalize("NFKC").replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim().toLowerCase();
+function thalunethEquipmentFor(bossSlug, name) {
+  if (bossSlug !== "ultra-thaluneth" || !name) return void 0;
+  return definitions.find((d) => normalize2(d.name) === normalize2(name));
+}
+function thalunethMaterialsFor(bossSlug, name) {
+  return thalunethEquipmentFor(bossSlug, name)?.materials.map((m) => ({ ...m })) ?? null;
+}
+function thalunethRouteWithProgression(bossSlug, route) {
+  const definition = thalunethEquipmentFor(bossSlug, route.itemName);
+  if (!definition) return route;
+  const quests = definition.materials.map((m) => ({
+    // Keep V10.6 keys, independently scoped by boss and route in progressKey.
+    id: `collect-${m.itemId}`,
+    name: `${m.name} \xD7${m.quantity}`,
+    repeatability: "once",
+    dependencies: [],
+    requirements: [`Thu th\u1EADp ${m.name} \xD7${m.quantity} cho ${definition.name}.`],
+    items: [`${m.name} \xD7${m.quantity}`],
+    reward: `\u0110\xE3 ho\xE0n t\u1EA5t m\u1ED1c ${m.name} \xD7${m.quantity}`,
+    source: THALUNETH_EQUIPMENT_SOURCE
+  }));
+  return { ...route, source: THALUNETH_EQUIPMENT_SOURCE, quests };
+}
+var THALUNETH_EQUIPMENT_ROUTES = definitions.map((d) => thalunethRouteWithProgression("ultra-thaluneth", {
+  id: d.routeId,
+  itemName: d.name,
+  category: d.category,
+  image: d.artwork?.id,
+  note: d.stable ? "Stable weapon" : "Armor",
+  prerequisites: [],
+  quests: [],
+  rewards: [d.name],
+  source: THALUNETH_EQUIPMENT_SOURCE
+}));
+function ThalunethMaterialRequirements({ bossSlug, name }) {
+  const materials = thalunethMaterialsFor(bossSlug, name);
+  if (!materials) return null;
+  return /* @__PURE__ */ jsxs20("details", { className: "material-requirements", children: [
+    /* @__PURE__ */ jsxs20("summary", { children: [
+      "Nguy\xEAn li\u1EC7u c\u1EA7n thi\u1EBFt",
+      /* @__PURE__ */ jsx21("span", { "aria-hidden": "true", children: "\u2304" })
+    ] }),
+    /* @__PURE__ */ jsx21("ul", { className: "equipment-materials", children: materials.map((m) => /* @__PURE__ */ jsxs20("li", { children: [
+      /* @__PURE__ */ jsx21(Package, { size: 15, "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx21("span", { children: m.name }),
+      /* @__PURE__ */ jsxs20("strong", { children: [
+        "\xD7",
+        m.quantity.toLocaleString("vi-VN")
+      ] })
+    ] }, m.itemId)) })
+  ] });
+}
 
 // src/content/challenges/equipment.json
 var equipment_default = {
@@ -86168,7 +89055,7 @@ var equipment_default = {
 };
 
 // src/features/ultra/EquipmentMetadata.tsx
-import { ArrowRight as ArrowRight3, Package as Package2, Shield as Shield5, Swords as Swords4 } from "lucide-react";
+import { ArrowRight as ArrowRight3, Package as Package3, Shield as Shield5, Swords as Swords3 } from "lucide-react";
 
 // src/content/ultra/equipment.json
 var equipment_default2 = {
@@ -87402,7 +90289,7 @@ var equipment_default2 = {
 
 // src/features/ultra/MaterialTree.tsx
 import { useEffect as useEffect6, useId as useId6, useState as useState16 } from "react";
-import { Package } from "lucide-react";
+import { Package as Package2 } from "lucide-react";
 
 // src/lib/material-requirements.mjs
 function selectedMaterials(tree, selections = {}, path = "root") {
@@ -87448,7 +90335,7 @@ function MaterialTree({ tree, scope, renderItem }) {
       const token = path + ":" + node.itemId;
       const asset = aqw_assets_default.find((a) => a.entityType === "item" && a.entityName === node.name && a.verificationStatus === "verified" && a.usageStatus === "approved" && a.imagePath);
       const checkbox = /* @__PURE__ */ jsx22("input", { type: "checkbox", checked: state.done.includes(token), onChange: () => update({ ...state, done: state.done.includes(token) ? state.done.filter((k) => k !== token) : [...state.done, token] }) });
-      const image = asset ? /* @__PURE__ */ jsx22("img", { src: asset.imagePath, alt: "", width: 24, height: 24, loading: "lazy", style: { objectFit: "contain" } }) : /* @__PURE__ */ jsx22(Package, { size: 15, "aria-hidden": "true" });
+      const image = asset ? /* @__PURE__ */ jsx22("img", { src: asset.imagePath, alt: "", width: 24, height: 24, loading: "lazy", style: { objectFit: "contain" } }) : /* @__PURE__ */ jsx22(Package2, { size: 15, "aria-hidden": "true" });
       return /* @__PURE__ */ jsx22("li", { className: "material-tree-item", children: renderItem ? renderItem(node, checkbox, image) : /* @__PURE__ */ jsxs21("label", { children: [
         checkbox,
         image,
@@ -87497,13 +90384,38 @@ function MaterialTree({ tree, scope, renderItem }) {
 // src/features/ultra/EquipmentMetadata.tsx
 import { jsx as jsx23, jsxs as jsxs22 } from "react/jsx-runtime";
 var equipmentId = (name) => name.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
-function equipmentFor(name) {
-  const alias = recovery_default.equipmentAliases[name] || equipment_default2.aliases[name] || name;
-  return { ...equipment_default2.entities, ...recovery_default.equipment, ...equipment_default.entities }[equipmentId(alias)];
+var isRecord = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+var nullableString = (v) => v === null || typeof v === "string";
+function isEquipment(v) {
+  if (!isRecord(v)) return false;
+  const boost = v.damageBoost;
+  return typeof v.id === "string" && typeof v.name === "string" && nullableString(v.image) && (v.levelRequirement === null || typeof v.levelRequirement === "number") && (boost === null || isRecord(boost) && typeof boost.value === "number" && typeof boost.targetType === "string" && typeof boost.source === "string") && ["stable", "normal", "unstable", "unknown"].some((s) => s === v.weaponStability) && nullableString(v.baseDamage) && nullableString(v.source) && nullableString(v.lastVerified) && Array.isArray(v.materialRequirements) && v.materialRequirements.every((m) => isRecord(m) && typeof m.itemId === "string" && typeof m.name === "string" && typeof m.quantity === "number" && typeof m.source === "string");
 }
-function EquipmentStatStrip({ name }) {
-  const item = equipmentFor(name);
-  const range = item?.weaponDamageRange;
+function equipmentFor(name, bossSlug) {
+  const custom = thalunethEquipmentFor(bossSlug, name);
+  if (custom) return {
+    id: equipmentId(custom.name),
+    name: custom.name,
+    image: custom.artwork?.id ?? null,
+    category: custom.category,
+    equipmentType: custom.stable ? "weapon" : "armor",
+    levelRequirement: custom.level,
+    damageBoost: { value: custom.boost.value, targetType: custom.boost.targetType, source: THALUNETH_EQUIPMENT_SOURCE },
+    weaponStability: custom.stable ? "stable" : "unknown",
+    baseDamage: custom.baseDamage ?? null,
+    materialRequirements: custom.materials.map((m) => ({ ...m, source: THALUNETH_EQUIPMENT_SOURCE })),
+    source: THALUNETH_EQUIPMENT_SOURCE,
+    lastVerified: null
+  };
+  const aliases2 = { ...equipment_default2.aliases, ...recovery_default.equipmentAliases };
+  const entities = { ...equipment_default2.entities, ...recovery_default.equipment, ...equipment_default.entities };
+  const result = entities[equipmentId(aliases2[name] || name)];
+  return isEquipment(result) ? result : void 0;
+}
+function EquipmentStatStrip({ name, bossSlug }) {
+  const item = equipmentFor(name, bossSlug), range = item?.weaponDamageRange;
+  const custom = thalunethEquipmentFor(bossSlug, name);
+  const stability = range ? `${range.minimum}\u2013${range.maximum} \xB7 ${range.classification === "unknown" ? "Ch\u01B0a x\xE1c minh" : range.classification.toUpperCase()}` : custom?.stable ? `${item?.baseDamage ? `${item.baseDamage} \u2022 ` : ""}STABLE` : "Ch\u01B0a x\xE1c minh";
   return /* @__PURE__ */ jsxs22("dl", { className: "weapon-stat-strip", children: [
     /* @__PURE__ */ jsxs22("div", { children: [
       /* @__PURE__ */ jsxs22("dt", { children: [
@@ -87514,26 +90426,27 @@ function EquipmentStatStrip({ name }) {
     ] }),
     /* @__PURE__ */ jsxs22("div", { children: [
       /* @__PURE__ */ jsxs22("dt", { children: [
-        /* @__PURE__ */ jsx23(Swords4, { size: 12 }),
+        /* @__PURE__ */ jsx23(Swords3, { size: 12 }),
         "Damage boost"
       ] }),
       /* @__PURE__ */ jsx23("dd", { children: item?.damageBoost ? `+${item.damageBoost.value}% ${item.damageBoost.targetType}` : item?.boostStatus === "none" ? "Kh\xF4ng" : "Ch\u01B0a x\xE1c minh" })
     ] }),
     item?.equipmentType === "weapon" && /* @__PURE__ */ jsxs22("div", { children: [
       /* @__PURE__ */ jsx23("dt", { children: "Weapon range / stability" }),
-      /* @__PURE__ */ jsx23("dd", { children: range ? `${range.minimum}\u2013${range.maximum} \xB7 ${range.classification === "unknown" ? "Ch\u01B0a x\xE1c minh" : range.classification.toUpperCase()}` : "Ch\u01B0a x\xE1c minh" })
+      /* @__PURE__ */ jsx23("dd", { children: stability })
     ] })
   ] });
 }
-function MaterialRequirements({ name }) {
-  const e = equipmentFor(name), materials = e?.materialRequirements || [], tree = e?.materialTree;
+function MaterialRequirements({ name, bossSlug }) {
+  if (thalunethEquipmentFor(bossSlug, name)) return /* @__PURE__ */ jsx23(ThalunethMaterialRequirements, { bossSlug, name });
+  const e = equipmentFor(name), materials = e?.materialRequirements ?? [], tree = e?.materialTree;
   return /* @__PURE__ */ jsxs22("details", { className: "material-requirements", children: [
     /* @__PURE__ */ jsxs22("summary", { children: [
       "Nguy\xEAn li\u1EC7u c\u1EA7n thi\u1EBFt",
       /* @__PURE__ */ jsx23("span", { "aria-hidden": "true", children: "\u2304" })
     ] }),
     tree ? /* @__PURE__ */ jsx23(MaterialTree, { tree, scope: e.id }) : materials.length ? /* @__PURE__ */ jsx23("ul", { className: "equipment-materials", children: materials.map((m) => /* @__PURE__ */ jsxs22("li", { children: [
-      /* @__PURE__ */ jsx23(Package2, { size: 15, "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx23(Package3, { size: 15, "aria-hidden": "true" }),
       /* @__PURE__ */ jsx23("span", { children: m.name }),
       /* @__PURE__ */ jsxs22("strong", { children: [
         "\xD7",
@@ -87568,8 +90481,8 @@ function attackDamageFor(skills, monsterId) {
     }));
   });
 }
-function combatNoteText(text) {
-  return text.replace(
+function combatNoteText(text2) {
+  return text2.replace(
     /^(?:Wiki ghi|Theo Wiki|Wiki cho biết|Nguồn ghi rằng|Theo dữ liệu|Đối chiếu Wiki)[,:\s]*/i,
     ""
   ).replace(/^Guide cộng đồng ưu tiên /, "\u01AFu ti\xEAn ").replace(
@@ -87591,11 +90504,11 @@ function combatNotesFor(notes) {
 
 // src/features/ultra/BossTactics.tsx
 import { jsx as jsx24, jsxs as jsxs23 } from "react/jsx-runtime";
-var detailFor = (slug) => ({ ...details_default, ...recovery_default.details })[slug];
-var icons2 = {
+var detailFor = (slug) => normalizeThalunethDisplay(slug === "ultra-thaluneth" ? thaluneth_encounter_default.detail : { ...details_default, ...recovery_default.details }[slug], slug);
+var icons = {
   heal: Heart2,
-  taunt: Crosshair7,
-  target: Crosshair7,
+  taunt: Crosshair6,
+  target: Crosshair6,
   shield: Shield6,
   timer: Clock4,
   zone: MapPin2
@@ -87604,7 +90517,7 @@ function QuickNotes({ detail }) {
   const notes = combatNotesFor(detail.notes);
   if (!notes.length) return null;
   return /* @__PURE__ */ jsx24("div", { className: "boss-quick-notes", children: notes.map((n) => {
-    const Icon = icons2[n.icon] || AlertTriangle2;
+    const Icon = icons[n.icon] || AlertTriangle2;
     return /* @__PURE__ */ jsxs23("article", { children: [
       /* @__PURE__ */ jsx24(Icon, { size: 20, "aria-hidden": "true" }),
       /* @__PURE__ */ jsx24("p", { children: n.shortText })
@@ -87613,17 +90526,17 @@ function QuickNotes({ detail }) {
 }
 
 // src/features/ultra/PassivePanel.tsx
-import { Shield as Shield7, ShieldCheck, ShieldPlus, Footprints, Swords as Swords5, Activity, Crosshair as Crosshair8, ArrowUp, ArrowDown as ArrowDown2, Info as Info2 } from "lucide-react";
+import { Shield as Shield7, ShieldCheck, ShieldPlus, Footprints, Swords as Swords4, Activity, Crosshair as Crosshair7, ArrowUp, ArrowDown as ArrowDown2, Info as Info2 } from "lucide-react";
 import { jsx as jsx25, jsxs as jsxs24 } from "react/jsx-runtime";
-function iconFor(text) {
-  if (/stun/i.test(text)) return ShieldCheck;
-  if (/dodge/i.test(text)) return Footprints;
-  if (/DoT/i.test(text)) return Activity;
-  if (/hit chance/i.test(text)) return Crosshair8;
-  if (/defense|phòng thủ/i.test(text)) return ShieldPlus;
-  if (/damage|sát thương/i.test(text)) return Swords5;
-  if (/tăng|\+/i.test(text)) return ArrowUp;
-  if (/giảm|−/i.test(text)) return ArrowDown2;
+function iconFor(text2) {
+  if (/stun/i.test(text2)) return ShieldCheck;
+  if (/dodge/i.test(text2)) return Footprints;
+  if (/DoT/i.test(text2)) return Activity;
+  if (/hit chance/i.test(text2)) return Crosshair7;
+  if (/defense|phòng thủ/i.test(text2)) return ShieldPlus;
+  if (/damage|sát thương/i.test(text2)) return Swords4;
+  if (/tăng|\+/i.test(text2)) return ArrowUp;
+  if (/giảm|−/i.test(text2)) return ArrowDown2;
   return Shield7;
 }
 function PassivePanel({ entries }) {
@@ -87661,14 +90574,23 @@ function PassivePanel({ entries }) {
 
 // src/features/ultra/MonsterPortrait.tsx
 import { jsx as jsx26 } from "react/jsx-runtime";
-function MonsterPortrait({ source, name, compact = false }) {
-  const a = aqw_assets_default.find((a2) => a2.entityType === "monster" && a2.sourcePage === source && a2.verificationStatus === "verified" && a2.usageStatus === "approved");
-  const extra = assets_default.find((a2) => a2.sourceUrl === source && a2.usageStatus === "approved");
-  return /* @__PURE__ */ jsx26(Asset, { asset: extra, id: a?.assetId || extra?.id || "pending-monster", label: name, compact });
+function MonsterPortrait({ assetId, source: source2, name, compact = false }) {
+  if (assetId) return /* @__PURE__ */ jsx26(Asset, { id: assetId, label: name, compact });
+  const verified = aqw_assets_default.find((asset) => asset.entityType === "monster" && asset.sourcePage === source2 && asset.verificationStatus === "verified" && asset.usageStatus === "approved");
+  const extra = assets_default.find((asset) => asset.sourceUrl === source2 && asset.usageStatus === "approved");
+  return /* @__PURE__ */ jsx26(
+    Asset,
+    {
+      asset: extra,
+      id: verified?.assetId || extra?.id || "pending-monster",
+      label: name,
+      compact
+    }
+  );
 }
 
 // src/features/ultra/AttackDamageTable.tsx
-import { Swords as Swords6 } from "lucide-react";
+import { Swords as Swords5 } from "lucide-react";
 import { jsx as jsx27, jsxs as jsxs25 } from "react/jsx-runtime";
 function AttackDamageTable({ encounter, monster }) {
   const rows = attackDamageFor(encounter.activeSkills, monster.id);
@@ -87682,7 +90604,7 @@ function AttackDamageTable({ encounter, monster }) {
       ] }),
       rows.map((row) => /* @__PURE__ */ jsxs25("div", { role: "row", className: "attack-damage-row", children: [
         /* @__PURE__ */ jsxs25("span", { role: "cell", children: [
-          /* @__PURE__ */ jsx27(Swords6, { size: 14, "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx27(Swords5, { size: 14, "aria-hidden": "true" }),
           /* @__PURE__ */ jsxs25("span", { children: [
             row.officialSkillName,
             row.phase && /* @__PURE__ */ jsx27("small", { className: "attack-phase-label", children: row.phase })
@@ -87696,11 +90618,12 @@ function AttackDamageTable({ encounter, monster }) {
 }
 
 // src/features/ultra/EnemyInspection.tsx
-import { Fragment as Fragment8, jsx as jsx28, jsxs as jsxs26 } from "react/jsx-runtime";
-var inspectionFor = (slug) => ({ ...inspection_default, ...recovery_default.inspection })[slug];
+import { Fragment as Fragment9, jsx as jsx28, jsxs as jsxs26 } from "react/jsx-runtime";
+var inspectionFor = (slug) => slug === "ultra-thaluneth" ? inspectionForThalunethV10(0) : { ...inspection_default, ...recovery_default.inspection }[slug];
 function MonsterStatuses({
   encounter,
-  phase
+  phase,
+  phaseStatus
 }) {
   return /* @__PURE__ */ jsxs26("section", { className: "enemy-status", "aria-labelledby": "enemy-status-title", children: [
     /* @__PURE__ */ jsx28("header", { className: "enemy-section-heading", children: /* @__PURE__ */ jsx28("div", { children: /* @__PURE__ */ jsx28("h3", { id: "enemy-status-title", children: "Th\xF4ng s\u1ED1 Monster" }) }) }),
@@ -87712,6 +90635,7 @@ function MonsterStatuses({
           /* @__PURE__ */ jsx28("div", { className: "monster-status-portrait", children: /* @__PURE__ */ jsx28(
             MonsterPortrait,
             {
+              assetId: monster.imageAssetId,
               source: monster.source,
               name: monsterDisplayName(monster)
             }
@@ -87736,7 +90660,34 @@ function MonsterStatuses({
               /* @__PURE__ */ jsx28("dd", { children: monster.maxHp == null ? "\u0110ang \u0111\u1ED1i chi\u1EBFu" : monster.maxHp.toLocaleString("vi-VN") })
             ] })
           ] }),
-          phase && /* @__PURE__ */ jsxs26(Fragment8, { children: [
+          monster.damageType && /* @__PURE__ */ jsxs26("dl", { children: [
+            /* @__PURE__ */ jsxs26("div", { children: [
+              /* @__PURE__ */ jsx28("dt", { children: "Damage Type" }),
+              /* @__PURE__ */ jsx28("dd", { children: monster.damageType })
+            ] }),
+            monster.specialDamageType && /* @__PURE__ */ jsxs26("div", { children: [
+              /* @__PURE__ */ jsx28("dt", { children: "S\xE1t th\u01B0\u01A1ng \u0111\u1EB7c bi\u1EC7t" }),
+              /* @__PURE__ */ jsx28("dd", { children: monster.specialDamageType })
+            ] }),
+            monster.baseDamageResistancePercent != null && /* @__PURE__ */ jsxs26("div", { children: [
+              /* @__PURE__ */ jsx28("dt", { children: "Damage Resistance c\u01A1 b\u1EA3n" }),
+              /* @__PURE__ */ jsxs26("dd", { children: [
+                monster.baseDamageResistancePercent,
+                "%"
+              ] })
+            ] })
+          ] }),
+          phaseStatus && monster.id === "boss" && /* @__PURE__ */ jsxs26("dl", { children: [
+            /* @__PURE__ */ jsxs26("div", { children: [
+              /* @__PURE__ */ jsx28("dt", { children: "Current Phase" }),
+              /* @__PURE__ */ jsx28("dd", { children: phaseStatus.name })
+            ] }),
+            /* @__PURE__ */ jsxs26("div", { children: [
+              /* @__PURE__ */ jsx28("dt", { children: "Damage Type" }),
+              /* @__PURE__ */ jsx28("dd", { children: phaseStatus.damageType })
+            ] })
+          ] }),
+          phase && /* @__PURE__ */ jsxs26(Fragment9, { children: [
             /* @__PURE__ */ jsxs26("dl", { children: [
               /* @__PURE__ */ jsxs26("div", { children: [
                 /* @__PURE__ */ jsx28("dt", { children: "Current Phase" }),
@@ -87783,7 +90734,7 @@ function InspectionSkill({
       className: `enemy-skill-entry ${passive ? "is-passive" : "is-active"}`,
       children: [
         /* @__PURE__ */ jsxs26("summary", { children: [
-          /* @__PURE__ */ jsx28("span", { className: "enemy-skill-mark", "aria-hidden": "true", children: passive ? /* @__PURE__ */ jsx28(Shield8, { size: 18 }) : /* @__PURE__ */ jsx28(Swords7, { size: 18 }) }),
+          /* @__PURE__ */ jsx28("span", { className: "enemy-skill-mark", "aria-hidden": "true", children: passive ? /* @__PURE__ */ jsx28(Shield8, { size: 18 }) : /* @__PURE__ */ jsx28(Swords6, { size: 18 }) }),
           /* @__PURE__ */ jsxs26("span", { className: "enemy-skill-heading", children: [
             /* @__PURE__ */ jsxs26("small", { children: [
               monsterName,
@@ -87837,6 +90788,10 @@ function InspectionSkill({
             /* @__PURE__ */ jsx28("dt", { children: "M\u1EE5c ti\xEAu" }),
             /* @__PURE__ */ jsx28("dd", { children: s.targets })
           ] }),
+          s.focusBehavior && /* @__PURE__ */ jsxs26("div", { children: [
+            /* @__PURE__ */ jsx28("dt", { children: "Focus" }),
+            /* @__PURE__ */ jsx28("dd", { children: s.focusBehavior === "respected" ? "Ch\u1ECBu t\xE1c d\u1EE5ng c\u1EE7a Focus / Taunt" : "B\u1ECF qua Focus / Taunt" })
+          ] }),
           !!playerEffects.length && /* @__PURE__ */ jsxs26("div", { className: "is-wide", children: [
             /* @__PURE__ */ jsx28("dt", { children: "\u1EA2nh h\u01B0\u1EDFng l\xEAn ng\u01B0\u1EDDi ch\u01A1i" }),
             /* @__PURE__ */ jsx28("dd", { children: playerEffects.map((effect) => /* @__PURE__ */ jsx28("span", { className: "enemy-effect", children: effect }, effect)) })
@@ -87849,7 +90804,7 @@ function InspectionSkill({
             /* @__PURE__ */ jsx28("dt", { children: "Hi\u1EC7u \u1EE9ng theo phase" }),
             /* @__PURE__ */ jsx28("dd", { children: s.phaseEffects.map((effect) => /* @__PURE__ */ jsxs26("div", { className: "enemy-phase-effect", children: [
               /* @__PURE__ */ jsx28("strong", { children: effect.phase }),
-              effect.playerEffects.map((text) => /* @__PURE__ */ jsx28("span", { className: "enemy-effect", children: text }, text))
+              effect.playerEffects.map((text2) => /* @__PURE__ */ jsx28("span", { className: "enemy-effect", children: text2 }, text2))
             ] }, effect.phase)) })
           ] })
         ] }) })
@@ -87857,8 +90812,11 @@ function InspectionSkill({
     }
   );
 }
-function EnemyInspection({ slug, encounter: supplied }) {
-  const baseEncounter = supplied || inspectionFor(slug);
+function EnemyInspection({ slug, encounter: supplied, phaseStatus }) {
+  const rawEncounter = supplied || inspectionFor(slug);
+  const baseEncounter = rawEncounter && slug === "ultra-thaluneth" ? { ...rawEncounter, monsters: rawEncounter.monsters.map(
+    (monster) => monster.id === "boss" ? { ...monster, level: 100 } : monster
+  ) } : rawEncounter;
   const { phaseId, selectPhase } = useBossPhase();
   const system = supplied ? void 0 : phaseSystemFor(slug);
   const phase = system?.phases.find((p) => p.id === phaseId) || system?.phases[0];
@@ -87902,6 +90860,7 @@ function EnemyInspection({ slug, encounter: supplied }) {
             /* @__PURE__ */ jsx28(
               MonsterPortrait,
               {
+                assetId: m.imageAssetId,
                 source: m.source,
                 name: monsterDisplayName(m),
                 compact: true
@@ -87966,7 +90925,7 @@ function EnemyInspection({ slug, encounter: supplied }) {
           id: `${id}-stats`,
           "aria-labelledby": `${id}-stats-tab`,
           className: "enemy-skill-list",
-          children: /* @__PURE__ */ jsx28(MonsterStatuses, { encounter: selectedEncounter, phase })
+          children: /* @__PURE__ */ jsx28(MonsterStatuses, { encounter: selectedEncounter, phase, phaseStatus })
         }
       ) : /* @__PURE__ */ jsxs26(
         "section",
@@ -88036,10 +90995,10 @@ function EnemyInspection({ slug, encounter: supplied }) {
                         monsterDisplayName(monster),
                         monster.count > 1 ? ` \xD7${monster.count}` : ""
                       ] }),
-                      tab === "passive" ? /* @__PURE__ */ jsxs26(Fragment8, { children: [
+                      tab === "passive" ? /* @__PURE__ */ jsxs26(Fragment9, { children: [
                         /* @__PURE__ */ jsx28("h4", { children: phase ? "Global Passive" : "Passive Skill" }),
                         /* @__PURE__ */ jsx28(PassivePanel, { entries }),
-                        phase && /* @__PURE__ */ jsxs26(Fragment8, { children: [
+                        phase && /* @__PURE__ */ jsxs26(Fragment9, { children: [
                           /* @__PURE__ */ jsxs26("h4", { children: [
                             "Phase Effects \xB7 ",
                             phase.name
@@ -88066,21 +91025,39 @@ function EnemyInspection({ slug, encounter: supplied }) {
       ),
       !phase && detailFor(slug)?.notes.some((n) => n.text.trim()) && /* @__PURE__ */ jsxs26("section", { className: "enemy-notes", "aria-labelledby": "enemy-notes-title", children: [
         /* @__PURE__ */ jsxs26("header", { children: [
-          /* @__PURE__ */ jsx28(HeartPulse3, { size: 18 }),
+          /* @__PURE__ */ jsx28(HeartPulse2, { size: 18 }),
           /* @__PURE__ */ jsx28("h3", { id: "enemy-notes-title", children: "L\u01B0u \xFD trong tr\u1EADn" }),
           /* @__PURE__ */ jsx28(Clock33, { size: 15 })
         ] }),
         /* @__PURE__ */ jsx28(QuickNotes, { detail: detailFor(slug) })
       ] })
     ] }, phase?.id || slug),
-    phase && /* @__PURE__ */ jsx28(PhaseStrategy, { phase }),
+    phase && slug !== "darkon-the-conductor" && /* @__PURE__ */ jsx28(PhaseStrategy, { phase }),
     /* @__PURE__ */ jsx28(BossGlobalTimeline, { slug })
   ] });
 }
 
+// src/features/ultra/EquipmentTitle.tsx
+import { Fragment as Fragment10, jsx as jsx29, jsxs as jsxs27 } from "react/jsx-runtime";
+var lineBreaks = {
+  "Greatsword of Aegir Nameless Hunter": ["Greatsword of Aegir", "Nameless Hunter"],
+  "Necrotic Blade of the Underworld": ["Necrotic Blade of the", "Underworld"],
+  "Malgor's ShadowFlame Blade": ["Malgor's ShadowFlame", "Blade"],
+  "Darkon's Debris 2 (Reconstructed)": ["Darkon's Debris 2", "(Reconstructed)"]
+};
+function EquipmentTitle({ name }) {
+  const lines = lineBreaks[name];
+  return lines ? /* @__PURE__ */ jsxs27(Fragment10, { children: [
+    lines[0],
+    /* @__PURE__ */ jsx29("br", {}),
+    " ",
+    lines[1]
+  ] }) : name;
+}
+
 // src/features/ultra/RPGEquipmentSelector.tsx
 import { useEffect as useEffect7, useRef as useRef3, useState as useState18 } from "react";
-import { ChevronLeft, ChevronRight as ChevronRight3, Swords as Swords8, Shield as Shield9, Shirt, Package as Package3 } from "lucide-react";
+import { ChevronLeft, ChevronRight as ChevronRight3, Swords as Swords7, Shield as Shield9, Shirt, Package as Package4 } from "lucide-react";
 
 // src/lib/equipment-category.mjs
 var aliases = { weapon: "weapon", weapons: "weapon", "v\u0169 kh\xED": "weapon", armor: "armor", armors: "armor", "gi\xE1p": "armor", helm: "helm", helms: "helm", helmet: "helm", helmets: "helm", "m\u0169": "helm", cape: "cape", capes: "cape", "\xE1o cho\xE0ng": "cape" };
@@ -88099,14 +91076,15 @@ function selectEquipment(routes, filter, selectedId) {
 }
 
 // src/features/ultra/RPGEquipmentSelector.tsx
-import { Fragment as Fragment9, jsx as jsx29, jsxs as jsxs27 } from "react/jsx-runtime";
-function EquipmentArtwork({ route, thumbnail = false }) {
+import { Fragment as Fragment11, jsx as jsx30, jsxs as jsxs28 } from "react/jsx-runtime";
+function EquipmentArtwork({ route, thumbnail = false, bossSlug }) {
   const [failed, setFailed] = useState18(false);
-  const asset = aqw_assets_default.find((a) => a.assetId === route.image && a.verificationStatus === "verified" && a.usageStatus === "approved" && a.imagePath) || equipment_default.assets.find((a) => a.id === route.image && a.verificationStatus === "verified" && a.usageStatus === "approved");
-  const category = equipmentCategory(route.category), Icon = category === "weapon" ? Swords8 : category === "armor" ? Shirt : category === "helm" || category === "cape" ? Shield9 : Package3;
-  return asset && !failed ? /* @__PURE__ */ jsx29("img", { src: asset.imagePath, alt: thumbnail ? "" : route.itemName, width: asset.width || 320, height: asset.height || 320, loading: thumbnail ? "lazy" : "eager", decoding: "async", onError: () => setFailed(true) }) : /* @__PURE__ */ jsx29("span", { className: "equipment-type-fallback", role: thumbnail ? void 0 : "img", "aria-label": thumbnail ? void 0 : route.itemName, children: /* @__PURE__ */ jsx29(Icon, { size: thumbnail ? 28 : 80, "aria-hidden": "true" }) });
+  const editorialArtwork = thalunethEquipmentFor(bossSlug, route.itemName)?.artwork;
+  const asset = aqw_assets_default.find((a) => a.assetId === route.image && a.verificationStatus === "verified" && a.usageStatus === "approved" && a.imagePath) || equipment_default.assets.find((a) => a.id === route.image && a.verificationStatus === "verified" && a.usageStatus === "approved") || (editorialArtwork?.id === route.image ? editorialArtwork : void 0);
+  const category = equipmentCategory(route.category), Icon = category === "weapon" ? Swords7 : category === "armor" ? Shirt : category === "helm" || category === "cape" ? Shield9 : Package4;
+  return asset && !failed ? /* @__PURE__ */ jsx30("img", { src: asset.imagePath, alt: thumbnail ? "" : route.itemName, width: asset.width || 320, height: asset.height || 320, loading: thumbnail ? "lazy" : "eager", decoding: "async", onError: () => setFailed(true) }) : /* @__PURE__ */ jsx30("span", { className: "equipment-type-fallback", role: thumbnail ? void 0 : "img", "aria-label": thumbnail ? void 0 : route.itemName, children: /* @__PURE__ */ jsx30(Icon, { size: thumbnail ? 28 : 80, "aria-hidden": "true" }) });
 }
-function RPGEquipmentSelector({ routes, renderDetails }) {
+function RPGEquipmentSelector({ routes, renderDetails, bossSlug }) {
   const [filter, setFilter] = useState18("all"), [selectedId, setSelectedId] = useState18(routes[0]?.id);
   const strip = useRef3(null);
   const { choices, selected } = selectEquipment(routes, filter, selectedId);
@@ -88135,55 +91113,56 @@ function RPGEquipmentSelector({ routes, renderDetails }) {
     const el = strip.current;
     if (el) el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
-  const item = selected && equipmentFor(selected.itemName);
-  return /* @__PURE__ */ jsxs27("div", { className: "rpg-equipment-selector", children: [
-    /* @__PURE__ */ jsx29("div", { className: "challenge-filters equipment-type-filters", role: "group", "aria-label": "Lo\u1EA1i trang b\u1ECB", children: equipmentFilters.map((f) => /* @__PURE__ */ jsx29("button", { "aria-pressed": filter === f.id, onClick: () => setFilter(f.id), children: f.label }, f.id)) }),
-    selected ? /* @__PURE__ */ jsxs27(Fragment9, { children: [
-      /* @__PURE__ */ jsxs27("div", { className: "equipment-strip-navigation", children: [
-        /* @__PURE__ */ jsx29("button", { className: "equipment-strip-arrow", "aria-label": "Trang b\u1ECB tr\u01B0\u1EDBc", disabled: edges.start, onClick: () => move(-1), children: /* @__PURE__ */ jsx29(ChevronLeft, { size: 18 }) }),
-        /* @__PURE__ */ jsx29("div", { className: "equipment-selection-strip ultra-equipment-gallery", ref: strip, role: "group", "aria-label": "Ch\u1ECDn trang b\u1ECB", children: choices.map((route) => /* @__PURE__ */ jsx29("button", { className: `equipment-thumbnail ultra-equipment-choice ${selected.id === route.id ? "selected" : ""}`, title: route.itemName, "aria-label": route.itemName, "aria-pressed": selected.id === route.id, onClick: () => setSelectedId(route.id), children: /* @__PURE__ */ jsx29(EquipmentArtwork, { route, thumbnail: true }, route.image) }, route.id)) }, filter),
-        /* @__PURE__ */ jsx29("button", { className: "equipment-strip-arrow", "aria-label": "Trang b\u1ECB ti\u1EBFp theo", disabled: edges.end, onClick: () => move(1), children: /* @__PURE__ */ jsx29(ChevronRight3, { size: 18 }) })
+  const item = selected && equipmentFor(selected.itemName, bossSlug);
+  const selectedTitle = selected && selected.itemName;
+  return /* @__PURE__ */ jsxs28("div", { className: "rpg-equipment-selector", children: [
+    /* @__PURE__ */ jsx30("div", { className: "challenge-filters equipment-type-filters", role: "group", "aria-label": "Lo\u1EA1i trang b\u1ECB", children: equipmentFilters.map((f) => /* @__PURE__ */ jsx30("button", { "aria-pressed": filter === f.id, onClick: () => setFilter(f.id), children: f.label }, f.id)) }),
+    selected ? /* @__PURE__ */ jsxs28(Fragment11, { children: [
+      /* @__PURE__ */ jsxs28("div", { className: "equipment-strip-navigation", children: [
+        /* @__PURE__ */ jsx30("button", { className: "equipment-strip-arrow", "aria-label": "Trang b\u1ECB tr\u01B0\u1EDBc", disabled: edges.start, onClick: () => move(-1), children: /* @__PURE__ */ jsx30(ChevronLeft, { size: 18 }) }),
+        /* @__PURE__ */ jsx30("div", { className: "equipment-selection-strip ultra-equipment-gallery", ref: strip, role: "group", "aria-label": "Ch\u1ECDn trang b\u1ECB", children: choices.map((route) => /* @__PURE__ */ jsx30("button", { className: `equipment-thumbnail ultra-equipment-choice ${selected.id === route.id ? "selected" : ""}`, title: route.itemName, "aria-label": route.itemName, "aria-pressed": selected.id === route.id, onClick: () => setSelectedId(route.id), children: /* @__PURE__ */ jsx30(EquipmentArtwork, { route, bossSlug, thumbnail: true }, route.image) }, route.id)) }, filter),
+        /* @__PURE__ */ jsx30("button", { className: "equipment-strip-arrow", "aria-label": "Trang b\u1ECB ti\u1EBFp theo", disabled: edges.end, onClick: () => move(1), children: /* @__PURE__ */ jsx30(ChevronRight3, { size: 18 }) })
       ] }),
-      /* @__PURE__ */ jsxs27("div", { className: "equipment-selection-meta", children: [
-        /* @__PURE__ */ jsx29("span", { children: "SELECTED EQUIPMENT" }),
-        /* @__PURE__ */ jsxs27("span", { children: [
+      /* @__PURE__ */ jsxs28("div", { className: "equipment-selection-meta", children: [
+        /* @__PURE__ */ jsx30("span", { children: "SELECTED EQUIPMENT" }),
+        /* @__PURE__ */ jsxs28("span", { children: [
           choices.findIndex((r) => r.id === selected.id) + 1,
           " / ",
           choices.length
         ] })
       ] }),
-      /* @__PURE__ */ jsxs27("div", { className: "rpg-equipment-preview", "data-equipment-id": selected.canonicalId || selected.id, children: [
-        /* @__PURE__ */ jsx29("div", { className: "equipment-large-art", children: /* @__PURE__ */ jsx29(EquipmentArtwork, { route: selected }, selected.image) }),
-        /* @__PURE__ */ jsxs27("div", { className: "equipment-selected-content", children: [
-          /* @__PURE__ */ jsxs27("p", { className: "equipment-selected-type", children: [
+      /* @__PURE__ */ jsxs28("div", { className: "rpg-equipment-preview", "data-equipment-id": selected.canonicalId || selected.id, children: [
+        /* @__PURE__ */ jsx30("div", { className: "equipment-large-art", children: /* @__PURE__ */ jsx30(EquipmentArtwork, { route: selected, bossSlug }, selected.image) }),
+        /* @__PURE__ */ jsxs28("div", { className: "equipment-selected-content", children: [
+          /* @__PURE__ */ jsxs28("p", { className: "equipment-selected-type", children: [
             equipmentCategoryLabel(item?.equipmentType || selected.category),
             selected.group === "empowered" ? " \xB7 EMPOWERED" : ""
           ] }),
-          /* @__PURE__ */ jsx29("h3", { children: selected.itemName }),
-          /* @__PURE__ */ jsx29(EquipmentStatStrip, { name: selected.itemName }),
-          /* @__PURE__ */ jsx29(MaterialRequirements, { name: selected.itemName }),
+          /* @__PURE__ */ jsx30("h3", { className: "equipment-selected-title", title: selectedTitle, children: /* @__PURE__ */ jsx30(EquipmentTitle, { name: selectedTitle ?? selected.itemName }) }),
+          /* @__PURE__ */ jsx30(EquipmentStatStrip, { name: selected.itemName, bossSlug }),
+          /* @__PURE__ */ jsx30(MaterialRequirements, { name: selected.itemName, bossSlug }),
           renderDetails(selected)
         ] })
       ] }, selected.id)
-    ] }) : /* @__PURE__ */ jsx29("p", { className: "ultra-empty", role: "status", children: "Kh\xF4ng c\xF3 trang b\u1ECB thu\u1ED9c lo\u1EA1i n\xE0y." })
+    ] }) : /* @__PURE__ */ jsx30("p", { className: "ultra-empty", role: "status", children: "Kh\xF4ng c\xF3 trang b\u1ECB thu\u1ED9c lo\u1EA1i n\xE0y." })
   ] });
 }
 
 // src/features/challenges/ChallengeCodex.tsx
-import { Fragment as Fragment10, jsx as jsx30, jsxs as jsxs28 } from "react/jsx-runtime";
+import { Fragment as Fragment12, jsx as jsx31, jsxs as jsxs29 } from "react/jsx-runtime";
 var challenges = catalog_default2;
 function ChallengeTeams({ teams }) {
   const [selected, setSelected] = useState19(0);
   const team = teams[selected] || teams[0];
   if (!team) return null;
-  return /* @__PURE__ */ jsxs28("section", { className: "ultra-section", children: [
-    /* @__PURE__ */ jsx30("h2", { children: "Recommended Teams" }),
-    /* @__PURE__ */ jsx30("div", { className: "challenge-stage-selector", children: teams.map((t, i) => /* @__PURE__ */ jsxs28("button", { "aria-pressed": selected === i, onClick: () => setSelected(i), title: t.name, children: [
+  return /* @__PURE__ */ jsxs29("section", { className: "ultra-section", children: [
+    /* @__PURE__ */ jsx31("h2", { children: "Recommended Teams" }),
+    /* @__PURE__ */ jsx31("div", { className: "challenge-stage-selector", children: teams.map((t, i) => /* @__PURE__ */ jsxs29("button", { "aria-pressed": selected === i, onClick: () => setSelected(i), title: t.name, children: [
       "TEAM ",
       i + 1
     ] }, t.id)) }),
-    /* @__PURE__ */ jsx30("p", { children: team.name }),
-    /* @__PURE__ */ jsx30("div", { className: "team-assignment-list", children: team.assignments.map((a) => /* @__PURE__ */ jsx30(AssignmentCard, { assignment: a }, team.id + a.id)) })
+    /* @__PURE__ */ jsx31("p", { children: team.name }),
+    /* @__PURE__ */ jsx31("div", { className: "team-assignment-list", children: team.assignments.map((a) => /* @__PURE__ */ jsx31(AssignmentCard, { assignment: a }, team.id + a.id)) })
   ] });
 }
 function routeGroup(type) {
@@ -88211,77 +91190,77 @@ function ChallengeDetail({ summary }) {
     return () => controller.abort();
   }, [summary.id, summary.bodyUrl, key2]);
   const stage = data?.stages[index];
-  return /* @__PURE__ */ jsxs28("main", { id: "main", className: "ultra-codex challenge-codex", children: [
-    /* @__PURE__ */ jsx30("div", { className: "ultra-back-row", children: /* @__PURE__ */ jsxs28("a", { className: "ultra-back", href: routeGroup(summary.type), children: [
-      /* @__PURE__ */ jsx30(ArrowLeft, { size: 17 }),
+  return /* @__PURE__ */ jsxs29("main", { id: "main", className: "ultra-codex challenge-codex", children: [
+    /* @__PURE__ */ jsx31("div", { className: "ultra-back-row", children: /* @__PURE__ */ jsxs29("a", { className: "ultra-back", href: routeGroup(summary.type), children: [
+      /* @__PURE__ */ jsx31(ArrowLeft, { size: 17 }),
       "Quay l\u1EA1i danh s\xE1ch"
     ] }) }),
-    /* @__PURE__ */ jsxs28("section", { className: "ultra-hero " + (!summary.image ? "challenge-no-art" : ""), children: [
-      /* @__PURE__ */ jsx30(BossOfficialTitle, { name: summary.name, eyebrow: summary.type.replaceAll("_", " ") }),
-      /* @__PURE__ */ jsxs28("div", { className: "ultra-hero-copy", children: [
-        /* @__PURE__ */ jsx30("p", { className: "ultra-description", children: summary.description }),
-        /* @__PURE__ */ jsxs28("dl", { className: "ultra-hero-meta", children: [
-          /* @__PURE__ */ jsxs28("div", { children: [
-            /* @__PURE__ */ jsx30("dt", { children: "Map / Access Hub" }),
-            /* @__PURE__ */ jsx30("dd", { children: summary.map && "/join " + summary.map })
+    /* @__PURE__ */ jsxs29("section", { className: "ultra-hero " + (!summary.image ? "challenge-no-art" : ""), children: [
+      /* @__PURE__ */ jsx31(BossOfficialTitle, { name: summary.name, eyebrow: summary.type.replaceAll("_", " ") }),
+      /* @__PURE__ */ jsxs29("div", { className: "ultra-hero-copy", children: [
+        /* @__PURE__ */ jsx31("p", { className: "ultra-description", children: summary.description }),
+        /* @__PURE__ */ jsxs29("dl", { className: "ultra-hero-meta", children: [
+          /* @__PURE__ */ jsxs29("div", { children: [
+            /* @__PURE__ */ jsx31("dt", { children: "Map / Access Hub" }),
+            /* @__PURE__ */ jsx31("dd", { children: summary.map && "/join " + summary.map })
           ] }),
-          summary.levelRequirement != null && /* @__PURE__ */ jsxs28("div", { children: [
-            /* @__PURE__ */ jsx30("dt", { children: "Level y\xEAu c\u1EA7u" }),
-            /* @__PURE__ */ jsx30("dd", { children: summary.levelRequirement })
+          summary.levelRequirement != null && /* @__PURE__ */ jsxs29("div", { children: [
+            /* @__PURE__ */ jsx31("dt", { children: "Level y\xEAu c\u1EA7u" }),
+            /* @__PURE__ */ jsx31("dd", { children: summary.levelRequirement })
           ] }),
-          summary.partySize != null && /* @__PURE__ */ jsxs28("div", { children: [
-            /* @__PURE__ */ jsx30("dt", { children: "Party / Room limit" }),
-            /* @__PURE__ */ jsx30("dd", { children: summary.partySize })
+          summary.partySize != null && /* @__PURE__ */ jsxs29("div", { children: [
+            /* @__PURE__ */ jsx31("dt", { children: "Party / Room limit" }),
+            /* @__PURE__ */ jsx31("dd", { children: summary.partySize })
           ] })
         ] }),
-        data && /* @__PURE__ */ jsxs28("details", { className: "challenge-unlock", children: [
-          /* @__PURE__ */ jsxs28("summary", { children: [
-            /* @__PURE__ */ jsx30(ScrollText, { size: 16 }),
+        data && /* @__PURE__ */ jsxs29("details", { className: "challenge-unlock", children: [
+          /* @__PURE__ */ jsxs29("summary", { children: [
+            /* @__PURE__ */ jsx31(ScrollText, { size: 16 }),
             "\u0110i\u1EC1u ki\u1EC7n m\u1EDF kh\xF3a"
           ] }),
-          /* @__PURE__ */ jsx30("ul", { children: data.unlockRequirements.map((s, i) => /* @__PURE__ */ jsx30("li", { children: s }, i)) })
+          /* @__PURE__ */ jsx31("ul", { children: data.unlockRequirements.map((s, i) => /* @__PURE__ */ jsx31("li", { children: s }, i)) })
         ] })
       ] }),
-      summary.image && /* @__PURE__ */ jsx30("div", { className: "ultra-hero-art", children: /* @__PURE__ */ jsx30(Asset, { id: summary.image, eager: true }) })
+      summary.image && /* @__PURE__ */ jsx31("div", { className: "ultra-hero-art", children: /* @__PURE__ */ jsx31(Asset, { id: summary.image, eager: true }) })
     ] }),
-    !data ? /* @__PURE__ */ jsx30("p", { role: "status", children: error || "\u0110ang t\u1EA3i c\xE1c Stage\u2026" }) : /* @__PURE__ */ jsxs28(Fragment10, { children: [
-      data.progressionRelation && /* @__PURE__ */ jsxs28("nav", { className: "celestial-path", "aria-label": "Celestial Progression", children: [
-        /* @__PURE__ */ jsx30("div", { children: data.progressionRelation.branches.map((id) => {
+    !data ? /* @__PURE__ */ jsx31("p", { role: "status", children: error || "\u0110ang t\u1EA3i c\xE1c Stage\u2026" }) : /* @__PURE__ */ jsxs29(Fragment12, { children: [
+      data.progressionRelation && /* @__PURE__ */ jsxs29("nav", { className: "celestial-path", "aria-label": "Celestial Progression", children: [
+        /* @__PURE__ */ jsx31("div", { children: data.progressionRelation.branches.map((id) => {
           const c = challenges.find((c2) => c2.id === id);
-          return /* @__PURE__ */ jsx30("a", { href: c.href, children: c.name }, id);
+          return /* @__PURE__ */ jsx31("a", { href: c.href, children: c.name }, id);
         }) }),
-        /* @__PURE__ */ jsx30(ChevronRight4, {}),
-        /* @__PURE__ */ jsxs28("a", { href: "/challenge-dungeon/ascension-of-the-eclipse", children: [
+        /* @__PURE__ */ jsx31(ChevronRight4, {}),
+        /* @__PURE__ */ jsxs29("a", { href: "/challenge-dungeon/ascension-of-the-eclipse", children: [
           "Ascension of the Eclipse ",
-          /* @__PURE__ */ jsx30("small", { children: "Rite of Ascension \xB7 Festival of Victors" })
+          /* @__PURE__ */ jsx31("small", { children: "Rite of Ascension \xB7 Festival of Victors" })
         ] })
       ] }),
-      /* @__PURE__ */ jsxs28("section", { className: "challenge-stage-inspection", children: [
-        /* @__PURE__ */ jsxs28("header", { className: "challenge-progress", children: [
-          /* @__PURE__ */ jsxs28("h2", { children: [
-            /* @__PURE__ */ jsx30(Swords9, { size: 20 }),
+      /* @__PURE__ */ jsxs29("section", { className: "challenge-stage-inspection", children: [
+        /* @__PURE__ */ jsxs29("header", { className: "challenge-progress", children: [
+          /* @__PURE__ */ jsxs29("h2", { children: [
+            /* @__PURE__ */ jsx31(Swords8, { size: 20 }),
             "Dungeon / Encounter Stages"
           ] }),
-          /* @__PURE__ */ jsxs28("span", { children: [
+          /* @__PURE__ */ jsxs29("span", { children: [
             done.length,
             "/",
             data.stages.length,
             " \u0111\xE3 \u0111\xE1nh d\u1EA5u"
           ] }),
-          /* @__PURE__ */ jsx30("progress", { value: done.length, max: data.stages.length })
+          /* @__PURE__ */ jsx31("progress", { value: done.length, max: data.stages.length })
         ] }),
-        /* @__PURE__ */ jsx30("div", { className: "challenge-stage-selector", role: "group", "aria-label": "Ch\u1ECDn Stage", children: data.stages.map((s, i) => /* @__PURE__ */ jsxs28("button", { type: "button", title: s.name, "aria-pressed": index === i, onClick: () => setIndex(i), children: [
+        /* @__PURE__ */ jsx31("div", { className: "challenge-stage-selector", role: "group", "aria-label": "Ch\u1ECDn Stage", children: data.stages.map((s, i) => /* @__PURE__ */ jsxs29("button", { type: "button", title: s.name, "aria-pressed": index === i, onClick: () => setIndex(i), children: [
           String(i + 1).padStart(2, "0"),
-          done.includes(s.id) && /* @__PURE__ */ jsx30(Check2, { size: 12 })
+          done.includes(s.id) && /* @__PURE__ */ jsx31(Check2, { size: 12 })
         ] }, s.id)) }),
-        stage && /* @__PURE__ */ jsxs28("div", { className: "challenge-stage-content", "data-stage-id": stage.id, children: [
-          /* @__PURE__ */ jsxs28("header", { children: [
-            /* @__PURE__ */ jsxs28("div", { children: [
-              /* @__PURE__ */ jsx30("small", { children: stage.stageType.replaceAll("_", " ") }),
-              /* @__PURE__ */ jsx30("h3", { children: stage.name })
+        stage && /* @__PURE__ */ jsxs29("div", { className: "challenge-stage-content", "data-stage-id": stage.id, children: [
+          /* @__PURE__ */ jsxs29("header", { children: [
+            /* @__PURE__ */ jsxs29("div", { children: [
+              /* @__PURE__ */ jsx31("small", { children: stage.stageType.replaceAll("_", " ") }),
+              /* @__PURE__ */ jsx31("h3", { children: stage.name })
             ] }),
-            /* @__PURE__ */ jsxs28("label", { children: [
-              /* @__PURE__ */ jsx30("input", { type: "checkbox", checked: done.includes(stage.id), onChange: () => {
+            /* @__PURE__ */ jsxs29("label", { children: [
+              /* @__PURE__ */ jsx31("input", { type: "checkbox", checked: done.includes(stage.id), onChange: () => {
                 const next = done.includes(stage.id) ? done.filter((id) => id !== stage.id) : [...done, stage.id];
                 setDone(next);
                 setSaveError(writeStored(key2, next) ? "" : "Kh\xF4ng l\u01B0u \u0111\u01B0\u1EE3c ti\u1EBFn \u0111\u1ED9; ch\u1EC9 gi\u1EEF trong phi\xEAn n\xE0y.");
@@ -88289,41 +91268,41 @@ function ChallengeDetail({ summary }) {
               "Ho\xE0n th\xE0nh Stage"
             ] })
           ] }),
-          saveError && /* @__PURE__ */ jsx30("p", { role: "status", children: saveError }),
-          /* @__PURE__ */ jsx30("p", { className: "challenge-tracker-note", children: "Checklist th\u1EE7 c\xF4ng, kh\xF4ng \u0111\u1ED3ng b\u1ED9 t\xE0i kho\u1EA3n AQW." }),
-          stage.mechanics.length > 0 && /* @__PURE__ */ jsxs28("div", { className: "stage-mechanic-summary", children: [
-            /* @__PURE__ */ jsx30("h4", { children: "\u0110i\u1EC1u ki\u1EC7n \u0111\u1EB7c bi\u1EC7t" }),
-            /* @__PURE__ */ jsx30("ul", { children: stage.mechanics.slice(0, 8).map((s, i) => /* @__PURE__ */ jsx30("li", { children: s }, i)) })
+          saveError && /* @__PURE__ */ jsx31("p", { role: "status", children: saveError }),
+          /* @__PURE__ */ jsx31("p", { className: "challenge-tracker-note", children: "Checklist th\u1EE7 c\xF4ng, kh\xF4ng \u0111\u1ED3ng b\u1ED9 t\xE0i kho\u1EA3n AQW." }),
+          stage.mechanics.length > 0 && /* @__PURE__ */ jsxs29("div", { className: "stage-mechanic-summary", children: [
+            /* @__PURE__ */ jsx31("h4", { children: "\u0110i\u1EC1u ki\u1EC7n \u0111\u1EB7c bi\u1EC7t" }),
+            /* @__PURE__ */ jsx31("ul", { children: stage.mechanics.slice(0, 8).map((s, i) => /* @__PURE__ */ jsx31("li", { children: s }, i)) })
           ] }),
-          /* @__PURE__ */ jsx30("ul", { className: "stage-objectives", children: stage.objectives.map((s) => /* @__PURE__ */ jsx30("li", { children: s }, s)) }),
-          stage.encounter && /* @__PURE__ */ jsx30(EnemyInspection, { slug: stage.id, encounter: stage.encounter }, stage.id),
-          /* @__PURE__ */ jsxs28("div", { className: "challenge-tactical-notes", children: [
-            /* @__PURE__ */ jsx30("h4", { children: "M\u1EE5c ti\xEAu & chi\u1EBFn thu\u1EADt" }),
-            stage.strategy.length ? /* @__PURE__ */ jsx30("ul", { children: stage.strategy.map((s, i) => /* @__PURE__ */ jsx30("li", { children: s }, i)) }) : /* @__PURE__ */ jsx30("ul", { children: stage.mechanics.map((s, i) => /* @__PURE__ */ jsx30("li", { children: s }, i)) })
+          /* @__PURE__ */ jsx31("ul", { className: "stage-objectives", children: stage.objectives.map((s) => /* @__PURE__ */ jsx31("li", { children: s }, s)) }),
+          stage.encounter && /* @__PURE__ */ jsx31(EnemyInspection, { slug: stage.id, encounter: stage.encounter }, stage.id),
+          /* @__PURE__ */ jsxs29("div", { className: "challenge-tactical-notes", children: [
+            /* @__PURE__ */ jsx31("h4", { children: "M\u1EE5c ti\xEAu & chi\u1EBFn thu\u1EADt" }),
+            stage.strategy.length ? /* @__PURE__ */ jsx31("ul", { children: stage.strategy.map((s, i) => /* @__PURE__ */ jsx31("li", { children: s }, i)) }) : /* @__PURE__ */ jsx31("ul", { children: stage.mechanics.map((s, i) => /* @__PURE__ */ jsx31("li", { children: s }, i)) })
           ] }),
-          /* @__PURE__ */ jsxs28("details", { children: [
-            /* @__PURE__ */ jsx30("summary", { children: "C\u01A1 ch\u1EBF v\xE0 h\u01B0\u1EDBng d\u1EABn chi ti\u1EBFt c\u1EE7a Stage" }),
-            /* @__PURE__ */ jsx30(RichContent, { blocks: stage.sourceBlocks })
+          /* @__PURE__ */ jsxs29("details", { children: [
+            /* @__PURE__ */ jsx31("summary", { children: "C\u01A1 ch\u1EBF v\xE0 h\u01B0\u1EDBng d\u1EABn chi ti\u1EBFt c\u1EE7a Stage" }),
+            /* @__PURE__ */ jsx31(RichContent, { blocks: stage.sourceBlocks })
           ] })
         ] }, stage.id)
       ] }),
-      data.recommendedTeams && /* @__PURE__ */ jsx30(ChallengeTeams, { teams: data.recommendedTeams }),
-      data.teams.length > 0 && /* @__PURE__ */ jsxs28("details", { className: "challenge-team-guide", children: [
-        /* @__PURE__ */ jsx30("summary", { children: "Recommended Teams & Class Loadout" }),
-        /* @__PURE__ */ jsx30(RichContent, { blocks: data.teams })
+      data.recommendedTeams && /* @__PURE__ */ jsx31(ChallengeTeams, { teams: data.recommendedTeams }),
+      data.teams.length > 0 && /* @__PURE__ */ jsxs29("details", { className: "challenge-team-guide", children: [
+        /* @__PURE__ */ jsx31("summary", { children: "Recommended Teams & Class Loadout" }),
+        /* @__PURE__ */ jsx31(RichContent, { blocks: data.teams })
       ] }),
-      data.equipmentRoutes.length > 0 && /* @__PURE__ */ jsxs28("section", { className: "ultra-section", children: [
-        /* @__PURE__ */ jsx30("h2", { children: "Equipment & Rewards" }),
-        /* @__PURE__ */ jsx30(RPGEquipmentSelector, { routes: data.equipmentRoutes, renderDetails: (r) => /* @__PURE__ */ jsxs28(Fragment10, { children: [
-          /* @__PURE__ */ jsx30("p", { children: r.note }),
-          /* @__PURE__ */ jsx30("a", { href: r.source, target: "_blank", rel: "noreferrer", children: "Wiki v\u1EADt ph\u1EA9m" })
+      data.equipmentRoutes.length > 0 && /* @__PURE__ */ jsxs29("section", { className: "ultra-section", children: [
+        /* @__PURE__ */ jsx31("h2", { children: "Equipment & Rewards" }),
+        /* @__PURE__ */ jsx31(RPGEquipmentSelector, { routes: data.equipmentRoutes, renderDetails: (r) => /* @__PURE__ */ jsxs29(Fragment12, { children: [
+          /* @__PURE__ */ jsx31("p", { children: r.note }),
+          /* @__PURE__ */ jsx31("a", { href: r.source, target: "_blank", rel: "noreferrer", children: "Wiki v\u1EADt ph\u1EA9m" })
         ] }) })
       ] }),
-      data.progression.length > 0 && /* @__PURE__ */ jsxs28("details", { className: "challenge-progression", children: [
-        /* @__PURE__ */ jsx30("summary", { children: "Quest / Materials / Rewards" }),
-        data.progression.map((s) => /* @__PURE__ */ jsxs28("section", { children: [
-          /* @__PURE__ */ jsx30("h3", { children: s.title }),
-          s.blocks && /* @__PURE__ */ jsx30(RichContent, { blocks: s.blocks })
+      data.progression.length > 0 && /* @__PURE__ */ jsxs29("details", { className: "challenge-progression", children: [
+        /* @__PURE__ */ jsx31("summary", { children: "Quest / Materials / Rewards" }),
+        data.progression.map((s) => /* @__PURE__ */ jsxs29("section", { children: [
+          /* @__PURE__ */ jsx31("h3", { children: s.title }),
+          s.blocks && /* @__PURE__ */ jsx31(RichContent, { blocks: s.blocks })
         ] }, s.id))
       ] })
     ] })

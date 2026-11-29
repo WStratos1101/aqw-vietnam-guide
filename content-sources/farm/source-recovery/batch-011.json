@@ -1,0 +1,544 @@
+{
+  "checkedAt": "2026-11-29",
+  "records": [
+    {
+      "id": "face-of-treachery",
+      "routeId": "wiki-location",
+      "method": "Merge",
+      "url": "https://aqwwiki.wikidot.com/face-of-treachery",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/face-of-treachery",
+        "sourceFile": "content-sources/farm/review/wiki/face-of-treachery.html",
+        "sourceHash": "1f1f90019cf323172aecbc571fa6651f193f88cca5fef9f4ed7429cc4feaeeeb"
+      },
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 30,
+          "targets": [
+            "Dragon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faces-of-violence",
+      "routeId": "wiki-location",
+      "method": "Merge",
+      "url": "https://aqwwiki.wikidot.com/faces-of-violence",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/faces-of-violence",
+        "sourceFile": "content-sources/farm/review/wiki/faces-of-violence.html",
+        "sourceHash": "0b67dbcc731d3eae1af57c3880ded4db1a60946fa5c7ded4c9d11a7fd230e0cc"
+      },
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 30,
+          "targets": [
+            "Human"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fiend-of-light",
+      "routeId": "wiki-location",
+      "method": "Quest",
+      "url": "https://aqwwiki.wikidot.com/fiend-of-light",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/fiend-of-light",
+        "sourceFile": "content-sources/farm/review/wiki/fiend-of-light.html",
+        "sourceHash": "331d58771c4ea4e837ab98f655df601078e20ca6fbe6ddebba10862f4fa1e4cf"
+      },
+      "questId": "queen-lynaria-s-quests:learn-from-the-past",
+      "rewardKind": "randomRewards"
+    },
+    {
+      "id": "fiendlord-s-claymore",
+      "routeId": "wiki-location",
+      "method": "Quest",
+      "url": "https://aqwwiki.wikidot.com/fiendlord-s-claymore",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/fiendlord-s-claymore",
+        "sourceFile": "content-sources/farm/equipment-sets/wiki/fiendlord-s-claymore.html",
+        "sourceHash": "b4f5f07fb0dc888cc2187293a1af0b4025fb2709f87d14f429b8be3417e0a2a2"
+      },
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 20,
+          "targets": [
+            "Dragon",
+            "Human",
+            "Undead",
+            "Chaos",
+            "Elemental"
+          ]
+        }
+      ],
+      "questId": "oversoul-spirit-s-quests:it-calls-to-you",
+      "rewardKind": "rewardChoices"
+    },
+    {
+      "id": "fire-champion-s-armor",
+      "routeId": "wiki-location",
+      "method": "Merge",
+      "url": "https://aqwwiki.wikidot.com/fire-champion-s-armor",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/fire-champion-s-armor",
+        "sourceFile": "content-sources/farm/review/wiki/fire-champion-s-armor.html",
+        "sourceHash": "9b337c7501ffaee245a7aa0cdfd85a308974e133223f82c4067ee93b9676fe9a"
+      },
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 50,
+          "targets": [
+            "Dragon"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frost-spiritreaver-s-cloak",
+      "routeId": "wiki-location",
+      "method": "Quest",
+      "url": "https://aqwwiki.wikidot.com/frost-spiritreaver-s-cloak",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/frost-spiritreaver-s-cloak",
+        "sourceFile": "content-sources/farm/review/wiki/frost-spiritreaver-s-cloak.html",
+        "sourceHash": "40d58ea740250968353daae24a2357da643e01de8cd0f26f798c5ceda8856787"
+      },
+      "questId": "abel-s-quests:cold-hearted-frost-spiritreaver-rewards",
+      "rewardKind": "rewardChoices"
+    },
+    {
+      "id": "frost-spiritreaver-s-hair",
+      "routeId": "wiki-location",
+      "method": "Quest",
+      "url": "https://aqwwiki.wikidot.com/frost-spiritreaver-s-hair",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/frost-spiritreaver-s-hair",
+        "sourceFile": "content-sources/farm/review/wiki/frost-spiritreaver-s-hair.html",
+        "sourceHash": "62c72729f04bd3faa6f46a37ccf53b99338c1faf868b4844bfe83fc4337258c4"
+      },
+      "questId": "abel-s-quests:cold-hearted-frost-spiritreaver-rewards",
+      "rewardKind": "rewardChoices"
+    },
+    {
+      "id": "frost-spiritreaver-s-locks",
+      "routeId": "wiki-location",
+      "method": "Quest",
+      "url": "https://aqwwiki.wikidot.com/frost-spiritreaver-s-locks",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/frost-spiritreaver-s-locks",
+        "sourceFile": "content-sources/farm/review/wiki/frost-spiritreaver-s-locks.html",
+        "sourceHash": "2bbfc0311d55b9a1c80e317df649402bb53d62442de4a2a511e541fbcff1832f"
+      },
+      "questId": "abel-s-quests:cold-hearted-frost-spiritreaver-rewards",
+      "rewardKind": "rewardChoices"
+    },
+    {
+      "id": "gluttony-s-maw",
+      "routeId": "wiki-location",
+      "method": "Merge",
+      "url": "https://aqwwiki.wikidot.com/gluttony-s-maw",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/gluttony-s-maw",
+        "sourceFile": "content-sources/farm/review/wiki/gluttony-s-maw.html",
+        "sourceHash": "6419b300a1952f25d700448b7f8e2c63e44a80883e806d8a2528fc691cba3fa3"
+      },
+      "boosts": [
+        {
+          "kind": "reputation",
+          "percent": 25
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "id": "golden-hanzo-void",
+      "routeId": "wiki-reviewed-merge",
+      "method": "Merge",
+      "url": "https://aqwwiki.wikidot.com/golden-hanzo-void"
+    },
+    {
+      "id": "greatblade-of-the-entwined-eclipse",
+      "routeId": "merge-1",
+      "method": "Merge",
+      "url": "https://aqwwiki.wikidot.com/greatblade-of-the-entwined-eclipse",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/greatblade-of-the-entwined-eclipse",
+        "sourceFile": "content-sources/farm/review/wiki/greatblade-of-the-entwined-eclipse.html",
+        "sourceHash": "a1be12d8e005829da72205a5fcce528d55e14f47388e87509258f0212603525a"
+      },
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51
+        }
+      ]
+    },
+    {
+      "id": "greatblade-of-the-midnight-sun",
+      "routeId": "merge-1",
+      "method": "Merge",
+      "url": "https://aqwwiki.wikidot.com/greatblade-of-the-midnight-sun",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/greatblade-of-the-midnight-sun",
+        "sourceFile": "content-sources/farm/review/wiki/greatblade-of-the-midnight-sun.html",
+        "sourceHash": "eaf38a3a06726aa63ee09ee821570d1b8eea5899a3ada10013898b157794e6a7"
+      },
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "id": "greatblade-of-the-solstice-moon",
+      "routeId": "merge-1",
+      "method": "Merge",
+      "url": "https://aqwwiki.wikidot.com/greatblade-of-the-solstice-moon",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/greatblade-of-the-solstice-moon",
+        "sourceFile": "content-sources/farm/review/wiki/greatblade-of-the-solstice-moon.html",
+        "sourceHash": "ce44450e4c6efc6bba1b5ef2da7d1764c7ac6ceb0b473ae54e33bb1a79abd2d1"
+      },
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "id": "head-of-the-legion-beast",
+      "routeId": "merge-1",
+      "method": "Merge",
+      "url": "https://aqwwiki.wikidot.com/head-of-the-legion-beast",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/head-of-the-legion-beast",
+        "sourceFile": "content-sources/farm/review/wiki/head-of-the-legion-beast.html",
+        "sourceHash": "03865cb7c55e5becad4be31e1c3165e28d96433f2f43bb0e2e5885d09c177140"
+      },
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 40,
+          "targets": [
+            "Human",
+            "Undead"
+          ]
+        },
+        {
+          "kind": "damageToTagged",
+          "percent": 30,
+          "targets": [
+            "Dragon"
+          ]
+        },
+        {
+          "kind": "gold",
+          "percent": 30
+        },
+        {
+          "kind": "experience",
+          "percent": 30
+        },
+        {
+          "kind": "reputation",
+          "percent": 30
+        },
+        {
+          "kind": "classPoints",
+          "percent": 30
+        }
+      ]
+    },
+    {
+      "id": "headless-pumpkin",
+      "routeId": "wiki-location",
+      "method": "Merge",
+      "url": "https://aqwwiki.wikidot.com/headless-pumpkin",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/headless-pumpkin",
+        "sourceFile": "content-sources/farm/review/wiki/headless-pumpkin.html",
+        "sourceHash": "87dddfcc1667871bf791fba0512bcbdcf9f63797da3a610f6e2345c2211e0306"
+      },
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 40,
+          "targets": [
+            "Elemental"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "headless-pumpkin-blade",
+      "routeId": "wiki-location",
+      "method": "Merge",
+      "url": "https://aqwwiki.wikidot.com/headless-pumpkin-blade",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/headless-pumpkin-blade",
+        "sourceFile": "content-sources/farm/equipment-sets/wiki/headless-pumpkin-blade.html",
+        "sourceHash": "dcbb189bc7f6da1129b0ac1223cc7143e5a0f4fb5205dd09dfeec429574cda64"
+      },
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 50,
+          "targets": [
+            "Elemental"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "headless-pumpkin-blades",
+      "routeId": "wiki-location",
+      "method": "Merge",
+      "url": "https://aqwwiki.wikidot.com/headless-pumpkin-blades",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/headless-pumpkin-blades",
+        "sourceFile": "content-sources/farm/equipment-sets/wiki/headless-pumpkin-blades.html",
+        "sourceHash": "666234026b01f2ed5074a4db782b41676454c55596883d2f4748f6ad96d4eeb4"
+      },
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 50,
+          "targets": [
+            "Elemental"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "helm-of-awe",
+      "routeId": "merge-1",
+      "method": "Merge",
+      "url": "https://aqwwiki.wikidot.com/helm-of-awe",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/helm-of-awe",
+        "sourceFile": "content-sources/farm/review/wiki/helm-of-awe.html",
+        "sourceHash": "a2bf11599920ca5faa9566b26dad42be90bb150a982573e537d0615c8106981d"
+      },
+      "boosts": [
+        {
+          "kind": "gold",
+          "percent": 25
+        },
+        {
+          "kind": "experience",
+          "percent": 25
+        },
+        {
+          "kind": "reputation",
+          "percent": 25
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25
+        }
+      ]
+    },
+    {
+      "id": "hollowborn-alignment-aspects",
+      "routeId": "wiki-location",
+      "method": "Quest",
+      "url": "https://aqwwiki.wikidot.com/hollowborn-alignment-aspects",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/hollowborn-alignment-aspects",
+        "sourceFile": "content-sources/farm/equipment-sets/wiki/hollowborn-alignment-aspects.html",
+        "sourceHash": "5efe4a339f840822ce27c882a52c4b6ca812fe22083c443818505e2090948158"
+      },
+      "boosts": [
+        {
+          "kind": "gold",
+          "percent": 25
+        }
+      ],
+      "questId": "lae-s-quests:shadows-of-disdain",
+      "rewardKind": "fixedRewards",
+      "descriptionVi": "Nhiều thế kỷ sau khi Queen of Monsters bị phong ấn, Chaos đã tha hóa và hợp nhất Xing và Xang thành ChaosLord Xiang. Giờ đây, bóng tối đã mang hình hài của cả Thiện lẫn Ác."
+    },
+    {
+      "id": "hollowborn-dragonslayer-s-blade",
+      "routeId": "wiki-location",
+      "method": "Merge",
+      "url": "https://aqwwiki.wikidot.com/hollowborn-dragonslayer-s-blade",
+      "snapshot": {
+        "url": "https://aqwwiki.wikidot.com/hollowborn-dragonslayer-s-blade",
+        "sourceFile": "content-sources/farm/review/wiki/hollowborn-dragonslayer-s-blade.html",
+        "sourceHash": "96788f3bccdf6836b87429076efb16c054fbdd0d7747865fa54f8cefc39998ec"
+      },
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 60,
+          "targets": [
+            "Dragon"
+          ]
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://aqwwiki.wikidot.com/abel-s-quests",
+      "sourceFile": "content-sources/class-acquisition/abel-s-quests.html",
+      "sourceHash": "62d6081de31c3f2fd05c4abb718e2a2d99ae2fa3d78706f920e1240d3a7068de"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/oversoul-spirit-s-quests",
+      "sourceFile": "content-sources/farm/equipment-sets/seed-research/oversoul-spirit-s-quests.html",
+      "sourceHash": "8f8326b8bd2d09a5a1817e9926a7aa72591109ae8b365696c83f4cad893d822b"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/lae-s-quests",
+      "sourceFile": "content-sources/farm/external-guide-evidence/wiki/lae-s-quests.html",
+      "sourceHash": "76dbe6b61098c1a06fe068903e458ab78c6a93521069aae393efb13155d99580"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/nulgath-diamond-shop",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/nulgath-diamond-shop.html",
+      "sourceHash": "9d1623a69978fa1ac2b76f9eccabd487652c12d1b4ee79693634b312955f4e0f"
+    }
+  ],
+  "lynariaQuest": {
+    "id": "queen-lynaria-s-quests:learn-from-the-past",
+    "quest": "Learn from the Past",
+    "npc": "Queen Lynaria",
+    "location": "Darkplane",
+    "map": "/join darkplane",
+    "source": "https://aqwwiki.wikidot.com/queen-lynaria-s-quests",
+    "preconditions": [
+      "Hoàn thành Destroy the Beast."
+    ],
+    "requirements": [],
+    "rows": [
+      {
+        "name": "Crystallized Memory",
+        "itemId": "crystallized-memory",
+        "quantity": 10,
+        "source": "https://aqwwiki.wikidot.com/queen-lynaria-s-quests",
+        "map": "/join darkplane",
+        "monster": "Guardian Knight, Light Spirit, Shadow Beast (1), Shadow Beast (2), Victorious"
+      }
+    ],
+    "fixedRewards": [],
+    "rewardChoices": [],
+    "randomRewards": [
+      {
+        "name": "Fiend of Light",
+        "quantity": 1,
+        "wikiUrl": "https://aqwwiki.wikidot.com/fiend-of-light"
+      },
+      {
+        "name": "Fiend of Light Helm",
+        "quantity": 1
+      },
+      {
+        "name": "Fiend of Light Hair",
+        "quantity": 1
+      },
+      {
+        "name": "Fiend of Light Winged Hair",
+        "quantity": 1
+      },
+      {
+        "name": "Fiend of Light Blinded Hair",
+        "quantity": 1
+      },
+      {
+        "name": "Fiend of Light Locks",
+        "quantity": 1
+      },
+      {
+        "name": "Fiend of Light Helm + Locks",
+        "quantity": 1
+      },
+      {
+        "name": "Fiend of Light Backblades",
+        "quantity": 1
+      },
+      {
+        "name": "Fiend of Light Wings",
+        "quantity": 1
+      },
+      {
+        "name": "Fiend of Light Wings + Tail",
+        "quantity": 1
+      },
+      {
+        "name": "Fiend of Light Tail",
+        "quantity": 1
+      },
+      {
+        "name": "Fiend of Light Blade",
+        "quantity": 1
+      },
+      {
+        "name": "Doomed Fiend of Light Blade",
+        "quantity": 1
+      },
+      {
+        "name": "Fiend of Light Blades",
+        "quantity": 1
+      }
+    ],
+    "reward": "Fiend of Light là phần thưởng ngẫu nhiên.",
+    "evidence": [
+      {
+        "url": "https://aqwwiki.wikidot.com/queen-lynaria-s-quests"
+      },
+      {
+        "url": "https://aqwwiki.wikidot.com/darkplane"
+      }
+    ]
+  },
+  "goldenHanzo": {
+    "shop": "https://aqwwiki.wikidot.com/nulgath-diamond-shop",
+    "location": "https://aqwwiki.wikidot.com/evil-war-nulgath",
+    "map": "/join evilwarnul",
+    "rows": [
+      [
+        "Dark Crystal Shard",
+        45
+      ],
+      [
+        "Diamond of Nulgath",
+        75
+      ],
+      [
+        "Nulgath's Approval",
+        50
+      ],
+      [
+        "Tainted Gem",
+        45
+      ],
+      [
+        "Voucher of Nulgath (non-mem)",
+        1
+      ],
+      [
+        "Gold",
+        100000
+      ]
+    ]
+  },
+  "fiendshard": {
+    "url": "https://aqwwiki.wikidot.com/fiendshard",
+    "map": "/join fiendshard",
+    "npc": "Oversoul Spirit"
+  }
+}

@@ -1,8 +1,10 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { FarmMaterialTable } from "./FarmMaterialTable";
+import { FarmGuide } from "./FarmGuide";
 import "./farm-material-fold.css";
 import "./farm-refinement-v3.css";
 import { distinctMaterialQuestChoices, verifiedMaterialQuest } from "../../lib/farm-quest-display.mjs";
+import { guidePaths } from "../../lib/farm-details.mjs";
 import { materialQuestConditions, materialTableMaps } from "../../lib/farm-material-table.mjs";
 import registryData from "../../content/farm/quest-workflows.generated.json";
 import materialData from "../../content/farm/material-sources.generated.json";
@@ -45,7 +47,7 @@ function MaterialTable({ rows, onMaterial, modeId }: { rows: Row[]; onMaterial: 
 function QuestBody({ task, onMaterial, modeId, alreadyShown=[] }: { task: FarmTask; onMaterial: MaterialClick; modeId?: string; alreadyShown?: (string | null | undefined)[] }) {
   return <section className="fv32-facts">
     {distinctFarmText([task.quest || task.title || ""], alreadyShown).map(title=><h4 key={title}>{title}</h4>)}
-    {!!task.preconditions?.length && <div className="fv32-quest-conditions"><b>Điều kiện nhận Quest</b>
+    {!!task.preconditions?.length && <div className="fv32-quest-conditions"><b>{!task.quest && task.shopAccess ? "Điều kiện nhận" : "Điều kiện nhận Quest"}</b>
       <ul>{distinctFarmText(task.preconditions).map((condition, i) => <li key={i}>{friendly(condition)}</li>)}</ul>
     </div>}
     {!!task.ownedItems?.length && <div><b>Trang bị cần sở hữu (không tiêu hao):</b> {task.ownedItems.map(item => <button type="button" className="fv2-linkbutton" key={item.wikiUrl} onClick={()=>onMaterial(materialId(item.name))}>{item.name}</button>)}</div>}
@@ -54,6 +56,7 @@ function QuestBody({ task, onMaterial, modeId, alreadyShown=[] }: { task: FarmTa
     {task.location && distinctFarmText([task.location],[task.npc,task.map]).length>0 && <p><b>Nơi nhận:</b> {task.location}</p>}
     {!task.map && [...new Set(task.acceptanceMaps || [])].map(map=><p key={map}><code>{map}</code></p>)}
     {task.map && <p><code>{task.map}</code></p>}
+    {!task.quest && !task.purchase && task.shopAccess && <p>{friendly(task.shopAccess)}</p>}
     {task.purchase && <><p><b>Cách nhận:</b> Mua</p>{task.shop && <p><b>Shop:</b> {task.shop}</p>}
       {task.shopAccess && <p><b>Mở Shop:</b> {task.shopAccess}</p>}
       <div className="fv32-table-scroll" role="region" tabIndex={0} aria-label="Chi phí mua"><table><thead><tr><th>Giá mỗi món</th><th>Số lượng</th><th>Tổng chi phí</th></tr></thead>
@@ -214,6 +217,9 @@ export function FarmQuestWorkflow({ route, focus, onNavigate, materialsOnly=fals
   const { mode, tasks, finish, materials } = useFarmWorkflow(route, focus);
   const [insigniaView,setInsigniaView]=useState("quests");
   const showMaterials=materialsOnly||(mode?.id==="insignia"&&insigniaView==="materials");
+  const showMergeGuide = !showMaterials && route.method === "Merge" && !mode &&
+    !tasks.length && !route.farmTasks?.length &&
+    guidePaths(route).some(path => path.coverage === "acquisition_only" && path.steps.length > 1);
   const quest = tasks.find(task => task.id === focus.questId) || tasks[0];
   const [extra, setExtra] = useState<Record<string, Row>>({});
   useEffect(()=>setExtra({}),[route.id,mode?.id,focus.optionId,focus.dailyRuns]);
@@ -282,6 +288,7 @@ export function FarmQuestWorkflow({ route, focus, onNavigate, materialsOnly=fals
       <ol>{route.enhancementUnlock.steps.map((line,index)=><li key={index}>{line}</li>)}</ol>
       <p><a href={route.enhancementUnlock.source} target="_blank" rel="noopener noreferrer">Quest trên AQW Wiki</a> · <a href={route.enhancementUnlock.guideSource} target="_blank" rel="noopener noreferrer">Guide gốc và đoạn trích lưu trong repo</a></p>
     </section>}
+    {showMergeGuide && <FarmGuide itemId={itemId} route={route} />}
     {!showMaterials && <section aria-label="Quy trình Quest"><h3>{tasks.length?"1. Quy trình Quest":"Cách nhận"}</h3>
       {tasks.length>0 && <div className="fv31-step-numbers" role="tablist" aria-label="Các Quest" onKeyDown={event=>{
         if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;

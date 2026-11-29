@@ -30,6 +30,61 @@
       "url": "https://aqwwiki.wikidot.com/aranx-s-quests",
       "path": "content-sources/class-acquisition/aranx-s-quests.html",
       "sha256": "424b2db1ec91336d80bc47c3f873307ef8e14113dd1451d02adf83c78743123b"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/dilligas-merge-shop",
+      "path": "content-sources/farm/equipment-sets/seed-research/dilligas-merge-shop.html",
+      "sha256": "86cc9e164a9736867ad3649d3269cf24153acbe4169865560d156e126ea9261e"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/archfiend-warlord-merge",
+      "path": "content-sources/farm/equipment-sets/seed-research/archfiend-warlord-merge.html",
+      "sha256": "066f1bc5fc58db226f7cad8342406d9b55d3cc2af2342fb0eea3d0af37daa199"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/infernal-paradise-merge",
+      "path": "content-sources/farm/equipment-sets/wiki/infernal-paradise-merge.html",
+      "sha256": "4257ed83d96a457fe45676ac15fdb1985ea987df993f3b5b0c278623aff09483"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/infernal-paradise",
+      "path": "content-sources/farm/equipment-sets/wiki/infernal-paradise.html",
+      "sha256": "b469201637600ef961714f1db173b1d92194d1d31501f323105270777acec589"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/evil-war-nulgath",
+      "path": "content-sources/farm/equipment-sets/wiki/evil-war-nulgath.html",
+      "sha256": "32476bbb14b1e4c5cb6e69b1582a805e53aeeb34cdd860fb0f185e0e668043a1"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/ultra-drago",
+      "path": "content-sources/farm/review/wiki/ultra-drago.html",
+      "sha256": "4d9c13dee7023afecd8bb4bd1f5b5298bbc82e9710609e69d275a759a58592d5"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/re-s-quests",
+      "path": "content-sources/farm/review/wiki/re-s-quests.html",
+      "sha256": "3ba55c83e72a2bfab1de2fab6c07c2c6616a02a0b36950fb8fafe95509d9aa67"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
+      "path": "content-sources/farm/review/wiki/tercessuinotlim.html",
+      "sha256": "0e539c6b6a0b2a72d3f8b07d37c2607336ab21b38d6ea0bb79d8c908504c0364"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/lae-s-quests",
+      "path": "content-sources/farm/external-guide-evidence/wiki/lae-s-quests.html",
+      "sha256": "76dbe6b61098c1a06fe068903e458ab78c6a93521069aae393efb13155d99580"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/lost-ruins-war",
+      "path": "content-sources/farm/external-guide-evidence/wiki/lost-ruins-war.html",
+      "sha256": "082463247a025489e7781773f28e0d00e5eaf83b188b6fb955326f7dd5235b52"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/unidentified-25",
+      "path": "content-sources/farm/external-guide-evidence/wiki/unidentified-25.html",
+      "sha256": "9c13619c66b4b595143d8477ccc770b68aee38863bf1779894b0117e3cda825f"
     }
   ],
   "records": [
@@ -104,7 +159,12 @@
         "path": "content-sources/farm/review/wiki/ancient-shogun-helm.html",
         "sha256": "96427641118613b35faafee704f48c332065877702422a336cb3c50b88534259"
       },
-      "mergeShop": "dilligas-merge-shop"
+      "mergeShop": "dilligas-merge-shop",
+      "nestedMerges": [
+        "crypt-soldier-helmet",
+        "crypt-knight-helm",
+        "crypt-samurai-helmet"
+      ]
     },
     {
       "id": "arch-doomknight",
@@ -307,7 +367,17 @@
         "path": "content-sources/farm/review/wiki/archfiend-enchanted-orbs.html",
         "sha256": "a5f1d05e64cb37695631460e13db1a45fbccca0c7e0c5866e91d140e260d388c"
       },
-      "mergeShop": "archfiend-warlord-merge"
+      "mergeShop": "archfiend-warlord-merge",
+      "coRewardQuest": {
+        "id": "lae-s-quests:let-s-make-a-deal",
+        "inputName": "Fresh Soul?",
+        "inputId": "fresh-soul-question",
+        "inputMap": "/join citadel",
+        "rewards": [
+          "fresh-soul",
+          "unidentified-36"
+        ]
+      }
     },
     {
       "id": "archmage-class",
@@ -317,7 +387,13 @@
         "path": "content-sources/farm/equipment-sets/wiki/archmage-class.html",
         "sha256": "d3015f3ffd47e503b32284fc02321261689e806748bc93fe51db1f1acbec61aa"
       },
-      "questId": "warlic-s-quests:archmage-s-ascension"
+      "questId": "warlic-s-quests:archmage-s-ascension",
+      "questAccess": {
+        "map": "/join archmage",
+        "source": "archmage-location",
+        "requirement": "Must have Rank 10 Loremaster.",
+        "instruction": "Gặp Warlic tại /join archmage. Bắt đầu chuỗi khi đạt cấp 60, cần cấp 80 ở Book of Arcana: Arcane Sigil và Rank 10 Loremaster ở Archmage’s Ascension. Có thể đến từ Warlic tại /join dragonrune."
+      }
     },
     {
       "id": "astral-mantle",
@@ -336,6 +412,12 @@
         "percent": 35,
         "targets": [],
         "phrase": "all monsters"
+      },
+      "questAccess": {
+        "map": "/join archmage",
+        "source": "archmage-location",
+        "requirement": "Must be Level 100.",
+        "instruction": "Tại /join archmage, nói chuyện với Warlic. Hoàn thành Archmage’s Ascension và đạt cấp 100 để mở Lumina Elementi. Chuẩn bị riêng Valiance và Elysium, mỗi loại một lần."
       }
     },
     {
@@ -351,7 +433,93 @@
         "percent": 15,
         "targets": [],
         "phrase": "all monsters"
+      },
+      "questAccess": {
+        "map": "/join lostruinswar",
+        "source": "lost-ruins-war",
+        "requirement": "Must have completed the 'Celestial Realm at War' quest.",
+        "instruction": "Sau Celestial Realm at War, nhận quest từ Aranx. Khi đang nhận quest, hạ Underworld Hound (1) ở /join lostruins hoặc /join lostruinswar để lấy 500 Energy of Death.",
+        "references": [
+          "energy-of-death",
+          "lost-ruins"
+        ]
       }
     }
-  ]
+  ],
+  "accessCheckedAt": "2026-11-29",
+  "mergeAccess": {
+    "ultra-drago-merge": {
+      "npc": "Re (NPC)",
+      "map": "ultra-drago",
+      "proof": [
+        [
+          "ultra-drago",
+          "Must have completed the 'Mahapadma' quest to access this location."
+        ],
+        [
+          "ultra-drago",
+          "Only accessible to players level 80 and above."
+        ]
+      ],
+      "preconditions": [
+        "Hoàn thành Mahapadma.",
+        "Nhân vật cấp 80 trở lên."
+      ],
+      "instruction": "Tại /join ultradrago, nhận Drago, Tyrant of Astravia từ Re. Một lượt weekly cho 5 King Drago Insignia, đủ đổi cung khi bắt đầu từ 0.",
+      "quest": "re-s-quests:drago-tyrant-of-astravia",
+      "reward": "king-drago-insignia"
+    },
+    "dilligas-merge-shop": {
+      "npc": "Dilligas",
+      "map": "evil-war-nulgath",
+      "instruction": "Vào /join evilwarnul và mở Dilligas' Merge Shop từ Dilligas.",
+      "proof": [
+        [
+          "dilligas-merge-shop",
+          "Location: Dilligas (NPC) - Evil War Nulgath"
+        ]
+      ]
+    },
+    "archfiend-warlord-merge": {
+      "npc": "Lae",
+      "map": "tercessuinotlim",
+      "instruction": "Vào /join tercessuinotlim. Từ màn đầu đi trái, giữa, rồi lên trái để gặp Lae và mở ArchFiend Warlord Merge.",
+      "preconditions": [
+        "Hoàn thành Beyond the Portal để vào Tercessuinotlim."
+      ],
+      "proof": [
+        [
+          "archfiend-warlord-merge",
+          "Location: Lae - Tercessuinotlim"
+        ],
+        [
+          "tercessuinotlim",
+          "Must have completed the 'Beyond the Portal' quest to access this location."
+        ],
+        [
+          "tercessuinotlim",
+          "Lae: Left, center and upper left."
+        ]
+      ]
+    },
+    "infernal-paradise-merge": {
+      "npc": "Arthelyn (NPC)",
+      "map": "infernal-paradise",
+      "instruction": "Hoàn thành Azalith the Disavowed ở /join infernalparadise, sau đó mở Infernal Paradise Merge từ Arthelyn.",
+      "preconditions": [
+        "Hoàn thành Azalith the Disavowed."
+      ],
+      "proof": [
+        [
+          "infernal-paradise-merge",
+          "Location: Arthelyn (NPC) - Infernal Paradise"
+        ],
+        [
+          "infernal-paradise-merge",
+          "Must have completed the 'Azalith the Disavowed' quest to access this shop."
+        ]
+      ],
+      "quest": "aranx-s-quests:azalith-the-disavowed"
+    }
+  }
 }

@@ -21,9 +21,15 @@ import { applyBatch006FarmRecovery } from "./lib/farm-batch006-recovery.mjs";
 import { applyBatch007FarmRecovery } from "./lib/farm-batch007-recovery.mjs";
 import { applyBatch009FarmRecovery } from "./lib/farm-batch009-recovery.mjs";
 import { applyBatch010FarmRecovery } from "./lib/farm-batch010-recovery.mjs";
+import { applyBatch011FarmRecovery } from "./lib/farm-batch011-recovery.mjs";
 import { applyBatch012FarmRecovery } from "./lib/farm-batch012-recovery.mjs";
 import { applyBatch013FarmRecovery } from "./lib/farm-batch013-recovery.mjs";
 import { applyBatch014FarmRecovery } from "./lib/farm-batch014-recovery.mjs";
+import { applyBatch015FarmRecovery } from "./lib/farm-batch015-recovery.mjs";
+import { applyBatch016FarmRecovery } from "./lib/farm-batch016-recovery.mjs";
+import { applyBatch017FarmRecovery } from "./lib/farm-batch017-recovery.mjs";
+import { applyBatch018FarmRecovery } from "./lib/farm-batch018-recovery.mjs";
+import { applyBatch019FarmRecovery } from "./lib/farm-batch019-recovery.mjs";
 import { applyBatch008FarmRecovery } from "./lib/farm-batch008-recovery.mjs";
 import { applyFarmRouteCorrections } from "./lib/farm-route-corrections.mjs";
 import { applyFarmPublicWorkflows } from "./lib/farm-public-workflows.mjs";
@@ -734,9 +740,15 @@ applyBatch007FarmRecovery(items, publicWorkflows.registry, read("content-sources
 applyBatch008FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-008.json"));
 applyBatch009FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-009.json"));
 applyBatch010FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-010.json"));
+applyBatch011FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-011.json"));
 applyBatch012FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-012.json"));
 applyBatch013FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-013.json"));
 applyBatch014FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-014.json"));
+applyBatch015FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-015.json"));
+applyBatch016FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-016.json"));
+applyBatch017FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-017.json"));
+applyBatch018FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-018.json"));
+applyBatch019FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-019.json"));
 write("src/content/farm/quest-workflows.generated.json", publicWorkflows.registry);
 // Canonical Enhancement profiles are researched objects, not physical gear.
 // This overlay is deliberately after the item import/recovery stages so normal

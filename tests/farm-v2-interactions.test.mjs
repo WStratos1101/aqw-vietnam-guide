@@ -573,6 +573,26 @@ test("direct merge renders once, canonical item link and currency reset UI stay 
   assert.match(host.querySelector('.fv2-specs').textContent,/7 lượt Weekly/);
 });
 
+test("reviewed class merges show their farm steps and one direct materials table", async () => {
+  const cases = {
+    "legendary-elemental-warrior": [/34\.000\.000 Gold/, /nộp một Orb mỗi loại/],
+    "shadow-dragon-shinobi-class-merge": [/Cần 10 lượt/, /Cần 30 lượt/, /Token từ hai nguồn cộng chung/],
+    "shadowscythe-general-class-merge": [/2 Shadow Shield.*4 Shield/, /tỷ lệ 3%/, /đổi 100 Shadow Shield/],
+  };
+  for (const [itemId, expectedSteps] of Object.entries(cases)) {
+    await navigate("/farm?item=" + itemId + "&farm-route=wiki-location&farm-tab=guide");
+    const stepper = host.querySelector('[aria-label="Hướng dẫn theo bước"]');
+    assert.ok(stepper, itemId);
+    const steps = [...stepper.querySelectorAll('[aria-label="Các bước Farm"] button')];
+    assert.equal(steps.length, expectedSteps.length);
+    for (const [index, expected] of expectedSteps.entries()) {
+      await click(steps[index]);
+      assert.match(stepper.querySelector(".fv31-step-content").textContent, expected);
+    }
+    assert.equal(host.querySelectorAll('[aria-label="Quest đang chọn"] table').length, 1);
+  }
+});
+
 
 test("material totals use a separate Quest condition column without item accordions",async()=>{
   await navigate('/farm?item=legion-revenant-class&farm-tab=guide&farm-mode=insignia');

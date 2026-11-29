@@ -71,6 +71,33 @@ function questContext(view) {
   return parent?[...questContext(parent),...context]:context;
 }
 
+export function readFarmMergeOffers(html, url, outputUrls) {
+  const doc = parser.parseFromString(html, "text/html");
+  const offers = new Map();
+  for (const row of doc.querySelectorAll("#page-content table tr")) {
+    const cells = [...row.querySelectorAll(":scope > td")];
+    if (cells.length < 2) continue;
+    const link = cells.slice(0, -1).flatMap(cell => [...cell.querySelectorAll("a[href]")])
+      .find(anchor => !anchor.querySelector("img") && anchor.textContent.trim());
+    if (!link) continue;
+    const outputUrl = new URL(link.getAttribute("href"), url).href;
+    if (!outputUrls.has(outputUrl)) continue;
+    if (offers.has(outputUrl) || !/^\s*$/.test(link.parentElement.textContent.replace(link.textContent, "")))
+      throw new Error("Ambiguous merge output: " + outputUrl);
+    const price = cells.at(-1);
+    const materials = wikiText(price).split("\n").map(line => {
+      const matched = line.match(/^(.+?)\s+x([\d,]+),?$/);
+      if (!matched) throw new Error("Unparsed merge input: " + outputUrl);
+      const [, name, count] = matched;
+      const ingredient = [...price.querySelectorAll("a[href]")].find(anchor => anchor.textContent.trim() === name);
+      if (!ingredient) throw new Error("Missing merge input identity: " + name);
+      return { ...item(name, Number(count.replaceAll(",", "")), url), wikiUrl: new URL(ingredient.getAttribute("href"), url).href };
+    });
+    offers.set(outputUrl, { name: link.textContent.trim(), materials });
+  }
+  return offers;
+}
+
 export function parseFarmReviewPage(html, url) {
   {
     const doc = parser.parseFromString(html, "text/html"), body = doc.querySelector("#page-content");

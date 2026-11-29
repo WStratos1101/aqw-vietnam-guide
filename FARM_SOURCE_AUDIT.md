@@ -1,15 +1,3 @@
-## V3.2 source/UI reconciliation — 2026-11-23
-
-**PARTIAL.** Current offline catalog has **723** records, including **48** retained Ultra additions; **616** assigned groups and **107** unassigned. Older counts below are historical and do not describe the current UI.
-
-- Requested Availability/status boxes are absent from the active V2 detail route. Repeated source paragraphs have now also been removed from both material detail renderers; monster/map/unlock facts and internal provenance remain.
-- `scripts/audit-codex-v32.mjs` now requires nonempty text before reporting a cached body. Its bounded ledger scan is not whole-source verification; newer source manifests are outside that cache check.
-- Three cached recipe comparisons remain flagged: Blinding Light of Destiny, Dual Blinding Light of Destiny, Hollowborn Oblivion Blade. No recipe was overwritten to suppress a conflict.
-- Targeted recovery **19/19**, unit **157/157**, typecheck/lint/build and production checks **10/10 PASS**. Full Farm suite **FAILED** (223/239 initial run; two failures subsequently corrected and retested). Browser **NOT RUN / BROWSER_QA_BLOCKED** under the original sandbox restriction; existing Chromium report is FAILED, not release acceptance.
-- Full 22-task DONE/PARTIAL/PENDING_SOURCE matrix, current Combo/Calendar inventory and exact logs: [CLASS_CODEX_COMBO_CALENDAR_RECOVERY.md](CLASS_CODEX_COMBO_CALENDAR_RECOVERY.md). Remaining Farm failures: `artifacts/qa/v3-2/recovery-20261123/farm-failures.json`.
-
----
-
 # FARM_SOURCE_AUDIT
 
 ## Cập nhật Farm V2 — 2026-11-13

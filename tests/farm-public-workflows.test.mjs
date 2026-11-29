@@ -36,7 +36,7 @@ test("BLoD mining keeps its unlock, daily limit and verified material acquisitio
   assert.equal(route("blinding-light-of-destiny").materialTotalsComplete,false);
 });
 
-test("unsupported public Nostalgia routes stay removed while the sourced Abezeth exchange and every identity survive",()=>{
+test("unsupported public Nostalgia routes stay removed while sourced exchanges and every identity survive",()=>{
   const coverageCount=read("src/content/farm/guide-coverage-v4.json").length;
   assert.equal(catalog.items.length,268+collectionRecords.length+coverageCount);
   assert.equal(new Set(catalog.items.map(item=>item.id)).size,268+collectionRecords.length+coverageCount);
@@ -47,12 +47,20 @@ test("unsupported public Nostalgia routes stay removed while the sourced Abezeth
       assert.equal(r.materialTree?.kind,"anyOf");
       assert.ok(r.alternativeLocations?.some(option=>option.label==="Yulgar's Dual Wield Drop Off"&&option.mapCommand==="/join nostalgiaquest"));
       assert.ok(r.steps.some(step=>step.includes("/join nostalgiaquest")));
+    }else if(item.id==="hollowborn-oblivion-blade"&&r.id==="yulgar-dual-wield-drop-off"){
+      assert.equal(r.mapCommand,"/join nostalgiaquest");
+      assert.ok(r.sources.some(source=>source.url==="https://aqwwiki.wikidot.com/yulgar-s-dual-wield-drop-off"));
+      assert.deepEqual(r.directMaterials.map(row=>[row.itemId,row.quantity]),[["dual-hollowborn-oblivion-blade",1]]);
+    }else if(item.id==="eternity-blade"&&r.id==="wiki-location"){
+      assert.equal(r.mapCommand,"/join nostalgiaquest");
+      assert.ok(r.sources.some(source=>source.url==="https://aqwwiki.wikidot.com/yulgar-s-dual-wield-drop-off"));
+      assert.deepEqual(r.directMaterials.map(row=>[row.itemId,row.quantity]),[["dual-eternity-blade",1]]);
     }else assert.doesNotMatch(r.location||"",/nostalgia|dual wield drop off/i);
     assert.ok((r.guidePaths||[]).every(path=>path.steps.every(step=>!/nostalgia/i.test(step.text))));
   }
   assert.ok(get("dual-blinding-light-of-destiny"));assert.equal(get("dual-blinding-light-of-destiny").acquisitionRoutes.length,0);
   assert.equal(route("necrotic-sword-of-doom").materialTree.requirements.length,5);
-  assert.ok(get("hollowborn-oblivion-blade").acquisitionRoutes.every(r=>r.method==="Quest"));
+  assert.deepEqual(get("hollowborn-oblivion-blade").acquisitionRoutes.map(r=>r.method),["Quest","Merge"]);
 });
 
 test("Hollowborn Paladin dependency graph preserves contract, ownership gates, order and target boundaries",()=>{
@@ -144,11 +152,14 @@ test("single Insignia-only items have no invented standard farm mode",()=>{
 test("every shared Quest has real Wiki panel evidence and recipe source hashes remain valid",()=>{
   const pages=[...read("content-sources/farm/review/pages.json"),...read("content-sources/farm/quest-workflow-review.json").sources,...read("content-sources/farm/equipment-sets/sources.json").sources];
   const valid=new Set(pages.map(page=>page.url));
-  const batchSources=read("content-sources/farm/source-recovery/batch-006.json").sources;
+  const batchSources=[
+    ...read("content-sources/farm/source-recovery/batch-006.json").sources,
+    read("content-sources/farm/source-recovery/batch-018.json").eternityQuest,
+  ];
   for(const task of Object.values(registry.quests)) {
     assert.ok(task.quest);
     if(valid.has(task.source))continue;
-    // Batch 006 also retains explicitly labelled reader facts where no raw
+    // The recovery sources also retain explicitly labelled reader facts where no raw
     // HTML was available. Never present these as an archived HTML panel.
     const proof=batchSources.find(proof=>proof.url===task.source);
     assert.ok(proof, task.id + ": unregistered source");
@@ -176,13 +187,18 @@ test("material totals exclude owned gear and zero runs, preserve unknown quantit
   assert.equal(route("void-highlord-class").materialTotalsComplete,true);
 });
 
-test("every verified direct Insignia exchange includes its actual weekly Quest in the selected workflow",()=>{
+test("every verified direct Insignia exchange includes its actual Quest in the selected workflow",()=>{
   for(const item of catalog.items)for(const r of item.acquisitionRoutes){
     const mode=r.farmModes?.find(mode=>mode.id==="insignia");
     for(const source of (r.insigniaSources || []).filter(source=>source.scope==="direct"&&source.status!=="PENDING_SOURCE")){
       const quest=workflowTasks(r,registry,"insignia").find(task=>task.quest===source.quest&&task.source===source.sourcePage);
       assert.ok(quest,item.id+": "+source.quest);
-      assert.equal(quest.numberOfRuns,Math.ceil(source.quantity/source.rewardQuantity),item.id);
+      const direct = r.directMaterials?.find(row=>row.itemId===source.materialId);
+      if (direct) assert.equal(direct.quantity,source.quantity,item.id);
+      const plan = mode?.insignias?.find(row=>row.materialId===source.materialId);
+      const quantity = plan?.quantity ?? source.quantity;
+      assert.ok(quantity>=source.quantity,item.id);
+      assert.equal(quest.numberOfRuns,Math.ceil(quantity/source.rewardQuantity),item.id);
     }
   }
 });

@@ -25,28 +25,29 @@ test('actual accessors use one canonical overlay and leave generated registries 
  assert.equal(ultraBosses.filter(b=>/thaluneth/i.test(b.slug)).length,1);
  assert.deepEqual(findBoss('ultra-thaluneth'),j.boss);
  assert.deepEqual(combatFor('ultra-thaluneth'),j.combat);
- assert.deepEqual(inspectionFor('ultra-thaluneth'),j.inspection);
+ assert.deepEqual(inspectionFor('ultra-thaluneth').monsters,j.inspection.monsters);
+ assert.equal(inspectionFor('ultra-thaluneth').activeSkills.filter(skill=>skill.monsterId==='drowned-choir').length,5);
  assert.deepEqual(detailFor('ultra-thaluneth'),j.detail);
  for(const name of ['combat','inspection','details','recovery'])assert.doesNotMatch(await fs.readFile(`src/content/ultra/${name}.json`,'utf8'),/ultra-thaluneth/);
 });
-test('all exposed layers keep five-second effects and the qualified Focus/transfer semantics',()=>{
+test('all exposed layers preserve Ones and The Call Focus and transfer semantics',()=>{
  for(const [name,id] of [['Ones','truth'],['The Call','listen']]){
   assert.match(j.boss.mechanics.find(m=>m.id===id).description,/5 giây/);
   assert.match(j.combat.mechanics.find(m=>m.id===id).effect,/5 giây/);
   assert.match(j.inspection.activeSkills.find(s=>s.name===name).playerEffects.join(' '),/5 giây/);
   assert.match(j.detail.tauntGuide.find(g=>g.target===name).instruction,/5 giây/);
  }
- assert.match(j.combat.mechanics.find(m=>m.id==='truth').notes.join(' '),/1:1/);
+ assert.match(j.combat.mechanics.find(m=>m.id==='truth').effect,/1:1/);
  assert.match(j.inspection.activeSkills.find(s=>s.name==='Ones').playerEffects.join(' '),/ngoài Zone/);
  for(const layer of [j.boss.mechanics.find(m=>m.id==='listen'),j.combat.mechanics.find(m=>m.id==='listen'),j.inspection.activeSkills.find(m=>m.name==='The Call'),j.detail.notes.find(m=>m.id==='call-exclusions')])
-  assert.match(JSON.stringify(layer),/phase flags/);
+  assert.match(JSON.stringify(layer),/trạng thái pha/);
  assert.deepEqual(j.design.choirZoneProtocol.zonePlayerMustRemainCleanOf,['Ones','The Call']);
  assert.equal(j.design.choirZoneProtocol.zoneActiveDuringChoir,true);
  for(const team of j.boss.recommendedTeams){
   assert.equal(team.classes.length,4);
   assert.equal(team.classes.filter(c=>/ngoài Zone/.test(c.role)).length,3);
-  assert.match(team.strategy.join(' '),/70%\/35%/);
-  assert.match(team.strategy.join(' '),/đổi vị trí và Taunt/);
+  assert.match(team.strategy.join(' '),/70%, 35%/);
+  assert.match(team.strategy.join(' '),/Zone/);
  }
 });
 test('Weekly filter renders exactly one correctly named card and excludes it from Daily',async()=>{
@@ -64,26 +65,38 @@ test('detail shows full title, boss HP, join, durations, Drowned Choir split and
  await act(async()=>root.render(createElement(UltraDetail,{boss:findBoss('ultra-thaluneth')})));
  assert.equal(host.querySelector('h1').textContent.toLowerCase(),"Thalu’neth the Firstborn".toLowerCase());
  const text=host.textContent;
- for(const value of ['/join ultrathaluneth','10.000.000','Ones','The Call',"Thalu’neth the Firstborn"])
+ for(const value of ['/join ultrathaluneth','8.000.000','Ones','The Call',"Thalu’neth the Firstborn"])
   assert.ok(text.includes(value),value);
  const bossArt='/art/ultra/thaluneth-the-firstborn.png';
  const choirArt='/art/ultra/drowned-choir.png';
  const statsArt=()=>host.querySelector('.enemy-status img')?.getAttribute('src');
  assert.equal(statsArt(),bossArt);
- assert.equal(host.querySelectorAll('img[src="'+choirArt+'"]').length,0);
+ assert.equal(host.querySelectorAll('img[src="'+choirArt+'"]').length,1);
  assert.equal(host.querySelector('.ultra-hero-art img')?.getAttribute('src'),bossArt);
- for (const name of ['Abyssal Chorus','Tidal Calamity']) {
+ for (const name of ['Still Sea','Abyssal Chorus','Tidal Calamity']) {
   await click([...host.querySelectorAll('.ish9-phase-tabs button')].find(button=>button.textContent.includes(name)));
   const target=[...host.querySelectorAll('.monster-selector button')].find(button=>button.textContent.includes('Drowned Choir'));
   assert.deepEqual([...host.querySelectorAll('.monster-selector img')].map(img=>img.getAttribute('src')),[bossArt,choirArt]);
   await click(target);
   assert.equal(statsArt(),choirArt);
   assert.equal(target.getAttribute('aria-pressed'),'true');
-  assert.match(host.querySelector('.enemy-status').textContent,/Drowned Choir.*300[.,]000/);
+  assert.match(host.querySelector('.enemy-status').textContent,/Drowned Choir.*200[.,]000.*25%/);
   assert.match(host.textContent,/18 giây/);
+  assert.equal(host.querySelectorAll(".enemy-status .attack-damage-row").length, 6);
+  await click(host.querySelector('[data-panel=skills]'));
+  const active = host.querySelector('[id$="-active-panel"]');
+  assert.equal(active.querySelectorAll('.enemy-skill-entry').length,5);
+  assert.match(active.textContent,/Extinction of the Nameless/);
+  assert.doesNotMatch(active.textContent,/Shared Burden|Humanity|Corrupted Hunter|Evolution/);
+  await click(host.querySelector('[id$="-passive-tab"]'));
+  const passive = host.querySelector('[id$="-passive-panel"]');
+  for (const skill of ['Fathomless Instinct','Corrupted Covenant','Hunter Song']) assert.ok(passive.textContent.includes(skill));
+  await click([...host.querySelectorAll('.monster-selector button')][0]);
+  assert.match(passive.textContent,/Boss Shield/);
+  await click(host.querySelector('[data-panel=stats]'));
  }
  assert.match(j.boss.questRequirements.join(' '), /The peace before ×1.*Deep Insignia ×5/);
- assert.doesNotMatch(text,/Fan Concept/i);
+ assert.doesNotMatch(text,/Fan(?: Concept|[- ]made)|Hướng dẫn cộng đồng|do AQWVNC|tùy chỉnh/i);
  assert.equal(host.querySelectorAll('.ultra-hero-art .ultra-asset-placeholder').length,0);
  assert.equal(j.rewardExchange.npc,null);assert.equal(j.rewardExchange.resetTime,null);
  for(const a of host.querySelectorAll('a[href]'))assert.doesNotMatch(a.getAttribute('href'),/aqwwiki\.wikidot\.com\/[^/]*ishar/i);
@@ -100,6 +113,6 @@ test('actual App/router resolves the canonical detail and server renders its con
  const parsed=document.createElement('div');parsed.innerHTML=html;
  assert.equal(parsed.querySelector('h1').textContent,"Thalu’neth the Firstborn");
  assert.ok(parsed.textContent.includes('/join ultrathaluneth'));
- assert.ok(parsed.textContent.includes('10.000.000'));
+ assert.ok(parsed.textContent.includes('8.000.000'));
  assert.doesNotMatch(parsed.textContent,/Lạc khỏi bản đồ/);
 });

@@ -10,7 +10,7 @@ import {
 import type { KeyboardEvent } from "react";
 import { useId, useState } from "react";
 import data from "../../content/ultra/inspection.json";
-import thaluneth from "../../content/ultra/thaluneth-presentation";
+import { inspectionForThalunethV10 } from "./thaluneth-v10-balance";
 import recovery from "../../content/ultra/recovery.json";
 import type {
   EncounterInspection,
@@ -37,7 +37,7 @@ import {
 import "../../styles/ultra/phases.css";
 
 export const inspectionFor = (slug: string) =>
-  slug === "ultra-thaluneth" ? (thaluneth.inspection as unknown as EncounterInspection) :
+  slug === "ultra-thaluneth" ? inspectionForThalunethV10(0) :
   (
     ({ ...data, ...recovery.inspection }) as unknown as Record<
       string,
@@ -97,6 +97,15 @@ function MonsterStatuses({
                 </dd>
               </div>
             </dl>
+            {monster.damageType && (
+              <dl>
+                <div><dt>Damage Type</dt><dd>{monster.damageType}</dd></div>
+                {monster.specialDamageType && <div><dt>Sát thương đặc biệt</dt><dd>{monster.specialDamageType}</dd></div>}
+                {monster.baseDamageResistancePercent != null && (
+                  <div><dt>Damage Resistance cơ bản</dt><dd>{monster.baseDamageResistancePercent}%</dd></div>
+                )}
+              </dl>
+            )}
             {phaseStatus && monster.id === "boss" && (
               <dl>
                 <div><dt>Current Phase</dt><dd>{phaseStatus.name}</dd></div>
@@ -237,6 +246,12 @@ function InspectionSkill({
               <div>
                 <dt>Mục tiêu</dt>
                 <dd>{s.targets}</dd>
+              </div>
+            )}
+            {s.focusBehavior && (
+              <div>
+                <dt>Focus</dt>
+                <dd>{s.focusBehavior === "respected" ? "Chịu tác dụng của Focus / Taunt" : "Bỏ qua Focus / Taunt"}</dd>
               </div>
             )}
             {!!playerEffects.length && (

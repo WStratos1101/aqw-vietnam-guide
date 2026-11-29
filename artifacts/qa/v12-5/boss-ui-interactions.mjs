@@ -5,6 +5,19 @@ var indicators = {
   overture: { from: 100, to: 70, next: "Recitative" },
   recitative: { from: 70, to: 20, next: "Aria" }
 };
+function PhaseHp({ hp, marker, label, rush = false }) {
+  return /* @__PURE__ */ jsxs("div", { className: rush ? "darkon-hp darkon-hp-rush" : "darkon-hp", children: [
+    /* @__PURE__ */ jsx("strong", { children: label }),
+    /* @__PURE__ */ jsxs("div", { className: "darkon-hp-track", role: "meter", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": hp, "aria-valuetext": marker === void 0 ? `${hp}% HP` : `${hp}% HP, m\u1ED1c ${marker}%`, children: [
+      /* @__PURE__ */ jsx("span", { style: { width: `${hp}%` } }),
+      marker !== void 0 && /* @__PURE__ */ jsx("i", { style: { left: `${marker}%` }, "data-hp-marker": marker })
+    ] }),
+    /* @__PURE__ */ jsxs("div", { className: "darkon-hp-scale", children: [
+      /* @__PURE__ */ jsx("span", { children: "0% HP" }),
+      /* @__PURE__ */ jsx("span", { children: "100% HP" })
+    ] })
+  ] });
+}
 function PhaseTransitionIndicator({
   phase,
   id
@@ -22,24 +35,7 @@ function PhaseTransitionIndicator({
           /* @__PURE__ */ jsx("small", { children: "Minh h\u1ECDa \xB7 ch\u1ECDn phase th\u1EE7 c\xF4ng" })
         ] }),
         hp ? /* @__PURE__ */ jsxs(Fragment, { children: [
-          /* @__PURE__ */ jsxs(
-            "div",
-            {
-              className: "phase-hp-track",
-              "aria-label": `${hp.from}% \u0111\u1EBFn ${hp.to}% HP`,
-              children: [
-                /* @__PURE__ */ jsxs("span", { children: [
-                  hp.from,
-                  "%"
-                ] }),
-                /* @__PURE__ */ jsx("div", { children: /* @__PURE__ */ jsx("i", { style: { width: hp.to + "%" }, "data-hp-marker": hp.to }) }),
-                /* @__PURE__ */ jsxs("b", { children: [
-                  hp.to,
-                  "%"
-                ] })
-              ]
-            }
-          ),
+          /* @__PURE__ */ jsx(PhaseHp, { hp: hp.from, marker: hp.to, label: `${hp.from}% HP \xB7 m\u1ED1c ${hp.to}%` }),
           /* @__PURE__ */ jsxs("p", { children: [
             hp.to,
             "% HP ",
@@ -47,22 +43,22 @@ function PhaseTransitionIndicator({
             hp.next
           ] })
         ] }) : phase.id === "madness" ? /* @__PURE__ */ jsxs(Fragment, { children: [
+          /* @__PURE__ */ jsx(PhaseHp, { hp: 20, marker: 20, label: "Tr\u01B0\u1EDBc Aria \xB7 20% HP" }),
           /* @__PURE__ */ jsxs("div", { className: "phase-aria-event", children: [
-            /* @__PURE__ */ jsx("span", { children: "20% HP" }),
-            /* @__PURE__ */ jsx(ChevronRight, { size: 16 }),
             /* @__PURE__ */ jsx(HeartPulse, { size: 22 }),
-            /* @__PURE__ */ jsx("strong", { children: "ARIA" }),
-            /* @__PURE__ */ jsx(ChevronRight, { size: 16 }),
-            /* @__PURE__ */ jsx("b", { children: "90% HP" })
+            /* @__PURE__ */ jsx("strong", { children: "Aria h\u1ED3i m\xE1u" }),
+            /* @__PURE__ */ jsx(ChevronRight, { size: 16 })
           ] }),
+          /* @__PURE__ */ jsx(PhaseHp, { hp: 90, marker: 90, label: "Sau Aria \xB7 90% HP" }),
           /* @__PURE__ */ jsx("p", { children: "S\u1ED1ng s\xF3t trong Aria \u2192 c\xE1c buff ch\u1EE7 ch\u1ED1t h\u1EBFt h\u1EA1n \u2192 Rush" })
         ] }) : /* @__PURE__ */ jsxs(Fragment, { children: [
           /* @__PURE__ */ jsxs("div", { className: "phase-aria-event", children: [
             /* @__PURE__ */ jsx(Clock3, { size: 22 }),
-            /* @__PURE__ */ jsx("span", { children: "Aria Buffs Expire" }),
+            /* @__PURE__ */ jsx("span", { children: "50 gi\xE2y t\u1EEB Aria" }),
             /* @__PURE__ */ jsx(ChevronRight, { size: 16 }),
             /* @__PURE__ */ jsx("strong", { children: "RUSH" })
           ] }),
+          /* @__PURE__ */ jsx(PhaseHp, { hp: 90, rush: true, label: "HP minh h\u1ECDa theo m\u1EE9c h\u1ED3i c\u1EE7a Aria" }),
           /* @__PURE__ */ jsx("p", { children: "K\u1EBFt th\xFAc tr\u1EADn tr\u01B0\u1EDBc Curtain Call \xB7 kh\xF4ng c\xF3 ng\u01B0\u1EE1ng HP ri\xEAng" })
         ] }),
         /* @__PURE__ */ jsxs("details", { children: [
@@ -80,7 +76,7 @@ import { useState as useState4 } from "react";
 import {
   Compass,
   Crosshair as Crosshair2,
-  Shield as Shield2,
+  Shield as Shield3,
   AlertTriangle,
   Repeat2,
   Swords as Swords2,
@@ -192,6 +188,14 @@ var bosses_default = {
     ultraName: "Ultra Iara",
     dark: "#93DABB",
     light: "#226B50"
+  },
+  "ultra-thaluneth": {
+    officialName: "Thalu\u2019neth the Firstborn",
+    ultraName: "Ultra Thalu\u2019neth",
+    dark: "#7399D8",
+    light: "#183664",
+    darkSecondary: "#527BB8",
+    lightSecondary: "#244A76"
   }
 };
 
@@ -2289,7 +2293,7 @@ var bosses_default2 = [
     location: "ultradage",
     joinCommand: "/join ultradage",
     accessRequirements: [
-      "Level 80 tr\u1EDF l\xEAn; ho\xE0n th\xE0nh 'Fail to the King' \u0111\u1EC3 v\xE0o map."
+      "Ho\xE0n th\xE0nh 'Fail to the King'. Level 80 tr\u1EDF l\xEAn."
     ],
     questRequirements: [
       "Quest tu\u1EA7n v\xE0 m\u1ED9t s\u1ED1 quest empower y\xEAu c\u1EA7u ho\xE0n th\xE0nh 'Power of the Undead Legion'."
@@ -3049,7 +3053,7 @@ var bosses_default2 = [
     location: "ultradrago",
     joinCommand: "/join ultradrago",
     accessRequirements: [
-      "Level 80 tr\u1EDF l\xEAn; ho\xE0n th\xE0nh Mahapadma."
+      "Ho\xE0n th\xE0nh Mahapadma. Level 80 tr\u1EDF l\xEAn."
     ],
     images: {
       portrait: "ultra-drago-portrait"
@@ -3368,7 +3372,7 @@ var bosses_default2 = [
     location: "ultraspeaker",
     joinCommand: "/join ultraspeaker",
     accessRequirements: [
-      "Level 90 tr\u1EDF l\xEAn; ho\xE0n th\xE0nh Your Hero."
+      "Ho\xE0n th\xE0nh Your Hero. Level 90 tr\u1EDF l\xEAn."
     ],
     images: {
       portrait: "ultra-speaker-portrait"
@@ -7328,7 +7332,7 @@ var recovery_default = {
         "Level 90 tr\u1EDF l\xEAn \u0111\u1EC3 v\xE0o map."
       ],
       questRequirements: [
-        "Darkon, the Conductor: Ho\xE0n th\xE0nh The World."
+        "Darkon, the Conductor: Ho\xE0n th\xE0nh The World. Level 90 tr\u1EDF l\xEAn."
       ],
       images: {
         portrait: "challenge-darkon-the-conductor"
@@ -44544,13 +44548,1693 @@ var assets_default = [
     usageStatus: "pending",
     usageNote: "Ch\u1EC9 l\u1EA5y \u1EA3nh t\u1EEB Google Sites Vietnam Collector do ng\u01B0\u1EDDi d\xF9ng ch\u1EC9 \u0111\u1ECBnh. Ch\u01B0a \u0111\u1ECDc ho\u1EB7c t\u1EA3i \u0111\u01B0\u1EE3c \u1EA3nh t\u1EEB trang; ch\u1EDD \u0111\u1ED1i chi\u1EBFu \u0111\xFAng \u0111\u1ED1i t\u01B0\u1EE3ng v\xE0 l\u01B0u b\u1EA3n local.",
     referencePageUrl: "https://aqwwiki.wikidot.com/ultra-warden-location"
+  },
+  {
+    id: "ultra-thaluneth-portrait",
+    name: "Thalu\u2019neth the Firstborn",
+    entity: "ultra-thaluneth",
+    sourceUrl: "https://github.com/WStratos1101/aqw-vietnam-guide",
+    credit: "Artwork Migration of Sea do ng\u01B0\u1EDDi d\xF9ng cung c\u1EA5p.",
+    usageStatus: "approved",
+    usageNote: "\u1EA2nh c\u1EADn c\u1EA3nh Thalu\u2019neth do ng\u01B0\u1EDDi d\xF9ng cung c\u1EA5p, 28/11/2026.",
+    localPath: "/art/ultra/thaluneth-the-firstborn.png",
+    width: 2620,
+    height: 1088
+  },
+  {
+    id: "ultra-thaluneth-drowned-choir",
+    name: "Drowned Choir",
+    entity: "drowned-choir",
+    sourceUrl: "https://github.com/WStratos1101/aqw-vietnam-guide",
+    credit: "Artwork Migration of Sea do ng\u01B0\u1EDDi d\xF9ng cung c\u1EA5p.",
+    usageStatus: "approved",
+    usageNote: "B\u1EA3n PNG g\u1ED1c do ng\u01B0\u1EDDi d\xF9ng cung c\u1EA5p (B03_7_1_Drowned_Choir_In_Scene_Closeup.png).",
+    localPath: "/art/ultra/drowned-choir.png",
+    width: 1200,
+    height: 784
   }
 ];
 
+// src/content/ultra/thaluneth-encounter.json
+var thaluneth_encounter_default = {
+  schemaVersion: 2,
+  boss: {
+    id: "ultra-thaluneth",
+    slug: "ultra-thaluneth",
+    name: "Ultra Thalu\u2019neth",
+    subtitle: "Thalu\u2019neth the Firstborn",
+    description: "Thalu\u2019neth the Firstborn, th\u1EF1c th\u1EC3 nguy\xEAn s\u01A1 c\u1EE7a Migration of Sea, mu\u1ED1n h\u1EE3p nh\u1EA5t m\u1ECDi sinh m\u1EC7nh th\xE0nh m\u1ED9t \xFD th\u1EE9c. Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song.",
+    location: "ultrathaluneth",
+    joinCommand: "/join ultrathaluneth",
+    accessRequirements: [
+      "Ho\xE0n th\xE0nh Migration of Sea Saga. Level 80 tr\u1EDF l\xEAn."
+    ],
+    questRequirements: [
+      "Quest Weekly 'Thalu\u2019neth the Firstborn' y\xEAu c\u1EA7u The peace before \xD71, \u0111\u1ED5i nh\u1EADn Deep Insignia \xD75."
+    ],
+    images: {
+      portrait: "ultra-thaluneth-portrait"
+    },
+    accent: "#29b6bd",
+    status: "H\u01B0\u1EDBng d\u1EABn c\u1ED9ng \u0111\u1ED3ng",
+    challengeCategory: "weekly",
+    stats: [
+      {
+        key: "hp",
+        label: "HP",
+        value: 8e6,
+        explanation: "HP t\u1ED1i \u0111a c\u1EE7a Thalu\u2019neth the Firstborn.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "party-size",
+        label: "T\u1ED5 \u0111\u1ED9i",
+        value: 4,
+        explanation: "B\u1ED1n v\u1ECB tr\xED chi\u1EBFn \u0111\u1EA5u.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "phase-1",
+        label: "Pha 1",
+        value: "100% \u2192 tr\xEAn 70% HP",
+        explanation: "Still Sea",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "phase-2",
+        label: "Pha 2",
+        value: "70% \u2192 tr\xEAn 35% HP",
+        explanation: "Abyssal Chorus",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "phase-3",
+        label: "Pha 3",
+        value: "35% \u2192 0% HP",
+        explanation: "Tidal Calamity",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "core-hp",
+        label: "Drowned Choir \u2014 HP",
+        value: 2e5,
+        explanation: "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "core-timeout",
+        label: "Th\u1EDDi h\u1EA1n h\u1EA1 Drowned Choir",
+        value: 18,
+        explanation: "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y"
+      },
+      {
+        key: "zone-players",
+        label: "S\u1ED1 ng\u01B0\u1EDDi trong Zone",
+        value: 1,
+        explanation: "M\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call trong c\u1EEDa s\u1ED5 ki\u1EC3m tra Zone.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "zone-duration",
+        label: "Th\u1EDDi gian \u0111\u1EE9ng Zone",
+        value: 4,
+        explanation: "\u0110\u1EE9ng Zone li\xEAn t\u1EE5c 4 gi\xE2y v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call. Th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi gi\u1EEF Zone. Pha 3 gi\u1EA3m 1 Migration.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y"
+      },
+      {
+        key: "cycle-p1",
+        label: "Chu k\u1EF3 Pha 1",
+        value: 30,
+        explanation: "M\u1ED9t chu k\u1EF3 k\u1EF9 n\u0103ng ti\xEAu chu\u1EA9n.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y"
+      },
+      {
+        key: "cycle-p2",
+        label: "Chu k\u1EF3 Pha 2",
+        value: 27,
+        explanation: "\xC1p l\u1EF1c nhanh h\u01A1n so v\u1EDBi Pha 1.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y"
+      },
+      {
+        key: "cycle-p3",
+        label: "Chu k\u1EF3 Pha 3",
+        value: 24,
+        explanation: "\xC1p l\u1EF1c cao nh\u1EA5t, c\u1EA7n lu\xE2n phi\xEAn \u0111\xFAng.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y"
+      },
+      {
+        key: "erosion-max",
+        label: "Tide of Erosion \u2014 t\u1ED1i \u0111a",
+        value: 8,
+        explanation: "M\u1ED7i stack gi\u1EA3m 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o; v\xF9ng \u0111\u1EE9ng \u0111\xFAng g\u1EE1 2 stack cho to\xE0n \u0111\u1ED9i.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "shield",
+        label: "Khi\xEAn boss khi Drowned Choir c\xF2n s\u1ED1ng",
+        value: "Nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng",
+        explanation: "Thalu\u2019neth v\u1EABn c\xF3 th\u1EC3 b\u1ECB \u0111\xE1nh khi Choir c\xF2n s\u1ED1ng.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "final-check",
+        label: "Gi\u1EDBi h\u1EA1n Pha 3",
+        value: 150,
+        explanation: "Gi\u1EDBi h\u1EA1n th\u1EDDi gian giao tranh trong Pha 3.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y"
+      },
+      {
+        key: "drowned-choir-outside-dps",
+        label: "Ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir b\xEAn ngo\xE0i Zone",
+        value: 3,
+        explanation: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "drowned-choir-zone-tank",
+        label: "Ng\u01B0\u1EDDi gi\u1EEF boss trong Zone",
+        value: 1,
+        explanation: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        source: "aqwvnc-spec"
+      }
+    ],
+    mechanics: [
+      {
+        id: "we-many",
+        name: "We Many Are One",
+        phase: "To\xE0n tr\u1EADn",
+        description: "Khi c\xE1c th\xE0nh vi\xEAn c\xF9ng ch\u1ECBu m\u1ED9t nh\u1ECBp s\xE1t th\u01B0\u01A1ng, m\u1ED7i ng\u01B0\u1EDDi nh\u1EADn th\xEAm 6% HP t\u1ED1i \u0111a n\u1EBFu m\u1ED9t \u0111\u1ED3ng \u0111\u1ED9i c\xF3 tr\xEAn 5 stack Tide of Erosion.",
+        counterStrategy: "Kh\xF4ng \u0111\u1EC3 Tide of Erosion v\u01B0\u1EE3t 5 stack l\xE2u; \u0111\xF3n Zone \u0111\xFAng nh\u1ECBp v\xE0 chia vai h\u1ED3i ph\u1EE5c.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "erosion",
+        name: "Tide of Erosion",
+        phase: "To\xE0n tr\u1EADn",
+        description: "M\u1ED7i 15 gi\xE2y, c\u1EA3 \u0111\u1ED9i nh\u1EADn m\u1ED9t stack Tide of Erosion (t\u1ED1i \u0111a 8). M\u1ED7i stack gi\u1EA3m 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o; \u1EDF 8 stack, \u0111\xF2n ti\u1EBFp theo k\xEDch ho\u1EA1t s\xF3ng di\u1EC7n r\u1ED9ng.",
+        counterStrategy: "\u0110\u1EE9ng Zone chu\u1EA9n x\xE1c \u0111\u1EC3 gi\u1EA3i 2 stack cho c\u1EA3 \u0111\u1ED9i; \u0111i\u1EC1u ti\u1EBFt h\u1ED3i m\xE1u v\xE0 \u01B0u ti\xEAn gi\u1EA3m stack.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "hunter",
+        name: "Hunter of the Sunless Tide",
+        phase: "M\u1ECDi pha",
+        description: "\xC1p Equation trong 18 gi\xE2y, t\u1ED1i \u0111a 3 t\u1EA7ng m\u1ED7i ng\u01B0\u1EDDi. M\u1ED7i t\u1EA7ng Equation: -10% Defense, -7% s\xE1t th\u01B0\u01A1ng g\xE2y ra, -5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Phase 3: \u0111\u1EA1t 3 t\u1EA7ng Equation t\u1EA1o +1 Migration (t\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i chu k\u1EF3 Equation 18 gi\xE2y). Zone h\u1EE3p l\u1EC7 c\xF3 th\u1EC3 x\xF3a t\u1ED1i \u0111a 2 t\u1EA7ng Equation kh\u1ECFi ng\u01B0\u1EDDi \u0111\u1EE9ng Zone.",
+        counterStrategy: "Lu\xE2n phi\xEAn Taunt \u0111\u1EC3 tr\xE1nh qu\xE1 t\u1EA3i Equation.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "truth",
+        name: "Ones",
+        phase: "M\u1ECDi pha",
+        description: "C\u1EA3 4 ng\u01B0\u1EDDi ch\u01A1i nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus. Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1). Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt.",
+        counterStrategy: "Ng\u1EEBng \u0111\xE1nh boss trong 5 gi\xE2y. Ng\u01B0\u1EDDi ngo\xE0i Zone v\u1EABn \u0111\xE1nh \u0111\u01B0\u1EE3c Drowned Choir.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "listen",
+        name: "The Call",
+        phase: "M\u1ECDi pha",
+        description: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+        counterStrategy: "\u0110i\u1EC1u h\u01B0\u1EDBng The Call b\u1EB1ng Focus. Ch\u1ECDn ng\u01B0\u1EDDi s\u1EA1ch d\u1EA5u \u0111\u1EC3 gi\u1EEF Zone.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "zone",
+        name: "Sanctuary of the Sunless Sea",
+        phase: "M\u1ECDi pha",
+        description: "\u0110\u1EE9ng Zone li\xEAn t\u1EE5c 4 gi\xE2y v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call. Th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi gi\u1EEF Zone. Pha 3 gi\u1EA3m 1 Migration. Th\u1EA5t b\u1EA1i g\xE2y 35% HP t\u1ED1i \u0111a l\xEAn c\u1EA3 \u0111\u1ED9i. Pha 3 t\u0103ng 1 Migration. H\u1ED3i chi\xEAu 29 gi\xE2y. D\u1EDDi c\u1EEDa s\u1ED5 ki\u1EC3m tra 4 gi\xE2y n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i, giao tranh v\u1EABn ti\u1EBFp di\u1EC5n.",
+        counterStrategy: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "song",
+        name: "Song of the We Many",
+        phase: "M\u1ECDi pha",
+        description: "\xC1p 1 t\u1EA7ng Tide of Erosion trong 24 gi\xE2y. Song c\u1ED9ng t\u1EA7ng \u0111\u1EBFn ng\u01B0\u1EE1ng 5. M\u1ED7i t\u1EA7ng Tide of Erosion: -6% Defense. Zone th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng cho c\u1EA3 \u0111\u1ED9i.",
+        counterStrategy: "H\u1ED3i m\xE1u tr\u01B0\u1EDBc nh\u1ECBp Song v\xE0 d\xF9ng Zone \u0111\u1EC3 gi\u1EA3m Tide of Erosion.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "drowned-choir",
+        name: "Drowned Choir",
+        phase: "M\u1ECDi pha",
+        description: "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song. \u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
+        counterStrategy: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "catastrophe",
+        name: "Catastrophe Beneath the Waves",
+        phase: "Pha 3",
+        description: "Ni\u1EC7m 3 gi\xE2y tr\u01B0\u1EDBc khi g\xE2y s\xE1t th\u01B0\u01A1ng. B\u1ECF qua Focus, lu\xF4n tr\xFAng, kh\xF4ng ch\xED m\u1EA1ng. N\u1EBFu Drowned Choir c\xF2n s\u1ED1ng khi Catastrophe k\xEDch ho\u1EA1t: t\u0103ng 50% s\xE1t th\u01B0\u01A1ng Catastrophe. N\u1EBFu Drowned Choir \u0111\xE3 b\u1ECB ph\xE1, Catastrophe gi\u1EEF s\xE1t th\u01B0\u01A1ng c\u01A1 b\u1EA3n.",
+        counterStrategy: "Chu\u1EA9n b\u1ECB gi\u1EA3m s\xE1t th\u01B0\u01A1ng. \u01AFu ti\xEAn h\u1EA1 Drowned Choir.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "finale",
+        name: "Call of the Drowned Choir",
+        phase: "Pha 3",
+        description: "Ni\u1EC7m 5 gi\xE2y. H\u1ED3i chi\xEAu 12 gi\xE2y. B\u1ECF qua Focus; kh\xF4ng th\u1EC3 n\xE9; kh\xF4ng ch\xED m\u1EA1ng. M\u1ED7i stack Migration gi\u1EA3m 30% damage g\xE2y ra b\u1EDFi ng\u01B0\u1EDDi ch\u01A1i, t\u0103ng damage nh\u1EADn v\xE0o th\xEAm 20% cho m\u1ED7i stack. Kh\xF4ng h\u1ED3i m\xE1u cho boss n\u1EBFu \u0111\u1ED9i gi\u1EA3i \u0111\xFAng Equation v\xE0 Ones.",
+        counterStrategy: "Gi\u1EA3i Equation v\xE0 ng\u1EEBng \u0111\xE1nh boss khi mang Ones.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "evolution",
+        name: "Evolution",
+        phase: "M\u1ECDi pha",
+        description: "Ni\u1EC7m 5 gi\xE2y, g\xE2y 100.000.000 True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        counterStrategy: "H\u1EA1 Choir tr\u01B0\u1EDBc khi ch\u1EA1m ng\u01B0\u1EE1ng HP.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "extinction-of-humanity",
+        name: "Extinction of Humanity",
+        phase: "Pha 3",
+        description: "Pha 3: m\u1ED7i t\u1EA7ng Migration gi\u1EA3m 30% s\xE1t th\u01B0\u01A1ng ng\u01B0\u1EDDi ch\u01A1i g\xE2y ra v\xE0 t\u0103ng 20% s\xE1t th\u01B0\u01A1ng nh\u1EADn v\xE0o. \u0110\u1EA1t 5 t\u1EA7ng k\xEDch ho\u1EA1t Extinction of Humanity, ti\xEAu 5 t\u1EA7ng v\xE0 m\u1EDF c\u1EEDa s\u1ED5 boss nh\u1EADn th\xEAm 100% s\xE1t th\u01B0\u01A1ng trong 20 gi\xE2y ni\u1EC7m. \u0110\xF2n nuke g\xE2y \u0111\xFAng 100.000.000 True Damage cho t\u1EEBng m\u1EE5c ti\xEAu; lu\xF4n tr\xFAng, kh\xF4ng th\u1EC3 n\xE9, kh\xF4ng ch\xED m\u1EA1ng, b\u1ECF qua Focus/Taunt. Sau nuke, ng\u01B0\u1EDDi s\u1ED1ng s\xF3t nh\u1EADn DoT Extinction: 2.000.000 s\xE1t th\u01B0\u01A1ng m\u1ED7i 2 gi\xE2y trong 10 gi\xE2y.",
+        counterStrategy: "D\u1ED3n s\xE1t th\u01B0\u01A1ng trong c\u1EEDa s\u1ED5 20 gi\xE2y.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      }
+    ],
+    recommendedTeams: [
+      {
+        id: "hunter-formation",
+        title: "\u0110\u1ED9i h\xECnh khuy\u1EBFn ngh\u1ECB: 2 Taunt \xB7 1 Zone \xB7 1 DPS",
+        description: "\u0110\u1ED9i h\xECnh 4 ng\u01B0\u1EDDi: hai v\u1ECB tr\xED lu\xE2n phi\xEAn Taunt, m\u1ED9t v\u1ECB tr\xED x\u1EED l\xFD Zone v\xE0 m\u1ED9t v\u1ECB tr\xED g\xE2y s\xE1t th\u01B0\u01A1ng. \u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        classes: [
+          {
+            className: "Chaos Avenger",
+            icon: "class-chaos-avenger",
+            role: "Zone tank / Taunter A khi Drowned Choir t\u1ED3n t\u1EA1i",
+            enhancement: "",
+            notes: "V\xE0o Zone, gi\u1EEF Focus/Taunt Thalu\u2019neth trong pha Drowned Choir; kh\xF4ng \u0111\xE1nh Drowned Choir. \u0110\u1ED5i ng\u01B0\u1EDDi n\u1EBFu d\xEDnh Ones/The Call.",
+            alternatives: [
+              "Verus DoomKnight"
+            ]
+          },
+          {
+            className: "ArchPaladin",
+            icon: "class-archpaladin",
+            role: "Taunter B / h\u1ED3i m\xE1u / ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir ngo\xE0i Zone",
+            enhancement: "",
+            notes: "Lu\xE2n phi\xEAn Taunt ngo\xE0i pha Drowned Choir; khi Drowned Choir xu\u1EA5t hi\u1EC7n \u0111\u1EE9ng ngo\xE0i Zone \u0111\xE1nh Drowned Choir v\xE0 h\u1ED7 tr\u1EE3 h\u1ED3i m\xE1u. N\u1EBFu c\xF3 Focus ph\xF9 h\u1EE3p, s\u1EB5n s\xE0ng nh\u1EADn l\u01B0\u1EE3t Zone tank khi \u0111\u1ED5i.",
+            alternatives: [
+              "Paladin Chronomancer"
+            ]
+          },
+          {
+            className: "Lord of Order",
+            icon: "class-lord-of-order",
+            role: "Support / ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir ngo\xE0i Zone",
+            enhancement: "",
+            notes: "\u0110\u1EE9ng ngo\xE0i Zone v\xE0 \u0111\xE1nh Drowned Choir c\xF9ng \u0111\u1ED9i trong pha Drowned Choir; ki\u1EC3m so\xE1t buff khi mang The Call. Ch\u1EC9 nh\u1EADn vai Zone tank n\u1EBFu c\xF3 kh\u1EA3 n\u0103ng Focus/Taunt ph\xF9 h\u1EE3p.",
+            alternatives: []
+          },
+          {
+            className: "Legion Revenant",
+            icon: "",
+            role: "DPS / ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir ngo\xE0i Zone",
+            enhancement: "",
+            notes: "\u0110\u1EE9ng ngo\xE0i Zone, d\u1ED3n s\xE1t th\u01B0\u01A1ng Drowned Choir trong 18 gi\xE2y; n\u1EBFu d\xEDnh Ones v\u1EABn \u0111\xE1nh Drowned Choir \u0111\u01B0\u1EE3c, nh\u01B0ng kh\xF4ng \u0111\xE1nh boss.",
+            alternatives: [
+              "Arcana Invoker"
+            ]
+          }
+        ],
+        strategy: [
+          "Ngo\xE0i pha Drowned Choir: Taunter A/B x\u1EED l\xFD Hunter v\xE0 The Call; Ones b\u1ECF qua Focus.",
+          "Ones 5 gi\xE2y: ng\u1EEBng \u0111\xE1nh boss, tr\xE1nh chuy\u1EC3n damage th\xE0nh h\u1ED3i m\xE1u. C\xF3 th\u1EC3 \u0111\xE1nh Drowned Choir khi \u1EDF ngo\xE0i Zone.",
+          "The Call k\xE9o d\xE0i 8 gi\xE2y. D\xF9ng Focus \u0111\u1EC3 \u0111i\u1EC1u h\u01B0\u1EDBng \u0111\xF2n v\xE0 h\u1EA1n ch\u1EBF chuy\u1EC3n tr\u1EA1ng th\xE1i trong 5 gi\xE2y \u0111\u1EA7u.",
+          "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song.",
+          "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+          "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3."
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "alternative-formation",
+        title: "\u0110\u1ED9i h\xECnh thay th\u1EBF: 2 Taunt \xB7 h\u1ED3i m\xE1u m\u1EA1nh \xB7 burst",
+        description: "\u0110\u1ED9i h\xECnh thay th\u1EBF \u0111\u1EC3 ph\xE2n vai v\xE0 th\u1EED chi\u1EBFn thu\u1EADt trong nh\u1EEFng pha \xE1p l\u1EF1c cao. \u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        classes: [
+          {
+            className: "Verus DoomKnight",
+            icon: "",
+            role: "Zone tank / Taunter A khi Drowned Choir t\u1ED3n t\u1EA1i",
+            notes: "V\xE0o Zone, gi\u1EEF Focus/Taunt Thalu\u2019neth trong pha Drowned Choir; kh\xF4ng \u0111\xE1nh Drowned Choir. \u0110\u1ED5i ng\u01B0\u1EDDi n\u1EBFu d\xEDnh Ones/The Call.",
+            alternatives: [
+              "Chaos Avenger"
+            ]
+          },
+          {
+            className: "Paladin Chronomancer",
+            icon: "",
+            role: "Taunter B / h\u1ED3i m\xE1u / ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir ngo\xE0i Zone",
+            notes: "Lu\xE2n phi\xEAn Taunt ngo\xE0i pha Drowned Choir; khi Drowned Choir xu\u1EA5t hi\u1EC7n \u0111\u1EE9ng ngo\xE0i Zone \u0111\xE1nh Drowned Choir v\xE0 h\u1ED7 tr\u1EE3 h\u1ED3i m\xE1u. N\u1EBFu c\xF3 Focus ph\xF9 h\u1EE3p, s\u1EB5n s\xE0ng nh\u1EADn l\u01B0\u1EE3t Zone tank khi \u0111\u1ED5i.",
+            alternatives: [
+              "ArchPaladin"
+            ]
+          },
+          {
+            className: "Lord of Order",
+            icon: "class-lord-of-order",
+            role: "Support / ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir ngo\xE0i Zone",
+            notes: "\u0110\u1EE9ng ngo\xE0i Zone v\xE0 \u0111\xE1nh Drowned Choir c\xF9ng \u0111\u1ED9i trong pha Drowned Choir; ki\u1EC3m so\xE1t buff khi mang The Call. Ch\u1EC9 nh\u1EADn vai Zone tank n\u1EBFu c\xF3 kh\u1EA3 n\u0103ng Focus/Taunt ph\xF9 h\u1EE3p.",
+            alternatives: []
+          },
+          {
+            className: "Legion Revenant",
+            icon: "",
+            role: "DPS / ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir ngo\xE0i Zone",
+            notes: "\u0110\u1EE9ng ngo\xE0i Zone, d\u1ED3n s\xE1t th\u01B0\u01A1ng Drowned Choir trong 18 gi\xE2y; n\u1EBFu d\xEDnh Ones v\u1EABn \u0111\xE1nh Drowned Choir \u0111\u01B0\u1EE3c, nh\u01B0ng kh\xF4ng \u0111\xE1nh boss.",
+            alternatives: [
+              "Arcana Invoker"
+            ]
+          }
+        ],
+        strategy: [
+          "Ngo\xE0i pha Drowned Choir: Taunter A/B x\u1EED l\xFD Hunter v\xE0 The Call; Ones b\u1ECF qua Focus.",
+          "Ones 5 gi\xE2y: ng\u1EEBng \u0111\xE1nh boss, tr\xE1nh chuy\u1EC3n damage th\xE0nh h\u1ED3i m\xE1u. C\xF3 th\u1EC3 \u0111\xE1nh Drowned Choir khi \u1EDF ngo\xE0i Zone.",
+          "The Call k\xE9o d\xE0i 8 gi\xE2y. D\xF9ng Focus \u0111\u1EC3 \u0111i\u1EC1u h\u01B0\u1EDBng \u0111\xF2n v\xE0 h\u1EA1n ch\u1EBF chuy\u1EC3n tr\u1EA1ng th\xE1i trong 5 gi\xE2y \u0111\u1EA7u.",
+          "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song.",
+          "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+          "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3."
+        ],
+        source: "aqwvnc-spec"
+      }
+    ],
+    equipmentRoutes: [
+      {
+        id: "seaborn-insigina-weekly",
+        canonicalId: "seaborn-insigina",
+        itemName: "Deep Insignia",
+        category: "Material",
+        note: "Nh\u1EADn Deep Insignia \xD75 b\u1EB1ng c\xE1ch d\xF9ng 1 The peace before trong quest Weekly. Boss kh\xF4ng r\u01A1i Deep Insignia tr\u1EF1c ti\u1EBFp.",
+        prerequisites: [
+          "\u0110\xE1nh b\u1EA1i Thalu\u2019neth the Firstborn t\u1EA1i /join ultrathaluneth \u0111\u1EC3 nh\u1EADn misc The peace before \xD71.",
+          "C\xF3 th\u1EC3 turn-in quest Weekly sau khi nh\u1EADn v\u1EADt ph\u1EA9m."
+        ],
+        quests: [
+          {
+            id: "thaluneth-the-firstborn-weekly",
+            name: "Thalu\u2019neth the Firstborn",
+            requirements: [
+              "The peace before \xD71"
+            ],
+            items: [
+              "The peace before \xD71"
+            ],
+            reward: "Deep Insignia \xD75",
+            dependencies: [],
+            repeatability: "weekly",
+            source: "aqwvnc-spec"
+          }
+        ],
+        rewards: [
+          "Deep Insignia \xD75"
+        ],
+        source: "aqwvnc-spec"
+      }
+    ],
+    sources: [
+      {
+        id: "aqwvnc-spec",
+        title: "AQWVNC \u2014 \u0110\u1EB7c t\u1EA3 Ultra Thalu\u2019neth",
+        url: "https://github.com/WStratos1101/aqw-vietnam-guide",
+        kind: "community",
+        verified: "user-specified-2026-11-25"
+      },
+      {
+        id: "darkon-reference",
+        title: "AQW Wiki \u2014 Darkon the Conductor (ch\u1EC9 tham kh\u1EA3o c\u01A1 ch\u1EBF)",
+        url: "https://aqwwiki.wikidot.com/darkon-the-conductor",
+        kind: "community",
+        verified: "reference-only"
+      },
+      {
+        id: "speaker-reference",
+        title: "AQW Wiki \u2014 The First Speaker (ch\u1EC9 tham kh\u1EA3o c\u01A1 ch\u1EBF)",
+        url: "https://aqwwiki.wikidot.com/the-first-speaker",
+        kind: "community",
+        verified: "reference-only"
+      },
+      {
+        id: "speaker-drop-reference",
+        title: "AQW Wiki \u2014 The First Speaker Silenced (misc drop)",
+        url: "https://aqwwiki.wikidot.com/the-first-speaker-silenced",
+        kind: "community",
+        verified: "reward-flow-reference-only"
+      },
+      {
+        id: "speaker-official-reference",
+        title: "AQW Official Design Notes \u2014 ShadowFlame Ultra Boss (5 Insignia weekly)",
+        url: "https://www.aq.com/gamedesignnotes/aqw-24mar23-malgorultraboss-9135",
+        kind: "official",
+        verified: "reward-flow-reference-only"
+      }
+    ],
+    lastVerified: "2026-11-25",
+    relatedGuides: [
+      {
+        title: "Ultra Darkon \u2014 c\u01A1 ch\u1EBF g\u1ED1c",
+        url: "/ultra-boss/darkon-the-conductor"
+      },
+      {
+        title: "Ultra Speaker \u2014 c\u01A1 ch\u1EBF g\u1ED1c",
+        url: "/ultra-boss/ultra-speaker"
+      }
+    ],
+    rewardSummary: "The peace before (Misc Drop) \u2192 Weekly quest \u2192 Deep Insignia \xD75"
+  },
+  combat: {
+    notes: [],
+    nameVerification: {
+      source: "aqwvnc-spec",
+      skillNames: [
+        "Auto Attack",
+        "Hunter of the Sunless Tide",
+        "Ones",
+        "The Call",
+        "Sanctuary of the Sunless Sea",
+        "Song of the We Many",
+        "Catastrophe Beneath the Waves",
+        "Call of the Drowned Choir",
+        "Evolution",
+        "Extinction of Humanity"
+      ],
+      checkedAt: "2026-11-25"
+    },
+    mechanics: [
+      {
+        id: "we-many",
+        name: "We Many Are One",
+        type: "C\u01A1 ch\u1EBF n\u1EC1n / Passive",
+        trigger: "To\xE0n tr\u1EADn",
+        effect: "Khi c\xE1c th\xE0nh vi\xEAn c\xF9ng ch\u1ECBu m\u1ED9t nh\u1ECBp s\xE1t th\u01B0\u01A1ng, m\u1ED7i ng\u01B0\u1EDDi nh\u1EADn th\xEAm 6% HP t\u1ED1i \u0111a n\u1EBFu m\u1ED9t \u0111\u1ED3ng \u0111\u1ED9i c\xF3 tr\xEAn 5 stack Tide of Erosion.",
+        response: "Kh\xF4ng \u0111\u1EC3 Tide of Erosion v\u01B0\u1EE3t 5 stack l\xE2u; \u0111\xF3n Zone \u0111\xFAng nh\u1ECBp v\xE0 chia vai h\u1ED3i ph\u1EE5c.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "hp"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "erosion",
+        name: "Tide of Erosion",
+        type: "C\u01A1 ch\u1EBF n\u1EC1n / Passive",
+        trigger: "To\xE0n tr\u1EADn",
+        effect: "M\u1ED7i 15 gi\xE2y nh\u1EADn m\u1ED9t stack Tide of Erosion (t\u1ED1i \u0111a 8). M\u1ED7i stack l\xE0m gi\u1EA3m 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o; \u1EDF 8 stack \u0111\xF2n k\u1EBF ti\u1EBFp k\xEDch ho\u1EA1t c\u01A1n s\xF3ng s\xE1t th\u01B0\u01A1ng di\u1EC7n r\u1ED9ng.",
+        response: "\u0110\u1EE9ng Zone chu\u1EA9n x\xE1c \u0111\u1EC3 gi\u1EA3i 2 stack cho c\u1EA3 \u0111\u1ED9i; \u0111i\u1EC1u ti\u1EBFt h\u1ED3i m\xE1u v\xE0 \u01B0u ti\xEAn gi\u1EA3m stack.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "erosion-max"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "hunter",
+        name: "Hunter of the Sunless Tide",
+        type: "Taunt / Cleave",
+        trigger: "M\u1ED7i 8 gi\xE2y, \u01B0u ti\xEAn ng\u01B0\u1EDDi gi\u1EEF Focus/Taunt.",
+        effect: "\xC1p Equation trong 18 gi\xE2y, t\u1ED1i \u0111a 3 t\u1EA7ng m\u1ED7i ng\u01B0\u1EDDi. M\u1ED7i t\u1EA7ng Equation: -10% Defense, -7% s\xE1t th\u01B0\u01A1ng g\xE2y ra, -5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Phase 3: \u0111\u1EA1t 3 t\u1EA7ng Equation t\u1EA1o +1 Migration (t\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i chu k\u1EF3 Equation 18 gi\xE2y). Zone h\u1EE3p l\u1EC7 c\xF3 th\u1EC3 x\xF3a t\u1ED1i \u0111a 2 t\u1EA7ng Equation kh\u1ECFi ng\u01B0\u1EDDi \u0111\u1EE9ng Zone.",
+        response: "Lu\xE2n phi\xEAn Taunt \u0111\u1EC3 tr\xE1nh qu\xE1 t\u1EA3i Equation.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "hp"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "truth",
+        name: "Ones",
+        type: "Magic \xB7 Non-Focusable",
+        trigger: "M\u1ED7i 37 gi\xE2y; hi\u1EC7u \u1EE9ng t\u1ED3n t\u1EA1i 5 gi\xE2y.",
+        effect: "C\u1EA3 4 ng\u01B0\u1EDDi ch\u01A1i nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus. Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1). Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt.",
+        response: "Ng\u1EEBng \u0111\xE1nh boss trong 5 gi\xE2y. Ng\u01B0\u1EDDi ngo\xE0i Zone v\u1EABn \u0111\xE1nh \u0111\u01B0\u1EE3c Drowned Choir.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "ones-duration",
+          "ones-heal-conversion"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "listen",
+        name: "The Call",
+        type: "Magic \xB7 Focusable",
+        trigger: "M\u1ED7i 22 gi\xE2y; c\u1EA3nh b\xE1o \u0111\u1ED5i ng\u01B0\u1EDDi ch\u1ECBu \u0111\xF2n.",
+        effect: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+        response: "\u0110i\u1EC1u h\u01B0\u1EDBng The Call b\u1EB1ng Focus. Ch\u1ECDn ng\u01B0\u1EDDi s\u1EA1ch d\u1EA5u \u0111\u1EC3 gi\u1EEF Zone.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "the-call-duration"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "zone",
+        name: "Sanctuary of the Sunless Sea",
+        type: "Zone / Raid Check",
+        trigger: "H\u1ED3i chi\xEAu 29 gi\xE2y. D\u1EDDi c\u1EEDa s\u1ED5 ki\u1EC3m tra 4 gi\xE2y n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i, giao tranh v\u1EABn ti\u1EBFp di\u1EC5n.",
+        effect: "\u0110\u1EE9ng Zone li\xEAn t\u1EE5c 4 gi\xE2y v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call. Th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi gi\u1EEF Zone. Pha 3 gi\u1EA3m 1 Migration. Th\u1EA5t b\u1EA1i g\xE2y 35% HP t\u1ED1i \u0111a l\xEAn c\u1EA3 \u0111\u1ED9i. Pha 3 t\u0103ng 1 Migration. H\u1ED3i chi\xEAu 29 gi\xE2y. D\u1EDDi c\u1EEDa s\u1ED5 ki\u1EC3m tra 4 gi\xE2y n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i, giao tranh v\u1EABn ti\u1EBFp di\u1EC5n.",
+        response: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "hp"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "song",
+        name: "Song of the We Many",
+        type: "AoE / Debuff",
+        trigger: "M\u1ED7i 18 gi\xE2y, t\u1EA1o m\u1ED9t \u0111\u1EE3t th\u1EE7y tri\u1EC1u.",
+        effect: "\xC1p 1 t\u1EA7ng Tide of Erosion trong 24 gi\xE2y. Song c\u1ED9ng t\u1EA7ng \u0111\u1EBFn ng\u01B0\u1EE1ng 5. M\u1ED7i t\u1EA7ng Tide of Erosion: -6% Defense. Zone th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng cho c\u1EA3 \u0111\u1ED9i.",
+        response: "H\u1ED3i m\xE1u tr\u01B0\u1EDBc nh\u1ECBp Song v\xE0 d\xF9ng Zone \u0111\u1EC3 gi\u1EA3m Tide of Erosion.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "hp"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "drowned-choir",
+        name: "Drowned Choir",
+        type: "Summon / Shield",
+        trigger: "M\u1EDF tr\u1EADn, chuy\u1EC3n pha th\xE0nh c\xF4ng \u1EDF 70% v\xE0 35% HP",
+        effect: "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song. \u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
+        response: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "core-hp",
+          "core-timeout"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "catastrophe",
+        name: "Catastrophe Beneath the Waves",
+        type: "Finisher / Phase",
+        trigger: "Ni\u1EC7m 3 gi\xE2y tr\u01B0\u1EDBc khi g\xE2y s\xE1t th\u01B0\u01A1ng.",
+        effect: "Ni\u1EC7m 3 gi\xE2y tr\u01B0\u1EDBc khi g\xE2y s\xE1t th\u01B0\u01A1ng. B\u1ECF qua Focus, lu\xF4n tr\xFAng, kh\xF4ng ch\xED m\u1EA1ng. N\u1EBFu Drowned Choir c\xF2n s\u1ED1ng khi Catastrophe k\xEDch ho\u1EA1t: t\u0103ng 50% s\xE1t th\u01B0\u01A1ng Catastrophe. N\u1EBFu Drowned Choir \u0111\xE3 b\u1ECB ph\xE1, Catastrophe gi\u1EEF s\xE1t th\u01B0\u01A1ng c\u01A1 b\u1EA3n.",
+        response: "Chu\u1EA9n b\u1ECB gi\u1EA3m s\xE1t th\u01B0\u01A1ng. \u01AFu ti\xEAn h\u1EA1 Drowned Choir.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "hp"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "finale",
+        name: "Call of the Drowned Choir",
+        type: "Self Buff",
+        trigger: "Ni\u1EC7m 5 gi\xE2y.",
+        effect: "Ni\u1EC7m 5 gi\xE2y. H\u1ED3i chi\xEAu 12 gi\xE2y. B\u1ECF qua Focus; kh\xF4ng th\u1EC3 n\xE9; kh\xF4ng ch\xED m\u1EA1ng. M\u1ED7i stack Migration gi\u1EA3m 30% damage g\xE2y ra b\u1EDFi ng\u01B0\u1EDDi ch\u01A1i, t\u0103ng damage nh\u1EADn v\xE0o th\xEAm 20% cho m\u1ED7i stack. Kh\xF4ng h\u1ED3i m\xE1u cho boss n\u1EBFu \u0111\u1ED9i gi\u1EA3i \u0111\xFAng Equation v\xE0 Ones.",
+        response: "Gi\u1EA3i Equation v\xE0 ng\u1EEBng \u0111\xE1nh boss khi mang Ones.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "hp"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "evolution",
+        name: "Evolution",
+        type: "Charge / Nuke",
+        trigger: "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        effect: "Ni\u1EC7m 5 gi\xE2y, g\xE2y 100.000.000 True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        response: "H\u1EA1 Choir tr\u01B0\u1EDBc khi ch\u1EA1m ng\u01B0\u1EE1ng HP.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "hp"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "extinction-of-humanity",
+        name: "Extinction of Humanity",
+        type: "Charge / Nuke",
+        trigger: "Migration \u0111\u1EA1t 5 t\u1EA7ng",
+        effect: "Pha 3: m\u1ED7i t\u1EA7ng Migration gi\u1EA3m 30% s\xE1t th\u01B0\u01A1ng ng\u01B0\u1EDDi ch\u01A1i g\xE2y ra v\xE0 t\u0103ng 20% s\xE1t th\u01B0\u01A1ng nh\u1EADn v\xE0o. \u0110\u1EA1t 5 t\u1EA7ng k\xEDch ho\u1EA1t Extinction of Humanity, ti\xEAu 5 t\u1EA7ng v\xE0 m\u1EDF c\u1EEDa s\u1ED5 boss nh\u1EADn th\xEAm 100% s\xE1t th\u01B0\u01A1ng trong 20 gi\xE2y ni\u1EC7m. \u0110\xF2n nuke g\xE2y \u0111\xFAng 100.000.000 True Damage cho t\u1EEBng m\u1EE5c ti\xEAu; lu\xF4n tr\xFAng, kh\xF4ng th\u1EC3 n\xE9, kh\xF4ng ch\xED m\u1EA1ng, b\u1ECF qua Focus/Taunt. Sau nuke, ng\u01B0\u1EDDi s\u1ED1ng s\xF3t nh\u1EADn DoT Extinction: 2.000.000 s\xE1t th\u01B0\u01A1ng m\u1ED7i 2 gi\xE2y trong 10 gi\xE2y.",
+        response: "D\u1ED3n s\xE1t th\u01B0\u01A1ng trong c\u1EEDa s\u1ED5 20 gi\xE2y.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [
+          "hp"
+        ],
+        source: "aqwvnc-spec"
+      }
+    ],
+    stats: [
+      {
+        key: "hp",
+        label: "HP",
+        value: 8e6,
+        explanation: "HP t\u1ED1i \u0111a c\u1EE7a Thalu\u2019neth the Firstborn.",
+        source: "aqwvnc-spec",
+        group: "C\u1ED1t l\xF5i",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "party-size",
+        label: "T\u1ED5 \u0111\u1ED9i",
+        value: 4,
+        explanation: "B\u1ED1n v\u1ECB tr\xED chi\u1EBFn \u0111\u1EA5u.",
+        source: "aqwvnc-spec",
+        group: "C\u1ED1t l\xF5i",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "phase-1",
+        label: "Pha 1",
+        value: "100% \u2192 tr\xEAn 70% HP",
+        explanation: "Still Sea",
+        source: "aqwvnc-spec",
+        group: "C\u1ED1t l\xF5i",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "phase-2",
+        label: "Pha 2",
+        value: "70% \u2192 tr\xEAn 35% HP",
+        explanation: "Abyssal Chorus",
+        source: "aqwvnc-spec",
+        group: "C\u1ED1t l\xF5i",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "phase-3",
+        label: "Pha 3",
+        value: "35% \u2192 0% HP",
+        explanation: "Tidal Calamity",
+        source: "aqwvnc-spec",
+        group: "C\u1ED1t l\xF5i",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "core-hp",
+        label: "Drowned Choir \u2014 HP",
+        value: 2e5,
+        explanation: "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song.",
+        source: "aqwvnc-spec",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Drowned Choir"
+      },
+      {
+        key: "core-timeout",
+        label: "Th\u1EDDi gian ph\xE1 l\xF5i",
+        value: 18,
+        explanation: "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "zone-players",
+        label: "S\u1ED1 ng\u01B0\u1EDDi trong Zone",
+        value: 1,
+        explanation: "M\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call trong c\u1EEDa s\u1ED5 ki\u1EC3m tra Zone.",
+        source: "aqwvnc-spec",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "zone-duration",
+        label: "Th\u1EDDi gian \u0111\u1EE9ng Zone",
+        value: 4,
+        explanation: "\u0110\u1EE9ng Zone li\xEAn t\u1EE5c 4 gi\xE2y v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call. Th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi gi\u1EEF Zone. Pha 3 gi\u1EA3m 1 Migration.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "cycle-p1",
+        label: "Chu k\u1EF3 Pha 1",
+        value: 30,
+        explanation: "M\u1ED9t chu k\u1EF3 k\u1EF9 n\u0103ng ti\xEAu chu\u1EA9n.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "cycle-p2",
+        label: "Chu k\u1EF3 Pha 2",
+        value: 27,
+        explanation: "\xC1p l\u1EF1c nhanh h\u01A1n so v\u1EDBi Pha 1.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "cycle-p3",
+        label: "Chu k\u1EF3 Pha 3",
+        value: 24,
+        explanation: "\xC1p l\u1EF1c cao nh\u1EA5t, c\u1EA7n lu\xE2n phi\xEAn \u0111\xFAng.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "erosion-max",
+        label: "Tide of Erosion \u2014 t\u1ED1i \u0111a",
+        value: 8,
+        explanation: "M\u1ED7i stack gi\u1EA3m 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o; v\xF9ng \u0111\u1EE9ng \u0111\xFAng g\u1EE1 2 stack cho to\xE0n \u0111\u1ED9i.",
+        source: "aqwvnc-spec",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "shield",
+        label: "Khi\xEAn boss khi Drowned Choir c\xF2n s\u1ED1ng",
+        value: "Nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng",
+        explanation: "Thalu\u2019neth v\u1EABn c\xF3 th\u1EC3 b\u1ECB \u0111\xE1nh khi Choir c\xF2n s\u1ED1ng.",
+        source: "aqwvnc-spec",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "final-check",
+        label: "Gi\u1EDBi h\u1EA1n Pha 3",
+        value: 150,
+        explanation: "Gi\u1EDBi h\u1EA1n th\u1EDDi gian giao tranh trong Pha 3.",
+        source: "aqwvnc-spec",
+        unit: "gi\xE2y",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "ones-duration",
+        label: "Ones \u2014 th\u1EDDi h\u1EA1n",
+        value: 5,
+        unit: "gi\xE2y",
+        group: "T\u1EA5n c\xF4ng & hi\u1EC7u \u1EE9ng",
+        subject: "Thalu\u2019neth the Firstborn",
+        explanation: "Debuff kh\xF4ng th\u1EC3 b\u1ECB Focus; \u1EA3nh h\u01B0\u1EDFng ng\u01B0\u1EDDi b\u1ECB ch\u1ECDn trong 5 gi\xE2y.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "ones-heal-conversion",
+        label: "Ones \u2014 chuy\u1EC3n damage th\xE0nh heal",
+        value: "100%",
+        group: "T\u1EA5n c\xF4ng & hi\u1EC7u \u1EE9ng",
+        subject: "Thalu\u2019neth the Firstborn",
+        explanation: "Damage t\u1EEB ng\u01B0\u1EDDi d\xEDnh Ones l\xEAn boss tr\u1EDF th\xE0nh h\u1ED3i m\xE1u v\u1EDBi gi\xE1 tr\u1ECB t\u01B0\u01A1ng \u1EE9ng thay v\xEC m\u1EA5t HP.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "the-call-duration",
+        label: "The Call \u2014 th\u1EDDi h\u1EA1n",
+        value: 8,
+        unit: "gi\xE2y",
+        group: "T\u1EA5n c\xF4ng & hi\u1EC7u \u1EE9ng",
+        subject: "Thalu\u2019neth the Firstborn",
+        explanation: "Gi\u1EA3m Haste v\xE0 h\u1ED3i m\xE1u trong 8 gi\xE2y, chuy\u1EC3n tr\u1EA1ng th\xE1i h\u1EE3p l\u1EC7 trong 5 gi\xE2y \u0111\u1EA7u.",
+        source: "aqwvnc-spec"
+      },
+      {
+        key: "drowned-choir-outside-dps",
+        label: "Ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir b\xEAn ngo\xE0i Zone",
+        value: 3,
+        explanation: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        source: "aqwvnc-spec",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      },
+      {
+        key: "drowned-choir-zone-tank",
+        label: "Ng\u01B0\u1EDDi gi\u1EEF boss trong Zone",
+        value: 1,
+        explanation: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        source: "aqwvnc-spec",
+        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
+        subject: "Ultra Thalu\u2019neth"
+      }
+    ],
+    reference: []
+  },
+  inspection: {
+    encounterTitle: "Thalu\u2019neth the Firstborn",
+    locationName: "ultrathaluneth",
+    monsters: [
+      {
+        id: "boss",
+        canonicalName: "Thalu\u2019neth the Firstborn",
+        role: "Boss ch\xEDnh \xB7 V\u1EF1c Bi\u1EC3n S\xE2u",
+        level: 100,
+        maxHp: 8e6,
+        count: 1,
+        source: "https://github.com/WStratos1101/aqw-vietnam-guide",
+        imageAssetId: "ultra-thaluneth-portrait"
+      },
+      {
+        id: "drowned-choir",
+        canonicalName: "Drowned Choir",
+        role: "Th\u1EE3 s\u0103n \u0111\xE3 \u0111\u1ED3ng h\xF3a",
+        level: 100,
+        maxHp: 2e5,
+        count: 1,
+        source: "aqwvnc-spec",
+        imageAssetId: "ultra-thaluneth-drowned-choir",
+        baseDamageResistancePercent: 25,
+        damageType: "Physical Damage",
+        specialDamageType: "True Damage"
+      }
+    ],
+    activeSkills: [
+      {
+        id: "auto",
+        monsterId: "boss",
+        name: "Auto Attack",
+        type: "Physical",
+        activation: "T\u1EF1 \u0111\u1ED9ng m\u1ED7i 2,5 gi\xE2y, t\u1EA1m d\u1EEBng khi boss ni\u1EC7m Evolution ho\u1EB7c Extinction of Humanity.",
+        cooldown: "2,5 gi\xE2y",
+        damage: "850\u20131.150",
+        damageType: "Physical Damage",
+        damageFormat: "range",
+        targets: "4 ng\u01B0\u1EDDi ch\u01A1i",
+        playerEffects: [
+          "G\xE2y \xE1p l\u1EF1c s\xE1t th\u01B0\u01A1ng \u1ED5n \u0111\u1ECBnh l\xEAn c\u1EA3 \u0111\u1ED9i; kh\xF4ng t\u1EF1 t\u0103ng Migration."
+        ],
+        bossEffects: [],
+        phase: "M\u1ECDi pha",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "hunter",
+        monsterId: "boss",
+        name: "Hunter of the Sunless Tide",
+        type: "Physical / Debuff",
+        activation: "M\u1ED7i 8 gi\xE2y, \u01B0u ti\xEAn ng\u01B0\u1EDDi gi\u1EEF Focus/Taunt.",
+        cooldown: "8 gi\xE2y",
+        damage: "1.250\u20131.600",
+        damageType: "Physical Damage",
+        damageFormat: "range",
+        targets: "1 ng\u01B0\u1EDDi \u0111ang gi\u1EEF Focus",
+        playerEffects: [
+          "\xC1p Equation trong 18 gi\xE2y, t\u1ED1i \u0111a 3 t\u1EA7ng m\u1ED7i ng\u01B0\u1EDDi.",
+          "M\u1ED7i t\u1EA7ng Equation: -10% Defense, -7% s\xE1t th\u01B0\u01A1ng g\xE2y ra, -5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o.",
+          "Phase 3: \u0111\u1EA1t 3 t\u1EA7ng Equation t\u1EA1o +1 Migration (t\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i chu k\u1EF3 Equation 18 gi\xE2y).",
+          "Zone h\u1EE3p l\u1EC7 c\xF3 th\u1EC3 x\xF3a t\u1ED1i \u0111a 2 t\u1EA7ng Equation kh\u1ECFi ng\u01B0\u1EDDi \u0111\u1EE9ng Zone."
+        ],
+        bossEffects: [],
+        phase: "M\u1ECDi pha",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "truth",
+        monsterId: "boss",
+        name: "Ones",
+        type: "Status / Damage Reversal",
+        activation: "M\u1ED7i 37 gi\xE2y; hi\u1EC7u \u1EE9ng t\u1ED3n t\u1EA1i 5 gi\xE2y.",
+        cooldown: "37 gi\xE2y",
+        damage: "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng",
+        damageType: "Status",
+        damageFormat: "conditional",
+        targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+        playerEffects: [
+          "C\u1EA3 4 ng\u01B0\u1EDDi ch\u01A1i nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus.",
+          "Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1).",
+          "Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt."
+        ],
+        bossEffects: [],
+        phase: "M\u1ECDi pha",
+        source: "aqwvnc-spec",
+        focusBehavior: "ignored"
+      },
+      {
+        id: "listen",
+        monsterId: "boss",
+        name: "The Call",
+        type: "Physical / Disruption",
+        activation: "M\u1ED7i 22 gi\xE2y; c\u1EA3nh b\xE1o \u0111\u1ED5i ng\u01B0\u1EDDi ch\u1ECBu \u0111\xF2n.",
+        cooldown: "22 gi\xE2y",
+        damage: "1.500\u20131.900",
+        damageType: "Physical Damage",
+        damageFormat: "range",
+        targets: "2 ng\u01B0\u1EDDi ch\u01A1i (bao g\u1ED3m ng\u01B0\u1EDDi gi\u1EEF Focus)",
+        playerEffects: [
+          "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o.",
+          "Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y.",
+          "Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone.",
+          "Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun."
+        ],
+        bossEffects: [],
+        phase: "M\u1ECDi pha",
+        source: "aqwvnc-spec",
+        focusBehavior: "respected"
+      },
+      {
+        id: "zone",
+        monsterId: "boss",
+        name: "Sanctuary of the Sunless Sea",
+        type: "Zone / Cleanse",
+        activation: "H\u1ED3i chi\xEAu 29 gi\xE2y. D\u1EDDi c\u1EEDa s\u1ED5 ki\u1EC3m tra 4 gi\xE2y n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i, giao tranh v\u1EABn ti\u1EBFp di\u1EC5n.",
+        cooldown: "29 gi\xE2y",
+        damage: "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng",
+        damageType: "Mechanic",
+        damageFormat: "conditional",
+        targets: "M\u1ED9t ng\u01B0\u1EDDi gi\u1EEF Zone, hi\u1EC7u \u1EE9ng l\xE0m s\u1EA1ch \xE1p d\u1EE5ng c\u1EA3 \u0111\u1ED9i",
+        playerEffects: [
+          "M\u1ED9t ng\u01B0\u1EDDi kh\xF4ng mang Ones ho\u1EB7c The Call \u0111\u1EE9ng trong Zone li\xEAn t\u1EE5c 4 gi\xE2y.",
+          "Th\xE0nh c\xF4ng: x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation kh\u1ECFi ng\u01B0\u1EDDi \u0111\u1EE9ng Zone.",
+          "Phase 3: Zone h\u1EE3p l\u1EC7 gi\u1EA3m 1 Migration; th\u1EA5t b\u1EA1i t\u0103ng 1 Migration.",
+          "Th\u1EA5t b\u1EA1i: c\u1EA3 \u0111\u1ED9i ch\u1ECBu 35% HP t\u1ED1i \u0111a.",
+          "\u0110\u1ED9i h\xECnh \u0111\u1EC1 xu\u1EA5t khi Choir c\xF2n s\u1ED1ng: 1 ng\u01B0\u1EDDi gi\u1EEF boss trong Zone, 3 ng\u01B0\u1EDDi \u0111\xE1nh Choir ngo\xE0i Zone."
+        ],
+        bossEffects: [],
+        phase: "M\u1ECDi pha",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "song",
+        monsterId: "boss",
+        name: "Song of the We Many",
+        type: "Physical / AoE",
+        activation: "M\u1ED7i 18 gi\xE2y, t\u1EA1o m\u1ED9t \u0111\u1EE3t th\u1EE7y tri\u1EC1u.",
+        cooldown: "18 gi\xE2y",
+        damage: "1.000\u20131.400",
+        damageType: "Physical Damage",
+        damageFormat: "range",
+        targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+        playerEffects: [
+          "\xC1p 1 t\u1EA7ng Tide of Erosion trong 24 gi\xE2y. Song c\u1ED9ng t\u1EA7ng \u0111\u1EBFn ng\u01B0\u1EE1ng 5.",
+          "M\u1ED7i t\u1EA7ng Tide of Erosion: -6% Defense. Zone th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng cho c\u1EA3 \u0111\u1ED9i."
+        ],
+        bossEffects: [],
+        phase: "M\u1ECDi pha",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "catastrophe",
+        monsterId: "boss",
+        name: "Catastrophe Beneath the Waves",
+        type: "Charge / True Damage",
+        activation: "Ni\u1EC7m 3 gi\xE2y tr\u01B0\u1EDBc khi g\xE2y s\xE1t th\u01B0\u01A1ng.",
+        cooldown: "34 gi\xE2y",
+        damage: "2.900\u20133.800",
+        damageType: "True Damage",
+        damageFormat: "range",
+        targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+        playerEffects: [
+          "B\u1ECF qua Focus, lu\xF4n tr\xFAng, kh\xF4ng ch\xED m\u1EA1ng.",
+          "N\u1EBFu Drowned Choir c\xF2n s\u1ED1ng khi Catastrophe k\xEDch ho\u1EA1t: t\u0103ng 50% s\xE1t th\u01B0\u01A1ng Catastrophe.",
+          "N\u1EBFu Drowned Choir \u0111\xE3 b\u1ECB ph\xE1, Catastrophe gi\u1EEF s\xE1t th\u01B0\u01A1ng c\u01A1 b\u1EA3n."
+        ],
+        bossEffects: [],
+        phase: "Pha 3",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "finale",
+        monsterId: "boss",
+        name: "Call of the Drowned Choir",
+        type: "Charge / Final Trial",
+        activation: "Ni\u1EC7m 5 gi\xE2y.",
+        cooldown: "12 gi\xE2y",
+        damage: "3.500\u20134.500",
+        damageType: "True Damage",
+        damageFormat: "range",
+        targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+        playerEffects: [
+          "B\u1ECF qua Focus; kh\xF4ng th\u1EC3 n\xE9; kh\xF4ng ch\xED m\u1EA1ng.",
+          "M\u1ED7i stack Migration gi\u1EA3m 30% damage g\xE2y ra b\u1EDFi ng\u01B0\u1EDDi ch\u01A1i, t\u0103ng damage nh\u1EADn v\xE0o th\xEAm 20% cho m\u1ED7i stack.",
+          "Kh\xF4ng h\u1ED3i m\xE1u cho boss n\u1EBFu \u0111\u1ED9i gi\u1EA3i \u0111\xFAng Equation v\xE0 Ones."
+        ],
+        bossEffects: [],
+        phase: "Pha 3",
+        source: "aqwvnc-spec"
+      }
+    ],
+    passiveSkills: [
+      {
+        id: "erosion",
+        monsterId: "boss",
+        name: "Tide of Erosion",
+        label: "Tide of Erosion",
+        condition: "M\u1ED7i 15 gi\xE2y v\xE0 sau Song",
+        effect: "Tide of Erosion gi\u1EA3m 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o m\u1ED7i t\u1EA7ng, t\u1ED1i \u0111a 8 t\u1EA7ng t\u1EEB c\u01A1 ch\u1EBF n\u1EC1n. Song of the We Many c\u1ED9ng t\u1EA7ng \u0111\u1EBFn ng\u01B0\u1EE1ng 5 v\xE0 m\u1ED7i t\u1EA7ng gi\u1EA3m 6% Defense trong 24 gi\xE2y. Zone h\u1EE3p l\u1EC7 x\xF3a 2 t\u1EA7ng cho c\u1EA3 \u0111\u1ED9i.",
+        values: [
+          "1\u20138 stack",
+          "Gi\u1EDBi h\u1EA1n 8"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "we-many",
+        monsterId: "boss",
+        name: "We Many Are One",
+        label: "Li\xEAn k\u1EBFt sinh m\u1EC7nh",
+        condition: "Khi m\u1ED9t \u0111\u1ED3ng \u0111\u1ED9i c\xF3 tr\xEAn 5 stack Tide of Erosion",
+        effect: "\u0110\xF2n di\u1EC7n r\u1ED9ng t\u0103ng th\xEAm 6% HP t\u1ED1i \u0111a tr\xEAn t\u1EEBng ng\u01B0\u1EDDi.",
+        values: [
+          "+6% HP t\u1ED1i \u0111a"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "wrath",
+        monsterId: "boss",
+        name: "Migration",
+        label: "Migration \xB7 0\u20135 t\u1EA7ng",
+        condition: "Ch\u1EC9 Pha 3",
+        effect: "Pha 3: m\u1ED7i t\u1EA7ng Migration gi\u1EA3m 30% s\xE1t th\u01B0\u01A1ng ng\u01B0\u1EDDi ch\u01A1i g\xE2y ra v\xE0 t\u0103ng 20% s\xE1t th\u01B0\u01A1ng nh\u1EADn v\xE0o. \u0110\u1EA1t 5 t\u1EA7ng k\xEDch ho\u1EA1t Extinction of Humanity, ti\xEAu 5 t\u1EA7ng v\xE0 m\u1EDF c\u1EEDa s\u1ED5 boss nh\u1EADn th\xEAm 100% s\xE1t th\u01B0\u01A1ng trong 20 gi\xE2y ni\u1EC7m.",
+        values: [
+          "T\u1ED1i \u0111a 5 t\u1EA7ng",
+          "-30% s\xE1t th\u01B0\u01A1ng g\xE2y ra / t\u1EA7ng",
+          "+20% s\xE1t th\u01B0\u01A1ng nh\u1EADn v\xE0o / t\u1EA7ng"
+        ],
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "drowned-choir-shield",
+        monsterId: "boss",
+        name: "Drowned Choir Protection",
+        label: "B\u1EA3o v\u1EC7 Thalu\u2019neth",
+        condition: "Drowned Choir c\xF2n s\u1ED1ng trong b\u1EA5t k\u1EF3 pha n\xE0o.",
+        effect: "Thalu\u2019neth v\u1EABn c\xF3 th\u1EC3 b\u1ECB \u0111\xE1nh v\xE0 ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng. H\u1EA1 Choir s\u1EBD g\u1EE1 b\u1EA3o v\u1EC7 ngay.",
+        values: [
+          "H\u1EC7 s\u1ED1 s\xE1t th\u01B0\u01A1ng: 0,5"
+        ],
+        source: "aqwvnc-spec"
+      }
+    ]
+  },
+  detail: {
+    storyDescription: "Thalu\u2019neth \u0111\xE3 t\u1ED3n t\u1EA1i d\u01B0\u1EDBi v\u1EF1c s\xE2u t\u1EEB tr\u01B0\u1EDBc khi nh\u1EEFng ng\u1ECDn \u0111\xE8n \u0111\u1EA7u ti\xEAn \u0111\u01B0\u1EE3c th\u1EAFp tr\xEAn b\u1EDD bi\u1EC3n. H\u1EAFn mu\u1ED1n h\u1EE3p nh\u1EA5t m\u1ECDi sinh m\u1EC7nh th\xE0nh m\u1ED9t \xFD th\u1EE9c. V\u1EDBi h\u1EAFn, s\u1EF1 \u0111\u1ED3ng h\xF3a l\xE0 c\xE1ch ch\u1EA5m d\u1EE9t c\xF4 \u0111\u1ED9c, chia c\xE1ch v\xE0 xung \u0111\u1ED9t gi\u1EEFa c\xE1c c\xE1 th\u1EC3. Drowned Choir t\u1EEBng l\xE0 nh\u1EEFng Hunter chi\u1EBFn \u0111\u1EA5u ch\u1ED1ng l\u1EA1i sinh v\u1EADt d\u01B0\u1EDBi v\u1EF1c. S\u1EE9c m\u1EA1nh \u0111\u1EA1i d\u01B0\u01A1ng tha h\xF3a h\u1ECD, cu\u1ED1n \xFD th\u1EE9c \u0111\u1ED9c l\u1EADp c\u1EE7a t\u1EEBng ng\u01B0\u1EDDi v\xE0o \xFD th\u1EE9c Thalu\u2019neth. H\u1ECD v\u1EABn gi\u1EEF h\xECnh h\xE0i, k\xFD \u1EE9c v\xE0 kh\u1EA3 n\u0103ng chi\u1EBFn \u0111\u1EA5u n\u0103m x\u01B0a, nh\u01B0ng kh\xF4ng c\xF2n \xFD ch\xED ri\xEAng. Kh\xF4ng c\u1EA7n ai \u0111i\u1EC1u khi\u1EC3n t\u1EEB b\xEAn ngo\xE0i, b\u1EDFi ch\xEDnh h\u1ECD \u0111\xE3 tr\u1EDF th\xE0nh m\u1ED9t ph\u1EA7n c\u1EE7a Thalu\u2019neth.",
+    storyStatus: "Lore v\xE0 \u0111\u1EB7c t\u1EA3 giao tranh c\u1EE7a Migration of Sea do AQWVNC bi\xEAn so\u1EA1n.",
+    resetInfo: {
+      label: "Weekly Boss",
+      text: "Quest \u0111\u1ED5i The peace before \xD71 nh\u1EADn 5 Deep Insignia m\u1ED7i l\u1EA7n ho\xE0n th\xE0nh theo chu k\u1EF3 Weekly. M\u1ED1c reset th\u1EF1c t\u1EBF ch\u01B0a \u0111\u01B0\u1EE3c khai b\xE1o.",
+      source: "aqwvnc-spec"
+    },
+    notes: [
+      {
+        id: "misc-drop",
+        icon: "target",
+        label: "The peace before",
+        text: "Boss r\u01A1i misc The peace before \xD71. D\xF9ng 1 trong quest Weekly \u0111\u1EC3 nh\u1EADn Deep Insignia \xD75. Deep Insignia kh\xF4ng drop tr\u1EF1c ti\u1EBFp.",
+        severity: "normal",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "taunt",
+        icon: "taunt",
+        label: "Ones b\u1ECF qua Focus / The Call c\xF3 Focus",
+        text: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "zone",
+        icon: "zone",
+        label: "M\u1ED9t ng\u01B0\u1EDDi v\xE0o Zone",
+        text: "\u0110\u1EE9ng Zone li\xEAn t\u1EE5c 4 gi\xE2y v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call. Th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi gi\u1EEF Zone. Pha 3 gi\u1EA3m 1 Migration. Th\u1EA5t b\u1EA1i g\xE2y 35% HP t\u1ED1i \u0111a l\xEAn c\u1EA3 \u0111\u1ED9i. Pha 3 t\u0103ng 1 Migration.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "drowned-choir",
+        icon: "timer",
+        label: "Drowned Choir: 18 gi\xE2y",
+        text: "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song. \u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "phase",
+        icon: "heal",
+        label: "Pha cu\u1ED1i",
+        text: "Pha cu\u1ED1i c\xF3 gi\u1EDBi h\u1EA1n 150 gi\xE2y v\xE0 c\u01B0\u1EDDng h\xF3a Migration, tr\xE1nh d\xE2y d\u01B0a.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "drowned-choir-zone-role",
+        icon: "zone",
+        label: "Drowned Choir ngo\xE0i Zone \u2014 tank trong Zone",
+        text: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        severity: "danger",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "call-exclusions",
+        icon: "taunt",
+        label: "The Call \u2014 ph\u1EA1m vi chuy\u1EC3n",
+        text: "Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+        severity: "normal",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "choir-full-stack",
+        icon: "clock",
+        label: "15 gi\xE2y \xB7 Full Stack",
+        text: "N\u1EBFu c\xE1c \u0111\xF2n \u0111\u1EC1u tr\xFAng v\xE0 nh\u1ECBp c\u01A1 b\u1EA3n kh\xF4ng gi\xE1n \u0111o\u1EA1n, Tidal Momentum \u0111\u1EA1t 5 t\u1EA7ng \u1EDF gi\xE2y 13, Predator\u2019s Insight \u0111\u1EA1t 3 t\u1EA7ng \u1EDF gi\xE2y 14 v\xE0 Equation Break \u0111\u1EA1t 3 t\u1EA7ng \u1EDF gi\xE2y 15.",
+        source: "aqwvnc-spec",
+        severity: "normal"
+      },
+      {
+        id: "evolution",
+        icon: "alert",
+        label: "5 gi\xE2y ni\u1EC7m \xB7 Evolution",
+        text: "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y. \u0110\xF2n g\xE2y 100.000.000 True Damage m\u1ED7i ng\u01B0\u1EDDi. H\u1EA1 Choir sau khi b\u1EAFt \u0111\u1EA7u ni\u1EC7m v\u1EABn kh\xF4ng ng\u0103n \u0111\u01B0\u1EE3c \u0111\xF2n. Pha 3 kh\xF3a boss \u1EDF 1 HP.",
+        source: "aqwvnc-spec",
+        severity: "danger"
+      },
+      {
+        id: "extinction-of-humanity",
+        icon: "alert",
+        label: "20 gi\xE2y ni\u1EC7m \xB7 Extinction of Humanity",
+        text: "Pha 3: m\u1ED7i t\u1EA7ng Migration gi\u1EA3m 30% s\xE1t th\u01B0\u01A1ng ng\u01B0\u1EDDi ch\u01A1i g\xE2y ra v\xE0 t\u0103ng 20% s\xE1t th\u01B0\u01A1ng nh\u1EADn v\xE0o. \u0110\u1EA1t 5 t\u1EA7ng k\xEDch ho\u1EA1t Extinction of Humanity, ti\xEAu 5 t\u1EA7ng v\xE0 m\u1EDF c\u1EEDa s\u1ED5 boss nh\u1EADn th\xEAm 100% s\xE1t th\u01B0\u01A1ng trong 20 gi\xE2y ni\u1EC7m. Sau nuke, ng\u01B0\u1EDDi s\u1ED1ng s\xF3t nh\u1EADn DoT Extinction: 2.000.000 s\xE1t th\u01B0\u01A1ng m\u1ED7i 2 gi\xE2y trong 10 gi\xE2y.",
+        source: "aqwvnc-spec",
+        severity: "danger"
+      }
+    ],
+    tauntGuide: [
+      {
+        id: "taunt-a",
+        target: "Hunter of the Sunless Tide",
+        timing: "\u0110\u1EA7u chu k\u1EF3",
+        role: "Taunter A",
+        instruction: "Focus nh\u1EADn Hunter, sau \u0111\xF3 nh\u01B0\u1EDDng aggro; l\u01B0u \xFD Ones b\u1ECF qua Focus.",
+        failureRisk: "Nh\u1EADn li\xEAn ti\u1EBFp hai Hunter g\xE2y g\u1EA5p \u0111\xF4i s\xE1t th\u01B0\u01A1ng.",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "taunt-b",
+        target: "Ones",
+        timing: "6 gi\xE2y trong chu k\u1EF3",
+        role: "Kh\xF4ng c\xF3 taunter h\u1EE3p l\u1EC7",
+        instruction: "C\u1EA3 4 ng\u01B0\u1EDDi ch\u01A1i nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus. Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1). Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt.",
+        failureRisk: "Damage l\xEAn boss t\u1EEB ng\u01B0\u1EDDi c\xF3 Ones bi\u1EBFn th\xE0nh h\u1ED3i m\xE1u cho Thalu\u2019neth. Kh\xF4ng \u0111i Zone.",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "taunt-c",
+        target: "The Call",
+        timing: "12 gi\xE2y trong chu k\u1EF3",
+        role: "Taunter B theo l\u1ECBch Focus",
+        instruction: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+        failureRisk: "M\u1EA5t buff \u0111\u1ED3ng minh, boss nh\u1EADn buff, team nh\u1EADn debuff; ng\u01B0\u1EDDi n\xE0y kh\xF4ng \u0111i Zone.",
+        source: "aqwvnc-spec"
+      },
+      {
+        id: "taunt-drowned-choir-zone",
+        target: "Thalu\u2019neth the Firstborn (khi Drowned Choir xu\u1EA5t hi\u1EC7n)",
+        timing: "Ngay khi b\u1EAFt \u0111\u1EA7u v\xE0 sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng",
+        role: "1 Zone tank gi\u1EEF boss; 3 ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir \u0111\u1EE9ng ngo\xE0i Zone",
+        instruction: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        failureRisk: "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
+        source: "aqwvnc-spec"
+      }
+    ],
+    additionalEquipment: [],
+    progressionTimelines: [],
+    sources: [
+      "https://aqwwiki.wikidot.com/darkon-the-conductor",
+      "https://aqwwiki.wikidot.com/the-first-speaker"
+    ]
+  },
+  design: {
+    kind: "ultra-encounter",
+    createdAt: "2026-11-25",
+    attribution: "\u0110\u1EB7c t\u1EA3 encounter Migration of Sea c\u1EE7a AQWVNC. C\u01A1 ch\u1EBF tham kh\u1EA3o Ultra Darkon v\xE0 Ultra Speaker.",
+    playerCount: 4,
+    bossMaxHp: 8e6,
+    phases: [
+      {
+        id: "still-sea",
+        order: 1,
+        title: "Pha 1 \u2014 Still Sea",
+        startHpPercent: 100,
+        endHpPercent: 70,
+        cycleSeconds: 30,
+        telegraph: "Drowned Choir xu\u1EA5t hi\u1EC7n ngay khi m\u1EDF tr\u1EADn.",
+        mechanics: [
+          "drowned-choir",
+          "evolution",
+          "we-many",
+          "erosion",
+          "hunter",
+          "truth",
+          "listen",
+          "zone",
+          "song"
+        ],
+        tactics: "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc khi ch\u1EA1m 70% HP (5.600.000 HP). N\u1EBFu Choir c\xF2n s\u1ED1ng t\u1EA1i m\u1ED1c n\xE0y, Thalu\u2019neth ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        startHp: 8e6,
+        endHp: 56e5,
+        damageType: "Physical Damage"
+      },
+      {
+        id: "abyssal-choir",
+        order: 2,
+        title: "Pha 2 \u2014 Abyssal Chorus",
+        startHpPercent: 70,
+        endHpPercent: 35,
+        cycleSeconds: 27,
+        telegraph: "Drowned Choir tr\u1EDF l\u1EA1i sau khi chuy\u1EC3n pha th\xE0nh c\xF4ng \u1EDF 70% HP.",
+        mechanics: [
+          "drowned-choir",
+          "evolution",
+          "we-many",
+          "erosion",
+          "hunter",
+          "truth",
+          "listen",
+          "zone",
+          "song"
+        ],
+        tactics: "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc khi ch\u1EA1m 35% HP (2.800.000 HP). N\u1EBFu Choir c\xF2n s\u1ED1ng t\u1EA1i m\u1ED1c n\xE0y, Thalu\u2019neth ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        startHp: 56e5,
+        endHp: 28e5,
+        damageType: "Magical Damage"
+      },
+      {
+        id: "tidal-calamity",
+        order: 3,
+        title: "Pha 3 \u2014 Tidal Calamity",
+        startHpPercent: 35,
+        endHpPercent: 0,
+        cycleSeconds: 24,
+        telegraph: "Drowned Choir tr\u1EDF l\u1EA1i l\u1EA7n cu\u1ED1i sau khi chuy\u1EC3n pha th\xE0nh c\xF4ng \u1EDF 35% HP.",
+        mechanics: [
+          "drowned-choir",
+          "evolution",
+          "catastrophe",
+          "finale",
+          "hunter",
+          "truth",
+          "listen",
+          "zone",
+          "song",
+          "erosion",
+          "extinction-of-humanity"
+        ],
+        tactics: "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc khi g\xE2y \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng t\u1EA1i m\u1ED1c n\xE0y, Thalu\u2019neth ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        startHp: 28e5,
+        endHp: 0,
+        damageType: "Magical / True Damage"
+      }
+    ],
+    eventCycle: [
+      {
+        relativeTimeSeconds: 0,
+        mechanicId: "hunter",
+        callout: "The Hunt Begins",
+        target: "tank",
+        counter: "Taunter A nh\u1EADn Hunter, chu\u1EA9n b\u1ECB \u0111\u1ED5i Taunt."
+      },
+      {
+        relativeTimeSeconds: 6,
+        mechanicId: "truth",
+        callout: "We Are Many \xB7 Ones",
+        target: "party-ignore-focus",
+        counter: "Ng\u1EEBng \u0111\xE1nh boss trong 5 gi\xE2y. Ng\u01B0\u1EDDi ngo\xE0i Zone v\u1EABn \u0111\xE1nh \u0111\u01B0\u1EE3c Drowned Choir."
+      },
+      {
+        relativeTimeSeconds: 12,
+        mechanicId: "listen",
+        callout: "The Call",
+        target: "focus-target",
+        counter: "\u0110i\u1EC1u h\u01B0\u1EDBng The Call b\u1EB1ng Focus. Ch\u1ECDn ng\u01B0\u1EDDi s\u1EA1ch d\u1EA5u \u0111\u1EC3 gi\u1EEF Zone. \xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun."
+      },
+      {
+        relativeTimeSeconds: 18,
+        mechanicId: "zone",
+        callout: "The Deep Welcomes One",
+        target: "one-clean-player",
+        counter: "\u0110\u1EE9ng Zone li\xEAn t\u1EE5c 4 gi\xE2y v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call. Th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi gi\u1EEF Zone. Pha 3 gi\u1EA3m 1 Migration."
+      },
+      {
+        relativeTimeSeconds: 24,
+        mechanicId: "song",
+        callout: "We Many Are One",
+        target: "party",
+        counter: "H\u1ED3i ph\u1EE5c v\xE0 gi\u1EA3m stack Tide of Erosion."
+      }
+    ],
+    exceptions: [
+      "M\u1ED7i monster c\xF3 v\xF2ng k\u1EF9 n\u0103ng, h\u1ED3i chi\xEAu, m\u1EE5c ti\xEAu, Focus v\xE0 hi\u1EC7u \u1EE9ng ri\xEAng. Drowned Choir v\xE0 Thalu\u2019neth t\u1EA5n c\xF4ng \u0111\u1ED3ng th\u1EDDi.",
+      "Gi\u1EA3i quy\u1EBFt to\xE0n b\u1ED9 s\xE1t th\u01B0\u01A1ng trong m\u1ED9t \u0111\xF2n, r\u1ED3i ki\u1EC3m tra Choir \u0111\xE3 b\u1ECB h\u1EA1 ch\u01B0a tr\u01B0\u1EDBc khi x\xE9t ng\u01B0\u1EE1ng. M\u1ED9t \u0111\xF2n di\u1EC7n r\u1ED9ng c\xF3 th\u1EC3 h\u1EA1 Choir c\xF9ng l\xFAc ch\u1EA1m ng\u01B0\u1EE1ng.",
+      "M\u1ED7i \u0111\xF2n ch\u1EC9 chuy\u1EC3n t\u1ED1i \u0111a m\u1ED9t pha. H\u1ED3i m\xE1u kh\xF4ng quay l\u1EA1i pha c\u0169, h\u1EE7y Evolution hay m\u1EDF kh\xF3a HP.",
+      "H\u1ED3i chi\xEAu 29 gi\xE2y. D\u1EDDi c\u1EEDa s\u1ED5 ki\u1EC3m tra 4 gi\xE2y n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i, giao tranh v\u1EABn ti\u1EBFp di\u1EC5n.",
+      "C\u1EA3 4 ng\u01B0\u1EDDi ch\u01A1i nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus. Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1). Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt.",
+      "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+      "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus."
+    ],
+    debuffs: [
+      {
+        id: "erosion",
+        name: "Tide of Erosion",
+        durationSeconds: null,
+        maxStacks: 8,
+        effect: "-5% h\u1ED3i m\xE1u m\u1ED7i stack",
+        clear: "Zone th\xE0nh c\xF4ng: -2 stack cho to\xE0n \u0111\u1ED9i"
+      },
+      {
+        id: "ones",
+        name: "Ones",
+        durationSeconds: 5,
+        maxStacks: 1,
+        focusable: false,
+        focusBehavior: "ignore-focus",
+        effect: "100% damage m\xE0 ng\u01B0\u1EDDi mang Ones g\xE2y l\xEAn boss s\u1EBD tr\u1EDF th\xE0nh heal cho Thalu\u2019neth v\u1EDBi c\xF9ng gi\xE1 tr\u1ECB (1:1) thay v\xEC g\xE2y s\xE1t th\u01B0\u01A1ng.",
+        conversion: {
+          from: "affected-player-damage-to-boss",
+          to: "boss-healing",
+          ratio: 1
+        },
+        clear: "H\u1EBFt th\u1EDDi h\u1EA1n; kh\xF4ng c\xF3 cleanse ri\xEAng \u0111\u01B0\u1EE3c thi\u1EBFt k\u1EBF."
+      },
+      {
+        id: "the-call",
+        name: "The Call",
+        durationSeconds: 8,
+        maxStacks: 1,
+        focusable: true,
+        focusBehavior: "respects-focus",
+        effect: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+        transfer: {
+          alliedBuffsTo: "boss",
+          bossDebuffsTo: "party",
+          mode: "transfer-not-copy",
+          during: "while-active",
+          exclusions: [
+            "Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun."
+          ]
+        },
+        clear: "H\u1EBFt th\u1EDDi h\u1EA1n.",
+        transferDurationSeconds: 5
+      },
+      {
+        id: "equation",
+        formerly: "Equation",
+        name: "Equation",
+        durationSeconds: 18,
+        maxStacksPerPlayer: 3,
+        defenseLossPercentPerStack: 10,
+        outgoingDamageLossPercentPerStack: 7,
+        healingReceivedLossPercentPerStack: 5,
+        zoneRemovesStacks: 2,
+        overloadAtStacks: 3,
+        migrationGainPerOverload: 1,
+        overloadLimit: "T\u1ED1i \u0111a m\u1ED9t Migration m\u1ED7i chu k\u1EF3 Equation 18 gi\xE2y, ch\u1EC9 \u1EDF Phase 3"
+      },
+      {
+        id: "migration",
+        formerly: "Migration",
+        name: "Migration",
+        phase: 3,
+        startsAtStacks: 0,
+        maxStacks: 5,
+        gains: [
+          "+1 n\u1EBFu Zone kh\xF4ng c\xF3 ng\u01B0\u1EDDi h\u1EE3p l\u1EC7 gi\u1EEF li\xEAn t\u1EE5c 4 gi\xE2y",
+          "+1 n\u1EBFu Drowned Choir ch\u01B0a b\u1ECB h\u1EA1 trong 18 gi\xE2y",
+          "+1 khi Equation qu\xE1 t\u1EA3i \u1EDF 3 t\u1EA7ng (t\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i chu k\u1EF3 18 gi\xE2y)"
+        ],
+        reductions: [
+          "-1 khi Zone \u0111\u01B0\u1EE3c ho\xE0n th\xE0nh h\u1EE3p l\u1EC7 (m\u1ED7i l\u1EA7n Zone t\u1ED1i \u0111a m\u1ED9t l\u1EA7n)",
+          "-1 khi Drowned Choir \u0111\u01B0\u1EE3c ph\xE1 trong th\u1EDDi h\u1EA1n (m\u1ED7i Drowned Choir t\u1ED1i \u0111a m\u1ED9t l\u1EA7n)"
+        ],
+        atMaxStacks: "Migration \u0111\u1EA1t 5 stack, ni\u1EC7m 20 gi\xE2y.",
+        playerPenaltyPerStack: {
+          outgoingDamageLossPercent: 30,
+          incomingDamageTakenIncreasePercent: 20
+        }
+      }
+    ],
+    failConditions: [
+      {
+        id: "zone-failure",
+        when: "Thi\u1EBFu \u0111\xFAng m\u1ED9t ng\u01B0\u1EDDi h\u1EE3p l\u1EC7 \u0111\u1EE9ng li\xEAn t\u1EE5c 4 gi\xE2y trong c\u1EEDa s\u1ED5 Zone.",
+        result: "Th\u1EA5t b\u1EA1i g\xE2y 35% HP t\u1ED1i \u0111a l\xEAn c\u1EA3 \u0111\u1ED9i. Pha 3 t\u0103ng 1 Migration."
+      },
+      {
+        id: "drowned-choir-failure",
+        when: "Drowned Choir c\xF2n s\u1ED1ng \u1EDF gi\xE2y 18",
+        result: "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3."
+      },
+      {
+        id: "evolution",
+        when: "Thalu\u2019neth ch\u1EA1m ng\u01B0\u1EE1ng HP hi\u1EC7n t\u1EA1i khi Choir c\xF2n s\u1ED1ng sau \u0111\xF2n \u0111\xE1nh",
+        result: "Kh\xF3a chuy\u1EC3n pha, ni\u1EC7m Evolution 5 gi\xE2y r\u1ED3i g\xE2y 100.000.000 True Damage m\u1ED7i ng\u01B0\u1EDDi. Pha cu\u1ED1i kh\xF3a boss \u1EDF 1 HP. H\u1EA1 Choir ho\u1EB7c h\u1ED3i HP sau khi b\u1EAFt \u0111\u1EA7u ni\u1EC7m kh\xF4ng h\u1EE7y Evolution."
+      },
+      {
+        id: "extinction-of-humanity",
+        when: "Migration \u0111\u1EA1t 5 t\u1EA7ng",
+        result: "Pha 3: m\u1ED7i t\u1EA7ng Migration gi\u1EA3m 30% s\xE1t th\u01B0\u01A1ng ng\u01B0\u1EDDi ch\u01A1i g\xE2y ra v\xE0 t\u0103ng 20% s\xE1t th\u01B0\u01A1ng nh\u1EADn v\xE0o. \u0110\u1EA1t 5 t\u1EA7ng k\xEDch ho\u1EA1t Extinction of Humanity, ti\xEAu 5 t\u1EA7ng v\xE0 m\u1EDF c\u1EEDa s\u1ED5 boss nh\u1EADn th\xEAm 100% s\xE1t th\u01B0\u01A1ng trong 20 gi\xE2y ni\u1EC7m."
+      },
+      {
+        id: "final-wipe",
+        when: "Pha 3 v\u01B0\u1EE3t 150 gi\xE2y",
+        result: "Party wipe"
+      }
+    ],
+    inspirationSources: [
+      "https://aqwwiki.wikidot.com/darkon-the-conductor",
+      "https://aqwwiki.wikidot.com/the-first-speaker"
+    ],
+    difficulty: "weekly",
+    map: "ultrathaluneth",
+    weeklyReward: "Deep Insignia \xD75 (quest Weekly t\u1EEB The peace before \xD71)",
+    weeklyQuest: {
+      id: "thaluneth-the-firstborn-weekly",
+      questName: "Thalu\u2019neth the Firstborn",
+      frequency: "weekly",
+      requiredItems: [
+        {
+          id: "the-peace-before",
+          name: "The peace before",
+          quantity: 1,
+          role: "quest-turn-in"
+        }
+      ],
+      rewards: [
+        {
+          id: "seaborn-insigina",
+          name: "Deep Insignia",
+          quantity: 5,
+          method: "quest-reward"
+        }
+      ],
+      npc: null,
+      location: "ultrathaluneth",
+      resetTime: null,
+      source: "aqwvnc-spec",
+      notes: "Ch\u1EC9 c\xF3 misc drop t\u1EEB boss; Deep Insignia \xD75 nh\u1EADn khi turn-in quest Weekly, kh\xF4ng tr\u1EF1c ti\u1EBFp r\u01A1i t\u1EEB boss."
+    },
+    lastRevision: "2026-11-25",
+    choirZoneProtocol: {
+      triggerHpPercent: [
+        100,
+        70,
+        35
+      ],
+      choirSpawnPosition: "outside-zone",
+      zoneActiveDuringChoir: true,
+      zonePlayerCount: 1,
+      outsidePlayerCount: 3,
+      choirDamageEligiblePosition: "outside-zone",
+      choirDamageFromInsideZone: false,
+      zonePlayerMustTauntBoss: false,
+      zonePlayerMustRemainCleanOf: [
+        "Ones",
+        "The Call"
+      ],
+      choirHp: 2e5,
+      choirTimeoutSeconds: 18,
+      zoneValidationSeconds: 4,
+      normalAttackCyclePausedDuringChoir: false,
+      positions: [
+        {
+          role: "zone-tank",
+          count: 1,
+          position: "inside-zone",
+          target: "Thalu\u2019neth the Firstborn",
+          action: "Gi\u1EEF Focus/Taunt boss trong l\xFAc ba \u0111\u1ED3ng \u0111\u1ED9i \u0111\u1EE9ng ngo\xE0i Zone h\u1EA1 Drowned Choir. Kh\xF4ng \u0111\xE1nh Drowned Choir. Ph\u1EA3i l\xE0 ng\u01B0\u1EDDi kh\xF4ng mang Ones ho\u1EB7c The Call."
+        },
+        {
+          role: "drowned-choir-breakers",
+          count: 3,
+          position: "outside-zone",
+          target: "Drowned Choir",
+          action: "C\u1EA3 ba ng\u01B0\u1EDDi ngo\xE0i Zone t\u1EA5n c\xF4ng Drowned Choir; kh\xF4ng gi\u1EEF Taunt boss. Ng\u01B0\u1EDDi mang Ones v\u1EABn \u0111\u01B0\u1EE3c \u0111\xE1nh Drowned Choir v\xEC hi\u1EC7u \u1EE9ng ch\u1EC9 chuy\u1EC3n damage g\xE2y l\xEAn boss."
+        }
+      ],
+      tauntSwap: "N\u1EBFu ng\u01B0\u1EDDi gi\u1EEF Zone nh\u1EADn Ones/The Call, \u0111\u1ED5i sang ng\u01B0\u1EDDi s\u1EA1ch d\u1EA5u. Lu\xE2n phi\xEAn Focus/Taunt theo m\u1EE5c ti\xEAu c\u1EE7a t\u1EEBng monster.",
+      success: "H\u1EA1 Choir g\u1EE1 b\u1EA3o v\u1EC7 boss v\xE0 m\u1ECDi hi\u1EC7u \u1EE9ng do Choir t\u1EA1o ra. Pha 3 h\u1EA1 tr\u01B0\u1EDBc gi\xE2y 18 gi\u1EA3m 1 Migration.",
+      failure: "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
+      specStatus: "AQWVNC encounter design, not a statement of an implemented AQW server mechanic"
+    },
+    revisionNotes: [
+      "Drowned Choir k\xEDch ho\u1EA1t m\u1ED9t l\u1EA7n m\u1ED7i pha.",
+      "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y."
+    ],
+    bossShield: {
+      threshold: 15e4,
+      exponent: 0.1
+    }
+  },
+  drops: [
+    {
+      id: "the-peace-before",
+      name: "The peace before",
+      category: "Misc",
+      method: "boss-drop",
+      bossId: "ultra-thaluneth",
+      quantity: 1,
+      dropChance: null,
+      weeklyReset: "weekly-quest",
+      source: "aqwvnc-spec",
+      description: "Ch\u1EE9ng t\xEDch khi \u0111\xE1nh b\u1EA1i Thalu\u2019neth the Firstborn. D\xF9ng 1 The peace before \u0111\u1EC3 ho\xE0n th\xE0nh quest Weekly \u0111\u1ED5i 5 Deep Insignia."
+    }
+  ],
+  rewardExchange: {
+    id: "thaluneth-the-firstborn-weekly",
+    questName: "Thalu\u2019neth the Firstborn",
+    frequency: "weekly",
+    requiredItems: [
+      {
+        id: "the-peace-before",
+        name: "The peace before",
+        quantity: 1,
+        role: "quest-turn-in"
+      }
+    ],
+    rewards: [
+      {
+        id: "seaborn-insigina",
+        name: "Deep Insignia",
+        quantity: 5,
+        method: "quest-reward"
+      }
+    ],
+    npc: null,
+    location: "ultrathaluneth",
+    resetTime: null,
+    source: "aqwvnc-spec",
+    notes: "Ch\u1EC9 c\xF3 misc drop t\u1EEB boss; Deep Insignia \xD75 nh\u1EADn khi turn-in quest Weekly, kh\xF4ng tr\u1EF1c ti\u1EBFp r\u01A1i t\u1EEB boss."
+  }
+};
+
+// src/content/ultra/thaluneth-boss.ts
+function literal(value, allowed) {
+  const result = allowed.find((candidate) => candidate === value);
+  if (result === void 0) throw new Error(`Invalid Thalu\u2019neth overlay value: ${value}`);
+  return result;
+}
+var boss = thaluneth_encounter_default.boss;
+var thalunethBoss = {
+  ...boss,
+  status: literal(boss.status, ["\u0110\xE3 bi\xEAn so\u1EA1n", "\u0110ang c\u1EADp nh\u1EADt", "H\u01B0\u1EDBng d\u1EABn c\u1ED9ng \u0111\u1ED3ng"]),
+  challengeCategory: literal(boss.challengeCategory, ["daily", "weekly", "seasonal", "other"]),
+  mechanics: boss.mechanics.map((m) => ({ ...m, severity: literal(m.severity, ["normal", "danger"]) })),
+  sources: boss.sources.map((s) => ({ ...s, kind: literal(s.kind, ["community", "official"]) })),
+  equipmentRoutes: boss.equipmentRoutes.map((r) => ({ ...r, quests: r.quests.map((q) => ({
+    ...q,
+    repeatability: literal(q.repeatability, ["once", "daily", "weekly", "repeatable"])
+  })) }))
+};
+
 // src/content/ultra/index.ts
 var overrides = recovery_default.routeOverrides;
-var ultraBosses = [...bosses_default2, ...recovery_default.bosses].map((b) => ({ ...b, ...b.slug === "ultra-drago" ? { name: bossNameMappings["ultra-drago"].displayName, subtitle: bossNameMappings["ultra-drago"].displayName, nameMapping: bossNameMappings["ultra-drago"] } : {}, equipmentRoutes: [...overrides[b.slug] || [], ...b.equipmentRoutes.filter((r) => !(overrides[b.slug] || []).some((x) => x.itemName === r.itemName))] }));
-var findBoss = (slug) => ultraBosses.find((boss) => boss.slug === slug);
+var importedUltraBosses = [...bosses_default2, ...recovery_default.bosses].map((b) => ({ ...b, ...b.slug === "ultra-drago" ? { name: bossNameMappings["ultra-drago"].displayName, subtitle: bossNameMappings["ultra-drago"].displayName, nameMapping: bossNameMappings["ultra-drago"] } : {}, equipmentRoutes: [...overrides[b.slug] || [], ...b.equipmentRoutes.filter((r) => !(overrides[b.slug] || []).some((x) => x.itemName === r.itemName))] }));
+var ultraBosses = [...importedUltraBosses.filter((b) => b.slug !== thalunethBoss.slug), thalunethBoss];
+var findBoss = (slug) => ultraBosses.find((boss2) => boss2.slug === slug);
+
+// src/content/classes/aegir-concept.json
+var aegir_concept_default = {
+  id: "aegirs-unnamed-hunter",
+  slug: "aegirs-unnamed-hunter",
+  aliases: [],
+  name: "Aegir Nameless Hunter",
+  shortDescription: "Bi\u1EC3n s\xE2u \u0111\xE3 nu\u1ED1t ch\u1EEDng t\xEAn tu\u1ED5i, \u0111\u1ED3ng \u0111\u1ED9i v\xE0 qu\xEA h\u01B0\u01A1ng c\u1EE7a ng\u01B0\u1EDDi th\u1EE3 s\u0103n, nh\u01B0ng ch\u01B0a th\u1EC3 khu\u1EA5t ph\u1EE5c \xFD ch\xED c\u1EE7a k\u1EBB \u0111\xF3. Mang trong m\xECnh s\u1EE9c m\u1EA1nh c\u1EE7a ch\xEDnh nh\u1EEFng sinh v\u1EADt t\u1EEBng s\u0103n \u0111u\u1ED5i, ng\u01B0\u1EDDi th\u1EE3 s\u0103n v\xF4 danh ti\u1EBFp t\u1EE5c h\xE0nh tr\xECnh gi\u1EEFa ranh gi\u1EDBi c\u1EE7a nh\xE2n t\xEDnh v\xE0 s\u1EF1 tha h\xF3a. M\u1ED7i b\u01B0\u1EDBc ch\xE2n \u0111\u01B0a k\u1EBB \u0111\xF3 \u0111\u1EBFn g\u1EA7n h\u01A1n v\u1EDBi v\u1EF1c th\u1EB3m, n\u01A1i ti\u1EBFng g\u1ECDi c\u1EE7a \u0111\u1EA1i d\u01B0\u01A1ng kh\xF4ng ng\u1EEBng m\u1EDDi g\u1ECDi m\u1ECDi sinh m\u1EC7nh h\xF2a l\xE0m m\u1ED9t. Khi c\u1EA3 th\u1EBF gi\u1EDBi d\u1EA7n ch\xECm v\xE0o kh\xFAc ca c\u1EE7a bi\u1EC3n s\xE2u, thanh \u0111\u1EA1i ki\u1EBFm v\u1EABn \u0111\u01B0\u1EE3c gi\u01B0\u01A1ng l\xEAn, nh\u01B0 l\u1EDDi th\u1EC1 cu\u1ED1i c\xF9ng c\u1EE7a m\u1ED9t ng\u01B0\u1EDDi con Aegir ch\u01B0a t\u1EEBng t\u1EEB b\u1ECF qu\xEA h\u01B0\u01A1ng.",
+  longDescription: "Th\u1EE3 s\u0103n m\u1EA5t t\xEAn c\u1EE7a Migration of Sea gi\u1EEF b\u1EA3n ng\xE3 khi \u0111\u1ED1i \u0111\u1EA7u Thalu\u2019neth. Drowned Choir, nh\u1EEFng \u0111\u1ED3ng \u0111\u1ED9i \u0111\xE3 h\xF2a v\xE0o \xFD th\u1EE9c c\u1EE7a h\u1EAFn, v\u1EABn mang k\xFD \u1EE9c c\u1EE7a h\u1ED9i. M\u1ED7i \u0111\xF2n tr\xFAng l\xE0m Corrupted Hunter m\u1EA1nh th\xEAm v\xE0 khi\u1EBFn b\u1EA3n th\xE2n d\u1EC5 b\u1ECB th\u01B0\u01A1ng h\u01A1n. Extinction of the Nameless gi\u1EA3i ph\xF3ng s\u1EF1 tha h\xF3a; Homeland Elegy n\xEDu gi\u1EEF k\xFD \u1EE9c v\u1EC1 qu\xEA h\u01B0\u01A1ng \u0111\xE3 ch\xECm.",
+  image: "aegir-concept-portrait",
+  role: [
+    "DPS",
+    "Solo",
+    "Utility"
+  ],
+  playstyle: "Corruption-based Burst DPS / Offensive Debuffer",
+  difficulty: "Endgame",
+  progressionTier: "Endgame",
+  displayCategory: "Endgame",
+  acquisitionType: [],
+  acquisitionSummary: "Merge t\u1EA1i: Hunter Song",
+  concept: {
+    levelRequirement: 100,
+    lore: [
+      "D\u01B0\u1EDBi nh\u1EEFng ng\u1ECDn \u0111\xE8n cu\u1ED1i c\xF9ng c\u1EE7a b\u1EDD bi\u1EC3n, m\u1ED9t h\u1ED9i th\u1EE3 s\u0103n t\u1EEBng canh gi\u1EEF ranh gi\u1EDBi gi\u1EEFa m\u1EB7t n\u01B0\u1EDBc v\xE0 v\u1EF1c s\xE2u. H\u1ECD gi\u1EEF l\u1EDDi th\u1EC1 \u1EA5y qua nhi\u1EC1u th\u1EBF h\u1EC7, cho \u0111\u1EBFn cu\u1ED9c s\u0103n m\xE0 c\u1EA3 \u0111o\xE0n bi\u1EBFn m\u1EA5t gi\u1EEFa nh\u1EEFng th\xE1p \u0111\xE1 c\u1EE7a m\u1ED9t n\u1EC1n v\u0103n minh \u0111\xE3 ch\xECm. Ch\u1EC9 m\u1ED9t ng\u01B0\u1EDDi tr\u1EDF v\u1EC1. S\u1ED5 tr\u1EF1c v\u1EABn c\xF2n t\xEAn k\u1EBB \u0111\xF3, nh\u01B0ng m\u1ED7i khi c\xF3 ai \u0111\u1ECDc l\xEAn, k\u1EBB \u0111\xF3 ch\u1EC9 nghe ti\u1EBFng n\u01B0\u1EDBc d\u1ED9i qua nh\u1EEFng h\xE0nh lang r\u1ED7ng. T\u1EEB \u0111\xF3, k\u1EBB \u0111\xF3 \u0111i theo d\u1EA5u Thalu\u2019neth the Firstborn, l\u1EA7n v\u1EC1 n\u01A1i l\u1EDDi th\u1EC1 \u0111\u1EA7u ti\xEAn \u0111\u01B0\u1EE3c l\u1EADp.",
+      "Thu\u1EDF h\u1ED9i c\xF2n ng\u01B0\u1EDDi gi\u1EEF s\u1ED5, m\u1ED7i cu\u1ED9c s\u0103n \u0111\u1EC1u k\u1EBFt th\xFAc b\u1EB1ng vi\u1EC7c \u0111\u1ED1t \u0111\xE8n tr\xEAn b\u1EDD v\xE0 \u0111\u1EBFm \u0111\u1EE7 s\u1ED1 ng\u01B0\u1EDDi tr\u1EDF l\u1EA1i. T\u1EA5m bia d\u01B0\u1EDBi ch\xE2n th\xE1p vi\u1EBFt b\u1EB1ng th\u1EE9 ch\u1EEF \u0111\xE3 m\u1EA5t, ch\u1EC9 c\xF2n m\u1ED9t l\u1EDDi d\u1EB7n \u0111\u01B0\u1EE3c truy\u1EC1n mi\u1EC7ng: \u0111\u1EEBng \u0111\u1EC3 v\u1EADt t\u1EEB d\u01B0\u1EDBi v\u1EF1c v\u01B0\u1EE3t qua m\u1EB7t bi\u1EC3n. Nh\u1EEFng ng\u01B0\u1EDDi gi\u1EEF l\u1EDDi th\u1EC1 ch\u01B0a t\u1EEBng th\u1ED1ng nh\u1EA5t \u0111\u01B0\u1EE3c ch\u1EEF v\u1EADt ch\u1EC9 con m\u1ED3i, hay ch\u1EC9 b\u1EA5t c\u1EE9 ai \u0111\xE3 xu\u1ED1ng \u0111\u1EE7 s\xE2u.",
+      "\u0110\xEAm \u1EA5y, h\u1ECD s\u0103n m\u1ED9t \u0111\xE0n sinh v\u1EADt mang x\u01B0\u01A1ng s\u1ED1ng cong nh\u01B0 nh\u1EEFng chi\u1EBFc m\xF3c. D\u1EA5u m\xE1u d\u1EABn v\xE0o th\xE0nh ph\u1ED1 ch\xECm. \u1EDE c\u1EEDa th\xE0nh, d\xE2y bu\u1ED9c gi\u1EEFa nh\u1EEFng ng\u01B0\u1EDDi \u0111i \u0111\u1EA7u l\u1EA7n l\u01B0\u1EE3t c\u0103ng l\xEAn, r\u1ED3i ch\xF9ng xu\u1ED1ng. Ng\u01B0\u1EDDi tr\u1EDF v\u1EC1 nh\u1EDB m\xECnh \u0111\xE3 ch\xE9m \u0111\u1EE9t s\u1EE3i cu\u1ED1i c\xF9ng. \xD4ng ch\u01B0a bao gi\u1EDD nh\u1EDB \u0111\u01B0\u1EE3c ng\u01B0\u1EDDi n\xE0o \u0111\u1EE9ng \u1EDF \u0111\u1EA7u b\xEAn kia, c\u0169ng ch\u01B0a t\u1EEBng t\xECm th\u1EA5y x\xE1c c\u1EE7a h\u1ECD.",
+      "C\xE0ng truy \u0111u\u1ED5i nh\u1EEFng con m\u1ED3i \u0111\xE3 \u0111\u1ED5i d\u1EA1ng, \xF4ng c\xE0ng kh\xF3 s\u1ED1ng l\xE2u tr\xEAn \u0111\u1EA5t kh\xF4. Mu\u1ED1i \u0111\xF3ng trong v\u1EBFt th\u01B0\u01A1ng m\xE0 kh\xF4ng l\xE0m \xF4ng \u0111au. C\xF3 \u0111\xEAm \xF4ng nghe ti\u1EBFng ch\xE2n c\u1EE7a \u0111\u1ED3ng \u0111\u1ED9i t\u1EEB \u0111\xE1y gi\u1EBFng v\xE0 su\xFDt m\u1EDF n\u1EAFp. \xD4ng v\u1EABn \u0111\u1ED1t \u0111\xE8n theo l\u1EC7 c\u0169, d\xF9 \u0111\xE3 th\xF4i \u0111\u1EBFm, b\u1EDFi \u0111\xF4i l\u1EA7n m\u1EB7t bi\u1EC3n tr\u1EA3 l\u1EA1i nhi\u1EC1u \xE1nh \u0111\xE8n h\u01A1n s\u1ED1 \xF4ng th\u1EAFp.",
+      "\u1EDE nh\u1EEFng \u0111o\u1EA1n bia c\xF2n \u0111\u1ECDc \u0111\u01B0\u1EE3c, Thalu\u2019neth the Firstborn ch\u1EC9 hi\u1EC7n ra c\u1EA1nh l\u1EDDi th\u1EC1, nh\u01B0 m\u1ED9t nh\xE2n ch\u1EE9ng ho\u1EB7c k\u1EBB \u0111ang \u0111\u1EE3i ng\u01B0\u1EDDi \u0111\u1EBFn tr\u1EA3 n\u1EE3. \xD4ng kh\xF4ng bi\u1EBFt s\u1EF1 im l\u1EB7ng su\u1ED1t bao \u0111\u1EDDi l\xE0 do h\u1ED9i \u0111\xE3 canh gi\u1EEF th\xE0nh c\xF4ng, hay v\xEC th\u1EE9 d\u01B0\u1EDBi kia ch\u01B0a \u0111\u1EBFn k\u1EF3 g\u1ECDi t\xEAn. Khi tr\u1EDF l\u1EA1i c\u1EEDa th\xE0nh, k\u1EBB \u0111\xF3 nh\u1EADn ra Drowned Choir qua nh\u1EEFng t\xEDn hi\u1EC7u c\u0169 c\u1EE7a h\u1ED9i. Nh\u1EEFng ng\u01B0\u1EDDi \u1EA5y nh\u1EDB c\xE1ch \u0111\xE1p l\u1EDDi, nh\u01B0ng m\u1ECDi c\xE2u tr\u1EA3 l\u1EDDi \u0111\u1EC1u mang c\xF9ng m\u1ED9t \xFD mu\u1ED1n. K\u1EBB \u0111\xF3 c\u1EA5t l\u1EDDi Homeland Elegy \u0111\u1EC3 nh\u1EDB v\u1EC1 qu\xEA h\u01B0\u01A1ng v\xE0 \u0111i\u1EC1u m\xECnh v\u1EABn c\xF3 th\u1EC3 t\u1EF1 quy\u1EBFt, d\xF9 t\xEAn c\u0169 ch\u1EB3ng c\xF2n ai g\u1ECDi."
+    ]
+  },
+  strengths: [],
+  weaknesses: [
+    "Shared Burden gi\u1EA3m All Out v\xE0 l\u01B0\u1EE3ng h\u1ED3i m\xE1u nh\u1EADn v\xE0o c\u1EE7a \u0111\u1ED3ng minh. Skill 4 ti\xEAu hao HP."
+  ],
+  skills: [],
+  obtainSteps: [],
+  combos: [],
+  relatedClasses: [
+    "arcana-invoker-ai",
+    "hollowborn-vindicator-hbv",
+    "calendar-chrono-shadowslayer"
+  ],
+  sources: [],
+  lastVerified: "",
+  status: "H\u1ED3 s\u01A1 bi\xEAn so\u1EA1n",
+  accent: "#183664",
+  featured: false,
+  bodyUrl: "/content/classes/aegirs-unnamed-hunter.json",
+  abbreviation: "ANH",
+  legacySearchNames: [
+    "Aegir's Unnamed Hunter",
+    "AUH"
+  ],
+  acquisitionDesign: {
+    shop: "Hunter Song",
+    location: "Ultra Thalu\u2019neth",
+    href: "/ultra-boss/ultra-thaluneth"
+  }
+};
 
 // src/content/classes/catalog.json
 var catalog_default = [
@@ -54578,7 +56262,14 @@ var catalog_default = [
 ];
 
 // src/content/classes/index.ts
-var classProfiles = catalog_default;
+var aegirProfile = {
+  ...aegir_concept_default,
+  role: ["DPS", "Solo", "Utility"],
+  difficulty: "Endgame",
+  progressionTier: "Endgame",
+  status: "H\u1ED3 s\u01A1 bi\xEAn so\u1EA1n"
+};
+var classProfiles = [...catalog_default, aegirProfile];
 
 // src/features/ultra/TeamAssignments.tsx
 import { useState } from "react";
@@ -59754,13 +61445,13 @@ var roles = [
   { pattern: /DPS|damage dealer/i, label: "DPS", Icon: Swords }
 ];
 function roleFor(choice) {
-  const normalized2 = (name) => name.replace(/\([^)]*\)/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const normalized3 = (name) => name.replace(/\([^)]*\)/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
   const profile = classProfiles.find(
-    (p) => p.name.split(" - ").some((n) => normalized2(n) === normalized2(choice.name))
+    (p) => p.name.split(" - ").some((n) => normalized3(n) === normalized3(choice.name))
   );
   const resolvedRoles = choice.roles?.length ? choice.roles : profile?.role || [];
-  const text = resolvedRoles.length ? resolvedRoles.join(" ") : choice.instructions.filter((t) => !/không.*(?:taunt|heal)/i.test(t)).join(" ");
-  const role = roles.find((r) => r.pattern.test(text)) || {
+  const text2 = resolvedRoles.length ? resolvedRoles.join(" ") : choice.instructions.filter((t) => !/không.*(?:taunt|heal)/i.test(t)).join(" ");
+  const role = roles.find((r) => r.pattern.test(text2)) || {
     label: "Theo ph\xE2n c\xF4ng",
     Icon: Wrench
   };
@@ -59970,16 +61661,32 @@ function useClassBody(profile) {
 
 // src/features/classes/SkillIcon.tsx
 import { useEffect as useEffect2, useState as useState3 } from "react";
+import { Sword, Sigma, Shield as Shield2, Waves, Flame } from "lucide-react";
 import { jsx as jsx3 } from "react/jsx-runtime";
+var conceptIcons = { slash: Sword, equation: Sigma, covenant: Shield2, migration: Waves, extinction: Flame };
 function SkillIcon({
   skill,
   eager = false
 }) {
   const [failed, setFailed] = useState3(false);
   const a = skill.iconAsset;
-  useEffect2(() => setFailed(false), [a?.imagePath]);
+  const conceptImage = skill.conceptImage;
+  useEffect2(() => setFailed(false), [a?.imagePath, conceptImage]);
   const usable = a?.verificationStatus === "verified" && a.usageStatus === "approved_noncommercial" && a.skillId === skill.id && a.classId === skill.classId;
-  return /* @__PURE__ */ jsx3("span", { className: "ability-icon", "data-skill-id": skill.id, children: usable && !failed ? /* @__PURE__ */ jsx3(
+  const ConceptIcon = skill.conceptIcon && conceptIcons[skill.conceptIcon];
+  return /* @__PURE__ */ jsx3("span", { className: "ability-icon", "data-skill-id": skill.id, children: conceptImage && !failed ? /* @__PURE__ */ jsx3(
+    "img",
+    {
+      src: conceptImage,
+      alt: skill.name,
+      width: 256,
+      height: 256,
+      style: { border: 0, objectFit: "contain" },
+      loading: eager ? "eager" : "lazy",
+      decoding: "async",
+      onError: () => setFailed(true)
+    }
+  ) : usable && !failed ? /* @__PURE__ */ jsx3(
     "img",
     {
       src: a.imagePath,
@@ -59991,7 +61698,7 @@ function SkillIcon({
       onError: () => setFailed(true)
     },
     a.imagePath
-  ) : /* @__PURE__ */ jsx3(
+  ) : ConceptIcon ? /* @__PURE__ */ jsx3("span", { className: "ability-icon-pending", role: "img", "aria-label": skill.name, children: /* @__PURE__ */ jsx3(ConceptIcon, { size: 20, "aria-hidden": "true" }) }) : /* @__PURE__ */ jsx3(
     "span",
     {
       className: "ability-icon-pending",
@@ -60106,13 +61813,13 @@ function Rotation({
   );
 }
 function DarkonTacticalInspection({ phase }) {
-  const boss = findBoss("darkon-the-conductor");
-  const [teamId, setTeamId] = useState4(boss.recommendedTeams[0].id);
+  const boss2 = findBoss("darkon-the-conductor");
+  const [teamId, setTeamId] = useState4(boss2.recommendedTeams[0].id);
   const [slot, setSlot] = useState4(0);
   const [alternatives, setAlternatives] = useState4({});
   const [tauntMethod, setTauntMethod] = useState4("docs");
-  const team = boss.recommendedTeams.find((t) => t.id === teamId) || boss.recommendedTeams[0];
-  const assignments = assignmentsFor(boss.slug, team.id);
+  const team = boss2.recommendedTeams.find((t) => t.id === teamId) || boss2.recommendedTeams[0];
+  const assignments = assignmentsFor(boss2.slug, team.id);
   const activeSlot = assignments[Math.min(slot, assignments.length - 1)];
   const selected = (assignment) => [assignment.primaryClass, ...assignment.alternativeClasses].find(
     (c) => c.classId === alternatives[assignment.id]
@@ -60171,7 +61878,7 @@ function DarkonTacticalInspection({ phase }) {
                 ] })
               ] }),
               /* @__PURE__ */ jsxs3("div", { className: "tactical-focus-row", children: [
-                /* @__PURE__ */ jsx4(Shield2, { size: 18 }),
+                /* @__PURE__ */ jsx4(Shield3, { size: 18 }),
                 /* @__PURE__ */ jsxs3("div", { children: [
                   /* @__PURE__ */ jsx4("strong", { children: "Taunt assignment" }),
                   tauntMethod === "docs" ? /* @__PURE__ */ jsxs3("ul", { children: [
@@ -60225,7 +61932,7 @@ function DarkonTacticalInspection({ phase }) {
                 className: "tactical-team-selector",
                 role: "group",
                 "aria-label": "Ch\u1ECDn \u0111\u1ED9i h\xECnh Darkon",
-                children: boss.recommendedTeams.map((t, i) => /* @__PURE__ */ jsxs3(
+                children: boss2.recommendedTeams.map((t, i) => /* @__PURE__ */ jsxs3(
                   "button",
                   {
                     "aria-pressed": t.id === team.id,
@@ -60317,7 +62024,7 @@ function DarkonTacticalInspection({ phase }) {
 }
 
 // src/features/ultra/BossPhaseInspection.tsx
-import { Clock3 as Clock32, Repeat2 as Repeat22, Flame, Skull } from "lucide-react";
+import { Clock3 as Clock32, Repeat2 as Repeat22, Flame as Flame2, Skull } from "lucide-react";
 import {
   createContext,
   useContext,
@@ -62087,9 +63794,9 @@ var darkon_phases_default = {
 
 // src/lib/boss-phases.ts
 var phaseSystemFor = (slug) => slug === darkon_phases_default.bossId ? darkon_phases_default : null;
-function encounterForPhase(encounter, phase, attacks) {
+function encounterForPhase(encounter, phase, attacks2) {
   const activeSkills = phase.activeSkillIds.map((id) => {
-    const a = attacks.find((a2) => a2.id === id);
+    const a = attacks2.find((a2) => a2.id === id);
     const e = a.phaseEffects.find((e2) => e2.phaseId === phase.id);
     return {
       id: a.id,
@@ -62182,7 +63889,7 @@ function BossGlobalTimeline({ slug }) {
           "Encounter Timeline"
         ] }),
         /* @__PURE__ */ jsx5("ol", { children: system.timeline.map((event, i) => {
-          const Icon = [Repeat22, Flame, Skull][i];
+          const Icon = [Repeat22, Flame2, Skull][i];
           const name = system.attacks.find((a) => a.id === event.id)?.officialName || event.id;
           return /* @__PURE__ */ jsxs4("li", { children: [
             /* @__PURE__ */ jsx5(Icon, { size: 18 }),
@@ -62217,7 +63924,7 @@ import {
   ChevronDown as ChevronDown3,
   Clock3 as Clock33,
   HeartPulse as HeartPulse2,
-  Shield as Shield7,
+  Shield as Shield8,
   Swords as Swords6,
   Zap
 } from "lucide-react";
@@ -63443,12 +65150,1051 @@ var inspection_default = {
   }
 };
 
+// src/features/ultra/thaluneth-skill-boundary.ts
+function thalunethDamageFormat(value) {
+  if (value == null) return void 0;
+  switch (value) {
+    case "fixed":
+      return "fixed";
+    case "range":
+      return "range";
+    case "current-hp":
+      return "current-hp";
+    case "max-hp":
+      return "max-hp";
+    case "before-crit":
+      return "before-crit";
+    case "conditional":
+      return "conditional";
+    default:
+      throw new Error(`Invalid Thalu\u2019neth damageFormat: ${String(value)}`);
+  }
+}
+function text(value, field) {
+  if (typeof value !== "string") throw new Error(`Invalid Thalu\u2019neth ${field}`);
+  return value;
+}
+function optionalText(value, field) {
+  return value == null ? void 0 : text(value, field);
+}
+function effects(value, field) {
+  if (value == null) return void 0;
+  if (!Array.isArray(value)) throw new Error(`Invalid Thalu\u2019neth ${field}`);
+  return value.map((v) => text(v, field));
+}
+function phaseEffects(value) {
+  if (value == null) return void 0;
+  if (!Array.isArray(value)) throw new Error("Invalid Thalu\u2019neth phaseEffects");
+  return value.map((entry) => {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) throw new Error("Invalid Thalu\u2019neth phaseEffects entry");
+    const fields = Object.fromEntries(Object.entries(entry));
+    const playerEffects = effects(fields.playerEffects, "phaseEffects.playerEffects");
+    if (!playerEffects) throw new Error("Missing Thalu\u2019neth phaseEffects.playerEffects");
+    return { phase: text(fields.phase, "phaseEffects.phase"), playerEffects };
+  });
+}
+function normalizeThalunethSkill(input) {
+  if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error("Invalid Thalu\u2019neth skill");
+  const v = Object.fromEntries(Object.entries(input));
+  const focus = v.focusBehavior;
+  if (focus != null && focus !== "ignored" && focus !== "respected") throw new Error("Invalid Thalu\u2019neth focusBehavior");
+  return {
+    id: text(v.id, "id"),
+    monsterId: text(v.monsterId, "monsterId"),
+    name: text(v.name, "name"),
+    source: text(v.source, "source"),
+    type: optionalText(v.type, "type"),
+    activation: optionalText(v.activation, "activation"),
+    cooldown: optionalText(v.cooldown, "cooldown"),
+    damage: optionalText(v.damage, "damage"),
+    damageFormat: thalunethDamageFormat(v.damageFormat),
+    damageType: optionalText(v.damageType, "damageType"),
+    targets: optionalText(v.targets, "targets"),
+    phase: optionalText(v.phase, "phase"),
+    playerEffects: effects(v.playerEffects, "playerEffects"),
+    bossEffects: effects(v.bossEffects, "bossEffects"),
+    nextSkillId: optionalText(v.nextSkillId, "nextSkillId"),
+    focusBehavior: focus ?? void 0,
+    phaseEffects: phaseEffects(v.phaseEffects)
+  };
+}
+
+// src/content/ultra/thaluneth-v10-balance.json
+var thaluneth_v10_balance_default = {
+  schemaVersion: "11",
+  status: "custom-fan-design-not-official-aqw-data",
+  bossSlug: "ultra-thaluneth",
+  references: [
+    "https://aqwwiki.wikidot.com/the-first-speaker",
+    "https://aqwwiki.wikidot.com/gramiel-the-graceful",
+    "https://aqwwiki.wikidot.com/darkon-the-conductor",
+    "https://aqwwiki.wikidot.com/nulgath-the-archfiend",
+    "https://aqwwiki.wikidot.com/dage-the-dark-lord"
+  ],
+  phaseNames: [
+    "Still Sea",
+    "Abyssal Chorus",
+    "Tidal Calamity"
+  ],
+  mechanics: {
+    equation: {
+      formerly: "Hunter's Mark",
+      name: "Equation",
+      durationSeconds: 18,
+      maxStacksPerPlayer: 3,
+      defenseLossPercentPerStack: 10,
+      outgoingDamageLossPercentPerStack: 7,
+      healingReceivedLossPercentPerStack: 5,
+      zoneRemovesStacks: 2,
+      overloadAtStacks: 3,
+      migrationGainPerOverload: 1,
+      overloadLimit: "T\u1ED1i \u0111a m\u1ED9t Migration m\u1ED7i chu k\u1EF3 Equation 18 gi\xE2y, ch\u1EC9 \u1EDF Phase 3"
+    },
+    migration: {
+      formerly: "Wrath",
+      name: "Migration",
+      phase: 3,
+      startsAtStacks: 0,
+      maxStacks: 5,
+      gains: [
+        "+1 n\u1EBFu Zone kh\xF4ng c\xF3 ng\u01B0\u1EDDi h\u1EE3p l\u1EC7 gi\u1EEF li\xEAn t\u1EE5c 4 gi\xE2y",
+        "+1 n\u1EBFu Drowned Choir ch\u01B0a b\u1ECB h\u1EA1 trong 18 gi\xE2y",
+        "+1 khi Equation qu\xE1 t\u1EA3i \u1EDF 3 t\u1EA7ng (t\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i chu k\u1EF3 18 gi\xE2y)"
+      ],
+      reductions: [
+        "-1 khi Zone \u0111\u01B0\u1EE3c ho\xE0n th\xE0nh h\u1EE3p l\u1EC7 (m\u1ED7i l\u1EA7n Zone t\u1ED1i \u0111a m\u1ED9t l\u1EA7n)",
+        "-1 khi Drowned Choir \u0111\u01B0\u1EE3c ph\xE1 trong th\u1EDDi h\u1EA1n (m\u1ED7i Drowned Choir t\u1ED1i \u0111a m\u1ED9t l\u1EA7n)"
+      ],
+      atMaxStacks: "Migration \u0111\u1EA1t 5 stack, ni\u1EC7m 20 gi\xE2y.",
+      playerPenaltyPerStack: {
+        outgoingDamageLossPercent: 30,
+        incomingDamageTakenIncreasePercent: 20
+      }
+    },
+    extinction: {
+      phase: 3,
+      name: "Extinction of Humanity",
+      trigger: "Migration \u0111\u1EA1t 5 stack",
+      castSeconds: 20,
+      damage: 1e8,
+      damageType: "True Damage",
+      targets: 4,
+      cannotDodge: true,
+      alwaysHits: true,
+      cannotCrit: true,
+      ignoresFocus: true,
+      dotAppliesTo: "Nh\u1EEFng ng\u01B0\u1EDDi c\xF2n s\u1ED1ng sau \u0111\xF2n nuke",
+      dotTotalDamage: 1e7,
+      dotDurationSeconds: 10,
+      dotTickIntervalSeconds: 2,
+      dotTickDamage: 2e6,
+      castCanBeInterrupted: false,
+      normalAttacksPausedWhileCasting: true,
+      consumeMigrationStacksOnCast: 5,
+      bossIncomingDamageIncreasePercent: 100,
+      bossVulnerabilityWindow: "Trong 20 gi\xE2y ni\u1EC7m",
+      ignoresTaunt: true,
+      exclusiveWith: "evolution",
+      controller: "boss"
+    },
+    rotations: {
+      independentControllers: [
+        "boss",
+        "drowned-choir"
+      ],
+      statePerController: [
+        "rotation",
+        "cooldowns",
+        "target",
+        "focus",
+        "buffs",
+        "debuffs",
+        "special-triggers"
+      ],
+      bossPausesWhileChoirAlive: false,
+      choirNukePausesBoss: false
+    },
+    zone: {
+      cooldownSeconds: 29,
+      requiredEligiblePlayers: 1,
+      continuousOccupancySeconds: 4,
+      ineligibleEffects: [
+        "Ones",
+        "The Call"
+      ],
+      deferWindowUntilClearOfPartyWideOnes: true,
+      pausesCombat: false,
+      success: {
+        partyTideOfErosionRemoved: 2,
+        holderEquationRemovedUpTo: 2,
+        phase3MigrationDelta: -1
+      },
+      failure: {
+        partyMaxHpDamagePercent: 35,
+        phase3MigrationDelta: 1
+      }
+    },
+    transition: {
+      irreversible: true,
+      advancesAtMostOnePhasePerEvent: true,
+      order: [
+        "resolve-all-damage-in-event",
+        "resolve-choir-death-and-remove-owned-effects",
+        "evaluate-current-phase-hp-gate",
+        "arm-evolution-if-choir-alive",
+        "otherwise-advance-one-phase-or-complete",
+        "activate-choir-once-after-successful-transition"
+      ],
+      gates: [
+        {
+          phase: 1,
+          bossHpAtOrBelow: 56e5,
+          success: "phase-2"
+        },
+        {
+          phase: 2,
+          bossHpAtOrBelow: 28e5,
+          success: "phase-3"
+        },
+        {
+          phase: 3,
+          bossHpAtOrBelow: 0,
+          success: "encounter-complete"
+        }
+      ],
+      newlyActivatedChoirAffectedByCompletedEvent: false,
+      phaseGateEvaluation: "once-per-fully-resolved-damage-event",
+      cannotCompleteWhileEvolutionArmed: true
+    },
+    evolution: {
+      name: "Evolution",
+      controller: "boss",
+      type: "Charge / Nuke",
+      damageType: "True Damage",
+      damage: 1e8,
+      castSeconds: 5,
+      targets: "all-active-players",
+      alwaysHits: true,
+      cannotDodge: true,
+      cannotCrit: true,
+      ignoresFocus: true,
+      ignoresTaunt: true,
+      interruptible: false,
+      conditionalCooldown: true,
+      trigger: "reach-current-hp-gate-with-choir-alive",
+      finalPhaseHpLock: 1,
+      lockPendingTransition: true,
+      blockExtraSummons: true,
+      pausesBossOrdinaryRotation: true,
+      maxCastsPerEncounter: 1,
+      cancelledByChoirDeath: false,
+      cancelledByHealing: false,
+      healingClearsHpLock: false,
+      vulnerabilityPercent: 0,
+      appliesExtinctionDot: false,
+      exclusiveWith: "extinction-of-humanity",
+      castPriority: "evolution",
+      preemption: "end-humanity-cast-and-vulnerability-without-refunding-consumed-migration",
+      message: "All life shall return to the One."
+    }
+  },
+  skills: {
+    auto: {
+      name: "Auto Attack",
+      type: "Physical",
+      cooldown: "2,5 gi\xE2y",
+      activation: "T\u1EF1 \u0111\u1ED9ng m\u1ED7i 2,5 gi\xE2y, t\u1EA1m d\u1EEBng khi boss ni\u1EC7m Evolution ho\u1EB7c Extinction of Humanity.",
+      phaseDamage: [
+        "850\u20131.150",
+        "1.100\u20131.450",
+        "1.300\u20131.750"
+      ],
+      damageFormat: "range",
+      targets: "4 ng\u01B0\u1EDDi ch\u01A1i",
+      playerEffects: [
+        "G\xE2y \xE1p l\u1EF1c s\xE1t th\u01B0\u01A1ng \u1ED5n \u0111\u1ECBnh l\xEAn c\u1EA3 \u0111\u1ED9i; kh\xF4ng t\u1EF1 t\u0103ng Migration."
+      ],
+      bossEffects: [],
+      phaseDamageTypes: [
+        "Physical Damage",
+        "Magical Damage",
+        "Magical Damage"
+      ],
+      phaseTypes: [
+        "Physical",
+        "Magical",
+        "Magical"
+      ]
+    },
+    hunter: {
+      name: "Hunter of the Sunless Tide",
+      type: "Physical / Debuff",
+      cooldown: "8 gi\xE2y",
+      activation: "M\u1ED7i 8 gi\xE2y, \u01B0u ti\xEAn ng\u01B0\u1EDDi gi\u1EEF Focus/Taunt.",
+      phaseDamage: [
+        "1.250\u20131.600",
+        "1.450\u20131.950",
+        "1.700\u20132.200"
+      ],
+      damageFormat: "range",
+      targets: "1 ng\u01B0\u1EDDi \u0111ang gi\u1EEF Focus",
+      playerEffects: [
+        "\xC1p Equation trong 18 gi\xE2y, t\u1ED1i \u0111a 3 t\u1EA7ng m\u1ED7i ng\u01B0\u1EDDi.",
+        "M\u1ED7i t\u1EA7ng Equation: -10% Defense, -7% s\xE1t th\u01B0\u01A1ng g\xE2y ra, -5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o.",
+        "Phase 3: \u0111\u1EA1t 3 t\u1EA7ng Equation t\u1EA1o +1 Migration (t\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i chu k\u1EF3 Equation 18 gi\xE2y).",
+        "Zone h\u1EE3p l\u1EC7 c\xF3 th\u1EC3 x\xF3a t\u1ED1i \u0111a 2 t\u1EA7ng Equation kh\u1ECFi ng\u01B0\u1EDDi \u0111\u1EE9ng Zone."
+      ],
+      bossEffects: [],
+      phaseDamageTypes: [
+        "Physical Damage",
+        "Magical Damage",
+        "Magical Damage"
+      ],
+      phaseTypes: [
+        "Physical / Debuff",
+        "Magical / Debuff",
+        "Magical / Debuff"
+      ]
+    },
+    truth: {
+      name: "Ones",
+      type: "Status / Damage Reversal",
+      cooldown: "37 gi\xE2y",
+      activation: "M\u1ED7i 37 gi\xE2y; hi\u1EC7u \u1EE9ng t\u1ED3n t\u1EA1i 5 gi\xE2y.",
+      phaseDamage: [
+        "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng",
+        "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng",
+        "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng"
+      ],
+      damageType: "Status",
+      damageFormat: "conditional",
+      targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+      playerEffects: [
+        "C\u1EA3 4 ng\u01B0\u1EDDi ch\u01A1i nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus.",
+        "Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1).",
+        "Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt."
+      ],
+      bossEffects: []
+    },
+    listen: {
+      name: "The Call",
+      type: "Magic / Disruption",
+      cooldown: "22 gi\xE2y",
+      activation: "M\u1ED7i 22 gi\xE2y; c\u1EA3nh b\xE1o \u0111\u1ED5i ng\u01B0\u1EDDi ch\u1ECBu \u0111\xF2n.",
+      phaseDamage: [
+        "1.500\u20131.900",
+        "1.800\u20132.300",
+        "2.200\u20132.800"
+      ],
+      damageFormat: "range",
+      targets: "2 ng\u01B0\u1EDDi ch\u01A1i (bao g\u1ED3m ng\u01B0\u1EDDi gi\u1EEF Focus)",
+      playerEffects: [
+        "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o.",
+        "Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y.",
+        "Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone.",
+        "Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun."
+      ],
+      bossEffects: [],
+      phaseDamageTypes: [
+        "Physical Damage",
+        "Magical Damage",
+        "Magical Damage"
+      ],
+      phaseTypes: [
+        "Physical / Disruption",
+        "Magical / Disruption",
+        "Magical / Disruption"
+      ]
+    },
+    zone: {
+      name: "Sanctuary of the Sunless Sea",
+      type: "Zone / Cleanse",
+      cooldown: "29 gi\xE2y",
+      activation: "H\u1ED3i chi\xEAu 29 gi\xE2y. D\u1EDDi c\u1EEDa s\u1ED5 ki\u1EC3m tra 4 gi\xE2y n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i, giao tranh v\u1EABn ti\u1EBFp di\u1EC5n.",
+      phaseDamage: [
+        "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng",
+        "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng",
+        "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng"
+      ],
+      damageType: "Mechanic",
+      damageFormat: "conditional",
+      targets: "M\u1ED9t ng\u01B0\u1EDDi gi\u1EEF Zone, hi\u1EC7u \u1EE9ng l\xE0m s\u1EA1ch \xE1p d\u1EE5ng c\u1EA3 \u0111\u1ED9i",
+      playerEffects: [
+        "M\u1ED9t ng\u01B0\u1EDDi kh\xF4ng mang Ones ho\u1EB7c The Call \u0111\u1EE9ng trong Zone li\xEAn t\u1EE5c 4 gi\xE2y.",
+        "Th\xE0nh c\xF4ng: x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation kh\u1ECFi ng\u01B0\u1EDDi \u0111\u1EE9ng Zone.",
+        "Phase 3: Zone h\u1EE3p l\u1EC7 gi\u1EA3m 1 Migration; th\u1EA5t b\u1EA1i t\u0103ng 1 Migration.",
+        "Th\u1EA5t b\u1EA1i: c\u1EA3 \u0111\u1ED9i ch\u1ECBu 35% HP t\u1ED1i \u0111a.",
+        "\u0110\u1ED9i h\xECnh \u0111\u1EC1 xu\u1EA5t khi Choir c\xF2n s\u1ED1ng: 1 ng\u01B0\u1EDDi gi\u1EEF boss trong Zone, 3 ng\u01B0\u1EDDi \u0111\xE1nh Choir ngo\xE0i Zone."
+      ],
+      bossEffects: []
+    },
+    song: {
+      name: "Song of the We Many",
+      type: "Magic / AoE",
+      cooldown: "18 gi\xE2y",
+      activation: "M\u1ED7i 18 gi\xE2y, t\u1EA1o m\u1ED9t \u0111\u1EE3t th\u1EE7y tri\u1EC1u.",
+      phaseDamage: [
+        "1.000\u20131.400",
+        "1.400\u20131.900",
+        "1.900\u20132.500"
+      ],
+      damageFormat: "range",
+      targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+      playerEffects: [
+        "\xC1p 1 t\u1EA7ng Tide of Erosion trong 24 gi\xE2y. Song c\u1ED9ng t\u1EA7ng \u0111\u1EBFn ng\u01B0\u1EE1ng 5.",
+        "M\u1ED7i t\u1EA7ng Tide of Erosion: -6% Defense. Zone th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng cho c\u1EA3 \u0111\u1ED9i."
+      ],
+      bossEffects: [],
+      phaseDamageTypes: [
+        "Physical Damage",
+        "Magical Damage",
+        "Magical Damage"
+      ],
+      phaseTypes: [
+        "Physical / AoE",
+        "Magical / AoE",
+        "Magical / AoE"
+      ]
+    },
+    catastrophe: {
+      name: "Catastrophe Beneath the Waves",
+      type: "Charge / True Damage",
+      cooldown: "34 gi\xE2y",
+      activation: "Ni\u1EC7m 3 gi\xE2y tr\u01B0\u1EDBc khi g\xE2y s\xE1t th\u01B0\u01A1ng.",
+      phaseDamage: [
+        "Kh\xF4ng xu\u1EA5t hi\u1EC7n",
+        "Kh\xF4ng xu\u1EA5t hi\u1EC7n",
+        "2.900\u20133.800"
+      ],
+      damageFormat: "range",
+      targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+      playerEffects: [
+        "B\u1ECF qua Focus, lu\xF4n tr\xFAng, kh\xF4ng ch\xED m\u1EA1ng.",
+        "N\u1EBFu Drowned Choir c\xF2n s\u1ED1ng khi Catastrophe k\xEDch ho\u1EA1t: t\u0103ng 50% s\xE1t th\u01B0\u01A1ng Catastrophe.",
+        "N\u1EBFu Drowned Choir \u0111\xE3 b\u1ECB ph\xE1, Catastrophe gi\u1EEF s\xE1t th\u01B0\u01A1ng c\u01A1 b\u1EA3n."
+      ],
+      bossEffects: [],
+      phaseDamageTypes: [
+        null,
+        null,
+        "True Damage"
+      ]
+    },
+    finale: {
+      name: "Call of the Drowned Choir",
+      type: "Charge / Final Trial",
+      cooldown: "12 gi\xE2y",
+      activation: "Ni\u1EC7m 5 gi\xE2y.",
+      phaseDamage: [
+        "Kh\xF4ng xu\u1EA5t hi\u1EC7n",
+        "Kh\xF4ng xu\u1EA5t hi\u1EC7n",
+        "3.500\u20134.500"
+      ],
+      damageFormat: "range",
+      targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+      playerEffects: [
+        "B\u1ECF qua Focus; kh\xF4ng th\u1EC3 n\xE9; kh\xF4ng ch\xED m\u1EA1ng.",
+        "M\u1ED7i stack Migration gi\u1EA3m 30% damage g\xE2y ra b\u1EDFi ng\u01B0\u1EDDi ch\u01A1i, t\u0103ng damage nh\u1EADn v\xE0o th\xEAm 20% cho m\u1ED7i stack.",
+        "Kh\xF4ng h\u1ED3i m\xE1u cho boss n\u1EBFu \u0111\u1ED9i gi\u1EA3i \u0111\xFAng Equation v\xE0 Ones."
+      ],
+      bossEffects: [],
+      phaseDamageTypes: [
+        null,
+        null,
+        "True Damage"
+      ]
+    }
+  },
+  additionalSkill: {
+    id: "extinction-of-humanity",
+    monsterId: "boss",
+    name: "Extinction of Humanity",
+    type: "Charge / True Damage / Nuke",
+    activation: "Migration \u0111\u1EA1t 5 stack, ni\u1EC7m 20 gi\xE2y.",
+    cooldown: "Theo \u0111i\u1EC1u ki\u1EC7n k\xEDch ho\u1EA1t",
+    damage: "100.000.000",
+    damageFormat: "fixed",
+    damageType: "True Damage",
+    targets: "T\u1EA5t c\u1EA3 ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng",
+    playerEffects: [
+      "\u0110\xF2n nuke g\xE2y \u0111\xFAng 100.000.000 True Damage cho t\u1EEBng m\u1EE5c ti\xEAu; lu\xF4n tr\xFAng, kh\xF4ng th\u1EC3 n\xE9, kh\xF4ng ch\xED m\u1EA1ng, b\u1ECF qua Focus/Taunt.",
+      "Sau nuke, ng\u01B0\u1EDDi s\u1ED1ng s\xF3t nh\u1EADn DoT Extinction: 2.000.000 s\xE1t th\u01B0\u01A1ng m\u1ED7i 2 gi\xE2y trong 10 gi\xE2y."
+    ],
+    bossEffects: [
+      "X\xF3a 5 stack Migration khi b\u1EAFt \u0111\u1EA7u ni\u1EC7m. Thalu\u2019neth nh\u1EADn th\xEAm 100% s\xE1t th\u01B0\u01A1ng trong 20 gi\xE2y ni\u1EC7m."
+    ],
+    phase: "Tidal Calamity",
+    source: "editor-designed-v10"
+  },
+  choir: {
+    monsterId: "drowned-choir",
+    level: 100,
+    maxHp: 2e5,
+    baseDamageResistancePercent: 25,
+    primaryDamageType: "Physical Damage",
+    specialDamageType: "True Damage",
+    lifecycle: {
+      activationPhases: [
+        1,
+        2,
+        3
+      ],
+      startsActive: true,
+      requiresSuccessfulTransition: true,
+      sharedSlot: true,
+      maxActive: 1,
+      maxActivationsPerPhase: 1,
+      maxActivationsPerEncounter: 3,
+      resetOnActivation: [
+        "hp-to-max",
+        "stacks",
+        "temporary-effects",
+        "cooldowns",
+        "target",
+        "focus",
+        "full-stack-timer",
+        "nuke-timer"
+      ],
+      respawnsWithinPhase: false
+    },
+    protection: {
+      bossIncomingDamageMultiplier: 0.5,
+      bossTargetable: true,
+      activeWhileChoirAlive: true
+    },
+    damageEligibility: {
+      position: "outside-zone",
+      requiresBossFocus: false,
+      requiresLivingTank: false,
+      minimumActivePlayers: null
+    },
+    effects: {
+      lifetime: "choir-instance",
+      stackDecay: false,
+      refreshRequired: false,
+      nukeConsumesStacks: false,
+      removeOwnedEffectsOnDeathFrom: [
+        "self",
+        "boss",
+        "affected-players"
+      ],
+      transferable: false,
+      preserveUnrelatedEffects: true,
+      reverseCompletedDamageOrHealing: false
+    },
+    fullStackSeconds: 15,
+    objectiveSeconds: 18,
+    baselineAssumes: [
+      "successful-hits",
+      "uninterrupted-combat",
+      "no-additional-haste"
+    ],
+    attacks: {
+      "nameless-slash": {
+        name: "Nameless Slash",
+        damageType: "Physical Damage",
+        damage: {
+          min: 400,
+          max: 550
+        },
+        cooldownSeconds: 3,
+        initialSeconds: 1,
+        targets: 1,
+        focus: "respected",
+        effects: {
+          "Tidal Momentum": {
+            target: "self",
+            stacks: 5,
+            modifiers: {
+              Haste: 1
+            },
+            trigger: "hit"
+          }
+        }
+      },
+      "hunters-equation": {
+        name: "Hunter's Equation",
+        damageType: "Physical Damage",
+        damage: {
+          min: 500,
+          max: 700
+        },
+        cooldownSeconds: 6,
+        initialSeconds: 2,
+        targets: 1,
+        focus: "respected",
+        effects: {
+          "Predator's Insight": {
+            target: "self",
+            stacks: 3,
+            modifiers: {
+              "Crit Chance": 2,
+              "Crit Damage": 1
+            },
+            trigger: "hit"
+          },
+          "Prey's Smell": {
+            target: "hit-player",
+            stacks: 3,
+            modifiers: {
+              "Damage Resistance": -2,
+              "Hit Chance": -1
+            },
+            trigger: "hit"
+          }
+        }
+      },
+      "covenant-of-the-still-sea": {
+        name: "Covenant of the Still Sea",
+        damageType: "Physical Damage",
+        damage: {
+          min: 550,
+          max: 750
+        },
+        cooldownSeconds: 7,
+        initialSeconds: 5,
+        targets: 1,
+        focus: "respected",
+        effects: {
+          "Life Steal": {
+            target: "self",
+            inflictedDamagePercent: 15,
+            maxHealPercentOfOwnMaxHp: 1
+          },
+          "Abyssal Sanctuary": {
+            target: "self",
+            stacks: 1,
+            modifiers: {
+              "Damage Resistance": 8
+            },
+            trigger: "activation"
+          },
+          "Oath of Drowning": {
+            target: "hit-player",
+            stacks: 1,
+            modifiers: {
+              "All Out": -4
+            },
+            trigger: "hit"
+          }
+        }
+      },
+      "migration-of-the-firstborn": {
+        name: "Migration of the Firstborn",
+        damageType: "Physical Damage",
+        damage: {
+          min: 650,
+          max: 900
+        },
+        cooldownSeconds: 6,
+        initialSeconds: 3,
+        targets: 2,
+        focus: "respected",
+        effects: {
+          "Equation Break": {
+            target: "self",
+            stacks: 3,
+            modifiers: {
+              "All Out": 1,
+              Haste: 1,
+              "All In": -1
+            },
+            trigger: "successful-activation",
+            maxStacksPerCast: 1
+          },
+          Erosion: {
+            target: "hit-player",
+            stacks: 3,
+            modifiers: {
+              Dodge: -1,
+              "All Out": -1
+            },
+            trigger: "hit"
+          },
+          "Abyssal Precision (Crit Damage)": {
+            target: "self",
+            stacks: 1,
+            modifiers: {
+              "Crit Damage": 5
+            },
+            trigger: "hit",
+            requiresPreySmellStacks: 2
+          },
+          "Abyssal Precision (Hit Chance)": {
+            target: "self",
+            stacks: 1,
+            modifiers: {
+              "Hit Chance": 10
+            },
+            trigger: "hit",
+            requiresPreySmellStacks: 3
+          }
+        }
+      }
+    },
+    nuke: {
+      id: "extinction-of-the-nameless",
+      name: "Extinction of the Nameless",
+      controller: "drowned-choir",
+      triggerSecondsAfterActivation: 18,
+      requiresAlive: true,
+      maxActivationsPerPhase: 1,
+      damage: {
+        type: "True Damage",
+        targetMaxHpPercent: 20,
+        fixed: true
+      },
+      targets: "all-active-players",
+      alwaysHits: true,
+      cannotDodge: true,
+      cannotCrit: true,
+      ignoresFocus: true,
+      ignoresTaunt: true,
+      conditionalCooldown: true,
+      stackRead: "snapshot-at-activation",
+      consumesStacks: false,
+      predatorInsight: {
+        perStack: {
+          "Crit Damage": 1,
+          "Crit Chance": 0.5,
+          "Hit Chance": 0.5
+        },
+        maxStacks: 3
+      },
+      dot: {
+        type: "Damage over Time",
+        trueDamage: false,
+        tickSeconds: 2,
+        damagePerCombinedStack: 50,
+        maxCombinedStacks: 6,
+        effects: [
+          "Erosion",
+          "Prey's Smell"
+        ],
+        target: "each-affected-player"
+      },
+      tidalMomentum: {
+        damageResistancePercentPerStack: 1,
+        maxStacks: 5
+      },
+      equationBreak: {
+        target: "boss",
+        healHp: 1e6,
+        capHealingAtMaxHp: true,
+        scalesWithStacks: false,
+        modifiers: {
+          "Hit Chance": 5,
+          "Crit Chance": 5
+        }
+      },
+      migration: {
+        phase: 3,
+        delta: 1
+      },
+      despawnsChoir: false,
+      repeats: false,
+      pausesBossRotation: false
+    },
+    timelyClear: {
+      phase: 3,
+      beforeSeconds: 18,
+      migrationDelta: -1
+    },
+    passives: {
+      "fathomless-instinct": {
+        name: "Fathomless Instinct",
+        modifiers: {
+          "Hit Chance": 10,
+          "Crit Chance": 5
+        }
+      },
+      "corrupted-covenant": {
+        name: "Corrupted Covenant",
+        usesBaseDamageResistance: true
+      },
+      "hunter-song": {
+        name: "Hunter Song",
+        modifiers: {
+          "Crit Damage": 15
+        }
+      }
+    }
+  }
+};
+
+// src/features/ultra/thaluneth-choir.ts
+var choir = thaluneth_v10_balance_default.choir;
+var source = "aqwvnc-spec";
+var persists = "T\u1ED3n t\u1EA1i cho \u0111\u1EBFn khi Drowned Choir b\u1ECB ti\xEAu di\u1EC7t.";
+var conditional = "Theo \u0111i\u1EC1u ki\u1EC7n k\xEDch ho\u1EA1t";
+var number = new Intl.NumberFormat("vi-VN");
+var signed = (value) => (value > 0 ? "+" : "") + number.format(value) + "%";
+function modifiers(values) {
+  return Object.entries(values).map(([stat, value]) => `${signed(value)} ${stat}`).join(", ");
+}
+function describeEffect(name, effect) {
+  if ("inflictedDamagePercent" in effect) {
+    return `${name} (SELF): h\u1ED3i ${effect.inflictedDamagePercent}% s\xE1t th\u01B0\u01A1ng th\u1EF1c g\xE2y ra, t\u1ED1i \u0111a ${effect.maxHealPercentOfOwnMaxHp}% HP t\u1ED1i \u0111a m\u1ED7i l\u1EA7n d\xF9ng.`;
+  }
+  const target = effect.target === "self" ? "SELF" : "ENEMY";
+  const trigger = effect.requiresPreySmellStacks ? `Khi \u0111\xE1nh tr\xFAng ng\u01B0\u1EDDi c\xF3 \xEDt nh\u1EA5t ${effect.requiresPreySmellStacks} t\u1EA7ng Prey's Smell.` : effect.trigger === "activation" ? "Khi d\xF9ng k\u1EF9 n\u0103ng." : effect.trigger === "successful-activation" ? "Khi k\u1EF9 n\u0103ng \u0111\xE1nh tr\xFAng \xEDt nh\u1EA5t m\u1ED9t m\u1EE5c ti\xEAu. Ch\u1EC9 nh\u1EADn 1 t\u1EA7ng m\u1ED7i l\u1EA7n d\xF9ng." : "Khi \u0111\xE1nh tr\xFAng.";
+  const values = modifiers(effect.modifiers);
+  const cap = effect.stacks === 1 ? `${values}. Kh\xF4ng c\u1ED9ng d\u1ED3n.` : `+1 t\u1EA7ng, t\u1ED1i \u0111a ${effect.stacks} t\u1EA7ng${target === "ENEMY" ? " tr\xEAn m\u1ED7i ng\u01B0\u1EDDi tr\xFAng" : ""}. M\u1ED7i t\u1EA7ng: ${values}.`;
+  return `${name} (${target}): ${trigger} ${cap} ${persists}`;
+}
+var ordinary = Object.entries(choir.attacks).map(([id, skill]) => {
+  const effects2 = Object.entries(skill.effects);
+  return {
+    id,
+    monsterId: choir.monsterId,
+    source,
+    name: skill.name,
+    type: skill.damageType,
+    damageType: skill.damageType,
+    damageFormat: "range",
+    damage: `${number.format(skill.damage.min)}\u2013${number.format(skill.damage.max)}`,
+    activation: `L\u1EA7n \u0111\u1EA7u \u1EDF gi\xE2y ${skill.initialSeconds} k\u1EC3 t\u1EEB khi Choir k\xEDch ho\u1EA1t.`,
+    cooldown: `${skill.cooldownSeconds} gi\xE2y`,
+    targets: `${skill.targets} ng\u01B0\u1EDDi ch\u01A1i`,
+    focusBehavior: "respected",
+    playerEffects: effects2.filter(([, effect]) => effect.target === "hit-player").map(([name, effect]) => describeEffect(name, effect)),
+    bossEffects: effects2.filter(([, effect]) => effect.target === "self").map(([name, effect]) => describeEffect(name, effect))
+  };
+});
+var nuke = choir.nuke;
+var choirCombatSkills = [...ordinary, {
+  id: nuke.id,
+  monsterId: choir.monsterId,
+  source,
+  name: nuke.name,
+  type: "Conditional Nuke",
+  damageType: nuke.damage.type,
+  damageFormat: "max-hp",
+  damage: `${nuke.damage.targetMaxHpPercent}% HP t\u1ED1i \u0111a m\u1ED7i ng\u01B0\u1EDDi`,
+  activation: `\u0110\xFAng gi\xE2y ${nuke.triggerSecondsAfterActivation} k\u1EC3 t\u1EEB khi Choir k\xEDch ho\u1EA1t, n\u1EBFu c\xF2n s\u1ED1ng. T\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i pha.`,
+  cooldown: conditional,
+  targets: "T\u1EA5t c\u1EA3 ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng",
+  focusBehavior: "ignored",
+  playerEffects: [
+    "Lu\xF4n tr\xFAng, kh\xF4ng th\u1EC3 n\xE9, kh\xF4ng ch\xED m\u1EA1ng v\xE0 b\u1ECF qua Taunt. S\xE1t th\u01B0\u01A1ng tr\u1EF1c ti\u1EBFp c\u1ED1 \u0111\u1ECBnh theo HP t\u1ED1i \u0111a c\u1EE7a t\u1EEBng m\u1EE5c ti\xEAu.",
+    `Erosion + Prey's Smell (ENEMY): ch\u1ED1t s\u1ED1 t\u1EA7ng ri\xEAng c\u1EE7a t\u1EEBng ng\u01B0\u1EDDi khi nuke k\xEDch ho\u1EA1t. DoT g\xE2y ${nuke.dot.damagePerCombinedStack} s\xE1t th\u01B0\u01A1ng \xD7 t\u1ED5ng s\u1ED1 t\u1EA7ng m\u1ED7i ${nuke.dot.tickSeconds} gi\xE2y, t\u1ED1i \u0111a ${nuke.dot.maxCombinedStacks} t\u1EA7ng v\xE0 ${nuke.dot.damagePerCombinedStack * nuke.dot.maxCombinedStacks} s\xE1t th\u01B0\u01A1ng m\u1ED7i nh\u1ECBp. Lo\u1EA1i s\xE1t th\u01B0\u01A1ng: DoT. ${persists}`,
+    "Pha 3: +1 Migration m\u1ED9t l\u1EA7n."
+  ],
+  bossEffects: [
+    "Gi\u1EEF nguy\xEAn t\u1EA5t c\u1EA3 c\xE1c t\u1EA7ng hi\u1EC7n c\xF3. C\xE1c hi\u1EC7u \u1EE9ng b\u1ED5 sung \u0111\u01B0\u1EE3c ch\u1ED1t t\u1EA1i th\u1EDDi \u0111i\u1EC3m k\xEDch ho\u1EA1t.",
+    `Predator's Insight (SELF): m\u1ED7i t\u1EA7ng hi\u1EC7n c\xF3 c\u1ED9ng th\xEAm ${modifiers(nuke.predatorInsight.perStack)}, t\u1ED1i \u0111a ${nuke.predatorInsight.maxStacks} t\u1EA7ng. ${persists}`,
+    `Tidal Momentum (SELF): +${nuke.tidalMomentum.damageResistancePercentPerStack}% Damage Resistance m\u1ED7i t\u1EA7ng hi\u1EC7n c\xF3, t\u1ED1i \u0111a +${nuke.tidalMomentum.maxStacks * nuke.tidalMomentum.damageResistancePercentPerStack}%. ${persists}`,
+    `Equation Break (ALLY \xB7 Thalu\u2019neth): h\u1ED3i ngay ${number.format(nuke.equationBreak.healHp)} HP, gi\u1EDBi h\u1EA1n \u1EDF HP t\u1ED1i \u0111a. L\u01B0\u1EE3ng h\u1ED3i c\u1ED1 \u0111\u1ECBnh. Boss nh\u1EADn ${modifiers(nuke.equationBreak.modifiers)}. ${persists}`
+  ]
+}];
+var choirPassives = Object.entries(choir.passives).map(([id, passive]) => ({
+  id,
+  monsterId: choir.monsterId,
+  source,
+  name: passive.name,
+  label: "SELF",
+  condition: "Lu\xF4n c\xF3 khi Drowned Choir c\xF2n s\u1ED1ng.",
+  effect: "modifiers" in passive ? modifiers(passive.modifiers) : `+${choir.baseDamageResistancePercent}% Damage Resistance c\u01A1 b\u1EA3n. T\xEDnh m\u1ED9t l\u1EA7n.`
+}));
+var evolution = thaluneth_v10_balance_default.mechanics.evolution;
+var evolutionSkill = {
+  id: "evolution",
+  monsterId: "boss",
+  source,
+  name: evolution.name,
+  type: evolution.type,
+  activation: `Ch\u1EA1m ng\u01B0\u1EE1ng HP c\u1EE7a pha hi\u1EC7n t\u1EA1i khi Drowned Choir c\xF2n s\u1ED1ng sau \u0111\xF2n \u0111\xE1nh. Ni\u1EC7m ${evolution.castSeconds} gi\xE2y.`,
+  cooldown: conditional,
+  damage: number.format(evolution.damage),
+  damageFormat: "fixed",
+  damageType: evolution.damageType,
+  targets: "T\u1EA5t c\u1EA3 ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng",
+  focusBehavior: "ignored",
+  playerEffects: ["Lu\xF4n tr\xFAng, kh\xF4ng th\u1EC3 n\xE9, kh\xF4ng ch\xED m\u1EA1ng v\xE0 b\u1ECF qua Taunt.", evolution.message],
+  bossEffects: [
+    "Kh\xF3a chuy\u1EC3n pha v\xE0 tri\u1EC7u h\u1ED3i m\u1EDBi. Boss d\u1EEBng v\xF2ng t\u1EA5n c\xF4ng th\u01B0\u1EDDng trong l\xFAc ni\u1EC7m.",
+    `Pha cu\u1ED1i: kh\xF3a boss \u1EDF ${evolution.finalPhaseHpLock} HP. H\u1EA1 Choir ho\u1EB7c h\u1ED3i m\xE1u sau khi b\u1EAFt \u0111\u1EA7u ni\u1EC7m \u0111\u1EC1u kh\xF4ng h\u1EE7y \u0111\xF2n.`,
+    "Ch\u1EC9 m\u1ED9t \u0111\xF2n ni\u1EC7m \u0111\u1EB7c bi\u1EC7t c\u1EE7a boss \u0111\u01B0\u1EE3c duy tr\xEC t\u1EA1i m\u1ED9t th\u1EDDi \u0111i\u1EC3m. Evolution \u0111\u01B0\u1EE3c \u01B0u ti\xEAn."
+  ]
+};
+var attacks = Object.entries(choir.attacks);
+var choirBaseline = attacks.flatMap(([id, attack]) => {
+  const times = [];
+  for (let second = attack.initialSeconds; second <= choir.fullStackSeconds; second += attack.cooldownSeconds) {
+    times.push({ id, name: attack.name, second });
+  }
+  return times;
+}).sort((a, b) => a.second - b.second);
+var choirFullStack = attacks.flatMap(
+  ([id, attack]) => Object.entries(attack.effects).flatMap(([name, effect]) => effect.target === "self" && "stacks" in effect && effect.stacks > 1 ? [{ id, name, stacks: effect.stacks, second: attack.initialSeconds + (effect.stacks - 1) * attack.cooldownSeconds }] : [])
+);
+var coreEffects = attacks.flatMap(([, attack]) => Object.values(attack.effects));
+function fullPower(target, initial = {}) {
+  const totals = { ...initial };
+  for (const effect of coreEffects) {
+    if (effect.target !== target || !("modifiers" in effect)) continue;
+    for (const [stat, value] of Object.entries(effect.modifiers)) {
+      totals[stat] = (totals[stat] ?? 0) + value * effect.stacks;
+    }
+  }
+  return modifiers(totals);
+}
+var choirFullPower = {
+  self: fullPower("self", {
+    "Damage Resistance": choir.baseDamageResistancePercent,
+    ...choir.passives["fathomless-instinct"].modifiers,
+    ...choir.passives["hunter-song"].modifiers
+  }),
+  players: fullPower("hit-player")
+};
+
+// src/features/ultra/thaluneth-v10-balance.ts
+var THALUNETH_PHASE_DAMAGE_LABELS = thaluneth_encounter_default.design.phases.map((phase) => phase.damageType);
+var specs = Object.fromEntries(
+  Object.entries(thaluneth_v10_balance_default.skills).map(([id, spec]) => [id, { ...spec, damageFormat: thalunethDamageFormat(spec.damageFormat) }])
+);
+var THALUNETH_V10_ALLOWED = [
+  ["auto", "hunter", "truth", "listen", "zone", "song"],
+  ["auto", "hunter", "truth", "listen", "zone", "song"],
+  ["auto", "hunter", "truth", "listen", "zone", "song", "catastrophe", "finale"]
+];
+function renameThalunethAuras(value) {
+  return value.replace(/Hunter['’]s Mark/gi, "Equation").replace(/\bWrath of the Firstborn\b/g, "Migration").replace(/\bWrath\b/g, "Migration").replace(/\s*\(tùy chỉnh\)/gi, "");
+}
+function rebalanceThalunethSkill(original, phase) {
+  const spec = specs[original.id];
+  if (!spec) throw new Error(`Thalu\u2019neth V10 missing skill config: ${original.id}`);
+  return {
+    ...original,
+    name: renameThalunethAuras(spec.name || original.name),
+    type: spec.phaseTypes?.[phase] ?? spec.type,
+    activation: spec.activation,
+    cooldown: spec.cooldown,
+    damage: spec.phaseDamage[phase],
+    damageFormat: spec.damageFormat,
+    damageType: spec.phaseDamageTypes?.[phase] ?? spec.damageType,
+    targets: spec.targets,
+    playerEffects: spec.playerEffects.map(renameThalunethAuras),
+    bossEffects: spec.bossEffects.map(renameThalunethAuras),
+    phase: thaluneth_v10_balance_default.phaseNames[phase],
+    source: "editor-designed-v10.2"
+  };
+}
+function rebalanceThalunethPassive(original) {
+  if (original.id === "wrath") {
+    return {
+      ...original,
+      name: "Migration",
+      label: "Migration \xB7 0\u20135 t\u1EA7ng",
+      condition: "Ch\u1EC9 Phase 3 \xB7 thay \u0111\u1ED5i theo Zone, Drowned Choir v\xE0 Equation.",
+      effect: "M\u1ED7i stack Migration gi\u1EA3m 30% damage g\xE2y ra b\u1EDFi ng\u01B0\u1EDDi ch\u01A1i v\xE0 t\u0103ng damage nh\u1EADn v\xE0o th\xEAm 20% cho m\u1ED7i stack. Khi Migration \u0111\u1EA1t 5 stack, Thalu\u2019neth ni\u1EC7m Extinction of Humanity trong 20 gi\xE2y.",
+      values: [
+        "B\u1EAFt \u0111\u1EA7u: 0 t\u1EA7ng",
+        "Ng\u01B0\u1EE1ng k\xEDch ho\u1EA1t: 5 stack",
+        "Ni\u1EC7m: 20 gi\xE2y",
+        "-30% damage g\xE2y ra / stack",
+        "+20% damage nh\u1EADn v\xE0o / stack",
+        "\u0110\u1EA1t 5 t\u1EA7ng: x\xF3a 5 t\u1EA7ng khi nuke b\u1EAFt \u0111\u1EA7u",
+        "Thalu\u2019neth nh\u1EADn th\xEAm 100% s\xE1t th\u01B0\u01A1ng khi ni\u1EC7m"
+      ],
+      source: "editor-designed-v10.2"
+    };
+  }
+  return {
+    ...original,
+    name: original.name ? renameThalunethAuras(original.name) : original.name,
+    label: renameThalunethAuras(original.label),
+    condition: renameThalunethAuras(original.condition),
+    effect: renameThalunethAuras(original.effect),
+    values: original.values?.map(renameThalunethAuras)
+  };
+}
+var EQUATION_PASSIVE = {
+  id: "v10-equation",
+  monsterId: "boss",
+  name: "Equation",
+  label: "Debuff l\xEAn ng\u01B0\u1EDDi ch\u01A1i \xB7 0\u20133 t\u1EA7ng",
+  condition: "Hunter of the Sunless Tide \u0111\xE1nh tr\xFAng ng\u01B0\u1EDDi gi\u1EEF Focus.",
+  effect: "M\u1ED7i t\u1EA7ng gi\u1EA3m 10% Defense, 7% outgoing damage v\xE0 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o; 18 gi\xE2y, t\u1ED1i \u0111a 3 t\u1EA7ng. Phase 3: qu\xE1 t\u1EA3i 3 t\u1EA7ng t\u1EA1o +1 Migration, t\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i chu k\u1EF3 Equation 18 gi\xE2y.",
+  values: ["18 gi\xE2y", "T\u1ED1i \u0111a 3 t\u1EA7ng", "-10% Defense / t\u1EA7ng", "-7% s\xE1t th\u01B0\u01A1ng g\xE2y ra / t\u1EA7ng", "-5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o / t\u1EA7ng"],
+  source: "editor-designed-v10.2"
+};
+var EXTINCTION_SKILL = {
+  ...thaluneth_v10_balance_default.additionalSkill,
+  damageFormat: "fixed",
+  focusBehavior: "ignored"
+};
+var THALUNETH_V10_MIGRATION_RULES = thaluneth_v10_balance_default.mechanics.migration;
+var THALUNETH_V10_EXTINCTION_RULES = thaluneth_v10_balance_default.mechanics.extinction;
+var { threshold, exponent } = thaluneth_encounter_default.design.bossShield;
+var shieldThreshold = threshold.toLocaleString("vi-VN");
+var shieldExponent = exponent.toLocaleString("vi-VN");
+var bossShield = {
+  id: "v10-boss-shield",
+  monsterId: "boss",
+  name: "Boss Shield",
+  label: "Ng\u01B0\u1EE1ng h\u1EA5p th\u1EE5 s\xE1t th\u01B0\u01A1ng",
+  condition: `\xC1p d\u1EE5ng khi m\u1ED9t \u0111\xF2n v\u01B0\u1EE3t ${shieldThreshold} s\xE1t th\u01B0\u01A1ng.`,
+  effect: `Ng\u01B0\u1EE1ng ${shieldThreshold}, h\u1EC7 s\u1ED1 l\u0169y th\u1EEBa ${shieldExponent}.`,
+  values: [`Ng\u01B0\u1EE1ng: ${shieldThreshold}`, `H\u1EC7 s\u1ED1 l\u0169y th\u1EEBa: ${shieldExponent}`],
+  source: "aqwvnc-spec"
+};
+function inspectionForThalunethV10(phase) {
+  const activeSkills = thaluneth_encounter_default.inspection.activeSkills.filter((skill) => THALUNETH_V10_ALLOWED[phase].some((id) => id === skill.id)).map((skill) => rebalanceThalunethSkill(normalizeThalunethSkill(skill), phase));
+  activeSkills.push({ ...evolutionSkill, phase: thaluneth_v10_balance_default.phaseNames[phase] });
+  if (phase === 2) activeSkills.push(EXTINCTION_SKILL);
+  const passiveSkills = thaluneth_encounter_default.inspection.passiveSkills.filter((passive) => passive.id !== "wrath" || phase === 2).map(rebalanceThalunethPassive);
+  return {
+    ...thaluneth_encounter_default.inspection,
+    activeSkills: [...activeSkills, ...choirCombatSkills],
+    passiveSkills: [bossShield, EQUATION_PASSIVE, ...passiveSkills, ...choirPassives]
+  };
+}
+
+// src/lib/thaluneth-display.ts
+var GREAT_SWORD_LABEL = "Greatsword of Aegir Nameless Hunter";
+function replaceAcquisitionCaption(text2) {
+  if (!/the peace before\s*\(\s*misc drop\s*\)/i.test(text2)) return text2;
+  if (!/weekly\s+quest|deep\s+insignia/i.test(text2)) return text2;
+  return GREAT_SWORD_LABEL;
+}
+function normalizeUnknown(value) {
+  if (typeof value === "string") return replaceAcquisitionCaption(value);
+  if (Array.isArray(value)) {
+    let changed = false;
+    const result = value.map((part) => {
+      const next = normalizeUnknown(part);
+      if (next !== part) changed = true;
+      return next;
+    });
+    return changed ? result : value;
+  }
+  if (value !== null && typeof value === "object") {
+    const current = value;
+    let changed = false;
+    const patch = {};
+    for (const [key2, entry] of Object.entries(current)) {
+      const next = normalizeUnknown(entry);
+      if (next !== entry) {
+        patch[key2] = next;
+        changed = true;
+      }
+    }
+    return changed ? { ...current, ...patch } : value;
+  }
+  return value;
+}
+function normalizeThalunethDisplay(value, slug) {
+  if (slug !== "ultra-thaluneth") return value;
+  return normalizeUnknown(value);
+}
+
 // src/features/ultra/BossTactics.tsx
 import {
   AlertTriangle as AlertTriangle2,
   Heart as Heart2,
   Crosshair as Crosshair6,
-  Shield as Shield5,
+  Shield as Shield6,
   Clock,
   MapPin as MapPin2
 } from "lucide-react";
@@ -71572,9 +74318,9 @@ import { useState as useState6 } from "react";
 import { Bookmark, Check, Copy } from "lucide-react";
 
 // src/lib/storage.ts
-function readStored(key, fallback) {
+function readStored(key2, fallback) {
   try {
-    const raw = localStorage.getItem(key);
+    const raw = localStorage.getItem(key2);
     if (!raw) return fallback;
     const value = JSON.parse(raw);
     if (Array.isArray(fallback))
@@ -71584,17 +74330,17 @@ function readStored(key, fallback) {
     return fallback;
   }
 }
-function writeStored(key, value) {
+function writeStored(key2, value) {
   try {
-    localStorage.setItem(key, JSON.stringify(value));
+    localStorage.setItem(key2, JSON.stringify(value));
     return true;
   } catch {
     return false;
   }
 }
-function readStoredValue(key, fallback, validate) {
+function readStoredValue(key2, fallback, validate) {
   try {
-    const raw = localStorage.getItem(key);
+    const raw = localStorage.getItem(key2);
     if (!raw) return fallback;
     const value = JSON.parse(raw);
     return validate(value) ? value : fallback;
@@ -71637,19 +74383,19 @@ function CopyCommand({ command }) {
 import { Fragment as Fragment5, jsx as jsx7, jsxs as jsxs6 } from "react/jsx-runtime";
 function Runs({ runs }) {
   return /* @__PURE__ */ jsx7(Fragment5, { children: runs.map((run, i) => {
-    let text = /* @__PURE__ */ jsx7(Fragment5, { children: run.text });
-    if (run.bold) text = /* @__PURE__ */ jsx7("strong", { children: text });
-    if (run.italic) text = /* @__PURE__ */ jsx7("em", { children: text });
-    if (run.sup) text = /* @__PURE__ */ jsx7("sup", { children: text });
+    let text2 = /* @__PURE__ */ jsx7(Fragment5, { children: run.text });
+    if (run.bold) text2 = /* @__PURE__ */ jsx7("strong", { children: text2 });
+    if (run.italic) text2 = /* @__PURE__ */ jsx7("em", { children: text2 });
+    if (run.sup) text2 = /* @__PURE__ */ jsx7("sup", { children: text2 });
     return run.href && !/^https?:/.test(run.href) ? /* @__PURE__ */ jsx7(
       "a",
       {
         href: run.href,
         .../^https?:/.test(run.href) ? { target: "_blank", rel: "noreferrer" } : {},
-        children: text
+        children: text2
       },
       i
-    ) : /* @__PURE__ */ jsx7("span", { children: text }, i);
+    ) : /* @__PURE__ */ jsx7("span", { children: text2 }, i);
   }) });
 }
 var knownCommands = /* @__PURE__ */ new Set([
@@ -82431,7 +85177,7 @@ var aqw_assets_default = [
 import { useState as useState7, useEffect as useEffect3 } from "react";
 import { ImageOff } from "lucide-react";
 import { Fragment as Fragment6, jsx as jsx8, jsxs as jsxs7 } from "react/jsx-runtime";
-var findAsset = (id) => [...assets_default, ...assets_default2].find((a) => a.id === id);
+var findAsset = (id) => assets_default.find((asset) => asset.id === id) ?? assets_default2.find((asset) => asset.id === id);
 function Asset({
   id,
   compact = false,
@@ -82471,10 +85217,11 @@ function Asset({
     "img",
     {
       className: `ultra-game-art ${compact ? "compact" : ""}`,
+      "data-asset-id": id,
       src: asset.localPath,
       alt: `${asset.name} \u2014 AdventureQuest Worlds`,
-      width: compact ? 64 : verified?.width || 640,
-      height: compact ? 64 : verified?.height || 640,
+      width: compact ? 64 : verified?.width || asset.width || 640,
+      height: compact ? 64 : verified?.height || asset.height || 640,
       loading: eager ? "eager" : "lazy",
       decoding: "async",
       onError: () => setFailed(true)
@@ -84215,12 +86962,12 @@ var speaker_strategies_default = [
 
 // src/lib/speaker-strategies.ts
 var speakerStrategies = speaker_strategies_default;
-function rotationPages(steps) {
-  const pages = [{ label: "M\u1EDF \u0111\u1EA7u", steps: steps.slice(0, 2) }];
-  for (let i = 2; i < steps.length; i += 4)
+function rotationPages(steps2) {
+  const pages = [{ label: "M\u1EDF \u0111\u1EA7u", steps: steps2.slice(0, 2) }];
+  for (let i = 2; i < steps2.length; i += 4)
     pages.push({
-      label: `${String(i + 1).padStart(2, "0")}\u2013${String(Math.min(i + 4, steps.length)).padStart(2, "0")}`,
-      steps: steps.slice(i, i + 4)
+      label: `${String(i + 1).padStart(2, "0")}\u2013${String(Math.min(i + 4, steps2.length)).padStart(2, "0")}`,
+      steps: steps2.slice(i, i + 4)
     });
   return pages;
 }
@@ -84311,10 +87058,10 @@ function Team({
   ] });
 }
 function Teams({
-  boss,
+  boss: boss2,
   guide
 }) {
-  if (boss.slug === "darkon-the-conductor") return null;
+  if (boss2.slug === "darkon-the-conductor") return null;
   return /* @__PURE__ */ jsxs8(
     "section",
     {
@@ -84322,13 +87069,13 @@ function Teams({
       "aria-labelledby": "teams-title",
       children: [
         /* @__PURE__ */ jsx9("h2", { id: "teams-title", children: "\u0110\u1ED9i h\xECnh \u0111\u1EC1 xu\u1EA5t" }),
-        boss.recommendedTeams.length ? /* @__PURE__ */ jsxs8(Fragment7, { children: [
+        boss2.recommendedTeams.length ? /* @__PURE__ */ jsxs8(Fragment7, { children: [
           /* @__PURE__ */ jsx9("p", { className: "ultra-section-lead", children: "G\u1EE3i \xFD t\u1EEB c\u1ED9ng \u0111\u1ED3ng. Ch\u1ECDn \u0111\u1ED9i h\xECnh ph\xF9 h\u1EE3p r\u1ED3i th\u1ED1ng nh\u1EA5t nhi\u1EC7m v\u1EE5 tr\u01B0\u1EDBc tr\u1EADn." }),
-          boss.slug === "ultra-speaker" ? null : guide?.teamSetup.length ? /* @__PURE__ */ jsxs8("details", { className: "ultra-team-setup", children: [
+          boss2.slug === "ultra-speaker" ? null : guide?.teamSetup.length ? /* @__PURE__ */ jsxs8("details", { className: "ultra-team-setup", children: [
             /* @__PURE__ */ jsx9("summary", { children: "Chu\u1EA9n b\u1ECB v\xE0 ph\xE2n c\xF4ng chung" }),
             /* @__PURE__ */ jsx9(RichContent, { blocks: guide.teamSetup })
           ] }) : null,
-          /* @__PURE__ */ jsx9("div", { className: "ultra-teams", "data-ui": "ultra-codex", children: boss.recommendedTeams.map((t) => /* @__PURE__ */ jsx9(Team, { team: t, guide, slug: boss.slug }, t.id)) })
+          /* @__PURE__ */ jsx9("div", { className: "ultra-teams", "data-ui": "ultra-codex", children: boss2.recommendedTeams.map((t) => /* @__PURE__ */ jsx9(Team, { team: t, guide, slug: boss2.slug }, t.id)) })
         ] }) : /* @__PURE__ */ jsx9("p", { className: "ultra-empty", children: "\u0110\u1ED9i h\xECnh v\xE0 ph\xE2n c\xF4ng \u0111ang \u0111\u01B0\u1EE3c bi\xEAn so\u1EA1n. Ch\u01B0a c\xF3 \u0111\u1EC1 xu\u1EA5t ho\xE0n ch\u1EC9nh cho h\u1ED3 s\u01A1 n\xE0y." })
       ]
     }
@@ -84449,8 +87196,8 @@ function TacticalBoard() {
                       /* @__PURE__ */ jsxs9("div", { className: "rotation-row", role: "row", children: [
                         /* @__PURE__ */ jsx10("span", { role: "cell", children: String(s.order).padStart(2, "0") }),
                         /* @__PURE__ */ jsx10("strong", { role: "cell", children: s.skill }),
-                        ["taunt", "zone"].map((key) => {
-                          const a = speakerAssignment(s[key], strategy, selected);
+                        ["taunt", "zone"].map((key2) => {
+                          const a = speakerAssignment(s[key2], strategy, selected);
                           return /* @__PURE__ */ jsx10(
                             "span",
                             {
@@ -84460,7 +87207,7 @@ function TacticalBoard() {
                               "aria-label": a.tip ? `${a.label}. ${a.tip}` : void 0,
                               children: a.label
                             },
-                            key
+                            key2
                           );
                         })
                       ] }),
@@ -84502,24 +87249,24 @@ function TacticalBoard() {
 }
 
 // src/features/ultra/SpeakerTutorial.tsx
-import { Crosshair as Crosshair5, TriangleAlert, Shield as Shield3, Repeat, ArrowDown } from "lucide-react";
+import { Crosshair as Crosshair5, TriangleAlert, Shield as Shield4, Repeat, ArrowDown } from "lucide-react";
 import { jsx as jsx11, jsxs as jsxs10 } from "react/jsx-runtime";
 var lessons = [
   { title: "FOCUS / TAUNT", Icon: Crosshair5, text: "Theo d\xF5i th\xF4ng b\xE1o c\u1EE7a Boss v\xE0 d\xF9ng Scroll of Enrage \u0111\xFAng l\u01B0\u1EE3t trong c\u1ED9t Taunt. Ph\xE2n c\xF4ng gi\xFAp h\u1EA1n ch\u1EBF Truth v\xE0 Listen t\xE1c \u0111\u1ED9ng l\xEAn to\xE0n \u0111\u1ED9i." },
   { title: "TRUTH / LISTEN", Icon: TriangleAlert, text: "Truth NUKE l\xE0 nh\xE3n c\u1ED9ng \u0111\u1ED3ng cho Magia Draw \u2192 Magia Burn: s\xE1t th\u01B0\u01A1ng ph\xE9p v\xE0 t\u0103ng s\xE1t th\u01B0\u01A1ng ph\xE9p nh\u1EADn v\xE0o. Listen STUN \u1EE9ng v\u1EDBi Energy Draw \u2192 Stasis Field, \xE1p Stasis g\xE2y Stun." },
-  { title: "ZONE", Icon: Shield3, text: "Power Split \u2192 Equalize ch\u1EC9 \u0111\xE1nh ng\u01B0\u1EDDi trong Glowing Zone v\xE0 \xE1p Sanctity \u0111\u1EC3 x\xF3a Corruption, Somber. Ch\u1EC9 ng\u01B0\u1EDDi \u0111\u01B0\u1EE3c ch\u1EC9 \u0111\u1ECBnh v\xE0o Zone; ki\u1EC3m tra debuff v\xE0 r\u1EDDi Zone khi ch\u01B0a \u0111\u1EBFn l\u01B0\u1EE3t." },
+  { title: "ZONE", Icon: Shield4, text: "Power Split \u2192 Equalize ch\u1EC9 \u0111\xE1nh ng\u01B0\u1EDDi trong Glowing Zone v\xE0 \xE1p Sanctity \u0111\u1EC3 x\xF3a Corruption, Somber. Ch\u1EC9 ng\u01B0\u1EDDi \u0111\u01B0\u1EE3c ch\u1EC9 \u0111\u1ECBnh v\xE0o Zone; ki\u1EC3m tra debuff v\xE0 r\u1EDDi Zone khi ch\u01B0a \u0111\u1EBFn l\u01B0\u1EE3t." },
   { title: "LU\xC2N PHI\xCAN", Icon: Repeat, text: "\u0110\u1ED9i b\u1ED1n ng\u01B0\u1EDDi chia hai nh\xF3m hai ng\u01B0\u1EDDi, \u0111\u1ED5i nhi\u1EC7m v\u1EE5 theo k\u1EBF ho\u1EA1ch. M\u1ED7i l\u01B0\u1EE3t Zone ch\u1EC9 giao cho c\xE1 nh\xE2n trong c\u1ED9t Zone; hai ng\u01B0\u1EDDi c\xF9ng nh\xF3m kh\xF4ng t\u1EF1 \u0111\u1ED9ng c\xF9ng ch\u1EA1y v\xE0o." }
 ];
 var warnings = ["Listen \u2192 Stun", "Truth \u2192 Magic Damage & Magia Burn", "C\xF2n Magia Burn \u2192 Shattered Will", "C\xF2n Stasis \u2192 Shattered Soul", "C\xF2n Sanctity \u2192 Shattered Heart", "Equalize: +100% s\xE1t th\u01B0\u01A1ng v\u1EDBi m\u1ED7i ng\u01B0\u1EDDi ti\u1EBFp theo tr\xFAng \u0111\xF2n"];
 function SpeakerTutorial() {
   return /* @__PURE__ */ jsxs10("section", { className: "speaker-tutorial", "aria-labelledby": "speaker-tutorial-title", children: [
     /* @__PURE__ */ jsx11("h3", { id: "speaker-tutorial-title", children: "H\u01B0\u1EDBng d\u1EABn Focus / Taunt & Zone" }),
-    /* @__PURE__ */ jsx11("div", { className: "speaker-lessons", children: lessons.map(({ title, Icon, text }) => /* @__PURE__ */ jsxs10("article", { children: [
+    /* @__PURE__ */ jsx11("div", { className: "speaker-lessons", children: lessons.map(({ title, Icon, text: text2 }) => /* @__PURE__ */ jsxs10("article", { children: [
       /* @__PURE__ */ jsxs10("h4", { children: [
         /* @__PURE__ */ jsx11(Icon, { size: 18, "aria-hidden": "true" }),
         title
       ] }),
-      /* @__PURE__ */ jsx11("p", { children: text })
+      /* @__PURE__ */ jsx11("p", { children: text2 })
     ] }, title)) }),
     /* @__PURE__ */ jsxs10("div", { className: "speaker-swap-flow", "aria-label": "Nguy\xEAn t\u1EAFc lu\xE2n phi\xEAn", children: [
       /* @__PURE__ */ jsxs10("div", { children: [
@@ -84538,16 +87285,123 @@ function SpeakerTutorial() {
         " L\u1EB7p l\u1EA1i theo ph\xE2n c\xF4ng \xB7 xem t\xEAn c\u1EE5 th\u1EC3 trong t\u1EEBng b\u01B0\u1EDBc"
       ] })
     ] }),
-    /* @__PURE__ */ jsx11("div", { className: "speaker-warnings", "aria-label": "C\u1EA3nh b\xE1o quan tr\u1ECDng", children: warnings.map((text) => /* @__PURE__ */ jsxs10("span", { children: [
+    /* @__PURE__ */ jsx11("div", { className: "speaker-warnings", "aria-label": "C\u1EA3nh b\xE1o quan tr\u1ECDng", children: warnings.map((text2) => /* @__PURE__ */ jsxs10("span", { children: [
       /* @__PURE__ */ jsx11(TriangleAlert, { size: 14, "aria-hidden": "true" }),
-      text
-    ] }, text)) }),
+      text2
+    ] }, text2)) }),
     /* @__PURE__ */ jsxs10("details", { children: [
       /* @__PURE__ */ jsx11("summary", { children: "\u0110i\u1EC1u ki\u1EC7n Death DoT v\xE0 l\u01B0u \xFD ph\u1ED1i h\u1EE3p" }),
       /* @__PURE__ */ jsx11("p", { children: "Khi Equalize \u0111\xE1nh tr\xFAng: c\xF2n Magia Burn s\u1EBD nh\u1EADn Shattered Will; c\xF2n Stasis nh\u1EADn Shattered Soul; c\xF2n Sanctity nh\u1EADn Shattered Heart. \u0110\xE2y l\xE0 c\xE1c lethal DoT. Sanctity t\u1ED3n t\u1EA1i 45 gi\xE2y, n\xEAn v\xE0o Zone li\xEAn ti\u1EBFp khi aura ch\u01B0a h\u1EBFt r\u1EA5t nguy hi\u1EC3m." }),
       /* @__PURE__ */ jsx11("p", { children: "Magia Burn t\u0103ng s\xE1t th\u01B0\u01A1ng ph\xE9p nh\u1EADn v\xE0o 300% v\xE0 c\u1ED9ng d\u1ED3n. Kh\xF4ng t\u1EF1 \u0111\u1ED5i l\u01B0\u1EE3t Taunt hay nh\u1EADn li\xEAn ti\u1EBFp c\xE1c c\u01A1 ch\u1EBF khi ch\u01B0a c\xF3 k\u1EBF ho\u1EA1ch x\u1EED l\xFD. Nhi\u1EC1u ng\u01B0\u1EDDi c\xF9ng tr\xFAng Equalize l\xE0m t\u0103ng s\xE1t th\u01B0\u01A1ng; b\u1EA3ng n\xE0y ch\u1EC9 \u0111\u1ECBnh m\u1ED9t ng\u01B0\u1EDDi cho t\u1EEBng l\u01B0\u1EE3t Zone." }),
       /* @__PURE__ */ jsx11("p", { children: "Truth NUKE, Listen STUN v\xE0 Equal ZONE l\xE0 nh\xE3n tra c\u1EE9u c\u1EE7a c\u1ED9ng \u0111\u1ED3ng. T\xEAn tra c\u1EE9u: Energy Draw \u2192 Stasis Field; h\xE0nh \u0111\u1ED9ng trong chu\u1ED7i l\xE0 Energy Burst." })
     ] })
+  ] });
+}
+
+// src/content/classes/aegir-portrait.json
+var aegir_portrait_default = {
+  id: "aegir-concept-portrait",
+  imagePath: "/images/aqw/classes/auh-concept-portrait.png",
+  width: 752,
+  height: 1142,
+  fileHash: "f0b7f3c320bcea4a3a236da431f0b24c3a8e31ddac4af971e282eb04b65dddc7",
+  source: "user-provided:Skadi-Test.png",
+  originalFilename: "Skadi-Test.png"
+};
+
+// src/features/ultra/thaluneth-equipment.tsx
+import { Package } from "lucide-react";
+import { jsx as jsx12, jsxs as jsxs11 } from "react/jsx-runtime";
+var THALUNETH_EQUIPMENT_SOURCE = "aqwvnc-editor-thaluneth-progression";
+var material = (itemId, name, quantity) => ({ itemId, name, quantity, source: THALUNETH_EQUIPMENT_SOURCE });
+var definitions = [
+  {
+    routeId: "ish-v7-greatsword",
+    name: "Greatsword of Aegir Nameless Hunter",
+    category: "Weapons",
+    level: 95,
+    boost: { value: 51, targetType: "All Damage" },
+    stable: true,
+    baseDamage: "30-30",
+    // User-selected H01 Candidate A; editorial illustration, not verified AQW game art.
+    artwork: {
+      id: "thaluneth-greatsword-h01-a",
+      imagePath: "/images/aqw/thaluneth/unnamed-aegirs-hunter-greatsword-h01-a.png",
+      width: 2172,
+      height: 724,
+      fileHash: "9d453e12904e9fde1bc05e58dfc78293d196cdf643ae5a4893ac08ea14ae6d5e",
+      source: "user-provided:H01_Candidate_A.png",
+      originalFilename: "H01_Candidate_A.png"
+    },
+    materials: [material("seaborn-insignia", "Deep Insignia", 5), material("nameless-sword-bag", "Nameless Sword Bag", 1)]
+  },
+  {
+    artwork: aegir_portrait_default,
+    routeId: "ish-v7-armor",
+    name: "Aegir Nameless Hunter",
+    category: "Armors",
+    level: 80,
+    boost: { value: 50, targetType: "Chaos, Dragon, Elemental, Human, and Undead monsters" },
+    stable: false,
+    materials: [
+      material("endless-dream", "Endless Dream", 1),
+      material("hopeless-life", "Hopeless Life", 1),
+      material("loneliness-soul", "Loneliness Soul", 1),
+      material("pure-love", "Pure Love", 1)
+    ]
+  }
+];
+var normalize2 = (name) => name.normalize("NFKC").replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim().toLowerCase();
+function thalunethEquipmentFor(bossSlug, name) {
+  if (bossSlug !== "ultra-thaluneth" || !name) return void 0;
+  return definitions.find((d) => normalize2(d.name) === normalize2(name));
+}
+function thalunethMaterialsFor(bossSlug, name) {
+  return thalunethEquipmentFor(bossSlug, name)?.materials.map((m) => ({ ...m })) ?? null;
+}
+function thalunethRouteWithProgression(bossSlug, route) {
+  const definition = thalunethEquipmentFor(bossSlug, route.itemName);
+  if (!definition) return route;
+  const quests = definition.materials.map((m) => ({
+    // Keep V10.6 keys, independently scoped by boss and route in progressKey.
+    id: `collect-${m.itemId}`,
+    name: `${m.name} \xD7${m.quantity}`,
+    repeatability: "once",
+    dependencies: [],
+    requirements: [`Thu th\u1EADp ${m.name} \xD7${m.quantity} cho ${definition.name}.`],
+    items: [`${m.name} \xD7${m.quantity}`],
+    reward: `\u0110\xE3 ho\xE0n t\u1EA5t m\u1ED1c ${m.name} \xD7${m.quantity}`,
+    source: THALUNETH_EQUIPMENT_SOURCE
+  }));
+  return { ...route, source: THALUNETH_EQUIPMENT_SOURCE, quests };
+}
+var THALUNETH_EQUIPMENT_ROUTES = definitions.map((d) => thalunethRouteWithProgression("ultra-thaluneth", {
+  id: d.routeId,
+  itemName: d.name,
+  category: d.category,
+  image: d.artwork?.id,
+  note: d.stable ? "Stable weapon" : "Armor",
+  prerequisites: [],
+  quests: [],
+  rewards: [d.name],
+  source: THALUNETH_EQUIPMENT_SOURCE
+}));
+function ThalunethMaterialRequirements({ bossSlug, name }) {
+  const materials = thalunethMaterialsFor(bossSlug, name);
+  if (!materials) return null;
+  return /* @__PURE__ */ jsxs11("details", { className: "material-requirements", children: [
+    /* @__PURE__ */ jsxs11("summary", { children: [
+      "Nguy\xEAn li\u1EC7u c\u1EA7n thi\u1EBFt",
+      /* @__PURE__ */ jsx12("span", { "aria-hidden": "true", children: "\u2304" })
+    ] }),
+    /* @__PURE__ */ jsx12("ul", { className: "equipment-materials", children: materials.map((m) => /* @__PURE__ */ jsxs11("li", { children: [
+      /* @__PURE__ */ jsx12(Package, { size: 15, "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx12("span", { children: m.name }),
+      /* @__PURE__ */ jsxs11("strong", { children: [
+        "\xD7",
+        m.quantity.toLocaleString("vi-VN")
+      ] })
+    ] }, m.itemId)) })
   ] });
 }
 
@@ -84857,7 +87711,7 @@ var equipment_default = {
 };
 
 // src/features/ultra/EquipmentMetadata.tsx
-import { ArrowRight, Package as Package2, Shield as Shield4, Swords as Swords3 } from "lucide-react";
+import { ArrowRight, Package as Package3, Shield as Shield5, Swords as Swords3 } from "lucide-react";
 
 // src/content/ultra/equipment.json
 var equipment_default2 = {
@@ -86091,7 +88945,7 @@ var equipment_default2 = {
 
 // src/features/ultra/MaterialTree.tsx
 import { useEffect as useEffect4, useId as useId3, useState as useState10 } from "react";
-import { Package } from "lucide-react";
+import { Package as Package2 } from "lucide-react";
 
 // src/lib/material-requirements.mjs
 function selectedMaterials(tree, selections = {}, path = "root") {
@@ -86106,18 +88960,18 @@ function materialProgress(tree, selections = {}, done = []) {
 }
 
 // src/features/ultra/MaterialTree.tsx
-import { jsx as jsx12, jsxs as jsxs11 } from "react/jsx-runtime";
+import { jsx as jsx13, jsxs as jsxs12 } from "react/jsx-runtime";
 function isState(value) {
   if (!value || typeof value !== "object") return false;
   const s = value;
   return !!s.selections && typeof s.selections === "object" && !Array.isArray(s.selections) && Object.values(s.selections).every((v) => Array.isArray(v) && v.every((n) => Number.isInteger(n) && n >= 0)) && Array.isArray(s.done) && s.done.every((v) => typeof v === "string");
 }
 function MaterialTree({ tree, scope, renderItem }) {
-  const key = "aqw:materials:v2:" + scope, id = useId3();
+  const key2 = "aqw:materials:v2:" + scope, id = useId3();
   const [state, setState] = useState10({ selections: {}, done: [] });
   const [error, setError] = useState10("");
   useEffect4(() => {
-    const load = () => setState(readStoredValue(key, { selections: {}, done: [] }, isState));
+    const load = () => setState(readStoredValue(key2, { selections: {}, done: [] }, isState));
     load();
     window.addEventListener("aqw-material-change", load);
     window.addEventListener("storage", load);
@@ -86125,10 +88979,10 @@ function MaterialTree({ tree, scope, renderItem }) {
       window.removeEventListener("aqw-material-change", load);
       window.removeEventListener("storage", load);
     };
-  }, [key]);
+  }, [key2]);
   function update(next) {
     setState(next);
-    const ok = writeStored(key, next);
+    const ok = writeStored(key2, next);
     setError(ok ? "" : "B\u1ED9 nh\u1EDB b\u1ECB ch\u1EB7n; ti\u1EBFn \u0111\u1ED9 ch\u1EC9 gi\u1EEF trong phi\xEAn n\xE0y.");
     if (ok) window.dispatchEvent(new Event("aqw-material-change"));
   }
@@ -86136,13 +88990,13 @@ function MaterialTree({ tree, scope, renderItem }) {
     if (node.kind === "item") {
       const token = path + ":" + node.itemId;
       const asset = aqw_assets_default.find((a) => a.entityType === "item" && a.entityName === node.name && a.verificationStatus === "verified" && a.usageStatus === "approved" && a.imagePath);
-      const checkbox = /* @__PURE__ */ jsx12("input", { type: "checkbox", checked: state.done.includes(token), onChange: () => update({ ...state, done: state.done.includes(token) ? state.done.filter((k) => k !== token) : [...state.done, token] }) });
-      const image = asset ? /* @__PURE__ */ jsx12("img", { src: asset.imagePath, alt: "", width: 24, height: 24, loading: "lazy", style: { objectFit: "contain" } }) : /* @__PURE__ */ jsx12(Package, { size: 15, "aria-hidden": "true" });
-      return /* @__PURE__ */ jsx12("li", { className: "material-tree-item", children: renderItem ? renderItem(node, checkbox, image) : /* @__PURE__ */ jsxs11("label", { children: [
+      const checkbox = /* @__PURE__ */ jsx13("input", { type: "checkbox", checked: state.done.includes(token), onChange: () => update({ ...state, done: state.done.includes(token) ? state.done.filter((k) => k !== token) : [...state.done, token] }) });
+      const image = asset ? /* @__PURE__ */ jsx13("img", { src: asset.imagePath, alt: "", width: 24, height: 24, loading: "lazy", style: { objectFit: "contain" } }) : /* @__PURE__ */ jsx13(Package2, { size: 15, "aria-hidden": "true" });
+      return /* @__PURE__ */ jsx13("li", { className: "material-tree-item", children: renderItem ? renderItem(node, checkbox, image) : /* @__PURE__ */ jsxs12("label", { children: [
         checkbox,
         image,
-        /* @__PURE__ */ jsx12("span", { children: node.name }),
-        /* @__PURE__ */ jsxs11("strong", { children: [
+        /* @__PURE__ */ jsx13("span", { children: node.name }),
+        /* @__PURE__ */ jsxs12("strong", { children: [
           "\xD7",
           node.quantity.toLocaleString("vi-VN")
         ] })
@@ -86150,94 +89004,120 @@ function MaterialTree({ tree, scope, renderItem }) {
     }
     const stored = state.selections[path];
     const choices = Array.isArray(stored) ? stored : Array.from({ length: node.requiredChoices || 1 }, (_, i) => i);
-    return /* @__PURE__ */ jsx12("li", { className: "material-tree-group " + node.kind, children: node.kind === "anyOf" ? /* @__PURE__ */ jsxs11("fieldset", { children: [
-      /* @__PURE__ */ jsxs11("legend", { children: [
+    return /* @__PURE__ */ jsx13("li", { className: "material-tree-group " + node.kind, children: node.kind === "anyOf" ? /* @__PURE__ */ jsxs12("fieldset", { children: [
+      /* @__PURE__ */ jsxs12("legend", { children: [
         "Ch\u1ECDn ",
         node.requiredChoices || 1,
         " trong c\xE1c ph\u01B0\u01A1ng \xE1n"
       ] }),
-      node.requirements.map((child, i) => /* @__PURE__ */ jsxs11("div", { children: [
-        /* @__PURE__ */ jsxs11("label", { className: "material-option", children: [
-          /* @__PURE__ */ jsx12("input", { type: (node.requiredChoices || 1) === 1 ? "radio" : "checkbox", name: id + path, checked: choices.includes(i), onChange: () => {
+      node.requirements.map((child, i) => /* @__PURE__ */ jsxs12("div", { children: [
+        /* @__PURE__ */ jsxs12("label", { className: "material-option", children: [
+          /* @__PURE__ */ jsx13("input", { type: (node.requiredChoices || 1) === 1 ? "radio" : "checkbox", name: id + path, checked: choices.includes(i), onChange: () => {
             let selected = (node.requiredChoices || 1) === 1 ? [i] : choices.includes(i) ? choices.filter((c) => c !== i) : [...choices, i].slice(-(node.requiredChoices || 1));
             update({ ...state, selections: { ...state.selections, [path]: selected } });
           } }),
           child.kind === "item" ? `${child.name} \xD7${child.quantity}` : `Ph\u01B0\u01A1ng \xE1n ${i + 1}`
         ] }),
-        choices.includes(i) && /* @__PURE__ */ jsx12("ul", { children: render(child, path + "." + i) })
+        choices.includes(i) && /* @__PURE__ */ jsx13("ul", { children: render(child, path + "." + i) })
       ] }, i))
-    ] }) : /* @__PURE__ */ jsx12("ul", { children: node.requirements.map((n, i) => render(n, path + "." + i)) }) }, path);
+    ] }) : /* @__PURE__ */ jsx13("ul", { children: node.requirements.map((n, i) => render(n, path + "." + i)) }) }, path);
   }
   const progress = materialProgress(tree, state.selections, state.done);
   const count = selectedMaterials(tree, state.selections).length;
-  return /* @__PURE__ */ jsxs11("div", { className: "material-tree", children: [
-    /* @__PURE__ */ jsxs11("p", { className: "material-progress", children: [
+  return /* @__PURE__ */ jsxs12("div", { className: "material-tree", children: [
+    /* @__PURE__ */ jsxs12("p", { className: "material-progress", children: [
       "Nguy\xEAn li\u1EC7u \u0111\xE3 \u0111\xE1nh d\u1EA5u: ",
       progress.done,
       " / ",
       count,
       " lo\u1EA1i theo ph\u01B0\u01A1ng \xE1n \u0111ang ch\u1ECDn"
     ] }),
-    /* @__PURE__ */ jsx12("ul", { children: render(tree) }),
-    error && /* @__PURE__ */ jsx12("p", { role: "status", children: error })
+    /* @__PURE__ */ jsx13("ul", { children: render(tree) }),
+    error && /* @__PURE__ */ jsx13("p", { role: "status", children: error })
   ] });
 }
 
 // src/features/ultra/EquipmentMetadata.tsx
-import { jsx as jsx13, jsxs as jsxs12 } from "react/jsx-runtime";
+import { jsx as jsx14, jsxs as jsxs13 } from "react/jsx-runtime";
 var equipmentId = (name) => name.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
-function equipmentFor(name) {
-  const alias = recovery_default.equipmentAliases[name] || equipment_default2.aliases[name] || name;
-  return { ...equipment_default2.entities, ...recovery_default.equipment, ...equipment_default.entities }[equipmentId(alias)];
+var isRecord = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+var nullableString = (v) => v === null || typeof v === "string";
+function isEquipment(v) {
+  if (!isRecord(v)) return false;
+  const boost = v.damageBoost;
+  return typeof v.id === "string" && typeof v.name === "string" && nullableString(v.image) && (v.levelRequirement === null || typeof v.levelRequirement === "number") && (boost === null || isRecord(boost) && typeof boost.value === "number" && typeof boost.targetType === "string" && typeof boost.source === "string") && ["stable", "normal", "unstable", "unknown"].some((s) => s === v.weaponStability) && nullableString(v.baseDamage) && nullableString(v.source) && nullableString(v.lastVerified) && Array.isArray(v.materialRequirements) && v.materialRequirements.every((m) => isRecord(m) && typeof m.itemId === "string" && typeof m.name === "string" && typeof m.quantity === "number" && typeof m.source === "string");
 }
-function EquipmentStatStrip({ name }) {
-  const item = equipmentFor(name);
-  const range = item?.weaponDamageRange;
-  return /* @__PURE__ */ jsxs12("dl", { className: "weapon-stat-strip", children: [
-    /* @__PURE__ */ jsxs12("div", { children: [
-      /* @__PURE__ */ jsxs12("dt", { children: [
-        /* @__PURE__ */ jsx13(Shield4, { size: 12 }),
+function equipmentFor(name, bossSlug) {
+  const custom = thalunethEquipmentFor(bossSlug, name);
+  if (custom) return {
+    id: equipmentId(custom.name),
+    name: custom.name,
+    image: custom.artwork?.id ?? null,
+    category: custom.category,
+    equipmentType: custom.stable ? "weapon" : "armor",
+    levelRequirement: custom.level,
+    damageBoost: { value: custom.boost.value, targetType: custom.boost.targetType, source: THALUNETH_EQUIPMENT_SOURCE },
+    weaponStability: custom.stable ? "stable" : "unknown",
+    baseDamage: custom.baseDamage ?? null,
+    materialRequirements: custom.materials.map((m) => ({ ...m, source: THALUNETH_EQUIPMENT_SOURCE })),
+    source: THALUNETH_EQUIPMENT_SOURCE,
+    lastVerified: null
+  };
+  const aliases2 = { ...equipment_default2.aliases, ...recovery_default.equipmentAliases };
+  const entities = { ...equipment_default2.entities, ...recovery_default.equipment, ...equipment_default.entities };
+  const result = entities[equipmentId(aliases2[name] || name)];
+  return isEquipment(result) ? result : void 0;
+}
+function EquipmentStatStrip({ name, bossSlug }) {
+  const item = equipmentFor(name, bossSlug), range = item?.weaponDamageRange;
+  const custom = thalunethEquipmentFor(bossSlug, name);
+  const stability = range ? `${range.minimum}\u2013${range.maximum} \xB7 ${range.classification === "unknown" ? "Ch\u01B0a x\xE1c minh" : range.classification.toUpperCase()}` : custom?.stable ? `${item?.baseDamage ? `${item.baseDamage} \u2022 ` : ""}STABLE` : "Ch\u01B0a x\xE1c minh";
+  return /* @__PURE__ */ jsxs13("dl", { className: "weapon-stat-strip", children: [
+    /* @__PURE__ */ jsxs13("div", { children: [
+      /* @__PURE__ */ jsxs13("dt", { children: [
+        /* @__PURE__ */ jsx14(Shield5, { size: 12 }),
         "Level lock"
       ] }),
-      /* @__PURE__ */ jsx13("dd", { children: item?.levelRequirement == null ? "Ch\u01B0a x\xE1c minh" : `LV. ${item.levelRequirement}` })
+      /* @__PURE__ */ jsx14("dd", { children: item?.levelRequirement == null ? "Ch\u01B0a x\xE1c minh" : `LV. ${item.levelRequirement}` })
     ] }),
-    /* @__PURE__ */ jsxs12("div", { children: [
-      /* @__PURE__ */ jsxs12("dt", { children: [
-        /* @__PURE__ */ jsx13(Swords3, { size: 12 }),
+    /* @__PURE__ */ jsxs13("div", { children: [
+      /* @__PURE__ */ jsxs13("dt", { children: [
+        /* @__PURE__ */ jsx14(Swords3, { size: 12 }),
         "Damage boost"
       ] }),
-      /* @__PURE__ */ jsx13("dd", { children: item?.damageBoost ? `+${item.damageBoost.value}% ${item.damageBoost.targetType}` : item?.boostStatus === "none" ? "Kh\xF4ng" : "Ch\u01B0a x\xE1c minh" })
+      /* @__PURE__ */ jsx14("dd", { children: item?.damageBoost ? `+${item.damageBoost.value}% ${item.damageBoost.targetType}` : item?.boostStatus === "none" ? "Kh\xF4ng" : "Ch\u01B0a x\xE1c minh" })
     ] }),
-    item?.equipmentType === "weapon" && /* @__PURE__ */ jsxs12("div", { children: [
-      /* @__PURE__ */ jsx13("dt", { children: "Weapon range / stability" }),
-      /* @__PURE__ */ jsx13("dd", { children: range ? `${range.minimum}\u2013${range.maximum} \xB7 ${range.classification === "unknown" ? "Ch\u01B0a x\xE1c minh" : range.classification.toUpperCase()}` : "Ch\u01B0a x\xE1c minh" })
+    item?.equipmentType === "weapon" && /* @__PURE__ */ jsxs13("div", { children: [
+      /* @__PURE__ */ jsx14("dt", { children: "Weapon range / stability" }),
+      /* @__PURE__ */ jsx14("dd", { children: stability })
     ] })
   ] });
 }
 var WeaponStatStrip = EquipmentStatStrip;
-function MaterialRequirements({ name }) {
-  const e = equipmentFor(name), materials = e?.materialRequirements || [], tree = e?.materialTree;
-  return /* @__PURE__ */ jsxs12("details", { className: "material-requirements", children: [
-    /* @__PURE__ */ jsxs12("summary", { children: [
+function MaterialRequirements({ name, bossSlug }) {
+  if (thalunethEquipmentFor(bossSlug, name)) return /* @__PURE__ */ jsx14(ThalunethMaterialRequirements, { bossSlug, name });
+  const e = equipmentFor(name), materials = e?.materialRequirements ?? [], tree = e?.materialTree;
+  return /* @__PURE__ */ jsxs13("details", { className: "material-requirements", children: [
+    /* @__PURE__ */ jsxs13("summary", { children: [
       "Nguy\xEAn li\u1EC7u c\u1EA7n thi\u1EBFt",
-      /* @__PURE__ */ jsx13("span", { "aria-hidden": "true", children: "\u2304" })
+      /* @__PURE__ */ jsx14("span", { "aria-hidden": "true", children: "\u2304" })
     ] }),
-    tree ? /* @__PURE__ */ jsx13(MaterialTree, { tree, scope: e.id }) : materials.length ? /* @__PURE__ */ jsx13("ul", { className: "equipment-materials", children: materials.map((m) => /* @__PURE__ */ jsxs12("li", { children: [
-      /* @__PURE__ */ jsx13(Package2, { size: 15, "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx13("span", { children: m.name }),
-      /* @__PURE__ */ jsxs12("strong", { children: [
+    tree ? /* @__PURE__ */ jsx14(MaterialTree, { tree, scope: e.id }) : materials.length ? /* @__PURE__ */ jsx14("ul", { className: "equipment-materials", children: materials.map((m) => /* @__PURE__ */ jsxs13("li", { children: [
+      /* @__PURE__ */ jsx14(Package3, { size: 15, "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx14("span", { children: m.name }),
+      /* @__PURE__ */ jsxs13("strong", { children: [
         "\xD7",
         m.quantity.toLocaleString("vi-VN")
       ] })
-    ] }, m.itemId)) }) : /* @__PURE__ */ jsx13("p", { className: "material-pending", children: "\u0110ang x\xE1c minh nguy\xEAn li\u1EC7u." })
+    ] }, m.itemId)) }) : /* @__PURE__ */ jsx14("p", { className: "material-pending", children: "\u0110ang x\xE1c minh nguy\xEAn li\u1EC7u." })
   ] });
 }
 function EquipmentProgressionPath({ bossId }) {
   const path = equipment_default2.progressionPaths.find((p) => p.bosses.includes(bossId));
   if (!path) return null;
-  return /* @__PURE__ */ jsx13("nav", { className: "equipment-progression-path", "aria-label": "L\u1ED9 tr\xECnh t\u1ED5ng quan", children: path.steps.map((name, i) => /* @__PURE__ */ jsxs12("span", { children: [
-    i > 0 && /* @__PURE__ */ jsx13(ArrowRight, { size: 14, "aria-hidden": "true" }),
-    /* @__PURE__ */ jsx13("strong", { children: name })
+  return /* @__PURE__ */ jsx14("nav", { className: "equipment-progression-path", "aria-label": "L\u1ED9 tr\xECnh t\u1ED5ng quan", children: path.steps.map((name, i) => /* @__PURE__ */ jsxs13("span", { children: [
+    i > 0 && /* @__PURE__ */ jsx14(ArrowRight, { size: 14, "aria-hidden": "true" }),
+    /* @__PURE__ */ jsx14("strong", { children: name })
   ] }, name)) });
 }
 
@@ -86266,8 +89146,8 @@ function attackDamageFor(skills, monsterId) {
     }));
   });
 }
-function combatNoteText(text) {
-  return text.replace(
+function combatNoteText(text2) {
+  return text2.replace(
     /^(?:Wiki ghi|Theo Wiki|Wiki cho biết|Nguồn ghi rằng|Theo dữ liệu|Đối chiếu Wiki)[,:\s]*/i,
     ""
   ).replace(/^Guide cộng đồng ưu tiên /, "\u01AFu ti\xEAn ").replace(
@@ -86288,65 +89168,65 @@ function combatNotesFor(notes) {
 }
 
 // src/features/ultra/BossTactics.tsx
-import { jsx as jsx14, jsxs as jsxs13 } from "react/jsx-runtime";
-var detailFor = (slug) => ({ ...details_default, ...recovery_default.details })[slug];
+import { jsx as jsx15, jsxs as jsxs14 } from "react/jsx-runtime";
+var detailFor = (slug) => normalizeThalunethDisplay(slug === "ultra-thaluneth" ? thaluneth_encounter_default.detail : { ...details_default, ...recovery_default.details }[slug], slug);
 var icons = {
   heal: Heart2,
   taunt: Crosshair6,
   target: Crosshair6,
-  shield: Shield5,
+  shield: Shield6,
   timer: Clock,
   zone: MapPin2
 };
 function QuickNotes({ detail }) {
   const notes = combatNotesFor(detail.notes);
   if (!notes.length) return null;
-  return /* @__PURE__ */ jsx14("div", { className: "boss-quick-notes", children: notes.map((n) => {
+  return /* @__PURE__ */ jsx15("div", { className: "boss-quick-notes", children: notes.map((n) => {
     const Icon = icons[n.icon] || AlertTriangle2;
-    return /* @__PURE__ */ jsxs13("article", { children: [
-      /* @__PURE__ */ jsx14(Icon, { size: 20, "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx14("p", { children: n.shortText })
+    return /* @__PURE__ */ jsxs14("article", { children: [
+      /* @__PURE__ */ jsx15(Icon, { size: 20, "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx15("p", { children: n.shortText })
     ] }, n.id);
   }) });
 }
 function TauntPanel({ detail }) {
   if (!detail.tauntGuide.length && !detail.tauntTables?.length) return null;
-  const tauntEntries = /* @__PURE__ */ jsx14("div", { className: "boss-taunt-entries", children: detail.tauntGuide.map((t) => /* @__PURE__ */ jsxs13("article", { children: [
-    /* @__PURE__ */ jsx14(Crosshair6, { size: 22, "aria-hidden": "true" }),
-    /* @__PURE__ */ jsx14("h3", { children: t.target }),
-    /* @__PURE__ */ jsxs13("dl", { children: [
-      /* @__PURE__ */ jsxs13("div", { children: [
-        /* @__PURE__ */ jsx14("dt", { children: "Khi n\xE0o" }),
-        /* @__PURE__ */ jsx14("dd", { children: t.timing })
+  const tauntEntries = /* @__PURE__ */ jsx15("div", { className: "boss-taunt-entries", children: detail.tauntGuide.map((t) => /* @__PURE__ */ jsxs14("article", { children: [
+    /* @__PURE__ */ jsx15(Crosshair6, { size: 22, "aria-hidden": "true" }),
+    /* @__PURE__ */ jsx15("h3", { children: t.target }),
+    /* @__PURE__ */ jsxs14("dl", { children: [
+      /* @__PURE__ */ jsxs14("div", { children: [
+        /* @__PURE__ */ jsx15("dt", { children: "Khi n\xE0o" }),
+        /* @__PURE__ */ jsx15("dd", { children: t.timing })
       ] }),
-      /* @__PURE__ */ jsxs13("div", { children: [
-        /* @__PURE__ */ jsx14("dt", { children: "Ng\u01B0\u1EDDi \u0111\u1EA3m nhi\u1EC7m" }),
-        /* @__PURE__ */ jsx14("dd", { children: t.role })
+      /* @__PURE__ */ jsxs14("div", { children: [
+        /* @__PURE__ */ jsx15("dt", { children: "Ng\u01B0\u1EDDi \u0111\u1EA3m nhi\u1EC7m" }),
+        /* @__PURE__ */ jsx15("dd", { children: t.role })
       ] }),
-      /* @__PURE__ */ jsxs13("div", { children: [
-        /* @__PURE__ */ jsx14("dt", { children: "Th\u1EF1c hi\u1EC7n" }),
-        /* @__PURE__ */ jsx14("dd", { children: t.instruction })
+      /* @__PURE__ */ jsxs14("div", { children: [
+        /* @__PURE__ */ jsx15("dt", { children: "Th\u1EF1c hi\u1EC7n" }),
+        /* @__PURE__ */ jsx15("dd", { children: t.instruction })
       ] }),
-      t.failureRisk && /* @__PURE__ */ jsxs13("div", { children: [
-        /* @__PURE__ */ jsx14("dt", { children: "L\u01B0u \xFD" }),
-        /* @__PURE__ */ jsx14("dd", { children: combatNoteText(t.failureRisk) })
+      t.failureRisk && /* @__PURE__ */ jsxs14("div", { children: [
+        /* @__PURE__ */ jsx15("dt", { children: "L\u01B0u \xFD" }),
+        /* @__PURE__ */ jsx15("dd", { children: combatNoteText(t.failureRisk) })
       ] })
     ] })
   ] }, t.id)) });
   if (detail.tauntTables?.length) {
-    return /* @__PURE__ */ jsxs13("section", { className: "ultra-section ultra-reveal boss-taunt boss-speaker-tactics", children: [
-      /* @__PURE__ */ jsx14("p", { className: "ultra-eyebrow", children: "Team coordination / Community formation" }),
-      /* @__PURE__ */ jsx14("h2", { children: "Taunt" }),
-      /* @__PURE__ */ jsxs13("div", { className: "speaker-tactical-layout", children: [
-        /* @__PURE__ */ jsx14("div", { className: "speaker-taunt-column", children: /* @__PURE__ */ jsx14(SpeakerTutorial, {}) }),
-        /* @__PURE__ */ jsx14(TacticalBoard, {})
+    return /* @__PURE__ */ jsxs14("section", { className: "ultra-section ultra-reveal boss-taunt boss-speaker-tactics", children: [
+      /* @__PURE__ */ jsx15("p", { className: "ultra-eyebrow", children: "Team coordination / Community formation" }),
+      /* @__PURE__ */ jsx15("h2", { children: "Taunt" }),
+      /* @__PURE__ */ jsxs14("div", { className: "speaker-tactical-layout", children: [
+        /* @__PURE__ */ jsx15("div", { className: "speaker-taunt-column", children: /* @__PURE__ */ jsx15(SpeakerTutorial, {}) }),
+        /* @__PURE__ */ jsx15(TacticalBoard, {})
       ] })
     ] });
   }
-  return /* @__PURE__ */ jsxs13("section", { className: "ultra-section ultra-reveal boss-taunt", children: [
-    /* @__PURE__ */ jsx14("p", { className: "ultra-eyebrow", children: "Ph\xE2n c\xF4ng chi\u1EBFn thu\u1EADt" }),
-    /* @__PURE__ */ jsx14("h2", { children: "Taunt" }),
-    /* @__PURE__ */ jsx14("p", { children: "Ph\xE2n c\xF4ng theo \u0111\xFAng \u0111\u1ED9i h\xECnh; c\xE1c v\xED d\u1EE5 d\u01B0\u1EDBi \u0111\xE2y kh\xF4ng ph\u1EA3i vai tr\xF2 b\u1EAFt bu\u1ED9c cho m\u1ECDi Class." }),
+  return /* @__PURE__ */ jsxs14("section", { className: "ultra-section ultra-reveal boss-taunt", children: [
+    /* @__PURE__ */ jsx15("p", { className: "ultra-eyebrow", children: "Ph\xE2n c\xF4ng chi\u1EBFn thu\u1EADt" }),
+    /* @__PURE__ */ jsx15("h2", { children: "Taunt" }),
+    /* @__PURE__ */ jsx15("p", { children: "Ph\xE2n c\xF4ng theo \u0111\xFAng \u0111\u1ED9i h\xECnh; c\xE1c v\xED d\u1EE5 d\u01B0\u1EDBi \u0111\xE2y kh\xF4ng ph\u1EA3i vai tr\xF2 b\u1EAFt bu\u1ED9c cho m\u1ECDi Class." }),
     tauntEntries
   ] });
 }
@@ -86363,36 +89243,36 @@ function hasProgressionJournal(detail, routes) {
 function ProgressionJournal({ detail, routes = [] }) {
   const additionalEquipment = additionalItems(detail, routes);
   if (!hasProgressionJournal(detail, routes)) return null;
-  return /* @__PURE__ */ jsxs13("div", { className: "boss-progression-journal", children: [
-    additionalEquipment.length > 0 && /* @__PURE__ */ jsxs13("section", { children: [
-      /* @__PURE__ */ jsx14("h3", { children: "Trang b\u1ECB li\xEAn quan" }),
-      /* @__PURE__ */ jsx14("div", { className: "boss-additional-items", children: additionalEquipment.map((item) => /* @__PURE__ */ jsxs13("article", { children: [
-        /* @__PURE__ */ jsx14(
+  return /* @__PURE__ */ jsxs14("div", { className: "boss-progression-journal", children: [
+    additionalEquipment.length > 0 && /* @__PURE__ */ jsxs14("section", { children: [
+      /* @__PURE__ */ jsx15("h3", { children: "Trang b\u1ECB li\xEAn quan" }),
+      /* @__PURE__ */ jsx15("div", { className: "boss-additional-items", children: additionalEquipment.map((item) => /* @__PURE__ */ jsxs14("article", { children: [
+        /* @__PURE__ */ jsx15(
           Asset,
           {
             id: item.image || `pending-${item.id}`,
             label: item.name
           }
         ),
-        /* @__PURE__ */ jsx14("h4", { children: item.name }),
-        /* @__PURE__ */ jsx14(WeaponStatStrip, { name: item.name }),
-        /* @__PURE__ */ jsx14(MaterialRequirements, { name: item.name })
+        /* @__PURE__ */ jsx15("h4", { children: item.name }),
+        /* @__PURE__ */ jsx15(WeaponStatStrip, { name: item.name }),
+        /* @__PURE__ */ jsx15(MaterialRequirements, { name: item.name })
       ] }, item.id)) })
     ] }),
-    detail.progressionTimelines.map((t) => /* @__PURE__ */ jsxs13("details", { className: "boss-route-timeline", id: t.id, children: [
-      /* @__PURE__ */ jsx14("summary", { children: t.title }),
-      !routes.some((r) => r.itemName === "Exalted Apotheosis") && /* @__PURE__ */ jsx14("p", { children: t.dependencyNote }),
-      !!t.notes?.length && /* @__PURE__ */ jsxs13("details", { children: [
-        /* @__PURE__ */ jsx14("summary", { children: "L\u01B0u \xFD l\u1ED9 tr\xECnh" }),
-        /* @__PURE__ */ jsx14(RichContent, { blocks: t.notes })
+    detail.progressionTimelines.map((t) => /* @__PURE__ */ jsxs14("details", { className: "boss-route-timeline", id: t.id, children: [
+      /* @__PURE__ */ jsx15("summary", { children: t.title }),
+      !routes.some((r) => r.itemName === "Exalted Apotheosis") && /* @__PURE__ */ jsx15("p", { children: t.dependencyNote }),
+      !!t.notes?.length && /* @__PURE__ */ jsxs14("details", { children: [
+        /* @__PURE__ */ jsx15("summary", { children: "L\u01B0u \xFD l\u1ED9 tr\xECnh" }),
+        /* @__PURE__ */ jsx15(RichContent, { blocks: t.notes })
       ] }),
-      /* @__PURE__ */ jsx14("ol", { children: t.steps.map((s, i) => /* @__PURE__ */ jsxs13("li", { children: [
-        /* @__PURE__ */ jsx14("span", { children: String(i + 1).padStart(2, "0") }),
-        /* @__PURE__ */ jsxs13("div", { children: [
-          /* @__PURE__ */ jsx14("h4", { children: s.title }),
-          /* @__PURE__ */ jsxs13("details", { children: [
-            /* @__PURE__ */ jsx14("summary", { children: "\u0110i\u1EC1u ki\u1EC7n \xB7 Quest / Map \xB7 M\u1ED1c m\u1EDF kh\xF3a" }),
-            /* @__PURE__ */ jsx14(RichContent, { blocks: s.blocks })
+      /* @__PURE__ */ jsx15("ol", { children: t.steps.map((s, i) => /* @__PURE__ */ jsxs14("li", { children: [
+        /* @__PURE__ */ jsx15("span", { children: String(i + 1).padStart(2, "0") }),
+        /* @__PURE__ */ jsxs14("div", { children: [
+          /* @__PURE__ */ jsx15("h4", { children: s.title }),
+          /* @__PURE__ */ jsxs14("details", { children: [
+            /* @__PURE__ */ jsx15("summary", { children: "\u0110i\u1EC1u ki\u1EC7n \xB7 Quest / Map \xB7 M\u1ED1c m\u1EDF kh\xF3a" }),
+            /* @__PURE__ */ jsx15(RichContent, { blocks: s.blocks })
           ] })
         ] })
       ] }, s.id)) })
@@ -86401,46 +89281,46 @@ function ProgressionJournal({ detail, routes = [] }) {
 }
 
 // src/features/ultra/PassivePanel.tsx
-import { Shield as Shield6, ShieldCheck, ShieldPlus, Footprints, Swords as Swords4, Activity, Crosshair as Crosshair7, ArrowUp, ArrowDown as ArrowDown2, Info as Info2 } from "lucide-react";
-import { jsx as jsx15, jsxs as jsxs14 } from "react/jsx-runtime";
-function iconFor(text) {
-  if (/stun/i.test(text)) return ShieldCheck;
-  if (/dodge/i.test(text)) return Footprints;
-  if (/DoT/i.test(text)) return Activity;
-  if (/hit chance/i.test(text)) return Crosshair7;
-  if (/defense|phòng thủ/i.test(text)) return ShieldPlus;
-  if (/damage|sát thương/i.test(text)) return Swords4;
-  if (/tăng|\+/i.test(text)) return ArrowUp;
-  if (/giảm|−/i.test(text)) return ArrowDown2;
-  return Shield6;
+import { Shield as Shield7, ShieldCheck, ShieldPlus, Footprints, Swords as Swords4, Activity, Crosshair as Crosshair7, ArrowUp, ArrowDown as ArrowDown2, Info as Info2 } from "lucide-react";
+import { jsx as jsx16, jsxs as jsxs15 } from "react/jsx-runtime";
+function iconFor(text2) {
+  if (/stun/i.test(text2)) return ShieldCheck;
+  if (/dodge/i.test(text2)) return Footprints;
+  if (/DoT/i.test(text2)) return Activity;
+  if (/hit chance/i.test(text2)) return Crosshair7;
+  if (/defense|phòng thủ/i.test(text2)) return ShieldPlus;
+  if (/damage|sát thương/i.test(text2)) return Swords4;
+  if (/tăng|\+/i.test(text2)) return ArrowUp;
+  if (/giảm|−/i.test(text2)) return ArrowDown2;
+  return Shield7;
 }
 function PassivePanel({ entries: entries2 }) {
-  return /* @__PURE__ */ jsx15("div", { className: "passive-compact-grid", children: entries2.map((p) => {
+  return /* @__PURE__ */ jsx16("div", { className: "passive-compact-grid", children: entries2.map((p) => {
     const stun = /miễn nhiễm Stun/i.test(p.effect);
     const title = p.name || (stun ? "Mi\u1EC5n nhi\u1EC5m Stun" : p.label);
     const values = p.values?.length ? p.values : [p.effect];
     const Icon = iconFor(stun ? "stun" : p.name === "Boss Shield" ? "shield" : p.effect);
-    return /* @__PURE__ */ jsxs14("article", { className: "passive-compact", children: [
-      /* @__PURE__ */ jsxs14("h4", { children: [
-        /* @__PURE__ */ jsx15(Icon, { size: 17, "aria-hidden": "true" }),
+    return /* @__PURE__ */ jsxs15("article", { className: "passive-compact", children: [
+      /* @__PURE__ */ jsxs15("h4", { children: [
+        /* @__PURE__ */ jsx16(Icon, { size: 17, "aria-hidden": "true" }),
         title
       ] }),
-      /* @__PURE__ */ jsx15("div", { className: "passive-chips", children: values.map((v) => {
+      /* @__PURE__ */ jsx16("div", { className: "passive-chips", children: values.map((v) => {
         const ValueIcon = iconFor(p.name === "Boss Shield" ? "shield" : v);
-        return /* @__PURE__ */ jsxs14("span", { children: [
-          /* @__PURE__ */ jsx15(ValueIcon, { size: 14, "aria-hidden": "true" }),
+        return /* @__PURE__ */ jsxs15("span", { children: [
+          /* @__PURE__ */ jsx16(ValueIcon, { size: 14, "aria-hidden": "true" }),
           v
         ] }, v);
       }) }),
-      /* @__PURE__ */ jsxs14("details", { children: [
-        /* @__PURE__ */ jsxs14("summary", { "aria-label": `Gi\u1EA3i th\xEDch ${title}`, children: [
-          /* @__PURE__ */ jsx15(Info2, { size: 14 }),
+      /* @__PURE__ */ jsxs15("details", { children: [
+        /* @__PURE__ */ jsxs15("summary", { "aria-label": `Gi\u1EA3i th\xEDch ${title}`, children: [
+          /* @__PURE__ */ jsx16(Info2, { size: 14 }),
           " Chi ti\u1EBFt"
         ] }),
-        /* @__PURE__ */ jsxs14("div", { children: [
-          /* @__PURE__ */ jsx15("p", { children: p.condition }),
-          p.values?.length && p.label !== "Ch\u1EC9 s\u1ED1 n\u1EC1n" && /* @__PURE__ */ jsx15("p", { children: p.effect }),
-          p.name === "Boss Shield" && /* @__PURE__ */ jsx15("p", { children: "Ng\u01B0\u1EE1ng v\xE0 h\u1EC7 s\u1ED1 \u1EDF tr\xEAn thu\u1ED9c ri\xEAng Monster n\xE0y. Quy t\u1EAFc gi\u1EA3m ch\u1EC9 \xE1p d\u1EE5ng khi s\xE1t th\u01B0\u01A1ng v\u01B0\u1EE3t ng\u01B0\u1EE1ng; k\u1EBFt qu\u1EA3 kh\xF4ng b\u1ECB h\u1EA1 th\u1EA5p h\u01A1n ng\u01B0\u1EE1ng. Kh\xF4ng \xE1p d\u1EE5ng h\u1EC7 s\u1ED1 c\u1EE7a encounter kh\xE1c." })
+        /* @__PURE__ */ jsxs15("div", { children: [
+          /* @__PURE__ */ jsx16("p", { children: p.condition }),
+          p.values?.length && p.label !== "Ch\u1EC9 s\u1ED1 n\u1EC1n" && /* @__PURE__ */ jsx16("p", { children: p.effect }),
+          p.name === "Boss Shield" && /* @__PURE__ */ jsx16("p", { children: "Ng\u01B0\u1EE1ng v\xE0 h\u1EC7 s\u1ED1 \u1EDF tr\xEAn thu\u1ED9c ri\xEAng Monster n\xE0y. Quy t\u1EAFc gi\u1EA3m ch\u1EC9 \xE1p d\u1EE5ng khi s\xE1t th\u01B0\u01A1ng v\u01B0\u1EE3t ng\u01B0\u1EE1ng; k\u1EBFt qu\u1EA3 kh\xF4ng b\u1ECB h\u1EA1 th\u1EA5p h\u01A1n ng\u01B0\u1EE1ng. Kh\xF4ng \xE1p d\u1EE5ng h\u1EC7 s\u1ED1 c\u1EE7a encounter kh\xE1c." })
         ] })
       ] })
     ] }, p.id);
@@ -86448,106 +89328,144 @@ function PassivePanel({ entries: entries2 }) {
 }
 
 // src/features/ultra/MonsterPortrait.tsx
-import { jsx as jsx16 } from "react/jsx-runtime";
-function MonsterPortrait({ source, name, compact = false }) {
-  const a = aqw_assets_default.find((a2) => a2.entityType === "monster" && a2.sourcePage === source && a2.verificationStatus === "verified" && a2.usageStatus === "approved");
-  const extra = assets_default2.find((a2) => a2.sourceUrl === source && a2.usageStatus === "approved");
-  return /* @__PURE__ */ jsx16(Asset, { asset: extra, id: a?.assetId || extra?.id || "pending-monster", label: name, compact });
+import { jsx as jsx17 } from "react/jsx-runtime";
+function MonsterPortrait({ assetId, source: source2, name, compact = false }) {
+  if (assetId) return /* @__PURE__ */ jsx17(Asset, { id: assetId, label: name, compact });
+  const verified = aqw_assets_default.find((asset) => asset.entityType === "monster" && asset.sourcePage === source2 && asset.verificationStatus === "verified" && asset.usageStatus === "approved");
+  const extra = assets_default2.find((asset) => asset.sourceUrl === source2 && asset.usageStatus === "approved");
+  return /* @__PURE__ */ jsx17(
+    Asset,
+    {
+      asset: extra,
+      id: verified?.assetId || extra?.id || "pending-monster",
+      label: name,
+      compact
+    }
+  );
 }
 
 // src/features/ultra/AttackDamageTable.tsx
 import { Swords as Swords5 } from "lucide-react";
-import { jsx as jsx17, jsxs as jsxs15 } from "react/jsx-runtime";
+import { jsx as jsx18, jsxs as jsxs16 } from "react/jsx-runtime";
 function AttackDamageTable({ encounter, monster }) {
   const rows = attackDamageFor(encounter.activeSkills, monster.id);
-  return /* @__PURE__ */ jsxs15("section", { className: "attack-damage-section", children: [
-    /* @__PURE__ */ jsx17("h4", { className: "attack-damage-heading", children: "S\xE1t th\u01B0\u01A1ng k\u1EF9 n\u0103ng" }),
-    !rows.length ? /* @__PURE__ */ jsx17("p", { className: "material-pending", children: "Ch\u01B0a x\xE1c minh s\xE1t th\u01B0\u01A1ng \u0111\u1ECBnh l\u01B0\u1EE3ng." }) : /* @__PURE__ */ jsxs15("div", { className: "attack-damage-table", role: "table", "aria-label": `S\xE1t th\u01B0\u01A1ng ${monster.canonicalName}`, children: [
-      /* @__PURE__ */ jsxs15("div", { role: "row", className: "attack-damage-row", children: [
-        /* @__PURE__ */ jsx17("span", { role: "columnheader", children: "Skill" }),
-        /* @__PURE__ */ jsx17("span", { role: "columnheader", children: "Damage Type" }),
-        /* @__PURE__ */ jsx17("span", { role: "columnheader", children: "Damage" })
+  return /* @__PURE__ */ jsxs16("section", { className: "attack-damage-section", children: [
+    /* @__PURE__ */ jsx18("h4", { className: "attack-damage-heading", children: "S\xE1t th\u01B0\u01A1ng k\u1EF9 n\u0103ng" }),
+    !rows.length ? /* @__PURE__ */ jsx18("p", { className: "material-pending", children: "Ch\u01B0a x\xE1c minh s\xE1t th\u01B0\u01A1ng \u0111\u1ECBnh l\u01B0\u1EE3ng." }) : /* @__PURE__ */ jsxs16("div", { className: "attack-damage-table", role: "table", "aria-label": `S\xE1t th\u01B0\u01A1ng ${monster.canonicalName}`, children: [
+      /* @__PURE__ */ jsxs16("div", { role: "row", className: "attack-damage-row", children: [
+        /* @__PURE__ */ jsx18("span", { role: "columnheader", children: "Skill" }),
+        /* @__PURE__ */ jsx18("span", { role: "columnheader", children: "Damage Type" }),
+        /* @__PURE__ */ jsx18("span", { role: "columnheader", children: "Damage" })
       ] }),
-      rows.map((row) => /* @__PURE__ */ jsxs15("div", { role: "row", className: "attack-damage-row", children: [
-        /* @__PURE__ */ jsxs15("span", { role: "cell", children: [
-          /* @__PURE__ */ jsx17(Swords5, { size: 14, "aria-hidden": "true" }),
-          /* @__PURE__ */ jsxs15("span", { children: [
+      rows.map((row) => /* @__PURE__ */ jsxs16("div", { role: "row", className: "attack-damage-row", children: [
+        /* @__PURE__ */ jsxs16("span", { role: "cell", children: [
+          /* @__PURE__ */ jsx18(Swords5, { size: 14, "aria-hidden": "true" }),
+          /* @__PURE__ */ jsxs16("span", { children: [
             row.officialSkillName,
-            row.phase && /* @__PURE__ */ jsx17("small", { className: "attack-phase-label", children: row.phase })
+            row.phase && /* @__PURE__ */ jsx18("small", { className: "attack-phase-label", children: row.phase })
           ] })
         ] }),
-        /* @__PURE__ */ jsx17("span", { role: "cell", children: row.damageType || "Ch\u01B0a x\xE1c minh" }),
-        /* @__PURE__ */ jsx17("strong", { role: "cell", children: row.displayDamage })
+        /* @__PURE__ */ jsx18("span", { role: "cell", children: row.damageType || "Ch\u01B0a x\xE1c minh" }),
+        /* @__PURE__ */ jsx18("strong", { role: "cell", children: row.displayDamage })
       ] }, row.skillId + row.officialSkillName))
     ] })
   ] });
 }
 
 // src/features/ultra/EnemyInspection.tsx
-import { Fragment as Fragment8, jsx as jsx18, jsxs as jsxs16 } from "react/jsx-runtime";
-var inspectionFor = (slug) => ({ ...inspection_default, ...recovery_default.inspection })[slug];
+import { Fragment as Fragment8, jsx as jsx19, jsxs as jsxs17 } from "react/jsx-runtime";
+var inspectionFor = (slug) => slug === "ultra-thaluneth" ? inspectionForThalunethV10(0) : { ...inspection_default, ...recovery_default.inspection }[slug];
 function MonsterStatuses({
   encounter,
-  phase
+  phase,
+  phaseStatus
 }) {
-  return /* @__PURE__ */ jsxs16("section", { className: "enemy-status", "aria-labelledby": "enemy-status-title", children: [
-    /* @__PURE__ */ jsx18("header", { className: "enemy-section-heading", children: /* @__PURE__ */ jsx18("div", { children: /* @__PURE__ */ jsx18("h3", { id: "enemy-status-title", children: "Th\xF4ng s\u1ED1 Monster" }) }) }),
-    /* @__PURE__ */ jsx18("div", { className: "enemy-status-grid", children: encounter.monsters.map((monster) => /* @__PURE__ */ jsxs16(
+  return /* @__PURE__ */ jsxs17("section", { className: "enemy-status", "aria-labelledby": "enemy-status-title", children: [
+    /* @__PURE__ */ jsx19("header", { className: "enemy-section-heading", children: /* @__PURE__ */ jsx19("div", { children: /* @__PURE__ */ jsx19("h3", { id: "enemy-status-title", children: "Th\xF4ng s\u1ED1 Monster" }) }) }),
+    /* @__PURE__ */ jsx19("div", { className: "enemy-status-grid", children: encounter.monsters.map((monster) => /* @__PURE__ */ jsxs17(
       "article",
       {
         className: `enemy-status-card ${monster.id === "boss" ? "is-primary" : ""}`,
         children: [
-          /* @__PURE__ */ jsx18("div", { className: "monster-status-portrait", children: /* @__PURE__ */ jsx18(
+          /* @__PURE__ */ jsx19("div", { className: "monster-status-portrait", children: /* @__PURE__ */ jsx19(
             MonsterPortrait,
             {
+              assetId: monster.imageAssetId,
               source: monster.source,
               name: monsterDisplayName(monster)
             }
           ) }),
-          /* @__PURE__ */ jsxs16("div", { className: "enemy-status-card-heading", children: [
-            /* @__PURE__ */ jsxs16("div", { children: [
-              /* @__PURE__ */ jsx18("small", { children: monster.role.split(" \xB7 ")[0] }),
-              /* @__PURE__ */ jsx18("h4", { children: monsterDisplayName(monster) })
+          /* @__PURE__ */ jsxs17("div", { className: "enemy-status-card-heading", children: [
+            /* @__PURE__ */ jsxs17("div", { children: [
+              /* @__PURE__ */ jsx19("small", { children: monster.role.split(" \xB7 ")[0] }),
+              /* @__PURE__ */ jsx19("h4", { children: monsterDisplayName(monster) })
             ] }),
-            monster.count > 1 && /* @__PURE__ */ jsxs16("span", { className: "enemy-count", children: [
+            monster.count > 1 && /* @__PURE__ */ jsxs17("span", { className: "enemy-count", children: [
               "\xD7",
               monster.count
             ] })
           ] }),
-          /* @__PURE__ */ jsxs16("dl", { children: [
-            /* @__PURE__ */ jsxs16("div", { children: [
-              /* @__PURE__ */ jsx18("dt", { children: "Level" }),
-              /* @__PURE__ */ jsx18("dd", { children: monster.level ?? "\u2014" })
+          /* @__PURE__ */ jsxs17("dl", { children: [
+            /* @__PURE__ */ jsxs17("div", { children: [
+              /* @__PURE__ */ jsx19("dt", { children: "Level" }),
+              /* @__PURE__ */ jsx19("dd", { children: monster.level ?? "\u2014" })
             ] }),
-            /* @__PURE__ */ jsxs16("div", { children: [
-              /* @__PURE__ */ jsx18("dt", { children: "T\u1ED5ng HP" }),
-              /* @__PURE__ */ jsx18("dd", { children: monster.maxHp == null ? "\u0110ang \u0111\u1ED1i chi\u1EBFu" : monster.maxHp.toLocaleString("vi-VN") })
+            /* @__PURE__ */ jsxs17("div", { children: [
+              /* @__PURE__ */ jsx19("dt", { children: "T\u1ED5ng HP" }),
+              /* @__PURE__ */ jsx19("dd", { children: monster.maxHp == null ? "\u0110ang \u0111\u1ED1i chi\u1EBFu" : monster.maxHp.toLocaleString("vi-VN") })
             ] })
           ] }),
-          phase && /* @__PURE__ */ jsxs16(Fragment8, { children: [
-            /* @__PURE__ */ jsxs16("dl", { children: [
-              /* @__PURE__ */ jsxs16("div", { children: [
-                /* @__PURE__ */ jsx18("dt", { children: "Current Phase" }),
-                /* @__PURE__ */ jsx18("dd", { children: phase.name === phase.officialState ? phase.name : `${phase.name} \xB7 ${phase.officialState}` })
+          monster.damageType && /* @__PURE__ */ jsxs17("dl", { children: [
+            /* @__PURE__ */ jsxs17("div", { children: [
+              /* @__PURE__ */ jsx19("dt", { children: "Damage Type" }),
+              /* @__PURE__ */ jsx19("dd", { children: monster.damageType })
+            ] }),
+            monster.specialDamageType && /* @__PURE__ */ jsxs17("div", { children: [
+              /* @__PURE__ */ jsx19("dt", { children: "S\xE1t th\u01B0\u01A1ng \u0111\u1EB7c bi\u1EC7t" }),
+              /* @__PURE__ */ jsx19("dd", { children: monster.specialDamageType })
+            ] }),
+            monster.baseDamageResistancePercent != null && /* @__PURE__ */ jsxs17("div", { children: [
+              /* @__PURE__ */ jsx19("dt", { children: "Damage Resistance c\u01A1 b\u1EA3n" }),
+              /* @__PURE__ */ jsxs17("dd", { children: [
+                monster.baseDamageResistancePercent,
+                "%"
+              ] })
+            ] })
+          ] }),
+          phaseStatus && monster.id === "boss" && /* @__PURE__ */ jsxs17("dl", { children: [
+            /* @__PURE__ */ jsxs17("div", { children: [
+              /* @__PURE__ */ jsx19("dt", { children: "Current Phase" }),
+              /* @__PURE__ */ jsx19("dd", { children: phaseStatus.name })
+            ] }),
+            /* @__PURE__ */ jsxs17("div", { children: [
+              /* @__PURE__ */ jsx19("dt", { children: "Damage Type" }),
+              /* @__PURE__ */ jsx19("dd", { children: phaseStatus.damageType })
+            ] })
+          ] }),
+          phase && /* @__PURE__ */ jsxs17(Fragment8, { children: [
+            /* @__PURE__ */ jsxs17("dl", { children: [
+              /* @__PURE__ */ jsxs17("div", { children: [
+                /* @__PURE__ */ jsx19("dt", { children: "Current Phase" }),
+                /* @__PURE__ */ jsx19("dd", { children: phase.name === phase.officialState ? phase.name : `${phase.name} \xB7 ${phase.officialState}` })
               ] }),
-              /* @__PURE__ */ jsxs16("div", { children: [
-                /* @__PURE__ */ jsx18("dt", { children: "Damage Type" }),
-                /* @__PURE__ */ jsx18("dd", { children: [
+              /* @__PURE__ */ jsxs17("div", { children: [
+                /* @__PURE__ */ jsx19("dt", { children: "Damage Type" }),
+                /* @__PURE__ */ jsx19("dd", { children: [
                   ...new Set(
                     encounter.activeSkills.map((s) => s.damageType).filter(Boolean)
                   )
                 ].join(" \xB7 ") })
               ] })
             ] }),
-            /* @__PURE__ */ jsx18("div", { className: "phase-stat-modifiers", children: phase.phaseModifiers.map((m) => /* @__PURE__ */ jsxs16("p", { children: [
-              /* @__PURE__ */ jsx18("strong", { children: m.name }),
+            /* @__PURE__ */ jsx19("div", { className: "phase-stat-modifiers", children: phase.phaseModifiers.map((m) => /* @__PURE__ */ jsxs17("p", { children: [
+              /* @__PURE__ */ jsx19("strong", { children: m.name }),
               " \xB7 ",
               m.effect,
               " ",
-              /* @__PURE__ */ jsx18("small", { children: m.condition })
+              /* @__PURE__ */ jsx19("small", { children: m.condition })
             ] }, m.id)) })
           ] }),
-          /* @__PURE__ */ jsx18(AttackDamageTable, { encounter, monster })
+          /* @__PURE__ */ jsx19(AttackDamageTable, { encounter, monster })
         ]
       },
       monster.id
@@ -86565,25 +89483,25 @@ function InspectionSkill({
   const summaryBits = passive ? [p.condition] : [s.type, s.cooldown, s.damage].filter(Boolean);
   const playerEffects = passive ? [] : s.playerEffects || [];
   const bossEffects = passive ? [] : s.bossEffects || [];
-  return /* @__PURE__ */ jsxs16(
+  return /* @__PURE__ */ jsxs17(
     "details",
     {
       className: `enemy-skill-entry ${passive ? "is-passive" : "is-active"}`,
       children: [
-        /* @__PURE__ */ jsxs16("summary", { children: [
-          /* @__PURE__ */ jsx18("span", { className: "enemy-skill-mark", "aria-hidden": "true", children: passive ? /* @__PURE__ */ jsx18(Shield7, { size: 18 }) : /* @__PURE__ */ jsx18(Swords6, { size: 18 }) }),
-          /* @__PURE__ */ jsxs16("span", { className: "enemy-skill-heading", children: [
-            /* @__PURE__ */ jsxs16("small", { children: [
+        /* @__PURE__ */ jsxs17("summary", { children: [
+          /* @__PURE__ */ jsx19("span", { className: "enemy-skill-mark", "aria-hidden": "true", children: passive ? /* @__PURE__ */ jsx19(Shield8, { size: 18 }) : /* @__PURE__ */ jsx19(Swords6, { size: 18 }) }),
+          /* @__PURE__ */ jsxs17("span", { className: "enemy-skill-heading", children: [
+            /* @__PURE__ */ jsxs17("small", { children: [
               monsterName,
               !passive && s.phase ? ` \xB7 ${s.phase}` : "",
               " \xB7",
               " ",
               passive ? p.label : s.type || "Active Skill"
             ] }),
-            /* @__PURE__ */ jsx18("strong", { children: title }),
-            /* @__PURE__ */ jsx18("span", { children: summaryBits.join(" \xB7 ") })
+            /* @__PURE__ */ jsx19("strong", { children: title }),
+            /* @__PURE__ */ jsx19("span", { children: summaryBits.join(" \xB7 ") })
           ] }),
-          /* @__PURE__ */ jsx18(
+          /* @__PURE__ */ jsx19(
             ChevronDown3,
             {
               className: "enemy-skill-chevron",
@@ -86592,52 +89510,56 @@ function InspectionSkill({
             }
           )
         ] }),
-        /* @__PURE__ */ jsx18("div", { className: "enemy-skill-detail", children: passive ? /* @__PURE__ */ jsxs16("dl", { className: "enemy-skill-fields", children: [
-          /* @__PURE__ */ jsxs16("div", { children: [
-            /* @__PURE__ */ jsx18("dt", { children: "\u0110i\u1EC1u ki\u1EC7n" }),
-            /* @__PURE__ */ jsx18("dd", { children: p.condition })
+        /* @__PURE__ */ jsx19("div", { className: "enemy-skill-detail", children: passive ? /* @__PURE__ */ jsxs17("dl", { className: "enemy-skill-fields", children: [
+          /* @__PURE__ */ jsxs17("div", { children: [
+            /* @__PURE__ */ jsx19("dt", { children: "\u0110i\u1EC1u ki\u1EC7n" }),
+            /* @__PURE__ */ jsx19("dd", { children: p.condition })
           ] }),
-          /* @__PURE__ */ jsxs16("div", { children: [
-            /* @__PURE__ */ jsx18("dt", { children: "T\xE1c d\u1EE5ng" }),
-            /* @__PURE__ */ jsx18("dd", { children: p.effect })
+          /* @__PURE__ */ jsxs17("div", { children: [
+            /* @__PURE__ */ jsx19("dt", { children: "T\xE1c d\u1EE5ng" }),
+            /* @__PURE__ */ jsx19("dd", { children: p.effect })
           ] }),
-          !!p.values?.length && /* @__PURE__ */ jsxs16("div", { className: "is-wide", children: [
-            /* @__PURE__ */ jsx18("dt", { children: "Gi\xE1 tr\u1ECB" }),
-            /* @__PURE__ */ jsx18("dd", { children: p.values.map((v) => /* @__PURE__ */ jsx18("span", { className: "enemy-value", children: v }, v)) })
+          !!p.values?.length && /* @__PURE__ */ jsxs17("div", { className: "is-wide", children: [
+            /* @__PURE__ */ jsx19("dt", { children: "Gi\xE1 tr\u1ECB" }),
+            /* @__PURE__ */ jsx19("dd", { children: p.values.map((v) => /* @__PURE__ */ jsx19("span", { className: "enemy-value", children: v }, v)) })
           ] })
-        ] }) : /* @__PURE__ */ jsxs16("dl", { className: "enemy-skill-fields", children: [
-          !!s.activation && /* @__PURE__ */ jsxs16("div", { children: [
-            /* @__PURE__ */ jsx18("dt", { children: "K\xEDch ho\u1EA1t" }),
-            /* @__PURE__ */ jsx18("dd", { children: s.activation })
+        ] }) : /* @__PURE__ */ jsxs17("dl", { className: "enemy-skill-fields", children: [
+          !!s.activation && /* @__PURE__ */ jsxs17("div", { children: [
+            /* @__PURE__ */ jsx19("dt", { children: "K\xEDch ho\u1EA1t" }),
+            /* @__PURE__ */ jsx19("dd", { children: s.activation })
           ] }),
-          /* @__PURE__ */ jsxs16("div", { children: [
-            /* @__PURE__ */ jsx18("dt", { children: "Cooldown" }),
-            /* @__PURE__ */ jsx18("dd", { children: s.cooldown || "Theo \u0111i\u1EC1u ki\u1EC7n k\xEDch ho\u1EA1t; ch\u01B0a c\xF4ng b\u1ED1 cooldown ri\xEAng" })
+          /* @__PURE__ */ jsxs17("div", { children: [
+            /* @__PURE__ */ jsx19("dt", { children: "Cooldown" }),
+            /* @__PURE__ */ jsx19("dd", { children: s.cooldown || "Theo \u0111i\u1EC1u ki\u1EC7n k\xEDch ho\u1EA1t; ch\u01B0a c\xF4ng b\u1ED1 cooldown ri\xEAng" })
           ] }),
-          !!s.damageType && /* @__PURE__ */ jsxs16("div", { children: [
-            /* @__PURE__ */ jsx18("dt", { children: "S\xE1t th\u01B0\u01A1ng" }),
-            /* @__PURE__ */ jsxs16("dd", { children: [
+          !!s.damageType && /* @__PURE__ */ jsxs17("div", { children: [
+            /* @__PURE__ */ jsx19("dt", { children: "S\xE1t th\u01B0\u01A1ng" }),
+            /* @__PURE__ */ jsxs17("dd", { children: [
               s.damage || "Ch\u01B0a c\xF4ng b\u1ED1 l\u01B0\u1EE3ng s\xE1t th\u01B0\u01A1ng",
               s.damageType ? ` \xB7 ${s.damageType}` : ""
             ] })
           ] }),
-          !!s.targets && /* @__PURE__ */ jsxs16("div", { children: [
-            /* @__PURE__ */ jsx18("dt", { children: "M\u1EE5c ti\xEAu" }),
-            /* @__PURE__ */ jsx18("dd", { children: s.targets })
+          !!s.targets && /* @__PURE__ */ jsxs17("div", { children: [
+            /* @__PURE__ */ jsx19("dt", { children: "M\u1EE5c ti\xEAu" }),
+            /* @__PURE__ */ jsx19("dd", { children: s.targets })
           ] }),
-          !!playerEffects.length && /* @__PURE__ */ jsxs16("div", { className: "is-wide", children: [
-            /* @__PURE__ */ jsx18("dt", { children: "\u1EA2nh h\u01B0\u1EDFng l\xEAn ng\u01B0\u1EDDi ch\u01A1i" }),
-            /* @__PURE__ */ jsx18("dd", { children: playerEffects.map((effect) => /* @__PURE__ */ jsx18("span", { className: "enemy-effect", children: effect }, effect)) })
+          s.focusBehavior && /* @__PURE__ */ jsxs17("div", { children: [
+            /* @__PURE__ */ jsx19("dt", { children: "Focus" }),
+            /* @__PURE__ */ jsx19("dd", { children: s.focusBehavior === "respected" ? "Ch\u1ECBu t\xE1c d\u1EE5ng c\u1EE7a Focus / Taunt" : "B\u1ECF qua Focus / Taunt" })
           ] }),
-          !!bossEffects.length && /* @__PURE__ */ jsxs16("div", { className: "is-wide", children: [
-            /* @__PURE__ */ jsx18("dt", { children: "\u1EA2nh h\u01B0\u1EDFng l\xEAn Monster" }),
-            /* @__PURE__ */ jsx18("dd", { children: bossEffects.map((effect) => /* @__PURE__ */ jsx18("span", { className: "enemy-effect", children: effect }, effect)) })
+          !!playerEffects.length && /* @__PURE__ */ jsxs17("div", { className: "is-wide", children: [
+            /* @__PURE__ */ jsx19("dt", { children: "\u1EA2nh h\u01B0\u1EDFng l\xEAn ng\u01B0\u1EDDi ch\u01A1i" }),
+            /* @__PURE__ */ jsx19("dd", { children: playerEffects.map((effect) => /* @__PURE__ */ jsx19("span", { className: "enemy-effect", children: effect }, effect)) })
           ] }),
-          !!s.phaseEffects?.length && /* @__PURE__ */ jsxs16("div", { className: "is-wide", children: [
-            /* @__PURE__ */ jsx18("dt", { children: "Hi\u1EC7u \u1EE9ng theo phase" }),
-            /* @__PURE__ */ jsx18("dd", { children: s.phaseEffects.map((effect) => /* @__PURE__ */ jsxs16("div", { className: "enemy-phase-effect", children: [
-              /* @__PURE__ */ jsx18("strong", { children: effect.phase }),
-              effect.playerEffects.map((text) => /* @__PURE__ */ jsx18("span", { className: "enemy-effect", children: text }, text))
+          !!bossEffects.length && /* @__PURE__ */ jsxs17("div", { className: "is-wide", children: [
+            /* @__PURE__ */ jsx19("dt", { children: "\u1EA2nh h\u01B0\u1EDFng l\xEAn Monster" }),
+            /* @__PURE__ */ jsx19("dd", { children: bossEffects.map((effect) => /* @__PURE__ */ jsx19("span", { className: "enemy-effect", children: effect }, effect)) })
+          ] }),
+          !!s.phaseEffects?.length && /* @__PURE__ */ jsxs17("div", { className: "is-wide", children: [
+            /* @__PURE__ */ jsx19("dt", { children: "Hi\u1EC7u \u1EE9ng theo phase" }),
+            /* @__PURE__ */ jsx19("dd", { children: s.phaseEffects.map((effect) => /* @__PURE__ */ jsxs17("div", { className: "enemy-phase-effect", children: [
+              /* @__PURE__ */ jsx19("strong", { children: effect.phase }),
+              effect.playerEffects.map((text2) => /* @__PURE__ */ jsx19("span", { className: "enemy-effect", children: text2 }, text2))
             ] }, effect.phase)) })
           ] })
         ] }) })
@@ -86645,8 +89567,11 @@ function InspectionSkill({
     }
   );
 }
-function EnemyInspection({ slug, encounter: supplied }) {
-  const baseEncounter = supplied || inspectionFor(slug);
+function EnemyInspection({ slug, encounter: supplied, phaseStatus }) {
+  const rawEncounter = supplied || inspectionFor(slug);
+  const baseEncounter = rawEncounter && slug === "ultra-thaluneth" ? { ...rawEncounter, monsters: rawEncounter.monsters.map(
+    (monster) => monster.id === "boss" ? { ...monster, level: 100 } : monster
+  ) } : rawEncounter;
   const { phaseId, selectPhase } = useBossPhase();
   const system = supplied ? void 0 : phaseSystemFor(slug);
   const phase = system?.phases.find((p) => p.id === phaseId) || system?.phases[0];
@@ -86656,7 +89581,7 @@ function EnemyInspection({ slug, encounter: supplied }) {
   const [monsterId, setMonsterId] = useState11("");
   const id = useId4();
   if (!encounter)
-    return /* @__PURE__ */ jsx18("p", { className: "ultra-empty", children: "D\u1EEF li\u1EC7u ki\u1EC3m tra Monster \u0111ang \u0111\u01B0\u1EE3c c\u1EADp nh\u1EADt." });
+    return /* @__PURE__ */ jsx19("p", { className: "ultra-empty", children: "D\u1EEF li\u1EC7u ki\u1EC3m tra Monster \u0111ang \u0111\u01B0\u1EE3c c\u1EADp nh\u1EADt." });
   const selectedMonster = encounter.monsters.find((m) => m.id === monsterId) || encounter.monsters.find((m) => m.id === "boss") || encounter.monsters[0];
   const selectedEncounter = { ...encounter, monsters: [selectedMonster] };
   const monsterNames = new Map(
@@ -86671,8 +89596,8 @@ function EnemyInspection({ slug, encounter: supplied }) {
     setTab(next);
     event.currentTarget.querySelector(`#${id}-${next}-tab`)?.focus();
   };
-  return /* @__PURE__ */ jsxs16("div", { className: "enemy-inspection", children: [
-    phase && system && /* @__PURE__ */ jsx18(
+  return /* @__PURE__ */ jsxs17("div", { className: "enemy-inspection", children: [
+    phase && system && /* @__PURE__ */ jsx19(
       BossPhaseSelector,
       {
         phases: system.phases,
@@ -86680,27 +89605,28 @@ function EnemyInspection({ slug, encounter: supplied }) {
         onChange: selectPhase
       }
     ),
-    /* @__PURE__ */ jsxs16("div", { className: "phase-content", children: [
-      encounter.monsters.length > 1 && /* @__PURE__ */ jsx18("div", { className: "monster-selector", "aria-label": "Ch\u1ECDn Monster", children: encounter.monsters.map((m) => /* @__PURE__ */ jsxs16(
+    /* @__PURE__ */ jsxs17("div", { className: "phase-content", children: [
+      encounter.monsters.length > 1 && /* @__PURE__ */ jsx19("div", { className: "monster-selector", "aria-label": "Ch\u1ECDn Monster", children: encounter.monsters.map((m) => /* @__PURE__ */ jsxs17(
         "button",
         {
           "aria-pressed": m.id === selectedMonster.id,
           onClick: () => setMonsterId(m.id),
           children: [
-            /* @__PURE__ */ jsx18(
+            /* @__PURE__ */ jsx19(
               MonsterPortrait,
               {
+                assetId: m.imageAssetId,
                 source: m.source,
                 name: monsterDisplayName(m),
                 compact: true
               }
             ),
-            /* @__PURE__ */ jsx18("span", { children: monsterDisplayName(m) })
+            /* @__PURE__ */ jsx19("span", { children: monsterDisplayName(m) })
           ]
         },
         m.id
       )) }),
-      /* @__PURE__ */ jsxs16(
+      /* @__PURE__ */ jsxs17(
         "div",
         {
           className: "enemy-skill-tabs inspection-main-tabs",
@@ -86715,7 +89641,7 @@ function EnemyInspection({ slug, encounter: supplied }) {
             }
           },
           children: [
-            /* @__PURE__ */ jsx18(
+            /* @__PURE__ */ jsx19(
               "button",
               {
                 role: "tab",
@@ -86728,7 +89654,7 @@ function EnemyInspection({ slug, encounter: supplied }) {
                 children: "TH\xD4NG S\u1ED0"
               }
             ),
-            /* @__PURE__ */ jsx18(
+            /* @__PURE__ */ jsx19(
               "button",
               {
                 role: "tab",
@@ -86747,16 +89673,16 @@ function EnemyInspection({ slug, encounter: supplied }) {
           ]
         }
       ),
-      mainTab === "stats" ? /* @__PURE__ */ jsx18(
+      mainTab === "stats" ? /* @__PURE__ */ jsx19(
         "div",
         {
           role: "tabpanel",
           id: `${id}-stats`,
           "aria-labelledby": `${id}-stats-tab`,
           className: "enemy-skill-list",
-          children: /* @__PURE__ */ jsx18(MonsterStatuses, { encounter: selectedEncounter, phase })
+          children: /* @__PURE__ */ jsx19(MonsterStatuses, { encounter: selectedEncounter, phase, phaseStatus })
         }
-      ) : /* @__PURE__ */ jsxs16(
+      ) : /* @__PURE__ */ jsxs17(
         "section",
         {
           role: "tabpanel",
@@ -86764,8 +89690,8 @@ function EnemyInspection({ slug, encounter: supplied }) {
           className: `enemy-skill-section ${tab === "active" ? "active-mode" : "passive-mode"}`,
           "aria-labelledby": `${id}-skills-tab`,
           children: [
-            /* @__PURE__ */ jsx18("h3", { id: "enemy-skills-title", className: "sr-only", children: "K\u1EF9 n\u0103ng Monster" }),
-            /* @__PURE__ */ jsxs16(
+            /* @__PURE__ */ jsx19("h3", { id: "enemy-skills-title", className: "sr-only", children: "K\u1EF9 n\u0103ng Monster" }),
+            /* @__PURE__ */ jsxs17(
               "div",
               {
                 className: "enemy-skill-tabs",
@@ -86773,7 +89699,7 @@ function EnemyInspection({ slug, encounter: supplied }) {
                 "aria-label": "Nh\xF3m k\u1EF9 n\u0103ng Monster",
                 onKeyDown: handleTabKeyDown,
                 children: [
-                  /* @__PURE__ */ jsxs16(
+                  /* @__PURE__ */ jsxs17(
                     "button",
                     {
                       role: "tab",
@@ -86783,12 +89709,12 @@ function EnemyInspection({ slug, encounter: supplied }) {
                       tabIndex: tab === "active" ? 0 : -1,
                       onClick: () => setTab("active"),
                       children: [
-                        /* @__PURE__ */ jsx18(Zap, { size: 16 }),
+                        /* @__PURE__ */ jsx19(Zap, { size: 16 }),
                         "ACTIVE SKILL"
                       ]
                     }
                   ),
-                  /* @__PURE__ */ jsxs16(
+                  /* @__PURE__ */ jsxs17(
                     "button",
                     {
                       role: "tab",
@@ -86798,7 +89724,7 @@ function EnemyInspection({ slug, encounter: supplied }) {
                       tabIndex: tab === "passive" ? 0 : -1,
                       onClick: () => setTab("passive"),
                       children: [
-                        /* @__PURE__ */ jsx18(Shield7, { size: 16 }),
+                        /* @__PURE__ */ jsx19(Shield8, { size: 16 }),
                         "PASSIVE SKILL"
                       ]
                     }
@@ -86806,7 +89732,7 @@ function EnemyInspection({ slug, encounter: supplied }) {
                 ]
               }
             ),
-            /* @__PURE__ */ jsxs16(
+            /* @__PURE__ */ jsxs17(
               "div",
               {
                 role: "tabpanel",
@@ -86819,22 +89745,22 @@ function EnemyInspection({ slug, encounter: supplied }) {
                       (skill) => skill.monsterId === monster.id
                     );
                     if (!entries2.length) return null;
-                    return /* @__PURE__ */ jsxs16("section", { className: "enemy-skill-group", children: [
-                      encounter.monsters.length > 1 && /* @__PURE__ */ jsxs16("h4", { children: [
+                    return /* @__PURE__ */ jsxs17("section", { className: "enemy-skill-group", children: [
+                      encounter.monsters.length > 1 && /* @__PURE__ */ jsxs17("h4", { children: [
                         monsterDisplayName(monster),
                         monster.count > 1 ? ` \xD7${monster.count}` : ""
                       ] }),
-                      tab === "passive" ? /* @__PURE__ */ jsxs16(Fragment8, { children: [
-                        /* @__PURE__ */ jsx18("h4", { children: phase ? "Global Passive" : "Passive Skill" }),
-                        /* @__PURE__ */ jsx18(PassivePanel, { entries: entries2 }),
-                        phase && /* @__PURE__ */ jsxs16(Fragment8, { children: [
-                          /* @__PURE__ */ jsxs16("h4", { children: [
+                      tab === "passive" ? /* @__PURE__ */ jsxs17(Fragment8, { children: [
+                        /* @__PURE__ */ jsx19("h4", { children: phase ? "Global Passive" : "Passive Skill" }),
+                        /* @__PURE__ */ jsx19(PassivePanel, { entries: entries2 }),
+                        phase && /* @__PURE__ */ jsxs17(Fragment8, { children: [
+                          /* @__PURE__ */ jsxs17("h4", { children: [
                             "Phase Effects \xB7 ",
                             phase.name
                           ] }),
-                          /* @__PURE__ */ jsx18(PassivePanel, { entries: phase.phaseModifiers })
+                          /* @__PURE__ */ jsx19(PassivePanel, { entries: phase.phaseModifiers })
                         ] })
-                      ] }) : entries2.map((skill) => /* @__PURE__ */ jsx18(
+                      ] }) : entries2.map((skill) => /* @__PURE__ */ jsx19(
                         InspectionSkill,
                         {
                           skill,
@@ -86844,7 +89770,7 @@ function EnemyInspection({ slug, encounter: supplied }) {
                       ))
                     ] }, monster.id);
                   }),
-                  !skills.length && /* @__PURE__ */ jsx18("p", { className: "ultra-empty", children: "Ch\u01B0a c\xF3 k\u1EF9 n\u0103ng \u0111\u01B0\u1EE3c x\xE1c minh cho Monster n\xE0y." })
+                  !skills.length && /* @__PURE__ */ jsx19("p", { className: "ultra-empty", children: "Ch\u01B0a c\xF3 k\u1EF9 n\u0103ng \u0111\u01B0\u1EE3c x\xE1c minh cho Monster n\xE0y." })
                 ]
               },
               tab
@@ -86852,26 +89778,29 @@ function EnemyInspection({ slug, encounter: supplied }) {
           ]
         }
       ),
-      !phase && detailFor(slug)?.notes.some((n) => n.text.trim()) && /* @__PURE__ */ jsxs16("section", { className: "enemy-notes", "aria-labelledby": "enemy-notes-title", children: [
-        /* @__PURE__ */ jsxs16("header", { children: [
-          /* @__PURE__ */ jsx18(HeartPulse2, { size: 18 }),
-          /* @__PURE__ */ jsx18("h3", { id: "enemy-notes-title", children: "L\u01B0u \xFD trong tr\u1EADn" }),
-          /* @__PURE__ */ jsx18(Clock33, { size: 15 })
+      !phase && detailFor(slug)?.notes.some((n) => n.text.trim()) && /* @__PURE__ */ jsxs17("section", { className: "enemy-notes", "aria-labelledby": "enemy-notes-title", children: [
+        /* @__PURE__ */ jsxs17("header", { children: [
+          /* @__PURE__ */ jsx19(HeartPulse2, { size: 18 }),
+          /* @__PURE__ */ jsx19("h3", { id: "enemy-notes-title", children: "L\u01B0u \xFD trong tr\u1EADn" }),
+          /* @__PURE__ */ jsx19(Clock33, { size: 15 })
         ] }),
-        /* @__PURE__ */ jsx18(QuickNotes, { detail: detailFor(slug) })
+        /* @__PURE__ */ jsx19(QuickNotes, { detail: detailFor(slug) })
       ] })
     ] }, phase?.id || slug),
-    phase && /* @__PURE__ */ jsx18(PhaseStrategy, { phase }),
-    /* @__PURE__ */ jsx18(BossGlobalTimeline, { slug })
+    phase && slug !== "darkon-the-conductor" && /* @__PURE__ */ jsx19(PhaseStrategy, { phase }),
+    /* @__PURE__ */ jsx19(BossGlobalTimeline, { slug })
   ] });
 }
 
+// src/features/ultra/UltraBoss.tsx
+import { useMemo as aqwvncUseMemoV1095 } from "react";
+
 // src/features/ultra/BossOfficialTitle.tsx
 import { useEffect as useEffect5, useRef } from "react";
-import { jsx as jsx19, jsxs as jsxs17 } from "react/jsx-runtime";
-function BossOfficialTitle({ name, eyebrow = "ULTRA BOSS" }) {
+import { jsx as jsx20, jsxs as jsxs18 } from "react/jsx-runtime";
+function BossOfficialTitle({ name, eyebrow = "ULTRA BOSS", preserveCase = false }) {
   const ref = useRef(null);
-  const text = name.toUpperCase();
+  const text2 = preserveCase ? name : name.toUpperCase();
   useEffect5(() => {
     const el = ref.current;
     if (!el) return;
@@ -86893,18 +89822,391 @@ function BossOfficialTitle({ name, eyebrow = "ULTRA BOSS" }) {
       live = false;
       observer?.disconnect();
     };
-  }, [text]);
-  return /* @__PURE__ */ jsxs17("header", { className: "boss-official-heading", children: [
-    /* @__PURE__ */ jsx19("p", { className: "ultra-eyebrow", children: eyebrow }),
-    /* @__PURE__ */ jsx19("h1", { id: "boss-name", ref, className: "boss-display-title boss-title-fit", style: { "--title-length": text.length }, children: text })
+  }, [text2]);
+  return /* @__PURE__ */ jsxs18("header", { className: "boss-official-heading", children: [
+    /* @__PURE__ */ jsx20("p", { className: "ultra-eyebrow", children: eyebrow }),
+    /* @__PURE__ */ jsx20("h1", { id: "boss-name", ref, className: "boss-display-title boss-title-fit", style: { "--title-length": text2.length, ...preserveCase ? { textTransform: "none" } : {} }, children: text2 })
   ] });
 }
 
+// src/features/ultra/ThalunethV10Battle.tsx
+import { useEffect as useEffect6, useMemo, useState as useState12 } from "react";
+import { ArrowUpRight as ArrowUpRight2, ChevronDown as ChevronDown4, ChevronRight as ChevronRight3, Crosshair as Crosshair8, Heart as Heart3, MapPin as MapPin3, Shield as Shield9, Swords as Swords7 } from "lucide-react";
+
+// src/content/classes/abbreviations-runtime.json
+var abbreviations_runtime_default = [{ classId: "abyssal-angel-aa-abyssal-angel-s-shadow-aas", officialName: "Abyssal Angel", primary: true, primaryAbbreviation: "AA", alternativeAbbreviations: [], nicknames: [], familyId: "abyssal-angel-aa-abyssal-angel-s-shadow-aas" }, { classId: "alpha-omega-doommega-ao", officialName: "Alpha Omega", primary: true, primaryAbbreviation: "AO", alternativeAbbreviations: [], nicknames: [], familyId: "alpha-omega-doommega-ao" }, { classId: "alpha-pirate-pirate", officialName: "Alpha Pirate", primary: true, primaryAbbreviation: "AP", alternativeAbbreviations: [], nicknames: [], familyId: "alpha-pirate-pirate" }, { classId: "alpha-pirate-pirate", officialName: "Pirate", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "alpha-pirate-pirate" }, { classId: "arachnomancer-arach", officialName: "Arachnomancer", primary: true, primaryAbbreviation: "Arach", alternativeAbbreviations: [], nicknames: [], familyId: "arachnomancer-arach" }, { classId: "arcana-invoker-ai", officialName: "Arcana Invoker", primary: true, primaryAbbreviation: "AI", alternativeAbbreviations: [], nicknames: [], familyId: "arcana-invoker-ai" }, { classId: "archfiend-af", officialName: "ArchFiend", primary: true, primaryAbbreviation: "AF", alternativeAbbreviations: [], nicknames: [], familyId: "archfiend-af" }, { classId: "archmage-am", officialName: "ArchMage", primary: true, primaryAbbreviation: "AM", alternativeAbbreviations: [], nicknames: [], familyId: "archmage-am" }, { classId: "archpaladin-ap", officialName: "ArchPaladin", primary: true, primaryAbbreviation: "AP", alternativeAbbreviations: [], nicknames: [], familyId: "archpaladin-ap" }, { classId: "artifact-antique-hunter-ah", officialName: "Artifact Hunter", primary: true, primaryAbbreviation: "AH", alternativeAbbreviations: [], nicknames: [], familyId: "artifact-antique-hunter-ah" }, { classId: "artifact-antique-hunter-ah", officialName: "Antique Hunter", primary: false, primaryAbbreviation: "AH", alternativeAbbreviations: [], nicknames: [], familyId: "artifact-antique-hunter-ah" }, { classId: "bard-troubador-of-love", officialName: "Bard", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "bard-troubador-of-love" }, { classId: "barber", officialName: "Barber", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "barber" }, { classId: "battlemage-dark-royal-battlemage-dbm-rbm", officialName: "BattleMage", primary: true, primaryAbbreviation: "RBM", alternativeAbbreviations: [], nicknames: [], familyId: "battlemage-dark-royal-battlemage-dbm-rbm" }, { classId: "beastmaster", officialName: "BeastMaster", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "beastmaster" }, { classId: "berserker-beta-berserker-brutal-berserker", officialName: "Berserker", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: ["Zerker"], familyId: "berserker-beta-berserker-brutal-berserker" }, { classId: "berserker-beta-berserker-brutal-berserker", officialName: "Brutal Berserker", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "berserker-beta-berserker-brutal-berserker" }, { classId: "blaze-binder-bb-firelord-summoner-fls", officialName: "Blaze Binder", primary: true, primaryAbbreviation: "BB", alternativeAbbreviations: [], nicknames: [], familyId: "blaze-binder-bb-firelord-summoner-fls" }, { classId: "blood-ancient-ba", officialName: "Blood Ancient", primary: true, primaryAbbreviation: "BA", alternativeAbbreviations: [], nicknames: [], familyId: "blood-ancient-ba" }, { classId: "blood-titan-bt-frostblood-titan-fbt", officialName: "Blood Titan", primary: true, primaryAbbreviation: "BT", alternativeAbbreviations: [], nicknames: [], familyId: "blood-titan-bt-frostblood-titan-fbt" }, { classId: "blood-titan-bt-frostblood-titan-fbt", officialName: "Frostblood Titan", primary: false, primaryAbbreviation: "FBT", alternativeAbbreviations: [], nicknames: [], familyId: "blood-titan-bt-frostblood-titan-fbt" }, { classId: "chaos-avenger-cav", officialName: "Chaos Avenger", primary: true, primaryAbbreviation: "CAv", alternativeAbbreviations: [], nicknames: [], familyId: "chaos-avenger-cav" }, { classId: "chaos-shaper-csp", officialName: "Chaos Shaper", primary: true, primaryAbbreviation: "CSP", alternativeAbbreviations: [], nicknames: [], familyId: "chaos-shaper-csp" }, { classId: "chaos-slayer-cs-chaos-champion-prime-ccp", officialName: "Chaos Slayer Berserker", primary: true, primaryAbbreviation: "CS", alternativeAbbreviations: [], nicknames: [], familyId: "chaos-slayer-cs-chaos-champion-prime-ccp" }, { classId: "chrono-assassin-ca", officialName: "Chrono Assassin", primary: true, primaryAbbreviation: "CA", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-assassin-ca" }, { classId: "chunin-imperial-chunin-imc", officialName: "Chunin", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "chunin-imperial-chunin-imc" }, { classId: "chunin-imperial-chunin-imc", officialName: "Imperial Chunin", primary: false, primaryAbbreviation: "ImC", alternativeAbbreviations: [], nicknames: [], familyId: "chunin-imperial-chunin-imc" }, { classId: "classic-legion-doomknight-cldk", officialName: "Classic Legion DoomKnight", primary: true, primaryAbbreviation: "CLDK", alternativeAbbreviations: [], nicknames: [], familyId: "classic-legion-doomknight-cldk" }, { classId: "classic-ninja", officialName: "Classic Ninja", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "classic-ninja" }, { classId: "cryomancer-cryo-dark-sakura-cryomancer", officialName: "Cryomancer", primary: true, primaryAbbreviation: "Cryo", alternativeAbbreviations: [], nicknames: [], familyId: "cryomancer-cryo-dark-sakura-cryomancer" }, { classId: "cryomancer-cryo-dark-sakura-cryomancer", officialName: "Sakura Cryomancer", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "cryomancer-cryo-dark-sakura-cryomancer" }, { classId: "daimon", officialName: "Daimon", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "daimon" }, { classId: "dark-lord-dl-darkside", officialName: "Dark Lord", primary: true, primaryAbbreviation: "DL", alternativeAbbreviations: [], nicknames: [], familyId: "dark-lord-dl-darkside" }, { classId: "darkblood-stormking-dbsk", officialName: "Darkblood StormKing", primary: true, primaryAbbreviation: "DBSK", alternativeAbbreviations: [], nicknames: [], familyId: "darkblood-stormking-dbsk" }, { classId: "deathknight-dk", officialName: "DeathKnight", primary: true, primaryAbbreviation: "DK", alternativeAbbreviations: [], nicknames: [], familyId: "deathknight-dk" }, { classId: "deathknight-lord-dkl", officialName: "DeathKnight Lord", primary: true, primaryAbbreviation: "DKL", alternativeAbbreviations: [], nicknames: [], familyId: "deathknight-lord-dkl" }, { classId: "doomknight-dmk", officialName: "DoomKnight", primary: true, primaryAbbreviation: "DmK", alternativeAbbreviations: [], nicknames: [], familyId: "doomknight-dmk" }, { classId: "dragon-drakkar-draco-knight-drk", officialName: "Dragon Knight", primary: true, primaryAbbreviation: "DrK", alternativeAbbreviations: [], nicknames: [], familyId: "dragon-drakkar-draco-knight-drk" }, { classId: "dragon-of-time-dt-edot", officialName: "Dragon of Time", primary: true, primaryAbbreviation: "DT", alternativeAbbreviations: ["EDoT"], nicknames: [], familyId: "dragon-of-time-dt-edot" }, { classId: "dragon-dragonsoul-shadow-dragon-shinobi-dss-sds", officialName: "Dragon Shinobi", primary: true, primaryAbbreviation: "DSS", alternativeAbbreviations: [], nicknames: [], familyId: "dragon-dragonsoul-shadow-dragon-shinobi-dss-sds" }, { classId: "dragonlord-drl", officialName: "Dragonlord", primary: true, primaryAbbreviation: "DrL", alternativeAbbreviations: [], nicknames: [], familyId: "dragonlord-drl" }, { classId: "dragonslayer-ds", officialName: "Dragonslayer", primary: true, primaryAbbreviation: "DS", alternativeAbbreviations: [], nicknames: [], familyId: "dragonslayer-ds" }, { classId: "dragonslayer-ds", officialName: "Dragonslayer (Infinity)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "dragonslayer-ds" }, { classId: "drakel-warlord-dw", officialName: "Drakel Warlord", primary: true, primaryAbbreviation: "DW", alternativeAbbreviations: [], nicknames: [], familyId: "drakel-warlord-dw" }, { classId: "elemental-dracomancer-ed-love-caster", officialName: "Elemental Dracomancer", primary: true, primaryAbbreviation: "ED", alternativeAbbreviations: [], nicknames: [], familyId: "elemental-dracomancer-ed-love-caster" }, { classId: "enforcer-protosartorium", officialName: "Enforcer", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "enforcer-protosartorium" }, { classId: "eternal-inversionist-ei", officialName: "Eternal Inversionist", primary: true, primaryAbbreviation: "EI", alternativeAbbreviations: [], nicknames: [], familyId: "eternal-inversionist-ei" }, { classId: "evolved-leprechaun-el", officialName: "Evolved Leprechaun", primary: true, primaryAbbreviation: "EL", alternativeAbbreviations: [], nicknames: [], familyId: "evolved-leprechaun-el" }, { classId: "evolved-pumpkin-lord-epl", officialName: "Evolved Pumpkin Lord", primary: true, primaryAbbreviation: "EPL", alternativeAbbreviations: [], nicknames: [], familyId: "evolved-pumpkin-lord-epl" }, { classId: "evolved-shaman-es", officialName: "Evolved Shaman", primary: true, primaryAbbreviation: "ES", alternativeAbbreviations: [], nicknames: [], familyId: "evolved-shaman-es" }, { classId: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh", officialName: "Exalted Soul Cleaver", primary: true, primaryAbbreviation: "ESC", alternativeAbbreviations: [], nicknames: [], familyId: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh" }, { classId: "flame-dragon-warrior-fdw", officialName: "Flame Dragon Warrior", primary: true, primaryAbbreviation: "FDW", alternativeAbbreviations: [], nicknames: [], familyId: "flame-dragon-warrior-fdw" }, { classId: "frost-spiritreaver-fsr", officialName: "Frost SpiritReaver", primary: true, primaryAbbreviation: "FSR", alternativeAbbreviations: [], nicknames: [], familyId: "frost-spiritreaver-fsr" }, { classId: "frostval-barbarian-fb", officialName: "Frostval Barbarian", primary: true, primaryAbbreviation: "FB", alternativeAbbreviations: [], nicknames: [], familyId: "frostval-barbarian-fb" }, { classId: "glacial-berserker-gb", officialName: "Glacial Berserker", primary: true, primaryAbbreviation: "GB", alternativeAbbreviations: [], nicknames: [], familyId: "glacial-berserker-gb" }, { classId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw", officialName: "Glacial Warlord", primary: true, primaryAbbreviation: "GW", alternativeAbbreviations: [], nicknames: [], familyId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw" }, { classId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw", officialName: "Glaceran Warlord", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw" }, { classId: "grim-necromancer-gn", officialName: "Grim Necromancer", primary: true, primaryAbbreviation: "GN", alternativeAbbreviations: [], nicknames: [], familyId: "grim-necromancer-gn" }, { classId: "guardian", officialName: "Guardian", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "guardian" }, { classId: "healer-acolyte-witch", officialName: "Healer", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "healer-acolyte-witch" }, { classId: "highseas-commander-hsc", officialName: "HighSeas Commander", primary: true, primaryAbbreviation: "HSC", alternativeAbbreviations: [], nicknames: [], familyId: "highseas-commander-hsc" }, { classId: "hollowborn-vindicator-hbv", officialName: "Hollowborn Vindicator", primary: true, primaryAbbreviation: "HBV", alternativeAbbreviations: [], nicknames: [], familyId: "hollowborn-vindicator-hbv" }, { classId: "horc-evader-he", officialName: "Horc Evader", primary: true, primaryAbbreviation: "HE", alternativeAbbreviations: [], nicknames: [], familyId: "horc-evader-he" }, { classId: "kathool-adept-ka", officialName: "Kathool Adept", primary: true, primaryAbbreviation: "KA", alternativeAbbreviations: [], nicknames: [], familyId: "kathool-adept-ka" }, { classId: "king-s-echo-ke", officialName: "King's Echo", primary: true, primaryAbbreviation: "KE", alternativeAbbreviations: [], nicknames: [], familyId: "king-s-echo-ke" }, { classId: "legendary-hero-lh-dark-legendary-hero-dlh", officialName: "Legendary Hero", primary: true, primaryAbbreviation: "LH", alternativeAbbreviations: [], nicknames: [], familyId: "legendary-hero-lh-dark-legendary-hero-dlh" }, { classId: "legendary-hero-lh-dark-legendary-hero-dlh", officialName: "Dark Legendary Hero", primary: false, primaryAbbreviation: "DLH", alternativeAbbreviations: [], nicknames: [], familyId: "legendary-hero-lh-dark-legendary-hero-dlh" }, { classId: "legendary-ultra-mythic-elemental-warrior-lew-uew-mew", officialName: "Legendary Elemental Warrior", primary: true, primaryAbbreviation: "LEW", alternativeAbbreviations: [], nicknames: [], familyId: "legendary-ultra-mythic-elemental-warrior-lew-uew-mew" }, { classId: "legion-doomknight-ldk", officialName: "Legion DoomKnight", primary: true, primaryAbbreviation: "LDK", alternativeAbbreviations: [], nicknames: [], familyId: "legion-doomknight-ldk" }, { classId: "legion-revenant-lr", officialName: "Legion Revenant", primary: true, primaryAbbreviation: "LR", alternativeAbbreviations: [], nicknames: [], familyId: "legion-revenant-lr" }, { classId: "lich", officialName: "Lich", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "lich" }, { classId: "lightcaster-lc", officialName: "LightCaster", primary: true, primaryAbbreviation: "LC", alternativeAbbreviations: [], nicknames: [], familyId: "lightcaster-lc" }, { classId: "lord-of-order-loo", officialName: "Lord Of Order", primary: true, primaryAbbreviation: "LoO", alternativeAbbreviations: ["LOO"], nicknames: ["Lorder"], familyId: "lord-of-order-loo" }, { classId: "lycan", officialName: "Lycan", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "lycan" }, { classId: "mage-sorcerer", officialName: "Mage", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "mage-sorcerer" }, { classId: "martial-artist-ma-master-martial-artist-mma", officialName: "Martial Artist", primary: true, primaryAbbreviation: "MA", alternativeAbbreviations: [], nicknames: [], familyId: "martial-artist-ma-master-martial-artist-mma" }, { classId: "martial-artist-ma-master-martial-artist-mma", officialName: "Master Martial Artist", primary: false, primaryAbbreviation: "MMA", alternativeAbbreviations: [], nicknames: [], familyId: "martial-artist-ma-master-martial-artist-mma" }, { classId: "master-ranger-mr-ranger", officialName: "Master Ranger", primary: true, primaryAbbreviation: "MR", alternativeAbbreviations: [], nicknames: [], familyId: "master-ranger-mr-ranger" }, { classId: "master-ranger-mr-ranger", officialName: "Ranger", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "master-ranger-mr-ranger" }, { classId: "mechajouster-mj", officialName: "MechaJouster", primary: true, primaryAbbreviation: "MJ", alternativeAbbreviations: [], nicknames: [], familyId: "mechajouster-mj" }, { classId: "mindbreaker-mb", officialName: "MindBreaker", primary: true, primaryAbbreviation: "MB", alternativeAbbreviations: [], nicknames: [], familyId: "mindbreaker-mb" }, { classId: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc", officialName: "Naval Commander", primary: true, primaryAbbreviation: "NC", alternativeAbbreviations: [], nicknames: [], familyId: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc" }, { classId: "necromancer-necro-pinkomancer", officialName: "Necromancer", primary: true, primaryAbbreviation: "Necro", alternativeAbbreviations: [], nicknames: [], familyId: "necromancer-necro-pinkomancer" }, { classId: "ninja-assassin-ninja-warrior", officialName: "Ninja", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "ninja-assassin-ninja-warrior" }, { classId: "northlands-monk-nlm", officialName: "Northlands Monk", primary: true, primaryAbbreviation: "NLM", alternativeAbbreviations: [], nicknames: [], familyId: "northlands-monk-nlm" }, { classId: "northlands-monk-nlm", officialName: "Northlands Monk (Free Player)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "northlands-monk-nlm" }, { classId: "oracle", officialName: "Oracle", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "oracle" }, { classId: "paladin-silver-paladin", officialName: "Paladin", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: ["Pally"], familyId: "paladin-silver-paladin" }, { classId: "paladin-silver-paladin", officialName: "Silver Paladin", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "paladin-silver-paladin" }, { classId: "prismatic-evolved-clawsuit-pcs-ecs", officialName: "Prismatic ClawSuit", primary: true, primaryAbbreviation: "PCS", alternativeAbbreviations: [], nicknames: [], familyId: "prismatic-evolved-clawsuit-pcs-ecs" }, { classId: "psionic-mindbreaker-pmb", officialName: "Psionic MindBreaker", primary: true, primaryAbbreviation: "PMB", alternativeAbbreviations: [], nicknames: [], familyId: "psionic-mindbreaker-pmb" }, { classId: "pyromancer-pyro-pink-romancer-pr", officialName: "Pyromancer", primary: true, primaryAbbreviation: "Pyro", alternativeAbbreviations: [], nicknames: [], familyId: "pyromancer-pyro-pink-romancer-pr" }, { classId: "rogue-renegade", officialName: "Rogue", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "rogue-renegade" }, { classId: "scarlet-sorceress-ss", officialName: "Scarlet Sorceress", primary: true, primaryAbbreviation: "SS", alternativeAbbreviations: [], nicknames: [], familyId: "scarlet-sorceress-ss" }, { classId: "scion-of-flames-sof", officialName: "Scion of Flames", primary: true, primaryAbbreviation: "SoF", alternativeAbbreviations: [], nicknames: [], familyId: "scion-of-flames-sof" }, { classId: "sentinel", officialName: "Sentinel", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "sentinel" }, { classId: "shadowscythe-general-ssg", officialName: "ShadowScythe General", primary: true, primaryAbbreviation: "SSG", alternativeAbbreviations: [], nicknames: [], familyId: "shadowscythe-general-ssg" }, { classId: "shaman", officialName: "Shaman", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "shaman" }, { classId: "skycharged-grenadier-scg", officialName: "SkyCharged Grenadier", primary: true, primaryAbbreviation: "SCG", alternativeAbbreviations: [], nicknames: [], familyId: "skycharged-grenadier-scg" }, { classId: "skyguard-grenadier-sgg", officialName: "SkyGuard Grenadier", primary: true, primaryAbbreviation: "SGG", alternativeAbbreviations: [], nicknames: [], familyId: "skyguard-grenadier-sgg" }, { classId: "sovereign-of-storms-sos", officialName: "Sovereign of Storms", primary: true, primaryAbbreviation: "SoS", alternativeAbbreviations: [], nicknames: [], familyId: "sovereign-of-storms-sos" }, { classId: "star-captain-stc", officialName: "Star Captain", primary: true, primaryAbbreviation: "StC", alternativeAbbreviations: [], nicknames: [], familyId: "star-captain-stc" }, { classId: "stone-crusher-sc-infinity-titan-it", officialName: "StoneCrusher", primary: true, primaryAbbreviation: "SC", alternativeAbbreviations: [], nicknames: [], familyId: "stone-crusher-sc-infinity-titan-it" }, { classId: "thief-of-hours-toh", officialName: "Thief of Hours", primary: true, primaryAbbreviation: "ToH", alternativeAbbreviations: [], nicknames: [], familyId: "thief-of-hours-toh" }, { classId: "troll-spellsmith-tss", officialName: "Troll Spellsmith", primary: true, primaryAbbreviation: "TSS", alternativeAbbreviations: [], nicknames: [], familyId: "troll-spellsmith-tss" }, { classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", officialName: "Ultra OmniKnight", primary: true, primaryAbbreviation: "UOK", alternativeAbbreviations: [], nicknames: [], familyId: "ultra-omniknight-uok-dark-ultra-omninight-duon" }, { classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", officialName: "Dark Ultra OmniNight", primary: false, primaryAbbreviation: "DUON", alternativeAbbreviations: [], nicknames: [], familyId: "ultra-omniknight-uok-dark-ultra-omninight-duon" }, { classId: "undead-goat-unundead-goat-ug", officialName: "Undead Goat", primary: true, primaryAbbreviation: "UG", alternativeAbbreviations: [], nicknames: [], familyId: "undead-goat-unundead-goat-ug" }, { classId: "undeadslayer-us", officialName: "UndeadSlayer", primary: true, primaryAbbreviation: "US", alternativeAbbreviations: [], nicknames: [], familyId: "undeadslayer-us" }, { classId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl", officialName: "Vampire Lord", primary: true, primaryAbbreviation: "VL", alternativeAbbreviations: [], nicknames: [], familyId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl" }, { classId: "verus-doomknight-vdk", officialName: "Verus DoomKnight", primary: true, primaryAbbreviation: "VDK", alternativeAbbreviations: [], nicknames: [], familyId: "verus-doomknight-vdk" }, { classId: "vindicator-of-they-vot-the-collector-tc", officialName: "Vindicator Of They", primary: true, primaryAbbreviation: "VoT", alternativeAbbreviations: [], nicknames: [], familyId: "vindicator-of-they-vot-the-collector-tc" }, { classId: "void-highlord-vhl-debris-highlord-dhl", officialName: "Void Highlord", primary: true, primaryAbbreviation: "VHL", alternativeAbbreviations: [], nicknames: [], familyId: "void-highlord-vhl-debris-highlord-dhl" }, { classId: "void-highlord-vhl-debris-highlord-dhl", officialName: "Debris Highlord", primary: false, primaryAbbreviation: "DHL", alternativeAbbreviations: [], nicknames: [], familyId: "void-highlord-vhl-debris-highlord-dhl" }, { classId: "warrior-beast-warrior-pumpkin-lord-warlord", officialName: "Warrior", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "warrior-beast-warrior-pumpkin-lord-warlord" }, { classId: "yami-no-ronin-ynr", officialName: "Yami no Ronin", primary: true, primaryAbbreviation: "YnR", alternativeAbbreviations: [], nicknames: [], familyId: "yami-no-ronin-ynr" }, { classId: "chronomancer-cm-chronomancer-prime-cmp", officialName: "Chronomancer", primary: true, primaryAbbreviation: "CM", alternativeAbbreviations: [], nicknames: [], familyId: "chronomancer-cm-chronomancer-prime-cmp" }, { classId: "chronomancer-cm-chronomancer-prime-cmp", officialName: "Chronomancer Prime", primary: false, primaryAbbreviation: "CMP", alternativeAbbreviations: [], nicknames: [], familyId: "chronomancer-cm-chronomancer-prime-cmp" }, { classId: "infinity-interstellar-knight-ik", officialName: "Infinity Knight", primary: true, primaryAbbreviation: "IK", alternativeAbbreviations: [], nicknames: [], familyId: "infinity-interstellar-knight-ik" }, { classId: "shadowwalker-stalker-weaver-of-time-swot-ssot", officialName: "ShadowWalker of Time", primary: true, primaryAbbreviation: "SWoT", alternativeAbbreviations: [], nicknames: [], familyId: "shadow-of-time" }, { classId: "shadowwalker-stalker-weaver-of-time-swot-ssot", officialName: "ShadowStalker of Time", primary: false, primaryAbbreviation: "SSoT", alternativeAbbreviations: [], nicknames: [], familyId: "shadow-of-time" }, { classId: "shadowwalker-stalker-weaver-of-time-swot-ssot", officialName: "ShadowWeaver of Time", primary: false, primaryAbbreviation: "SWoT", alternativeAbbreviations: [], nicknames: [], familyId: "shadow-of-time" }, { classId: "eternal-immortal-empyrean-chronomancer-ecm-icm", officialName: "Eternal Chronomancer", primary: true, primaryAbbreviation: "IC", alternativeAbbreviations: ["ECM"], nicknames: [], familyId: "eternal-immortal-empyrean-chronomancer-ecm-icm" }, { classId: "phantom-phantasm-chronomancer-phcm", officialName: "Phantom Chronomancer", primary: true, primaryAbbreviation: "PhCM", alternativeAbbreviations: [], nicknames: [], familyId: "phantom-phantasm-chronomancer-phcm" }, { classId: "phantom-phantasm-chronomancer-phcm", officialName: "Phantasm Chronomancer", primary: false, primaryAbbreviation: "PhCM", alternativeAbbreviations: [], nicknames: [], familyId: "phantom-phantasm-chronomancer-phcm" }, { classId: "archivist-of-time-temporis-aot", officialName: "Archivist of Time", primary: true, primaryAbbreviation: "AoT", alternativeAbbreviations: [], nicknames: [], familyId: "archivist-of-time-temporis-aot" }, { classId: "cardclasher-cc", officialName: "CardClasher", primary: true, primaryAbbreviation: "CC", alternativeAbbreviations: [], nicknames: [], familyId: "cardclasher-cc" }, { classId: "great-thief-gt", officialName: "Great Thief", primary: true, primaryAbbreviation: "GT", alternativeAbbreviations: [], nicknames: [], familyId: "great-thief-gt" }, { classId: "legion-paladin-lp", officialName: "Legion Paladin", primary: true, primaryAbbreviation: "LP", alternativeAbbreviations: [], nicknames: [], familyId: "legion-paladin-lp" }, { classId: "master-of-moglins-mom-dark-master-of-moglins-dmom", officialName: "Master of Moglins", primary: true, primaryAbbreviation: "MoM", alternativeAbbreviations: [], nicknames: [], familyId: "master-of-moglins-mom-dark-master-of-moglins-dmom" }, { classId: "not-a-mod-nam", officialName: "NOT A MOD", primary: true, primaryAbbreviation: "NAM", alternativeAbbreviations: [], nicknames: [], familyId: "not-a-mod-nam" }, { classId: "paladinslayer-ps", officialName: "PaladinSlayer", primary: true, primaryAbbreviation: "PS", alternativeAbbreviations: [], nicknames: [], familyId: "paladinslayer-ps" }, { classId: "calendar-chrono-commandant", officialName: "Chrono Commandant", primary: true, primaryAbbreviation: "CMD", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-command" }, { classId: "calendar-necrotic-chronomancer", officialName: "Necrotic Chronomancer", primary: true, primaryAbbreviation: "NCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-necrotic" }, { classId: "calendar-quantum-chronomancer", officialName: "Quantum Chronomancer", primary: true, primaryAbbreviation: "QCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-quantum" }, { classId: "calendar-chronocommander", officialName: "ChronoCommander", primary: true, primaryAbbreviation: "CMD", alternativeAbbreviations: ["CC"], nicknames: [], familyId: "chrono-command" }, { classId: "calendar-continuum-chronomancer", officialName: "Continuum Chronomancer", primary: true, primaryAbbreviation: "QCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-quantum" }, { classId: "calendar-corrupted-chronomancer", officialName: "Corrupted Chronomancer", primary: true, primaryAbbreviation: "CCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-corrupted" }, { classId: "calendar-nechronomancer", officialName: "Nechronomancer", primary: true, primaryAbbreviation: "NCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-necrotic" }, { classId: "calendar-overworld-chronomancer", officialName: "Overworld Chronomancer", primary: true, primaryAbbreviation: "OCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-underworld" }, { classId: "calendar-timekeeper", officialName: "TimeKeeper", primary: true, primaryAbbreviation: "TK", alternativeAbbreviations: [], nicknames: [], familyId: "timekeeper-timekiller" }, { classId: "calendar-timekiller", officialName: "TimeKiller", primary: true, primaryAbbreviation: "TK", alternativeAbbreviations: [], nicknames: [], familyId: "timekeeper-timekiller" }, { classId: "calendar-timeless-chronomancer", officialName: "Timeless Chronomancer", primary: true, primaryAbbreviation: "TCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-corrupted" }, { classId: "calendar-underworld-chronomancer", officialName: "Underworld Chronomancer", primary: true, primaryAbbreviation: "UCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-underworld" }, { classId: "calendar-chrono-chaorruptor", officialName: "Chrono Chaorruptor", primary: true, primaryAbbreviation: "CCR", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-chaos" }, { classId: "calendar-chronocorruptor", officialName: "ChronoCorruptor", primary: true, primaryAbbreviation: "CCR", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-chaos" }, { classId: "calendar-chrono-dataknight", officialName: "Chrono DataKnight", primary: true, primaryAbbreviation: "CDK", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-dragon" }, { classId: "calendar-chrono-shadowslayer", officialName: "Chrono ShadowSlayer", primary: true, primaryAbbreviation: "CSS", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-shadow-gunslinger" }, { classId: "calendar-chrono-shadowhunter", officialName: "Chrono ShadowHunter", primary: true, primaryAbbreviation: "CSH", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-shadow-gunslinger" }, { classId: "calendar-chrono-dragonknight", officialName: "Chrono DragonKnight", primary: true, primaryAbbreviation: "CDK", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-dragon" }, { classId: "calendar-obsidian-paladin-chronomancer", officialName: "Obsidian Paladin Chronomancer", primary: true, primaryAbbreviation: "PCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-paladin" }, { classId: "calendar-paladin-chronomancer", officialName: "Paladin Chronomancer", primary: true, primaryAbbreviation: "PCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-paladin" }];
+
+// src/lib/class-identity.ts
+var identities = [...abbreviations_runtime_default, {
+  classId: aegir_concept_default.id,
+  officialName: aegir_concept_default.name,
+  primary: true,
+  primaryAbbreviation: aegir_concept_default.abbreviation,
+  alternativeAbbreviations: [],
+  nicknames: aegir_concept_default.legacySearchNames,
+  familyId: aegir_concept_default.id
+}];
+var key = (name) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
+function classIdentity(classId, variantName) {
+  const rows = identities.filter((r) => r.classId === classId);
+  if (variantName) return rows.find((r) => key(r.officialName) === key(variantName));
+  return rows.find((r) => r.primary) ?? rows[0];
+}
+
+// src/features/ultra/ThalunethV10Battle.tsx
+import { Fragment as Fragment9, jsx as jsx21, jsxs as jsxs19 } from "react/jsx-runtime";
+var PHASES = thaluneth_encounter_default.design.phases;
+var PHASE_NAMES = thaluneth_v10_balance_default.phaseNames;
+var ROSTERS = thaluneth_encounter_default.boss.recommendedTeams;
+function PhaseControl({ phase, onChange }) {
+  const p = PHASES[phase];
+  return /* @__PURE__ */ jsxs19("div", { className: "ish9-phase-container", children: [
+    /* @__PURE__ */ jsx21("div", { className: "ish9-phase-tabs", role: "group", "aria-label": "Ch\u1ECDn phase boss", children: PHASES.map((item, i) => /* @__PURE__ */ jsxs19("button", { type: "button", "aria-pressed": phase === i, onClick: () => onChange(i), children: [
+      /* @__PURE__ */ jsx21("span", { children: String(i + 1).padStart(2, "0") }),
+      /* @__PURE__ */ jsx21("strong", { children: PHASE_NAMES[i] })
+    ] }, item.id)) }),
+    /* @__PURE__ */ jsxs19("div", { className: "ish9-hp-inspection", "aria-live": "polite", children: [
+      /* @__PURE__ */ jsxs19("div", { className: "ish9-hp-top", children: [
+        /* @__PURE__ */ jsx21("strong", { children: PHASE_NAMES[phase] }),
+        /* @__PURE__ */ jsx21("span", { children: p.damageType })
+      ] }),
+      /* @__PURE__ */ jsxs19("div", { className: "ish9-hp-track", role: "meter", "aria-label": `HP boss \xB7 ${PHASE_NAMES[phase]}`, "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": p.startHpPercent, "aria-valuetext": `HP ${p.startHpPercent}%; thang 0\u2013100%; chuy\u1EC3n pha \u1EDF ${p.endHpPercent}%`, children: [
+        /* @__PURE__ */ jsx21("span", { style: { width: `${p.startHpPercent}%`, left: "0" } }),
+        /* @__PURE__ */ jsx21("i", { style: { left: `${p.endHpPercent}%` }, "aria-hidden": "true" })
+      ] }),
+      /* @__PURE__ */ jsxs19("div", { className: "ish9-hp-labels", children: [
+        /* @__PURE__ */ jsx21("b", { children: "0% HP" }),
+        /* @__PURE__ */ jsxs19("span", { children: [
+          "Chuy\u1EC3n pha \u1EDF ",
+          p.endHpPercent,
+          "%"
+        ] }),
+        /* @__PURE__ */ jsx21("b", { children: "100% HP" })
+      ] }),
+      /* @__PURE__ */ jsxs19("details", { children: [
+        /* @__PURE__ */ jsxs19("summary", { children: [
+          "\u0110i\u1EC1u ki\u1EC7n chuy\u1EC3n phase ",
+          /* @__PURE__ */ jsx21(ChevronDown4, { size: 17 })
+        ] }),
+        /* @__PURE__ */ jsxs19("p", { children: [
+          p.startHp.toLocaleString("vi-VN"),
+          " \u2192 ",
+          p.endHp.toLocaleString("vi-VN"),
+          " HP \xB7 ",
+          p.damageType
+        ] }),
+        /* @__PURE__ */ jsxs19("p", { children: [
+          p.telegraph,
+          " ",
+          p.tactics
+        ] })
+      ] })
+    ] })
+  ] });
+}
+function Encounter({ phase, onChange, boss: boss2 }) {
+  const encounter = useMemo(() => inspectionForThalunethV10(phase), [phase]);
+  return /* @__PURE__ */ jsxs19("section", { className: "ultra-inspect ultra-reveal ish9-inspection", "data-ui": "ultra-codex", "aria-labelledby": "ish9-inspection-title", children: [
+    /* @__PURE__ */ jsx21("div", { className: "ultra-panel-heading", children: /* @__PURE__ */ jsxs19("div", { children: [
+      /* @__PURE__ */ jsxs19("p", { className: "ultra-eyebrow", children: [
+        "ENEMY INSPECTION \xB7 ",
+        /* @__PURE__ */ jsx21("span", { style: { textTransform: "none" }, children: "Thalu\u2019neth the Firstborn" })
+      ] }),
+      /* @__PURE__ */ jsx21("h2", { id: "ish9-inspection-title", children: "Th\xF4ng tin chi\u1EBFn \u0111\u1EA5u" })
+    ] }) }),
+    /* @__PURE__ */ jsxs19("div", { className: "ish9-inspection-inner", children: [
+      /* @__PURE__ */ jsx21(PhaseControl, { phase, onChange }),
+      /* @__PURE__ */ jsx21(EnemyInspection, { slug: boss2.slug, encounter, phaseStatus: { name: PHASE_NAMES[phase], damageType: PHASES[phase].damageType } })
+    ] })
+  ] });
+}
+var steps = [
+  { id: "01", skill: "Hunter of the Sunless Tide", taunt: "Taunter A", zone: "Ch\u1EDD", notes: "Nh\u1EADn Equation (18 gi\xE2y; 3 t\u1EA7ng t\u1ED1i \u0111a). Lu\xE2n phi\xEAn Focus/Taunt \u0111\u1EC3 tr\xE1nh qu\xE1 t\u1EA3i Equation." },
+  { id: "02", skill: "Ones", taunt: "Ch\u1EB7n damage l\xEAn boss", zone: "Tr\xE1nh", notes: "C\u1EA3 \u0111\u1ED9i ch\u1ECBu c\u01A1 ch\u1EBF Ones; trong 5 gi\xE2y, ng\u01B0\u1EDDi b\u1ECB \u0111\xE1nh d\u1EA5u kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng l\xEAn Thalu\u2019neth." },
+  { id: "03", skill: "The Call", taunt: "Taunter B", zone: "Tr\xE1nh", notes: "The Call k\xE9o d\xE0i 8 gi\xE2y v\xE0 gi\u1EA3m Haste/h\u1ED3i m\xE1u; ch\u1ECDn ng\u01B0\u1EDDi s\u1EA1ch d\u1EA5u \u0111\u1EC3 gi\u1EA3i Zone." },
+  { id: "04", skill: "Sanctuary of the Sunless Sea", taunt: "Ng\u01B0\u1EDDi s\u1EA1ch d\u1EA5u", zone: "01 trong", notes: "Gi\u1EEF Zone 4 gi\xE2y, x\xF3a t\u1ED1i \u0111a 2 Equation tr\xEAn ng\u01B0\u1EDDi \u0111\u1EE9ng Zone v\xE0 2 Tide to\xE0n \u0111\u1ED9i. D\u1EDDi ki\u1EC3m tra n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i. Pha 3 gi\u1EA3m 1 Migration khi th\xE0nh c\xF4ng ho\u1EB7c t\u0103ng 1 khi th\u1EA5t b\u1EA1i." },
+  { id: "05", skill: "Song of the We Many", taunt: "Gi\u1EEF Focus", zone: "Theo pha", notes: "Theo d\xF5i Tide of Erosion v\xE0 gi\u1EEF nh\u1ECBp h\u1ED3i m\xE1u." },
+  { id: "06", skill: "Drowned Choir", taunt: "01 gi\u1EEF boss", zone: "03 ngo\xE0i", notes: "Choir c\xF3 m\u1EB7t ngay khi m\u1EDF tr\u1EADn, r\u1ED3i tr\u1EDF l\u1EA1i sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Ch\u1EC9 ng\u01B0\u1EDDi ngo\xE0i Zone c\xF3 th\u1EC3 \u0111\xE1nh Choir. Pha 3 h\u1EA1 tr\u01B0\u1EDBc gi\xE2y 18 gi\u1EA3m 1 Migration." },
+  { id: "07", skill: "Extinction of the Nameless", taunt: "B\u1ECF qua Focus", zone: "M\u1ECDi v\u1ECB tr\xED", notes: thaluneth_encounter_default.design.choirZoneProtocol.failure },
+  { id: "08", skill: "Evolution", taunt: "B\u1ECF qua Focus", zone: "M\u1ECDi v\u1ECB tr\xED", notes: thaluneth_encounter_default.design.failConditions.find((rule) => rule.id === "evolution").result },
+  { id: "09", skill: "Catastrophe Beneath the Waves", taunt: "Gi\u1EEF boss", zone: "Theo pha", notes: "Ni\u1EC7m 3 gi\xE2y. Drowned Choir c\xF2n t\u1ED3n t\u1EA1i l\xE0m Catastrophe m\u1EA1nh th\xEAm 50%." },
+  { id: "10", skill: "Call of the Drowned Choir", taunt: "Theo l\u01B0\u1EE3t", zone: "X\xF3a Equation", notes: `Cooldown ${thaluneth_v10_balance_default.skills.finale.cooldown}, ni\u1EC7m 5 gi\xE2y. M\u1ED7i t\u1EA7ng Migration gi\u1EA3m 30% s\xE1t th\u01B0\u01A1ng ng\u01B0\u1EDDi ch\u01A1i g\xE2y ra v\xE0 t\u0103ng 20% s\xE1t th\u01B0\u01A1ng h\u1ECD nh\u1EADn v\xE0o.` },
+  { id: "11", skill: "Extinction of Humanity", taunt: "Kh\xF4ng th\u1EC3 n\xE9", zone: "Wipe check", notes: "Migration \u0111\u1EA1t 5 stack \u2192 ni\u1EC7m 20 gi\xE2y \u2192 100.000.000 True Damage l\xEAn t\u1EEBng m\u1EE5c ti\xEAu \u2192 ng\u01B0\u1EDDi s\u1ED1ng nh\u1EADn DoT Extinction." }
+];
+var rosterSteps = [steps.slice(0, 8), steps.slice(0, 8), steps];
+var ROLE_ICONS = [Shield9, Heart3, Crosshair8, Swords7];
+var normalized2 = (s) => s.toLowerCase().replace(/\([^)]*\)/g, "").replace(/[^a-z0-9]/g, "");
+function findProfile(name) {
+  return classProfiles.find((p) => [...p.name.split(" - "), ...p.aliases].some((n) => normalized2(n) === normalized2(name)));
+}
+function shortClass(name) {
+  const p = findProfile(name);
+  const identity = p && classIdentity(p.id, name);
+  const abbrev = identity?.primaryAbbreviation || p && classIdentity(p.id)?.primaryAbbreviation;
+  const LOCAL = { "Chaos Avenger": "CAv", "ArchPaladin": "AP", "Paladin Chronomancer": "PCM", "Verus DoomKnight": "VDK", "Lord of Order": "LoO", "Legion Revenant": "LR", "Arcana Invoker": "AI" };
+  return abbrev || LOCAL[name] || name;
+}
+function RoleCard({ gear, position, selectedName, active, onOpen, onSelect }) {
+  const Icon = ROLE_ICONS[position % ROLE_ICONS.length];
+  return /* @__PURE__ */ jsxs19("article", { className: `ish9-role-card ${active ? "is-active" : ""}`, children: [
+    /* @__PURE__ */ jsxs19("button", { className: "ish9-role-main", "aria-pressed": active, onClick: onOpen, children: [
+      /* @__PURE__ */ jsx21(Icon, { size: 21 }),
+      /* @__PURE__ */ jsxs19("span", { children: [
+        /* @__PURE__ */ jsxs19("small", { children: [
+          "V\u1ECA TR\xCD ",
+          position + 1
+        ] }),
+        /* @__PURE__ */ jsx21("strong", { children: selectedName }),
+        /* @__PURE__ */ jsx21("em", { children: gear.role })
+      ] }),
+      /* @__PURE__ */ jsx21(ChevronRight3, { size: 17 })
+    ] }),
+    gear.alternatives.length > 0 && /* @__PURE__ */ jsxs19("div", { className: "ish9-role-choices", role: "group", "aria-label": `Class thay th\u1EBF v\u1ECB tr\xED ${position + 1}`, children: [
+      /* @__PURE__ */ jsx21("span", { children: "Thay th\u1EBF:" }),
+      [gear.className, ...gear.alternatives].map((n) => /* @__PURE__ */ jsx21("button", { type: "button", "aria-label": n, title: n, "aria-pressed": selectedName === n, onClick: () => {
+        onSelect(n);
+        onOpen();
+      }, children: shortClass(n) }, n))
+    ] })
+  ] });
+}
+var numberedRotationIcons = /* @__PURE__ */ new Set([
+  "2f5cbec6bcfd5b24f3338338.png",
+  "8775814afe7c95ecb1cf63e3.png",
+  "0c2adb0c806d44d558d3b5fb.png",
+  "1e5268a836657ab060b122bc.png"
+]);
+function RotationBadge({ number: number2 }) {
+  return /* @__PURE__ */ jsx21("span", { className: "ish10-rotation-badge", "aria-hidden": "true", children: number2 });
+}
+function ComboFromCodex({ profile, gear, phase }) {
+  const { body, error } = useClassBody(profile);
+  const combos = body?.combos?.length ? body.combos : profile.combos;
+  const combo = useMemo(() => combos?.length ? combos[Math.floor(Math.random() * combos.length)] : void 0, [combos]);
+  const skills = body?.skills?.length ? body.skills : profile.skills;
+  const [focused, setFocused] = useState12(null);
+  return /* @__PURE__ */ jsxs19(Fragment9, { children: [
+    /* @__PURE__ */ jsxs19("p", { className: "ish9-combo-context", children: [
+      /* @__PURE__ */ jsx21("b", { children: "Nhi\u1EC7m v\u1EE5 tr\u01B0\u1EDBc Thalu\u2019neth" }),
+      " \xB7 ",
+      renameThalunethAuras(gear.notes)
+    ] }),
+    /* @__PURE__ */ jsxs19("div", { className: "ish9-combo-line", children: [
+      /* @__PURE__ */ jsx21("span", { children: "COMBO / CLASS CODEX" }),
+      /* @__PURE__ */ jsx21("h4", { children: combo?.title || "Ch\u01B0a c\xF3 combo \u0111\u01B0\u1EE3c bi\xEAn so\u1EA1n" }),
+      combo && /* @__PURE__ */ jsx21("p", { children: combo.situation || combo.explanation }),
+      combo?.sequence?.length ? /* @__PURE__ */ jsx21("ol", { className: "ish10-sequence", tabIndex: 0, "aria-label": `Combo ${profile.name}`, children: combo.sequence.map((number2, i) => {
+        const candidates = skills.filter((s) => !s.passive && !s.quarantined && s.skillNumber === Number(number2));
+        const skill = candidates.length === 1 ? candidates[0] : void 0;
+        const filename = skill?.iconAsset?.imagePath.split("/").at(-1);
+        const printedNumber = filename !== void 0 && numberedRotationIcons.has(filename);
+        return /* @__PURE__ */ jsxs19("li", { children: [
+          i > 0 && /* @__PURE__ */ jsx21(ChevronRight3, { size: 17, "aria-hidden": "true" }),
+          /* @__PURE__ */ jsxs19("button", { type: "button", className: printedNumber ? "ish10-printed-slot" : void 0, disabled: !skill, title: skill?.name || `Skill ${number2}`, "aria-label": skill?.name || `Skill ${number2}`, onClick: () => skill && setFocused(skill), children: [
+            skill ? /* @__PURE__ */ jsx21(SkillIcon, { skill }) : /* @__PURE__ */ jsx21("span", { className: "ish9-combo-placeholder", "aria-hidden": "true", children: "\u2014" }),
+            /* @__PURE__ */ jsx21(RotationBadge, { number: number2 })
+          ] })
+        ] }, `${i}-${number2}`);
+      }) }) : null,
+      focused && /* @__PURE__ */ jsxs19("div", { className: "ish9-skill-preview", children: [
+        /* @__PURE__ */ jsx21("strong", { children: focused.name }),
+        /* @__PURE__ */ jsx21("p", { children: focused.description })
+      ] }),
+      combo?.explanation && /* @__PURE__ */ jsx21("p", { className: "ish9-combo-explanation", children: combo.explanation }),
+      combo?.notes?.length ? /* @__PURE__ */ jsx21("ul", { children: combo.notes.slice(0, 3).map((n, i) => /* @__PURE__ */ jsx21("li", { children: n }, i)) }) : null,
+      !combo && /* @__PURE__ */ jsx21("p", { children: error ? "Kh\xF4ng t\u1EA3i \u0111\u01B0\u1EE3c d\u1EEF li\u1EC7u Class Codex." : "Ch\u01B0a c\xF3 combo ph\xF9 h\u1EE3p trong h\u1ED3 s\u01A1 Class. Kh\xF4ng t\u1EF1 t\u1EA1o chu\u1ED7i skill." })
+    ] }),
+    /* @__PURE__ */ jsxs19("div", { className: "ish9-combo-footer", children: [
+      gear.enhancement && /* @__PURE__ */ jsxs19("p", { children: [
+        /* @__PURE__ */ jsx21("b", { children: "Enhancement" }),
+        " \xB7 ",
+        gear.enhancement
+      ] }),
+      /* @__PURE__ */ jsxs19("a", { href: `/class/${profile.slug}`, children: [
+        "M\u1EDF Class Codex ",
+        /* @__PURE__ */ jsx21(ArrowUpRight2, { size: 15 })
+      ] })
+    ] })
+  ] });
+}
+function ComboPanel({ name, gear, phase }) {
+  const profile = useMemo(() => findProfile(name), [name]);
+  return /* @__PURE__ */ jsxs19("article", { className: "ish9-combo-panel", children: [
+    /* @__PURE__ */ jsxs19("header", { children: [
+      /* @__PURE__ */ jsxs19("div", { children: [
+        /* @__PURE__ */ jsxs19("span", { children: [
+          "CLASS ROTATION \xB7 PHASE ",
+          phase + 1
+        ] }),
+        /* @__PURE__ */ jsx21("h3", { children: name })
+      ] }),
+      /* @__PURE__ */ jsx21(Swords7, { size: 24 })
+    ] }),
+    profile ? /* @__PURE__ */ jsx21(ComboFromCodex, { profile, gear, phase }, profile.id) : /* @__PURE__ */ jsxs19(Fragment9, { children: [
+      /* @__PURE__ */ jsx21("p", { children: renameThalunethAuras(gear.notes) }),
+      /* @__PURE__ */ jsx21("p", { children: "Ch\u01B0a t\xECm th\u1EA5y class t\u01B0\u01A1ng \u1EE9ng trong Class Codex. Kh\xF4ng t\u1EF1 t\u1EA1o combo." })
+    ] })
+  ] });
+}
+function PhaseCounter({ phase }) {
+  const p = PHASES[phase];
+  return /* @__PURE__ */ jsxs19("section", { className: "ish9-phase-counter", "aria-labelledby": "ish9-counter-title", children: [
+    /* @__PURE__ */ jsxs19("span", { children: [
+      "PHASE ",
+      phase + 1,
+      " / \u0110\u1ED0I S\xC1CH"
+    ] }),
+    /* @__PURE__ */ jsx21("h3", { id: "ish9-counter-title", children: "Chi\u1EBFn thu\u1EADt theo pha" }),
+    /* @__PURE__ */ jsx21("p", { children: p.telegraph }),
+    /* @__PURE__ */ jsx21("p", { children: p.tactics }),
+    /* @__PURE__ */ jsxs19("div", { className: "ish9-drowned-choir-protocol", children: [
+      /* @__PURE__ */ jsx21("b", { children: "1 trong Zone" }),
+      /* @__PURE__ */ jsx21("span", { children: "Gi\u1EEF Thalu\u2019neth" }),
+      /* @__PURE__ */ jsx21("b", { children: "3 ngo\xE0i Zone" }),
+      /* @__PURE__ */ jsx21("span", { children: "\u01AFu ti\xEAn h\u1EA1 Drowned Choir" })
+    ] }),
+    /* @__PURE__ */ jsxs19("details", { children: [
+      /* @__PURE__ */ jsxs19("summary", { children: [
+        choir.fullStackSeconds,
+        " gi\xE2y \xB7 Full Stack Drowned Choir"
+      ] }),
+      /* @__PURE__ */ jsx21("p", { children: "Nh\u1ECBp c\u01A1 b\u1EA3n k\u1EC3 t\u1EEB l\xFAc Choir k\xEDch ho\u1EA1t, khi m\u1ECDi \u0111\xF2n \u0111\u1EC1u tr\xFAng v\xE0 ch\u01B0a t\xEDnh Haste." }),
+      /* @__PURE__ */ jsx21("p", { children: choirFullStack.map((effect) => `${effect.second}s \xB7 ${effect.name} ${effect.stacks}/${effect.stacks}`).join(" \xB7 ") }),
+      /* @__PURE__ */ jsxs19("p", { children: [
+        "Prey\u2019s Smell v\xE0 Erosion \u0111\u1EA1t 3 t\u1EA7ng tr\xEAn t\u1EEBng ng\u01B0\u1EDDi tr\xFAng \u0111\u1EE7 \u0111\xF2n. Hai bonus Abyssal Precision c\xF3 th\u1EC3 c\xF9ng \u0111\u01B0\u1EE3c k\xEDch ho\u1EA1t \u1EDF gi\xE2y ",
+        choir.fullStackSeconds,
+        "."
+      ] }),
+      /* @__PURE__ */ jsxs19("p", { children: [
+        /* @__PURE__ */ jsx21("b", { children: "Choir:" }),
+        " ",
+        choirFullPower.self,
+        ". ",
+        /* @__PURE__ */ jsx21("b", { children: "M\u1ED7i ng\u01B0\u1EDDi tr\xFAng \u0111\u1EE7 \u0111\xF2n:" }),
+        " ",
+        choirFullPower.players,
+        "."
+      ] }),
+      /* @__PURE__ */ jsx21("ol", { children: choirBaseline.map((attack) => /* @__PURE__ */ jsxs19("li", { children: [
+        attack.second,
+        "s \xB7 ",
+        attack.name
+      ] }, attack.second)) })
+    ] }),
+    /* @__PURE__ */ jsxs19("details", { children: [
+      /* @__PURE__ */ jsx21("summary", { children: "C\xE1c \u0111\xF2n Nuke v\xE0 \u0111i\u1EC1u ki\u1EC7n th\u1EA5t b\u1EA1i" }),
+      /* @__PURE__ */ jsx21("ul", { children: thaluneth_encounter_default.design.failConditions.filter((rule) => phase === 2 || !["extinction-of-humanity", "final-wipe"].includes(rule.id)).map(
+        (rule) => /* @__PURE__ */ jsxs19("li", { children: [
+          /* @__PURE__ */ jsxs19("strong", { children: [
+            rule.when,
+            "."
+          ] }),
+          " ",
+          rule.result
+        ] }, rule.id)
+      ) })
+    ] }),
+    /* @__PURE__ */ jsxs19("details", { children: [
+      /* @__PURE__ */ jsx21("summary", { children: "Chuy\u1EC3n pha v\xE0 ph\xE2n c\xF4ng Zone" }),
+      /* @__PURE__ */ jsx21("ul", { children: thaluneth_encounter_default.design.exceptions.slice(0, 4).map((rule) => /* @__PURE__ */ jsx21("li", { children: rule }, rule)) }),
+      /* @__PURE__ */ jsx21("p", { children: thaluneth_encounter_default.design.choirZoneProtocol.tauntSwap })
+    ] })
+  ] });
+}
+function TauntBoard({ phase }) {
+  const [teamId, setTeamId] = useState12(0);
+  const [stage, setStage] = useState12(phase);
+  const [slot, setSlot] = useState12(0);
+  const [choices, setChoices] = useState12({});
+  useEffect6(() => setStage(phase), [phase]);
+  const team = ROSTERS[teamId] || ROSTERS[0];
+  const gear = team.classes[slot];
+  const selectedName = gear && (choices[`${team.id}:${slot}`] || gear.className);
+  const rows = rosterSteps[stage];
+  return /* @__PURE__ */ jsxs19("section", { className: "ultra-section ultra-reveal ish9-taunt", "aria-labelledby": "ish9-taunt-title", children: [
+    /* @__PURE__ */ jsx21("p", { className: "ultra-eyebrow", children: "TEAM COORDINATION / TAUNT BOARD" }),
+    /* @__PURE__ */ jsx21("h2", { id: "ish9-taunt-title", children: "Taunt" }),
+    /* @__PURE__ */ jsxs19("div", { className: "ish9-tactical-layout", children: [
+      /* @__PURE__ */ jsxs19("div", { className: "ish9-board", children: [
+        /* @__PURE__ */ jsxs19("header", { children: [
+          /* @__PURE__ */ jsx21("h3", { children: "B\u1EA3ng ph\xE2n c\xF4ng chi\u1EBFn thu\u1EADt" }),
+          /* @__PURE__ */ jsxs19("p", { children: [
+            "4 anh h\xF9ng \xB7 ",
+            rows.length,
+            " b\u01B0\u1EDBc chi\u1EBFn thu\u1EADt"
+          ] })
+        ] }),
+        /* @__PURE__ */ jsx21("div", { className: "ish9-team-pick", role: "group", "aria-label": "Ch\u1ECDn \u0111\u1ED9i h\xECnh", children: ROSTERS.map((t, i) => /* @__PURE__ */ jsxs19("button", { type: "button", "aria-pressed": i === teamId, onClick: () => {
+          setTeamId(i);
+          setSlot(0);
+        }, children: [
+          "TEAM ",
+          i + 1,
+          /* @__PURE__ */ jsx21("small", { children: i === 0 ? "2 Taunt \xB7 Standard" : "2 Taunt \xB7 Alternative" })
+        ] }, t.id)) }),
+        /* @__PURE__ */ jsx21("div", { className: "ish9-stage-pick", role: "group", "aria-label": "Ch\u1ECDn giai \u0111o\u1EA1n Taunt", children: ["M\u1EDF \u0111\u1EA7u", "Pha 2", "Pha 3"].map((label, i) => /* @__PURE__ */ jsx21("button", { type: "button", "aria-pressed": stage === i, onClick: () => setStage(i), children: label }, label)) }),
+        /* @__PURE__ */ jsx21("div", { className: "ish9-board-scroll", children: /* @__PURE__ */ jsxs19("div", { className: "ish9-rotation", role: "table", "aria-label": "Ph\xE2n c\xF4ng Taunt", children: [
+          /* @__PURE__ */ jsxs19("div", { role: "row", className: "ish9-row ish9-row-head", children: [
+            /* @__PURE__ */ jsx21("span", { role: "columnheader", children: "B\u01B0\u1EDBc" }),
+            /* @__PURE__ */ jsx21("span", { role: "columnheader", children: "Boss Skill" }),
+            /* @__PURE__ */ jsxs19("span", { role: "columnheader", children: [
+              /* @__PURE__ */ jsx21(Crosshair8, { size: 14 }),
+              "Taunt"
+            ] }),
+            /* @__PURE__ */ jsxs19("span", { role: "columnheader", children: [
+              /* @__PURE__ */ jsx21(MapPin3, { size: 14 }),
+              "Zone"
+            ] })
+          ] }),
+          rows.map((s) => /* @__PURE__ */ jsxs19("div", { className: "ish9-step", children: [
+            /* @__PURE__ */ jsxs19("div", { role: "row", className: "ish9-row", children: [
+              /* @__PURE__ */ jsx21("span", { role: "cell", children: s.id }),
+              /* @__PURE__ */ jsx21("strong", { role: "cell", children: s.skill }),
+              /* @__PURE__ */ jsx21("span", { role: "cell", children: s.taunt }),
+              /* @__PURE__ */ jsx21("span", { role: "cell", children: s.zone })
+            ] }),
+            /* @__PURE__ */ jsxs19("details", { children: [
+              /* @__PURE__ */ jsxs19("summary", { children: [
+                "Chi ti\u1EBFt b\u01B0\u1EDBc ",
+                s.id,
+                /* @__PURE__ */ jsx21(ChevronDown4, { size: 15 })
+              ] }),
+              /* @__PURE__ */ jsx21("p", { children: s.notes })
+            ] })
+          ] }, s.id))
+        ] }) })
+      ] }),
+      /* @__PURE__ */ jsxs19("div", { className: "ish9-tactical-right", children: [
+        /* @__PURE__ */ jsxs19("div", { className: "ish9-formation", children: [
+          /* @__PURE__ */ jsx21("h3", { children: "\u0110\u1ED9i h\xECnh \u0111\u1EC1 xu\u1EA5t" }),
+          /* @__PURE__ */ jsx21("p", { children: renameThalunethAuras(team.description) }),
+          /* @__PURE__ */ jsx21("div", { className: "ish9-role-grid", children: team.classes.map((g, i) => {
+            const name = choices[`${team.id}:${i}`] || g.className;
+            return /* @__PURE__ */ jsx21(RoleCard, { gear: g, position: i, selectedName: name, active: i === slot, onOpen: () => setSlot(i), onSelect: (name2) => setChoices((prev) => ({ ...prev, [`${team.id}:${i}`]: name2 })) }, `${team.id}-${i}`);
+          }) })
+        ] }),
+        gear && selectedName && /* @__PURE__ */ jsx21(ComboPanel, { name: selectedName, gear, phase: stage }, `${team.id}:${slot}:${selectedName}`)
+      ] })
+    ] }),
+    /* @__PURE__ */ jsx21(PhaseCounter, { phase: stage })
+  ] });
+}
+function ThalunethV10Battle({ boss: boss2 }) {
+  const [phase, setPhase] = useState12(0);
+  return /* @__PURE__ */ jsxs19("div", { className: "thaluneth-v9 thaluneth-v10", "data-thaluneth-v10": "true", children: [
+    /* @__PURE__ */ jsx21(Encounter, { phase, onChange: setPhase, boss: boss2 }),
+    /* @__PURE__ */ jsx21(TauntBoard, { phase })
+  ] });
+}
+
+// src/features/ultra/ThalunethRedesign.tsx
+import { ArrowLeft } from "lucide-react";
+
 // src/features/ultra/BossRecommendations.tsx
-import { useEffect as useEffect6, useState as useState12 } from "react";
+import { useEffect as useEffect7, useState as useState13 } from "react";
 
 // src/content/ultra/categories.ts
-var challengeCategoryFor = (slug) => ["ultra-ezrajal", "ultra-warden", "ultra-engineer", "ultra-tyndarius", "god-of-the-depths", "kolr-usurper-of-flames", "astral-empyrean"].includes(slug) ? "daily" : ["kasuko", "batara-kala", "ultra-iara"].includes(slug) ? "seasonal" : "weekly";
+var challengeCategoryFor = (slug) => slug === "ultra-thaluneth" ? "weekly" : ["ultra-ezrajal", "ultra-warden", "ultra-engineer", "ultra-tyndarius", "god-of-the-depths", "kolr-usurper-of-flames", "astral-empyrean"].includes(slug) ? "daily" : ["kasuko", "batara-kala", "ultra-iara"].includes(slug) ? "seasonal" : "weekly";
 var challengeLabels = {
   daily: "DAILY BOSS",
   weekly: "WEEKLY BOSS",
@@ -86912,27 +90214,55 @@ var challengeLabels = {
   other: "OTHER CHALLENGE"
 };
 
+// src/features/ultra/EquipmentTitle.tsx
+import { Fragment as Fragment10, jsx as jsx22, jsxs as jsxs20 } from "react/jsx-runtime";
+var lineBreaks = {
+  "Greatsword of Aegir Nameless Hunter": ["Greatsword of Aegir", "Nameless Hunter"],
+  "Necrotic Blade of the Underworld": ["Necrotic Blade of the", "Underworld"],
+  "Malgor's ShadowFlame Blade": ["Malgor's ShadowFlame", "Blade"],
+  "Darkon's Debris 2 (Reconstructed)": ["Darkon's Debris 2", "(Reconstructed)"]
+};
+function EquipmentTitle({ name }) {
+  const lines = lineBreaks[name];
+  return lines ? /* @__PURE__ */ jsxs20(Fragment10, { children: [
+    lines[0],
+    /* @__PURE__ */ jsx22("br", {}),
+    " ",
+    lines[1]
+  ] }) : name;
+}
+
 // src/features/ultra/BossDirectoryCard.tsx
-import { ArrowRight as ArrowRight2, MapPin as MapPin3 } from "lucide-react";
-import { jsx as jsx20, jsxs as jsxs18 } from "react/jsx-runtime";
+import { ArrowRight as ArrowRight2, MapPin as MapPin4 } from "lucide-react";
+import { jsx as jsx23, jsxs as jsxs21 } from "react/jsx-runtime";
+function directoryReward({ id, reward }) {
+  if (id === "ultra-thaluneth" && /^The peace before \(Misc Drop\) → Weekly quest → Deep Insignia ×5$/.test(reward ?? "")) {
+    return "Greatsword of Aegir Nameless Hunter";
+  }
+  if (id === "ultra-dage" && /^Dage the Evil Insignia [·•] Trang bị Empowered$/.test(reward ?? "")) {
+    return "Necrotic Blade of the Underworld";
+  }
+  return reward;
+}
 function BossDirectoryCard({ entry: e }) {
   const theme = bossPresentation(e.id);
-  return /* @__PURE__ */ jsxs18("a", { className: "ultra-boss-card", href: e.href, style: theme ? { "--boss-accent-dark": theme.dark, "--boss-accent-light": theme.light } : void 0, children: [
-    /* @__PURE__ */ jsxs18("div", { className: "ultra-card-art", children: [
-      /* @__PURE__ */ jsx20(Asset, { id: e.image, label: e.name }),
-      /* @__PURE__ */ jsx20("span", { children: challengeLabels[e.category] })
+  const reward = directoryReward(e);
+  return /* @__PURE__ */ jsxs21("a", { className: "ultra-boss-card", "data-boss-id": e.id, href: e.href, style: theme ? { "--boss-accent-dark": theme.dark, "--boss-accent-light": theme.light, "--boss-accent-secondary-dark": theme.darkSecondary, "--boss-accent-secondary-light": theme.lightSecondary } : void 0, children: [
+    /* @__PURE__ */ jsxs21("div", { className: "ultra-card-art", children: [
+      /* @__PURE__ */ jsx23(Asset, { id: e.image, label: e.name }),
+      /* @__PURE__ */ jsx23("span", { children: challengeLabels[e.category] })
     ] }),
-    /* @__PURE__ */ jsxs18("div", { className: "ultra-card-copy", children: [
-      /* @__PURE__ */ jsx20("h2", { children: e.name }),
-      e.location && /* @__PURE__ */ jsxs18("p", { children: [
-        /* @__PURE__ */ jsx20(MapPin3, { size: 14 }),
+    /* @__PURE__ */ jsxs21("div", { className: "ultra-card-copy", children: [
+      /* @__PURE__ */ jsx23("h2", { children: e.name }),
+      e.location && /* @__PURE__ */ jsxs21("p", { children: [
+        /* @__PURE__ */ jsx23(MapPin4, { size: 14 }),
         e.location
       ] }),
-      e.unlock && /* @__PURE__ */ jsx20("p", { className: "ultra-card-access", children: e.unlock }),
-      e.reward && /* @__PURE__ */ jsx20("p", { className: "ultra-card-reward", children: e.reward }),
-      /* @__PURE__ */ jsxs18("span", { className: "ultra-card-action", children: [
+      e.unlock && /* @__PURE__ */ jsx23("p", { className: "ultra-card-access", children: e.unlock }),
+      reward && /* @__PURE__ */ jsx23("p", { className: "ultra-card-reward", title: reward, children: /* @__PURE__ */ jsx23(EquipmentTitle, { name: reward }) }),
+      /* @__PURE__ */ jsxs21("span", { className: "ultra-card-action", children: [
         "Xem h\u01B0\u1EDBng d\u1EABn ",
-        /* @__PURE__ */ jsx20(ArrowRight2, { size: 18 })
+        /* @__PURE__ */ jsx23(ArrowRight2, { size: 18 })
       ] })
     ] })
   ] });
@@ -86953,18 +90283,121 @@ function chooseBossRecommendations(entries2, currentSlug, random = Math.random) 
 }
 
 // src/features/ultra/BossRecommendations.tsx
-import { jsx as jsx21, jsxs as jsxs19 } from "react/jsx-runtime";
+import { jsx as jsx24, jsxs as jsxs22 } from "react/jsx-runtime";
 var entries = ultraBosses.map((b) => ({ id: b.slug, name: bossDisplayName(b.slug, inspectionFor(b.slug)?.monsters.find((m) => m.id === "boss")?.canonicalName || b.name), href: "/ultra-boss/" + b.slug, image: b.images.portrait, category: challengeCategoryFor(b.slug) }));
 function BossRecommendations({ currentSlug }) {
-  const [choices, setChoices] = useState12(() => eligibleBossRecommendations(entries, currentSlug).slice(0, 3));
-  useEffect6(() => {
+  const [choices, setChoices] = useState13(() => eligibleBossRecommendations(entries, currentSlug).slice(0, 3));
+  useEffect7(() => {
     setChoices(chooseBossRecommendations(entries, currentSlug));
   }, [currentSlug]);
-  return choices.length ? /* @__PURE__ */ jsxs19("section", { className: "ultra-section boss-recommendations", "aria-labelledby": "boss-recommendations-title", children: [
-    /* @__PURE__ */ jsx21("h2", { id: "boss-recommendations-title", children: "Ti\u1EBFp t\u1EE5c tra c\u1EE9u" }),
-    /* @__PURE__ */ jsx21("div", { className: "ultra-gallery", children: choices.map((entry) => /* @__PURE__ */ jsx21(BossDirectoryCard, { entry }, entry.id)) })
+  return choices.length ? /* @__PURE__ */ jsxs22("section", { className: "ultra-section boss-recommendations", "aria-labelledby": "boss-recommendations-title", children: [
+    /* @__PURE__ */ jsx24("h2", { id: "boss-recommendations-title", children: "Ti\u1EBFp t\u1EE5c tra c\u1EE9u" }),
+    /* @__PURE__ */ jsx24("div", { className: "ultra-gallery", children: choices.map((entry) => /* @__PURE__ */ jsx24(BossDirectoryCard, { entry }, entry.id)) })
   ] }) : null;
 }
+
+// src/features/ultra/RPGEquipmentSelector.tsx
+import { useEffect as useEffect8, useRef as useRef2, useState as useState14 } from "react";
+import { ChevronLeft, ChevronRight as ChevronRight4, Swords as Swords8, Shield as Shield10, Shirt, Package as Package4 } from "lucide-react";
+
+// src/lib/equipment-category.mjs
+var aliases = { weapon: "weapon", weapons: "weapon", "v\u0169 kh\xED": "weapon", armor: "armor", armors: "armor", "gi\xE1p": "armor", helm: "helm", helms: "helm", helmet: "helm", helmets: "helm", "m\u0169": "helm", cape: "cape", capes: "cape", "\xE1o cho\xE0ng": "cape" };
+var equipmentFilters = [{ id: "all", label: "T\u1EA4T C\u1EA2" }, { id: "weapon", label: "V\u0168 KH\xCD" }, { id: "armor", label: "GI\xC1P" }, { id: "helm", label: "M\u0168" }, { id: "cape", label: "\xC1O CHO\xC0NG" }];
+function equipmentCategory(value) {
+  const key2 = String(value || "unknown").trim().toLocaleLowerCase("vi");
+  return aliases[key2] || key2;
+}
+function equipmentCategoryLabel(value) {
+  const key2 = equipmentCategory(value);
+  return equipmentFilters.find((f) => f.id === key2)?.label || { pet: "Th\xFA c\u01B0ng", house: "Nh\xE0", unknown: "Trang b\u1ECB" }[key2] || value;
+}
+function selectEquipment(routes, filter, selectedId) {
+  const choices = routes.filter((r) => filter === "all" || equipmentCategory(r.category) === filter);
+  return { choices, selected: choices.find((r) => r.id === selectedId) || choices[0] };
+}
+
+// src/features/ultra/RPGEquipmentSelector.tsx
+import { Fragment as Fragment11, jsx as jsx25, jsxs as jsxs23 } from "react/jsx-runtime";
+function EquipmentArtwork({ route, thumbnail = false, bossSlug }) {
+  const [failed, setFailed] = useState14(false);
+  const editorialArtwork = thalunethEquipmentFor(bossSlug, route.itemName)?.artwork;
+  const asset = aqw_assets_default.find((a) => a.assetId === route.image && a.verificationStatus === "verified" && a.usageStatus === "approved" && a.imagePath) || equipment_default.assets.find((a) => a.id === route.image && a.verificationStatus === "verified" && a.usageStatus === "approved") || (editorialArtwork?.id === route.image ? editorialArtwork : void 0);
+  const category = equipmentCategory(route.category), Icon = category === "weapon" ? Swords8 : category === "armor" ? Shirt : category === "helm" || category === "cape" ? Shield10 : Package4;
+  return asset && !failed ? /* @__PURE__ */ jsx25("img", { src: asset.imagePath, alt: thumbnail ? "" : route.itemName, width: asset.width || 320, height: asset.height || 320, loading: thumbnail ? "lazy" : "eager", decoding: "async", onError: () => setFailed(true) }) : /* @__PURE__ */ jsx25("span", { className: "equipment-type-fallback", role: thumbnail ? void 0 : "img", "aria-label": thumbnail ? void 0 : route.itemName, children: /* @__PURE__ */ jsx25(Icon, { size: thumbnail ? 28 : 80, "aria-hidden": "true" }) });
+}
+function RPGEquipmentSelector({ routes, renderDetails, bossSlug }) {
+  const [filter, setFilter] = useState14("all"), [selectedId, setSelectedId] = useState14(routes[0]?.id);
+  const strip = useRef2(null);
+  const { choices, selected } = selectEquipment(routes, filter, selectedId);
+  const [edges, setEdges] = useState14({ start: true, end: false });
+  useEffect8(() => {
+    setSelectedId(selected?.id);
+  }, [selected?.id]);
+  useEffect8(() => {
+    const el = strip.current, button = el?.querySelector('[aria-pressed="true"]');
+    if (el && button) el.scrollTo({ left: button.offsetLeft - el.offsetLeft - (el.clientWidth - button.clientWidth) / 2, behavior: "instant" });
+  }, [filter, selected?.id]);
+  useEffect8(() => {
+    const el = strip.current;
+    if (!el) return;
+    const update = () => setEdges({ start: el.scrollLeft < 2, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 2 });
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => {
+      el.removeEventListener("scroll", update);
+      observer.disconnect();
+    };
+  }, [filter, choices.length]);
+  const move = (direction) => {
+    const el = strip.current;
+    if (el) el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  };
+  const item = selected && equipmentFor(selected.itemName, bossSlug);
+  const selectedTitle = selected && selected.itemName;
+  return /* @__PURE__ */ jsxs23("div", { className: "rpg-equipment-selector", children: [
+    /* @__PURE__ */ jsx25("div", { className: "challenge-filters equipment-type-filters", role: "group", "aria-label": "Lo\u1EA1i trang b\u1ECB", children: equipmentFilters.map((f) => /* @__PURE__ */ jsx25("button", { "aria-pressed": filter === f.id, onClick: () => setFilter(f.id), children: f.label }, f.id)) }),
+    selected ? /* @__PURE__ */ jsxs23(Fragment11, { children: [
+      /* @__PURE__ */ jsxs23("div", { className: "equipment-strip-navigation", children: [
+        /* @__PURE__ */ jsx25("button", { className: "equipment-strip-arrow", "aria-label": "Trang b\u1ECB tr\u01B0\u1EDBc", disabled: edges.start, onClick: () => move(-1), children: /* @__PURE__ */ jsx25(ChevronLeft, { size: 18 }) }),
+        /* @__PURE__ */ jsx25("div", { className: "equipment-selection-strip ultra-equipment-gallery", ref: strip, role: "group", "aria-label": "Ch\u1ECDn trang b\u1ECB", children: choices.map((route) => /* @__PURE__ */ jsx25("button", { className: `equipment-thumbnail ultra-equipment-choice ${selected.id === route.id ? "selected" : ""}`, title: route.itemName, "aria-label": route.itemName, "aria-pressed": selected.id === route.id, onClick: () => setSelectedId(route.id), children: /* @__PURE__ */ jsx25(EquipmentArtwork, { route, bossSlug, thumbnail: true }, route.image) }, route.id)) }, filter),
+        /* @__PURE__ */ jsx25("button", { className: "equipment-strip-arrow", "aria-label": "Trang b\u1ECB ti\u1EBFp theo", disabled: edges.end, onClick: () => move(1), children: /* @__PURE__ */ jsx25(ChevronRight4, { size: 18 }) })
+      ] }),
+      /* @__PURE__ */ jsxs23("div", { className: "equipment-selection-meta", children: [
+        /* @__PURE__ */ jsx25("span", { children: "SELECTED EQUIPMENT" }),
+        /* @__PURE__ */ jsxs23("span", { children: [
+          choices.findIndex((r) => r.id === selected.id) + 1,
+          " / ",
+          choices.length
+        ] })
+      ] }),
+      /* @__PURE__ */ jsxs23("div", { className: "rpg-equipment-preview", "data-equipment-id": selected.canonicalId || selected.id, children: [
+        /* @__PURE__ */ jsx25("div", { className: "equipment-large-art", children: /* @__PURE__ */ jsx25(EquipmentArtwork, { route: selected, bossSlug }, selected.image) }),
+        /* @__PURE__ */ jsxs23("div", { className: "equipment-selected-content", children: [
+          /* @__PURE__ */ jsxs23("p", { className: "equipment-selected-type", children: [
+            equipmentCategoryLabel(item?.equipmentType || selected.category),
+            selected.group === "empowered" ? " \xB7 EMPOWERED" : ""
+          ] }),
+          /* @__PURE__ */ jsx25("h3", { className: "equipment-selected-title", title: selectedTitle, children: /* @__PURE__ */ jsx25(EquipmentTitle, { name: selectedTitle ?? selected.itemName }) }),
+          /* @__PURE__ */ jsx25(EquipmentStatStrip, { name: selected.itemName, bossSlug }),
+          /* @__PURE__ */ jsx25(MaterialRequirements, { name: selected.itemName, bossSlug }),
+          renderDetails(selected)
+        ] })
+      ] }, selected.id)
+    ] }) : /* @__PURE__ */ jsx25("p", { className: "ultra-empty", role: "status", children: "Kh\xF4ng c\xF3 trang b\u1ECB thu\u1ED9c lo\u1EA1i n\xE0y." })
+  ] });
+}
+
+// src/features/ultra/Equipment.tsx
+import { useEffect as useEffect9, useId as useId5, useState as useState15 } from "react";
+import { ChevronDown as ChevronDown5 } from "lucide-react";
+
+// src/lib/thaluneth-identity.mjs
+var THALUNETH_SLUG = "ultra-thaluneth";
+var LEGACY_THALUNETH_SLUG = "ultra-isharmla";
+var THALUNETH_PATH = `/ultra-boss/${THALUNETH_SLUG}`;
+var LEGACY_THALUNETH_PATH = `/ultra-boss/${LEGACY_THALUNETH_SLUG}`;
 
 // src/lib/ultra-progress.ts
 function periodFor(quest, date = /* @__PURE__ */ new Date()) {
@@ -86978,7 +90411,13 @@ function periodFor(quest, date = /* @__PURE__ */ new Date()) {
   }
   return "permanent";
 }
-var progressKey = (boss, route, quest, date) => `aqw:ultra:${boss}:${route}:${quest.id}:${periodFor(quest, date)}`;
+function progressQuestId(boss2, quest) {
+  return boss2 === THALUNETH_SLUG && quest.id === "thaluneth-the-firstborn-weekly" ? "isharmla-the-firstborn-weekly" : quest.id;
+}
+var progressKey = (boss2, route, quest, date) => {
+  const namespace = boss2 === THALUNETH_SLUG ? LEGACY_THALUNETH_SLUG : boss2;
+  return `aqw:ultra:${namespace}:${route}:${progressQuestId(boss2, quest)}:${periodFor(quest, date)}`;
+};
 function completedMilestones(route, done) {
   const milestones = route.quests.filter((q) => q.repeatability === "once");
   return {
@@ -86992,41 +90431,441 @@ function isUltraGuideContent(value, bossId) {
   return body.ultraContent === true && body.bossId === bossId && Array.isArray(body.mechanics) && Array.isArray(body.teams) && Array.isArray(body.progression) && Array.isArray(body.teamSetup);
 }
 
+// src/features/ultra/Equipment.tsx
+import { jsx as jsx26, jsxs as jsxs24 } from "react/jsx-runtime";
+var repeatLabels = {
+  once: "M\u1ED1c progression",
+  daily: "Nh\u1EADt k\xFD ng\xE0y",
+  weekly: "Nh\u1EADt k\xFD tu\u1EA7n",
+  repeatable: "L\u1EB7p l\u1EA1i"
+};
+function QuestRow({
+  quest,
+  index,
+  bossId,
+  routeId,
+  checked,
+  onToggle,
+  dependencyNames
+}) {
+  const [open, setOpen] = useState15(false);
+  const id = useId5();
+  return /* @__PURE__ */ jsxs24("div", { className: `ultra-quest ${checked ? "is-done" : ""}`, role: "row", children: [
+    /* @__PURE__ */ jsx26("div", { role: "cell", "data-label": "STT", className: "ultra-quest-number", children: index + 1 }),
+    /* @__PURE__ */ jsxs24("div", { role: "cell", "data-label": "Quest", children: [
+      /* @__PURE__ */ jsxs24(
+        "button",
+        {
+          className: "ultra-quest-toggle",
+          "aria-expanded": open,
+          "aria-controls": id,
+          onClick: () => setOpen(!open),
+          children: [
+            quest.name,
+            /* @__PURE__ */ jsx26(ChevronDown5, { size: 16, className: open ? "rotated" : "" })
+          ]
+        }
+      ),
+      /* @__PURE__ */ jsx26("small", { children: repeatLabels[quest.repeatability] }),
+      /* @__PURE__ */ jsxs24("div", { id, hidden: !open, className: "ultra-quest-detail", children: [
+        /* @__PURE__ */ jsx26("p", { children: quest.dependencies.length ? `B\u01B0\u1EDBc tr\u01B0\u1EDBc: ${dependencyNames.join(", ")}` : "B\u01B0\u1EDBc \u0111\u1EA7u c\u1EE7a tuy\u1EBFn \u0111ang theo d\xF5i." }),
+        quest.requirements.length > 0 && /* @__PURE__ */ jsxs24("div", { children: [
+          /* @__PURE__ */ jsx26("strong", { children: "\u0110i\u1EC1u ki\u1EC7n" }),
+          quest.requirements.map((r) => /* @__PURE__ */ jsx26("p", { children: r }, r))
+        ] }),
+        quest.materialTree ? /* @__PURE__ */ jsx26(MaterialTree, { tree: quest.materialTree, scope: quest.materialScope || routeId }) : quest.items.length > 0 && /* @__PURE__ */ jsxs24("div", { children: [
+          /* @__PURE__ */ jsx26("strong", { children: "Nguy\xEAn li\u1EC7u" }),
+          /* @__PURE__ */ jsx26("ul", { children: quest.items.map((r) => /* @__PURE__ */ jsx26("li", { children: r }, r)) })
+        ] }),
+        /* @__PURE__ */ jsxs24("div", { children: [
+          /* @__PURE__ */ jsx26("strong", { children: "Ph\u1EA7n th\u01B0\u1EDFng" }),
+          /* @__PURE__ */ jsx26("p", { children: quest.reward })
+        ] }),
+        quest.guide && /* @__PURE__ */ jsx26("a", { href: quest.guide, children: "\u0110\u1ECDc h\u01B0\u1EDBng d\u1EABn li\xEAn quan" })
+      ] })
+    ] }),
+    /* @__PURE__ */ jsx26("div", { role: "cell", "data-label": "Tr\u1EA1ng th\xE1i", children: /* @__PURE__ */ jsxs24("label", { className: "ultra-quest-check", children: [
+      /* @__PURE__ */ jsx26(
+        "input",
+        {
+          type: "checkbox",
+          checked,
+          onChange: onToggle,
+          name: `${bossId}-${routeId}-${quest.id}`,
+          "aria-label": `\u0110\xE1nh d\u1EA5u ${quest.name}`
+        }
+      ),
+      /* @__PURE__ */ jsx26("span", { children: checked ? "\u0110\xE3 ghi nh\u1EADn" : "Ch\u01B0a ghi nh\u1EADn" })
+    ] }) })
+  ] });
+}
+function RouteQuests({
+  bossId,
+  route
+}) {
+  const [expanded, setExpanded] = useState15(false);
+  const [done, setDone] = useState15(/* @__PURE__ */ new Set());
+  const [error, setError] = useState15("");
+  const [loaded, setLoaded] = useState15(false);
+  useEffect9(() => {
+    const load = () => {
+      setDone(
+        new Set(
+          route.quests.filter(
+            (q) => readStored(
+              progressKey(bossId, route.id, q),
+              []
+            ).includes(progressQuestId(bossId, q))
+          ).map((q) => q.id)
+        )
+      );
+      setLoaded(true);
+    };
+    load();
+    window.addEventListener("storage", load);
+    const timer = window.setInterval(load, 6e4);
+    return () => {
+      window.removeEventListener("storage", load);
+      window.clearInterval(timer);
+    };
+  }, [bossId, route]);
+  const progress = completedMilestones(route, done);
+  return /* @__PURE__ */ jsxs24("div", { className: "ultra-route-quests ultra-tab-content", "aria-live": "polite", children: [
+    /* @__PURE__ */ jsxs24("div", { className: "ultra-route-heading", children: [
+      /* @__PURE__ */ jsx26("div", { children: /* @__PURE__ */ jsx26("h4", { children: "Quest & ti\u1EBFn \u0111\u1ED9" }) }),
+      /* @__PURE__ */ jsx26("span", { children: progress.total ? `Ti\u1EBFn \u0111\u1ED9: ${progress.done} / ${progress.total} m\u1ED1c` : "Kh\xF4ng c\xF3 m\u1ED1c c\u1ED1 \u0111\u1ECBnh" })
+    ] }),
+    route.quests.filter((q) => q.repeatability === "once").length > 1 && /* @__PURE__ */ jsx26("ol", { className: "route-milestones", "aria-label": "C\xE1c m\u1ED1c s\u1EDF h\u1EEFu", children: route.quests.filter((q) => q.repeatability === "once").map((q) => /* @__PURE__ */ jsxs24("li", { className: done.has(q.id) ? "is-done" : "", children: [
+      /* @__PURE__ */ jsx26("span", { "aria-hidden": "true", children: done.has(q.id) ? "\u2713" : "\u25CB" }),
+      q.reward
+    ] }, q.id)) }),
+    !loaded && /* @__PURE__ */ jsx26("p", { role: "status", children: "\u0110ang \u0111\u1ECDc ti\u1EBFn \u0111\u1ED9\u2026" }),
+    /* @__PURE__ */ jsxs24(
+      "div",
+      {
+        className: "ultra-quest-table",
+        role: "table",
+        "aria-label": `Quest cho ${route.itemName}`,
+        children: [
+          /* @__PURE__ */ jsx26("div", { role: "row", className: "ultra-quest-head", children: [
+            "STT",
+            "Quest",
+            "Tr\u1EA1ng th\xE1i"
+          ].map((t) => /* @__PURE__ */ jsx26("div", { role: "columnheader", children: t }, t)) }),
+          (expanded ? route.quests : route.quests.slice(0, 4)).map((q, i) => /* @__PURE__ */ jsx26(
+            QuestRow,
+            {
+              quest: q,
+              dependencyNames: q.dependencies.map(
+                (id) => route.quests.find((step) => step.id === id)?.name || "B\u01B0\u1EDBc tr\u01B0\u1EDBc"
+              ),
+              index: i,
+              bossId,
+              routeId: route.id,
+              checked: done.has(q.id),
+              onToggle: () => {
+                const next = new Set(done);
+                next.has(q.id) ? next.delete(q.id) : next.add(q.id);
+                setDone(next);
+                setError(
+                  writeStored(
+                    progressKey(bossId, route.id, q),
+                    next.has(q.id) ? [progressQuestId(bossId, q)] : []
+                  ) ? "" : "B\u1ED9 nh\u1EDB tr\xECnh duy\u1EC7t b\u1ECB ch\u1EB7n; ti\u1EBFn \u0111\u1ED9 hi\u1EC7n ch\u1EC9 gi\u1EEF trong phi\xEAn n\xE0y."
+                );
+              }
+            },
+            q.id
+          ))
+        ]
+      }
+    ),
+    route.quests.length > 4 && /* @__PURE__ */ jsx26(
+      "button",
+      {
+        className: "boss-progression-toggle",
+        "aria-expanded": expanded,
+        onClick: () => setExpanded(!expanded),
+        children: expanded ? "Thu g\u1ECDn" : `Xem \u0111\u1EA7y \u0111\u1EE7 (${route.quests.length} b\u01B0\u1EDBc)`
+      }
+    ),
+    error && /* @__PURE__ */ jsx26("p", { className: "ultra-storage-message", role: "status", children: error })
+  ] });
+}
+function Equipment({
+  boss: boss2,
+  guide,
+  title = "TRANG B\u1ECA ENDGAME",
+  headingId = "equipment-title",
+  allRoutes
+}) {
+  return /* @__PURE__ */ jsxs24(
+    "section",
+    {
+      className: "ultra-section ultra-reveal",
+      "aria-labelledby": headingId,
+      children: [
+        /* @__PURE__ */ jsx26("h2", { id: headingId, children: title }),
+        /* @__PURE__ */ jsx26(EquipmentProgressionPath, { bossId: boss2.id }),
+        /* @__PURE__ */ jsx26(RPGEquipmentSelector, { bossSlug: boss2.slug, routes: boss2.equipmentRoutes, renderDetails: (route) => /* @__PURE__ */ jsx26(RouteQuests, { bossId: boss2.id, route: thalunethRouteWithProgression(boss2.slug, route) }, `${boss2.id}:${route.id}`) }),
+        guide?.progression.length && hasProgressionJournal(detailFor(boss2.slug), allRoutes || boss2.equipmentRoutes) ? /* @__PURE__ */ jsxs24("details", { className: "ultra-progression-reference", children: [
+          /* @__PURE__ */ jsx26("summary", { children: "Chi ti\u1EBFt l\u1ED9 tr\xECnh v\xE0 c\xE1c m\xF3n trang b\u1ECB kh\xE1c" }),
+          /* @__PURE__ */ jsx26(ProgressionJournal, { detail: detailFor(boss2.slug), routes: allRoutes || boss2.equipmentRoutes })
+        ] }) : null
+      ]
+    }
+  );
+}
+
+// src/features/ultra/ThalunethRedesign.tsx
+import { jsx as jsx27, jsxs as jsxs25 } from "react/jsx-runtime";
+function ThalunethRedesign({ boss: boss2 }) {
+  const theme = bossPresentation(boss2.slug);
+  return /* @__PURE__ */ jsx27(BossPhaseProvider, { children: /* @__PURE__ */ jsxs25(
+    "main",
+    {
+      id: "main",
+      className: "ultra-codex ultra-detail thaluneth-v6 thaluneth-v7",
+      style: {
+        "--boss-accent-dark": theme?.dark,
+        "--boss-accent-light": theme?.light,
+        "--boss-accent-secondary-dark": theme?.darkSecondary,
+        "--boss-accent-secondary-light": theme?.lightSecondary
+      },
+      children: [
+        /* @__PURE__ */ jsxs25("div", { className: "ultra-back-row", children: [
+          /* @__PURE__ */ jsxs25("button", { type: "button", className: "ultra-back", onClick: () => {
+            history.pushState(null, "", "/ultra-boss");
+            window.dispatchEvent(new PopStateEvent("popstate"));
+            window.scrollTo(0, 0);
+          }, children: [
+            /* @__PURE__ */ jsx27(ArrowLeft, { size: 18 }),
+            " Quay l\u1EA1i"
+          ] }),
+          /* @__PURE__ */ jsx27("span", { children: "Ultra Boss Codex" })
+        ] }),
+        /* @__PURE__ */ jsxs25("section", { className: "ultra-hero", "aria-labelledby": "boss-name", children: [
+          /* @__PURE__ */ jsx27(BossOfficialTitle, { preserveCase: true, name: boss2.subtitle || boss2.name, eyebrow: "ADVENTURE QUEST WORLD / WEEKLY BOSS CODEX" }),
+          /* @__PURE__ */ jsxs25("div", { className: "ultra-hero-copy", children: [
+            /* @__PURE__ */ jsx27("p", { className: "ultra-subtitle", children: boss2.name }),
+            /* @__PURE__ */ jsx27("p", { className: "ultra-description", children: thaluneth_encounter_default.detail.storyDescription }),
+            /* @__PURE__ */ jsxs25("dl", { className: "ultra-hero-meta", children: [
+              /* @__PURE__ */ jsxs25("div", { children: [
+                /* @__PURE__ */ jsx27("dt", { children: "Map" }),
+                /* @__PURE__ */ jsx27("dd", { children: boss2.location })
+              ] }),
+              /* @__PURE__ */ jsxs25("div", { children: [
+                /* @__PURE__ */ jsx27("dt", { children: "M\u1EDF kh\xF3a" }),
+                /* @__PURE__ */ jsx27("dd", { children: boss2.accessRequirements[0] })
+              ] }),
+              /* @__PURE__ */ jsxs25("div", { children: [
+                /* @__PURE__ */ jsx27("dt", { children: "Quest" }),
+                /* @__PURE__ */ jsxs25("dd", { children: [
+                  thaluneth_encounter_default.rewardExchange.questName,
+                  " \xB7 Weekly"
+                ] })
+              ] }),
+              /* @__PURE__ */ jsxs25("div", { children: [
+                /* @__PURE__ */ jsx27("dt", { children: "Reset" }),
+                /* @__PURE__ */ jsx27("dd", { children: "Quest tu\u1EA7n \xB7 Th\u1EE9 S\xE1u, 12:01 AM EST theo gi\u1EDD server trong c\u1EA9m nang" })
+              ] })
+            ] }),
+            /* @__PURE__ */ jsx27(CopyCommand, { command: boss2.joinCommand })
+          ] }),
+          /* @__PURE__ */ jsxs25("div", { className: "ultra-hero-art", children: [
+            /* @__PURE__ */ jsx27("div", { className: "ultra-portrait-frame", children: /* @__PURE__ */ jsx27(Asset, { id: boss2.images.portrait, eager: true, label: boss2.subtitle || boss2.name }) }),
+            /* @__PURE__ */ jsx27("span", { className: "ultra-art-caption", children: boss2.subtitle || boss2.name })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsx27(ThalunethV10Battle, { boss: boss2 }),
+        /* @__PURE__ */ jsx27("div", { className: "ish-v7-equipment", children: /* @__PURE__ */ jsx27(Equipment, { boss: { ...boss2, equipmentRoutes: THALUNETH_EQUIPMENT_ROUTES }, title: "TRANG B\u1ECA ENDGAME", headingId: "ish-v7-equipment-heading" }) }),
+        /* @__PURE__ */ jsx27(BossRecommendations, { currentSlug: boss2.slug })
+      ]
+    }
+  ) }, boss2.slug);
+}
+
+// src/features/ultra/ThalunethPhases.tsx
+import { jsx as jsx28, jsxs as jsxs26 } from "react/jsx-runtime";
+function ThalunethPhases() {
+  const { design, boss: boss2, drops, rewardExchange } = thaluneth_encounter_default;
+  return /* @__PURE__ */ jsxs26("section", { className: "ultra-section thaluneth-encounter", "aria-labelledby": "thaluneth-phase-title", children: [
+    /* @__PURE__ */ jsx28("p", { className: "ultra-eyebrow", children: "WEEKLY BOSS \xB7 FIRSTBORN OF THE ABYSS" }),
+    /* @__PURE__ */ jsx28("h2", { id: "thaluneth-phase-title", children: "Ba pha giao tranh \u2014 Thalu\u2019neth the Firstborn" }),
+    /* @__PURE__ */ jsxs26("p", { children: [
+      "Boss: ",
+      Number(boss2.stats.find((s) => s.key === "hp")?.value ?? 0).toLocaleString("vi-VN"),
+      " HP \xB7 Map: ",
+      /* @__PURE__ */ jsx28("code", { children: boss2.location })
+    ] }),
+    design.debuffs.filter((debuff) => debuff.id === "ones" || debuff.id === "the-call").map((debuff) => /* @__PURE__ */ jsxs26("p", { children: [
+      /* @__PURE__ */ jsxs26("strong", { children: [
+        debuff.name,
+        " \u2014 ",
+        debuff.durationSeconds,
+        " gi\xE2y:"
+      ] }),
+      " ",
+      debuff.effect
+    ] }, debuff.id)),
+    /* @__PURE__ */ jsx28("p", { children: "Ones b\u1ECF qua Focus. The Call ch\u1ECBu Focus v\xE0 ch\u1EC9 chuy\u1EC3n tr\u1EA1ng th\xE1i h\u1EE3p l\u1EC7; kh\xF4ng chuy\u1EC3n phase flags hay passive b\u1EA5t bi\u1EBFn, kh\xF4ng t\u1EF1 g\xE2y Stun." }),
+    /* @__PURE__ */ jsx28("div", { className: "thaluneth-phase-grid", children: design.phases.map((phase) => /* @__PURE__ */ jsxs26("article", { className: "thaluneth-phase-card", children: [
+      /* @__PURE__ */ jsxs26("small", { children: [
+        "Pha ",
+        phase.order,
+        " \xB7 HP ",
+        phase.startHpPercent,
+        "% \u2192 ",
+        phase.endHpPercent,
+        "%"
+      ] }),
+      /* @__PURE__ */ jsx28("h3", { children: phase.title }),
+      /* @__PURE__ */ jsx28("p", { children: phase.telegraph }),
+      /* @__PURE__ */ jsxs26("p", { children: [
+        /* @__PURE__ */ jsx28("strong", { children: "Chu k\u1EF3:" }),
+        " ",
+        phase.cycleSeconds,
+        " gi\xE2y"
+      ] }),
+      /* @__PURE__ */ jsxs26("p", { children: [
+        /* @__PURE__ */ jsx28("strong", { children: "X\u1EED l\xFD:" }),
+        " ",
+        phase.tactics
+      ] })
+    ] }, phase.id)) }),
+    /* @__PURE__ */ jsx28("h3", { children: "Drowned Choir \u2014 ph\xE2n c\xF4ng theo Zone" }),
+    /* @__PURE__ */ jsxs26("p", { children: [
+      /* @__PURE__ */ jsx28("strong", { children: "Drowned Choir HP:" }),
+      " ",
+      design.choirZoneProtocol.choirHp.toLocaleString("vi-VN"),
+      " \xB7 ",
+      /* @__PURE__ */ jsx28("strong", { children: "Extinction of the Nameless:" }),
+      " gi\xE2y ",
+      design.choirZoneProtocol.choirTimeoutSeconds,
+      " n\u1EBFu Choir c\xF2n s\u1ED1ng."
+    ] }),
+    /* @__PURE__ */ jsxs26("p", { children: [
+      design.exceptions[0],
+      " ",
+      design.choirZoneProtocol.success
+    ] }),
+    /* @__PURE__ */ jsx28("div", { className: "thaluneth-phase-grid", children: design.choirZoneProtocol.positions.map((assignment) => /* @__PURE__ */ jsxs26("article", { className: "thaluneth-phase-card", children: [
+      /* @__PURE__ */ jsxs26("h3", { children: [
+        assignment.count,
+        " ng\u01B0\u1EDDi \u2014 ",
+        assignment.position === "inside-zone" ? "Trong Zone" : "Ngo\xE0i Zone"
+      ] }),
+      /* @__PURE__ */ jsxs26("p", { children: [
+        /* @__PURE__ */ jsx28("strong", { children: "M\u1EE5c ti\xEAu:" }),
+        " ",
+        assignment.target
+      ] }),
+      /* @__PURE__ */ jsx28("p", { children: assignment.action })
+    ] }, assignment.role)) }),
+    /* @__PURE__ */ jsxs26("p", { children: [
+      /* @__PURE__ */ jsx28("strong", { children: "\u0110\u1ED5i tank:" }),
+      " ",
+      design.choirZoneProtocol.tauntSwap
+    ] }),
+    /* @__PURE__ */ jsx28("h3", { children: "\u0110\u1ED9i h\xECnh khuy\u1EBFn ngh\u1ECB" }),
+    /* @__PURE__ */ jsx28("div", { className: "thaluneth-phase-grid", children: boss2.recommendedTeams.map((team) => /* @__PURE__ */ jsxs26("article", { className: "thaluneth-phase-card", children: [
+      /* @__PURE__ */ jsx28("h3", { children: team.title }),
+      /* @__PURE__ */ jsx28("p", { children: team.description }),
+      /* @__PURE__ */ jsx28("ul", { children: team.classes.map((slot) => /* @__PURE__ */ jsxs26("li", { children: [
+        /* @__PURE__ */ jsx28("strong", { children: slot.className }),
+        " \u2014 ",
+        slot.role,
+        ". ",
+        slot.notes
+      ] }, slot.className)) })
+    ] }, team.id)) }),
+    /* @__PURE__ */ jsx28("h3", { children: "Ph\u1EA7n th\u01B0\u1EDFng Weekly" }),
+    /* @__PURE__ */ jsxs26("p", { children: [
+      /* @__PURE__ */ jsx28("strong", { children: "Boss drop:" }),
+      " ",
+      drops[0].name,
+      " \xD7",
+      drops[0].quantity,
+      " (Misc)."
+    ] }),
+    /* @__PURE__ */ jsxs26("p", { children: [
+      /* @__PURE__ */ jsx28("strong", { children: "Quest Weekly:" }),
+      " ",
+      rewardExchange.questName,
+      " \xB7 d\xF9ng ",
+      rewardExchange.requiredItems[0].name,
+      " \xD7",
+      rewardExchange.requiredItems[0].quantity,
+      " \u2192 nh\u1EADn ",
+      /* @__PURE__ */ jsxs26("strong", { children: [
+        rewardExchange.rewards[0].name,
+        " \xD7",
+        rewardExchange.rewards[0].quantity
+      ] }),
+      "."
+    ] }),
+    /* @__PURE__ */ jsx28("p", { children: "Insigina nh\u1EADn t\u1EEB quest, kh\xF4ng r\u01A1i tr\u1EF1c ti\u1EBFp t\u1EEB boss. NPC nh\u1EADn quest v\xE0 th\u1EDDi \u0111i\u1EC3m reset ch\u01B0a \u0111\u01B0\u1EE3c quy \u0111\u1ECBnh." }),
+    /* @__PURE__ */ jsx28("h3", { children: "\u0110i\u1EC1u ki\u1EC7n th\u1EA5t b\u1EA1i" }),
+    /* @__PURE__ */ jsx28("ul", { className: "thaluneth-failures", children: design.failConditions.map((rule) => /* @__PURE__ */ jsxs26("li", { children: [
+      /* @__PURE__ */ jsxs26("strong", { children: [
+        rule.when,
+        ":"
+      ] }),
+      " ",
+      rule.result
+    ] }, rule.id)) })
+  ] });
+}
+
+// src/features/ultra/DarkonTauntSection.tsx
+import { jsx as jsx29, jsxs as jsxs27 } from "react/jsx-runtime";
+function DarkonTauntSection() {
+  const { phaseId } = useBossPhase();
+  const system = phaseSystemFor("darkon-the-conductor");
+  if (!system) return null;
+  const phase = system.phases.find((p) => p.id === phaseId) || system.phases[0];
+  return /* @__PURE__ */ jsxs27("section", { className: "ultra-section ultra-reveal boss-taunt darkon-taunt-moved", "aria-labelledby": "darkon-taunt-moved-title", children: [
+    /* @__PURE__ */ jsx29("p", { className: "ultra-eyebrow", children: "TEAM COORDINATION / DARKON THE CONDUCTOR" }),
+    /* @__PURE__ */ jsx29("h2", { id: "darkon-taunt-moved-title", children: "Taunt" }),
+    /* @__PURE__ */ jsx29(DarkonTacticalInspection, { phase })
+  ] });
+}
+
 // src/features/ultra/SourceSections.tsx
-import { useEffect as useEffect7, useState as useState13 } from "react";
-import { jsx as jsx22, jsxs as jsxs20 } from "react/jsx-runtime";
+import { useEffect as useEffect10, useState as useState16 } from "react";
+import { jsx as jsx30, jsxs as jsxs28 } from "react/jsx-runtime";
 function initialContent(bossId) {
   const value = initialImportedBody();
   return isUltraGuideContent(value, bossId) ? value : null;
 }
-function useUltraContent(boss) {
-  const [content, setContent] = useState13(
-    () => initialContent(boss.id)
+function useUltraContent(boss2) {
+  const [content, setContent] = useState16(
+    () => normalizeThalunethDisplay(initialContent(boss2.id), boss2.slug)
   );
-  const [error, setError] = useState13("");
-  const [attempt, setAttempt] = useState13(0);
-  useEffect7(() => {
-    if (!boss.sourceContentUrl || content) return;
+  const [error, setError] = useState16("");
+  const [attempt, setAttempt] = useState16(0);
+  useEffect10(() => {
+    if (!boss2.sourceContentUrl || content) return;
     const controller = new AbortController();
-    fetch(boss.sourceContentUrl, { signal: controller.signal }).then((r) => {
+    fetch(boss2.sourceContentUrl, { signal: controller.signal }).then((r) => {
       if (!r.ok) throw Error("Kh\xF4ng t\u1EA3i \u0111\u01B0\u1EE3c ph\u1EA7n h\u01B0\u1EDBng d\u1EABn chi ti\u1EBFt.");
       return r.json();
     }).then((value) => {
-      if (!isUltraGuideContent(value, boss.id))
+      if (!isUltraGuideContent(value, boss2.id))
         throw Error("D\u1EEF li\u1EC7u h\u01B0\u1EDBng d\u1EABn ch\u01B0a h\u1EE3p l\u1EC7.");
-      setContent(value);
+      setContent(normalizeThalunethDisplay(value, boss2.slug));
       setError("");
     }).catch((e) => {
       if (e.name !== "AbortError") setError(e.message);
     });
     return () => controller.abort();
-  }, [boss.sourceContentUrl, content, attempt]);
+  }, [boss2.sourceContentUrl, content, attempt]);
   return { content, error, retry: () => setAttempt((n) => n + 1) };
 }
 
 // src/features/ultra/UltraBoss.tsx
-import { useEffect as useEffect10, useState as useState16 } from "react";
-import { ArrowLeft, ArrowRight as ArrowRight3, Search } from "lucide-react";
+import { useEffect as useEffect11, useState as useState17 } from "react";
+import { ArrowLeft as ArrowLeft2, ArrowRight as ArrowRight3, Search } from "lucide-react";
 
 // src/content/imported/catalog.json
 var catalog_default2 = [
@@ -97215,303 +101054,24 @@ for (const guide of challengeGuides) {
 var challengeResources = catalog_default2.filter((e) => e.documentId === docId && ["Challenge Dungeon", "Other Challenge Boss"].includes(e.sourceGroup) && e.level === 2).map((e) => ({ id: e.id, title: e.title, category: e.sourceGroup, href: `/${e.category}/${e.slug}` }));
 
 // src/features/ultra/BossPanel.tsx
-import { jsx as jsx23, jsxs as jsxs21 } from "react/jsx-runtime";
-function BossPanel({ boss }) {
-  return /* @__PURE__ */ jsxs21("section", { className: "ultra-inspect ultra-reveal", "data-ui": "ultra-codex", "aria-labelledby": "inspect-title", children: [
-    /* @__PURE__ */ jsx23("div", { className: "ultra-panel-heading", children: /* @__PURE__ */ jsxs21("div", { children: [
-      /* @__PURE__ */ jsxs21("p", { className: "ultra-eyebrow", children: [
+import { jsx as jsx31, jsxs as jsxs29 } from "react/jsx-runtime";
+function BossPanel({ boss: boss2 }) {
+  return /* @__PURE__ */ jsxs29("section", { className: "ultra-inspect ultra-reveal", "data-ui": "ultra-codex", "aria-labelledby": "inspect-title", children: [
+    /* @__PURE__ */ jsx31("div", { className: "ultra-panel-heading", children: /* @__PURE__ */ jsxs29("div", { children: [
+      /* @__PURE__ */ jsxs29("p", { className: "ultra-eyebrow", children: [
         "ENEMY INSPECTION \xB7 ",
-        boss.name
+        boss2.name
       ] }),
-      /* @__PURE__ */ jsx23("h2", { id: "inspect-title", children: "Th\xF4ng tin chi\u1EBFn \u0111\u1EA5u" })
+      /* @__PURE__ */ jsx31("h2", { id: "inspect-title", children: "Th\xF4ng tin chi\u1EBFn \u0111\u1EA5u" })
     ] }) }),
-    /* @__PURE__ */ jsx23(EnemyInspection, { slug: boss.slug })
+    /* @__PURE__ */ jsx31(EnemyInspection, { slug: boss2.slug })
   ] });
-}
-
-// src/features/ultra/RPGEquipmentSelector.tsx
-import { useEffect as useEffect8, useRef as useRef2, useState as useState14 } from "react";
-import { ChevronLeft, ChevronRight as ChevronRight3, Swords as Swords7, Shield as Shield8, Shirt, Package as Package3 } from "lucide-react";
-
-// src/lib/equipment-category.mjs
-var aliases = { weapon: "weapon", weapons: "weapon", "v\u0169 kh\xED": "weapon", armor: "armor", armors: "armor", "gi\xE1p": "armor", helm: "helm", helms: "helm", helmet: "helm", helmets: "helm", "m\u0169": "helm", cape: "cape", capes: "cape", "\xE1o cho\xE0ng": "cape" };
-var equipmentFilters = [{ id: "all", label: "T\u1EA4T C\u1EA2" }, { id: "weapon", label: "V\u0168 KH\xCD" }, { id: "armor", label: "GI\xC1P" }, { id: "helm", label: "M\u0168" }, { id: "cape", label: "\xC1O CHO\xC0NG" }];
-function equipmentCategory(value) {
-  const key = String(value || "unknown").trim().toLocaleLowerCase("vi");
-  return aliases[key] || key;
-}
-function equipmentCategoryLabel(value) {
-  const key = equipmentCategory(value);
-  return equipmentFilters.find((f) => f.id === key)?.label || { pet: "Th\xFA c\u01B0ng", house: "Nh\xE0", unknown: "Trang b\u1ECB" }[key] || value;
-}
-function selectEquipment(routes, filter, selectedId) {
-  const choices = routes.filter((r) => filter === "all" || equipmentCategory(r.category) === filter);
-  return { choices, selected: choices.find((r) => r.id === selectedId) || choices[0] };
-}
-
-// src/features/ultra/RPGEquipmentSelector.tsx
-import { Fragment as Fragment9, jsx as jsx24, jsxs as jsxs22 } from "react/jsx-runtime";
-function EquipmentArtwork({ route, thumbnail = false }) {
-  const [failed, setFailed] = useState14(false);
-  const asset = aqw_assets_default.find((a) => a.assetId === route.image && a.verificationStatus === "verified" && a.usageStatus === "approved" && a.imagePath) || equipment_default.assets.find((a) => a.id === route.image && a.verificationStatus === "verified" && a.usageStatus === "approved");
-  const category = equipmentCategory(route.category), Icon = category === "weapon" ? Swords7 : category === "armor" ? Shirt : category === "helm" || category === "cape" ? Shield8 : Package3;
-  return asset && !failed ? /* @__PURE__ */ jsx24("img", { src: asset.imagePath, alt: thumbnail ? "" : route.itemName, width: asset.width || 320, height: asset.height || 320, loading: thumbnail ? "lazy" : "eager", decoding: "async", onError: () => setFailed(true) }) : /* @__PURE__ */ jsx24("span", { className: "equipment-type-fallback", role: thumbnail ? void 0 : "img", "aria-label": thumbnail ? void 0 : route.itemName, children: /* @__PURE__ */ jsx24(Icon, { size: thumbnail ? 28 : 80, "aria-hidden": "true" }) });
-}
-function RPGEquipmentSelector({ routes, renderDetails }) {
-  const [filter, setFilter] = useState14("all"), [selectedId, setSelectedId] = useState14(routes[0]?.id);
-  const strip = useRef2(null);
-  const { choices, selected } = selectEquipment(routes, filter, selectedId);
-  const [edges, setEdges] = useState14({ start: true, end: false });
-  useEffect8(() => {
-    setSelectedId(selected?.id);
-  }, [selected?.id]);
-  useEffect8(() => {
-    const el = strip.current, button = el?.querySelector('[aria-pressed="true"]');
-    if (el && button) el.scrollTo({ left: button.offsetLeft - el.offsetLeft - (el.clientWidth - button.clientWidth) / 2, behavior: "instant" });
-  }, [filter, selected?.id]);
-  useEffect8(() => {
-    const el = strip.current;
-    if (!el) return;
-    const update = () => setEdges({ start: el.scrollLeft < 2, end: el.scrollLeft + el.clientWidth >= el.scrollWidth - 2 });
-    update();
-    el.addEventListener("scroll", update, { passive: true });
-    const observer = new ResizeObserver(update);
-    observer.observe(el);
-    return () => {
-      el.removeEventListener("scroll", update);
-      observer.disconnect();
-    };
-  }, [filter, choices.length]);
-  const move = (direction) => {
-    const el = strip.current;
-    if (el) el.scrollBy({ left: direction * el.clientWidth * 0.8, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
-  };
-  const item = selected && equipmentFor(selected.itemName);
-  return /* @__PURE__ */ jsxs22("div", { className: "rpg-equipment-selector", children: [
-    /* @__PURE__ */ jsx24("div", { className: "challenge-filters equipment-type-filters", role: "group", "aria-label": "Lo\u1EA1i trang b\u1ECB", children: equipmentFilters.map((f) => /* @__PURE__ */ jsx24("button", { "aria-pressed": filter === f.id, onClick: () => setFilter(f.id), children: f.label }, f.id)) }),
-    selected ? /* @__PURE__ */ jsxs22(Fragment9, { children: [
-      /* @__PURE__ */ jsxs22("div", { className: "equipment-strip-navigation", children: [
-        /* @__PURE__ */ jsx24("button", { className: "equipment-strip-arrow", "aria-label": "Trang b\u1ECB tr\u01B0\u1EDBc", disabled: edges.start, onClick: () => move(-1), children: /* @__PURE__ */ jsx24(ChevronLeft, { size: 18 }) }),
-        /* @__PURE__ */ jsx24("div", { className: "equipment-selection-strip ultra-equipment-gallery", ref: strip, role: "group", "aria-label": "Ch\u1ECDn trang b\u1ECB", children: choices.map((route) => /* @__PURE__ */ jsx24("button", { className: `equipment-thumbnail ultra-equipment-choice ${selected.id === route.id ? "selected" : ""}`, title: route.itemName, "aria-label": route.itemName, "aria-pressed": selected.id === route.id, onClick: () => setSelectedId(route.id), children: /* @__PURE__ */ jsx24(EquipmentArtwork, { route, thumbnail: true }, route.image) }, route.id)) }, filter),
-        /* @__PURE__ */ jsx24("button", { className: "equipment-strip-arrow", "aria-label": "Trang b\u1ECB ti\u1EBFp theo", disabled: edges.end, onClick: () => move(1), children: /* @__PURE__ */ jsx24(ChevronRight3, { size: 18 }) })
-      ] }),
-      /* @__PURE__ */ jsxs22("div", { className: "equipment-selection-meta", children: [
-        /* @__PURE__ */ jsx24("span", { children: "SELECTED EQUIPMENT" }),
-        /* @__PURE__ */ jsxs22("span", { children: [
-          choices.findIndex((r) => r.id === selected.id) + 1,
-          " / ",
-          choices.length
-        ] })
-      ] }),
-      /* @__PURE__ */ jsxs22("div", { className: "rpg-equipment-preview", "data-equipment-id": selected.canonicalId || selected.id, children: [
-        /* @__PURE__ */ jsx24("div", { className: "equipment-large-art", children: /* @__PURE__ */ jsx24(EquipmentArtwork, { route: selected }, selected.image) }),
-        /* @__PURE__ */ jsxs22("div", { className: "equipment-selected-content", children: [
-          /* @__PURE__ */ jsxs22("p", { className: "equipment-selected-type", children: [
-            equipmentCategoryLabel(item?.equipmentType || selected.category),
-            selected.group === "empowered" ? " \xB7 EMPOWERED" : ""
-          ] }),
-          /* @__PURE__ */ jsx24("h3", { children: selected.itemName }),
-          /* @__PURE__ */ jsx24(EquipmentStatStrip, { name: selected.itemName }),
-          /* @__PURE__ */ jsx24(MaterialRequirements, { name: selected.itemName }),
-          renderDetails(selected)
-        ] })
-      ] }, selected.id)
-    ] }) : /* @__PURE__ */ jsx24("p", { className: "ultra-empty", role: "status", children: "Kh\xF4ng c\xF3 trang b\u1ECB thu\u1ED9c lo\u1EA1i n\xE0y." })
-  ] });
-}
-
-// src/features/ultra/Equipment.tsx
-import { useEffect as useEffect9, useId as useId5, useState as useState15 } from "react";
-import { ChevronDown as ChevronDown4 } from "lucide-react";
-import { jsx as jsx25, jsxs as jsxs23 } from "react/jsx-runtime";
-var repeatLabels = {
-  once: "M\u1ED1c progression",
-  daily: "Nh\u1EADt k\xFD ng\xE0y",
-  weekly: "Nh\u1EADt k\xFD tu\u1EA7n",
-  repeatable: "L\u1EB7p l\u1EA1i"
-};
-function QuestRow({
-  quest,
-  index,
-  bossId,
-  routeId,
-  checked,
-  onToggle,
-  dependencyNames
-}) {
-  const [open, setOpen] = useState15(false);
-  const id = useId5();
-  return /* @__PURE__ */ jsxs23("div", { className: `ultra-quest ${checked ? "is-done" : ""}`, role: "row", children: [
-    /* @__PURE__ */ jsx25("div", { role: "cell", "data-label": "STT", className: "ultra-quest-number", children: index + 1 }),
-    /* @__PURE__ */ jsxs23("div", { role: "cell", "data-label": "Quest", children: [
-      /* @__PURE__ */ jsxs23(
-        "button",
-        {
-          className: "ultra-quest-toggle",
-          "aria-expanded": open,
-          "aria-controls": id,
-          onClick: () => setOpen(!open),
-          children: [
-            quest.name,
-            /* @__PURE__ */ jsx25(ChevronDown4, { size: 16, className: open ? "rotated" : "" })
-          ]
-        }
-      ),
-      /* @__PURE__ */ jsx25("small", { children: repeatLabels[quest.repeatability] }),
-      /* @__PURE__ */ jsxs23("div", { id, hidden: !open, className: "ultra-quest-detail", children: [
-        /* @__PURE__ */ jsx25("p", { children: quest.dependencies.length ? `B\u01B0\u1EDBc tr\u01B0\u1EDBc: ${dependencyNames.join(", ")}` : "B\u01B0\u1EDBc \u0111\u1EA7u c\u1EE7a tuy\u1EBFn \u0111ang theo d\xF5i." }),
-        quest.requirements.length > 0 && /* @__PURE__ */ jsxs23("div", { children: [
-          /* @__PURE__ */ jsx25("strong", { children: "\u0110i\u1EC1u ki\u1EC7n" }),
-          quest.requirements.map((r) => /* @__PURE__ */ jsx25("p", { children: r }, r))
-        ] }),
-        quest.materialTree ? /* @__PURE__ */ jsx25(MaterialTree, { tree: quest.materialTree, scope: quest.materialScope || routeId }) : quest.items.length > 0 && /* @__PURE__ */ jsxs23("div", { children: [
-          /* @__PURE__ */ jsx25("strong", { children: "Nguy\xEAn li\u1EC7u" }),
-          /* @__PURE__ */ jsx25("ul", { children: quest.items.map((r) => /* @__PURE__ */ jsx25("li", { children: r }, r)) })
-        ] }),
-        /* @__PURE__ */ jsxs23("div", { children: [
-          /* @__PURE__ */ jsx25("strong", { children: "Ph\u1EA7n th\u01B0\u1EDFng" }),
-          /* @__PURE__ */ jsx25("p", { children: quest.reward })
-        ] }),
-        quest.guide && /* @__PURE__ */ jsx25("a", { href: quest.guide, children: "\u0110\u1ECDc h\u01B0\u1EDBng d\u1EABn li\xEAn quan" })
-      ] })
-    ] }),
-    /* @__PURE__ */ jsx25("div", { role: "cell", "data-label": "Tr\u1EA1ng th\xE1i", children: /* @__PURE__ */ jsxs23("label", { className: "ultra-quest-check", children: [
-      /* @__PURE__ */ jsx25(
-        "input",
-        {
-          type: "checkbox",
-          checked,
-          onChange: onToggle,
-          name: `${bossId}-${routeId}-${quest.id}`,
-          "aria-label": `\u0110\xE1nh d\u1EA5u ${quest.name}`
-        }
-      ),
-      /* @__PURE__ */ jsx25("span", { children: checked ? "\u0110\xE3 ghi nh\u1EADn" : "Ch\u01B0a ghi nh\u1EADn" })
-    ] }) })
-  ] });
-}
-function RouteQuests({
-  bossId,
-  route
-}) {
-  const [expanded, setExpanded] = useState15(false);
-  const [done, setDone] = useState15(/* @__PURE__ */ new Set());
-  const [error, setError] = useState15("");
-  const [loaded, setLoaded] = useState15(false);
-  useEffect9(() => {
-    const load = () => {
-      setDone(
-        new Set(
-          route.quests.filter(
-            (q) => readStored(
-              progressKey(bossId, route.id, q),
-              []
-            ).includes(q.id)
-          ).map((q) => q.id)
-        )
-      );
-      setLoaded(true);
-    };
-    load();
-    window.addEventListener("storage", load);
-    const timer = window.setInterval(load, 6e4);
-    return () => {
-      window.removeEventListener("storage", load);
-      window.clearInterval(timer);
-    };
-  }, [bossId, route]);
-  const progress = completedMilestones(route, done);
-  return /* @__PURE__ */ jsxs23("div", { className: "ultra-route-quests ultra-tab-content", "aria-live": "polite", children: [
-    /* @__PURE__ */ jsxs23("div", { className: "ultra-route-heading", children: [
-      /* @__PURE__ */ jsx25("div", { children: /* @__PURE__ */ jsx25("h4", { children: "Quest & ti\u1EBFn \u0111\u1ED9" }) }),
-      /* @__PURE__ */ jsx25("span", { children: progress.total ? `Ti\u1EBFn \u0111\u1ED9: ${progress.done} / ${progress.total} m\u1ED1c` : "Kh\xF4ng c\xF3 m\u1ED1c c\u1ED1 \u0111\u1ECBnh" })
-    ] }),
-    route.quests.filter((q) => q.repeatability === "once").length > 1 && /* @__PURE__ */ jsx25("ol", { className: "route-milestones", "aria-label": "C\xE1c m\u1ED1c s\u1EDF h\u1EEFu", children: route.quests.filter((q) => q.repeatability === "once").map((q) => /* @__PURE__ */ jsxs23("li", { className: done.has(q.id) ? "is-done" : "", children: [
-      /* @__PURE__ */ jsx25("span", { "aria-hidden": "true", children: done.has(q.id) ? "\u2713" : "\u25CB" }),
-      q.reward
-    ] }, q.id)) }),
-    !loaded && /* @__PURE__ */ jsx25("p", { role: "status", children: "\u0110ang \u0111\u1ECDc ti\u1EBFn \u0111\u1ED9\u2026" }),
-    /* @__PURE__ */ jsxs23(
-      "div",
-      {
-        className: "ultra-quest-table",
-        role: "table",
-        "aria-label": `Quest cho ${route.itemName}`,
-        children: [
-          /* @__PURE__ */ jsx25("div", { role: "row", className: "ultra-quest-head", children: [
-            "STT",
-            "Quest",
-            "Tr\u1EA1ng th\xE1i"
-          ].map((t) => /* @__PURE__ */ jsx25("div", { role: "columnheader", children: t }, t)) }),
-          (expanded ? route.quests : route.quests.slice(0, 4)).map((q, i) => /* @__PURE__ */ jsx25(
-            QuestRow,
-            {
-              quest: q,
-              dependencyNames: q.dependencies.map(
-                (id) => route.quests.find((step) => step.id === id)?.name || "B\u01B0\u1EDBc tr\u01B0\u1EDBc"
-              ),
-              index: i,
-              bossId,
-              routeId: route.id,
-              checked: done.has(q.id),
-              onToggle: () => {
-                const next = new Set(done);
-                next.has(q.id) ? next.delete(q.id) : next.add(q.id);
-                setDone(next);
-                setError(
-                  writeStored(
-                    progressKey(bossId, route.id, q),
-                    next.has(q.id) ? [q.id] : []
-                  ) ? "" : "B\u1ED9 nh\u1EDB tr\xECnh duy\u1EC7t b\u1ECB ch\u1EB7n; ti\u1EBFn \u0111\u1ED9 hi\u1EC7n ch\u1EC9 gi\u1EEF trong phi\xEAn n\xE0y."
-                );
-              }
-            },
-            q.id
-          ))
-        ]
-      }
-    ),
-    route.quests.length > 4 && /* @__PURE__ */ jsx25(
-      "button",
-      {
-        className: "boss-progression-toggle",
-        "aria-expanded": expanded,
-        onClick: () => setExpanded(!expanded),
-        children: expanded ? "Thu g\u1ECDn" : `Xem \u0111\u1EA7y \u0111\u1EE7 (${route.quests.length} b\u01B0\u1EDBc)`
-      }
-    ),
-    error && /* @__PURE__ */ jsx25("p", { className: "ultra-storage-message", role: "status", children: error })
-  ] });
-}
-function Equipment({
-  boss,
-  guide,
-  title = "TRANG B\u1ECA ENDGAME",
-  headingId = "equipment-title",
-  allRoutes
-}) {
-  return /* @__PURE__ */ jsxs23(
-    "section",
-    {
-      className: "ultra-section ultra-reveal",
-      "aria-labelledby": headingId,
-      children: [
-        /* @__PURE__ */ jsx25("h2", { id: headingId, children: title }),
-        /* @__PURE__ */ jsx25(EquipmentProgressionPath, { bossId: boss.id }),
-        /* @__PURE__ */ jsx25(RPGEquipmentSelector, { routes: boss.equipmentRoutes, renderDetails: (route) => /* @__PURE__ */ jsx25(RouteQuests, { bossId: boss.id, route }, `${boss.id}:${route.id}`) }),
-        guide?.progression.length && hasProgressionJournal(detailFor(boss.slug), allRoutes || boss.equipmentRoutes) ? /* @__PURE__ */ jsxs23("details", { className: "ultra-progression-reference", children: [
-          /* @__PURE__ */ jsx25("summary", { children: "Chi ti\u1EBFt l\u1ED9 tr\xECnh v\xE0 c\xE1c m\xF3n trang b\u1ECB kh\xE1c" }),
-          /* @__PURE__ */ jsx25(ProgressionJournal, { detail: detailFor(boss.slug), routes: allRoutes || boss.equipmentRoutes })
-        ] }) : null
-      ]
-    }
-  );
 }
 
 // src/features/ultra/UltraBoss.tsx
-import { Fragment as Fragment10, jsx as jsx26, jsxs as jsxs24 } from "react/jsx-runtime";
-function useReveal(key) {
-  useEffect10(() => {
+import { Fragment as Fragment12, jsx as jsx32, jsxs as jsxs30 } from "react/jsx-runtime";
+function useReveal(key2) {
+  useEffect11(() => {
     const elements = document.querySelectorAll(".ultra-reveal");
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window))
       return;
@@ -97529,12 +101089,12 @@ function useReveal(key) {
       observer.observe(el);
     });
     return () => observer.disconnect();
-  }, [key]);
+  }, [key2]);
 }
 function UltraDirectory() {
-  const [query, setQuery] = useState16("");
-  const [category, setCategory] = useState16("all");
-  useEffect10(() => {
+  const [query, setQuery] = useState17("");
+  const [category, setCategory] = useState17("all");
+  useEffect11(() => {
     try {
       const saved = window.sessionStorage.getItem(
         "aqw:boss-directory:category"
@@ -97558,27 +101118,27 @@ function UltraDirectory() {
   const otherGuides = challengeGuides.filter(
     (g) => !ultraBosses.some((b) => b.slug === g.id) && (category === "all" || g.category === category) && (g.name + " " + g.summary).toLowerCase().includes(query.toLowerCase().trim())
   );
-  return /* @__PURE__ */ jsxs24("main", { id: "main", className: "ultra-codex ultra-directory", children: [
-    /* @__PURE__ */ jsxs24("header", { className: "ultra-directory-intro", children: [
-      /* @__PURE__ */ jsx26("p", { className: "ultra-eyebrow", children: "ADVENTURE QUEST WORLD / ULTRA BOSS CODEX" }),
-      /* @__PURE__ */ jsxs24("h1", { className: "codex-heading", children: [
+  return /* @__PURE__ */ jsxs30("main", { id: "main", className: "ultra-codex ultra-directory", children: [
+    /* @__PURE__ */ jsxs30("header", { className: "ultra-directory-intro", children: [
+      /* @__PURE__ */ jsx32("p", { className: "ultra-eyebrow", children: "ADVENTURE QUEST WORLD / ULTRA BOSS CODEX" }),
+      /* @__PURE__ */ jsxs30("h1", { className: "codex-heading", children: [
         "Ultra Boss ",
-        /* @__PURE__ */ jsx26("em", { className: "codex-display", children: "Codex" })
+        /* @__PURE__ */ jsx32("em", { className: "codex-display", children: "Codex" })
       ] }),
-      /* @__PURE__ */ jsxs24("p", { "data-aqwvn-ultra-quote": "v7", children: [
-        /* @__PURE__ */ jsx26("em", { className: "aqwvn-ultra-italic-v7", children: "Hero \u0111\xE3 \u0111\u1ED5i class th\xE0nh CSS" }),
-        /* @__PURE__ */ jsx26("br", {}),
+      /* @__PURE__ */ jsxs30("p", { "data-aqwvn-ultra-quote": "v7", children: [
+        /* @__PURE__ */ jsx32("em", { className: "aqwvn-ultra-italic-v7", children: "Hero \u0111\xE3 \u0111\u1ED5i class th\xE0nh CSS" }),
+        /* @__PURE__ */ jsx32("br", {}),
         "Sao l\u1EA1i mang C\xEA \xC9t \xC9t v\xE0o map n\xE0y?",
-        /* @__PURE__ */ jsx26("br", {}),
+        /* @__PURE__ */ jsx32("br", {}),
         "Anh em tin t\xF4i!!!",
-        /* @__PURE__ */ jsx26("br", {}),
-        /* @__PURE__ */ jsx26("em", { className: "aqwvn-ultra-italic-v7", children: "Death \u0111\xE3 hi\u1EC7n h\xECnh v\xE0 c\u1EA3 team \u0111\u1EBFm s\u1ED1" })
+        /* @__PURE__ */ jsx32("br", {}),
+        /* @__PURE__ */ jsx32("em", { className: "aqwvn-ultra-italic-v7", children: "Death \u0111\xE3 hi\u1EC7n h\xECnh v\xE0 c\u1EA3 team \u0111\u1EBFm s\u1ED1" })
       ] }),
-      /* @__PURE__ */ jsxs24("div", { className: "ultra-directory-tools", children: [
-        /* @__PURE__ */ jsxs24("label", { children: [
-          /* @__PURE__ */ jsx26(Search, { size: 18 }),
-          /* @__PURE__ */ jsx26("span", { className: "sr-only", children: "T\xECm Ultra Boss" }),
-          /* @__PURE__ */ jsx26(
+      /* @__PURE__ */ jsxs30("div", { className: "ultra-directory-tools", children: [
+        /* @__PURE__ */ jsxs30("label", { children: [
+          /* @__PURE__ */ jsx32(Search, { size: 18 }),
+          /* @__PURE__ */ jsx32("span", { className: "sr-only", children: "T\xECm Ultra Boss" }),
+          /* @__PURE__ */ jsx32(
             "input",
             {
               type: "search",
@@ -97588,13 +101148,13 @@ function UltraDirectory() {
             }
           )
         ] }),
-        /* @__PURE__ */ jsx26(
+        /* @__PURE__ */ jsx32(
           "div",
           {
             className: "challenge-filters",
             role: "group",
             "aria-label": "Chu k\u1EF3 Boss",
-            children: ["all", "daily", "weekly", "seasonal"].map((value) => /* @__PURE__ */ jsx26(
+            children: ["all", "daily", "weekly", "seasonal"].map((value) => /* @__PURE__ */ jsx32(
               "button",
               {
                 "aria-pressed": category === value,
@@ -97625,19 +101185,20 @@ function UltraDirectory() {
           "ultra-speaker",
           "ultra-drago",
           "darkon-the-conductor",
-          "gramiel-the-graceful"
+          "gramiel-the-graceful",
+          "ultra-thaluneth"
         ],
         seasonal: ["kasuko", "batara-kala", "ultra-iara"]
       };
       const entries2 = [
         ...filtered.map((b) => ({
           id: b.slug,
-          name: bossDisplayName(b.slug, inspectionFor(b.slug)?.monsters.find((m) => m.id === "boss")?.canonicalName || b.name),
+          name: b.slug === "ultra-thaluneth" ? b.subtitle || "Thalu\u2019neth the Firstborn" : bossDisplayName(b.slug, inspectionFor(b.slug)?.monsters.find((m) => m.id === "boss")?.canonicalName || b.name),
           href: "/ultra-boss/" + b.slug,
           image: b.images.portrait,
           category: challengeCategoryFor(b.slug),
           location: b.location,
-          unlock: b.accessRequirements[0],
+          unlock: normalizeThalunethDisplay(b.accessRequirements[0], b.slug),
           reward: b.rewardSummary
         })),
         ...otherGuides.map((g) => ({
@@ -97650,22 +101211,22 @@ function UltraDirectory() {
       ].filter((e) => e.category === group).sort(
         (a, b) => order[group].indexOf(a.id) - order[group].indexOf(b.id)
       );
-      return entries2.length ? /* @__PURE__ */ jsxs24(
+      return entries2.length ? /* @__PURE__ */ jsxs30(
         "section",
         {
           className: "ultra-directory-group",
           "aria-labelledby": group + "-title",
           children: [
-            /* @__PURE__ */ jsx26("h2", { className: "codex-display", id: group + "-title", children: challengeLabels[group] }),
-            /* @__PURE__ */ jsx26("div", { className: "ultra-gallery", children: entries2.map((e) => /* @__PURE__ */ jsx26(BossDirectoryCard, { entry: e }, e.id)) })
+            /* @__PURE__ */ jsx32("h2", { className: "codex-display", id: group + "-title", children: challengeLabels[group] }),
+            /* @__PURE__ */ jsx32("div", { className: "ultra-gallery", children: entries2.map((e) => /* @__PURE__ */ jsx32(BossDirectoryCard, { entry: e }, e.id)) })
           ]
         },
         group
       ) : null;
     }),
-    !filtered.length && !otherGuides.length && /* @__PURE__ */ jsxs24("div", { className: "ultra-empty", children: [
-      /* @__PURE__ */ jsx26("p", { children: "Kh\xF4ng t\xECm th\u1EA5y boss ph\xF9 h\u1EE3p." }),
-      /* @__PURE__ */ jsx26(
+    !filtered.length && !otherGuides.length && /* @__PURE__ */ jsxs30("div", { className: "ultra-empty", children: [
+      /* @__PURE__ */ jsx32("p", { children: "Kh\xF4ng t\xECm th\u1EA5y boss ph\xF9 h\u1EE3p." }),
+      /* @__PURE__ */ jsx32(
         "button",
         {
           onClick: () => {
@@ -97676,46 +101237,53 @@ function UltraDirectory() {
         }
       )
     ] }),
-    category === "all" && !query && /* @__PURE__ */ jsxs24("section", { className: "ultra-section challenge-resources", children: [
-      /* @__PURE__ */ jsx26("h2", { children: "Dungeon & th\u1EED th\xE1ch kh\xE1c" }),
-      /* @__PURE__ */ jsxs24("div", { children: [
-        /* @__PURE__ */ jsxs24("a", { href: "/challenge-dungeon", children: [
+    category === "all" && !query && /* @__PURE__ */ jsxs30("section", { className: "ultra-section challenge-resources", children: [
+      /* @__PURE__ */ jsx32("h2", { children: "Dungeon & th\u1EED th\xE1ch kh\xE1c" }),
+      /* @__PURE__ */ jsxs30("div", { children: [
+        /* @__PURE__ */ jsxs30("a", { href: "/challenge-dungeon", children: [
           "Challenge Dungeon ",
-          /* @__PURE__ */ jsx26(ArrowRight3, { size: 16 })
+          /* @__PURE__ */ jsx32(ArrowRight3, { size: 16 })
         ] }),
-        /* @__PURE__ */ jsxs24("a", { href: "/other-challenges", children: [
+        /* @__PURE__ */ jsxs30("a", { href: "/other-challenges", children: [
           "Other Challenges ",
-          /* @__PURE__ */ jsx26(ArrowRight3, { size: 16 })
+          /* @__PURE__ */ jsx32(ArrowRight3, { size: 16 })
         ] })
       ] }),
-      /* @__PURE__ */ jsx26("div", { children: challengeResources.map((g) => /* @__PURE__ */ jsxs24("a", { href: g.href, children: [
-        /* @__PURE__ */ jsxs24("span", { children: [
-          /* @__PURE__ */ jsx26("small", { children: g.category === "Challenge Dungeon" ? "Dungeon Guide" : "Other Challenge" }),
+      /* @__PURE__ */ jsx32("div", { children: challengeResources.map((g) => /* @__PURE__ */ jsxs30("a", { href: g.href, children: [
+        /* @__PURE__ */ jsxs30("span", { children: [
+          /* @__PURE__ */ jsx32("small", { children: g.category === "Challenge Dungeon" ? "Dungeon Guide" : "Other Challenge" }),
           g.title
         ] }),
-        /* @__PURE__ */ jsx26(ArrowRight3, { size: 16 })
+        /* @__PURE__ */ jsx32(ArrowRight3, { size: 16 })
       ] }, g.id)) })
     ] })
   ] });
 }
-function UltraDetail({ boss }) {
-  const presentation = bossPresentation(boss.slug);
-  const monsters = inspectionFor(boss.slug)?.monsters || [];
-  const heroName = bossDisplayName(boss.slug, monsters.length === 1 ? monsters[0].canonicalName : boss.name);
-  const detail = detailFor(boss.slug);
-  const questRequirements = boss.questRequirements || [];
-  const accessRequirements = boss.accessRequirements;
-  useReveal(boss.id);
-  const { content, error, retry } = useUltraContent(boss);
-  return /* @__PURE__ */ jsx26(BossPhaseProvider, { children: /* @__PURE__ */ jsxs24(
+function UltraDetail({ boss: sourceBoss }) {
+  const boss2 = aqwvncUseMemoV1095(
+    () => normalizeThalunethDisplay(sourceBoss, sourceBoss.slug),
+    [sourceBoss]
+  );
+  return boss2.slug === "ultra-thaluneth" ? /* @__PURE__ */ jsx32(ThalunethRedesign, { boss: boss2 }) : /* @__PURE__ */ jsx32(StandardUltraDetail, { boss: boss2 });
+}
+function StandardUltraDetail({ boss: boss2 }) {
+  const presentation = bossPresentation(boss2.slug);
+  const monsters = inspectionFor(boss2.slug)?.monsters || [];
+  const heroName = boss2.slug === "ultra-thaluneth" ? boss2.subtitle : bossDisplayName(boss2.slug, monsters.length === 1 ? monsters[0].canonicalName : boss2.name);
+  const detail = detailFor(boss2.slug);
+  const questRequirements = normalizeThalunethDisplay(boss2.questRequirements || [], boss2.slug);
+  const accessRequirements = normalizeThalunethDisplay(boss2.accessRequirements, boss2.slug);
+  useReveal(boss2.id);
+  const { content, error, retry } = useUltraContent(boss2);
+  return /* @__PURE__ */ jsx32(BossPhaseProvider, { children: /* @__PURE__ */ jsxs30(
     "main",
     {
       id: "main",
       className: "ultra-codex ultra-detail",
-      style: { "--boss-accent-dark": presentation?.dark || boss.accent, "--boss-accent-light": presentation?.light || boss.accent },
+      style: { "--boss-accent-dark": presentation?.dark || boss2.accent, "--boss-accent-light": presentation?.light || boss2.accent },
       children: [
-        /* @__PURE__ */ jsxs24("div", { className: "ultra-back-row", children: [
-          /* @__PURE__ */ jsxs24(
+        /* @__PURE__ */ jsxs30("div", { className: "ultra-back-row", children: [
+          /* @__PURE__ */ jsxs30(
             "button",
             {
               className: "ultra-back",
@@ -97725,65 +101293,67 @@ function UltraDetail({ boss }) {
                 window.scrollTo(0, 0);
               },
               children: [
-                /* @__PURE__ */ jsx26(ArrowLeft, { size: 18 }),
+                /* @__PURE__ */ jsx32(ArrowLeft2, { size: 18 }),
                 "Quay l\u1EA1i"
               ]
             }
           ),
-          /* @__PURE__ */ jsx26("span", { children: "Ultra Boss Codex" })
+          /* @__PURE__ */ jsx32("span", { children: "Ultra Boss Codex" })
         ] }),
-        /* @__PURE__ */ jsxs24("section", { className: "ultra-hero", "aria-labelledby": "boss-name", children: [
-          /* @__PURE__ */ jsx26(BossOfficialTitle, { name: heroName }),
-          /* @__PURE__ */ jsxs24("div", { className: "ultra-hero-copy", children: [
-            /* @__PURE__ */ jsx26("p", { className: "ultra-subtitle", children: presentation?.ultraName || boss.name }),
-            /* @__PURE__ */ jsx26("p", { className: "ultra-description", children: detail.storyDescription }),
-            /* @__PURE__ */ jsxs24("dl", { className: "ultra-hero-meta", children: [
-              /* @__PURE__ */ jsxs24("div", { children: [
-                /* @__PURE__ */ jsx26("dt", { children: "Map" }),
-                /* @__PURE__ */ jsx26("dd", { children: boss.location })
+        /* @__PURE__ */ jsxs30("section", { className: "ultra-hero", "aria-labelledby": "boss-name", children: [
+          /* @__PURE__ */ jsx32(BossOfficialTitle, { name: heroName }),
+          /* @__PURE__ */ jsxs30("div", { className: "ultra-hero-copy", children: [
+            /* @__PURE__ */ jsx32("p", { className: "ultra-subtitle", children: presentation?.ultraName || boss2.name }),
+            /* @__PURE__ */ jsx32("p", { className: "ultra-description", children: detail.storyDescription }),
+            /* @__PURE__ */ jsxs30("dl", { className: "ultra-hero-meta", children: [
+              /* @__PURE__ */ jsxs30("div", { children: [
+                /* @__PURE__ */ jsx32("dt", { children: "Map" }),
+                /* @__PURE__ */ jsx32("dd", { children: boss2.location })
               ] }),
-              /* @__PURE__ */ jsxs24("div", { children: [
-                /* @__PURE__ */ jsx26("dt", { children: "M\u1EDF kh\xF3a" }),
-                /* @__PURE__ */ jsx26("dd", { children: accessRequirements.length ? accessRequirements.join(" ") : "\u0110i\u1EC1u ki\u1EC7n v\xE0o map ch\u01B0a x\xE1c minh." })
+              /* @__PURE__ */ jsxs30("div", { children: [
+                /* @__PURE__ */ jsx32("dt", { children: "M\u1EDF kh\xF3a" }),
+                /* @__PURE__ */ jsx32("dd", { children: accessRequirements.length ? accessRequirements.join(" ") : "\u0110i\u1EC1u ki\u1EC7n v\xE0o map ch\u01B0a x\xE1c minh." })
               ] }),
-              /* @__PURE__ */ jsxs24("div", { children: [
-                /* @__PURE__ */ jsx26("dt", { children: "\u0110i\u1EC1u ki\u1EC7n quest" }),
-                /* @__PURE__ */ jsx26("dd", { children: questRequirements.length ? questRequirements.join(" ") : "\u0110i\u1EC1u ki\u1EC7n nh\u1EADn quest ch\u01B0a x\xE1c minh." })
+              /* @__PURE__ */ jsxs30("div", { children: [
+                /* @__PURE__ */ jsx32("dt", { children: "\u0110i\u1EC1u ki\u1EC7n quest" }),
+                /* @__PURE__ */ jsx32("dd", { children: questRequirements.length ? questRequirements.join(" ") : "\u0110i\u1EC1u ki\u1EC7n nh\u1EADn quest ch\u01B0a x\xE1c minh." })
               ] }),
-              /* @__PURE__ */ jsxs24("div", { children: [
-                /* @__PURE__ */ jsx26("dt", { children: "Reset" }),
-                /* @__PURE__ */ jsxs24("dd", { children: [
+              /* @__PURE__ */ jsxs30("div", { children: [
+                /* @__PURE__ */ jsx32("dt", { children: "Reset" }),
+                /* @__PURE__ */ jsxs30("dd", { children: [
                   detail.resetInfo.label,
                   " \xB7 ",
                   detail.resetInfo.text
                 ] })
               ] })
             ] }),
-            /* @__PURE__ */ jsx26(CopyCommand, { command: boss.joinCommand })
+            /* @__PURE__ */ jsx32(CopyCommand, { command: boss2.joinCommand })
           ] }),
-          /* @__PURE__ */ jsxs24("div", { className: "ultra-hero-art", children: [
-            /* @__PURE__ */ jsx26("div", { className: "ultra-portrait-frame", children: /* @__PURE__ */ jsx26(Asset, { id: boss.images.portrait, eager: true }) }),
-            /* @__PURE__ */ jsx26("span", { className: "ultra-art-caption", children: boss.subtitle })
+          /* @__PURE__ */ jsxs30("div", { className: "ultra-hero-art", children: [
+            /* @__PURE__ */ jsx32("div", { className: "ultra-portrait-frame", children: /* @__PURE__ */ jsx32(Asset, { id: boss2.images.portrait, eager: true }) }),
+            /* @__PURE__ */ jsx32("span", { className: "ultra-art-caption", children: boss2.subtitle })
           ] })
         ] }),
-        boss.sourceContentUrl && !content && /* @__PURE__ */ jsx26("div", { className: "ultra-content-status", role: "status", children: error ? /* @__PURE__ */ jsxs24(Fragment10, { children: [
-          /* @__PURE__ */ jsx26("p", { children: error }),
-          /* @__PURE__ */ jsx26("button", { onClick: retry, children: "Th\u1EED t\u1EA3i l\u1EA1i h\u01B0\u1EDBng d\u1EABn" })
+        boss2.sourceContentUrl && !content && /* @__PURE__ */ jsx32("div", { className: "ultra-content-status", role: "status", children: error ? /* @__PURE__ */ jsxs30(Fragment12, { children: [
+          /* @__PURE__ */ jsx32("p", { children: error }),
+          /* @__PURE__ */ jsx32("button", { onClick: retry, children: "Th\u1EED t\u1EA3i l\u1EA1i h\u01B0\u1EDBng d\u1EABn" })
         ] }) : "\u0110ang t\u1EA3i ph\u1EA7n h\u01B0\u1EDBng d\u1EABn chi ti\u1EBFt\u2026" }),
-        /* @__PURE__ */ jsx26(BossPanel, { boss }),
-        boss.slug !== "darkon-the-conductor" && /* @__PURE__ */ jsx26(TauntPanel, { detail }),
-        boss.slug !== "darkon-the-conductor" && boss.slug !== "ultra-speaker" && /* @__PURE__ */ jsx26(Teams, { boss, guide: content }),
-        /* @__PURE__ */ jsx26(Equipment, { boss, guide: content }, boss.slug),
-        /* @__PURE__ */ jsx26(
+        /* @__PURE__ */ jsx32(BossPanel, { boss: boss2 }),
+        boss2.slug === "darkon-the-conductor" && /* @__PURE__ */ jsx32(DarkonTauntSection, {}),
+        boss2.slug === "ultra-thaluneth" && /* @__PURE__ */ jsx32(ThalunethPhases, {}),
+        boss2.slug !== "darkon-the-conductor" && /* @__PURE__ */ jsx32(TauntPanel, { detail }),
+        boss2.slug !== "darkon-the-conductor" && boss2.slug !== "ultra-speaker" && boss2.slug !== "ultra-thaluneth" && /* @__PURE__ */ jsx32(Teams, { boss: boss2, guide: content }),
+        /* @__PURE__ */ jsx32(Equipment, { boss: boss2, guide: content }, boss2.slug),
+        /* @__PURE__ */ jsx32(
           BossRecommendations,
           {
-            currentSlug: boss.slug
+            currentSlug: boss2.slug
           },
-          "recommendations-" + boss.slug
+          "recommendations-" + boss2.slug
         )
       ]
     }
-  ) }, boss.slug);
+  ) }, boss2.slug);
 }
 export {
   BossPhaseProvider,

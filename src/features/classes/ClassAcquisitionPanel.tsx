@@ -397,7 +397,7 @@ export function ClassAcquisitionPanel({
                     {acquisitionTabLabel(m)}
                     <small>
                       {m.variantName}
-                      {m.isAvailable === false ? " · Legacy" : ""}
+                      {m.isAvailable === false && profile.id !== aegir.id ? " · Legacy" : ""}
                     </small>
                   </span>
 

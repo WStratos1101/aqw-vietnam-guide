@@ -1,14 +1,12 @@
-/**
- * Editorial / fan encounter overlay for Thalu’neth V10.2.
- * This is NOT sourced from an official Thalu’neth monster entry.
- * All numeric constants live in the adjacent JSON file, editable post-install.
- */
-import type { EncounterPassive, EncounterSkill } from "../../types/ultra";
-import { thalunethDamageFormat } from "./thaluneth-skill-boundary";
+import type { EncounterInspection, EncounterPassive, EncounterSkill } from "../../types/ultra";
+import { normalizeThalunethSkill, thalunethDamageFormat } from "./thaluneth-skill-boundary";
 import balance from "../../content/ultra/thaluneth-v10-balance.json";
 
+import dossier from "../../content/ultra/thaluneth-presentation";
+import { choirCombatSkills, choirPassives, evolutionSkill } from "./thaluneth-choir";
+
 export type ThalunethPhase = 0 | 1 | 2;
-export const THALUNETH_PHASE_DAMAGE_LABELS = ["Physical Damage", "Magical Damage", "Magical / True Damage"] as const;
+export const THALUNETH_PHASE_DAMAGE_LABELS = dossier.design.phases.map(phase => phase.damageType);
 
 type SkillSpec = {
   name: string | null;
@@ -29,8 +27,8 @@ const specs: Record<string, SkillSpec> = Object.fromEntries(
 );
 export const THALUNETH_V10_ALLOWED = [
   ["auto", "hunter", "truth", "listen", "zone", "song"],
-  ["auto", "hunter", "truth", "listen", "zone", "song", "drowned-choir"],
-  ["auto", "hunter", "truth", "listen", "zone", "song", "drowned-choir", "catastrophe", "finale"],
+  ["auto", "hunter", "truth", "listen", "zone", "song"],
+  ["auto", "hunter", "truth", "listen", "zone", "song", "catastrophe", "finale"],
 ] as const;
 
 export function renameThalunethAuras(value: string): string {
@@ -56,7 +54,6 @@ export function rebalanceThalunethSkill(original: EncounterSkill, phase: Thalune
     targets: spec.targets,
     playerEffects: spec.playerEffects.map(renameThalunethAuras),
     bossEffects: spec.bossEffects.map(renameThalunethAuras),
-    monsterId: original.id === "drowned-choir" ? "drowned-choir" : original.monsterId,
     phase: balance.phaseNames[phase],
     source: "editor-designed-v10.2",
   };
@@ -106,7 +103,35 @@ export const EQUATION_PASSIVE: EncounterPassive = {
 export const EXTINCTION_SKILL: EncounterSkill = {
   ...balance.additionalSkill,
   damageFormat: "fixed",
+  focusBehavior: "ignored",
 };
 
 export const THALUNETH_V10_MIGRATION_RULES = balance.mechanics.migration;
 export const THALUNETH_V10_EXTINCTION_RULES = balance.mechanics.extinction;
+
+const { threshold, exponent } = dossier.design.bossShield;
+const shieldThreshold = threshold.toLocaleString("vi-VN");
+const shieldExponent = exponent.toLocaleString("vi-VN");
+const bossShield: EncounterPassive = {
+  id: "v10-boss-shield", monsterId: "boss", name: "Boss Shield", label: "Ngưỡng hấp thụ sát thương",
+  condition: `Áp dụng khi một đòn vượt ${shieldThreshold} sát thương.`,
+  effect: `Ngưỡng ${shieldThreshold}, hệ số lũy thừa ${shieldExponent}.`,
+  values: [`Ngưỡng: ${shieldThreshold}`, `Hệ số lũy thừa: ${shieldExponent}`], source: "aqwvnc-spec",
+};
+
+export function inspectionForThalunethV10(phase: ThalunethPhase): EncounterInspection {
+  const activeSkills = dossier.inspection.activeSkills
+    .filter(skill => THALUNETH_V10_ALLOWED[phase].some(id => id === skill.id))
+    .map(skill => rebalanceThalunethSkill(normalizeThalunethSkill(skill), phase));
+  activeSkills.push({ ...evolutionSkill, phase: balance.phaseNames[phase] });
+  if (phase === 2) activeSkills.push(EXTINCTION_SKILL);
+
+  const passiveSkills = dossier.inspection.passiveSkills
+    .filter(passive => passive.id !== "wrath" || phase === 2)
+    .map(rebalanceThalunethPassive);
+  return {
+    ...dossier.inspection,
+    activeSkills: [...activeSkills, ...choirCombatSkills],
+    passiveSkills: [bossShield, EQUATION_PASSIVE, ...passiveSkills, ...choirPassives],
+  };
+}

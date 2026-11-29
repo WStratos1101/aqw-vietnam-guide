@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const assets = JSON.parse(fs.readFileSync('src/content/ultra/assets.json','utf8'));
 const j=JSON.parse(fs.readFileSync('src/content/ultra/thaluneth-encounter.json','utf8'));
-test('identity weekly map 10M HP',()=>{
+test('identity weekly map 8M HP',()=>{
  assert.equal(j.boss.slug,'ultra-thaluneth');
  assert.equal(j.boss.id,j.boss.slug);
  assert.equal(j.boss.name,'Ultra Thalu’neth');
@@ -16,8 +16,8 @@ test('identity weekly map 10M HP',()=>{
  assert.equal(j.boss.challengeCategory,'weekly');
  assert.equal(j.boss.location,'ultrathaluneth');
  assert.equal(j.boss.joinCommand,'/join ultrathaluneth');
- assert.equal(j.boss.stats.find(s=>s.key==='hp').value,10_000_000);
- assert.equal(j.inspection.monsters.find(m=>m.id==='boss').maxHp,10_000_000);
+ assert.equal(j.boss.stats.find(s=>s.key==='hp').value,8_000_000);
+ assert.equal(j.inspection.monsters.find(m=>m.id==='boss').maxHp,8_000_000);
 });
 test('boss drops only a misc, quest pays exactly five Deep Insignia',()=>{
  assert.equal(j.drops.length,1);
@@ -45,17 +45,17 @@ test('Ones is non-focusable, converts damage to healing for boss',()=>{
 });
 test('The Call is focusable and transfers buffs and debuffs in opposite directions',()=>{
  const call=j.design.debuffs.find(x=>x.name==='The Call');
- assert(call);assert.equal(call.durationSeconds,5);assert.equal(call.focusable,true);
+ assert(call);assert.equal(call.durationSeconds,8);assert.equal(call.transferDurationSeconds,5);assert.equal(call.focusable,true);
  assert.equal(call.transfer.alliedBuffsTo,'boss');assert.equal(call.transfer.bossDebuffsTo,'party');
  assert.equal(call.transfer.mode,'transfer-not-copy');
  const attack=j.inspection.activeSkills.find(x=>x.name==='The Call');
  assert.equal(attack.focusBehavior,'respected');
- assert(!attack.playerEffects.some(x=>/stun|choáng/i.test(x)));
+ assert(!attack.playerEffects.some(x=>/(?<!Không gây )Stun|choáng/i.test(x)));
 });
 test('mechanics phases stats consistent',()=>{
- assert.equal(j.boss.mechanics.length,10);assert.equal(j.inspection.activeSkills.length,9);
+ assert.equal(j.boss.mechanics.length,12);assert.equal(j.inspection.activeSkills.length,8);
  assert.equal(j.design.phases.length,3);
- const ids=new Set(j.boss.mechanics.map(x=>x.id));assert.equal(ids.size,10);
+ const ids=new Set(j.boss.mechanics.map(x=>x.id));assert.equal(ids.size,12);
  for(const phase of j.design.phases){assert(phase.startHpPercent>phase.endHpPercent);for(const id of phase.mechanics)assert(ids.has(id),id);}
  const sourceIds=new Set(j.boss.sources.map(x=>x.id));
  for(const x of [...j.boss.stats,...j.boss.mechanics,...j.boss.recommendedTeams,...j.boss.equipmentRoutes])assert(sourceIds.has(x.source));
@@ -72,33 +72,33 @@ test('no fan-concept labels or retired entity name in public view',()=>{
  assert(!/fan.concept|fan.made|phi chính thức|ishar[’'-]?mla|heart of the seaborn/i.test(text));
 });
 
-test('5-second debuff duration across canonical stats, mechanics, and attacks',()=>{
+test('Ones and The Call durations agree across canonical stats and attacks',()=>{
   const data=JSON.stringify(j);
   assert(!data.includes('25 giây'), 'stale 25-second duration');
-  for(const [id,key] of [['ones','ones-duration'],['the-call','the-call-duration']]){
-    assert.equal(j.design.debuffs.find(x=>x.id===id).durationSeconds,5);
-    assert.equal(j.combat.stats.find(x=>x.key===key).value,5);
+  for(const [id,key,duration] of [['ones','ones-duration',5],['the-call','the-call-duration',8]]){
+    assert.equal(j.design.debuffs.find(x=>x.id===id).durationSeconds,duration);
+    assert.equal(j.combat.stats.find(x=>x.key===key).value,duration);
   }
   assert.equal(j.inspection.activeSkills.find(x=>x.name==='Ones').focusBehavior,'ignored');
   assert.equal(j.inspection.activeSkills.find(x=>x.name==='The Call').focusBehavior,'respected');
 });
 test('Drowned Choir always spawns outside Zone with one tank and three outside attackers',()=>{
   const p=j.design.choirZoneProtocol;
-  assert.deepEqual(p.triggerHpPercent,[70,35]);
+  assert.deepEqual(p.triggerHpPercent,[100,70,35]);
   assert.equal(p.choirSpawnPosition,'outside-zone');
   assert.equal(p.zonePlayerCount,1);
   assert.equal(p.outsidePlayerCount,3);
-  assert.equal(p.zonePlayerMustTauntBoss,true);
+  assert.equal(p.zonePlayerMustTauntBoss,false);
   assert.equal(p.choirDamageEligiblePosition,'outside-zone');
   assert.equal(p.choirDamageFromInsideZone,false);
-  assert.equal(p.choirHp,300_000);
+  assert.equal(p.choirHp,200_000);
   assert.equal(p.choirTimeoutSeconds,18);
   assert.equal(p.positions.find(x=>x.position==='inside-zone').target,"Thalu’neth the Firstborn");
   assert.equal(p.positions.find(x=>x.position==='outside-zone').target,'Drowned Choir');
-  for(const phase of j.design.phases.filter(x=>x.order>1)){assert(phase.tactics.includes('ngoài Zone'));assert(phase.tactics.includes('Taunt'));}
+  for(const phase of j.design.phases) assert.ok(phase.mechanics.includes('drowned-choir'));
 });
 test('Ones-to-Choir exception and Weekly reward remain intact',()=>{
-  assert(j.design.exceptions.some(x=>x.includes('Drowned Choir')&&x.includes('Ones')));
+  assert.match(j.inspection.activeSkills.find(x=>x.id==='truth').playerEffects.join(' '),/có thể tấn công Drowned Choir/);
   assert.equal(j.drops[0].name,'The peace before');
   assert.equal(j.drops.length,1);
   assert.deepEqual(j.rewardExchange.rewards,[{id:'seaborn-insigina',name:'Deep Insignia',quantity:5,method:'quest-reward'}]);
@@ -106,11 +106,11 @@ test('Ones-to-Choir exception and Weekly reward remain intact',()=>{
 
 test('Zone and Drowned Choir retain their specified failure penalties without a new damage penalty',()=>{
  const failures=new Map(j.design.failConditions.map(rule=>[rule.id,rule]));
- assert.equal(failures.get('zone-failure').result,'35% HP tối đa toàn đội, boss +1 Wrath');
- assert.equal(failures.get('drowned-choir-failure').result,'55% HP tối đa toàn đội, boss +2 Wrath');
- assert.match(failures.get('drowned-choir-zone-positioning').result,/không có hình phạt sát thương mới/);
+ assert.match(failures.get('zone-failure').result,/35%.*Pha 3 tăng 1 Migration/);
+ assert.match(failures.get('drowned-choir-failure').result,/20%.*1.000.000 HP/);
+ assert.match(failures.get('evolution').result,/5 giây.*100.000.000.*1 HP/);
  assert.equal(j.design.choirZoneProtocol.zoneActiveDuringChoir,true);
- assert.match(j.design.choirZoneProtocol.tauntSwap,/luôn giữ đúng một người trong Zone/);
+ assert.equal(j.design.choirZoneProtocol.normalAttackCyclePausedDuringChoir,false);
 });
 test('supplied PNGs are registered independently with original dimensions',()=>{
  for (const [monsterId, assetId, localPath, width, height] of [

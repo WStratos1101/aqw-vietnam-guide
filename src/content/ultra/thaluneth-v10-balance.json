@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "10.2",
+  "schemaVersion": "11",
   "status": "custom-fan-design-not-official-aqw-data",
   "bossSlug": "ultra-thaluneth",
   "references": [
@@ -70,7 +70,110 @@
       "normalAttacksPausedWhileCasting": true,
       "consumeMigrationStacksOnCast": 5,
       "bossIncomingDamageIncreasePercent": 100,
-      "bossVulnerabilityWindow": "Trong 20 giây niệm"
+      "bossVulnerabilityWindow": "Trong 20 giây niệm",
+      "ignoresTaunt": true,
+      "exclusiveWith": "evolution",
+      "controller": "boss"
+    },
+    "rotations": {
+      "independentControllers": [
+        "boss",
+        "drowned-choir"
+      ],
+      "statePerController": [
+        "rotation",
+        "cooldowns",
+        "target",
+        "focus",
+        "buffs",
+        "debuffs",
+        "special-triggers"
+      ],
+      "bossPausesWhileChoirAlive": false,
+      "choirNukePausesBoss": false
+    },
+    "zone": {
+      "cooldownSeconds": 29,
+      "requiredEligiblePlayers": 1,
+      "continuousOccupancySeconds": 4,
+      "ineligibleEffects": [
+        "Ones",
+        "The Call"
+      ],
+      "deferWindowUntilClearOfPartyWideOnes": true,
+      "pausesCombat": false,
+      "success": {
+        "partyTideOfErosionRemoved": 2,
+        "holderEquationRemovedUpTo": 2,
+        "phase3MigrationDelta": -1
+      },
+      "failure": {
+        "partyMaxHpDamagePercent": 35,
+        "phase3MigrationDelta": 1
+      }
+    },
+    "transition": {
+      "irreversible": true,
+      "advancesAtMostOnePhasePerEvent": true,
+      "order": [
+        "resolve-all-damage-in-event",
+        "resolve-choir-death-and-remove-owned-effects",
+        "evaluate-current-phase-hp-gate",
+        "arm-evolution-if-choir-alive",
+        "otherwise-advance-one-phase-or-complete",
+        "activate-choir-once-after-successful-transition"
+      ],
+      "gates": [
+        {
+          "phase": 1,
+          "bossHpAtOrBelow": 5600000,
+          "success": "phase-2"
+        },
+        {
+          "phase": 2,
+          "bossHpAtOrBelow": 2800000,
+          "success": "phase-3"
+        },
+        {
+          "phase": 3,
+          "bossHpAtOrBelow": 0,
+          "success": "encounter-complete"
+        }
+      ],
+      "newlyActivatedChoirAffectedByCompletedEvent": false,
+      "phaseGateEvaluation": "once-per-fully-resolved-damage-event",
+      "cannotCompleteWhileEvolutionArmed": true
+    },
+    "evolution": {
+      "name": "Evolution",
+      "controller": "boss",
+      "type": "Charge / Nuke",
+      "damageType": "True Damage",
+      "damage": 100000000,
+      "castSeconds": 5,
+      "targets": "all-active-players",
+      "alwaysHits": true,
+      "cannotDodge": true,
+      "cannotCrit": true,
+      "ignoresFocus": true,
+      "ignoresTaunt": true,
+      "interruptible": false,
+      "conditionalCooldown": true,
+      "trigger": "reach-current-hp-gate-with-choir-alive",
+      "finalPhaseHpLock": 1,
+      "lockPendingTransition": true,
+      "blockExtraSummons": true,
+      "pausesBossOrdinaryRotation": true,
+      "maxCastsPerEncounter": 1,
+      "cancelledByChoirDeath": false,
+      "cancelledByHealing": false,
+      "healingClearsHpLock": false,
+      "vulnerabilityPercent": 0,
+      "appliesExtinctionDot": false,
+      "exclusiveWith": "extinction-of-humanity",
+      "castPriority": "evolution",
+      "preemption": "end-humanity-cast-and-vulnerability-without-refunding-consumed-migration",
+      "message": "All life shall return to the One."
     }
   },
   "skills": {
@@ -78,7 +181,7 @@
       "name": "Auto Attack",
       "type": "Physical",
       "cooldown": "2,5 giây",
-      "activation": "Tự động mỗi 2,5 giây khi không niệm Extinction.",
+      "activation": "Tự động mỗi 2,5 giây, tạm dừng khi boss niệm Evolution hoặc Extinction of Humanity.",
       "phaseDamage": [
         "850–1.150",
         "1.100–1.450",
@@ -147,7 +250,7 @@
       "playerEffects": [
         "Cả 4 người chơi nhận Ones trong 5 giây, bất kể Focus.",
         "Trong 5 giây này, mỗi điểm sát thương gây lên Thalu’neth chuyển thành 1 điểm hồi máu cho boss (1:1).",
-        "Người có Ones có thể tấn công Drowned Choir, nhưng tuyệt đối không gây sát thương lên Thalu’neth."
+        "Người có Ones có thể tấn công Drowned Choir khi đứng ngoài Zone. Dừng đánh Thalu’neth cho đến khi Ones hết."
       ],
       "bossEffects": []
     },
@@ -166,7 +269,8 @@
       "playerEffects": [
         "Áp The Call trong 8 giây: -20% Haste và -20% hồi máu nhận vào.",
         "Người mang The Call không được dùng để hoàn thành cửa sổ Zone 4 giây.",
-        "Người còn sạch dấu chuẩn bị Taunt thay trước Zone."
+        "Người còn sạch dấu chuẩn bị Taunt thay trước Zone.",
+        "Trong 5 giây đầu, The Call chuyển các buff hợp lệ từ đồng minh sang boss và debuff hợp lệ từ boss sang đồng minh. Áp dụng cho cả hiệu ứng có sẵn và mới nhận. Không chuyển hiệu ứng thuộc Drowned Choir, trạng thái pha, Migration hay nội tại bất biến. Không gây Stun."
       ],
       "bossEffects": [],
       "phaseDamageTypes": [
@@ -184,7 +288,7 @@
       "name": "Sanctuary of the Sunless Sea",
       "type": "Zone / Cleanse",
       "cooldown": "29 giây",
-      "activation": "Zone mở mỗi 29 giây; cần đứng liên tục 4 giây.",
+      "activation": "Hồi chiêu 29 giây. Dời cửa sổ kiểm tra 4 giây nếu trùng Ones toàn đội, giao tranh vẫn tiếp diễn.",
       "phaseDamage": [
         "Không gây sát thương",
         "Không gây sát thương",
@@ -197,7 +301,8 @@
         "Một người không mang Ones hoặc The Call đứng trong Zone liên tục 4 giây.",
         "Thành công: xóa 2 tầng Tide of Erosion trên cả đội và tối đa 2 tầng Equation khỏi người đứng Zone.",
         "Phase 3: Zone hợp lệ giảm 1 Migration; thất bại tăng 1 Migration.",
-        "Khi Drowned Choir tồn tại: 1 người giữ Zone/Taunt boss; 3 người còn lại hạ Drowned Choir."
+        "Thất bại: cả đội chịu 35% HP tối đa.",
+        "Đội hình đề xuất khi Choir còn sống: 1 người giữ boss trong Zone, 3 người đánh Choir ngoài Zone."
       ],
       "bossEffects": []
     },
@@ -214,8 +319,8 @@
       "damageFormat": "range",
       "targets": "Toàn bộ 4 người chơi",
       "playerEffects": [
-        "Áp 1 tầng Tide of Erosion trong 24 giây, tối đa 5 tầng.",
-        "Mỗi tầng Tide of Erosion: -6% Defense; Zone thành công xóa 2 tầng cho cả đội."
+        "Áp 1 tầng Tide of Erosion trong 24 giây. Song cộng tầng đến ngưỡng 5.",
+        "Mỗi tầng Tide of Erosion: -6% Defense. Zone thành công xóa 2 tầng cho cả đội."
       ],
       "bossEffects": [],
       "phaseDamageTypes": [
@@ -227,28 +332,6 @@
         "Physical / AoE",
         "Magical / AoE",
         "Magical / AoE"
-      ]
-    },
-    "drowned-choir": {
-      "name": "Drowned Choir",
-      "type": "Summon / Objective",
-      "cooldown": "42 giây",
-      "activation": "Triệu hồi Drowned Choir từ Phase 2, thời hạn phá là 18 giây.",
-      "phaseDamage": [
-        "Không xuất hiện",
-        "Không gây sát thương trực tiếp",
-        "Không gây sát thương trực tiếp"
-      ],
-      "damageType": "Summon",
-      "damageFormat": "conditional",
-      "targets": "Drowned Choir · mục tiêu phụ",
-      "playerEffects": [
-        "Một người giữ Thalu’neth/Zone; ba người khác hạ Drowned Choir trước 18 giây.",
-        "Phase 3: hạ Drowned Choir đúng hạn giảm 1 Migration. Để Drowned Choir tồn tại quá hạn tăng 1 Migration.",
-        "Không tự động suy diễn sát thương/HP của Drowned Choir; giữ thông số add từ V4."
-      ],
-      "bossEffects": [
-        "Drowned Choir còn sống có thể làm Catastrophe nguy hiểm hơn."
       ]
     },
     "catastrophe": {
@@ -310,15 +393,309 @@
     "damage": "100.000.000",
     "damageFormat": "fixed",
     "damageType": "True Damage",
-    "targets": "Tất cả 4 người chơi",
+    "targets": "Tất cả người chơi còn hoạt động",
     "playerEffects": [
       "Đòn nuke gây đúng 100.000.000 True Damage cho từng mục tiêu; luôn trúng, không thể né, không chí mạng, bỏ qua Focus/Taunt.",
-      "Sau nuke, những người còn sống nhận DoT Extinction."
+      "Sau nuke, người sống sót nhận DoT Extinction: 2.000.000 sát thương mỗi 2 giây trong 10 giây."
     ],
     "bossEffects": [
-      "Xóa toàn bộ 5 stack Migration; sát thương nhận vào tăng 100%."
+      "Xóa 5 stack Migration khi bắt đầu niệm. Thalu’neth nhận thêm 100% sát thương trong 20 giây niệm."
     ],
     "phase": "Tidal Calamity",
     "source": "editor-designed-v10"
+  },
+  "choir": {
+    "monsterId": "drowned-choir",
+    "level": 100,
+    "maxHp": 200000,
+    "baseDamageResistancePercent": 25,
+    "primaryDamageType": "Physical Damage",
+    "specialDamageType": "True Damage",
+    "lifecycle": {
+      "activationPhases": [
+        1,
+        2,
+        3
+      ],
+      "startsActive": true,
+      "requiresSuccessfulTransition": true,
+      "sharedSlot": true,
+      "maxActive": 1,
+      "maxActivationsPerPhase": 1,
+      "maxActivationsPerEncounter": 3,
+      "resetOnActivation": [
+        "hp-to-max",
+        "stacks",
+        "temporary-effects",
+        "cooldowns",
+        "target",
+        "focus",
+        "full-stack-timer",
+        "nuke-timer"
+      ],
+      "respawnsWithinPhase": false
+    },
+    "protection": {
+      "bossIncomingDamageMultiplier": 0.5,
+      "bossTargetable": true,
+      "activeWhileChoirAlive": true
+    },
+    "damageEligibility": {
+      "position": "outside-zone",
+      "requiresBossFocus": false,
+      "requiresLivingTank": false,
+      "minimumActivePlayers": null
+    },
+    "effects": {
+      "lifetime": "choir-instance",
+      "stackDecay": false,
+      "refreshRequired": false,
+      "nukeConsumesStacks": false,
+      "removeOwnedEffectsOnDeathFrom": [
+        "self",
+        "boss",
+        "affected-players"
+      ],
+      "transferable": false,
+      "preserveUnrelatedEffects": true,
+      "reverseCompletedDamageOrHealing": false
+    },
+    "fullStackSeconds": 15,
+    "objectiveSeconds": 18,
+    "baselineAssumes": [
+      "successful-hits",
+      "uninterrupted-combat",
+      "no-additional-haste"
+    ],
+    "attacks": {
+      "nameless-slash": {
+        "name": "Nameless Slash",
+        "damageType": "Physical Damage",
+        "damage": {
+          "min": 400,
+          "max": 550
+        },
+        "cooldownSeconds": 3,
+        "initialSeconds": 1,
+        "targets": 1,
+        "focus": "respected",
+        "effects": {
+          "Tidal Momentum": {
+            "target": "self",
+            "stacks": 5,
+            "modifiers": {
+              "Haste": 1
+            },
+            "trigger": "hit"
+          }
+        }
+      },
+      "hunters-equation": {
+        "name": "Hunter's Equation",
+        "damageType": "Physical Damage",
+        "damage": {
+          "min": 500,
+          "max": 700
+        },
+        "cooldownSeconds": 6,
+        "initialSeconds": 2,
+        "targets": 1,
+        "focus": "respected",
+        "effects": {
+          "Predator's Insight": {
+            "target": "self",
+            "stacks": 3,
+            "modifiers": {
+              "Crit Chance": 2,
+              "Crit Damage": 1
+            },
+            "trigger": "hit"
+          },
+          "Prey's Smell": {
+            "target": "hit-player",
+            "stacks": 3,
+            "modifiers": {
+              "Damage Resistance": -2,
+              "Hit Chance": -1
+            },
+            "trigger": "hit"
+          }
+        }
+      },
+      "covenant-of-the-still-sea": {
+        "name": "Covenant of the Still Sea",
+        "damageType": "Physical Damage",
+        "damage": {
+          "min": 550,
+          "max": 750
+        },
+        "cooldownSeconds": 7,
+        "initialSeconds": 5,
+        "targets": 1,
+        "focus": "respected",
+        "effects": {
+          "Life Steal": {
+            "target": "self",
+            "inflictedDamagePercent": 15,
+            "maxHealPercentOfOwnMaxHp": 1
+          },
+          "Abyssal Sanctuary": {
+            "target": "self",
+            "stacks": 1,
+            "modifiers": {
+              "Damage Resistance": 8
+            },
+            "trigger": "activation"
+          },
+          "Oath of Drowning": {
+            "target": "hit-player",
+            "stacks": 1,
+            "modifiers": {
+              "All Out": -4
+            },
+            "trigger": "hit"
+          }
+        }
+      },
+      "migration-of-the-firstborn": {
+        "name": "Migration of the Firstborn",
+        "damageType": "Physical Damage",
+        "damage": {
+          "min": 650,
+          "max": 900
+        },
+        "cooldownSeconds": 6,
+        "initialSeconds": 3,
+        "targets": 2,
+        "focus": "respected",
+        "effects": {
+          "Equation Break": {
+            "target": "self",
+            "stacks": 3,
+            "modifiers": {
+              "All Out": 1,
+              "Haste": 1,
+              "All In": -1
+            },
+            "trigger": "successful-activation",
+            "maxStacksPerCast": 1
+          },
+          "Erosion": {
+            "target": "hit-player",
+            "stacks": 3,
+            "modifiers": {
+              "Dodge": -1,
+              "All Out": -1
+            },
+            "trigger": "hit"
+          },
+          "Abyssal Precision (Crit Damage)": {
+            "target": "self",
+            "stacks": 1,
+            "modifiers": {
+              "Crit Damage": 5
+            },
+            "trigger": "hit",
+            "requiresPreySmellStacks": 2
+          },
+          "Abyssal Precision (Hit Chance)": {
+            "target": "self",
+            "stacks": 1,
+            "modifiers": {
+              "Hit Chance": 10
+            },
+            "trigger": "hit",
+            "requiresPreySmellStacks": 3
+          }
+        }
+      }
+    },
+    "nuke": {
+      "id": "extinction-of-the-nameless",
+      "name": "Extinction of the Nameless",
+      "controller": "drowned-choir",
+      "triggerSecondsAfterActivation": 18,
+      "requiresAlive": true,
+      "maxActivationsPerPhase": 1,
+      "damage": {
+        "type": "True Damage",
+        "targetMaxHpPercent": 20,
+        "fixed": true
+      },
+      "targets": "all-active-players",
+      "alwaysHits": true,
+      "cannotDodge": true,
+      "cannotCrit": true,
+      "ignoresFocus": true,
+      "ignoresTaunt": true,
+      "conditionalCooldown": true,
+      "stackRead": "snapshot-at-activation",
+      "consumesStacks": false,
+      "predatorInsight": {
+        "perStack": {
+          "Crit Damage": 1,
+          "Crit Chance": 0.5,
+          "Hit Chance": 0.5
+        },
+        "maxStacks": 3
+      },
+      "dot": {
+        "type": "Damage over Time",
+        "trueDamage": false,
+        "tickSeconds": 2,
+        "damagePerCombinedStack": 50,
+        "maxCombinedStacks": 6,
+        "effects": [
+          "Erosion",
+          "Prey's Smell"
+        ],
+        "target": "each-affected-player"
+      },
+      "tidalMomentum": {
+        "damageResistancePercentPerStack": 1,
+        "maxStacks": 5
+      },
+      "equationBreak": {
+        "target": "boss",
+        "healHp": 1000000,
+        "capHealingAtMaxHp": true,
+        "scalesWithStacks": false,
+        "modifiers": {
+          "Hit Chance": 5,
+          "Crit Chance": 5
+        }
+      },
+      "migration": {
+        "phase": 3,
+        "delta": 1
+      },
+      "despawnsChoir": false,
+      "repeats": false,
+      "pausesBossRotation": false
+    },
+    "timelyClear": {
+      "phase": 3,
+      "beforeSeconds": 18,
+      "migrationDelta": -1
+    },
+    "passives": {
+      "fathomless-instinct": {
+        "name": "Fathomless Instinct",
+        "modifiers": {
+          "Hit Chance": 10,
+          "Crit Chance": 5
+        }
+      },
+      "corrupted-covenant": {
+        "name": "Corrupted Covenant",
+        "usesBaseDamageResistance": true
+      },
+      "hunter-song": {
+        "name": "Hunter Song",
+        "modifiers": {
+          "Crit Damage": 15
+        }
+      }
+    }
   }
 }

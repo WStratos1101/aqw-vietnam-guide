@@ -126,10 +126,21 @@ The repo's `scripts/build-farm-v2.mjs` is the data generator, not a coverage-v1 
 - QA PASS. 37/37 test sau build, Chromium 40/40, 20/20 ảnh khớp nguồn và hash, 703 record ngoài batch giữ nguyên. Batch 011 chưa chạy. [QA](../../artifacts/qa/batch-010/verification.json)
 
 
-## BATCH 012 — PARTIAL (2026-11-28)
+## BATCH 011 — PARTIAL (2026-11-29)
 
-- 20 ID, 286 khóa. Audit sau sửa còn 22 missing, 131 in_progress và 133 complete. Chứng minh 16 khóa N/A ở bước nhận shop/merge. Còn thiếu xác minh tại game hoặc material leaf ở từng hồ sơ. [Báo cáo](BATCH-012.md) · [Ledger](BATCH-012-evidence.csv) · [Trường còn mở](BATCH-012-unresolved.csv)
-- QA PASS. git diff --check, typecheck, lint và production build PASS. Regenerate Farm, bundle và prerender cuối thành công. 17/17 test targeted, 40/40 test sau build và 40/40 ca Chromium tại 375px/1440px. Batch 013 chưa chạy.
+- Đối chiếu 20 ID và 224 khóa gốc. Audit còn 14 missing, 112 in_progress, 94 complete và 4 UNOBSERVED. Bổ sung 15 boost, phục hồi nguyên liệu từng lượt cho 5 item, chứng minh 14 bước Merge có trường quest N/A và kiểm 20/20 ảnh local. [Báo cáo](BATCH-011.md) · [Ledger](BATCH-011-evidence.csv)
+- Còn mở boost âm tính, cấp trang bị, membership/availability và nguồn nguyên liệu phụ. TypeScript, lint, build, 3/3 test Batch 011 và 20/20 ca DOM đạt. QA FAIL vì sáu lỗi đã tái hiện trên dữ liệu trước sửa. Chromium bị chặn. Lượt này dừng ở Batch 011. [QA](../../artifacts/qa/batch-011/verification.json)
+
+
+## BATCH 012 — PARTIAL (2026-11-29)
+
+- Audit 286 khóa gốc còn 19 missing, 132 in_progress, 135 complete và 0 UNOBSERVED. Đã bổ sung ba tuyến Merge, chứng thực rarity Seasonal của Shadow Dragon Shinobi và cấp 50 của ShadowScythe General. Scanner còn báo missing cho 16 khóa gốc có bằng chứng N/A và một khóa của tuyến đổi Hollowborn. [Báo cáo](BATCH-012.md) · [Ledger](BATCH-012-evidence.csv)
+- Còn thiếu ba nhãn rarity Class, xác minh boost âm tính, availability trực tiếp và một số nhánh nguyên liệu. 7/7 test riêng, 20/20 ca DOM và 20/20 ảnh đạt. QA tổng FAIL vì năm lỗi hồi quy đã tái hiện trên baseline. Chromium bị sandbox chặn. Batch kế tiếp là 013.
+
+## BATCH 012 — PARTIAL (2026-11-28, kiểm tra lại)
+
+- 20 ID, 286 khóa gốc. Audit mới còn 20 missing, 132 in_progress và 134 complete. Lượt này hai availability từ missing sang in_progress và cấp 80 của Hollowborn Vindicator được xác minh. Ba khóa mới thuộc đường đổi Hollowborn Oblivion Blade. Scanner còn 16 khóa gốc và một khóa mới đã có nguồn chứng minh N/A đúng bước. [Báo cáo](BATCH-012.md) · [Ledger](BATCH-012-evidence.csv) · [Trường còn mở](BATCH-012-unresolved.csv)
+- Còn thiếu rarity Class, xác minh boost âm tính, nhánh nguyên liệu và trạng thái live hoặc seasonal. Đã rà 20/20 ảnh local bằng hash, link nguồn và giải mã. Build, typecheck, lint, 18/18 test tập trung và 20/20 ca DOM đạt. QA tổng FAIL vì hai lỗi hồi quy đã có và Chromium bị sandbox chặn. Batch 013 là batch kế tiếp trong gói.
 
 
 ## BATCH 013 — PARTIAL (2026-11-28)
@@ -138,7 +149,40 @@ The repo's `scripts/build-farm-v2.mjs` is the data generator, not a coverage-v1 
 - QA PASS. git diff --check, typecheck, lint, production build và prerender PASS. 18/18 test targeted, 41/41 test sau build, Chromium 40/40 ca ở 375px và 1440px. Registry giữ nguyên 804 quest cũ, thêm đúng một quest Raask. Batch 014 chưa chạy.
 
 
+- Lượt 29/11 cập nhật 15 route Merge, gồm phí 100.000 Gold của StoneCrusher và NPC/điều kiện vào shop. Đối chiếu 68 quest và 20/20 ảnh. Audit sau vẫn có 19 missing, 182 in_progress, 193 complete và 1 unobserved trên 395 khóa gốc. QA tổng FAIL do 6 lỗi đã tái hiện trước sửa và Chromium bị sandbox chặn. Typecheck, lint, build, 5/5 test riêng và 20/20 kiểm tra DOM đạt. [Báo cáo lượt mới](BATCH-013.md) · [Ledger](BATCH-013-evidence.csv)
+
 ## BATCH 014 — PARTIAL (2026-11-28)
 
 - 20 ID, 296 khóa. Audit sau sửa còn 6 missing, 115 in_progress, 171 complete và 4 unobserved. Có 5 trường Shop/Merge có chứng cứ N/A. Hai tuyến Adept giữ đúng Artifact Hunting và Astral Mantle tách Valiance/Elysium. [Báo cáo](BATCH-014.md) · [Ledger](BATCH-014-evidence.csv) · [Trường còn mở](BATCH-014-unresolved.csv)
 - QA PASS. git diff --check, typecheck, lint, production build và prerender PASS. 18/18 test targeted, 41/41 test sau build, Chromium 40/40 ca ở 375px và 1440px. Batch 015 chưa chạy.
+
+### Kiểm tra lại Batch 014 ngày 2026-11-29
+
+- Cả 20 ID PARTIAL. Trong 296 khóa gốc còn 5 missing, 115 in_progress, 171 complete và 5 UNOBSERVED. Panel thật của Lae có thêm một khóa complete. Đã tính lại chuỗi Merge mũ Shogun, tránh cộng hai lần lượt Lae và xác minh NPC/điều kiện mở shop. Còn rarity ArchMage, boost âm tính, availability và các nhánh nguyên liệu chưa xác minh. [Báo cáo](BATCH-014.md) · [Ledger](BATCH-014-evidence.csv) · [Trường còn mở](BATCH-014-unresolved.csv)
+- Đối chiếu 20/20 ảnh và 54 panel quest. Build, TypeScript, lint và 7/7 test riêng đạt. QA tổng FAIL do sáu ca hồi quy tái hiện từ baseline và trình duyệt bị chặn. Batch kế tiếp là 015. [QA](../../artifacts/qa/batch-014/nov29-verification.json)
+
+## BATCH 015 — PARTIAL (2026-11-29)
+
+- 20 ID và 202 khóa gốc. Audit sau có 54 complete, 127 in_progress, 15 missing, 5 N/A và 1 UNOBSERVED. Năm Boost, một Base Level và bốn kế hoạch nguyên liệu chuyển complete. 15 missing về nguyên liệu từng quest có chứng cứ N/A ở bước nhận trực tiếp bằng merge. Scanner v1 vẫn ghi missing. Mở lại 14 nhãn không boost thiếu nguồn. [Báo cáo](BATCH-015.md) · [Sổ bằng chứng](BATCH-015-evidence.csv) · [Audit sau](audits/batch-015-after/coverage-all.json)
+- 20 ảnh local đã đối chiếu ảnh gốc đúng biến thể, hash, decode và contact sheet. Còn nguồn boost âm tính, Base Level, availability trong game và các nhánh vật liệu lồng sâu. Wiki item và Doom Merge mâu thuẫn 15/20 Dark Spirit Orb, kế hoạch dùng 20 theo bảng shop và guide gốc.
+- Chạy generator, 6/6 targeted, 3/3 DOM, TypeScript, lint, production build và prerender thành công. QA tổng FAIL vì 5 lỗi suite Farm tái hiện từ baseline. Browser QA bị môi trường chặn. Checkpoint chính thức PARTIAL / QA FAIL trong gói batch.
+- Mục kế tiếp theo manifest là BATCH 016. Phiên này chỉ chạy 015.
+
+## BATCH 016 — PARTIAL (2026-11-29)
+
+- Cả 20 ID đã được rà. Trong 250 khóa gốc, audit sau có 133 complete, 109 in_progress và 8 missing. Thêm 3 khóa cho tuyến Juggernaut với 2 complete và 1 in_progress. Xác minh 11 Boost, 3 Base Level và 20 ảnh local. [Báo cáo](BATCH-016.md) · [Sổ bằng chứng](BATCH-016-evidence.csv) · [Audit sau](audits/batch-016-after/coverage-all.json)
+- Scanner v1 còn báo missing cho bảy giao dịch Chaos Avenger giá 0 AC dùng chung quest mở shop và một bước đổi Dual Crystal tại Yulgar. Cả tám trường có bằng chứng N/A ở bước nhận trực tiếp. Còn 9 Boost âm tính thiếu chứng cứ, Base Level của 17 món, availability trong game, membership của Corrupted Dragon Slayer và các tổng nguyên liệu phụ thuộc.
+- Targeted 5/5, smoke DOM 3/3, TypeScript, lint và production build thành công. QA tổng FAIL vì 5 lỗi suite Farm có sẵn trước sửa. Chromium và WebKit chưa chạy được QA trang. Checkpoint chính thức PARTIAL / QA FAIL trong gói batch.
+- Mục kế tiếp theo manifest là BATCH 017. Phiên này chỉ chạy 016.
+
+## BATCH 017 — PARTIAL (2026-11-29)
+
+- 20 ID, 285 khóa. Audit sau có 158 complete, 119 in_progress, 8 missing và 0 UNOBSERVED. Xác minh 12 Boost, bốn Base Level và hai tổng nguyên liệu. Sáu giao dịch Merge và ba khóa Contract With the Abyss có chứng cứ N/A. Scanner v1 vẫn ghi các trạng thái cấu trúc tương ứng. Đã mở lại tám Boost âm tính thiếu nguồn. [Báo cáo](BATCH-017.md) · [Sổ bằng chứng](BATCH-017-evidence.csv) · [Audit sau](audits/batch-017-after/coverage-all.json)
+- Xác nhận 20/20 ảnh local và 62 panel quest. Còn thiếu hai Rarity Class, chứng cứ âm tính cho tám Boost, Base Level, availability trong game và một số nhánh nguyên liệu.
+- Targeted 5/5, DOM 20/20, TypeScript, lint và production build đạt. QA tổng FAIL vì năm ca liên quan đã có trong baseline. Chromium và WebKit lỗi lúc khởi chạy. Checkpoint chính thức PARTIAL / QA FAIL. Batch kế tiếp theo manifest là 018.
+
+## BATCH 018 — PARTIAL (2026-11-29)
+
+- Đối chiếu 20 ID, đủ 265 khóa gốc. Audit sau có 132 complete, 123 in_progress, 7 missing, 2 not_applicable và 1 UNOBSERVED. Đã bổ sung 10 Boost và ba cây nguyên liệu OR. Bảy missing có chứng cứ N/A ở bước nhận bằng Merge. Thêm tuyến Zoshi và lựa chọn quest từ Sword of Nulgath. [Báo cáo](BATCH-018.md) · [Sổ bằng chứng](BATCH-018-evidence.csv) · [Audit sau](audits/batch-018-after/coverage-all.json)
+- Đối chiếu 20 ảnh local về nguồn, hash và decode. Còn mở chứng cứ Boost âm tính, một số Membership, Base Level, availability trong game và các nhánh farm nguyên liệu sâu. Scanner v1 vẫn ghi bảy giao dịch Merge là missing.
+- Targeted 6/6, DOM 22/22, TypeScript, lint và production build đạt. Suite liên quan 73/82 với cùng chín ca lỗi baseline. Chromium và WebKit bị chặn khi khởi chạy. Checkpoint chính thức PARTIAL / QA FAIL. Mục kế tiếp theo manifest là 019.

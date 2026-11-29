@@ -150,6 +150,9 @@ export interface EncounterMonster {
   role: string;
   level: number | null;
   maxHp: number | null;
+  baseDamageResistancePercent?: number;
+  damageType?: string;
+  specialDamageType?: string;
   count: number;
   source: string;
 }
@@ -171,6 +174,7 @@ export interface EncounterSkill {
     | "conditional";
   damageType?: string;
   targets?: string;
+  focusBehavior?: "respected" | "ignored";
   playerEffects?: string[];
   bossEffects?: string[];
   phase?: string;

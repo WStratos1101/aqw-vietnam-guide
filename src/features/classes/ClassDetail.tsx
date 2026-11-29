@@ -123,9 +123,10 @@ export function ClassDetail({ profile }: { profile: AqwClass }) {
               <dd>
                 <AcquisitionInfo
                   summary={
-                    variant || selectedArt.source
-                      ? acquisitionSummary(acquisition)
-                      : profile.acquisitionSummary
+                    isAegir ? "Không khả dụng"
+                      : variant || selectedArt.source
+                        ? acquisitionSummary(acquisition)
+                        : profile.acquisitionSummary
                   }
                   acquisition={acquisition}
                 />

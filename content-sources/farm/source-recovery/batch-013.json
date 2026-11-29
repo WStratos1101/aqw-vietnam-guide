@@ -20,6 +20,86 @@
       "url": "https://aqwwiki.wikidot.com/vohu-s-quests",
       "path": "content-sources/farm/review/wiki/vohu-s-quests.html",
       "sha256": "39e5dd6ad576e2554ceb5f19c0637f0a25284ef1dd28f59f0b1fe7fb87c97b11"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/stonecrusher-class-merge-shop",
+      "path": "content-sources/class-acquisition/stonecrusher-class-merge-shop.html",
+      "sha256": "8204f4dd990809d795c2e8ab01bcf4754fd97bac03e0a4439f8cc3d993fba352"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/earth-s-song-token",
+      "path": "content-sources/class-acquisition/earth-s-song-token.html",
+      "sha256": "4fc6ad17cb515e37e75adb9e61b97caca1dceb0b2aa8b6f1f660100592e9ffdd"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/shaman-armor",
+      "path": "content-sources/class-acquisition/shaman-armor.html",
+      "sha256": "0fd2a9ad6ee86ea2e988d45707329d85f23bbfb7666fb8fe27e3870f8d59a632"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/ultra-elemental-class",
+      "path": "content-sources/class-acquisition/ultra-elemental-class.html",
+      "sha256": "4b05753b7d6f0d329285afa32009df0ffd6f3a6cdf296214dd37765b5512968d"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/curiosities",
+      "path": "content-sources/class-acquisition/curiosities.html",
+      "sha256": "5b6f76380e820b03297978071244095e5625f03be771c1ea31bfe177b04d5316"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/vampire-lord-merge",
+      "path": "content-sources/class-acquisition/vampire-lord-merge.html",
+      "sha256": "de87e90cf28f73762f2dc6cfef28baf331fe57112dad2d2aa7afc0c91cd42a92"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/mystcroft",
+      "path": "content-sources/class-acquisition/mystcroft.html",
+      "sha256": "d7a2a72c038ec2cc82e30a7b3519aa7a8bcc4644be627e5e5c914c0d2bac924d"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/nulgath-diamond-shop",
+      "path": "content-sources/farm/equipment-sets/wiki/nulgath-diamond-shop.html",
+      "sha256": "9d1623a69978fa1ac2b76f9eccabd487652c12d1b4ee79693634b312955f4e0f"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/evil-war-nulgath",
+      "path": "content-sources/farm/equipment-sets/wiki/evil-war-nulgath.html",
+      "sha256": "32476bbb14b1e4c5cb6e69b1582a805e53aeeb34cdd860fb0f185e0e668043a1"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+      "path": "content-sources/farm/equipment-sets/wiki/ultra-speaker-merge.html",
+      "sha256": "0fd99357d83af19f37ff475238abac4922b034625c995eaa05e541ccf5a921e7"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/ultra-speaker",
+      "path": "content-sources/farm/review/wiki/ultra-speaker.html",
+      "sha256": "a3a5ff82c44f6283681b04df10dc85e721a961b035876703a43fc316da2ac6ca"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/gaiazor-location",
+      "path": "content-sources/farm/external-guide-evidence/wiki/gaiazor-location.html",
+      "sha256": "ab5401d90acb22e024bf96a2c385d88fb5fb2abe842ebe99b4cdbc30d3ae6a0b"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/shadowduat-merge-shop",
+      "path": "content-sources/farm/equipment-sets/shop-research/shadowduat-merge-shop.html",
+      "sha256": "d1fbfe42683eea9787a0b75980885cac430bf2e35636292cd6bae368cb7ae794"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/titan-strike-gear",
+      "path": "content-sources/farm/equipment-sets/shop-research/titan-strike-gear.html",
+      "sha256": "64c8b734cc22331612b1dbdd50fd8d581a14f28f8831885e41149c708ff4ca78"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/vulcar-s-merge",
+      "path": "content-sources/farm/equipment-sets/wiki/vulcar-s-merge.html",
+      "sha256": "8a601184077677c654e34db88c28769a1cec1315bfdfade5bed99e9c8792a4b4"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/underworld",
+      "path": "content-sources/farm/refinement/wiki/underworld.html",
+      "sha256": "f3ec79d1d1a40f19d062d1d786c2615681b8017d2278e07aacecb969040043c8"
     }
   ],
   "records": [
@@ -349,5 +429,163 @@
         ]
       }
     }
-  ]
+  ],
+  "mergeAccess": {
+    "stonecrusher-class-merge-shop": {
+      "npc": "Ravinos Brightglade",
+      "map": "/join gaiazor",
+      "gold": 100000,
+      "preconditions": [
+        "Hoàn thành Defeat the Gaiazor.",
+        "Brightoak Rank 10."
+      ],
+      "proof": [
+        [
+          "stonecrusher-class-merge-shop",
+          "Must have completed the 'Defeat the Gaiazor' quest to access this shop."
+        ],
+        [
+          "stonecrusher-class-merge-shop",
+          "StoneCrusher (Merge)\nRank 10 Brightoak\nEarth's Song Token x1,\nShaman Armor x1,\n100,000 Gold"
+        ],
+        [
+          "earth-s-song-token",
+          "Requires Rank 10 Mythsong."
+        ],
+        [
+          "shaman-armor",
+          "Requires Rank 10 Arcangrove."
+        ],
+        [
+          "gaiazor-location",
+          "Map Name: gaiazor"
+        ]
+      ],
+      "instruction": "Đến /join gaiazor gặp Ravinos Brightglade sau khi hoàn thành Defeat the Gaiazor. Đổi ở Brightoak Rank 10 bằng Earth's Song Token ×1, Shaman Armor ×1 và 100.000 Gold. Nếu mua nguyên liệu tại cùng shop, Token cần Mythsong Rank 10 và Armor cần Arcangrove Rank 10. Mỗi món giá 50.000 Gold."
+    },
+    "nulgath-diamond-shop": {
+      "npc": "Dilligas",
+      "map": "/join evilwarnul",
+      "location": "Nulgath Diamond Shop · Evil War Nulgath",
+      "proof": [
+        [
+          "nulgath-diamond-shop",
+          "Dilligas (NPC) - Evil War Nulgath\nDreadhound Rider Guard\nEnn'tröpy - Dreadrock Citadel\nEnn'tröpy - Event Hub\nKlunk (NPC) - Evil War (Location)\nKlunk (NPC) - Evil War Nulgath\nKlunk (NPC) - Underworld"
+        ],
+        [
+          "evil-war-nulgath",
+          "Map Name: evilwarnul"
+        ]
+      ],
+      "instruction": "Gặp Dilligas ở /join evilwarnul để mở Nulgath Diamond Shop. Cũng có thể mở cùng shop qua Klunk ở Evil War, Evil War Nulgath hoặc Underworld, qua Enn'tröpy ở Dreadrock Citadel hoặc Event Hub theo mùa, hoặc qua nội thất Dreadhound Rider Guard nếu đã có. Chỉ cần thực hiện công thức đổi một lần."
+    },
+    "titan-strike-gear": {
+      "npc": "Alteon",
+      "map": "/join titanstrike",
+      "preconditions": [
+        "Hoàn thành The BIG Finish."
+      ],
+      "proof": [
+        [
+          "titan-strike-gear",
+          "Must have completed the 'The BIG Finish' quest."
+        ],
+        [
+          "titan-strike-gear",
+          "Location: Alteon (NPC) - Titan Strike"
+        ]
+      ],
+      "instruction": "Hoàn thành The BIG Finish rồi gặp Alteon ở /join titanstrike để mở Titan Strike Gear và đổi đúng món bằng công thức của shop."
+    },
+    "ultra-elemental-class": {
+      "npc": "Catalogue of Oddities",
+      "map": "/join curio",
+      "proof": [
+        [
+          "ultra-elemental-class",
+          "Click on the Catalogue of Oddities in Curiosities and find 'Ultra Elemental Warrior Class' to access this shop."
+        ],
+        [
+          "curiosities",
+          "Map Name: curio"
+        ]
+      ],
+      "instruction": "Đến /join curio, bấm Catalogue of Oddities, chọn Ultra Elemental Warrior Class và đổi bằng tám Orb trong công thức."
+    },
+    "shadowduat-merge-shop": {
+      "npc": "Zhoom",
+      "map": "/join shadowduat",
+      "references": [
+        "https://aqwwiki.wikidot.com/shadow-duat"
+      ],
+      "proof": [
+        [
+          "shadowduat-merge-shop",
+          "Location: Zhoom - Shadow Duat"
+        ]
+      ],
+      "instruction": "Gặp Zhoom ở /join shadowduat để mở ShadowDuat Merge Shop và đổi vũ khí. Vũ khí yêu cầu Base Level 60."
+    },
+    "vulcar-s-merge": {
+      "npc": "Vulcar",
+      "map": "/join underworld",
+      "proof": [
+        [
+          "vulcar-s-merge",
+          "Location: Vulcar (NPC) - Underworld"
+        ],
+        [
+          "underworld",
+          "Map Name: underworld"
+        ]
+      ],
+      "instruction": "Gặp Vulcar ở /join underworld. Đổi ở Vulcar's Merge bằng Soul Sand ×3 và 300.000 Gold."
+    },
+    "vampire-lord-merge": {
+      "npc": "Barnabus",
+      "map": "/join mogloween",
+      "seasonal": true,
+      "preconditions": [
+        "Shop mở trong dịp Mogloween."
+      ],
+      "proof": [
+        [
+          "vampire-lord-merge",
+          "Location: Barnabus (NPC) - Mystcroft"
+        ],
+        [
+          "vampire-lord-merge",
+          "Only available during the Mogloween event."
+        ],
+        [
+          "mystcroft",
+          "Map Name: mogloween"
+        ]
+      ],
+      "instruction": "Trong dịp Mogloween, gặp Barnabus ở /join mogloween và đổi Vampire Lord (Class) (Merge) bằng Blood Moon Token ×300."
+    },
+    "ultra-speaker-merge": {
+      "npc": "Vohu",
+      "map": "/join ultraspeaker",
+      "preconditions": [
+        "Hoàn thành Your Hero.",
+        "Đạt Level 90 để vào /join ultraspeaker."
+      ],
+      "proof": [
+        [
+          "ultra-speaker-merge",
+          "Location: Vohu - Ultra Speaker"
+        ],
+        [
+          "ultra-speaker",
+          "Must have completed the 'Your Hero' quest to access this location."
+        ],
+        [
+          "ultra-speaker",
+          "Only accessible to players level 90 and above."
+        ]
+      ],
+      "instruction": "Hoàn thành Your Hero và đạt Level 90 để vào /join ultraspeaker. Mở Ultra Speaker Merge từ Vohu và dùng công thức tương ứng với vũ khí cần đổi."
+    }
+  }
 }
