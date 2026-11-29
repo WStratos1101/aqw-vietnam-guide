@@ -53,9 +53,9 @@ test('The Call is focusable and transfers buffs and debuffs in opposite directio
  assert(!attack.playerEffects.some(x=>/(?<!Không gây )Stun|choáng/i.test(x)));
 });
 test('mechanics phases stats consistent',()=>{
- assert.equal(j.boss.mechanics.length,12);assert.equal(j.inspection.activeSkills.length,8);
+ assert.equal(j.boss.mechanics.length,13);assert.equal(j.inspection.activeSkills.length,8);
  assert.equal(j.design.phases.length,3);
- const ids=new Set(j.boss.mechanics.map(x=>x.id));assert.equal(ids.size,12);
+ const ids=new Set(j.boss.mechanics.map(x=>x.id));assert.equal(ids.size,13);
  for(const phase of j.design.phases){assert(phase.startHpPercent>phase.endHpPercent);for(const id of phase.mechanics)assert(ids.has(id),id);}
  const sourceIds=new Set(j.boss.sources.map(x=>x.id));
  for(const x of [...j.boss.stats,...j.boss.mechanics,...j.boss.recommendedTeams,...j.boss.equipmentRoutes])assert(sourceIds.has(x.source));
@@ -82,7 +82,7 @@ test('Ones and The Call durations agree across canonical stats and attacks',()=>
   assert.equal(j.inspection.activeSkills.find(x=>x.name==='Ones').focusBehavior,'ignored');
   assert.equal(j.inspection.activeSkills.find(x=>x.name==='The Call').focusBehavior,'respected');
 });
-test('Drowned Choir always spawns outside Zone with one tank and three outside attackers',()=>{
+test('Drowned Choir always spawns outside Zone with a recommended one-inside/three-outside formation',()=>{
   const p=j.design.choirZoneProtocol;
   assert.deepEqual(p.triggerHpPercent,[100,70,35]);
   assert.equal(p.choirSpawnPosition,'outside-zone');
@@ -91,8 +91,8 @@ test('Drowned Choir always spawns outside Zone with one tank and three outside a
   assert.equal(p.zonePlayerMustTauntBoss,false);
   assert.equal(p.choirDamageEligiblePosition,'outside-zone');
   assert.equal(p.choirDamageFromInsideZone,false);
-  assert.equal(p.choirHp,200_000);
-  assert.equal(p.choirTimeoutSeconds,18);
+  assert.equal(p.choirHp,300_000);
+  assert.equal(p.choirFirstNukeSeconds,18);
   assert.equal(p.positions.find(x=>x.position==='inside-zone').target,"Thalu’neth the Firstborn");
   assert.equal(p.positions.find(x=>x.position==='outside-zone').target,'Drowned Choir');
   for(const phase of j.design.phases) assert.ok(phase.mechanics.includes('drowned-choir'));

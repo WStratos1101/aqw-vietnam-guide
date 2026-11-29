@@ -95,8 +95,8 @@ function Phases({ phase, setPhase }: { phase: Phase; setPhase: (p: Phase) => voi
     <p className="ultra-eyebrow">FIRSTBORN / PHASE INSPECTION</p><h2 id="ish8-phase-title">Ba pha giao tranh</h2>
     <p className="ultra-section-lead">Hãy đọc nhịp thủy triều, chọn pha và nắm điều kiện chuyển pha trước khi xông trận.</p>
     <PhaseChoice phase={phase} select={setPhase}/>
-    <div className="ish8-phase-track" aria-live="polite"><div><strong>{PHASE_NAMES[phase]}</strong><span>Chu kỳ {p.cycleSeconds} giây</span></div><div className="ish8-hp-track"><span style={{width:`${p.endHpPercent}%`}}/></div><div className="ish8-hp-numbers"><b>{p.startHpPercent}% HP</b><b>{p.endHpPercent}% HP</b></div><details><summary>Điều kiện chuyển phase</summary><p>{p.telegraph}</p></details></div>
-    <div className="ish8-phase-cards"><article><span>GIAI ĐOẠN {phase + 1}</span><h3>{PHASE_NAMES[phase]}</h3><p>{PHASE_LEADS[phase]}</p></article><article><span>ĐỐI SÁCH</span><h3>Chiến thuật theo pha</h3><p>{p.tactics}</p>{phase > 0 && <p>Trong pha Drowned Choir: một người giữ boss trong Zone, ba người đứng ngoài hạ Drowned Choir trong {v4.design.choirZoneProtocol.choirTimeoutSeconds} giây.</p>}</article></div>
+    <div className="ish8-phase-track" aria-live="polite"><div><strong>{PHASE_NAMES[phase]}</strong><span>{p.damageType}</span></div><div className="ish8-hp-track"><span style={{width:`${p.endHpPercent}%`}}/></div><div className="ish8-hp-numbers"><b>{p.startHpPercent}% HP</b><b>{p.endHpPercent}% HP</b></div><details><summary>Điều kiện chuyển phase</summary><p>{p.telegraph}</p></details></div>
+    <div className="ish8-phase-cards"><article><span>GIAI ĐOẠN {phase + 1}</span><h3>{PHASE_NAMES[phase]}</h3><p>{PHASE_LEADS[phase]}</p></article><article><span>ĐỐI SÁCH</span><h3>Chiến thuật theo pha</h3><p>{p.tactics}</p>{phase > 0 && <p>Trong pha Drowned Choir: một người giữ boss trong Zone, ba người đứng ngoài hạ Drowned Choir trước Nuke đầu tiên.</p>}</article></div>
   </section>;
 }
 
@@ -104,9 +104,9 @@ const rotations = [
   { step:"01", skill:"Hunter of the Sunless Tide", taunt:"Taunter A", zone:"Chờ", explanation:"Nhận Hunter và bàn giao Focus theo đội hình. CD kỹ năng hiển thị: 5 giây." },
   { step:"02", skill:"Ones", taunt:"Bỏ qua Focus", zone:"Tránh", explanation:"Người dính Ones không đánh boss trong 5 giây. CD độc lập được cung cấp: 37 giây." },
   { step:"03", skill:"The Call", taunt:"Taunter B", zone:"Tránh", explanation:"Điều hướng bằng Focus; hạn chế trao đổi buff/debuff trong 5 giây. CD 22 giây." },
-  { step:"04", skill:"Sanctuary of the Sunless Sea", taunt:"Người sạch dấu", zone:"01 trong", explanation:"Zone cần đủ 4 giây để xác lập. Người giữ boss phải sạch Ones / The Call." },
+  { step:"04", skill:"Sanctuary of the Sunless Sea", taunt:"Người sạch dấu", zone:"01 trong", explanation:"Zone phát sáng 4 giây và chỉ kiểm tra khi tắt sáng. Cử đúng một Hero còn sống, sạch Ones/The Call." },
   { step:"05", skill:"Song of the We Many", taunt:"Duy trì Focus", zone:"Theo pha", explanation:"Giữ ổn định nhịp đội hình, kiểm soát Tide of Erosion." },
-  { step:"06", skill:"Drowned Choir", taunt:"01 giữ boss", zone:"03 ngoài", explanation:"Chỉ khi Drowned Choir xuất hiện ở 70% / 35%; 3 người ngoài Zone hạ Drowned Choir 300.000 HP trong 18 giây. Drowned Choir là quái phụ." },
+  { step:"06", skill:"Drowned Choir", taunt:"Theo mục tiêu", zone:"Đánh từ ngoài", explanation:"Choir xuất hiện đầu trận và sau mỗi lần chuyển pha thành công. Ưu tiên hạ trước Nuke đầu tiên ở giây 18." },
   { step:"07", skill:"Catastrophe Beneath the Waves", taunt:"Giữ boss", zone:"Theo pha", explanation:"Chỉ ở Pha 3; xử lý sau khi Drowned Choir đã bị phá." },
 ];
 const rotationsByPhase = [rotations.slice(0,5), rotations.slice(0,6), rotations];

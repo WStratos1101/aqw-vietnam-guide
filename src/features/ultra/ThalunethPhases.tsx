@@ -19,14 +19,15 @@ export function ThalunethPhases() {
             <small>Pha {phase.order} · HP {phase.startHpPercent}% → {phase.endHpPercent}%</small>
             <h3>{phase.title}</h3>
             <p>{phase.telegraph}</p>
-            <p><strong>Chu kỳ:</strong> {phase.cycleSeconds} giây</p>
+            <p><strong>Loại sát thương</strong> · {phase.damageType}</p>
             <p><strong>Xử lý:</strong> {phase.tactics}</p>
           </article>
         ))}
       </div>
-      <h3>Drowned Choir — phân công theo Zone</h3>
-      <p><strong>Drowned Choir HP:</strong> {design.choirZoneProtocol.choirHp.toLocaleString("vi-VN")} · <strong>Extinction of the Nameless:</strong> giây {design.choirZoneProtocol.choirTimeoutSeconds} nếu Choir còn sống.</p>
+      <h3>Drowned Choir — phân công Zone khi đủ đội</h3>
+      <p><strong>Drowned Choir HP</strong> · {design.choirZoneProtocol.choirHp.toLocaleString("vi-VN")} · <strong>Extinction of the Nameless</strong> · lần đầu ở giây {design.choirZoneProtocol.choirFirstNukeSeconds}, lặp lại mỗi {design.choirZoneProtocol.choirNukeCooldownSeconds} giây khi Choir còn sống.</p>
       <p>{design.exceptions[0]} {design.choirZoneProtocol.success}</p>
+      <p>{design.rotationSummary}</p>
       <div className="thaluneth-phase-grid">
         {design.choirZoneProtocol.positions.map((assignment) => (
           <article key={assignment.role} className="thaluneth-phase-card">

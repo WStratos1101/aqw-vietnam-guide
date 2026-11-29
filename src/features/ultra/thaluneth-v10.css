@@ -86,3 +86,41 @@
 .thaluneth-v10 .ish9-phase-tabs {
   border-color: var(--thaluneth-secondary);
 }
+
+.thaluneth-strategy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+}
+
+.thaluneth-strategy-grid article {
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--boss-tone, currentColor);
+}
+
+.thaluneth-strategy details {
+  margin-block-start: 1rem;
+}
+
+.thaluneth-strategy summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.thaluneth-progression-scroll {
+  max-inline-size: 100%;
+  overflow: auto;
+}
+
+.thaluneth-progression {
+  border-collapse: collapse;
+  inline-size: 100%;
+  min-inline-size: 29rem;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+
+.thaluneth-progression :is(th, td) {
+  border-block-end: 1px solid var(--stroke, currentColor);
+  padding: 0.4rem 0.65rem;
+}

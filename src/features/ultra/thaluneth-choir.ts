@@ -4,6 +4,7 @@ import type { EncounterPassive, EncounterSkill } from "../../types/ultra";
 export const choir = balance.choir;
 const source = "aqwvnc-spec";
 const persists = "Tồn tại cho đến khi Drowned Choir bị tiêu diệt.";
+const playerPersists = "Tồn tại đến khi Drowned Choir hoặc Hero mang hiệu ứng tử trận.";
 const conditional = "Theo điều kiện kích hoạt";
 const number = new Intl.NumberFormat("vi-VN");
 const signed = (value: number) => (value > 0 ? "+" : "") + number.format(value) + "%";
@@ -16,16 +17,18 @@ type ChoirEffect =
   | { target: string; inflictedDamagePercent: number; maxHealPercentOfOwnMaxHp: number }
   | {
       target: string;
-      stacks: number;
+      stacks: number | string;
       modifiers: Record<string, number>;
       trigger: string;
       maxStacksPerCast?: number;
       requiresPreySmellStacks?: number;
+      localizedName?: string;
     };
 
 function describeEffect(name: string, effect: ChoirEffect): string {
   if ("inflictedDamagePercent" in effect) {
-    return `${name} (SELF): hồi ${effect.inflictedDamagePercent}% sát thương thực gây ra, tối đa ${effect.maxHealPercentOfOwnMaxHp}% HP tối đa mỗi lần dùng.`;
+    const maxHeal = choir.maxHp * effect.maxHealPercentOfOwnMaxHp / 100;
+    return `${name} (SELF): hồi ${effect.inflictedDamagePercent}% sát thương thực gây ra, tối đa ${number.format(maxHeal)} HP (${effect.maxHealPercentOfOwnMaxHp}% HP tối đa) mỗi lần dùng.`;
   }
   const target = effect.target === "self" ? "SELF" : "ENEMY";
   const trigger = effect.requiresPreySmellStacks
@@ -34,9 +37,11 @@ function describeEffect(name: string, effect: ChoirEffect): string {
     : effect.trigger === "successful-activation" ? "Khi kỹ năng đánh trúng ít nhất một mục tiêu. Chỉ nhận 1 tầng mỗi lần dùng."
     : "Khi đánh trúng.";
   const values = modifiers(effect.modifiers);
-  const cap = effect.stacks === 1 ? `${values}. Không cộng dồn.`
-    : `+1 tầng, tối đa ${effect.stacks} tầng${target === "ENEMY" ? " trên mỗi người trúng" : ""}. Mỗi tầng: ${values}.`;
-  return `${name} (${target}): ${trigger} ${cap} ${persists}`;
+  const stacking = effect.stacks === "unlimited"
+    ? `+1 tầng${target === "ENEMY" ? " riêng trên mỗi Hero trúng đòn" : ""}. Mỗi tầng: ${values}. Không giới hạn stack.`
+    : `${values}. Không cộng dồn.`;
+  const title = effect.localizedName ? `${name} · ${effect.localizedName}` : name;
+  return `${title} (${target}): ${trigger} ${stacking} ${target === "ENEMY" ? playerPersists : persists}`;
 }
 
 const ordinary: EncounterSkill[] = Object.entries(choir.attacks).map(([id, skill]) => {
@@ -55,21 +60,21 @@ const ordinary: EncounterSkill[] = Object.entries(choir.attacks).map(([id, skill
 
 const nuke = choir.nuke;
 export const choirCombatSkills: EncounterSkill[] = [...ordinary, {
-  id: nuke.id, monsterId: choir.monsterId, source, name: nuke.name, type: "Conditional Nuke",
+  id: nuke.id, monsterId: choir.monsterId, source, name: nuke.name, type: "Recurring Nuke",
   damageType: nuke.damage.type, damageFormat: "max-hp",
-  damage: `${nuke.damage.targetMaxHpPercent}% HP tối đa mỗi người`,
-  activation: `Đúng giây ${nuke.triggerSecondsAfterActivation} kể từ khi Choir kích hoạt, nếu còn sống. Tối đa một lần mỗi pha.`,
-  cooldown: conditional, targets: "Tất cả người chơi còn hoạt động", focusBehavior: "ignored",
+  damage: `${nuke.damage.targetMaxHpPercent}% HP tối đa mỗi Hero`,
+  activation: `Lần đầu ở giây ${nuke.triggerSecondsAfterActivation} kể từ khi Choir kích hoạt. Lặp lại khi Choir còn sống, với bộ đếm độc lập và có chu kỳ cố định bất kể Haste.`,
+  cooldown: `${nuke.cooldownSeconds} giây`, targets: "Tất cả Hero còn sống", focusBehavior: "ignored",
   playerEffects: [
-    "Luôn trúng, không thể né, không chí mạng và bỏ qua Taunt. Sát thương trực tiếp cố định theo HP tối đa của từng mục tiêu.",
-    `Erosion + Prey's Smell (ENEMY): chốt số tầng riêng của từng người khi nuke kích hoạt. DoT gây ${nuke.dot.damagePerCombinedStack} sát thương × tổng số tầng mỗi ${nuke.dot.tickSeconds} giây, tối đa ${nuke.dot.maxCombinedStacks} tầng và ${nuke.dot.damagePerCombinedStack * nuke.dot.maxCombinedStacks} sát thương mỗi nhịp. Loại sát thương: DoT. ${persists}`,
-    "Pha 3: +1 Migration một lần.",
+    "Luôn trúng, không thể né, không chí mạng và bỏ qua Focus/Taunt. Sát thương trực tiếp cố định theo HP tối đa, bất kể Migration, stack hoặc hệ số sát thương khác.",
+    `${nuke.dot.effects.join(" + ")} (ENEMY): chốt số tầng riêng của từng Hero khi Nuke kích hoạt. DoT gây ${nuke.dot.damagePerCombinedStack} sát thương × tổng số tầng mỗi ${nuke.dot.tickSeconds} giây. Không giới hạn stack. Mỗi Nuke cập nhật DoT đang có trên Hero đó. Loại sát thương: DoT. ${playerPersists}`,
   ],
   bossEffects: [
-    "Giữ nguyên tất cả các tầng hiện có. Các hiệu ứng bổ sung được chốt tại thời điểm kích hoạt.",
-    `Predator's Insight (SELF): mỗi tầng hiện có cộng thêm ${modifiers(nuke.predatorInsight.perStack)}, tối đa ${nuke.predatorInsight.maxStacks} tầng. ${persists}`,
-    `Tidal Momentum (SELF): +${nuke.tidalMomentum.damageResistancePercentPerStack}% Damage Resistance mỗi tầng hiện có, tối đa +${nuke.tidalMomentum.maxStacks * nuke.tidalMomentum.damageResistancePercentPerStack}%. ${persists}`,
-    `Equation Break (ALLY · Thalu’neth): hồi ngay ${number.format(nuke.equationBreak.healHp)} HP, giới hạn ở HP tối đa. Lượng hồi cố định. Boss nhận ${modifiers(nuke.equationBreak.modifiers)}. ${persists}`,
+    "Giữ nguyên mọi tầng. Mỗi Nuke thay bonus cũ bằng giá trị tính từ số tầng hiện tại.",
+    `Predator's Insight (SELF): mỗi tầng hiện có cộng thêm ${modifiers(nuke.predatorInsight.perStack)}. Không giới hạn stack. ${persists}`,
+    `Tidal Momentum (SELF): +${nuke.tidalMomentum.damageResistancePercentPerStack}% Damage Resistance mỗi tầng hiện có. Không giới hạn stack. ${persists}`,
+    `Hỗ trợ Thalu’neth (ALLY): hồi ngay ${number.format(nuke.bossSupport.healHp)} HP, tối đa bằng HP tối đa của boss. Lượng hồi cố định và pha hiện tại được giữ nguyên. Boss nhận ${modifiers(nuke.bossSupport.modifiers)}. Không cộng dồn. ${persists}`,
+    `Pha ${nuke.migration.phase}: +${nuke.migration.delta} Migration mỗi Nuke.`,
   ],
 }];
 
@@ -85,8 +90,8 @@ export const evolutionSkill: EncounterSkill = {
   id: "evolution", monsterId: "boss", source, name: evolution.name, type: evolution.type,
   activation: `Chạm ngưỡng HP của pha hiện tại khi Drowned Choir còn sống sau đòn đánh. Niệm ${evolution.castSeconds} giây.`,
   cooldown: conditional, damage: number.format(evolution.damage), damageFormat: "fixed",
-  damageType: evolution.damageType, targets: "Tất cả người chơi còn hoạt động", focusBehavior: "ignored",
-  playerEffects: ["Luôn trúng, không thể né, không chí mạng và bỏ qua Taunt.", evolution.message],
+  damageType: evolution.damageType, targets: "Tất cả Hero còn sống", focusBehavior: "ignored",
+  playerEffects: ["Luôn trúng, không thể né, không chí mạng, bỏ qua Focus/Taunt và không thể ngắt niệm.", evolution.message],
   bossEffects: [
     "Khóa chuyển pha và triệu hồi mới. Boss dừng vòng tấn công thường trong lúc niệm.",
     `Pha cuối: khóa boss ở ${evolution.finalPhaseHpLock} HP. Hạ Choir hoặc hồi máu sau khi bắt đầu niệm đều không hủy đòn.`,
@@ -94,39 +99,30 @@ export const evolutionSkill: EncounterSkill = {
   ],
 };
 
-const attacks = Object.entries(choir.attacks);
-export const choirBaseline = attacks.flatMap(([id, attack]) => {
-  const times = [];
-  for (let second = attack.initialSeconds; second <= choir.fullStackSeconds; second += attack.cooldownSeconds) {
-    times.push({ id, name: attack.name, second });
-  }
-  return times;
-}).sort((a, b) => a.second - b.second);
-
-export const choirFullStack = attacks.flatMap(([id, attack]) =>
-  (Object.entries(attack.effects) as [string, ChoirEffect][])
-    .flatMap(([name, effect]) => effect.target === "self" && "stacks" in effect && effect.stacks > 1
-      ? [{ id, name, stacks: effect.stacks, second: attack.initialSeconds + (effect.stacks - 1) * attack.cooldownSeconds }]
-      : [])
-);
-
-const coreEffects = attacks.flatMap(([, attack]) => Object.values(attack.effects) as ChoirEffect[]);
-function fullPower(target: string, initial: Record<string, number> = {}): string {
-  const totals = { ...initial };
-  for (const effect of coreEffects) {
-    if (effect.target !== target || !("modifiers" in effect)) continue;
-    for (const [stat, value] of Object.entries(effect.modifiers)) {
-      totals[stat] = (totals[stat] ?? 0) + value * effect.stacks;
-    }
-  }
-  return modifiers(totals);
+function activationsAt(second: number, initialSeconds: number, cooldownSeconds: number): number {
+  return Math.max(0, 1 + Math.floor((second - initialSeconds) / cooldownSeconds));
 }
 
-export const choirFullPower = {
-  self: fullPower("self", {
-    "Damage Resistance": choir.baseDamageResistancePercent,
-    ...choir.passives["fathomless-instinct"].modifiers,
-    ...choir.passives["hunter-song"].modifiers,
-  }),
-  players: fullPower("hit-player"),
-};
+export const choirPowerProgression = choir.progressionSampleSeconds.map(second => {
+  const slash = choir.attacks["nameless-slash"];
+  const equation = choir.attacks["hunters-equation"];
+  const migration = choir.attacks["migration-of-the-firstborn"];
+  const covenant = choir.attacks["covenant-of-the-still-sea"];
+  const nukes = activationsAt(second, nuke.triggerSecondsAfterActivation, nuke.cooldownSeconds);
+  const lastNuke = nuke.triggerSecondsAfterActivation + (nukes - 1) * nuke.cooldownSeconds;
+  const tidalSnapshot = nukes > 0 ? activationsAt(lastNuke, slash.initialSeconds, slash.cooldownSeconds) : 0;
+  const sanctuary = second >= covenant.initialSeconds ? covenant.effects["Abyssal Sanctuary"].modifiers["Damage Resistance"] : 0;
+  return {
+    second,
+    tidalMomentum: activationsAt(second, slash.initialSeconds, slash.cooldownSeconds),
+    predatorsInsight: activationsAt(second, equation.initialSeconds, equation.cooldownSeconds),
+    equationBreak: activationsAt(second, migration.initialSeconds, migration.cooldownSeconds),
+    nukes,
+    damageResistance: choir.baseDamageResistancePercent + sanctuary + tidalSnapshot * nuke.tidalMomentum.damageResistancePercentPerStack,
+  };
+});
+
+export const choirDotExamples = [3, 6, 9].map(stacksPerEffect => ({
+  stacksPerEffect,
+  damage: stacksPerEffect * nuke.dot.effects.length * nuke.dot.damagePerCombinedStack,
+}));

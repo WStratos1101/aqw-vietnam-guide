@@ -1,6 +1,7 @@
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
 import crypto from 'node:crypto';
 import { build } from 'esbuild';
 import { Window } from 'happy-dom';
@@ -10,10 +11,11 @@ for (const key of ['window','document','HTMLElement','Node','Event','MouseEvent'
 globalThis.IS_REACT_ACT_ENVIRONMENT=true;
 globalThis.matchMedia=window.matchMedia.bind(window);
 const {createRoot}=await import('react-dom/client');
-const out='artifacts/qa/thaluneth-v107/runtime.mjs';
-await fs.mkdir('artifacts/qa/thaluneth-v107',{recursive:true});
+const testDir = await fs.mkdtemp('.thaluneth-regression-');
+const out = testDir + '/runtime.mjs';
+after(() => fs.rm(testDir, {recursive: true, force: true}));
 await build({stdin:{contents:`export * from './src/features/ultra/thaluneth-equipment';export * from './src/features/ultra/thaluneth-skill-boundary';export * from './src/features/ultra/thaluneth-v10-balance';export * from './src/features/ultra/EquipmentMetadata';export {inspectionForThalunethV10} from './src/features/ultra/ThalunethV10Battle';export {UltraDetail} from './src/features/ultra/UltraBoss';export {findBoss,ultraBosses} from './src/content/ultra';`,resolveDir:process.cwd(),loader:'tsx'},bundle:true,outfile:out,platform:'node',format:'esm',packages:'external',loader:{'.css':'empty'}});
-const api=await import('../'+out);
+const api=await import(pathToFileURL(out).href);
 const recipes=[['Deep Insignia ×5','Nameless Sword Bag ×1'],['Endless Dream ×1','Hopeless Life ×1','Loneliness Soul ×1','Pure Love ×1']];
 const routes=api.THALUNETH_EQUIPMENT_ROUTES;
 const baseline=JSON.parse(await fs.readFile(new URL('./fixtures/thaluneth-v107-baseline.json',import.meta.url),'utf8'));

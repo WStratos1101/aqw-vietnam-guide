@@ -71267,14 +71267,16 @@
           "reviewedAt": "2026-11-14T17:29:00.330Z"
         }
       },
-      "lastChecked": null,
+      "lastChecked": "2026-11-29",
       "verificationStatus": "needs-review",
       "reviewReason": "Tên và loại khớp Wiki; tuyến nhận, Region, điều kiện và availability cần đối chiếu.",
       "fieldEvidence": {
         "name": "https://aqwwiki.wikidot.com/fortitude-hubris",
         "category": "https://aqwwiki.wikidot.com/fortitude-hubris",
         "rarity": "https://aqwwiki.wikidot.com/fortitude-hubris",
-        "questReward": "https://aqwwiki.wikidot.com/fortitude-hubris"
+        "questReward": "https://aqwwiki.wikidot.com/fortitude-hubris",
+        "membership": "https://aqwwiki.wikidot.com/fortitude-hubris",
+        "boosts": "https://aqwwiki.wikidot.com/fortitude-hubris"
       },
       "effects": [],
       "acquisitionRoutes": [
@@ -71284,9 +71286,9 @@
           "method": "Quest",
           "questReward": "Dual Wielding",
           "purchase": null,
-          "location": "DragonRune Hall (Location)",
-          "description": "Hoàn thành Quest: Dual Wielding",
-          "mapCommand": null,
+          "location": "Dragonrune Hall",
+          "description": "Làm chuỗi quest của Inanitas ở /join dragonrune. Với Dual Wielding, bấm tay trái Inanitas ở /join skytower để gọi hai Aspect, rồi nộp cùng Fortitude và Hubris.",
+          "mapCommand": "/join dragonrune",
           "steps": [],
           "materialTree": null,
           "sources": [
@@ -71299,27 +71301,35 @@
               "url": "https://aqwwiki.wikidot.com/inanitas-quests",
               "label": "AQW Wiki",
               "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/dragonrune-hall-location",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/skytower-aegis",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
             }
           ],
           "guidePaths": [
             {
               "id": "verified-acquisition",
-              "label": "Cách nhận ngắn",
-              "coverage": "acquisition_only",
+              "title": "Cách nhận",
               "verificationStatus": "verified",
-              "availability": "unknown",
+              "coverage": "acquisition_only",
               "steps": [
                 {
-                  "id": "acquisition-fact",
-                  "title": "Cách nhận Fortitude + Hubris",
-                  "text": "Hoàn thành Quest: Dual Wielding để nhận Fortitude + Hubris.",
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Làm chuỗi quest của Inanitas ở /join dragonrune. Với Dual Wielding, bấm tay trái Inanitas ở /join skytower để gọi hai Aspect, rồi nộp cùng Fortitude và Hubris.",
                   "sources": [
-                    "https://aqwwiki.wikidot.com/fortitude-hubris"
+                    "https://aqwwiki.wikidot.com/inanitas-quests",
+                    "https://aqwwiki.wikidot.com/dragonrune-hall-location",
+                    "https://aqwwiki.wikidot.com/skytower-aegis"
                   ]
                 }
-              ],
-              "missingFields": [
-                "Detailed source walkthrough not yet fully reviewed"
               ]
             }
           ],
@@ -71579,7 +71589,8 @@
               }
             ],
             "equivalentCosts": []
-          }
+          },
+          "prerequisites": []
         }
       ],
       "regions": [],
@@ -71782,7 +71793,21 @@
         "checkedAt": "2026-11-14T17:18:58.388Z"
       },
       "setIds": [],
-      "descriptionVi": "Nỗ lực của bạn đã được đền đáp! Phần thưởng mang bonus đối với cả Undead và Human, thể hiện sự cân bằng giữa Fortitude và Hubris."
+      "descriptionVi": "Nỗ lực của bạn đã được đền đáp! Phần thưởng mang bonus đối với cả Undead và Human, thể hiện sự cân bằng giữa Fortitude và Hubris.",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 25,
+          "targets": [
+            "Undead",
+            "Human"
+          ],
+          "source": "https://aqwwiki.wikidot.com/fortitude-hubris",
+          "sourceHash": "52f1d0632c37ce377a0aa3d0e851f47fca85f911e77f19a67e58d1b8a1761d2e",
+          "scope": "equipped"
+        }
+      ],
+      "boostReviewStatus": "verified"
     },
     {
       "id": "frost-spiritreaver-class",
@@ -73536,14 +73561,15 @@
           "reviewedAt": "2026-11-14T17:29:00.331Z"
         }
       },
-      "lastChecked": null,
+      "lastChecked": "2026-11-29",
       "verificationStatus": "needs-review",
       "reviewReason": "Tên và loại khớp Wiki; tuyến nhận, Region, điều kiện và availability cần đối chiếu.",
       "fieldEvidence": {
         "name": "https://aqwwiki.wikidot.com/gemstone-of-nulgath",
         "category": "https://aqwwiki.wikidot.com/gemstone-of-nulgath",
         "rarity": "https://aqwwiki.wikidot.com/gemstone-of-nulgath",
-        "materials": "https://aqwwiki.wikidot.com/gemstone-of-nulgath"
+        "materials": "https://aqwwiki.wikidot.com/gemstone-of-nulgath",
+        "membership": "https://aqwwiki.wikidot.com/gemstone-of-nulgath"
       },
       "effects": [],
       "acquisitionRoutes": [
@@ -73554,8 +73580,8 @@
           "questReward": null,
           "purchase": null,
           "location": "Dwobo's Shop - Crash Ruins",
-          "description": "Công thức Merge theo snapshot Wiki; Region và điều kiện mở khóa còn cần đối chiếu.",
-          "mapCommand": null,
+          "description": "Gặp Dwobo ở /join crashruins. Sau chuỗi quest của Valencia, làm More Dwobo Coins, rồi đổi 100 Dwobo Coin và 50.000 Gold tại Dwobo’s Shop.",
+          "mapCommand": "/join crashruins",
           "steps": [],
           "materialTree": {
             "kind": "allOf",
@@ -73565,7 +73591,15 @@
                 "itemId": "dwobo-coin",
                 "name": "Dwobo Coin",
                 "quantity": 100,
-                "source": "https://aqwwiki.wikidot.com/gemstone-of-nulgath"
+                "source": "https://aqwwiki.wikidot.com/dwobo-s-shop",
+                "wikiUrl": "https://aqwwiki.wikidot.com/dwobo-coin"
+              },
+              {
+                "kind": "item",
+                "itemId": "gold",
+                "name": "Gold",
+                "quantity": 50000,
+                "source": "https://aqwwiki.wikidot.com/dwobo-s-shop"
               }
             ]
           },
@@ -73574,27 +73608,41 @@
               "url": "https://aqwwiki.wikidot.com/gemstone-of-nulgath",
               "label": "AQW Wiki",
               "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/dwobo-s-shop",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/dwobo",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/crash-ruins",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
             }
           ],
           "guidePaths": [
             {
               "id": "verified-acquisition",
-              "label": "Cách nhận ngắn",
-              "coverage": "acquisition_only",
+              "title": "Cách nhận",
               "verificationStatus": "verified",
-              "availability": "unknown",
+              "coverage": "acquisition_only",
               "steps": [
                 {
-                  "id": "acquisition-fact",
-                  "title": "Cách nhận Gemstone of Nulgath",
-                  "text": "Merge Gemstone of Nulgath tại Dwobo's Shop - Crash Ruins theo nguyên liệu và phương án AND/OR của tuyến này.",
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Gặp Dwobo ở /join crashruins. Sau chuỗi quest của Valencia, làm More Dwobo Coins, rồi đổi 100 Dwobo Coin và 50.000 Gold tại Dwobo’s Shop.",
                   "sources": [
+                    "https://aqwwiki.wikidot.com/dwobo-s-shop",
+                    "https://aqwwiki.wikidot.com/dwobo",
+                    "https://aqwwiki.wikidot.com/crash-ruins",
                     "https://aqwwiki.wikidot.com/gemstone-of-nulgath"
                   ]
                 }
-              ],
-              "missingFields": [
-                "Detailed source walkthrough not yet fully reviewed"
               ]
             }
           ],
@@ -73607,10 +73655,14 @@
               "id": "receive-gemstone-of-nulgath-wiki-location",
               "quest": null,
               "title": "Merge Gemstone of Nulgath",
-              "source": "https://aqwwiki.wikidot.com/gemstone-of-nulgath",
-              "map": null,
+              "source": "https://aqwwiki.wikidot.com/dwobo-s-shop",
+              "npc": "Dwobo",
+              "map": "/join crashruins",
               "location": "Dwobo's Shop - Crash Ruins",
-              "preconditions": [],
+              "preconditions": [
+                "Membership để lấy pet.",
+                "Hoàn thành chuỗi quest của Valencia để mở quest kiếm coin của Dwobo."
+              ],
               "requirements": [],
               "rows": [
                 {
@@ -73618,7 +73670,15 @@
                   "itemId": "dwobo-coin",
                   "name": "Dwobo Coin",
                   "quantity": 100,
-                  "source": "https://aqwwiki.wikidot.com/gemstone-of-nulgath"
+                  "source": "https://aqwwiki.wikidot.com/dwobo-s-shop",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/dwobo-coin"
+                },
+                {
+                  "kind": "item",
+                  "itemId": "gold",
+                  "name": "Gold",
+                  "quantity": 50000,
+                  "source": "https://aqwwiki.wikidot.com/dwobo-s-shop"
                 }
               ],
               "reward": "Gemstone of Nulgath",
@@ -73630,28 +73690,68 @@
           "storyPrerequisites": [],
           "directMaterials": [
             {
-              "name": "Dwobo Coin",
+              "kind": "item",
               "itemId": "dwobo-coin",
+              "name": "Dwobo Coin",
               "quantity": 100,
-              "wikiUrl": "https://aqwwiki.wikidot.com/dwobo-coin",
-              "source": "https://aqwwiki.wikidot.com/gemstone-of-nulgath"
+              "source": "https://aqwwiki.wikidot.com/dwobo-s-shop",
+              "wikiUrl": "https://aqwwiki.wikidot.com/dwobo-coin"
+            },
+            {
+              "kind": "item",
+              "itemId": "gold",
+              "name": "Gold",
+              "quantity": 50000,
+              "source": "https://aqwwiki.wikidot.com/dwobo-s-shop"
             }
           ],
           "acquisitionDefinitionIds": [],
           "isolationStatus": "VERIFIED_DIRECT",
           "materialPlan": {
-            "status": "VERIFIED_PLAN",
-            "gaps": [],
+            "status": "UNVERIFIED",
+            "gaps": [
+              {
+                "itemId": "dwobo-coin",
+                "reason": "COIN_QUEST_QUANTITIES_UNVERIFIED"
+              }
+            ],
             "materials": [
               {
-                "name": "Dwobo Coin",
+                "kind": "item",
                 "itemId": "dwobo-coin",
+                "name": "Dwobo Coin",
                 "quantity": 100,
-                "wikiUrl": "https://aqwwiki.wikidot.com/dwobo-coin",
-                "source": "https://aqwwiki.wikidot.com/gemstone-of-nulgath"
+                "source": "https://aqwwiki.wikidot.com/dwobo-s-shop",
+                "wikiUrl": "https://aqwwiki.wikidot.com/dwobo-coin"
+              },
+              {
+                "kind": "item",
+                "itemId": "gold",
+                "name": "Gold",
+                "quantity": 50000,
+                "source": "https://aqwwiki.wikidot.com/dwobo-s-shop"
               }
             ],
             "equivalentCosts": []
+          },
+          "npc": "Dwobo",
+          "prerequisites": [
+            {
+              "value": "Membership để lấy pet.",
+              "source": "https://aqwwiki.wikidot.com/gemstone-of-nulgath"
+            },
+            {
+              "value": "Hoàn thành chuỗi quest của Valencia để mở quest kiếm coin của Dwobo.",
+              "source": "https://aqwwiki.wikidot.com/dwobo"
+            }
+          ],
+          "ingredientApplicability": {
+            "questIngredients": "not_applicable",
+            "source": "https://aqwwiki.wikidot.com/dwobo-s-shop",
+            "reason": "Nhận trực tiếp qua giao dịch Merge. Quest mở khóa hoặc cung cấp nguyên liệu thuộc bước riêng."
+          },
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/dwobo-s-shop"
           }
         }
       ],
@@ -73859,7 +73959,7 @@
       },
       "setIds": [],
       "descriptionVi": "Tinh thể kỳ lạ này từng bị lấy trộm khỏi trung tâm pháo đài Nulgath từ rất lâu trước đây. Nhấn để mở các quest rèn Nulgath gemstones cho riêng bạn!",
-      "boostReviewStatus": "none",
+      "boostReviewStatus": "unverified",
       "boosts": [],
       "recoveredMetadataEvidence": {
         "sourceUrl": "https://aqwwiki.wikidot.com/gemstone-of-nulgath",
@@ -74273,14 +74373,16 @@
           "reviewedAt": "2026-11-14T17:29:00.331Z"
         }
       },
-      "lastChecked": null,
+      "lastChecked": "2026-11-29",
       "verificationStatus": "needs-review",
       "reviewReason": "Tên và loại khớp Wiki; tuyến nhận, Region, điều kiện và availability cần đối chiếu.",
       "fieldEvidence": {
         "name": "https://aqwwiki.wikidot.com/gold-exalted-paladin",
         "category": "https://aqwwiki.wikidot.com/gold-exalted-paladin",
         "rarity": "https://aqwwiki.wikidot.com/gold-exalted-paladin",
-        "materials": "https://aqwwiki.wikidot.com/gold-exalted-paladin"
+        "materials": "https://aqwwiki.wikidot.com/gold-exalted-paladin",
+        "membership": "https://aqwwiki.wikidot.com/gold-exalted-paladin",
+        "boosts": "https://aqwwiki.wikidot.com/gold-exalted-paladin"
       },
       "effects": [],
       "acquisitionRoutes": [
@@ -74291,7 +74393,7 @@
           "questReward": null,
           "purchase": null,
           "location": "Paladin TreasureHunter - Lightguard Keep",
-          "description": "Công thức Merge theo snapshot Wiki; Region và điều kiện mở khóa còn cần đối chiếu.",
+          "description": "Lấy Silver Exalted Paladin từ The Final Scroll. Sau đó làm Ancient Alloys để kiếm 16 Ancient Alloy. Với Rank 5 TreasureHunter, đổi tại shop của Jill’Ette ở /join lightguard.",
           "mapCommand": "/join lightguard",
           "steps": [],
           "materialTree": {
@@ -74318,27 +74420,35 @@
               "url": "https://aqwwiki.wikidot.com/gold-exalted-paladin",
               "label": "AQW Wiki",
               "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/paladin-treasurehunter",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/jill-ette-s-quests",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
             }
           ],
           "guidePaths": [
             {
               "id": "verified-acquisition",
-              "label": "Cách nhận ngắn",
-              "coverage": "acquisition_only",
+              "title": "Cách nhận",
               "verificationStatus": "verified",
-              "availability": "unknown",
+              "coverage": "acquisition_only",
               "steps": [
                 {
-                  "id": "acquisition-fact",
-                  "title": "Cách nhận Gold Exalted Paladin",
-                  "text": "Merge Gold Exalted Paladin tại Paladin TreasureHunter - Lightguard Keep theo nguyên liệu và phương án AND/OR của tuyến này.",
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Lấy Silver Exalted Paladin từ The Final Scroll. Sau đó làm Ancient Alloys để kiếm 16 Ancient Alloy. Với Rank 5 TreasureHunter, đổi tại shop của Jill’Ette ở /join lightguard.",
                   "sources": [
-                    "https://aqwwiki.wikidot.com/gold-exalted-paladin"
+                    "https://aqwwiki.wikidot.com/paladin-treasurehunter",
+                    "https://aqwwiki.wikidot.com/gold-exalted-paladin",
+                    "https://aqwwiki.wikidot.com/jill-ette-s-quests"
                   ]
                 }
-              ],
-              "missingFields": [
-                "Detailed source walkthrough not yet fully reviewed"
               ]
             }
           ],
@@ -74350,7 +74460,8 @@
             "jill-ette-s-quests:the-third-scroll",
             "jill-ette-s-quests:the-fourth-scroll",
             "jill-ette-s-quests:the-fifth-scroll",
-            "jill-ette-s-quests:the-final-scroll"
+            "jill-ette-s-quests:the-final-scroll",
+            "jill-ette-s-quests:ancient-alloys"
           ],
           "questFinishIds": [
             "jill-ette-s-quests:the-final-scroll"
@@ -74362,11 +74473,13 @@
               "id": "receive-gold-exalted-paladin-wiki-location",
               "quest": null,
               "title": "Merge Gold Exalted Paladin",
-              "source": "https://aqwwiki.wikidot.com/gold-exalted-paladin",
+              "source": "https://aqwwiki.wikidot.com/paladin-treasurehunter",
               "npc": "Jill'Ette",
               "map": "/join lightguard",
               "location": "Paladin TreasureHunter - Lightguard Keep",
-              "preconditions": [],
+              "preconditions": [
+                "Rank 5 TreasureHunter."
+              ],
               "requirements": [],
               "rows": [
                 {
@@ -74431,6 +74544,12 @@
               "role": "mainFarm",
               "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/jill-ette-s-quests"
+            },
+            {
+              "questId": "jill-ette-s-quests:ancient-alloys",
+              "role": "mainFarm",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/jill-ette-s-quests"
             }
           ],
           "storyPrerequisites": [
@@ -74478,6 +74597,17 @@
               }
             ],
             "equivalentCosts": []
+          },
+          "prerequisites": [
+            {
+              "value": "Rank 5 TreasureHunter.",
+              "source": "https://aqwwiki.wikidot.com/gold-exalted-paladin"
+            }
+          ],
+          "ingredientApplicability": {
+            "questIngredients": "not_applicable",
+            "source": "https://aqwwiki.wikidot.com/paladin-treasurehunter",
+            "reason": "Nhận trực tiếp qua giao dịch Merge. Quest mở khóa hoặc cung cấp nguyên liệu thuộc bước riêng."
           }
         }
       ],
@@ -74662,7 +74792,27 @@
         "checkedAt": "2026-11-14T17:21:28.995Z"
       },
       "setIds": [],
-      "descriptionVi": "Nếu Trolle'din có phiên bản giáp cải tiến này, có lẽ ông đã không bỏ mạng. Nhưng vì đó là Trolle'din, có lẽ ông vẫn mắc lại cùng một trò lừa."
+      "descriptionVi": "Nếu Trolle'din có phiên bản giáp cải tiến này, có lẽ ông đã không bỏ mạng. Nhưng vì đó là Trolle'din, có lẽ ông vẫn mắc lại cùng một trò lừa.",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 20,
+          "targets": [
+            "Undead"
+          ],
+          "source": "https://aqwwiki.wikidot.com/gold-exalted-paladin",
+          "sourceHash": "8a6cede1ad30326d9708bf44261af8f4cff38ffbf8ebe44a273eac6d91c6b122",
+          "scope": "equipped"
+        },
+        {
+          "kind": "gold",
+          "percent": 15,
+          "source": "https://aqwwiki.wikidot.com/gold-exalted-paladin",
+          "sourceHash": "8a6cede1ad30326d9708bf44261af8f4cff38ffbf8ebe44a273eac6d91c6b122",
+          "scope": "equipped"
+        }
+      ],
+      "boostReviewStatus": "verified"
     },
     {
       "id": "golden-blade-of-fate-sword",
@@ -74696,40 +74846,28 @@
           "reviewedAt": "2026-11-14T17:29:00.330Z"
         }
       },
-      "lastChecked": null,
+      "lastChecked": "2026-11-29",
       "verificationStatus": "needs-review",
       "reviewReason": "Tên và loại khớp Wiki; tuyến nhận, Region, điều kiện và availability cần đối chiếu.",
       "fieldEvidence": {
         "name": "https://aqwwiki.wikidot.com/golden-blade-of-fate-sword",
         "category": "https://aqwwiki.wikidot.com/golden-blade-of-fate-sword",
         "rarity": "https://aqwwiki.wikidot.com/golden-blade-of-fate-sword",
-        "materials": "https://aqwwiki.wikidot.com/golden-blade-of-fate-sword"
+        "materials": "https://aqwwiki.wikidot.com/golden-blade-of-fate-sword",
+        "membership": "https://aqwwiki.wikidot.com/golden-blade-of-fate-sword"
       },
       "effects": [],
       "acquisitionRoutes": [
         {
-          "id": "wiki-location",
-          "regionId": null,
-          "method": "Merge",
-          "questReward": null,
-          "purchase": null,
-          "location": null,
-          "description": "Công thức Merge theo snapshot Wiki; Region và điều kiện mở khóa còn cần đối chiếu.",
-          "mapCommand": null,
-          "steps": [],
-          "materialTree": {
-            "kind": "allOf",
-            "requirements": [
-              {
-                "kind": "item",
-                "itemId": "dual-golden-blade-of-fate",
-                "name": "Dual Golden Blade of Fate",
-                "quantity": 1,
-                "source": "https://aqwwiki.wikidot.com/golden-blade-of-fate-sword"
-              }
-            ]
-          },
+          "id": "mysterious-stranger-quest",
+          "method": "Quest",
+          "questReward": "The Mysterious Reward",
           "sources": [
+            {
+              "url": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
             {
               "url": "https://aqwwiki.wikidot.com/golden-blade-of-fate-sword",
               "label": "AQW Wiki",
@@ -74739,22 +74877,307 @@
           "guidePaths": [
             {
               "id": "verified-acquisition",
-              "label": "Cách nhận ngắn",
-              "coverage": "acquisition_only",
+              "title": "Cách nhận",
               "verificationStatus": "verified",
-              "availability": "unknown",
+              "coverage": "acquisition_only",
               "steps": [
                 {
-                  "id": "acquisition-fact",
-                  "title": "Cách nhận Golden Blade of Fate (Sword)",
-                  "text": "Merge Golden Blade of Fate (Sword) theo nguyên liệu và phương án AND/OR của tuyến này.",
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Làm chuỗi quest Mysterious Stranger. Sau Doom... Or Redemption?, lên gác Yulgar’s Inn ở /join yulgar, nói chuyện với Mysterious Stranger và trả The Mysterious Reward.",
                   "sources": [
+                    "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
                     "https://aqwwiki.wikidot.com/golden-blade-of-fate-sword"
                   ]
                 }
-              ],
-              "missingFields": [
-                "Detailed source walkthrough not yet fully reviewed"
+              ]
+            }
+          ],
+          "steps": [],
+          "questWorkflowIds": [
+            "mysterious-stranger-s-quests:the-lost-teacher",
+            "mysterious-stranger-s-quests:big-gold-coins",
+            "mysterious-stranger-s-quests:light-as-a-feather",
+            "mysterious-stranger-s-quests:shard-shard-shard",
+            "mysterious-stranger-s-quests:white-scales-light-scales",
+            "mysterious-stranger-s-quests:the-stench-of-defeat",
+            "mysterious-stranger-s-quests:if-you-can-t-stand-the-heat",
+            "mysterious-stranger-s-quests:the-depths-of-despair",
+            "mysterious-stranger-s-quests:all-things-green-and-small",
+            "mysterious-stranger-s-quests:doom-or-redemption",
+            "mysterious-stranger-s-quests:the-mysterious-reward"
+          ],
+          "questFinishIds": [
+            "mysterious-stranger-s-quests:the-mysterious-reward"
+          ],
+          "questGraph": [
+            {
+              "questId": "mysterious-stranger-s-quests:the-lost-teacher",
+              "role": "mainFarm",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests"
+            },
+            {
+              "questId": "mysterious-stranger-s-quests:big-gold-coins",
+              "role": "mainFarm",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests"
+            },
+            {
+              "questId": "mysterious-stranger-s-quests:light-as-a-feather",
+              "role": "mainFarm",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests"
+            },
+            {
+              "questId": "mysterious-stranger-s-quests:shard-shard-shard",
+              "role": "mainFarm",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests"
+            },
+            {
+              "questId": "mysterious-stranger-s-quests:white-scales-light-scales",
+              "role": "mainFarm",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests"
+            },
+            {
+              "questId": "mysterious-stranger-s-quests:the-stench-of-defeat",
+              "role": "mainFarm",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests"
+            },
+            {
+              "questId": "mysterious-stranger-s-quests:if-you-can-t-stand-the-heat",
+              "role": "mainFarm",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests"
+            },
+            {
+              "questId": "mysterious-stranger-s-quests:the-depths-of-despair",
+              "role": "mainFarm",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests"
+            },
+            {
+              "questId": "mysterious-stranger-s-quests:all-things-green-and-small",
+              "role": "mainFarm",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests"
+            },
+            {
+              "questId": "mysterious-stranger-s-quests:doom-or-redemption",
+              "role": "mainFarm",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests"
+            },
+            {
+              "questId": "mysterious-stranger-s-quests:the-mysterious-reward",
+              "role": "directAcquisition",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests"
+            }
+          ],
+          "location": "Yulgar's Inn",
+          "npc": "Mysterious Stranger",
+          "mapCommand": "/join yulgar",
+          "description": "Làm chuỗi quest Mysterious Stranger. Sau Doom... Or Redemption?, lên gác Yulgar’s Inn ở /join yulgar, nói chuyện với Mysterious Stranger và trả The Mysterious Reward.",
+          "prerequisites": [],
+          "directMaterials": [
+            {
+              "kind": "item",
+              "itemId": "stranger-found",
+              "name": "Stranger Found",
+              "quantity": 1,
+              "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+              "map": "/join yulgar",
+              "note": "Nói chuyện với Mysterious Stranger tại Yulgar’s Inn."
+            }
+          ],
+          "materialTree": {
+            "kind": "allOf",
+            "requirements": [
+              {
+                "kind": "item",
+                "itemId": "stranger-found",
+                "name": "Stranger Found",
+                "quantity": 1,
+                "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+                "map": "/join yulgar",
+                "note": "Nói chuyện với Mysterious Stranger tại Yulgar’s Inn."
+              }
+            ]
+          },
+          "materialTotalsComplete": true,
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests"
+          },
+          "materialPlan": {
+            "status": "VERIFIED_PLAN",
+            "materials": [
+              {
+                "kind": "item",
+                "itemId": "blade-fragments",
+                "name": "Blade Fragments",
+                "quantity": 6,
+                "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+                "map": "/join tutor",
+                "monster": "Horc Tutor Trainer"
+              },
+              {
+                "kind": "item",
+                "itemId": "big-gold-coin",
+                "name": "Big Gold Coin",
+                "quantity": 1,
+                "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+                "map": "/join prison",
+                "monster": "Piggy Drake"
+              },
+              {
+                "kind": "item",
+                "itemId": "a-feather",
+                "name": "A Feather",
+                "quantity": 1,
+                "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+                "map": "/join lavarun",
+                "monster": "Phedra"
+              },
+              {
+                "kind": "item",
+                "itemId": "armor-fragment",
+                "name": "Armor Fragment",
+                "quantity": 1,
+                "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+                "map": "/join chaoscrypt",
+                "monster": "Chaorrupted Armor"
+              },
+              {
+                "kind": "item",
+                "itemId": "white-scales",
+                "name": "White Scales",
+                "quantity": 100,
+                "source": "https://aqwwiki.wikidot.com/white-scales",
+                "map": "/join j6",
+                "monster": "Sketchy Frogzard (Version 1)",
+                "wikiUrl": "https://aqwwiki.wikidot.com/white-scales"
+              },
+              {
+                "kind": "item",
+                "itemId": "strong-scent",
+                "name": "Strong Scent",
+                "quantity": 3,
+                "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+                "map": "/join orcpath",
+                "note": "Bấm ba mũi tên màu xanh."
+              },
+              {
+                "kind": "item",
+                "itemId": "necrotic-shard",
+                "name": "Necrotic Shard",
+                "quantity": 1,
+                "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+                "map": "/join lair",
+                "monster": "Red Dragon"
+              },
+              {
+                "kind": "item",
+                "itemId": "ancient-skull",
+                "name": "Ancient Skull",
+                "quantity": 1,
+                "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+                "map": "/join well",
+                "note": "Bấm mũi tên màu xanh."
+              },
+              {
+                "kind": "item",
+                "itemId": "purification-dust",
+                "name": "Purification Dust",
+                "quantity": 100,
+                "source": "https://aqwwiki.wikidot.com/purification-dust",
+                "map": "/join bonecastle",
+                "monster": "Green Rat hoặc GreenRat",
+                "wikiUrl": "https://aqwwiki.wikidot.com/purification-dust"
+              },
+              {
+                "kind": "item",
+                "itemId": "dark-spirit",
+                "name": "Dark Spirit",
+                "quantity": 1,
+                "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+                "map": "/join sepulchure",
+                "monster": "Dark Sepulchure"
+              },
+              {
+                "kind": "item",
+                "itemId": "stranger-found",
+                "name": "Stranger Found",
+                "quantity": 1,
+                "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+                "map": "/join yulgar",
+                "note": "Nói chuyện với Mysterious Stranger tại Yulgar’s Inn."
+              }
+            ],
+            "equivalentCosts": [],
+            "gaps": []
+          }
+        },
+        {
+          "id": "wiki-location",
+          "regionId": null,
+          "method": "Merge",
+          "questReward": null,
+          "purchase": null,
+          "location": "Yulgar's Dual Wield Drop Off",
+          "description": "Tại /join nostalgiaquest, đổi 1 Dual Golden Blade of Fate đang có lấy bản Sword.",
+          "mapCommand": "/join nostalgiaquest",
+          "steps": [],
+          "materialTree": {
+            "kind": "allOf",
+            "requirements": [
+              {
+                "kind": "item",
+                "name": "Dual Golden Blade of Fate",
+                "itemId": "dual-golden-blade-of-fate",
+                "quantity": 1,
+                "wikiUrl": "https://aqwwiki.wikidot.com/dual-golden-blade-of-fate",
+                "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-drop-off"
+              }
+            ]
+          },
+          "sources": [
+            {
+              "url": "https://aqwwiki.wikidot.com/golden-blade-of-fate-sword",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-drop-off",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/nostalgia-quest",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            }
+          ],
+          "guidePaths": [
+            {
+              "id": "verified-acquisition",
+              "title": "Cách nhận",
+              "verificationStatus": "verified",
+              "coverage": "acquisition_only",
+              "steps": [
+                {
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Tại /join nostalgiaquest, đổi 1 Dual Golden Blade of Fate đang có lấy bản Sword.",
+                  "sources": [
+                    "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-drop-off",
+                    "https://aqwwiki.wikidot.com/nostalgia-quest",
+                    "https://aqwwiki.wikidot.com/golden-blade-of-fate-sword"
+                  ]
+                }
               ]
             }
           ],
@@ -74767,10 +75190,13 @@
               "id": "receive-golden-blade-of-fate-sword-wiki-location",
               "quest": null,
               "title": "Merge Golden Blade of Fate (Sword)",
-              "source": "https://aqwwiki.wikidot.com/golden-blade-of-fate-sword",
-              "map": null,
-              "location": null,
-              "preconditions": [],
+              "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-drop-off",
+              "npc": "Yulgar",
+              "map": "/join nostalgiaquest",
+              "location": "Yulgar's Dual Wield Drop Off",
+              "preconditions": [
+                "Giữ Golden 8th Birthday Candle trong túi để vào Nostalgia Quest."
+              ],
               "requirements": [],
               "rows": [
                 {
@@ -74794,24 +75220,44 @@
               "itemId": "dual-golden-blade-of-fate",
               "quantity": 1,
               "wikiUrl": "https://aqwwiki.wikidot.com/dual-golden-blade-of-fate",
-              "source": "https://aqwwiki.wikidot.com/golden-blade-of-fate-sword"
+              "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-drop-off"
             }
           ],
           "acquisitionDefinitionIds": [],
           "isolationStatus": "VERIFIED_DIRECT",
           "materialPlan": {
-            "status": "VERIFIED_PLAN",
-            "gaps": [],
+            "status": "UNVERIFIED",
             "materials": [
               {
                 "name": "Dual Golden Blade of Fate",
                 "itemId": "dual-golden-blade-of-fate",
                 "quantity": 1,
                 "wikiUrl": "https://aqwwiki.wikidot.com/dual-golden-blade-of-fate",
-                "source": "https://aqwwiki.wikidot.com/golden-blade-of-fate-sword"
+                "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-drop-off"
               }
             ],
-            "equivalentCosts": []
+            "equivalentCosts": [],
+            "gaps": [
+              {
+                "itemId": "dual-golden-blade-of-fate",
+                "reason": "OWNED_ALTERNATE_FORM"
+              }
+            ]
+          },
+          "npc": "Yulgar",
+          "prerequisites": [
+            {
+              "value": "Giữ Golden 8th Birthday Candle trong túi để vào Nostalgia Quest.",
+              "source": "https://aqwwiki.wikidot.com/nostalgia-quest"
+            }
+          ],
+          "ingredientApplicability": {
+            "questIngredients": "not_applicable",
+            "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-drop-off",
+            "reason": "Nhận trực tiếp qua giao dịch Merge. Quest mở khóa hoặc cung cấp nguyên liệu thuộc bước riêng."
+          },
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-drop-off"
           }
         }
       ],
@@ -75014,7 +75460,7 @@
       },
       "setIds": [],
       "descriptionVi": "Ta yêu vàààààààààààààng.",
-      "boostReviewStatus": "none",
+      "boostReviewStatus": "unverified",
       "boosts": [],
       "recoveredMetadataEvidence": {
         "sourceUrl": "https://aqwwiki.wikidot.com/golden-blade-of-fate-sword",
@@ -75512,14 +75958,15 @@
         "verificationStatus": "verified",
         "usageStatus": "approved"
       },
-      "lastChecked": null,
+      "lastChecked": "2026-11-29",
       "verificationStatus": "needs-review",
       "reviewReason": "Tên và loại khớp Wiki; tuyến nhận, Region, điều kiện và availability cần đối chiếu.",
       "fieldEvidence": {
         "name": "https://aqwwiki.wikidot.com/golden-inquisitor-of-shadowfall",
         "category": "https://aqwwiki.wikidot.com/golden-inquisitor-of-shadowfall",
         "rarity": "https://aqwwiki.wikidot.com/golden-inquisitor-of-shadowfall",
-        "questReward": "https://aqwwiki.wikidot.com/golden-inquisitor-of-shadowfall"
+        "questReward": "https://aqwwiki.wikidot.com/golden-inquisitor-of-shadowfall",
+        "membership": "https://aqwwiki.wikidot.com/golden-inquisitor-of-shadowfall"
       },
       "effects": [],
       "acquisitionRoutes": [
@@ -75530,13 +75977,54 @@
           "questReward": "Inquisitor Inquiry",
           "purchase": null,
           "location": "Shadowfall",
-          "description": "Hoàn thành Quest: Inquisitor Inquiry",
+          "description": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
           "mapCommand": "/join shadowfall",
           "steps": [],
-          "materialTree": null,
+          "materialTree": {
+            "kind": "allOf",
+            "requirements": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/golden-inquisitor-of-shadowfall",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
               "label": "AQW Wiki",
               "sourceType": "wiki"
             }
@@ -75544,22 +76032,19 @@
           "guidePaths": [
             {
               "id": "verified-acquisition",
-              "label": "Cách nhận ngắn",
-              "coverage": "acquisition_only",
+              "title": "Cách nhận",
               "verificationStatus": "verified",
-              "availability": "unknown",
+              "coverage": "acquisition_only",
               "steps": [
                 {
-                  "id": "acquisition-fact",
-                  "title": "Cách nhận Golden Inquisitor of ShadowFall",
-                  "text": "Hoàn thành Quest: Inquisitor Inquiry để nhận Golden Inquisitor of ShadowFall.",
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
                   "sources": [
+                    "https://aqwwiki.wikidot.com/gravelyn-s-quests",
                     "https://aqwwiki.wikidot.com/golden-inquisitor-of-shadowfall"
                   ]
                 }
-              ],
-              "missingFields": [
-                "Detailed source walkthrough not yet fully reviewed"
               ]
             }
           ],
@@ -75575,21 +76060,102 @@
           "questGraph": [
             {
               "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "storyPrerequisites": [
+          "storyPrerequisites": [],
+          "directMaterials": [
             {
-              "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "name": "Inquisitor Inquiry",
+              "kind": "item",
+              "itemId": "inquisitor-contract",
+              "name": "Inquisitor Contract",
+              "quantity": 7,
+              "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+              "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+              "map": "/join citadel",
+              "temporary": true,
+              "sourceDetails": [
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Captain (Level 14)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                    }
+                  ]
+                },
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Guard (Level 12)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "acquisitionDefinitionIds": [],
+          "isolationStatus": "UNVERIFIED",
+          "npc": "Gravelyn",
+          "prerequisites": [
+            {
+              "value": "Phải theo phe Evil.",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "directMaterials": [],
-          "acquisitionDefinitionIds": [],
-          "isolationStatus": "UNVERIFIED"
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
+          },
+          "materialPlan": {
+            "status": "UNVERIFIED",
+            "materials": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "equivalentCosts": [],
+            "gaps": [
+              {
+                "itemId": "golden-inquisitor-of-shadowfall",
+                "reason": "RANDOM_REWARD"
+              }
+            ]
+          }
         }
       ],
       "regions": [],
@@ -75749,7 +76315,7 @@
         "golden-inquisitor-of-shadowfall"
       ],
       "descriptionVi": "Sau khi bị bóng tối Gravelyn quyến rũ, các cựu thành viên Citadel Inquisitors sẵn sàng đáp lời kêu gọi chiến đấu bất kể ngày đêm. Dù chết, họ tin mình luôn trở lại phục vụ cô.",
-      "boostReviewStatus": "none",
+      "boostReviewStatus": "unverified",
       "boosts": [],
       "recoveredMetadataEvidence": {
         "sourceUrl": "https://aqwwiki.wikidot.com/golden-inquisitor-of-shadowfall",
@@ -197999,14 +198565,15 @@
         "verificationStatus": "verified",
         "usageStatus": "approved"
       },
-      "lastChecked": null,
+      "lastChecked": "2026-11-29",
       "verificationStatus": "needs-review",
       "reviewReason": "Tên và loại khớp Wiki; tuyến nhận, Region, điều kiện và availability cần đối chiếu.",
       "fieldEvidence": {
         "name": "https://aqwwiki.wikidot.com/golden-inquisitor-s-locks",
         "category": "https://aqwwiki.wikidot.com/golden-inquisitor-s-locks",
         "rarity": "https://aqwwiki.wikidot.com/golden-inquisitor-s-locks",
-        "questReward": "https://aqwwiki.wikidot.com/golden-inquisitor-s-locks"
+        "questReward": "https://aqwwiki.wikidot.com/golden-inquisitor-s-locks",
+        "membership": "https://aqwwiki.wikidot.com/golden-inquisitor-s-locks"
       },
       "effects": [],
       "acquisitionRoutes": [
@@ -198017,13 +198584,54 @@
           "questReward": "Inquisitor Inquiry",
           "purchase": null,
           "location": "Shadowfall",
-          "description": "Hoàn thành Quest: Inquisitor Inquiry",
+          "description": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
           "mapCommand": "/join shadowfall",
           "steps": [],
-          "materialTree": null,
+          "materialTree": {
+            "kind": "allOf",
+            "requirements": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/golden-inquisitor-s-locks",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
               "label": "AQW Wiki",
               "sourceType": "wiki"
             }
@@ -198031,22 +198639,19 @@
           "guidePaths": [
             {
               "id": "verified-acquisition",
-              "label": "Cách nhận ngắn",
-              "coverage": "acquisition_only",
+              "title": "Cách nhận",
               "verificationStatus": "verified",
-              "availability": "unknown",
+              "coverage": "acquisition_only",
               "steps": [
                 {
-                  "id": "acquisition-fact",
-                  "title": "Cách nhận Golden Inquisitor's Locks",
-                  "text": "Hoàn thành Quest: Inquisitor Inquiry để nhận Golden Inquisitor's Locks.",
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
                   "sources": [
+                    "https://aqwwiki.wikidot.com/gravelyn-s-quests",
                     "https://aqwwiki.wikidot.com/golden-inquisitor-s-locks"
                   ]
                 }
-              ],
-              "missingFields": [
-                "Detailed source walkthrough not yet fully reviewed"
               ]
             }
           ],
@@ -198062,21 +198667,102 @@
           "questGraph": [
             {
               "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "storyPrerequisites": [
+          "storyPrerequisites": [],
+          "directMaterials": [
             {
-              "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "name": "Inquisitor Inquiry",
+              "kind": "item",
+              "itemId": "inquisitor-contract",
+              "name": "Inquisitor Contract",
+              "quantity": 7,
+              "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+              "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+              "map": "/join citadel",
+              "temporary": true,
+              "sourceDetails": [
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Captain (Level 14)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                    }
+                  ]
+                },
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Guard (Level 12)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "acquisitionDefinitionIds": [],
+          "isolationStatus": "UNVERIFIED",
+          "npc": "Gravelyn",
+          "prerequisites": [
+            {
+              "value": "Phải theo phe Evil.",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "directMaterials": [],
-          "acquisitionDefinitionIds": [],
-          "isolationStatus": "UNVERIFIED"
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
+          },
+          "materialPlan": {
+            "status": "UNVERIFIED",
+            "materials": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "equivalentCosts": [],
+            "gaps": [
+              {
+                "itemId": "golden-inquisitor-s-locks",
+                "reason": "RANDOM_REWARD"
+              }
+            ]
+          }
         }
       ],
       "regions": [],
@@ -198191,7 +198877,7 @@
         "golden-inquisitor-of-shadowfall"
       ],
       "descriptionVi": "Sau khi khuất phục trước sức hút từ bóng tối của Gravelyn, những cựu thành viên Citadel Inquisitors sẵn sàng đáp lời triệu tập chiến đấu của cô bất kể ngày đêm. Dù có chết, họ biết mình sẽ luôn trở lại phụng sự cô.",
-      "boostReviewStatus": "none",
+      "boostReviewStatus": "unverified",
       "boosts": [],
       "recoveredMetadataEvidence": {
         "sourceUrl": "https://aqwwiki.wikidot.com/golden-inquisitor-s-locks",
@@ -198229,14 +198915,15 @@
         "verificationStatus": "verified",
         "usageStatus": "approved"
       },
-      "lastChecked": null,
+      "lastChecked": "2026-11-29",
       "verificationStatus": "needs-review",
       "reviewReason": "Tên và loại khớp Wiki; tuyến nhận, Region, điều kiện và availability cần đối chiếu.",
       "fieldEvidence": {
         "name": "https://aqwwiki.wikidot.com/golden-inquisitor-s-helm",
         "category": "https://aqwwiki.wikidot.com/golden-inquisitor-s-helm",
         "rarity": "https://aqwwiki.wikidot.com/golden-inquisitor-s-helm",
-        "questReward": "https://aqwwiki.wikidot.com/golden-inquisitor-s-helm"
+        "questReward": "https://aqwwiki.wikidot.com/golden-inquisitor-s-helm",
+        "membership": "https://aqwwiki.wikidot.com/golden-inquisitor-s-helm"
       },
       "effects": [],
       "acquisitionRoutes": [
@@ -198247,13 +198934,54 @@
           "questReward": "Inquisitor Inquiry",
           "purchase": null,
           "location": "Shadowfall",
-          "description": "Hoàn thành Quest: Inquisitor Inquiry",
+          "description": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
           "mapCommand": "/join shadowfall",
           "steps": [],
-          "materialTree": null,
+          "materialTree": {
+            "kind": "allOf",
+            "requirements": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/golden-inquisitor-s-helm",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
               "label": "AQW Wiki",
               "sourceType": "wiki"
             }
@@ -198261,22 +198989,19 @@
           "guidePaths": [
             {
               "id": "verified-acquisition",
-              "label": "Cách nhận ngắn",
-              "coverage": "acquisition_only",
+              "title": "Cách nhận",
               "verificationStatus": "verified",
-              "availability": "unknown",
+              "coverage": "acquisition_only",
               "steps": [
                 {
-                  "id": "acquisition-fact",
-                  "title": "Cách nhận Golden Inquisitor's Helm",
-                  "text": "Hoàn thành Quest: Inquisitor Inquiry để nhận Golden Inquisitor's Helm.",
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
                   "sources": [
+                    "https://aqwwiki.wikidot.com/gravelyn-s-quests",
                     "https://aqwwiki.wikidot.com/golden-inquisitor-s-helm"
                   ]
                 }
-              ],
-              "missingFields": [
-                "Detailed source walkthrough not yet fully reviewed"
               ]
             }
           ],
@@ -198292,21 +199017,102 @@
           "questGraph": [
             {
               "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "storyPrerequisites": [
+          "storyPrerequisites": [],
+          "directMaterials": [
             {
-              "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "name": "Inquisitor Inquiry",
+              "kind": "item",
+              "itemId": "inquisitor-contract",
+              "name": "Inquisitor Contract",
+              "quantity": 7,
+              "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+              "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+              "map": "/join citadel",
+              "temporary": true,
+              "sourceDetails": [
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Captain (Level 14)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                    }
+                  ]
+                },
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Guard (Level 12)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "acquisitionDefinitionIds": [],
+          "isolationStatus": "UNVERIFIED",
+          "npc": "Gravelyn",
+          "prerequisites": [
+            {
+              "value": "Phải theo phe Evil.",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "directMaterials": [],
-          "acquisitionDefinitionIds": [],
-          "isolationStatus": "UNVERIFIED"
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
+          },
+          "materialPlan": {
+            "status": "UNVERIFIED",
+            "materials": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "equivalentCosts": [],
+            "gaps": [
+              {
+                "itemId": "golden-inquisitor-s-helm",
+                "reason": "RANDOM_REWARD"
+              }
+            ]
+          }
         }
       ],
       "regions": [],
@@ -198421,7 +199227,7 @@
         "golden-inquisitor-of-shadowfall"
       ],
       "descriptionVi": "Sau khi khuất phục trước sức hút từ bóng tối của Gravelyn, những cựu thành viên Citadel Inquisitors sẵn sàng đáp lời triệu tập chiến đấu của cô bất kể ngày đêm. Dù có chết, họ biết mình sẽ luôn trở lại phụng sự cô.",
-      "boostReviewStatus": "none",
+      "boostReviewStatus": "unverified",
       "boosts": [],
       "recoveredMetadataEvidence": {
         "sourceUrl": "https://aqwwiki.wikidot.com/golden-inquisitor-s-helm",
@@ -198459,14 +199265,15 @@
         "verificationStatus": "verified",
         "usageStatus": "approved"
       },
-      "lastChecked": null,
+      "lastChecked": "2026-11-29",
       "verificationStatus": "needs-review",
       "reviewReason": "Tên và loại khớp Wiki; tuyến nhận, Region, điều kiện và availability cần đối chiếu.",
       "fieldEvidence": {
         "name": "https://aqwwiki.wikidot.com/golden-inquisitor-s-crested-helm",
         "category": "https://aqwwiki.wikidot.com/golden-inquisitor-s-crested-helm",
         "rarity": "https://aqwwiki.wikidot.com/golden-inquisitor-s-crested-helm",
-        "questReward": "https://aqwwiki.wikidot.com/golden-inquisitor-s-crested-helm"
+        "questReward": "https://aqwwiki.wikidot.com/golden-inquisitor-s-crested-helm",
+        "membership": "https://aqwwiki.wikidot.com/golden-inquisitor-s-crested-helm"
       },
       "effects": [],
       "acquisitionRoutes": [
@@ -198477,13 +199284,54 @@
           "questReward": "Inquisitor Inquiry",
           "purchase": null,
           "location": "Shadowfall",
-          "description": "Hoàn thành Quest: Inquisitor Inquiry",
+          "description": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
           "mapCommand": "/join shadowfall",
           "steps": [],
-          "materialTree": null,
+          "materialTree": {
+            "kind": "allOf",
+            "requirements": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/golden-inquisitor-s-crested-helm",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
               "label": "AQW Wiki",
               "sourceType": "wiki"
             }
@@ -198491,22 +199339,19 @@
           "guidePaths": [
             {
               "id": "verified-acquisition",
-              "label": "Cách nhận ngắn",
-              "coverage": "acquisition_only",
+              "title": "Cách nhận",
               "verificationStatus": "verified",
-              "availability": "unknown",
+              "coverage": "acquisition_only",
               "steps": [
                 {
-                  "id": "acquisition-fact",
-                  "title": "Cách nhận Golden Inquisitor's Crested Helm",
-                  "text": "Hoàn thành Quest: Inquisitor Inquiry để nhận Golden Inquisitor's Crested Helm.",
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
                   "sources": [
+                    "https://aqwwiki.wikidot.com/gravelyn-s-quests",
                     "https://aqwwiki.wikidot.com/golden-inquisitor-s-crested-helm"
                   ]
                 }
-              ],
-              "missingFields": [
-                "Detailed source walkthrough not yet fully reviewed"
               ]
             }
           ],
@@ -198522,21 +199367,102 @@
           "questGraph": [
             {
               "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "storyPrerequisites": [
+          "storyPrerequisites": [],
+          "directMaterials": [
             {
-              "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "name": "Inquisitor Inquiry",
+              "kind": "item",
+              "itemId": "inquisitor-contract",
+              "name": "Inquisitor Contract",
+              "quantity": 7,
+              "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+              "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+              "map": "/join citadel",
+              "temporary": true,
+              "sourceDetails": [
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Captain (Level 14)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                    }
+                  ]
+                },
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Guard (Level 12)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "acquisitionDefinitionIds": [],
+          "isolationStatus": "UNVERIFIED",
+          "npc": "Gravelyn",
+          "prerequisites": [
+            {
+              "value": "Phải theo phe Evil.",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "directMaterials": [],
-          "acquisitionDefinitionIds": [],
-          "isolationStatus": "UNVERIFIED"
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
+          },
+          "materialPlan": {
+            "status": "UNVERIFIED",
+            "materials": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "equivalentCosts": [],
+            "gaps": [
+              {
+                "itemId": "golden-inquisitor-s-crested-helm",
+                "reason": "RANDOM_REWARD"
+              }
+            ]
+          }
         }
       ],
       "regions": [],
@@ -198650,7 +199576,7 @@
         "golden-inquisitor-of-shadowfall"
       ],
       "descriptionVi": "Sau khi khuất phục trước sức hút từ bóng tối của Gravelyn, những cựu thành viên Citadel Inquisitors sẵn sàng đáp lời triệu tập chiến đấu của cô bất kể ngày đêm. Dù có chết, họ biết mình sẽ luôn trở lại phụng sự cô.",
-      "boostReviewStatus": "none",
+      "boostReviewStatus": "unverified",
       "boosts": [],
       "recoveredMetadataEvidence": {
         "sourceUrl": "https://aqwwiki.wikidot.com/golden-inquisitor-s-crested-helm",
@@ -198688,14 +199614,15 @@
         "verificationStatus": "verified",
         "usageStatus": "approved"
       },
-      "lastChecked": null,
+      "lastChecked": "2026-11-29",
       "verificationStatus": "needs-review",
       "reviewReason": "Tên và loại khớp Wiki; tuyến nhận, Region, điều kiện và availability cần đối chiếu.",
       "fieldEvidence": {
         "name": "https://aqwwiki.wikidot.com/golden-inquisitor-s-spear",
         "category": "https://aqwwiki.wikidot.com/golden-inquisitor-s-spear",
         "rarity": "https://aqwwiki.wikidot.com/golden-inquisitor-s-spear",
-        "questReward": "https://aqwwiki.wikidot.com/golden-inquisitor-s-spear"
+        "questReward": "https://aqwwiki.wikidot.com/golden-inquisitor-s-spear",
+        "membership": "https://aqwwiki.wikidot.com/golden-inquisitor-s-spear"
       },
       "effects": [],
       "acquisitionRoutes": [
@@ -198706,13 +199633,54 @@
           "questReward": "Inquisitor Inquiry",
           "purchase": null,
           "location": "Shadowfall",
-          "description": "Hoàn thành Quest: Inquisitor Inquiry",
+          "description": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
           "mapCommand": "/join shadowfall",
           "steps": [],
-          "materialTree": null,
+          "materialTree": {
+            "kind": "allOf",
+            "requirements": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/golden-inquisitor-s-spear",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
               "label": "AQW Wiki",
               "sourceType": "wiki"
             }
@@ -198720,22 +199688,19 @@
           "guidePaths": [
             {
               "id": "verified-acquisition",
-              "label": "Cách nhận ngắn",
-              "coverage": "acquisition_only",
+              "title": "Cách nhận",
               "verificationStatus": "verified",
-              "availability": "unknown",
+              "coverage": "acquisition_only",
               "steps": [
                 {
-                  "id": "acquisition-fact",
-                  "title": "Cách nhận Golden Inquisitor's Spear",
-                  "text": "Hoàn thành Quest: Inquisitor Inquiry để nhận Golden Inquisitor's Spear.",
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
                   "sources": [
+                    "https://aqwwiki.wikidot.com/gravelyn-s-quests",
                     "https://aqwwiki.wikidot.com/golden-inquisitor-s-spear"
                   ]
                 }
-              ],
-              "missingFields": [
-                "Detailed source walkthrough not yet fully reviewed"
               ]
             }
           ],
@@ -198751,21 +199716,102 @@
           "questGraph": [
             {
               "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "storyPrerequisites": [
+          "storyPrerequisites": [],
+          "directMaterials": [
             {
-              "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "name": "Inquisitor Inquiry",
+              "kind": "item",
+              "itemId": "inquisitor-contract",
+              "name": "Inquisitor Contract",
+              "quantity": 7,
+              "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+              "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+              "map": "/join citadel",
+              "temporary": true,
+              "sourceDetails": [
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Captain (Level 14)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                    }
+                  ]
+                },
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Guard (Level 12)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "acquisitionDefinitionIds": [],
+          "isolationStatus": "UNVERIFIED",
+          "npc": "Gravelyn",
+          "prerequisites": [
+            {
+              "value": "Phải theo phe Evil.",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "directMaterials": [],
-          "acquisitionDefinitionIds": [],
-          "isolationStatus": "UNVERIFIED"
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
+          },
+          "materialPlan": {
+            "status": "UNVERIFIED",
+            "materials": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "equivalentCosts": [],
+            "gaps": [
+              {
+                "itemId": "golden-inquisitor-s-spear",
+                "reason": "RANDOM_REWARD"
+              }
+            ]
+          }
         }
       ],
       "regions": [],
@@ -198879,7 +199925,7 @@
         "golden-inquisitor-of-shadowfall"
       ],
       "descriptionVi": "Sau khi khuất phục trước sức hút từ bóng tối của Gravelyn, những cựu thành viên Citadel Inquisitors sẵn sàng đáp lời triệu tập chiến đấu của cô bất kể ngày đêm. Dù có chết, họ biết mình sẽ luôn trở lại phụng sự cô.",
-      "boostReviewStatus": "none",
+      "boostReviewStatus": "unverified",
       "boosts": [],
       "recoveredMetadataEvidence": {
         "sourceUrl": "https://aqwwiki.wikidot.com/golden-inquisitor-s-spear",
@@ -198917,14 +199963,15 @@
         "verificationStatus": "verified",
         "usageStatus": "approved"
       },
-      "lastChecked": null,
+      "lastChecked": "2026-11-29",
       "verificationStatus": "needs-review",
       "reviewReason": "Tên và loại khớp Wiki; tuyến nhận, Region, điều kiện và availability cần đối chiếu.",
       "fieldEvidence": {
         "name": "https://aqwwiki.wikidot.com/golden-inquisitor-s-blade",
         "category": "https://aqwwiki.wikidot.com/golden-inquisitor-s-blade",
         "rarity": "https://aqwwiki.wikidot.com/golden-inquisitor-s-blade",
-        "questReward": "https://aqwwiki.wikidot.com/golden-inquisitor-s-blade"
+        "questReward": "https://aqwwiki.wikidot.com/golden-inquisitor-s-blade",
+        "membership": "https://aqwwiki.wikidot.com/golden-inquisitor-s-blade"
       },
       "effects": [],
       "acquisitionRoutes": [
@@ -198935,13 +199982,54 @@
           "questReward": "Inquisitor Inquiry",
           "purchase": null,
           "location": "Shadowfall",
-          "description": "Hoàn thành Quest: Inquisitor Inquiry",
+          "description": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
           "mapCommand": "/join shadowfall",
           "steps": [],
-          "materialTree": null,
+          "materialTree": {
+            "kind": "allOf",
+            "requirements": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/golden-inquisitor-s-blade",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
               "label": "AQW Wiki",
               "sourceType": "wiki"
             }
@@ -198949,22 +200037,19 @@
           "guidePaths": [
             {
               "id": "verified-acquisition",
-              "label": "Cách nhận ngắn",
-              "coverage": "acquisition_only",
+              "title": "Cách nhận",
               "verificationStatus": "verified",
-              "availability": "unknown",
+              "coverage": "acquisition_only",
               "steps": [
                 {
-                  "id": "acquisition-fact",
-                  "title": "Cách nhận Golden Inquisitor's Blade",
-                  "text": "Hoàn thành Quest: Inquisitor Inquiry để nhận Golden Inquisitor's Blade.",
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
                   "sources": [
+                    "https://aqwwiki.wikidot.com/gravelyn-s-quests",
                     "https://aqwwiki.wikidot.com/golden-inquisitor-s-blade"
                   ]
                 }
-              ],
-              "missingFields": [
-                "Detailed source walkthrough not yet fully reviewed"
               ]
             }
           ],
@@ -198980,21 +200065,102 @@
           "questGraph": [
             {
               "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "storyPrerequisites": [
+          "storyPrerequisites": [],
+          "directMaterials": [
             {
-              "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "name": "Inquisitor Inquiry",
+              "kind": "item",
+              "itemId": "inquisitor-contract",
+              "name": "Inquisitor Contract",
+              "quantity": 7,
+              "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+              "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+              "map": "/join citadel",
+              "temporary": true,
+              "sourceDetails": [
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Captain (Level 14)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                    }
+                  ]
+                },
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Guard (Level 12)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "acquisitionDefinitionIds": [],
+          "isolationStatus": "UNVERIFIED",
+          "npc": "Gravelyn",
+          "prerequisites": [
+            {
+              "value": "Phải theo phe Evil.",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "directMaterials": [],
-          "acquisitionDefinitionIds": [],
-          "isolationStatus": "UNVERIFIED"
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
+          },
+          "materialPlan": {
+            "status": "UNVERIFIED",
+            "materials": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "equivalentCosts": [],
+            "gaps": [
+              {
+                "itemId": "golden-inquisitor-s-blade",
+                "reason": "RANDOM_REWARD"
+              }
+            ]
+          }
         }
       ],
       "regions": [],
@@ -199108,7 +200274,7 @@
         "golden-inquisitor-of-shadowfall"
       ],
       "descriptionVi": "Sau khi khuất phục trước sức hút từ bóng tối của Gravelyn, những cựu thành viên Citadel Inquisitors sẵn sàng đáp lời triệu tập chiến đấu của cô bất kể ngày đêm. Dù có chết, họ biết mình sẽ luôn trở lại phụng sự cô.",
-      "boostReviewStatus": "none",
+      "boostReviewStatus": "unverified",
       "boosts": [],
       "recoveredMetadataEvidence": {
         "sourceUrl": "https://aqwwiki.wikidot.com/golden-inquisitor-s-blade",
@@ -199146,14 +200312,15 @@
         "verificationStatus": "verified",
         "usageStatus": "approved"
       },
-      "lastChecked": null,
+      "lastChecked": "2026-11-29",
       "verificationStatus": "needs-review",
       "reviewReason": "Tên và loại khớp Wiki; tuyến nhận, Region, điều kiện và availability cần đối chiếu.",
       "fieldEvidence": {
         "name": "https://aqwwiki.wikidot.com/golden-inquisitor-s-wrap",
         "category": "https://aqwwiki.wikidot.com/golden-inquisitor-s-wrap",
         "rarity": "https://aqwwiki.wikidot.com/golden-inquisitor-s-wrap",
-        "questReward": "https://aqwwiki.wikidot.com/golden-inquisitor-s-wrap"
+        "questReward": "https://aqwwiki.wikidot.com/golden-inquisitor-s-wrap",
+        "membership": "https://aqwwiki.wikidot.com/golden-inquisitor-s-wrap"
       },
       "effects": [],
       "acquisitionRoutes": [
@@ -199164,13 +200331,54 @@
           "questReward": "Inquisitor Inquiry",
           "purchase": null,
           "location": "Shadowfall",
-          "description": "Hoàn thành Quest: Inquisitor Inquiry",
+          "description": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
           "mapCommand": "/join shadowfall",
           "steps": [],
-          "materialTree": null,
+          "materialTree": {
+            "kind": "allOf",
+            "requirements": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/golden-inquisitor-s-wrap",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
               "label": "AQW Wiki",
               "sourceType": "wiki"
             }
@@ -199178,22 +200386,19 @@
           "guidePaths": [
             {
               "id": "verified-acquisition",
-              "label": "Cách nhận ngắn",
-              "coverage": "acquisition_only",
+              "title": "Cách nhận",
               "verificationStatus": "verified",
-              "availability": "unknown",
+              "coverage": "acquisition_only",
               "steps": [
                 {
-                  "id": "acquisition-fact",
-                  "title": "Cách nhận Golden Inquisitor's Wrap",
-                  "text": "Hoàn thành Quest: Inquisitor Inquiry để nhận Golden Inquisitor's Wrap.",
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
                   "sources": [
+                    "https://aqwwiki.wikidot.com/gravelyn-s-quests",
                     "https://aqwwiki.wikidot.com/golden-inquisitor-s-wrap"
                   ]
                 }
-              ],
-              "missingFields": [
-                "Detailed source walkthrough not yet fully reviewed"
               ]
             }
           ],
@@ -199209,21 +200414,102 @@
           "questGraph": [
             {
               "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "storyPrerequisites": [
+          "storyPrerequisites": [],
+          "directMaterials": [
             {
-              "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "name": "Inquisitor Inquiry",
+              "kind": "item",
+              "itemId": "inquisitor-contract",
+              "name": "Inquisitor Contract",
+              "quantity": 7,
+              "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+              "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+              "map": "/join citadel",
+              "temporary": true,
+              "sourceDetails": [
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Captain (Level 14)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                    }
+                  ]
+                },
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Guard (Level 12)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "acquisitionDefinitionIds": [],
+          "isolationStatus": "UNVERIFIED",
+          "npc": "Gravelyn",
+          "prerequisites": [
+            {
+              "value": "Phải theo phe Evil.",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "directMaterials": [],
-          "acquisitionDefinitionIds": [],
-          "isolationStatus": "UNVERIFIED"
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
+          },
+          "materialPlan": {
+            "status": "UNVERIFIED",
+            "materials": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "equivalentCosts": [],
+            "gaps": [
+              {
+                "itemId": "golden-inquisitor-s-wrap",
+                "reason": "RANDOM_REWARD"
+              }
+            ]
+          }
         }
       ],
       "regions": [],
@@ -199336,7 +200622,7 @@
         "golden-inquisitor-of-shadowfall"
       ],
       "descriptionVi": "Sau khi khuất phục trước sức hút từ bóng tối của Gravelyn, những cựu thành viên Citadel Inquisitors sẵn sàng đáp lời triệu tập chiến đấu của cô bất kể ngày đêm. Dù có chết, họ biết mình sẽ luôn trở lại phụng sự cô.",
-      "boostReviewStatus": "none",
+      "boostReviewStatus": "unverified",
       "boosts": [],
       "recoveredMetadataEvidence": {
         "sourceUrl": "https://aqwwiki.wikidot.com/golden-inquisitor-s-wrap",
@@ -199374,14 +200660,15 @@
         "verificationStatus": "verified",
         "usageStatus": "approved"
       },
-      "lastChecked": null,
+      "lastChecked": "2026-11-29",
       "verificationStatus": "needs-review",
       "reviewReason": "Tên và loại khớp Wiki; tuyến nhận, Region, điều kiện và availability cần đối chiếu.",
       "fieldEvidence": {
         "name": "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade",
         "category": "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade",
         "rarity": "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade",
-        "questReward": "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade"
+        "questReward": "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade",
+        "membership": "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade"
       },
       "effects": [],
       "acquisitionRoutes": [
@@ -199392,13 +200679,54 @@
           "questReward": "Inquisitor Inquiry",
           "purchase": null,
           "location": "Shadowfall",
-          "description": "Hoàn thành Quest: Inquisitor Inquiry",
+          "description": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
           "mapCommand": "/join shadowfall",
           "steps": [],
-          "materialTree": null,
+          "materialTree": {
+            "kind": "allOf",
+            "requirements": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
               "label": "AQW Wiki",
               "sourceType": "wiki"
             }
@@ -199406,22 +200734,19 @@
           "guidePaths": [
             {
               "id": "verified-acquisition",
-              "label": "Cách nhận ngắn",
-              "coverage": "acquisition_only",
+              "title": "Cách nhận",
               "verificationStatus": "verified",
-              "availability": "unknown",
+              "coverage": "acquisition_only",
               "steps": [
                 {
-                  "id": "acquisition-fact",
-                  "title": "Cách nhận Golden Inquisitor's Back Blade",
-                  "text": "Hoàn thành Quest: Inquisitor Inquiry để nhận Golden Inquisitor's Back Blade.",
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
                   "sources": [
+                    "https://aqwwiki.wikidot.com/gravelyn-s-quests",
                     "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade"
                   ]
                 }
-              ],
-              "missingFields": [
-                "Detailed source walkthrough not yet fully reviewed"
               ]
             }
           ],
@@ -199437,21 +200762,102 @@
           "questGraph": [
             {
               "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "storyPrerequisites": [
+          "storyPrerequisites": [],
+          "directMaterials": [
             {
-              "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "name": "Inquisitor Inquiry",
+              "kind": "item",
+              "itemId": "inquisitor-contract",
+              "name": "Inquisitor Contract",
+              "quantity": 7,
+              "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+              "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+              "map": "/join citadel",
+              "temporary": true,
+              "sourceDetails": [
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Captain (Level 14)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                    }
+                  ]
+                },
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Guard (Level 12)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "acquisitionDefinitionIds": [],
+          "isolationStatus": "UNVERIFIED",
+          "npc": "Gravelyn",
+          "prerequisites": [
+            {
+              "value": "Phải theo phe Evil.",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "directMaterials": [],
-          "acquisitionDefinitionIds": [],
-          "isolationStatus": "UNVERIFIED"
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
+          },
+          "materialPlan": {
+            "status": "UNVERIFIED",
+            "materials": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "equivalentCosts": [],
+            "gaps": [
+              {
+                "itemId": "golden-inquisitor-s-back-blade",
+                "reason": "RANDOM_REWARD"
+              }
+            ]
+          }
         }
       ],
       "regions": [],
@@ -199566,7 +200972,7 @@
         "golden-inquisitor-of-shadowfall"
       ],
       "descriptionVi": "Sau khi khuất phục trước sức hút từ bóng tối của Gravelyn, những cựu thành viên Citadel Inquisitors sẵn sàng đáp lời triệu tập chiến đấu của cô bất kể ngày đêm. Dù có chết, họ biết mình sẽ luôn trở lại phụng sự cô.",
-      "boostReviewStatus": "none",
+      "boostReviewStatus": "unverified",
       "boosts": [],
       "recoveredMetadataEvidence": {
         "sourceUrl": "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade",
@@ -199604,14 +201010,15 @@
         "verificationStatus": "verified",
         "usageStatus": "approved"
       },
-      "lastChecked": null,
+      "lastChecked": "2026-11-29",
       "verificationStatus": "needs-review",
       "reviewReason": "Tên và loại khớp Wiki; tuyến nhận, Region, điều kiện và availability cần đối chiếu.",
       "fieldEvidence": {
         "name": "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade-wrap",
         "category": "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade-wrap",
         "rarity": "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade-wrap",
-        "questReward": "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade-wrap"
+        "questReward": "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade-wrap",
+        "membership": "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade-wrap"
       },
       "effects": [],
       "acquisitionRoutes": [
@@ -199622,13 +201029,54 @@
           "questReward": "Inquisitor Inquiry",
           "purchase": null,
           "location": "Shadowfall",
-          "description": "Hoàn thành Quest: Inquisitor Inquiry",
+          "description": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
           "mapCommand": "/join shadowfall",
           "steps": [],
-          "materialTree": null,
+          "materialTree": {
+            "kind": "allOf",
+            "requirements": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade-wrap",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
               "label": "AQW Wiki",
               "sourceType": "wiki"
             }
@@ -199636,22 +201084,19 @@
           "guidePaths": [
             {
               "id": "verified-acquisition",
-              "label": "Cách nhận ngắn",
-              "coverage": "acquisition_only",
+              "title": "Cách nhận",
               "verificationStatus": "verified",
-              "availability": "unknown",
+              "coverage": "acquisition_only",
               "steps": [
                 {
-                  "id": "acquisition-fact",
-                  "title": "Cách nhận Golden Inquisitor's Back Blade + Wrap",
-                  "text": "Hoàn thành Quest: Inquisitor Inquiry để nhận Golden Inquisitor's Back Blade + Wrap.",
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
                   "sources": [
+                    "https://aqwwiki.wikidot.com/gravelyn-s-quests",
                     "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade-wrap"
                   ]
                 }
-              ],
-              "missingFields": [
-                "Detailed source walkthrough not yet fully reviewed"
               ]
             }
           ],
@@ -199667,21 +201112,102 @@
           "questGraph": [
             {
               "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "storyPrerequisites": [
+          "storyPrerequisites": [],
+          "directMaterials": [
             {
-              "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "name": "Inquisitor Inquiry",
+              "kind": "item",
+              "itemId": "inquisitor-contract",
+              "name": "Inquisitor Contract",
+              "quantity": 7,
+              "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+              "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+              "map": "/join citadel",
+              "temporary": true,
+              "sourceDetails": [
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Captain (Level 14)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                    }
+                  ]
+                },
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Guard (Level 12)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "acquisitionDefinitionIds": [],
+          "isolationStatus": "UNVERIFIED",
+          "npc": "Gravelyn",
+          "prerequisites": [
+            {
+              "value": "Phải theo phe Evil.",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "directMaterials": [],
-          "acquisitionDefinitionIds": [],
-          "isolationStatus": "UNVERIFIED"
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
+          },
+          "materialPlan": {
+            "status": "UNVERIFIED",
+            "materials": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "equivalentCosts": [],
+            "gaps": [
+              {
+                "itemId": "golden-inquisitor-s-back-blade-wrap",
+                "reason": "RANDOM_REWARD"
+              }
+            ]
+          }
         }
       ],
       "regions": [],
@@ -199797,7 +201323,7 @@
         "golden-inquisitor-of-shadowfall"
       ],
       "descriptionVi": "Sau khi khuất phục trước sức hút từ bóng tối của Gravelyn, những cựu thành viên Citadel Inquisitors sẵn sàng đáp lời triệu tập chiến đấu của cô bất kể ngày đêm. Dù có chết, họ biết mình sẽ luôn trở lại phụng sự cô.",
-      "boostReviewStatus": "none",
+      "boostReviewStatus": "unverified",
       "boosts": [],
       "recoveredMetadataEvidence": {
         "sourceUrl": "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade-wrap",
@@ -273959,7 +275485,7 @@
         "verificationStatus": "verified",
         "usageStatus": "approved"
       },
-      "lastChecked": null,
+      "lastChecked": "2026-11-29",
       "verificationStatus": "needs-review",
       "reviewReason": "Tên và loại khớp Wiki; tuyến nhận, Region, điều kiện và availability cần đối chiếu.",
       "fieldEvidence": {
@@ -273978,13 +275504,54 @@
           "questReward": "Inquisitor Inquiry",
           "purchase": null,
           "location": "Shadowfall",
-          "description": "Hoàn thành Quest: Inquisitor Inquiry",
+          "description": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
           "mapCommand": "/join shadowfall",
           "steps": [],
-          "materialTree": null,
+          "materialTree": {
+            "kind": "allOf",
+            "requirements": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/gilded-inquisitor-s-female-morph",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
               "label": "AQW Wiki",
               "sourceType": "wiki"
             }
@@ -273992,22 +275559,19 @@
           "guidePaths": [
             {
               "id": "verified-acquisition",
-              "label": "Cách nhận ngắn",
-              "coverage": "acquisition_only",
+              "title": "Cách nhận",
               "verificationStatus": "verified",
-              "availability": "unknown",
+              "coverage": "acquisition_only",
               "steps": [
                 {
-                  "id": "acquisition-fact",
-                  "title": "Cách nhận Gilded Inquisitor's Female Morph",
-                  "text": "Hoàn thành Quest: Inquisitor Inquiry để nhận Gilded Inquisitor's Female Morph.",
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
                   "sources": [
+                    "https://aqwwiki.wikidot.com/gravelyn-s-quests",
                     "https://aqwwiki.wikidot.com/gilded-inquisitor-s-female-morph"
                   ]
                 }
-              ],
-              "missingFields": [
-                "Detailed source walkthrough not yet fully reviewed"
               ]
             }
           ],
@@ -274023,21 +275587,102 @@
           "questGraph": [
             {
               "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "storyPrerequisites": [
+          "storyPrerequisites": [],
+          "directMaterials": [
             {
-              "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "name": "Inquisitor Inquiry",
+              "kind": "item",
+              "itemId": "inquisitor-contract",
+              "name": "Inquisitor Contract",
+              "quantity": 7,
+              "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+              "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+              "map": "/join citadel",
+              "temporary": true,
+              "sourceDetails": [
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Captain (Level 14)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                    }
+                  ]
+                },
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Guard (Level 12)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "acquisitionDefinitionIds": [],
+          "isolationStatus": "UNVERIFIED",
+          "npc": "Gravelyn",
+          "prerequisites": [
+            {
+              "value": "Phải theo phe Evil.",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "directMaterials": [],
-          "acquisitionDefinitionIds": [],
-          "isolationStatus": "UNVERIFIED"
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
+          },
+          "materialPlan": {
+            "status": "UNVERIFIED",
+            "materials": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "equivalentCosts": [],
+            "gaps": [
+              {
+                "itemId": "gilded-inquisitor-s-female-morph",
+                "reason": "RANDOM_REWARD"
+              }
+            ]
+          }
         }
       ],
       "regions": [],
@@ -274177,7 +275822,7 @@
         ],
         "translationStatus": "reviewed_translation"
       },
-      "boostReviewStatus": "none",
+      "boostReviewStatus": "unverified",
       "recoveredMetadataEvidence": {
         "sourceUrl": "https://aqwwiki.wikidot.com/gilded-inquisitor-s-female-morph",
         "sourceFile": "content-sources/farm/equipment-sets/wiki/gilded-inquisitor-s-female-morph.html",
@@ -274212,7 +275857,7 @@
         "verificationStatus": "verified",
         "usageStatus": "approved"
       },
-      "lastChecked": null,
+      "lastChecked": "2026-11-29",
       "verificationStatus": "needs-review",
       "reviewReason": "Tên và loại khớp Wiki; tuyến nhận, Region, điều kiện và availability cần đối chiếu.",
       "fieldEvidence": {
@@ -274231,13 +275876,54 @@
           "questReward": "Inquisitor Inquiry",
           "purchase": null,
           "location": "Shadowfall",
-          "description": "Hoàn thành Quest: Inquisitor Inquiry",
+          "description": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
           "mapCommand": "/join shadowfall",
           "steps": [],
-          "materialTree": null,
+          "materialTree": {
+            "kind": "allOf",
+            "requirements": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/gilded-inquisitor-s-male-morph",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
               "label": "AQW Wiki",
               "sourceType": "wiki"
             }
@@ -274245,22 +275931,19 @@
           "guidePaths": [
             {
               "id": "verified-acquisition",
-              "label": "Cách nhận ngắn",
-              "coverage": "acquisition_only",
+              "title": "Cách nhận",
               "verificationStatus": "verified",
-              "availability": "unknown",
+              "coverage": "acquisition_only",
               "steps": [
                 {
-                  "id": "acquisition-fact",
-                  "title": "Cách nhận Gilded Inquisitor's Male Morph",
-                  "text": "Hoàn thành Quest: Inquisitor Inquiry để nhận Gilded Inquisitor's Male Morph.",
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
                   "sources": [
+                    "https://aqwwiki.wikidot.com/gravelyn-s-quests",
                     "https://aqwwiki.wikidot.com/gilded-inquisitor-s-male-morph"
                   ]
                 }
-              ],
-              "missingFields": [
-                "Detailed source walkthrough not yet fully reviewed"
               ]
             }
           ],
@@ -274276,21 +275959,102 @@
           "questGraph": [
             {
               "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "storyPrerequisites": [
+          "storyPrerequisites": [],
+          "directMaterials": [
             {
-              "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "name": "Inquisitor Inquiry",
+              "kind": "item",
+              "itemId": "inquisitor-contract",
+              "name": "Inquisitor Contract",
+              "quantity": 7,
+              "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+              "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+              "map": "/join citadel",
+              "temporary": true,
+              "sourceDetails": [
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Captain (Level 14)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                    }
+                  ]
+                },
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Guard (Level 12)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "acquisitionDefinitionIds": [],
+          "isolationStatus": "UNVERIFIED",
+          "npc": "Gravelyn",
+          "prerequisites": [
+            {
+              "value": "Phải theo phe Evil.",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "directMaterials": [],
-          "acquisitionDefinitionIds": [],
-          "isolationStatus": "UNVERIFIED"
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
+          },
+          "materialPlan": {
+            "status": "UNVERIFIED",
+            "materials": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "equivalentCosts": [],
+            "gaps": [
+              {
+                "itemId": "gilded-inquisitor-s-male-morph",
+                "reason": "RANDOM_REWARD"
+              }
+            ]
+          }
         }
       ],
       "regions": [],
@@ -274430,7 +276194,7 @@
         ],
         "translationStatus": "reviewed_translation"
       },
-      "boostReviewStatus": "none",
+      "boostReviewStatus": "unverified",
       "recoveredMetadataEvidence": {
         "sourceUrl": "https://aqwwiki.wikidot.com/gilded-inquisitor-s-male-morph",
         "sourceFile": "content-sources/farm/equipment-sets/wiki/gilded-inquisitor-s-male-morph.html",
@@ -274465,7 +276229,7 @@
         "verificationStatus": "verified",
         "usageStatus": "approved"
       },
-      "lastChecked": null,
+      "lastChecked": "2026-11-29",
       "verificationStatus": "needs-review",
       "reviewReason": "Tên và loại khớp Wiki; tuyến nhận, Region, điều kiện và availability cần đối chiếu.",
       "fieldEvidence": {
@@ -274484,13 +276248,54 @@
           "questReward": "Inquisitor Inquiry",
           "purchase": null,
           "location": "Shadowfall",
-          "description": "Hoàn thành Quest: Inquisitor Inquiry",
+          "description": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
           "mapCommand": "/join shadowfall",
           "steps": [],
-          "materialTree": null,
+          "materialTree": {
+            "kind": "allOf",
+            "requirements": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/golden-inquisitor-s-hair",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
               "label": "AQW Wiki",
               "sourceType": "wiki"
             }
@@ -274498,22 +276303,19 @@
           "guidePaths": [
             {
               "id": "verified-acquisition",
-              "label": "Cách nhận ngắn",
-              "coverage": "acquisition_only",
+              "title": "Cách nhận",
               "verificationStatus": "verified",
-              "availability": "unknown",
+              "coverage": "acquisition_only",
               "steps": [
                 {
-                  "id": "acquisition-fact",
-                  "title": "Cách nhận Golden Inquisitor's Hair",
-                  "text": "Hoàn thành Quest: Inquisitor Inquiry để nhận Golden Inquisitor's Hair.",
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Nhận Inquisitor Inquiry từ Gravelyn ở /join shadowfall. Đánh Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12) ở /join citadel để nộp 7 Inquisitor Contract. Mỗi ngày trả quest một lần và nhận ngẫu nhiên một món. Giữ các món đã nhận trong túi theo hướng dẫn gốc.",
                   "sources": [
+                    "https://aqwwiki.wikidot.com/gravelyn-s-quests",
                     "https://aqwwiki.wikidot.com/golden-inquisitor-s-hair"
                   ]
                 }
-              ],
-              "missingFields": [
-                "Detailed source walkthrough not yet fully reviewed"
               ]
             }
           ],
@@ -274529,21 +276331,102 @@
           "questGraph": [
             {
               "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "directAcquisition",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "storyPrerequisites": [
+          "storyPrerequisites": [],
+          "directMaterials": [
             {
-              "questId": "gravelyn-s-quests:inquisitor-inquiry",
-              "name": "Inquisitor Inquiry",
+              "kind": "item",
+              "itemId": "inquisitor-contract",
+              "name": "Inquisitor Contract",
+              "quantity": 7,
+              "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+              "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+              "map": "/join citadel",
+              "temporary": true,
+              "sourceDetails": [
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Captain (Level 14)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                    }
+                  ]
+                },
+                {
+                  "kind": "monster-drop",
+                  "monster": "Inquisitor Guard (Level 12)",
+                  "mapJoin": "/join citadel",
+                  "evidence": [
+                    {
+                      "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "acquisitionDefinitionIds": [],
+          "isolationStatus": "UNVERIFIED",
+          "npc": "Gravelyn",
+          "prerequisites": [
+            {
+              "value": "Phải theo phe Evil.",
               "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
             }
           ],
-          "directMaterials": [],
-          "acquisitionDefinitionIds": [],
-          "isolationStatus": "UNVERIFIED"
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
+          },
+          "materialPlan": {
+            "status": "UNVERIFIED",
+            "materials": [
+              {
+                "kind": "item",
+                "itemId": "inquisitor-contract",
+                "name": "Inquisitor Contract",
+                "quantity": 7,
+                "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+                "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+                "map": "/join citadel",
+                "temporary": true,
+                "sourceDetails": [
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Captain (Level 14)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "monster-drop",
+                    "monster": "Inquisitor Guard (Level 12)",
+                    "mapJoin": "/join citadel",
+                    "evidence": [
+                      {
+                        "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "equivalentCosts": [],
+            "gaps": [
+              {
+                "itemId": "golden-inquisitor-s-hair",
+                "reason": "RANDOM_REWARD"
+              }
+            ]
+          }
         }
       ],
       "regions": [],
@@ -274681,7 +276564,7 @@
         ],
         "translationStatus": "reviewed_translation"
       },
-      "boostReviewStatus": "none",
+      "boostReviewStatus": "unverified",
       "recoveredMetadataEvidence": {
         "sourceUrl": "https://aqwwiki.wikidot.com/golden-inquisitor-s-hair",
         "sourceFile": "content-sources/farm/equipment-sets/wiki/golden-inquisitor-s-hair.html",
@@ -307041,7 +308924,7 @@
       "membership": "non-member",
       "rarity": "Champion Rarity",
       "sellback": "0 AC",
-      "availability": null,
+      "availability": "available",
       "effects": [],
       "image": "/images/aqw/equipment/equipment-goddess-of-war-blades.png",
       "previewImage": "/images/aqw/equipment/equipment-goddess-of-war-blades.png",
@@ -307056,7 +308939,7 @@
         "usageStatus": "approved"
       },
       "verificationStatus": "needs-review",
-      "lastChecked": "2026-11-08",
+      "lastChecked": "2026-11-29",
       "reviewReason": "Ultra recipe verified in cache; primary faction and remaining item fields require review.",
       "classRoles": [],
       "acquisitionBrief": {
@@ -307074,7 +308957,7 @@
           "questReward": null,
           "location": "Ultra Speaker Merge - Ultra Speaker",
           "mapCommand": "/join ultraspeaker",
-          "description": "Merge Goddess Of War Blades",
+          "description": "Đổi tại Ultra Speaker Merge của Vohu ở /join ultraspeaker. Công thức từ đầu cần 35 Malgor Insignia (7 lượt quest tuần nếu chưa có Insignia).",
           "steps": [],
           "materialTree": {
             "kind": "allOf",
@@ -307116,7 +308999,12 @@
               }
             ]
           },
-          "prerequisites": [],
+          "prerequisites": [
+            {
+              "value": "Level 90 trở lên và đã hoàn thành Your Hero.",
+              "source": "https://aqwwiki.wikidot.com/ultra-speaker"
+            }
+          ],
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/goddess-of-war-blades",
@@ -307125,6 +309013,16 @@
             },
             {
               "url": "https://aqwwiki.wikidot.com/vohu-s-quests",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/ultra-speaker",
               "label": "AQW Wiki",
               "sourceType": "wiki"
             }
@@ -307361,7 +309259,8 @@
                   "map": "/join ultraspeaker",
                   "source": "https://aqwwiki.wikidot.com/vohu-s-quests"
                 }
-              ]
+              ],
+              "numberOfRuns": 7
             },
             {
               "id": "acquire",
@@ -307413,6 +309312,25 @@
             }
           ],
           "guidePaths": [
+            {
+              "id": "verified-acquisition",
+              "title": "Cách nhận",
+              "verificationStatus": "verified",
+              "coverage": "acquisition_only",
+              "steps": [
+                {
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Đổi tại Ultra Speaker Merge của Vohu ở /join ultraspeaker. Công thức từ đầu cần 35 Malgor Insignia (7 lượt quest tuần nếu chưa có Insignia).",
+                  "sources": [
+                    "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+                    "https://aqwwiki.wikidot.com/ultra-speaker",
+                    "https://aqwwiki.wikidot.com/vohu-s-quests",
+                    "https://aqwwiki.wikidot.com/goddess-of-war-blades"
+                  ]
+                }
+              ]
+            },
             {
               "id": "ultra-verified",
               "label": "Goddess Of War Blades",
@@ -307545,21 +309463,21 @@
             "tara-s-quests:your-hero",
             "vohu-s-quests:malgor-the-first-speaker"
           ],
-          "questFinishIds": [
-            "tara-s-quests:your-hero"
-          ],
+          "questFinishIds": [],
           "operationGroups": [],
-          "npc": "Tara",
+          "npc": "Vohu",
           "completionTasks": [
             {
               "id": "receive-goddess-of-war-blades-ultra-route-goddess-of-war-blades",
               "quest": null,
               "title": "Merge Goddess Of War Blades",
-              "source": "https://aqwwiki.wikidot.com/goddess-of-war-blades",
-              "npc": "Tara",
+              "source": "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+              "npc": "Vohu",
               "map": "/join ultraspeaker",
               "location": "Ultra Speaker Merge - Ultra Speaker",
-              "preconditions": [],
+              "preconditions": [
+                "Level 90 trở lên và đã hoàn thành Your Hero."
+              ],
               "requirements": [],
               "rows": [
                 {
@@ -307727,7 +309645,8 @@
               "questId": "vohu-s-quests:malgor-the-first-speaker",
               "role": "unlockCondition",
               "display": "condition",
-              "source": "https://aqwwiki.wikidot.com/vohu-s-quests"
+              "source": "https://aqwwiki.wikidot.com/vohu-s-quests",
+              "numberOfRuns": 7
             }
           ],
           "storyPrerequisites": [
@@ -307900,6 +309819,15 @@
               }
             ],
             "equivalentCosts": []
+          },
+          "ingredientApplicability": {
+            "questIngredients": "not_applicable",
+            "source": "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+            "reason": "Nhận trực tiếp qua giao dịch Merge. Quest mở khóa hoặc cung cấp nguyên liệu thuộc bước riêng."
+          },
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+            "weeklyInsignia": "https://aqwwiki.wikidot.com/vohu-s-quests"
           }
         }
       ],
@@ -307993,7 +309921,9 @@
       },
       "fieldEvidence": {
         "membership": "https://aqwwiki.wikidot.com/goddess-of-war-blades",
-        "rarity": "https://aqwwiki.wikidot.com/goddess-of-war-blades"
+        "rarity": "https://aqwwiki.wikidot.com/goddess-of-war-blades",
+        "boosts": "https://aqwwiki.wikidot.com/goddess-of-war-blades",
+        "availability": "https://aqwwiki.wikidot.com/ultra-speaker-merge"
       },
       "descriptionVi": "Búa rèn nên lưỡi kiếm, còn lưỡi kiếm định hình tương lai. Nữ thần Chiến tranh ban phước cho những ai kiên trì vượt qua gian khổ. Lore cần vũ khí để sinh tồn, còn chiến tranh cần Lore để có ý nghĩa.",
       "boosts": [
@@ -308021,7 +309951,9 @@
           "When equipped, this item does 30% more damage to Chaos, Dragon, Elemental, Human, and Undead monsters."
         ],
         "translationStatus": "reviewed_translation"
-      }
+      },
+      "boostReviewStatus": "verified",
+      "unknownFields": []
     },
     {
       "id": "goddess-of-war-cloak",
@@ -308034,7 +309966,7 @@
       "membership": "non-member",
       "rarity": "Champion Rarity",
       "sellback": "0 AC",
-      "availability": null,
+      "availability": "available",
       "effects": [],
       "image": "/images/aqw/equipment/equipment-goddess-of-war-cloak.png",
       "previewImage": "/images/aqw/equipment/equipment-goddess-of-war-cloak.png",
@@ -308049,7 +309981,7 @@
         "usageStatus": "approved"
       },
       "verificationStatus": "needs-review",
-      "lastChecked": "2026-11-08",
+      "lastChecked": "2026-11-29",
       "reviewReason": "Ultra recipe verified in cache; primary faction and remaining item fields require review.",
       "classRoles": [],
       "acquisitionBrief": {
@@ -308067,7 +309999,7 @@
           "questReward": null,
           "location": "Ultra Speaker Merge - Ultra Speaker",
           "mapCommand": "/join ultraspeaker",
-          "description": "Merge Goddess of War Cloak",
+          "description": "Đổi tại Ultra Speaker Merge của Vohu ở /join ultraspeaker. Công thức từ đầu cần 10 Malgor Insignia (2 lượt quest tuần nếu chưa có Insignia).",
           "steps": [],
           "materialTree": {
             "kind": "allOf",
@@ -308088,7 +310020,12 @@
               }
             ]
           },
-          "prerequisites": [],
+          "prerequisites": [
+            {
+              "value": "Level 90 trở lên và đã hoàn thành Your Hero.",
+              "source": "https://aqwwiki.wikidot.com/ultra-speaker"
+            }
+          ],
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/goddess-of-war-cloak",
@@ -308097,6 +310034,16 @@
             },
             {
               "url": "https://aqwwiki.wikidot.com/vohu-s-quests",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/ultra-speaker",
               "label": "AQW Wiki",
               "sourceType": "wiki"
             }
@@ -308128,7 +310075,8 @@
                   "map": "/join ultraspeaker",
                   "source": "https://aqwwiki.wikidot.com/vohu-s-quests"
                 }
-              ]
+              ],
+              "numberOfRuns": 2
             },
             {
               "id": "acquire",
@@ -308159,6 +310107,25 @@
             }
           ],
           "guidePaths": [
+            {
+              "id": "verified-acquisition",
+              "title": "Cách nhận",
+              "verificationStatus": "verified",
+              "coverage": "acquisition_only",
+              "steps": [
+                {
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Đổi tại Ultra Speaker Merge của Vohu ở /join ultraspeaker. Công thức từ đầu cần 10 Malgor Insignia (2 lượt quest tuần nếu chưa có Insignia).",
+                  "sources": [
+                    "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+                    "https://aqwwiki.wikidot.com/ultra-speaker",
+                    "https://aqwwiki.wikidot.com/vohu-s-quests",
+                    "https://aqwwiki.wikidot.com/goddess-of-war-cloak"
+                  ]
+                }
+              ]
+            },
             {
               "id": "ultra-verified",
               "label": "Goddess of War Cloak",
@@ -308251,21 +310218,21 @@
             "tara-s-quests:your-hero",
             "vohu-s-quests:malgor-the-first-speaker"
           ],
-          "questFinishIds": [
-            "tara-s-quests:your-hero"
-          ],
+          "questFinishIds": [],
           "operationGroups": [],
-          "npc": "Tara",
+          "npc": "Vohu",
           "completionTasks": [
             {
               "id": "receive-goddess-of-war-cloak-ultra-route-goddess-of-war-cloak",
               "quest": null,
               "title": "Merge Goddess of War Cloak",
-              "source": "https://aqwwiki.wikidot.com/goddess-of-war-cloak",
-              "npc": "Tara",
+              "source": "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+              "npc": "Vohu",
               "map": "/join ultraspeaker",
               "location": "Ultra Speaker Merge - Ultra Speaker",
-              "preconditions": [],
+              "preconditions": [
+                "Level 90 trở lên và đã hoàn thành Your Hero."
+              ],
               "requirements": [],
               "rows": [
                 {
@@ -308525,7 +310492,8 @@
               "questId": "vohu-s-quests:malgor-the-first-speaker",
               "role": "mainFarm",
               "display": "stepper",
-              "source": "https://aqwwiki.wikidot.com/vohu-s-quests"
+              "source": "https://aqwwiki.wikidot.com/vohu-s-quests",
+              "numberOfRuns": 2
             }
           ],
           "storyPrerequisites": [
@@ -308588,6 +310556,15 @@
               }
             ],
             "equivalentCosts": []
+          },
+          "ingredientApplicability": {
+            "questIngredients": "not_applicable",
+            "source": "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+            "reason": "Nhận trực tiếp qua giao dịch Merge. Quest mở khóa hoặc cung cấp nguyên liệu thuộc bước riêng."
+          },
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+            "weeklyInsignia": "https://aqwwiki.wikidot.com/vohu-s-quests"
           }
         }
       ],
@@ -308681,7 +310658,9 @@
       },
       "fieldEvidence": {
         "membership": "https://aqwwiki.wikidot.com/goddess-of-war-cloak",
-        "rarity": "https://aqwwiki.wikidot.com/goddess-of-war-cloak"
+        "rarity": "https://aqwwiki.wikidot.com/goddess-of-war-cloak",
+        "boosts": "https://aqwwiki.wikidot.com/goddess-of-war-cloak",
+        "availability": "https://aqwwiki.wikidot.com/ultra-speaker-merge"
       },
       "descriptionVi": "Ý chí chiến đấu, bảo vệ và tiến bước là những lý tưởng của Nữ thần Chiến tranh. Nữ thần khoác áo choàng lên những ai thể hiện được tầm nhìn ấy. Chỉ khi tự do mất đi, chiến tranh mới không còn cần thiết.",
       "boosts": [
@@ -308716,7 +310695,9 @@
           "When equipped, this item provides a 30% bonus to Class Points, Gold and Reputation."
         ],
         "translationStatus": "reviewed_translation"
-      }
+      },
+      "boostReviewStatus": "verified",
+      "unknownFields": []
     },
     {
       "id": "goddess-of-war-prestige-cloak",
@@ -308729,7 +310710,7 @@
       "membership": "non-member",
       "rarity": "Champion Rarity",
       "sellback": "0 AC",
-      "availability": null,
+      "availability": "available",
       "effects": [],
       "image": "/images/aqw/equipment/equipment-goddess-of-war-prestige-cloak.png",
       "previewImage": "/images/aqw/equipment/equipment-goddess-of-war-prestige-cloak.png",
@@ -308744,7 +310725,7 @@
         "usageStatus": "approved"
       },
       "verificationStatus": "needs-review",
-      "lastChecked": "2026-11-08",
+      "lastChecked": "2026-11-29",
       "reviewReason": "Ultra recipe verified in cache; primary faction and remaining item fields require review.",
       "classRoles": [],
       "acquisitionBrief": {
@@ -308762,7 +310743,7 @@
           "questReward": null,
           "location": "Ultra Speaker Merge - Ultra Speaker",
           "mapCommand": "/join ultraspeaker",
-          "description": "Merge Goddess Of War Prestige Cloak",
+          "description": "Đổi tại Ultra Speaker Merge của Vohu ở /join ultraspeaker. Công thức từ đầu cần 45 Malgor Insignia (9 lượt quest tuần nếu chưa có Insignia).",
           "steps": [],
           "materialTree": {
             "kind": "allOf",
@@ -308783,7 +310764,12 @@
               }
             ]
           },
-          "prerequisites": [],
+          "prerequisites": [
+            {
+              "value": "Level 90 trở lên và đã hoàn thành Your Hero.",
+              "source": "https://aqwwiki.wikidot.com/ultra-speaker"
+            }
+          ],
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/goddess-of-war-prestige-cloak",
@@ -308792,6 +310778,16 @@
             },
             {
               "url": "https://aqwwiki.wikidot.com/vohu-s-quests",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/ultra-speaker",
               "label": "AQW Wiki",
               "sourceType": "wiki"
             }
@@ -309103,7 +311099,8 @@
                   "map": "/join ultraspeaker",
                   "source": "https://aqwwiki.wikidot.com/vohu-s-quests"
                 }
-              ]
+              ],
+              "numberOfRuns": 9
             },
             {
               "id": "acquire",
@@ -309134,6 +311131,25 @@
             }
           ],
           "guidePaths": [
+            {
+              "id": "verified-acquisition",
+              "title": "Cách nhận",
+              "verificationStatus": "verified",
+              "coverage": "acquisition_only",
+              "steps": [
+                {
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Đổi tại Ultra Speaker Merge của Vohu ở /join ultraspeaker. Công thức từ đầu cần 45 Malgor Insignia (9 lượt quest tuần nếu chưa có Insignia).",
+                  "sources": [
+                    "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+                    "https://aqwwiki.wikidot.com/ultra-speaker",
+                    "https://aqwwiki.wikidot.com/vohu-s-quests",
+                    "https://aqwwiki.wikidot.com/goddess-of-war-prestige-cloak"
+                  ]
+                }
+              ]
+            },
             {
               "id": "ultra-verified",
               "label": "Goddess Of War Prestige Cloak",
@@ -309317,21 +311333,21 @@
             "tara-s-quests:your-hero",
             "vohu-s-quests:malgor-the-first-speaker"
           ],
-          "questFinishIds": [
-            "tara-s-quests:your-hero"
-          ],
+          "questFinishIds": [],
           "operationGroups": [],
-          "npc": "Tara",
+          "npc": "Vohu",
           "completionTasks": [
             {
               "id": "receive-goddess-of-war-prestige-cloak-ultra-route-goddess-of-war-prestige-cloak",
               "quest": null,
               "title": "Merge Goddess Of War Prestige Cloak",
-              "source": "https://aqwwiki.wikidot.com/goddess-of-war-prestige-cloak",
-              "npc": "Tara",
+              "source": "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+              "npc": "Vohu",
               "map": "/join ultraspeaker",
               "location": "Ultra Speaker Merge - Ultra Speaker",
-              "preconditions": [],
+              "preconditions": [
+                "Level 90 trở lên và đã hoàn thành Your Hero."
+              ],
               "requirements": [],
               "rows": [
                 {
@@ -309478,7 +311494,8 @@
               "questId": "vohu-s-quests:malgor-the-first-speaker",
               "role": "unlockCondition",
               "display": "condition",
-              "source": "https://aqwwiki.wikidot.com/vohu-s-quests"
+              "source": "https://aqwwiki.wikidot.com/vohu-s-quests",
+              "numberOfRuns": 9
             }
           ],
           "storyPrerequisites": [
@@ -309630,6 +311647,15 @@
               }
             ],
             "equivalentCosts": []
+          },
+          "ingredientApplicability": {
+            "questIngredients": "not_applicable",
+            "source": "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+            "reason": "Nhận trực tiếp qua giao dịch Merge. Quest mở khóa hoặc cung cấp nguyên liệu thuộc bước riêng."
+          },
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+            "weeklyInsignia": "https://aqwwiki.wikidot.com/vohu-s-quests"
           }
         }
       ],
@@ -309723,7 +311749,9 @@
       },
       "fieldEvidence": {
         "membership": "https://aqwwiki.wikidot.com/goddess-of-war-prestige-cloak",
-        "rarity": "https://aqwwiki.wikidot.com/goddess-of-war-prestige-cloak"
+        "rarity": "https://aqwwiki.wikidot.com/goddess-of-war-prestige-cloak",
+        "boosts": "https://aqwwiki.wikidot.com/goddess-of-war-prestige-cloak",
+        "availability": "https://aqwwiki.wikidot.com/ultra-speaker-merge"
       },
       "descriptionVi": "Búa rèn nên lưỡi kiếm, còn lưỡi kiếm định hình tương lai. Nữ thần Chiến tranh ban phước cho những ai kiên trì vượt qua gian khổ. Lore cần vũ khí để sinh tồn, còn chiến tranh cần Lore để có ý nghĩa.",
       "boosts": [
@@ -309772,7 +311800,9 @@
           "When equipped, this item provides a 30% bonus to Class Points, Gold and Reputation and does 30% more damage to Chaos, Dragon, Elemental, Human, and Undead monsters."
         ],
         "translationStatus": "reviewed_translation"
-      }
+      },
+      "boostReviewStatus": "verified",
+      "unknownFields": []
     },
     {
       "id": "goddess-of-war",
@@ -309785,7 +311815,7 @@
       "membership": "non-member",
       "rarity": "Champion Rarity",
       "sellback": "0 AC",
-      "availability": null,
+      "availability": "available",
       "effects": [],
       "image": "/images/aqw/equipment/equipment-goddess-of-war.png",
       "previewImage": "/images/aqw/equipment/equipment-goddess-of-war.png",
@@ -309800,7 +311830,7 @@
         "usageStatus": "approved"
       },
       "verificationStatus": "needs-review",
-      "lastChecked": "2026-11-08",
+      "lastChecked": "2026-11-29",
       "reviewReason": "Ultra recipe verified in cache; primary faction and remaining item fields require review.",
       "classRoles": [],
       "acquisitionBrief": {
@@ -309818,7 +311848,7 @@
           "questReward": null,
           "location": "Ultra Speaker Merge - Ultra Speaker",
           "mapCommand": "/join ultraspeaker",
-          "description": "Merge Goddess Of War",
+          "description": "Đổi tại Ultra Speaker Merge của Vohu ở /join ultraspeaker. Công thức từ đầu cần 55 Malgor Insignia (11 lượt quest tuần nếu chưa có Insignia).",
           "steps": [],
           "materialTree": {
             "kind": "allOf",
@@ -309860,7 +311890,12 @@
               }
             ]
           },
-          "prerequisites": [],
+          "prerequisites": [
+            {
+              "value": "Level 90 trở lên và đã hoàn thành Your Hero.",
+              "source": "https://aqwwiki.wikidot.com/ultra-speaker"
+            }
+          ],
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/goddess-of-war",
@@ -309869,6 +311904,16 @@
             },
             {
               "url": "https://aqwwiki.wikidot.com/vohu-s-quests",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+              "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/ultra-speaker",
               "label": "AQW Wiki",
               "sourceType": "wiki"
             }
@@ -310207,7 +312252,8 @@
                   "map": "/join ultraspeaker",
                   "source": "https://aqwwiki.wikidot.com/vohu-s-quests"
                 }
-              ]
+              ],
+              "numberOfRuns": 11
             },
             {
               "id": "acquire",
@@ -310259,6 +312305,25 @@
             }
           ],
           "guidePaths": [
+            {
+              "id": "verified-acquisition",
+              "title": "Cách nhận",
+              "verificationStatus": "verified",
+              "coverage": "acquisition_only",
+              "steps": [
+                {
+                  "id": "acquisition",
+                  "title": "Cách nhận",
+                  "text": "Đổi tại Ultra Speaker Merge của Vohu ở /join ultraspeaker. Công thức từ đầu cần 55 Malgor Insignia (11 lượt quest tuần nếu chưa có Insignia).",
+                  "sources": [
+                    "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+                    "https://aqwwiki.wikidot.com/ultra-speaker",
+                    "https://aqwwiki.wikidot.com/vohu-s-quests",
+                    "https://aqwwiki.wikidot.com/goddess-of-war"
+                  ]
+                }
+              ]
+            },
             {
               "id": "ultra-verified",
               "label": "Goddess Of War",
@@ -310450,21 +312515,21 @@
             "tara-s-quests:your-hero",
             "vohu-s-quests:malgor-the-first-speaker"
           ],
-          "questFinishIds": [
-            "tara-s-quests:your-hero"
-          ],
+          "questFinishIds": [],
           "operationGroups": [],
-          "npc": "Tara",
+          "npc": "Vohu",
           "completionTasks": [
             {
               "id": "receive-goddess-of-war-ultra-route-goddess-of-war",
               "quest": null,
               "title": "Merge Goddess Of War",
-              "source": "https://aqwwiki.wikidot.com/goddess-of-war",
-              "npc": "Tara",
+              "source": "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+              "npc": "Vohu",
               "map": "/join ultraspeaker",
               "location": "Ultra Speaker Merge - Ultra Speaker",
-              "preconditions": [],
+              "preconditions": [
+                "Level 90 trở lên và đã hoàn thành Your Hero."
+              ],
               "requirements": [],
               "rows": [
                 {
@@ -310632,7 +312697,8 @@
               "questId": "vohu-s-quests:malgor-the-first-speaker",
               "role": "unlockCondition",
               "display": "condition",
-              "source": "https://aqwwiki.wikidot.com/vohu-s-quests"
+              "source": "https://aqwwiki.wikidot.com/vohu-s-quests",
+              "numberOfRuns": 11
             }
           ],
           "storyPrerequisites": [
@@ -310770,7 +312836,7 @@
               {
                 "name": "The First Speaker Silenced",
                 "itemId": "https://aqwwiki.wikidot.com/the-first-speaker-silenced",
-                "quantity": 9,
+                "quantity": 11,
                 "wikiUrl": "https://aqwwiki.wikidot.com/the-first-speaker-silenced",
                 "source": "https://aqwwiki.wikidot.com/vohu-s-quests",
                 "map": "/join ultraspeaker"
@@ -310879,16 +312945,18 @@
                 "quantity": 250,
                 "wikiUrl": "https://aqwwiki.wikidot.com/shadowchaos-mote",
                 "source": "https://aqwwiki.wikidot.com/war-blade-of-wisdom"
-              },
-              {
-                "name": "Dragon's Tear",
-                "itemId": "dragon-s-tear",
-                "quantity": 1,
-                "wikiUrl": "https://aqwwiki.wikidot.com/dragon-s-tear",
-                "source": "https://aqwwiki.wikidot.com/goddess-of-war"
               }
             ],
             "equivalentCosts": []
+          },
+          "ingredientApplicability": {
+            "questIngredients": "not_applicable",
+            "source": "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+            "reason": "Nhận trực tiếp qua giao dịch Merge. Quest mở khóa hoặc cung cấp nguyên liệu thuộc bước riêng."
+          },
+          "fieldEvidence": {
+            "directMaterials": "https://aqwwiki.wikidot.com/ultra-speaker-merge",
+            "weeklyInsignia": "https://aqwwiki.wikidot.com/vohu-s-quests"
           }
         }
       ],
@@ -310950,7 +313018,9 @@
       },
       "fieldEvidence": {
         "rarity": "https://aqwwiki.wikidot.com/goddess-of-war",
-        "membership": "https://aqwwiki.wikidot.com/goddess-of-war"
+        "membership": "https://aqwwiki.wikidot.com/goddess-of-war",
+        "boosts": "https://aqwwiki.wikidot.com/goddess-of-war",
+        "availability": "https://aqwwiki.wikidot.com/ultra-speaker-merge"
       },
       "unknownFields": [],
       "setIds": [
@@ -311032,7 +313102,8 @@
           "When equipped, this item provides a 30% bonus to Class Points, Gold and Reputation and does 40% more damage to Chaos, Dragon, Elemental, Human, and Undead monsters."
         ],
         "translationStatus": "reviewed_translation"
-      }
+      },
+      "boostReviewStatus": "verified"
     },
     {
       "id": "radiant-goddess-of-war",

@@ -186,3 +186,9 @@ The repo's `scripts/build-farm-v2.mjs` is the data generator, not a coverage-v1 
 - Đối chiếu 20 ID, đủ 265 khóa gốc. Audit sau có 132 complete, 123 in_progress, 7 missing, 2 not_applicable và 1 UNOBSERVED. Đã bổ sung 10 Boost và ba cây nguyên liệu OR. Bảy missing có chứng cứ N/A ở bước nhận bằng Merge. Thêm tuyến Zoshi và lựa chọn quest từ Sword of Nulgath. [Báo cáo](BATCH-018.md) · [Sổ bằng chứng](BATCH-018-evidence.csv) · [Audit sau](audits/batch-018-after/coverage-all.json)
 - Đối chiếu 20 ảnh local về nguồn, hash và decode. Còn mở chứng cứ Boost âm tính, một số Membership, Base Level, availability trong game và các nhánh farm nguyên liệu sâu. Scanner v1 vẫn ghi bảy giao dịch Merge là missing.
 - Targeted 6/6, DOM 22/22, TypeScript, lint và production build đạt. Suite liên quan 73/82 với cùng chín ca lỗi baseline. Chromium và WebKit bị chặn khi khởi chạy. Checkpoint chính thức PARTIAL / QA FAIL. Mục kế tiếp theo manifest là 019.
+
+## BATCH 019 — PARTIAL (2026-11-29)
+
+- 20 ID, đủ 327 khóa gốc. Audit sau có 167 complete, 158 in_progress, 2 missing và 0 UNOBSERVED. Hai Boost missing chuyển complete, 16 khóa missing khác chuyển in_progress với nguồn route hoặc shop, và hai khóa Merge có chứng cứ N/A. Thêm 14 khóa complete. [Báo cáo](BATCH-019.md) · [Sổ bằng chứng](BATCH-019-evidence.csv) · [Audit sau](audits/batch-019-after/coverage-all.json)
+- Sáu Boost có nguồn dương tính và 20/20 ảnh local đã kiểm tra. Còn 14 Boost âm tính, Base Level, availability trong client và nguyên liệu một số nhánh, gồm quest coin của Dwobo.
+- Targeted 34/34, TypeScript chạy lại, lint và production build cô lập đạt. Chromium và WebKit không khởi chạy được nên QA tổng FAIL. Checkpoint chính thức PARTIAL / QA FAIL. Batch tiếp theo theo manifest là 020.

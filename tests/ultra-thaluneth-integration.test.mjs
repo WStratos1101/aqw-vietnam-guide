@@ -2,6 +2,7 @@ import { LEGACY_THALUNETH_PATH, THALUNETH_PATH } from "../src/lib/thaluneth-iden
 import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs/promises';
+import {pathToFileURL} from 'node:url';
 import { build } from 'esbuild';
 import { Window } from 'happy-dom';
 import { act, createElement } from 'react';
@@ -13,9 +14,11 @@ globalThis.IS_REACT_ACT_ENVIRONMENT=true;
 globalThis.matchMedia=window.matchMedia.bind(window);
 const {createRoot}=await import('react-dom/client');
 const compiled=await build({stdin:{contents:`export {App} from './src/App'; export {resolveRoute} from './src/lib/routes'; export {installRouteViews} from './src/features/route-views'; export {Detail as RouteDetail} from './src/features/ultra/route'; export {ultraBosses,findBoss} from './src/content/ultra'; export {UltraDirectory,UltraDetail} from './src/features/ultra/UltraBoss'; export {combatFor} from './src/features/ultra/CombatCodex'; export {inspectionFor} from './src/features/ultra/EnemyInspection'; export {detailFor} from './src/features/ultra/BossTactics';`,resolveDir:process.cwd(),loader:'tsx'},bundle:true,write:false,platform:'node',format:'esm',packages:'external',loader:{'.css':'empty'}});
-await fs.mkdir('artifacts/qa/thaluneth-v4',{recursive:true});
-await fs.writeFile('artifacts/qa/thaluneth-v4/interactions.mjs',compiled.outputFiles[0].text);
-const {App,resolveRoute,installRouteViews,RouteDetail,ultraBosses,findBoss,UltraDirectory,UltraDetail,combatFor,inspectionFor,detailFor}=await import('../artifacts/qa/thaluneth-v4/interactions.mjs');
+const testDir = await fs.mkdtemp('.thaluneth-integration-');
+const fixture = testDir + '/interactions.mjs';
+after(() => fs.rm(testDir, {recursive: true, force: true}));
+await fs.writeFile(fixture,compiled.outputFiles[0].text);
+const {App,resolveRoute,installRouteViews,RouteDetail,ultraBosses,findBoss,UltraDirectory,UltraDetail,combatFor,inspectionFor,detailFor}=await import(pathToFileURL(fixture).href);
 const j=JSON.parse(await fs.readFile('src/content/ultra/thaluneth-encounter.json','utf8'));
 const host=document.createElement('div');document.body.append(host);const root=createRoot(host);
 after(async()=>{await act(async()=>root.unmount());await window.happyDOM.abort();});
@@ -25,7 +28,8 @@ test('actual accessors use one canonical overlay and leave generated registries 
  assert.equal(ultraBosses.filter(b=>/thaluneth/i.test(b.slug)).length,1);
  assert.deepEqual(findBoss('ultra-thaluneth'),j.boss);
  assert.deepEqual(combatFor('ultra-thaluneth'),j.combat);
- assert.deepEqual(inspectionFor('ultra-thaluneth').monsters,j.inspection.monsters);
+ assert.deepEqual(inspectionFor('ultra-thaluneth').monsters, j.inspection.monsters.map(monster =>
+  monster.id === 'drowned-choir' ? { ...monster, stackLimit: 'unlimited' } : monster));
  assert.equal(inspectionFor('ultra-thaluneth').activeSkills.filter(skill=>skill.monsterId==='drowned-choir').length,5);
  assert.deepEqual(detailFor('ultra-thaluneth'),j.detail);
  for(const name of ['combat','inspection','details','recovery'])assert.doesNotMatch(await fs.readFile(`src/content/ultra/${name}.json`,'utf8'),/ultra-thaluneth/);
@@ -41,7 +45,7 @@ test('all exposed layers preserve Ones and The Call Focus and transfer semantics
  assert.match(j.inspection.activeSkills.find(s=>s.name==='Ones').playerEffects.join(' '),/ngoài Zone/);
  for(const layer of [j.boss.mechanics.find(m=>m.id==='listen'),j.combat.mechanics.find(m=>m.id==='listen'),j.inspection.activeSkills.find(m=>m.name==='The Call'),j.detail.notes.find(m=>m.id==='call-exclusions')])
   assert.match(JSON.stringify(layer),/trạng thái pha/);
- assert.deepEqual(j.design.choirZoneProtocol.zonePlayerMustRemainCleanOf,['Ones','The Call']);
+ assert.deepEqual(j.design.choirZoneProtocol.zonePlayerIneligibleEffects,['Ones','The Call']);
  assert.equal(j.design.choirZoneProtocol.zoneActiveDuringChoir,true);
  for(const team of j.boss.recommendedTeams){
   assert.equal(team.classes.length,4);
@@ -80,13 +84,19 @@ test('detail shows full title, boss HP, join, durations, Drowned Choir split and
   await click(target);
   assert.equal(statsArt(),choirArt);
   assert.equal(target.getAttribute('aria-pressed'),'true');
-  assert.match(host.querySelector('.enemy-status').textContent,/Drowned Choir.*200[.,]000.*25%/);
+  assert.match(host.querySelector('.enemy-status').textContent,/Drowned Choir.*300[.,]000.*25%/);
+  assert.match(host.querySelector('.enemy-status').textContent,/Không giới hạn stack/);
   assert.match(host.textContent,/18 giây/);
   assert.equal(host.querySelectorAll(".enemy-status .attack-damage-row").length, 6);
   await click(host.querySelector('[data-panel=skills]'));
   const active = host.querySelector('[id$="-active-panel"]');
   assert.equal(active.querySelectorAll('.enemy-skill-entry').length,5);
   assert.match(active.textContent,/Extinction of the Nameless/);
+  assert.match(active.textContent,/20% HP tối đa mỗi Hero/);
+  assert.match(active.textContent,/18 giây/);
+  assert.match(active.textContent,/Abyssal Wound · Vết thương vực sâu/);
+  assert.match(active.textContent,/Không cộng dồn/);
+  assert.doesNotMatch(active.textContent,/200[.,]000|tối đa [356] tầng|Erosion/);
   assert.doesNotMatch(active.textContent,/Shared Burden|Humanity|Corrupted Hunter|Evolution/);
   await click(host.querySelector('[id$="-passive-tab"]'));
   const passive = host.querySelector('[id$="-passive-panel"]');
@@ -95,6 +105,13 @@ test('detail shows full title, boss HP, join, durations, Drowned Choir split and
   assert.match(passive.textContent,/Boss Shield/);
   await click(host.querySelector('[data-panel=stats]'));
  }
+ const strategy=host.querySelector('.thaluneth-strategy').textContent;
+ assert.match(strategy,/Survival.*Chaos Avenger, ArchPaladin, Lord of Order và Legion Revenant/);
+ assert.match(strategy,/Sacrifice.*Hero hồi sinh.*ít người xử lý cơ chế hơn/);
+ assert.match(strategy,/Toàn bộ Hero tử trận|toàn bộ Hero tử trận/);
+ assert.match(host.querySelector('.thaluneth-dialogue').textContent,/So long as one of you remains.*Let one descend/);
+ assert.match(host.querySelector('.thaluneth-progression tbody tr:last-child').textContent,/144s482424881%/);
+ assert.doesNotMatch(host.textContent,/Full Stack|đứng liên tục 4 giây|Dời cửa sổ kiểm tra|200[.,]000 HP/i);
  assert.match(j.boss.questRequirements.join(' '), /The peace before ×1.*Deep Insignia ×5/);
  assert.doesNotMatch(text,/Fan(?: Concept|[- ]made)|Hướng dẫn cộng đồng|do AQWVNC|tùy chỉnh/i);
  assert.equal(host.querySelectorAll('.ultra-hero-art .ultra-asset-placeholder').length,0);

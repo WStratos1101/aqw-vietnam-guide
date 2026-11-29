@@ -296,3 +296,23 @@
 }
 
 .ultra-codex.thaluneth-v7 .ultra-portrait-frame { padding: 8px; }
+
+.thaluneth-v7 .thaluneth-lore {
+  text-align: justify;
+  overflow-wrap: break-word;
+}
+
+.thaluneth-v7 .thaluneth-dialogue {
+  margin-block: 0.75rem;
+}
+
+.thaluneth-v7 .thaluneth-dialogue summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.thaluneth-v7 .thaluneth-dialogue blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid currentColor;
+}

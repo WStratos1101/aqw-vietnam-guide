@@ -104,6 +104,9 @@ function MonsterStatuses({
                 {monster.baseDamageResistancePercent != null && (
                   <div><dt>Damage Resistance cơ bản</dt><dd>{monster.baseDamageResistancePercent}%</dd></div>
                 )}
+                {monster.stackLimit === "unlimited" && (
+                  <div><dt>Stack Limit</dt><dd>Không giới hạn stack.</dd></div>
+                )}
               </dl>
             )}
             {phaseStatus && monster.id === "boss" && (
@@ -303,13 +306,7 @@ function InspectionSkill({
 }
 
 export function EnemyInspection({ slug, encounter: supplied, phaseStatus }: { slug: string; encounter?:EncounterInspection; phaseStatus?: {name: string; damageType: string} }) {
-  // AQWVNC THALUNETH V10.8: boss level 100
-  const rawEncounter = supplied || inspectionFor(slug);
-  const baseEncounter = rawEncounter && slug === "ultra-thaluneth"
-    ? { ...rawEncounter, monsters: rawEncounter.monsters.map((monster) =>
-        monster.id === "boss" ? { ...monster, level: 100 } : monster
-      ) }
-    : rawEncounter;
+  const baseEncounter = supplied || inspectionFor(slug);
   const { phaseId, selectPhase } = useBossPhase();
   const system = supplied ? undefined : phaseSystemFor(slug);
   const phase =

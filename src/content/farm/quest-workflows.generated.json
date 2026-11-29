@@ -31198,7 +31198,7 @@
     "gravelyn-s-quests:inquisitor-inquiry": {
       "id": "gravelyn-s-quests:inquisitor-inquiry",
       "quest": "Inquisitor Inquiry",
-      "npc": null,
+      "npc": "Gravelyn",
       "location": "Shadowfall",
       "acceptanceMaps": [
         "/join shadowfall"
@@ -31207,21 +31207,48 @@
       "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
       "sourceHash": "02c3ea5e44d69acb32327de7b3b7ef3f06d1f4a9108ecd44373987b067afde40",
       "sectionIdentity": "nav-13/panel-5",
-      "preconditions": [],
-      "requirements": [],
+      "preconditions": [
+        "Phải theo phe Evil."
+      ],
+      "requirements": [
+        "Phải theo phe Evil."
+      ],
       "ownedItems": [],
       "rows": [
         {
-          "name": "Inquisitor Contract",
+          "kind": "item",
           "itemId": "inquisitor-contract",
+          "name": "Inquisitor Contract",
           "quantity": 7,
-          "monster": "Inquisitor Captain (Level 14)\nInquisitor Guard (Level 12)",
-          "monsterWikiUrl": "https://aqwwiki.wikidot.com/inquisitor-captain",
-          "map": null,
-          "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests"
+          "source": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+          "monster": "Inquisitor Captain (Level 14) hoặc Inquisitor Guard (Level 12)",
+          "map": "/join citadel",
+          "temporary": true,
+          "sourceDetails": [
+            {
+              "kind": "monster-drop",
+              "monster": "Inquisitor Captain (Level 14)",
+              "mapJoin": "/join citadel",
+              "evidence": [
+                {
+                  "url": "https://aqwwiki.wikidot.com/inquisitor-captain"
+                }
+              ]
+            },
+            {
+              "kind": "monster-drop",
+              "monster": "Inquisitor Guard (Level 12)",
+              "mapJoin": "/join citadel",
+              "evidence": [
+                {
+                  "url": "https://aqwwiki.wikidot.com/inquisitor-guard"
+                }
+              ]
+            }
+          ]
         }
       ],
-      "reward": "",
+      "reward": "Một phần thưởng ngẫu nhiên mỗi ngày",
       "fixedRewards": [],
       "rewardChoices": [],
       "randomRewards": [],
@@ -31287,7 +31314,7 @@
           "wikiUrl": "https://aqwwiki.wikidot.com/golden-inquisitor-s-back-blade-wrap"
         }
       ],
-      "repeatability": null,
+      "repeatability": "daily",
       "dependencies": [],
       "dependencyChoices": [],
       "unresolvedDependencies": [],
@@ -63218,6 +63245,449 @@
       "randomRewards": [],
       "repeatability": null,
       "dependencies": []
+    },
+    "mysterious-stranger-s-quests:the-lost-teacher": {
+      "id": "mysterious-stranger-s-quests:the-lost-teacher",
+      "quest": "The Lost Teacher",
+      "npc": "Mysterious Stranger",
+      "location": "Shadowfall / Yulgar’s Inn",
+      "map": "/join shadowfall",
+      "acceptanceMaps": [
+        "/join shadowfall",
+        "/join yulgar",
+        "/join tutor"
+      ],
+      "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+      "sourceHash": "d3a5250b1cb9b1b5deeb94304f84effe286a2480e0c4fd05246ff078441286cb",
+      "sectionIdentity": "quest:the-lost-teacher",
+      "requirements": [],
+      "preconditions": [],
+      "rows": [
+        {
+          "kind": "item",
+          "itemId": "blade-fragments",
+          "name": "Blade Fragments",
+          "quantity": 6,
+          "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+          "map": "/join tutor",
+          "monster": "Horc Tutor Trainer"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "randomRewards": [],
+      "rewardChoices": [],
+      "repeatability": null,
+      "dependencies": []
+    },
+    "mysterious-stranger-s-quests:big-gold-coins": {
+      "id": "mysterious-stranger-s-quests:big-gold-coins",
+      "quest": "Big Gold Coins",
+      "npc": "Mysterious Stranger",
+      "location": "Shadowfall / Yulgar’s Inn",
+      "map": "/join shadowfall",
+      "acceptanceMaps": [
+        "/join shadowfall",
+        "/join yulgar",
+        "/join prison"
+      ],
+      "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+      "sourceHash": "d3a5250b1cb9b1b5deeb94304f84effe286a2480e0c4fd05246ff078441286cb",
+      "sectionIdentity": "quest:big-gold-coins",
+      "requirements": [
+        "Hoàn thành The Lost Teacher."
+      ],
+      "preconditions": [
+        "Hoàn thành The Lost Teacher."
+      ],
+      "rows": [
+        {
+          "kind": "item",
+          "itemId": "big-gold-coin",
+          "name": "Big Gold Coin",
+          "quantity": 1,
+          "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+          "map": "/join prison",
+          "monster": "Piggy Drake"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "randomRewards": [],
+      "rewardChoices": [],
+      "repeatability": null,
+      "dependencies": [
+        "mysterious-stranger-s-quests:the-lost-teacher"
+      ]
+    },
+    "mysterious-stranger-s-quests:light-as-a-feather": {
+      "id": "mysterious-stranger-s-quests:light-as-a-feather",
+      "quest": "Light as a Feather",
+      "npc": "Mysterious Stranger",
+      "location": "Shadowfall / Yulgar’s Inn",
+      "map": "/join shadowfall",
+      "acceptanceMaps": [
+        "/join shadowfall",
+        "/join yulgar",
+        "/join lavarun"
+      ],
+      "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+      "sourceHash": "d3a5250b1cb9b1b5deeb94304f84effe286a2480e0c4fd05246ff078441286cb",
+      "sectionIdentity": "quest:light-as-a-feather",
+      "requirements": [
+        "Hoàn thành Big Gold Coins."
+      ],
+      "preconditions": [
+        "Hoàn thành Big Gold Coins."
+      ],
+      "rows": [
+        {
+          "kind": "item",
+          "itemId": "a-feather",
+          "name": "A Feather",
+          "quantity": 1,
+          "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+          "map": "/join lavarun",
+          "monster": "Phedra"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "randomRewards": [],
+      "rewardChoices": [],
+      "repeatability": null,
+      "dependencies": [
+        "mysterious-stranger-s-quests:big-gold-coins"
+      ]
+    },
+    "mysterious-stranger-s-quests:shard-shard-shard": {
+      "id": "mysterious-stranger-s-quests:shard-shard-shard",
+      "quest": "Shard Shard Shard",
+      "npc": "Mysterious Stranger",
+      "location": "Shadowfall / Yulgar’s Inn",
+      "map": "/join shadowfall",
+      "acceptanceMaps": [
+        "/join shadowfall",
+        "/join yulgar",
+        "/join chaoscrypt"
+      ],
+      "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+      "sourceHash": "d3a5250b1cb9b1b5deeb94304f84effe286a2480e0c4fd05246ff078441286cb",
+      "sectionIdentity": "quest:shard-shard-shard",
+      "requirements": [
+        "Hoàn thành Light as a Feather."
+      ],
+      "preconditions": [
+        "Hoàn thành Light as a Feather."
+      ],
+      "rows": [
+        {
+          "kind": "item",
+          "itemId": "armor-fragment",
+          "name": "Armor Fragment",
+          "quantity": 1,
+          "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+          "map": "/join chaoscrypt",
+          "monster": "Chaorrupted Armor"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "randomRewards": [],
+      "rewardChoices": [],
+      "repeatability": null,
+      "dependencies": [
+        "mysterious-stranger-s-quests:light-as-a-feather"
+      ]
+    },
+    "mysterious-stranger-s-quests:white-scales-light-scales": {
+      "id": "mysterious-stranger-s-quests:white-scales-light-scales",
+      "quest": "White Scales, Light Scales",
+      "npc": "Mysterious Stranger",
+      "location": "Shadowfall / Yulgar’s Inn",
+      "map": "/join shadowfall",
+      "acceptanceMaps": [
+        "/join shadowfall",
+        "/join yulgar",
+        "/join j6"
+      ],
+      "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+      "sourceHash": "d3a5250b1cb9b1b5deeb94304f84effe286a2480e0c4fd05246ff078441286cb",
+      "sectionIdentity": "quest:white-scales-light-scales",
+      "requirements": [
+        "Hoàn thành Shard Shard Shard."
+      ],
+      "preconditions": [
+        "Hoàn thành Shard Shard Shard."
+      ],
+      "rows": [
+        {
+          "kind": "item",
+          "itemId": "white-scales",
+          "name": "White Scales",
+          "quantity": 100,
+          "source": "https://aqwwiki.wikidot.com/white-scales",
+          "map": "/join j6",
+          "monster": "Sketchy Frogzard (Version 1)",
+          "wikiUrl": "https://aqwwiki.wikidot.com/white-scales"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "randomRewards": [],
+      "rewardChoices": [],
+      "repeatability": null,
+      "dependencies": [
+        "mysterious-stranger-s-quests:shard-shard-shard"
+      ]
+    },
+    "mysterious-stranger-s-quests:the-stench-of-defeat": {
+      "id": "mysterious-stranger-s-quests:the-stench-of-defeat",
+      "quest": "The Stench of Defeat",
+      "npc": "Mysterious Stranger",
+      "location": "Shadowfall / Yulgar’s Inn",
+      "map": "/join shadowfall",
+      "acceptanceMaps": [
+        "/join shadowfall",
+        "/join yulgar",
+        "/join orcpath"
+      ],
+      "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+      "sourceHash": "d3a5250b1cb9b1b5deeb94304f84effe286a2480e0c4fd05246ff078441286cb",
+      "sectionIdentity": "quest:the-stench-of-defeat",
+      "requirements": [
+        "Hoàn thành White Scales, Light Scales."
+      ],
+      "preconditions": [
+        "Hoàn thành White Scales, Light Scales."
+      ],
+      "rows": [
+        {
+          "kind": "item",
+          "itemId": "strong-scent",
+          "name": "Strong Scent",
+          "quantity": 3,
+          "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+          "map": "/join orcpath",
+          "note": "Bấm ba mũi tên màu xanh."
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "randomRewards": [],
+      "rewardChoices": [],
+      "repeatability": "Một lần",
+      "dependencies": [
+        "mysterious-stranger-s-quests:white-scales-light-scales"
+      ]
+    },
+    "mysterious-stranger-s-quests:if-you-can-t-stand-the-heat": {
+      "id": "mysterious-stranger-s-quests:if-you-can-t-stand-the-heat",
+      "quest": "If you can't stand the heat...",
+      "npc": "Mysterious Stranger",
+      "location": "Shadowfall / Yulgar’s Inn",
+      "map": "/join shadowfall",
+      "acceptanceMaps": [
+        "/join shadowfall",
+        "/join yulgar",
+        "/join lair",
+        "/join oaklore"
+      ],
+      "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+      "sourceHash": "d3a5250b1cb9b1b5deeb94304f84effe286a2480e0c4fd05246ff078441286cb",
+      "sectionIdentity": "quest:if-you-can-t-stand-the-heat",
+      "requirements": [
+        "Hoàn thành The Stench of Defeat."
+      ],
+      "preconditions": [
+        "Hoàn thành The Stench of Defeat."
+      ],
+      "rows": [
+        {
+          "kind": "item",
+          "itemId": "necrotic-shard",
+          "name": "Necrotic Shard",
+          "quantity": 1,
+          "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+          "map": "/join lair",
+          "monster": "Red Dragon"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "randomRewards": [],
+      "rewardChoices": [],
+      "repeatability": null,
+      "dependencies": [
+        "mysterious-stranger-s-quests:the-stench-of-defeat"
+      ]
+    },
+    "mysterious-stranger-s-quests:the-depths-of-despair": {
+      "id": "mysterious-stranger-s-quests:the-depths-of-despair",
+      "quest": "The Depths of Despair",
+      "npc": "Mysterious Stranger",
+      "location": "Shadowfall / Yulgar’s Inn",
+      "map": "/join shadowfall",
+      "acceptanceMaps": [
+        "/join shadowfall",
+        "/join yulgar",
+        "/join well"
+      ],
+      "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+      "sourceHash": "d3a5250b1cb9b1b5deeb94304f84effe286a2480e0c4fd05246ff078441286cb",
+      "sectionIdentity": "quest:the-depths-of-despair",
+      "requirements": [
+        "Hoàn thành If you can't stand the heat...."
+      ],
+      "preconditions": [
+        "Hoàn thành If you can't stand the heat...."
+      ],
+      "rows": [
+        {
+          "kind": "item",
+          "itemId": "ancient-skull",
+          "name": "Ancient Skull",
+          "quantity": 1,
+          "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+          "map": "/join well",
+          "note": "Bấm mũi tên màu xanh."
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "randomRewards": [],
+      "rewardChoices": [],
+      "repeatability": "Một lần",
+      "dependencies": [
+        "mysterious-stranger-s-quests:if-you-can-t-stand-the-heat"
+      ]
+    },
+    "mysterious-stranger-s-quests:all-things-green-and-small": {
+      "id": "mysterious-stranger-s-quests:all-things-green-and-small",
+      "quest": "All Things Green and Small...",
+      "npc": "Mysterious Stranger",
+      "location": "Shadowfall / Yulgar’s Inn",
+      "map": "/join shadowfall",
+      "acceptanceMaps": [
+        "/join shadowfall",
+        "/join yulgar",
+        "/join bonecastle",
+        "/join bonecastle2",
+        "/join bonecastle3"
+      ],
+      "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+      "sourceHash": "d3a5250b1cb9b1b5deeb94304f84effe286a2480e0c4fd05246ff078441286cb",
+      "sectionIdentity": "quest:all-things-green-and-small",
+      "requirements": [
+        "Hoàn thành The Depths of Despair."
+      ],
+      "preconditions": [
+        "Hoàn thành The Depths of Despair."
+      ],
+      "rows": [
+        {
+          "kind": "item",
+          "itemId": "purification-dust",
+          "name": "Purification Dust",
+          "quantity": 100,
+          "source": "https://aqwwiki.wikidot.com/purification-dust",
+          "map": "/join bonecastle",
+          "monster": "Green Rat hoặc GreenRat",
+          "wikiUrl": "https://aqwwiki.wikidot.com/purification-dust"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "randomRewards": [],
+      "rewardChoices": [],
+      "repeatability": null,
+      "dependencies": [
+        "mysterious-stranger-s-quests:the-depths-of-despair"
+      ]
+    },
+    "mysterious-stranger-s-quests:doom-or-redemption": {
+      "id": "mysterious-stranger-s-quests:doom-or-redemption",
+      "quest": "Doom... Or Redemption?",
+      "npc": "Mysterious Stranger",
+      "location": "Shadowfall / Yulgar’s Inn",
+      "map": "/join shadowfall",
+      "acceptanceMaps": [
+        "/join shadowfall",
+        "/join yulgar",
+        "/join sepulchure"
+      ],
+      "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+      "sourceHash": "d3a5250b1cb9b1b5deeb94304f84effe286a2480e0c4fd05246ff078441286cb",
+      "sectionIdentity": "quest:doom-or-redemption",
+      "requirements": [
+        "Hoàn thành All Things Green and Small...."
+      ],
+      "preconditions": [
+        "Hoàn thành All Things Green and Small...."
+      ],
+      "rows": [
+        {
+          "kind": "item",
+          "itemId": "dark-spirit",
+          "name": "Dark Spirit",
+          "quantity": 1,
+          "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+          "map": "/join sepulchure",
+          "monster": "Dark Sepulchure"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "randomRewards": [],
+      "rewardChoices": [],
+      "repeatability": null,
+      "dependencies": [
+        "mysterious-stranger-s-quests:all-things-green-and-small"
+      ]
+    },
+    "mysterious-stranger-s-quests:the-mysterious-reward": {
+      "id": "mysterious-stranger-s-quests:the-mysterious-reward",
+      "quest": "The Mysterious Reward",
+      "npc": "Mysterious Stranger",
+      "location": "Yulgar's Inn",
+      "map": "/join yulgar",
+      "acceptanceMaps": [
+        "/join yulgar"
+      ],
+      "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+      "sourceHash": "d3a5250b1cb9b1b5deeb94304f84effe286a2480e0c4fd05246ff078441286cb",
+      "sectionIdentity": "quest:the-mysterious-reward",
+      "requirements": [
+        "Hoàn thành Doom... Or Redemption?."
+      ],
+      "preconditions": [
+        "Hoàn thành Doom... Or Redemption?."
+      ],
+      "rows": [
+        {
+          "kind": "item",
+          "itemId": "stranger-found",
+          "name": "Stranger Found",
+          "quantity": 1,
+          "source": "https://aqwwiki.wikidot.com/mysterious-stranger-s-quests",
+          "map": "/join yulgar",
+          "note": "Nói chuyện với Mysterious Stranger tại Yulgar’s Inn."
+        }
+      ],
+      "reward": "Golden Blade of Fate (Sword) ×1",
+      "fixedRewards": [
+        {
+          "name": "Golden Blade of Fate (Sword)",
+          "wikiUrl": "https://aqwwiki.wikidot.com/golden-blade-of-fate-sword",
+          "quantity": 1
+        }
+      ],
+      "randomRewards": [],
+      "rewardChoices": [],
+      "repeatability": "Mỗi phiên đăng nhập",
+      "dependencies": [
+        "mysterious-stranger-s-quests:doom-or-redemption"
+      ]
     }
   },
   "materials": {

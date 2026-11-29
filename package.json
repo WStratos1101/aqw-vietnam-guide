@@ -15,6 +15,7 @@
     "format:check": "prettier --check src scripts tests *.json *.md",
     "start": "python3 /Users/wstratos/AQW-Local-Tools/AQW-QA-Guard/qa_guard.py --repo /Users/wstratos/Desktop/Project/aqw-vietnam-guide start --script start:unguarded",
     "test:browser": "node tests/safari.mjs",
+    "test:thaluneth": "node --test tests/ultra-thaluneth.test.mjs tests/ultra-thaluneth-v11.test.mjs tests/ultra-thaluneth-integration.test.mjs tests/ultra-thaluneth-v107.test.mjs tests/aegir-class-concept.test.mjs",
     "test:build": "node --test tests/build.test.mjs",
     "test:safari": "node tests/safari.mjs",
     "test:clean": "node scripts/clean-check.mjs",

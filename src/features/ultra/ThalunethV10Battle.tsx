@@ -12,7 +12,7 @@ import { EnemyInspection } from "./EnemyInspection";
 import "./thaluneth-v9.css";
 import "./thaluneth-v10.css";
 import { inspectionForThalunethV10, renameThalunethAuras, type ThalunethPhase } from "./thaluneth-v10-balance";
-import { choir, choirBaseline, choirFullPower, choirFullStack } from "./thaluneth-choir";
+import { choir, choirDotExamples, choirPowerProgression } from "./thaluneth-choir";
 
 export { inspectionForThalunethV10 } from "./thaluneth-v10-balance";
 
@@ -59,9 +59,9 @@ const steps=[
   {id:"01",skill:"Hunter of the Sunless Tide",taunt:"Taunter A",zone:"Chờ",notes:"Nhận Equation (18 giây; 3 tầng tối đa). Luân phiên Focus/Taunt để tránh quá tải Equation."},
   {id:"02",skill:"Ones",taunt:"Chặn damage lên boss",zone:"Tránh",notes:"Cả đội chịu cơ chế Ones; trong 5 giây, người bị đánh dấu không gây sát thương lên Thalu’neth."},
   {id:"03",skill:"The Call",taunt:"Taunter B",zone:"Tránh",notes:"The Call kéo dài 8 giây và giảm Haste/hồi máu; chọn người sạch dấu để giải Zone."},
-  {id:"04",skill:"Sanctuary of the Sunless Sea",taunt:"Người sạch dấu",zone:"01 trong",notes:"Giữ Zone 4 giây, xóa tối đa 2 Equation trên người đứng Zone và 2 Tide toàn đội. Dời kiểm tra nếu trùng Ones toàn đội. Pha 3 giảm 1 Migration khi thành công hoặc tăng 1 khi thất bại."},
+  {id:"04",skill:"Sanctuary of the Sunless Sea",taunt:"Tùy chọn",zone:"1 lúc tắt sáng",notes:balance.skills.zone.playerEffects.join(" ")},
   {id:"05",skill:"Song of the We Many",taunt:"Giữ Focus",zone:"Theo pha",notes:"Theo dõi Tide of Erosion và giữ nhịp hồi máu."},
-  {id:"06",skill:"Drowned Choir",taunt:"01 giữ boss",zone:"03 ngoài",notes:"Choir có mặt ngay khi mở trận, rồi trở lại sau mỗi lần chuyển pha thành công. Chỉ người ngoài Zone có thể đánh Choir. Pha 3 hạ trước giây 18 giảm 1 Migration."},
+  {id:"06",skill:"Drowned Choir",taunt:"Theo mục tiêu",zone:"Đánh từ ngoài",notes:"Choir có mặt ngay khi mở trận, rồi trở lại với đầy HP và bộ đếm mới sau mỗi lần chuyển pha thành công. Hero ở ngoài Zone có thể đánh Choir ở mọi quy mô đội. Pha 3 hạ trước Nuke đầu tiên giảm 1 Migration."},
   {id:"07",skill:"Extinction of the Nameless",taunt:"Bỏ qua Focus",zone:"Mọi vị trí",notes:v4.design.choirZoneProtocol.failure},
   {id:"08",skill:"Evolution",taunt:"Bỏ qua Focus",zone:"Mọi vị trí",notes:v4.design.failConditions.find(rule=>rule.id==="evolution")!.result},
   {id:"09",skill:"Catastrophe Beneath the Waves",taunt:"Giữ boss",zone:"Theo pha",notes:"Niệm 3 giây. Drowned Choir còn tồn tại làm Catastrophe mạnh thêm 50%."},
@@ -146,20 +146,36 @@ function ComboPanel({name,gear,phase}:{name:string;gear:Gear;phase:Phase}) {
     </>}
   </article>;
 }
+function PowerProgression() {
+  return <details>
+    <summary>Power Progression · Drowned Choir</summary>
+    <p>Mốc tham khảo kể từ khi Choir xuất hiện, giả định mọi đòn đều trúng và chưa tính Haste. Damage Resistance cộng tuyến tính, chưa tính All In.</p>
+    <p>Không giới hạn stack. Prey’s Smell và Abyssal Wound được tính riêng trên từng Hero.</p>
+    <div className="thaluneth-progression-scroll" role="region" aria-label="Bảng Power Progression" tabIndex={0}>
+      <table className="thaluneth-progression">
+        <thead><tr>
+          <th scope="col">Thời gian</th><th scope="col">Tidal Momentum</th><th scope="col">Predator’s Insight</th>
+          <th scope="col">Equation Break</th><th scope="col">Nuke</th><th scope="col">Damage Resistance</th>
+        </tr></thead>
+        <tbody>{choirPowerProgression.map(row => <tr key={row.second}>
+          <th scope="row">{row.second}s</th>
+          <td>{row.tidalMomentum}</td><td>{row.predatorsInsight}</td><td>{row.equationBreak}</td>
+          <td>{row.nukes}</td><td>{row.damageResistance}%</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <p>Ví dụ DoT mỗi nhịp nếu hai hiệu ứng có cùng số tầng trên một Hero.</p>
+    <ul>{choirDotExamples.map(row => <li key={row.stacksPerEffect}>{row.stacksPerEffect} + {row.stacksPerEffect} tầng → {row.damage} sát thương</li>)}</ul>
+  </details>;
+}
+
 function PhaseCounter({phase}:{phase:Phase}) {
   const p=PHASES[phase];
   return <section className="ish9-phase-counter" aria-labelledby="ish9-counter-title">
     <span>PHASE {phase+1} / ĐỐI SÁCH</span><h3 id="ish9-counter-title">Chiến thuật theo pha</h3>
     <p>{p.telegraph}</p><p>{p.tactics}</p>
-    <div className="ish9-drowned-choir-protocol"><b>1 trong Zone</b><span>Giữ Thalu’neth</span><b>3 ngoài Zone</b><span>Ưu tiên hạ Drowned Choir</span></div>
-    <details>
-      <summary>{choir.fullStackSeconds} giây · Full Stack Drowned Choir</summary>
-      <p>Nhịp cơ bản kể từ lúc Choir kích hoạt, khi mọi đòn đều trúng và chưa tính Haste.</p>
-      <p>{choirFullStack.map(effect => `${effect.second}s · ${effect.name} ${effect.stacks}/${effect.stacks}`).join(" · ")}</p>
-      <p>Prey’s Smell và Erosion đạt 3 tầng trên từng người trúng đủ đòn. Hai bonus Abyssal Precision có thể cùng được kích hoạt ở giây {choir.fullStackSeconds}.</p>
-      <p><b>Choir:</b> {choirFullPower.self}. <b>Mỗi người trúng đủ đòn:</b> {choirFullPower.players}.</p>
-      <ol>{choirBaseline.map(attack => <li key={attack.second}>{attack.second}s · {attack.name}</li>)}</ol>
-    </details>
+    <div className="ish9-drowned-choir-protocol"><b>Khi đủ đội</b><span>Đề xuất 1 trong Zone</span><b>3 ngoài Zone</b><span>Ưu tiên hạ Drowned Choir</span></div>
+    <PowerProgression />
     <details>
       <summary>Các đòn Nuke và điều kiện thất bại</summary>
       <ul>
@@ -171,7 +187,32 @@ function PhaseCounter({phase}:{phase:Phase}) {
     <details>
       <summary>Chuyển pha và phân công Zone</summary>
       <ul>{v4.design.exceptions.slice(0,4).map(rule => <li key={rule}>{rule}</li>)}</ul>
+      <p>{v4.design.choirZoneProtocol.success}</p>
       <p>{v4.design.choirZoneProtocol.tauntSwap}</p>
+    </details>
+  </section>;
+}
+function CombatStrategy() {
+  return <section className="ultra-section ultra-reveal thaluneth-strategy" aria-labelledby="thaluneth-strategy-title">
+    <h2 id="thaluneth-strategy-title">Chiến thuật giao tranh</h2>
+    <div className="thaluneth-strategy-grid">
+      {v4.design.strategies.map(strategy => <article key={strategy.id}>
+        <h3>{strategy.title}</h3>
+        <p>{strategy.goal}</p>
+        <p>{strategy.priorities}</p>
+        <p>{strategy.team ?? strategy.cost}</p>
+      </article>)}
+    </div>
+    <details open>
+      <summary>Hero Death và hồi sinh</summary>
+      <p>{v4.design.heroDeath.cleanse}</p>
+      <p>{v4.design.heroDeath.persistence}</p>
+    </details>
+    <details open>
+      <summary>Cơ chế chồng lấn</summary>
+      <p>{v4.design.rotationSummary}</p>
+      <p>{v4.design.choirZoneProtocol.failure}</p>
+      <p>Gợi ý hạ Choir trước Nuke đầu tiên ở giây {choir.nuke.triggerSecondsAfterActivation}. Mỗi lần chuyển pha thành công bắt đầu một lượt mới của Choir.</p>
     </details>
   </section>;
 }
@@ -215,8 +256,9 @@ function TauntBoard({phase}:{phase:Phase}) {
 }
 export function ThalunethV10Battle({boss}:{boss:UltraBoss}) {
   const [phase,setPhase]=useState<Phase>(0);
-  return <div className="thaluneth-v9 thaluneth-v10" data-thaluneth-v10="true">
+  return <div className="thaluneth-v9 thaluneth-v10" data-thaluneth-v10="true" data-thaluneth-version={v4.encounterVersion}>
     <Encounter phase={phase} onChange={setPhase} boss={boss}/>
+    <CombatStrategy/>
     <TauntBoard phase={phase}/>
   </div>;
 }

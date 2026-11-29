@@ -35,8 +35,9 @@ function setGuide(route, { location, npc, mapCommand, description, sources, prer
 
 function setMaterials(route, rows, complete) {
   route.directMaterials = rows;
-  route.materialTree = tree(rows);
-  if (validateMaterials(route.materialTree).length) throw Error('Invalid Batch 019 route: ' + route.id);
+  route.materialTree = tree(rows.map(row => ({ kind: 'item', ...row })));
+  const errors = validateMaterials(route.materialTree);
+  if (errors.length) throw Error('Invalid Batch 019 route ' + route.id + ': ' + errors.join(', '));
   route.materialTotalsComplete = complete;
   route.fieldEvidence = { ...route.fieldEvidence, directMaterials: rows[0].source };
 }
@@ -95,7 +96,7 @@ function recoverGoldenBlade(item, facts, registry, sourceHash) {
     sources: [tradeSource, mapSource, item.wikiUrl], prerequisites: [{ value: candle, source: mapSource }],
   });
   mergeApplicability(trade, tradeSource);
-  const recipes = trade.directMaterials;
+  const recipes = trade.directMaterials.map(row => ({ ...row, source: tradeSource }));
   if (!requirementsMatch(recipes, [{ name: 'Dual Golden Blade of Fate', quantity: 1 }])) {
     throw Error('Golden Blade reverse exchange changed');
   }
@@ -126,7 +127,8 @@ function recoverGoldenBlade(item, facts, registry, sourceHash) {
         ...(itemSlug ? { wikiUrl: wiki + itemSlug } : {}),
       })],
       reward: final ? item.name + ' ×1' : '', fixedRewards, randomRewards: [], rewardChoices: [],
-      repeatability: final ? 'Mỗi phiên đăng nhập' : note ? 'Một lần' : null,
+      repeatability: final ? 'Mỗi phiên đăng nhập'
+        : ['The Stench of Defeat', 'The Depths of Despair'].includes(name) ? 'Một lần' : null,
       dependencies: previous ? [previous] : [],
     };
     registry.quests[id] = task;

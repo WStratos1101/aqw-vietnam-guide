@@ -57,8 +57,8 @@ export function inspectionForThalunethV9(phase: Phase): EncounterInspection {
           "Cả 4 anh hùng là mục tiêu của Ones. Trong 5 giây mang dấu, sát thương gây lên Thalu’neth bị chuyển thành hồi máu cho boss theo tỷ lệ 1:1.",
           "Ones không phụ thuộc Focus. Người mang Ones có thể tấn công Drowned Choir nhưng không nên tấn công Thalu’neth."
         ] : isZone ? [
-          "Đứng trong Zone liên tục 4 giây mà không mang dấu Ones hoặc The Call sẽ xóa 2 cộng dồn Tide of Erosion cho cả đội.",
-          "Khi Drowned Choir xuất hiện, một người ở lại Zone để giữ Taunt boss; ba đồng đội bên ngoài tập trung tấn công Drowned Choir."
+          "Zone phát sáng 4 giây. Khi tắt sáng, đúng một Hero còn sống đứng bên trong và sạch Ones/The Call sẽ xóa 2 tầng Tide of Erosion trên mỗi Hero còn sống.",
+          "Khi đủ đội, có thể cử một người vào Zone và ba người ngoài Zone đánh Choir."
         ] : s.playerEffects,
       } as EncounterSkill;
     });
@@ -82,7 +82,7 @@ function PhaseControl({phase,onChange}:{phase:Phase;onChange:(p:Phase)=>void}) {
       </button>)}
     </div>
     <div className="ish9-hp-inspection" aria-live="polite">
-      <div className="ish9-hp-top"><strong>{PHASE_NAMES[phase]}</strong><span>Chu kỳ {p.cycleSeconds} giây</span></div>
+      <div className="ish9-hp-top"><strong>{PHASE_NAMES[phase]}</strong><span>{p.damageType}</span></div>
       <div className="ish9-hp-track" role="img" aria-label={`Pha ${phase+1}: ${p.startHpPercent}% đến ${p.endHpPercent}% HP`}>
         <span style={{width:`${p.endHpPercent}%`, left:"0"}}/>
         <i style={{left:`${p.endHpPercent}%`}} aria-hidden="true"/>
@@ -107,7 +107,7 @@ const steps=[
   {id:"01",skill:"Hunter of the Sunless Tide",taunt:"Taunter A",zone:"Chờ",notes:"Đón dấu Hunter, duy trì Focus và chuẩn bị đổi Taunt."},
   {id:"02",skill:"Ones",taunt:"Chặn damage lên boss",zone:"Tránh",notes:"Cả đội chịu cơ chế Ones; trong 5 giây, người bị đánh dấu không gây sát thương lên Thalu’neth."},
   {id:"03",skill:"The Call",taunt:"Taunter B",zone:"Tránh",notes:"Người giữ Focus chú ý chuyển buff và debuff trong cửa sổ 5 giây."},
-  {id:"04",skill:"Sanctuary of the Sunless Sea",taunt:"Người sạch dấu",zone:"01 trong",notes:"Giữ Zone liên tục 4 giây; không để người mang Ones/The Call đứng thay."},
+  {id:"04",skill:"Sanctuary of the Sunless Sea",taunt:"Người sạch dấu",zone:"01 trong",notes:"Cử đúng một Hero còn sống, sạch Ones/The Call vào Zone lúc ánh sáng tắt. Focus tùy chọn."},
   {id:"05",skill:"Song of the We Many",taunt:"Giữ Focus",zone:"Theo pha",notes:"Theo dõi Tide of Erosion và giữ nhịp hồi máu."},
   {id:"06",skill:"Drowned Choir",taunt:"01 giữ boss",zone:"03 ngoài",notes:"Khi Drowned Choir xuất hiện, ba người đứng ngoài Zone hạ Drowned Choir trong 18 giây."},
   {id:"07",skill:"Catastrophe Beneath the Waves",taunt:"Giữ boss",zone:"Theo pha",notes:"Giai đoạn cuối: chỉ vượt Catastrophe khi Drowned Choir đã bị hạ."},
@@ -185,7 +185,7 @@ function PhaseCounter({phase}:{phase:Phase}) {
   return <section className="ish9-phase-counter" aria-labelledby="ish9-counter-title">
     <span>PHASE {phase+1} / ĐỐI SÁCH</span><h3 id="ish9-counter-title">Chiến thuật theo pha</h3>
     <p>{PHASE_LEADS[phase]}</p><p>{p.tactics}</p>
-    {phase>0&&<div className="ish9-drowned-choir-protocol"><b>01 trong Zone</b><span>Giữ Focus và Taunt Thalu’neth</span><b>03 ngoài Zone</b><span>Hạ Drowned Choir trong {v4.design.choirZoneProtocol.choirTimeoutSeconds} giây</span></div>}
+    {phase>0&&<div className="ish9-drowned-choir-protocol"><b>01 trong Zone</b><span>Giữ Focus và Taunt Thalu’neth</span><b>03 ngoài Zone</b><span>Hạ Drowned Choir trước Nuke đầu tiên</span></div>}
   </section>;
 }
 function TauntBoard({phase}:{phase:Phase}) {

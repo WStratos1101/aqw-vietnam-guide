@@ -131,6 +131,15 @@ export function inspectionForThalunethV10(phase: ThalunethPhase): EncounterInspe
     .map(rebalanceThalunethPassive);
   return {
     ...dossier.inspection,
+    monsters: dossier.inspection.monsters.map(monster => monster.id === balance.choir.monsterId ? {
+      ...monster,
+      level: balance.choir.level,
+      maxHp: balance.choir.maxHp,
+      baseDamageResistancePercent: balance.choir.baseDamageResistancePercent,
+      damageType: balance.choir.primaryDamageType,
+      specialDamageType: balance.choir.specialDamageType,
+      stackLimit: "unlimited",
+    } : monster),
     activeSkills: [...activeSkills, ...choirCombatSkills],
     passiveSkills: [bossShield, EQUATION_PASSIVE, ...passiveSkills, ...choirPassives],
   };

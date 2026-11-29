@@ -59,15 +59,15 @@
       {
         "key": "core-hp",
         "label": "Drowned Choir — HP",
-        "value": 200000,
+        "value": 300000,
         "explanation": "Drowned Choir có mặt lúc mở trận và trở lại một lần sau mỗi lần chuyển pha thành công. Khi Choir còn sống, Thalu’neth chỉ nhận 50% sát thương và cả hai vẫn tấn công song song.",
         "source": "aqwvnc-spec"
       },
       {
         "key": "core-timeout",
-        "label": "Thời hạn hạ Drowned Choir",
+        "label": "Extinction of the Nameless — hồi chiêu",
         "value": 18,
-        "explanation": "Đủ 18 giây, Choir còn sống dùng Extinction of the Nameless một lần: gây 20% HP tối đa True Damage lên mỗi người chơi còn hoạt động, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP), áp hiệu ứng đến khi Choir bị hạ và tăng 1 Migration riêng ở Pha 3.",
+        "explanation": "Extinction of the Nameless kích hoạt lần đầu ở giây 18 rồi lặp lại mỗi 18 giây khi Choir còn sống, bất kể Haste. Mỗi lần gây đúng 20% HP tối đa True Damage lên từng Hero còn sống, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP) và tăng 1 Migration ở Pha 3.",
         "source": "aqwvnc-spec",
         "unit": "giây"
       },
@@ -75,38 +75,14 @@
         "key": "zone-players",
         "label": "Số người trong Zone",
         "value": 1,
-        "explanation": "Một người sạch Ones/The Call trong cửa sổ kiểm tra Zone.",
+        "explanation": "Khi Zone tắt, phải có đúng một Hero còn sống trong Zone và Hero đó không mang Ones hoặc The Call. Một Hero sống sót vẫn có thể giải Zone. Focus không phải điều kiện.",
         "source": "aqwvnc-spec"
       },
       {
         "key": "zone-duration",
-        "label": "Thời gian đứng Zone",
+        "label": "Thời gian Zone phát sáng",
         "value": 4,
-        "explanation": "Đứng Zone liên tục 4 giây với một người sạch Ones/The Call. Thành công xóa 2 tầng Tide of Erosion trên cả đội và tối đa 2 tầng Equation trên người giữ Zone. Pha 3 giảm 1 Migration.",
-        "source": "aqwvnc-spec",
-        "unit": "giây"
-      },
-      {
-        "key": "cycle-p1",
-        "label": "Chu kỳ Pha 1",
-        "value": 30,
-        "explanation": "Một chu kỳ kỹ năng tiêu chuẩn.",
-        "source": "aqwvnc-spec",
-        "unit": "giây"
-      },
-      {
-        "key": "cycle-p2",
-        "label": "Chu kỳ Pha 2",
-        "value": 27,
-        "explanation": "Áp lực nhanh hơn so với Pha 1.",
-        "source": "aqwvnc-spec",
-        "unit": "giây"
-      },
-      {
-        "key": "cycle-p3",
-        "label": "Chu kỳ Pha 3",
-        "value": 24,
-        "explanation": "Áp lực cao nhất, cần luân phiên đúng.",
+        "explanation": "Khi Zone tắt, phải có đúng một Hero còn sống trong Zone và Hero đó không mang Ones hoặc The Call. Một Hero sống sót vẫn có thể giải Zone. Focus không phải điều kiện. Thành công: xóa 2 tầng Tide of Erosion trên mỗi Hero còn sống và tối đa 2 tầng Equation trên người trong Zone. Pha 3 giảm 1 Migration.",
         "source": "aqwvnc-spec",
         "unit": "giây"
       },
@@ -114,7 +90,7 @@
         "key": "erosion-max",
         "label": "Tide of Erosion — tối đa",
         "value": 8,
-        "explanation": "Mỗi stack giảm 5% hồi máu nhận vào; vùng đứng đúng gỡ 2 stack cho toàn đội.",
+        "explanation": "Mỗi stack giảm 5% hồi máu nhận vào; Zone thành công gỡ 2 tầng trên mỗi Hero còn sống.",
         "source": "aqwvnc-spec"
       },
       {
@@ -134,16 +110,16 @@
       },
       {
         "key": "drowned-choir-outside-dps",
-        "label": "Người đánh Drowned Choir bên ngoài Zone",
+        "label": "Người đánh Choir ngoài Zone (đề xuất)",
         "value": 3,
-        "explanation": "Đề xuất một người sạch Ones/The Call giữ boss trong Zone, ba người ngoài Zone đánh Drowned Choir. Mọi người đứng ngoài Zone đều có thể đánh Choir, kể cả khi boss không có Focus.",
+        "explanation": "Đội đủ bốn người có thể cử một người sạch Ones/The Call vào Zone và ba người ngoài Zone đánh Drowned Choir. Hero ở ngoài Zone được đánh Choir kể cả khi boss không có Focus.",
         "source": "aqwvnc-spec"
       },
       {
         "key": "drowned-choir-zone-tank",
-        "label": "Người giữ boss trong Zone",
+        "label": "Người vào Zone (đề xuất)",
         "value": 1,
-        "explanation": "Đề xuất một người sạch Ones/The Call giữ boss trong Zone, ba người ngoài Zone đánh Drowned Choir. Mọi người đứng ngoài Zone đều có thể đánh Choir, kể cả khi boss không có Focus.",
+        "explanation": "Đội đủ bốn người có thể cử một người sạch Ones/The Call vào Zone và ba người ngoài Zone đánh Drowned Choir. Hero ở ngoài Zone được đánh Choir kể cả khi boss không có Focus.",
         "source": "aqwvnc-spec"
       }
     ],
@@ -162,7 +138,7 @@
         "name": "Tide of Erosion",
         "phase": "Toàn trận",
         "description": "Mỗi 15 giây, cả đội nhận một stack Tide of Erosion (tối đa 8). Mỗi stack giảm 5% hồi máu nhận vào; ở 8 stack, đòn tiếp theo kích hoạt sóng diện rộng.",
-        "counterStrategy": "Đứng Zone chuẩn xác để giải 2 stack cho cả đội; điều tiết hồi máu và ưu tiên giảm stack.",
+        "counterStrategy": "Đứng Zone chuẩn xác để giải 2 tầng trên mỗi Hero còn sống; điều tiết hồi máu và ưu tiên giảm stack.",
         "severity": "danger",
         "source": "aqwvnc-spec"
       },
@@ -179,7 +155,7 @@
         "id": "truth",
         "name": "Ones",
         "phase": "Mọi pha",
-        "description": "Cả 4 người chơi nhận Ones trong 5 giây, bất kể Focus. Trong 5 giây này, mỗi điểm sát thương gây lên Thalu’neth chuyển thành 1 điểm hồi máu cho boss (1:1). Người có Ones có thể tấn công Drowned Choir khi đứng ngoài Zone. Dừng đánh Thalu’neth cho đến khi Ones hết.",
+        "description": "Mọi Hero còn sống nhận Ones trong 5 giây, bất kể Focus. Trong 5 giây này, mỗi điểm sát thương gây lên Thalu’neth chuyển thành 1 điểm hồi máu cho boss (1:1). Người có Ones có thể tấn công Drowned Choir khi đứng ngoài Zone. Dừng đánh Thalu’neth cho đến khi Ones hết.",
         "counterStrategy": "Ngừng đánh boss trong 5 giây. Người ngoài Zone vẫn đánh được Drowned Choir.",
         "severity": "danger",
         "source": "aqwvnc-spec"
@@ -188,7 +164,7 @@
         "id": "listen",
         "name": "The Call",
         "phase": "Mọi pha",
-        "description": "Áp The Call trong 8 giây: -20% Haste và -20% hồi máu nhận vào. Người mang The Call không được dùng để hoàn thành cửa sổ Zone 4 giây. Người còn sạch dấu chuẩn bị Taunt thay trước Zone. Trong 5 giây đầu, The Call chuyển các buff hợp lệ từ đồng minh sang boss và debuff hợp lệ từ boss sang đồng minh. Áp dụng cho cả hiệu ứng có sẵn và mới nhận. Không chuyển hiệu ứng thuộc Drowned Choir, trạng thái pha, Migration hay nội tại bất biến. Không gây Stun.",
+        "description": "Áp The Call trong 8 giây: -20% Haste và -20% hồi máu nhận vào. Hero mang The Call tại thời điểm Zone tắt sẽ làm kiểm tra thất bại nếu là người duy nhất đứng trong Zone. Cử Hero sạch dấu xử lý Zone. Trong 5 giây đầu, The Call chuyển các buff hợp lệ từ đồng minh sang boss và debuff hợp lệ từ boss sang đồng minh. Áp dụng cho cả hiệu ứng có sẵn và mới nhận. Không chuyển hiệu ứng thuộc Drowned Choir, trạng thái pha, Migration hay nội tại bất biến. Không gây Stun.",
         "counterStrategy": "Điều hướng The Call bằng Focus. Chọn người sạch dấu để giữ Zone.",
         "severity": "danger",
         "source": "aqwvnc-spec"
@@ -197,8 +173,8 @@
         "id": "zone",
         "name": "Sanctuary of the Sunless Sea",
         "phase": "Mọi pha",
-        "description": "Đứng Zone liên tục 4 giây với một người sạch Ones/The Call. Thành công xóa 2 tầng Tide of Erosion trên cả đội và tối đa 2 tầng Equation trên người giữ Zone. Pha 3 giảm 1 Migration. Thất bại gây 35% HP tối đa lên cả đội. Pha 3 tăng 1 Migration. Hồi chiêu 29 giây. Dời cửa sổ kiểm tra 4 giây nếu trùng Ones toàn đội, giao tranh vẫn tiếp diễn.",
-        "counterStrategy": "Đề xuất một người sạch Ones/The Call giữ boss trong Zone, ba người ngoài Zone đánh Drowned Choir. Mọi người đứng ngoài Zone đều có thể đánh Choir, kể cả khi boss không có Focus.",
+        "description": "Khi Zone tắt, phải có đúng một Hero còn sống trong Zone và Hero đó không mang Ones hoặc The Call. Một Hero sống sót vẫn có thể giải Zone. Focus không phải điều kiện. Thành công: xóa 2 tầng Tide of Erosion trên mỗi Hero còn sống và tối đa 2 tầng Equation trên người trong Zone. Pha 3 giảm 1 Migration. Thất bại: mọi Hero còn sống chịu 35% HP tối đa. Pha 3 tăng 1 Migration. Hồi chiêu 29 giây. Zone phát sáng 4 giây. Chỉ kiểm tra vị trí và trạng thái của người còn sống khi ánh sáng tắt. Zone có thể trùng Ones hoặc The Call.",
+        "counterStrategy": "Đội đủ bốn người có thể cử một người sạch Ones/The Call vào Zone và ba người ngoài Zone đánh Drowned Choir. Hero ở ngoài Zone được đánh Choir kể cả khi boss không có Focus.",
         "severity": "danger",
         "source": "aqwvnc-spec"
       },
@@ -206,7 +182,7 @@
         "id": "song",
         "name": "Song of the We Many",
         "phase": "Mọi pha",
-        "description": "Áp 1 tầng Tide of Erosion trong 24 giây. Song cộng tầng đến ngưỡng 5. Mỗi tầng Tide of Erosion: -6% Defense. Zone thành công xóa 2 tầng cho cả đội.",
+        "description": "Áp 1 tầng Tide of Erosion trong 24 giây. Song cộng tầng đến ngưỡng 5. Mỗi tầng Tide of Erosion: -6% Defense. Zone thành công xóa 2 tầng trên mỗi Hero còn sống.",
         "counterStrategy": "Hồi máu trước nhịp Song và dùng Zone để giảm Tide of Erosion.",
         "severity": "danger",
         "source": "aqwvnc-spec"
@@ -215,8 +191,8 @@
         "id": "drowned-choir",
         "name": "Drowned Choir",
         "phase": "Mọi pha",
-        "description": "Drowned Choir có mặt lúc mở trận và trở lại một lần sau mỗi lần chuyển pha thành công. Khi Choir còn sống, Thalu’neth chỉ nhận 50% sát thương và cả hai vẫn tấn công song song. Đủ 18 giây, Choir còn sống dùng Extinction of the Nameless một lần: gây 20% HP tối đa True Damage lên mỗi người chơi còn hoạt động, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP), áp hiệu ứng đến khi Choir bị hạ và tăng 1 Migration riêng ở Pha 3.",
-        "counterStrategy": "Đề xuất một người sạch Ones/The Call giữ boss trong Zone, ba người ngoài Zone đánh Drowned Choir. Mọi người đứng ngoài Zone đều có thể đánh Choir, kể cả khi boss không có Focus. Hạ Drowned Choir trước mốc 70%, 35% và trước đòn kết liễu. Nếu Choir còn sống sau khi toàn bộ đòn đánh được xử lý, Thalu’neth khóa chuyển pha và niệm Evolution trong 5 giây.",
+        "description": "Drowned Choir có mặt lúc mở trận và trở lại một lần sau mỗi lần chuyển pha thành công. Khi Choir còn sống, Thalu’neth chỉ nhận 50% sát thương và cả hai vẫn tấn công song song. Extinction of the Nameless kích hoạt lần đầu ở giây 18 rồi lặp lại mỗi 18 giây khi Choir còn sống, bất kể Haste. Mỗi lần gây đúng 20% HP tối đa True Damage lên từng Hero còn sống, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP) và tăng 1 Migration ở Pha 3.",
+        "counterStrategy": "Đội đủ bốn người có thể cử một người sạch Ones/The Call vào Zone và ba người ngoài Zone đánh Drowned Choir. Hero ở ngoài Zone được đánh Choir kể cả khi boss không có Focus. Hạ Drowned Choir trước mốc 70%, 35% và trước đòn kết liễu. Nếu Choir còn sống sau khi toàn bộ đòn đánh được xử lý, Thalu’neth khóa chuyển pha và niệm Evolution trong 5 giây.",
         "severity": "danger",
         "source": "aqwvnc-spec"
       },
@@ -255,13 +231,22 @@
         "counterStrategy": "Dồn sát thương trong cửa sổ 20 giây.",
         "severity": "danger",
         "source": "aqwvnc-spec"
+      },
+      {
+        "id": "hero-death",
+        "name": "Hero Death và hồi sinh",
+        "phase": "Mọi pha",
+        "description": "Hero tử trận được xóa toàn bộ debuff cá nhân của encounter, kể cả Equation, Tide of Erosion, Ones, The Call, Prey’s Smell, Vết thương vực sâu, Oath of Drowning và DoT từ Extinction of the Nameless. Hero được hồi sinh nhiều lần và có thể chiến đấu ngay. Migration hiện tại vẫn áp dụng và kỹ năng sau đó có thể gây debuff mới.",
+        "counterStrategy": "Boss và Choir tiếp tục tấn công khi còn ít nhất một Hero. HP, pha, buff, Migration, stack Choir, cooldown, đồng hồ Pha 3 và các đòn đang niệm tiếp tục theo nhịp hiện tại. Hero tử trận không tạo hồi máu, buff, Migration hay triệu hồi Choir. Chỉ khi toàn bộ Hero tử trận mới reset vì Hero Death, đưa boss về 8.000.000 HP ở Pha 1, tái kích hoạt Choir và đặt lại toàn bộ trạng thái giao tranh. Pha 3 vẫn có giới hạn 150 giây.",
+        "severity": "danger",
+        "source": "aqwvnc-spec"
       }
     ],
     "recommendedTeams": [
       {
         "id": "hunter-formation",
         "title": "Đội hình khuyến nghị: 2 Taunt · 1 Zone · 1 DPS",
-        "description": "Đội hình 4 người: hai vị trí luân phiên Taunt, một vị trí xử lý Zone và một vị trí gây sát thương. Đề xuất một người sạch Ones/The Call giữ boss trong Zone, ba người ngoài Zone đánh Drowned Choir. Mọi người đứng ngoài Zone đều có thể đánh Choir, kể cả khi boss không có Focus.",
+        "description": "Đội hình 4 người: hai vị trí luân phiên Taunt, một vị trí xử lý Zone và một vị trí gây sát thương. Đội đủ bốn người có thể cử một người sạch Ones/The Call vào Zone và ba người ngoài Zone đánh Drowned Choir. Hero ở ngoài Zone được đánh Choir kể cả khi boss không có Focus.",
         "classes": [
           {
             "className": "Chaos Avenger",
@@ -278,7 +263,7 @@
             "icon": "class-archpaladin",
             "role": "Taunter B / hồi máu / người đánh Drowned Choir ngoài Zone",
             "enhancement": "",
-            "notes": "Luân phiên Taunt ngoài pha Drowned Choir; khi Drowned Choir xuất hiện đứng ngoài Zone đánh Drowned Choir và hỗ trợ hồi máu. Nếu có Focus phù hợp, sẵn sàng nhận lượt Zone tank khi đổi.",
+            "notes": "Luân phiên Taunt ngoài pha Drowned Choir; khi Drowned Choir xuất hiện đứng ngoài Zone đánh Drowned Choir và hỗ trợ hồi máu. Sẵn sàng đổi lượt vào Zone khi sạch Ones/The Call.",
             "alternatives": [
               "Paladin Chronomancer"
             ]
@@ -288,7 +273,7 @@
             "icon": "class-lord-of-order",
             "role": "Support / người đánh Drowned Choir ngoài Zone",
             "enhancement": "",
-            "notes": "Đứng ngoài Zone và đánh Drowned Choir cùng đội trong pha Drowned Choir; kiểm soát buff khi mang The Call. Chỉ nhận vai Zone tank nếu có khả năng Focus/Taunt phù hợp.",
+            "notes": "Đứng ngoài Zone và đánh Drowned Choir cùng đội trong pha Drowned Choir; kiểm soát buff khi mang The Call. Có thể xử lý Zone khi còn sống và sạch Ones/The Call.",
             "alternatives": []
           },
           {
@@ -296,7 +281,7 @@
             "icon": "",
             "role": "DPS / người đánh Drowned Choir ngoài Zone",
             "enhancement": "",
-            "notes": "Đứng ngoài Zone, dồn sát thương Drowned Choir trong 18 giây; nếu dính Ones vẫn đánh Drowned Choir được, nhưng không đánh boss.",
+            "notes": "Đứng ngoài Zone, ưu tiên hạ Drowned Choir trước Nuke đầu tiên; nếu dính Ones vẫn đánh Drowned Choir được, nhưng không đánh boss.",
             "alternatives": [
               "Arcana Invoker"
             ]
@@ -307,15 +292,15 @@
           "Ones 5 giây: ngừng đánh boss, tránh chuyển damage thành hồi máu. Có thể đánh Drowned Choir khi ở ngoài Zone.",
           "The Call kéo dài 8 giây. Dùng Focus để điều hướng đòn và hạn chế chuyển trạng thái trong 5 giây đầu.",
           "Drowned Choir có mặt lúc mở trận và trở lại một lần sau mỗi lần chuyển pha thành công. Khi Choir còn sống, Thalu’neth chỉ nhận 50% sát thương và cả hai vẫn tấn công song song.",
-          "Đề xuất một người sạch Ones/The Call giữ boss trong Zone, ba người ngoài Zone đánh Drowned Choir. Mọi người đứng ngoài Zone đều có thể đánh Choir, kể cả khi boss không có Focus. Hạ Drowned Choir trước mốc 70%, 35% và trước đòn kết liễu. Nếu Choir còn sống sau khi toàn bộ đòn đánh được xử lý, Thalu’neth khóa chuyển pha và niệm Evolution trong 5 giây.",
-          "Đủ 18 giây, Choir còn sống dùng Extinction of the Nameless một lần: gây 20% HP tối đa True Damage lên mỗi người chơi còn hoạt động, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP), áp hiệu ứng đến khi Choir bị hạ và tăng 1 Migration riêng ở Pha 3."
+          "Đội đủ bốn người có thể cử một người sạch Ones/The Call vào Zone và ba người ngoài Zone đánh Drowned Choir. Hero ở ngoài Zone được đánh Choir kể cả khi boss không có Focus. Hạ Drowned Choir trước mốc 70%, 35% và trước đòn kết liễu. Nếu Choir còn sống sau khi toàn bộ đòn đánh được xử lý, Thalu’neth khóa chuyển pha và niệm Evolution trong 5 giây.",
+          "Extinction of the Nameless kích hoạt lần đầu ở giây 18 rồi lặp lại mỗi 18 giây khi Choir còn sống, bất kể Haste. Mỗi lần gây đúng 20% HP tối đa True Damage lên từng Hero còn sống, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP) và tăng 1 Migration ở Pha 3."
         ],
         "source": "aqwvnc-spec"
       },
       {
         "id": "alternative-formation",
         "title": "Đội hình thay thế: 2 Taunt · hồi máu mạnh · burst",
-        "description": "Đội hình thay thế để phân vai và thử chiến thuật trong những pha áp lực cao. Đề xuất một người sạch Ones/The Call giữ boss trong Zone, ba người ngoài Zone đánh Drowned Choir. Mọi người đứng ngoài Zone đều có thể đánh Choir, kể cả khi boss không có Focus.",
+        "description": "Đội hình thay thế để phân vai và thử chiến thuật trong những pha áp lực cao. Đội đủ bốn người có thể cử một người sạch Ones/The Call vào Zone và ba người ngoài Zone đánh Drowned Choir. Hero ở ngoài Zone được đánh Choir kể cả khi boss không có Focus.",
         "classes": [
           {
             "className": "Verus DoomKnight",
@@ -330,7 +315,7 @@
             "className": "Paladin Chronomancer",
             "icon": "",
             "role": "Taunter B / hồi máu / người đánh Drowned Choir ngoài Zone",
-            "notes": "Luân phiên Taunt ngoài pha Drowned Choir; khi Drowned Choir xuất hiện đứng ngoài Zone đánh Drowned Choir và hỗ trợ hồi máu. Nếu có Focus phù hợp, sẵn sàng nhận lượt Zone tank khi đổi.",
+            "notes": "Luân phiên Taunt ngoài pha Drowned Choir; khi Drowned Choir xuất hiện đứng ngoài Zone đánh Drowned Choir và hỗ trợ hồi máu. Sẵn sàng đổi lượt vào Zone khi sạch Ones/The Call.",
             "alternatives": [
               "ArchPaladin"
             ]
@@ -339,14 +324,14 @@
             "className": "Lord of Order",
             "icon": "class-lord-of-order",
             "role": "Support / người đánh Drowned Choir ngoài Zone",
-            "notes": "Đứng ngoài Zone và đánh Drowned Choir cùng đội trong pha Drowned Choir; kiểm soát buff khi mang The Call. Chỉ nhận vai Zone tank nếu có khả năng Focus/Taunt phù hợp.",
+            "notes": "Đứng ngoài Zone và đánh Drowned Choir cùng đội trong pha Drowned Choir; kiểm soát buff khi mang The Call. Có thể xử lý Zone khi còn sống và sạch Ones/The Call.",
             "alternatives": []
           },
           {
             "className": "Legion Revenant",
             "icon": "",
             "role": "DPS / người đánh Drowned Choir ngoài Zone",
-            "notes": "Đứng ngoài Zone, dồn sát thương Drowned Choir trong 18 giây; nếu dính Ones vẫn đánh Drowned Choir được, nhưng không đánh boss.",
+            "notes": "Đứng ngoài Zone, ưu tiên hạ Drowned Choir trước Nuke đầu tiên; nếu dính Ones vẫn đánh Drowned Choir được, nhưng không đánh boss.",
             "alternatives": [
               "Arcana Invoker"
             ]
@@ -357,8 +342,8 @@
           "Ones 5 giây: ngừng đánh boss, tránh chuyển damage thành hồi máu. Có thể đánh Drowned Choir khi ở ngoài Zone.",
           "The Call kéo dài 8 giây. Dùng Focus để điều hướng đòn và hạn chế chuyển trạng thái trong 5 giây đầu.",
           "Drowned Choir có mặt lúc mở trận và trở lại một lần sau mỗi lần chuyển pha thành công. Khi Choir còn sống, Thalu’neth chỉ nhận 50% sát thương và cả hai vẫn tấn công song song.",
-          "Đề xuất một người sạch Ones/The Call giữ boss trong Zone, ba người ngoài Zone đánh Drowned Choir. Mọi người đứng ngoài Zone đều có thể đánh Choir, kể cả khi boss không có Focus. Hạ Drowned Choir trước mốc 70%, 35% và trước đòn kết liễu. Nếu Choir còn sống sau khi toàn bộ đòn đánh được xử lý, Thalu’neth khóa chuyển pha và niệm Evolution trong 5 giây.",
-          "Đủ 18 giây, Choir còn sống dùng Extinction of the Nameless một lần: gây 20% HP tối đa True Damage lên mỗi người chơi còn hoạt động, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP), áp hiệu ứng đến khi Choir bị hạ và tăng 1 Migration riêng ở Pha 3."
+          "Đội đủ bốn người có thể cử một người sạch Ones/The Call vào Zone và ba người ngoài Zone đánh Drowned Choir. Hero ở ngoài Zone được đánh Choir kể cả khi boss không có Focus. Hạ Drowned Choir trước mốc 70%, 35% và trước đòn kết liễu. Nếu Choir còn sống sau khi toàn bộ đòn đánh được xử lý, Thalu’neth khóa chuyển pha và niệm Evolution trong 5 giây.",
+          "Extinction of the Nameless kích hoạt lần đầu ở giây 18 rồi lặp lại mỗi 18 giây khi Choir còn sống, bất kể Haste. Mỗi lần gây đúng 20% HP tối đa True Damage lên từng Hero còn sống, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP) và tăng 1 Migration ở Pha 3."
         ],
         "source": "aqwvnc-spec"
       }
@@ -485,7 +470,7 @@
         "type": "Cơ chế nền / Passive",
         "trigger": "Toàn trận",
         "effect": "Mỗi 15 giây nhận một stack Tide of Erosion (tối đa 8). Mỗi stack làm giảm 5% hồi máu nhận vào; ở 8 stack đòn kế tiếp kích hoạt cơn sóng sát thương diện rộng.",
-        "response": "Đứng Zone chuẩn xác để giải 2 stack cho cả đội; điều tiết hồi máu và ưu tiên giảm stack.",
+        "response": "Đứng Zone chuẩn xác để giải 2 tầng trên mỗi Hero còn sống; điều tiết hồi máu và ưu tiên giảm stack.",
         "severity": "danger",
         "notes": [],
         "relatedStats": [
@@ -512,7 +497,7 @@
         "name": "Ones",
         "type": "Magic · Non-Focusable",
         "trigger": "Mỗi 37 giây; hiệu ứng tồn tại 5 giây.",
-        "effect": "Cả 4 người chơi nhận Ones trong 5 giây, bất kể Focus. Trong 5 giây này, mỗi điểm sát thương gây lên Thalu’neth chuyển thành 1 điểm hồi máu cho boss (1:1). Người có Ones có thể tấn công Drowned Choir khi đứng ngoài Zone. Dừng đánh Thalu’neth cho đến khi Ones hết.",
+        "effect": "Mọi Hero còn sống nhận Ones trong 5 giây, bất kể Focus. Trong 5 giây này, mỗi điểm sát thương gây lên Thalu’neth chuyển thành 1 điểm hồi máu cho boss (1:1). Người có Ones có thể tấn công Drowned Choir khi đứng ngoài Zone. Dừng đánh Thalu’neth cho đến khi Ones hết.",
         "response": "Ngừng đánh boss trong 5 giây. Người ngoài Zone vẫn đánh được Drowned Choir.",
         "severity": "danger",
         "notes": [],
@@ -527,7 +512,7 @@
         "name": "The Call",
         "type": "Magic · Focusable",
         "trigger": "Mỗi 22 giây; cảnh báo đổi người chịu đòn.",
-        "effect": "Áp The Call trong 8 giây: -20% Haste và -20% hồi máu nhận vào. Người mang The Call không được dùng để hoàn thành cửa sổ Zone 4 giây. Người còn sạch dấu chuẩn bị Taunt thay trước Zone. Trong 5 giây đầu, The Call chuyển các buff hợp lệ từ đồng minh sang boss và debuff hợp lệ từ boss sang đồng minh. Áp dụng cho cả hiệu ứng có sẵn và mới nhận. Không chuyển hiệu ứng thuộc Drowned Choir, trạng thái pha, Migration hay nội tại bất biến. Không gây Stun.",
+        "effect": "Áp The Call trong 8 giây: -20% Haste và -20% hồi máu nhận vào. Hero mang The Call tại thời điểm Zone tắt sẽ làm kiểm tra thất bại nếu là người duy nhất đứng trong Zone. Cử Hero sạch dấu xử lý Zone. Trong 5 giây đầu, The Call chuyển các buff hợp lệ từ đồng minh sang boss và debuff hợp lệ từ boss sang đồng minh. Áp dụng cho cả hiệu ứng có sẵn và mới nhận. Không chuyển hiệu ứng thuộc Drowned Choir, trạng thái pha, Migration hay nội tại bất biến. Không gây Stun.",
         "response": "Điều hướng The Call bằng Focus. Chọn người sạch dấu để giữ Zone.",
         "severity": "danger",
         "notes": [],
@@ -540,9 +525,9 @@
         "id": "zone",
         "name": "Sanctuary of the Sunless Sea",
         "type": "Zone / Raid Check",
-        "trigger": "Hồi chiêu 29 giây. Dời cửa sổ kiểm tra 4 giây nếu trùng Ones toàn đội, giao tranh vẫn tiếp diễn.",
-        "effect": "Đứng Zone liên tục 4 giây với một người sạch Ones/The Call. Thành công xóa 2 tầng Tide of Erosion trên cả đội và tối đa 2 tầng Equation trên người giữ Zone. Pha 3 giảm 1 Migration. Thất bại gây 35% HP tối đa lên cả đội. Pha 3 tăng 1 Migration. Hồi chiêu 29 giây. Dời cửa sổ kiểm tra 4 giây nếu trùng Ones toàn đội, giao tranh vẫn tiếp diễn.",
-        "response": "Đề xuất một người sạch Ones/The Call giữ boss trong Zone, ba người ngoài Zone đánh Drowned Choir. Mọi người đứng ngoài Zone đều có thể đánh Choir, kể cả khi boss không có Focus.",
+        "trigger": "Hồi chiêu 29 giây. Zone phát sáng 4 giây. Chỉ kiểm tra vị trí và trạng thái của người còn sống khi ánh sáng tắt. Zone có thể trùng Ones hoặc The Call.",
+        "effect": "Khi Zone tắt, phải có đúng một Hero còn sống trong Zone và Hero đó không mang Ones hoặc The Call. Một Hero sống sót vẫn có thể giải Zone. Focus không phải điều kiện. Thành công: xóa 2 tầng Tide of Erosion trên mỗi Hero còn sống và tối đa 2 tầng Equation trên người trong Zone. Pha 3 giảm 1 Migration. Thất bại: mọi Hero còn sống chịu 35% HP tối đa. Pha 3 tăng 1 Migration. Hồi chiêu 29 giây. Zone phát sáng 4 giây. Chỉ kiểm tra vị trí và trạng thái của người còn sống khi ánh sáng tắt. Zone có thể trùng Ones hoặc The Call.",
+        "response": "Đội đủ bốn người có thể cử một người sạch Ones/The Call vào Zone và ba người ngoài Zone đánh Drowned Choir. Hero ở ngoài Zone được đánh Choir kể cả khi boss không có Focus.",
         "severity": "danger",
         "notes": [],
         "relatedStats": [
@@ -555,7 +540,7 @@
         "name": "Song of the We Many",
         "type": "AoE / Debuff",
         "trigger": "Mỗi 18 giây, tạo một đợt thủy triều.",
-        "effect": "Áp 1 tầng Tide of Erosion trong 24 giây. Song cộng tầng đến ngưỡng 5. Mỗi tầng Tide of Erosion: -6% Defense. Zone thành công xóa 2 tầng cho cả đội.",
+        "effect": "Áp 1 tầng Tide of Erosion trong 24 giây. Song cộng tầng đến ngưỡng 5. Mỗi tầng Tide of Erosion: -6% Defense. Zone thành công xóa 2 tầng trên mỗi Hero còn sống.",
         "response": "Hồi máu trước nhịp Song và dùng Zone để giảm Tide of Erosion.",
         "severity": "danger",
         "notes": [],
@@ -569,8 +554,8 @@
         "name": "Drowned Choir",
         "type": "Summon / Shield",
         "trigger": "Mở trận, chuyển pha thành công ở 70% và 35% HP",
-        "effect": "Drowned Choir có mặt lúc mở trận và trở lại một lần sau mỗi lần chuyển pha thành công. Khi Choir còn sống, Thalu’neth chỉ nhận 50% sát thương và cả hai vẫn tấn công song song. Đủ 18 giây, Choir còn sống dùng Extinction of the Nameless một lần: gây 20% HP tối đa True Damage lên mỗi người chơi còn hoạt động, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP), áp hiệu ứng đến khi Choir bị hạ và tăng 1 Migration riêng ở Pha 3.",
-        "response": "Đề xuất một người sạch Ones/The Call giữ boss trong Zone, ba người ngoài Zone đánh Drowned Choir. Mọi người đứng ngoài Zone đều có thể đánh Choir, kể cả khi boss không có Focus. Hạ Drowned Choir trước mốc 70%, 35% và trước đòn kết liễu. Nếu Choir còn sống sau khi toàn bộ đòn đánh được xử lý, Thalu’neth khóa chuyển pha và niệm Evolution trong 5 giây.",
+        "effect": "Drowned Choir có mặt lúc mở trận và trở lại một lần sau mỗi lần chuyển pha thành công. Khi Choir còn sống, Thalu’neth chỉ nhận 50% sát thương và cả hai vẫn tấn công song song. Extinction of the Nameless kích hoạt lần đầu ở giây 18 rồi lặp lại mỗi 18 giây khi Choir còn sống, bất kể Haste. Mỗi lần gây đúng 20% HP tối đa True Damage lên từng Hero còn sống, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP) và tăng 1 Migration ở Pha 3.",
+        "response": "Đội đủ bốn người có thể cử một người sạch Ones/The Call vào Zone và ba người ngoài Zone đánh Drowned Choir. Hero ở ngoài Zone được đánh Choir kể cả khi boss không có Focus. Hạ Drowned Choir trước mốc 70%, 35% và trước đòn kết liễu. Nếu Choir còn sống sau khi toàn bộ đòn đánh được xử lý, Thalu’neth khóa chuyển pha và niệm Evolution trong 5 giây.",
         "severity": "danger",
         "notes": [],
         "relatedStats": [
@@ -634,6 +619,18 @@
           "hp"
         ],
         "source": "aqwvnc-spec"
+      },
+      {
+        "id": "hero-death",
+        "name": "Hero Death và hồi sinh",
+        "type": "Encounter Persistence",
+        "trigger": "Khi một Hero tử trận",
+        "effect": "Hero tử trận được xóa toàn bộ debuff cá nhân của encounter, kể cả Equation, Tide of Erosion, Ones, The Call, Prey’s Smell, Vết thương vực sâu, Oath of Drowning và DoT từ Extinction of the Nameless. Hero được hồi sinh nhiều lần và có thể chiến đấu ngay. Migration hiện tại vẫn áp dụng và kỹ năng sau đó có thể gây debuff mới.",
+        "response": "Boss và Choir tiếp tục tấn công khi còn ít nhất một Hero. HP, pha, buff, Migration, stack Choir, cooldown, đồng hồ Pha 3 và các đòn đang niệm tiếp tục theo nhịp hiện tại. Hero tử trận không tạo hồi máu, buff, Migration hay triệu hồi Choir. Chỉ khi toàn bộ Hero tử trận mới reset vì Hero Death, đưa boss về 8.000.000 HP ở Pha 1, tái kích hoạt Choir và đặt lại toàn bộ trạng thái giao tranh. Pha 3 vẫn có giới hạn 150 giây.",
+        "severity": "danger",
+        "notes": [],
+        "relatedStats": [],
+        "source": "aqwvnc-spec"
       }
     ],
     "stats": [
@@ -685,7 +682,7 @@
       {
         "key": "core-hp",
         "label": "Drowned Choir — HP",
-        "value": 200000,
+        "value": 300000,
         "explanation": "Drowned Choir có mặt lúc mở trận và trở lại một lần sau mỗi lần chuyển pha thành công. Khi Choir còn sống, Thalu’neth chỉ nhận 50% sát thương và cả hai vẫn tấn công song song.",
         "source": "aqwvnc-spec",
         "group": "Cơ chế & hiệu ứng",
@@ -693,9 +690,9 @@
       },
       {
         "key": "core-timeout",
-        "label": "Thời gian phá lõi",
+        "label": "Extinction of the Nameless — hồi chiêu",
         "value": 18,
-        "explanation": "Đủ 18 giây, Choir còn sống dùng Extinction of the Nameless một lần: gây 20% HP tối đa True Damage lên mỗi người chơi còn hoạt động, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP), áp hiệu ứng đến khi Choir bị hạ và tăng 1 Migration riêng ở Pha 3.",
+        "explanation": "Extinction of the Nameless kích hoạt lần đầu ở giây 18 rồi lặp lại mỗi 18 giây khi Choir còn sống, bất kể Haste. Mỗi lần gây đúng 20% HP tối đa True Damage lên từng Hero còn sống, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP) và tăng 1 Migration ở Pha 3.",
         "source": "aqwvnc-spec",
         "unit": "giây",
         "group": "Cơ chế & hiệu ứng",
@@ -705,46 +702,16 @@
         "key": "zone-players",
         "label": "Số người trong Zone",
         "value": 1,
-        "explanation": "Một người sạch Ones/The Call trong cửa sổ kiểm tra Zone.",
+        "explanation": "Khi Zone tắt, phải có đúng một Hero còn sống trong Zone và Hero đó không mang Ones hoặc The Call. Một Hero sống sót vẫn có thể giải Zone. Focus không phải điều kiện.",
         "source": "aqwvnc-spec",
         "group": "Cơ chế & hiệu ứng",
         "subject": "Ultra Thalu’neth"
       },
       {
         "key": "zone-duration",
-        "label": "Thời gian đứng Zone",
+        "label": "Thời gian Zone phát sáng",
         "value": 4,
-        "explanation": "Đứng Zone liên tục 4 giây với một người sạch Ones/The Call. Thành công xóa 2 tầng Tide of Erosion trên cả đội và tối đa 2 tầng Equation trên người giữ Zone. Pha 3 giảm 1 Migration.",
-        "source": "aqwvnc-spec",
-        "unit": "giây",
-        "group": "Cơ chế & hiệu ứng",
-        "subject": "Ultra Thalu’neth"
-      },
-      {
-        "key": "cycle-p1",
-        "label": "Chu kỳ Pha 1",
-        "value": 30,
-        "explanation": "Một chu kỳ kỹ năng tiêu chuẩn.",
-        "source": "aqwvnc-spec",
-        "unit": "giây",
-        "group": "Cơ chế & hiệu ứng",
-        "subject": "Ultra Thalu’neth"
-      },
-      {
-        "key": "cycle-p2",
-        "label": "Chu kỳ Pha 2",
-        "value": 27,
-        "explanation": "Áp lực nhanh hơn so với Pha 1.",
-        "source": "aqwvnc-spec",
-        "unit": "giây",
-        "group": "Cơ chế & hiệu ứng",
-        "subject": "Ultra Thalu’neth"
-      },
-      {
-        "key": "cycle-p3",
-        "label": "Chu kỳ Pha 3",
-        "value": 24,
-        "explanation": "Áp lực cao nhất, cần luân phiên đúng.",
+        "explanation": "Khi Zone tắt, phải có đúng một Hero còn sống trong Zone và Hero đó không mang Ones hoặc The Call. Một Hero sống sót vẫn có thể giải Zone. Focus không phải điều kiện. Thành công: xóa 2 tầng Tide of Erosion trên mỗi Hero còn sống và tối đa 2 tầng Equation trên người trong Zone. Pha 3 giảm 1 Migration.",
         "source": "aqwvnc-spec",
         "unit": "giây",
         "group": "Cơ chế & hiệu ứng",
@@ -754,7 +721,7 @@
         "key": "erosion-max",
         "label": "Tide of Erosion — tối đa",
         "value": 8,
-        "explanation": "Mỗi stack giảm 5% hồi máu nhận vào; vùng đứng đúng gỡ 2 stack cho toàn đội.",
+        "explanation": "Mỗi stack giảm 5% hồi máu nhận vào; Zone thành công gỡ 2 tầng trên mỗi Hero còn sống.",
         "source": "aqwvnc-spec",
         "group": "Cơ chế & hiệu ứng",
         "subject": "Ultra Thalu’neth"
@@ -809,18 +776,18 @@
       },
       {
         "key": "drowned-choir-outside-dps",
-        "label": "Người đánh Drowned Choir bên ngoài Zone",
+        "label": "Người đánh Choir ngoài Zone (đề xuất)",
         "value": 3,
-        "explanation": "Đề xuất một người sạch Ones/The Call giữ boss trong Zone, ba người ngoài Zone đánh Drowned Choir. Mọi người đứng ngoài Zone đều có thể đánh Choir, kể cả khi boss không có Focus.",
+        "explanation": "Đội đủ bốn người có thể cử một người sạch Ones/The Call vào Zone và ba người ngoài Zone đánh Drowned Choir. Hero ở ngoài Zone được đánh Choir kể cả khi boss không có Focus.",
         "source": "aqwvnc-spec",
         "group": "Cơ chế & hiệu ứng",
         "subject": "Ultra Thalu’neth"
       },
       {
         "key": "drowned-choir-zone-tank",
-        "label": "Người giữ boss trong Zone",
+        "label": "Người vào Zone (đề xuất)",
         "value": 1,
-        "explanation": "Đề xuất một người sạch Ones/The Call giữ boss trong Zone, ba người ngoài Zone đánh Drowned Choir. Mọi người đứng ngoài Zone đều có thể đánh Choir, kể cả khi boss không có Focus.",
+        "explanation": "Đội đủ bốn người có thể cử một người sạch Ones/The Call vào Zone và ba người ngoài Zone đánh Drowned Choir. Hero ở ngoài Zone được đánh Choir kể cả khi boss không có Focus.",
         "source": "aqwvnc-spec",
         "group": "Cơ chế & hiệu ứng",
         "subject": "Ultra Thalu’neth"
@@ -847,7 +814,7 @@
         "canonicalName": "Drowned Choir",
         "role": "Thợ săn đã đồng hóa",
         "level": 100,
-        "maxHp": 200000,
+        "maxHp": 300000,
         "count": 1,
         "source": "aqwvnc-spec",
         "imageAssetId": "ultra-thaluneth-drowned-choir",
@@ -908,7 +875,7 @@
         "damageFormat": "conditional",
         "targets": "Toàn bộ 4 người chơi",
         "playerEffects": [
-          "Cả 4 người chơi nhận Ones trong 5 giây, bất kể Focus.",
+          "Mọi Hero còn sống nhận Ones trong 5 giây, bất kể Focus.",
           "Trong 5 giây này, mỗi điểm sát thương gây lên Thalu’neth chuyển thành 1 điểm hồi máu cho boss (1:1).",
           "Người có Ones có thể tấn công Drowned Choir khi đứng ngoài Zone. Dừng đánh Thalu’neth cho đến khi Ones hết."
         ],
@@ -944,20 +911,21 @@
         "monsterId": "boss",
         "name": "Sanctuary of the Sunless Sea",
         "type": "Zone / Cleanse",
-        "activation": "Hồi chiêu 29 giây. Dời cửa sổ kiểm tra 4 giây nếu trùng Ones toàn đội, giao tranh vẫn tiếp diễn.",
+        "activation": "Hồi chiêu 29 giây. Zone phát sáng 4 giây. Chỉ kiểm tra vị trí và trạng thái của người còn sống khi ánh sáng tắt. Zone có thể trùng Ones hoặc The Call.",
         "cooldown": "29 giây",
-        "damage": "Không gây sát thương",
+        "damage": "35% HP tối đa khi thất bại",
         "damageType": "Mechanic",
-        "damageFormat": "conditional",
-        "targets": "Một người giữ Zone, hiệu ứng làm sạch áp dụng cả đội",
+        "damageFormat": "max-hp",
+        "targets": "Kiểm tra người còn sống trong Zone. Kết quả áp dụng cho người còn sống.",
         "playerEffects": [
-          "Một người không mang Ones hoặc The Call đứng trong Zone liên tục 4 giây.",
-          "Thành công: xóa 2 tầng Tide of Erosion trên cả đội và tối đa 2 tầng Equation khỏi người đứng Zone.",
-          "Phase 3: Zone hợp lệ giảm 1 Migration; thất bại tăng 1 Migration.",
-          "Thất bại: cả đội chịu 35% HP tối đa.",
-          "Đội hình đề xuất khi Choir còn sống: 1 người giữ boss trong Zone, 3 người đánh Choir ngoài Zone."
+          "Khi Zone tắt, phải có đúng một Hero còn sống trong Zone và Hero đó không mang Ones hoặc The Call. Một Hero sống sót vẫn có thể giải Zone. Focus không phải điều kiện.",
+          "Thành công: xóa 2 tầng Tide of Erosion trên mỗi Hero còn sống và tối đa 2 tầng Equation trên người trong Zone. Pha 3 giảm 1 Migration.",
+          "Thất bại: mọi Hero còn sống chịu 35% HP tối đa. Pha 3 tăng 1 Migration."
         ],
-        "bossEffects": [],
+        "bossEffects": [
+          "Let one descend, while the others remain.",
+          "Hãy để một kẻ bước xuống vực sâu, trong khi những kẻ còn lại ở lại."
+        ],
         "phase": "Mọi pha",
         "source": "aqwvnc-spec"
       },
@@ -974,7 +942,7 @@
         "targets": "Toàn bộ 4 người chơi",
         "playerEffects": [
           "Áp 1 tầng Tide of Erosion trong 24 giây. Song cộng tầng đến ngưỡng 5.",
-          "Mỗi tầng Tide of Erosion: -6% Defense. Zone thành công xóa 2 tầng cho cả đội."
+          "Mỗi tầng Tide of Erosion: -6% Defense. Zone thành công xóa 2 tầng trên mỗi Hero còn sống."
         ],
         "bossEffects": [],
         "phase": "Mọi pha",
@@ -1028,7 +996,7 @@
         "name": "Tide of Erosion",
         "label": "Tide of Erosion",
         "condition": "Mỗi 15 giây và sau Song",
-        "effect": "Tide of Erosion giảm 5% hồi máu nhận vào mỗi tầng, tối đa 8 tầng từ cơ chế nền. Song of the We Many cộng tầng đến ngưỡng 5 và mỗi tầng giảm 6% Defense trong 24 giây. Zone hợp lệ xóa 2 tầng cho cả đội.",
+        "effect": "Tide of Erosion giảm 5% hồi máu nhận vào mỗi tầng, tối đa 8 tầng từ cơ chế nền. Song of the We Many cộng tầng đến ngưỡng 5 và mỗi tầng giảm 6% Defense trong 24 giây. Zone hợp lệ xóa 2 tầng trên mỗi Hero còn sống.",
         "values": [
           "1–8 stack",
           "Giới hạn 8"
@@ -1076,7 +1044,7 @@
     ]
   },
   "detail": {
-    "storyDescription": "Thalu’neth đã tồn tại dưới vực sâu từ trước khi những ngọn đèn đầu tiên được thắp trên bờ biển. Hắn muốn hợp nhất mọi sinh mệnh thành một ý thức. Với hắn, sự đồng hóa là cách chấm dứt cô độc, chia cách và xung đột giữa các cá thể. Drowned Choir từng là những Hunter chiến đấu chống lại sinh vật dưới vực. Sức mạnh đại dương tha hóa họ, cuốn ý thức độc lập của từng người vào ý thức Thalu’neth. Họ vẫn giữ hình hài, ký ức và khả năng chiến đấu năm xưa, nhưng không còn ý chí riêng. Không cần ai điều khiển từ bên ngoài, bởi chính họ đã trở thành một phần của Thalu’neth.",
+    "storyDescription": "Thalu’neth đã tồn tại dưới vực sâu từ trước khi những ngọn đèn đầu tiên được thắp trên bờ biển. Hắn muốn hợp nhất mọi sinh mệnh thành một ý thức. Với hắn, sự đồng hóa là cách chấm dứt cô độc, chia cách và xung đột giữa các cá thể. Drowned Choir từng là những Hunter chiến đấu chống lại sinh vật dưới vực. Sức mạnh đại dương tha hóa họ, cuốn ý thức độc lập của từng người vào ý thức Thalu’neth. Họ vẫn giữ hình hài, ký ức và khả năng chiến đấu năm xưa, nhưng không còn ý chí riêng. Không cần ai điều khiển từ bên ngoài, bởi chính họ đã trở thành một phần của Thalu’neth.\n\nĐối với Thalu’neth, cái chết chưa bao giờ là đích đến. Hắn không tìm kiếm linh hồn của những kẻ đã ngã xuống, mà hướng đến ý thức của những sinh mệnh vẫn còn chống trả. Chừng nào vẫn còn một Hunter đứng giữa vực sâu, khát vọng hợp nhất của Firstborn vẫn chưa thể hoàn thành.",
     "storyStatus": "Lore và đặc tả giao tranh của Migration of Sea do AQWVNC biên soạn.",
     "resetInfo": {
       "label": "Weekly Boss",
@@ -1096,7 +1064,7 @@
         "id": "taunt",
         "icon": "taunt",
         "label": "Ones bỏ qua Focus / The Call có Focus",
-        "text": "Áp The Call trong 8 giây: -20% Haste và -20% hồi máu nhận vào. Người mang The Call không được dùng để hoàn thành cửa sổ Zone 4 giây. Người còn sạch dấu chuẩn bị Taunt thay trước Zone. Trong 5 giây đầu, The Call chuyển các buff hợp lệ từ đồng minh sang boss và debuff hợp lệ từ boss sang đồng minh. Áp dụng cho cả hiệu ứng có sẵn và mới nhận. Không chuyển hiệu ứng thuộc Drowned Choir, trạng thái pha, Migration hay nội tại bất biến. Không gây Stun.",
+        "text": "Áp The Call trong 8 giây: -20% Haste và -20% hồi máu nhận vào. Hero mang The Call tại thời điểm Zone tắt sẽ làm kiểm tra thất bại nếu là người duy nhất đứng trong Zone. Cử Hero sạch dấu xử lý Zone. Trong 5 giây đầu, The Call chuyển các buff hợp lệ từ đồng minh sang boss và debuff hợp lệ từ boss sang đồng minh. Áp dụng cho cả hiệu ứng có sẵn và mới nhận. Không chuyển hiệu ứng thuộc Drowned Choir, trạng thái pha, Migration hay nội tại bất biến. Không gây Stun.",
         "severity": "danger",
         "source": "aqwvnc-spec"
       },
@@ -1104,15 +1072,15 @@
         "id": "zone",
         "icon": "zone",
         "label": "Một người vào Zone",
-        "text": "Đứng Zone liên tục 4 giây với một người sạch Ones/The Call. Thành công xóa 2 tầng Tide of Erosion trên cả đội và tối đa 2 tầng Equation trên người giữ Zone. Pha 3 giảm 1 Migration. Thất bại gây 35% HP tối đa lên cả đội. Pha 3 tăng 1 Migration.",
+        "text": "Khi Zone tắt, phải có đúng một Hero còn sống trong Zone và Hero đó không mang Ones hoặc The Call. Một Hero sống sót vẫn có thể giải Zone. Focus không phải điều kiện. Thành công: xóa 2 tầng Tide of Erosion trên mỗi Hero còn sống và tối đa 2 tầng Equation trên người trong Zone. Pha 3 giảm 1 Migration. Thất bại: mọi Hero còn sống chịu 35% HP tối đa. Pha 3 tăng 1 Migration.",
         "severity": "danger",
         "source": "aqwvnc-spec"
       },
       {
         "id": "drowned-choir",
         "icon": "timer",
-        "label": "Drowned Choir: 18 giây",
-        "text": "Drowned Choir có mặt lúc mở trận và trở lại một lần sau mỗi lần chuyển pha thành công. Khi Choir còn sống, Thalu’neth chỉ nhận 50% sát thương và cả hai vẫn tấn công song song. Đủ 18 giây, Choir còn sống dùng Extinction of the Nameless một lần: gây 20% HP tối đa True Damage lên mỗi người chơi còn hoạt động, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP), áp hiệu ứng đến khi Choir bị hạ và tăng 1 Migration riêng ở Pha 3.",
+        "label": "Drowned Choir · Nuke mỗi 18 giây",
+        "text": "Drowned Choir có mặt lúc mở trận và trở lại một lần sau mỗi lần chuyển pha thành công. Khi Choir còn sống, Thalu’neth chỉ nhận 50% sát thương và cả hai vẫn tấn công song song. Extinction of the Nameless kích hoạt lần đầu ở giây 18 rồi lặp lại mỗi 18 giây khi Choir còn sống, bất kể Haste. Mỗi lần gây đúng 20% HP tối đa True Damage lên từng Hero còn sống, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP) và tăng 1 Migration ở Pha 3.",
         "severity": "danger",
         "source": "aqwvnc-spec"
       },
@@ -1128,7 +1096,7 @@
         "id": "drowned-choir-zone-role",
         "icon": "zone",
         "label": "Drowned Choir ngoài Zone — tank trong Zone",
-        "text": "Đề xuất một người sạch Ones/The Call giữ boss trong Zone, ba người ngoài Zone đánh Drowned Choir. Mọi người đứng ngoài Zone đều có thể đánh Choir, kể cả khi boss không có Focus.",
+        "text": "Đội đủ bốn người có thể cử một người sạch Ones/The Call vào Zone và ba người ngoài Zone đánh Drowned Choir. Hero ở ngoài Zone được đánh Choir kể cả khi boss không có Focus.",
         "severity": "danger",
         "source": "aqwvnc-spec"
       },
@@ -1139,14 +1107,6 @@
         "text": "Trong 5 giây đầu, The Call chuyển các buff hợp lệ từ đồng minh sang boss và debuff hợp lệ từ boss sang đồng minh. Áp dụng cho cả hiệu ứng có sẵn và mới nhận. Không chuyển hiệu ứng thuộc Drowned Choir, trạng thái pha, Migration hay nội tại bất biến. Không gây Stun.",
         "severity": "normal",
         "source": "aqwvnc-spec"
-      },
-      {
-        "id": "choir-full-stack",
-        "icon": "clock",
-        "label": "15 giây · Full Stack",
-        "text": "Nếu các đòn đều trúng và nhịp cơ bản không gián đoạn, Tidal Momentum đạt 5 tầng ở giây 13, Predator’s Insight đạt 3 tầng ở giây 14 và Equation Break đạt 3 tầng ở giây 15.",
-        "source": "aqwvnc-spec",
-        "severity": "normal"
       },
       {
         "id": "evolution",
@@ -1169,7 +1129,7 @@
       {
         "id": "taunt-a",
         "target": "Hunter of the Sunless Tide",
-        "timing": "Đầu chu kỳ",
+        "timing": "Theo hồi chiêu 8 giây",
         "role": "Taunter A",
         "instruction": "Focus nhận Hunter, sau đó nhường aggro; lưu ý Ones bỏ qua Focus.",
         "failureRisk": "Nhận liên tiếp hai Hunter gây gấp đôi sát thương.",
@@ -1178,18 +1138,18 @@
       {
         "id": "taunt-b",
         "target": "Ones",
-        "timing": "6 giây trong chu kỳ",
+        "timing": "Theo hồi chiêu 37 giây",
         "role": "Không có taunter hợp lệ",
-        "instruction": "Cả 4 người chơi nhận Ones trong 5 giây, bất kể Focus. Trong 5 giây này, mỗi điểm sát thương gây lên Thalu’neth chuyển thành 1 điểm hồi máu cho boss (1:1). Người có Ones có thể tấn công Drowned Choir khi đứng ngoài Zone. Dừng đánh Thalu’neth cho đến khi Ones hết.",
+        "instruction": "Mọi Hero còn sống nhận Ones trong 5 giây, bất kể Focus. Trong 5 giây này, mỗi điểm sát thương gây lên Thalu’neth chuyển thành 1 điểm hồi máu cho boss (1:1). Người có Ones có thể tấn công Drowned Choir khi đứng ngoài Zone. Dừng đánh Thalu’neth cho đến khi Ones hết.",
         "failureRisk": "Damage lên boss từ người có Ones biến thành hồi máu cho Thalu’neth. Không đi Zone.",
         "source": "aqwvnc-spec"
       },
       {
         "id": "taunt-c",
         "target": "The Call",
-        "timing": "12 giây trong chu kỳ",
+        "timing": "Theo hồi chiêu 22 giây",
         "role": "Taunter B theo lịch Focus",
-        "instruction": "Áp The Call trong 8 giây: -20% Haste và -20% hồi máu nhận vào. Người mang The Call không được dùng để hoàn thành cửa sổ Zone 4 giây. Người còn sạch dấu chuẩn bị Taunt thay trước Zone. Trong 5 giây đầu, The Call chuyển các buff hợp lệ từ đồng minh sang boss và debuff hợp lệ từ boss sang đồng minh. Áp dụng cho cả hiệu ứng có sẵn và mới nhận. Không chuyển hiệu ứng thuộc Drowned Choir, trạng thái pha, Migration hay nội tại bất biến. Không gây Stun.",
+        "instruction": "Áp The Call trong 8 giây: -20% Haste và -20% hồi máu nhận vào. Hero mang The Call tại thời điểm Zone tắt sẽ làm kiểm tra thất bại nếu là người duy nhất đứng trong Zone. Cử Hero sạch dấu xử lý Zone. Trong 5 giây đầu, The Call chuyển các buff hợp lệ từ đồng minh sang boss và debuff hợp lệ từ boss sang đồng minh. Áp dụng cho cả hiệu ứng có sẵn và mới nhận. Không chuyển hiệu ứng thuộc Drowned Choir, trạng thái pha, Migration hay nội tại bất biến. Không gây Stun.",
         "failureRisk": "Mất buff đồng minh, boss nhận buff, team nhận debuff; người này không đi Zone.",
         "source": "aqwvnc-spec"
       },
@@ -1197,9 +1157,9 @@
         "id": "taunt-drowned-choir-zone",
         "target": "Thalu’neth the Firstborn (khi Drowned Choir xuất hiện)",
         "timing": "Ngay khi bắt đầu và sau mỗi lần chuyển pha thành công",
-        "role": "1 Zone tank giữ boss; 3 người đánh Drowned Choir đứng ngoài Zone",
-        "instruction": "Đề xuất một người sạch Ones/The Call giữ boss trong Zone, ba người ngoài Zone đánh Drowned Choir. Mọi người đứng ngoài Zone đều có thể đánh Choir, kể cả khi boss không có Focus. Hạ Drowned Choir trước mốc 70%, 35% và trước đòn kết liễu. Nếu Choir còn sống sau khi toàn bộ đòn đánh được xử lý, Thalu’neth khóa chuyển pha và niệm Evolution trong 5 giây.",
-        "failureRisk": "Đủ 18 giây, Choir còn sống dùng Extinction of the Nameless một lần: gây 20% HP tối đa True Damage lên mỗi người chơi còn hoạt động, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP), áp hiệu ứng đến khi Choir bị hạ và tăng 1 Migration riêng ở Pha 3.",
+        "role": "Đề xuất khi đủ đội: 1 trong Zone, 3 ngoài Zone",
+        "instruction": "Đội đủ bốn người có thể cử một người sạch Ones/The Call vào Zone và ba người ngoài Zone đánh Drowned Choir. Hero ở ngoài Zone được đánh Choir kể cả khi boss không có Focus. Hạ Drowned Choir trước mốc 70%, 35% và trước đòn kết liễu. Nếu Choir còn sống sau khi toàn bộ đòn đánh được xử lý, Thalu’neth khóa chuyển pha và niệm Evolution trong 5 giây.",
+        "failureRisk": "Extinction of the Nameless kích hoạt lần đầu ở giây 18 rồi lặp lại mỗi 18 giây khi Choir còn sống, bất kể Haste. Mỗi lần gây đúng 20% HP tối đa True Damage lên từng Hero còn sống, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP) và tăng 1 Migration ở Pha 3.",
         "source": "aqwvnc-spec"
       }
     ],
@@ -1208,6 +1168,13 @@
     "sources": [
       "https://aqwwiki.wikidot.com/darkon-the-conductor",
       "https://aqwwiki.wikidot.com/the-first-speaker"
+    ],
+    "bossDialogue": [
+      {
+        "id": "survivor",
+        "en": "So long as one of you remains, we are not yet whole.",
+        "vi": "Chừng nào vẫn còn một kẻ trong số các ngươi, chúng ta vẫn chưa thể trở thành một."
+      }
     ]
   },
   "design": {
@@ -1223,7 +1190,6 @@
         "title": "Pha 1 — Still Sea",
         "startHpPercent": 100,
         "endHpPercent": 70,
-        "cycleSeconds": 30,
         "telegraph": "Drowned Choir xuất hiện ngay khi mở trận.",
         "mechanics": [
           "drowned-choir",
@@ -1234,7 +1200,8 @@
           "truth",
           "listen",
           "zone",
-          "song"
+          "song",
+          "hero-death"
         ],
         "tactics": "Hạ Drowned Choir trước khi chạm 70% HP (5.600.000 HP). Nếu Choir còn sống tại mốc này, Thalu’neth niệm Evolution trong 5 giây.",
         "startHp": 8000000,
@@ -1247,7 +1214,6 @@
         "title": "Pha 2 — Abyssal Chorus",
         "startHpPercent": 70,
         "endHpPercent": 35,
-        "cycleSeconds": 27,
         "telegraph": "Drowned Choir trở lại sau khi chuyển pha thành công ở 70% HP.",
         "mechanics": [
           "drowned-choir",
@@ -1258,7 +1224,8 @@
           "truth",
           "listen",
           "zone",
-          "song"
+          "song",
+          "hero-death"
         ],
         "tactics": "Hạ Drowned Choir trước khi chạm 35% HP (2.800.000 HP). Nếu Choir còn sống tại mốc này, Thalu’neth niệm Evolution trong 5 giây.",
         "startHp": 5600000,
@@ -1271,7 +1238,6 @@
         "title": "Pha 3 — Tidal Calamity",
         "startHpPercent": 35,
         "endHpPercent": 0,
-        "cycleSeconds": 24,
         "telegraph": "Drowned Choir trở lại lần cuối sau khi chuyển pha thành công ở 35% HP.",
         "mechanics": [
           "drowned-choir",
@@ -1284,7 +1250,8 @@
           "zone",
           "song",
           "erosion",
-          "extinction-of-humanity"
+          "extinction-of-humanity",
+          "hero-death"
         ],
         "tactics": "Hạ Drowned Choir trước khi gây đòn kết liễu. Nếu Choir còn sống tại mốc này, Thalu’neth niệm Evolution trong 5 giây.",
         "startHp": 2800000,
@@ -1292,51 +1259,14 @@
         "damageType": "Magical / True Damage"
       }
     ],
-    "eventCycle": [
-      {
-        "relativeTimeSeconds": 0,
-        "mechanicId": "hunter",
-        "callout": "The Hunt Begins",
-        "target": "tank",
-        "counter": "Taunter A nhận Hunter, chuẩn bị đổi Taunt."
-      },
-      {
-        "relativeTimeSeconds": 6,
-        "mechanicId": "truth",
-        "callout": "We Are Many · Ones",
-        "target": "party-ignore-focus",
-        "counter": "Ngừng đánh boss trong 5 giây. Người ngoài Zone vẫn đánh được Drowned Choir."
-      },
-      {
-        "relativeTimeSeconds": 12,
-        "mechanicId": "listen",
-        "callout": "The Call",
-        "target": "focus-target",
-        "counter": "Điều hướng The Call bằng Focus. Chọn người sạch dấu để giữ Zone. Áp The Call trong 8 giây: -20% Haste và -20% hồi máu nhận vào. Người mang The Call không được dùng để hoàn thành cửa sổ Zone 4 giây. Người còn sạch dấu chuẩn bị Taunt thay trước Zone. Trong 5 giây đầu, The Call chuyển các buff hợp lệ từ đồng minh sang boss và debuff hợp lệ từ boss sang đồng minh. Áp dụng cho cả hiệu ứng có sẵn và mới nhận. Không chuyển hiệu ứng thuộc Drowned Choir, trạng thái pha, Migration hay nội tại bất biến. Không gây Stun."
-      },
-      {
-        "relativeTimeSeconds": 18,
-        "mechanicId": "zone",
-        "callout": "The Deep Welcomes One",
-        "target": "one-clean-player",
-        "counter": "Đứng Zone liên tục 4 giây với một người sạch Ones/The Call. Thành công xóa 2 tầng Tide of Erosion trên cả đội và tối đa 2 tầng Equation trên người giữ Zone. Pha 3 giảm 1 Migration."
-      },
-      {
-        "relativeTimeSeconds": 24,
-        "mechanicId": "song",
-        "callout": "We Many Are One",
-        "target": "party",
-        "counter": "Hồi phục và giảm stack Tide of Erosion."
-      }
-    ],
     "exceptions": [
       "Mỗi monster có vòng kỹ năng, hồi chiêu, mục tiêu, Focus và hiệu ứng riêng. Drowned Choir và Thalu’neth tấn công đồng thời.",
       "Giải quyết toàn bộ sát thương trong một đòn, rồi kiểm tra Choir đã bị hạ chưa trước khi xét ngưỡng. Một đòn diện rộng có thể hạ Choir cùng lúc chạm ngưỡng.",
       "Mỗi đòn chỉ chuyển tối đa một pha. Hồi máu không quay lại pha cũ, hủy Evolution hay mở khóa HP.",
-      "Hồi chiêu 29 giây. Dời cửa sổ kiểm tra 4 giây nếu trùng Ones toàn đội, giao tranh vẫn tiếp diễn.",
-      "Cả 4 người chơi nhận Ones trong 5 giây, bất kể Focus. Trong 5 giây này, mỗi điểm sát thương gây lên Thalu’neth chuyển thành 1 điểm hồi máu cho boss (1:1). Người có Ones có thể tấn công Drowned Choir khi đứng ngoài Zone. Dừng đánh Thalu’neth cho đến khi Ones hết.",
-      "Áp The Call trong 8 giây: -20% Haste và -20% hồi máu nhận vào. Người mang The Call không được dùng để hoàn thành cửa sổ Zone 4 giây. Người còn sạch dấu chuẩn bị Taunt thay trước Zone. Trong 5 giây đầu, The Call chuyển các buff hợp lệ từ đồng minh sang boss và debuff hợp lệ từ boss sang đồng minh. Áp dụng cho cả hiệu ứng có sẵn và mới nhận. Không chuyển hiệu ứng thuộc Drowned Choir, trạng thái pha, Migration hay nội tại bất biến. Không gây Stun.",
-      "Đề xuất một người sạch Ones/The Call giữ boss trong Zone, ba người ngoài Zone đánh Drowned Choir. Mọi người đứng ngoài Zone đều có thể đánh Choir, kể cả khi boss không có Focus."
+      "Hồi chiêu 29 giây. Zone phát sáng 4 giây. Chỉ kiểm tra vị trí và trạng thái của người còn sống khi ánh sáng tắt. Zone có thể trùng Ones hoặc The Call.",
+      "Mọi Hero còn sống nhận Ones trong 5 giây, bất kể Focus. Trong 5 giây này, mỗi điểm sát thương gây lên Thalu’neth chuyển thành 1 điểm hồi máu cho boss (1:1). Người có Ones có thể tấn công Drowned Choir khi đứng ngoài Zone. Dừng đánh Thalu’neth cho đến khi Ones hết.",
+      "Áp The Call trong 8 giây: -20% Haste và -20% hồi máu nhận vào. Hero mang The Call tại thời điểm Zone tắt sẽ làm kiểm tra thất bại nếu là người duy nhất đứng trong Zone. Cử Hero sạch dấu xử lý Zone. Trong 5 giây đầu, The Call chuyển các buff hợp lệ từ đồng minh sang boss và debuff hợp lệ từ boss sang đồng minh. Áp dụng cho cả hiệu ứng có sẵn và mới nhận. Không chuyển hiệu ứng thuộc Drowned Choir, trạng thái pha, Migration hay nội tại bất biến. Không gây Stun.",
+      "Đội đủ bốn người có thể cử một người sạch Ones/The Call vào Zone và ba người ngoài Zone đánh Drowned Choir. Hero ở ngoài Zone được đánh Choir kể cả khi boss không có Focus."
     ],
     "debuffs": [
       {
@@ -1345,7 +1275,7 @@
         "durationSeconds": null,
         "maxStacks": 8,
         "effect": "-5% hồi máu mỗi stack",
-        "clear": "Zone thành công: -2 stack cho toàn đội"
+        "clear": "Zone thành công: -2 tầng trên mỗi Hero còn sống"
       },
       {
         "id": "ones",
@@ -1369,7 +1299,7 @@
         "maxStacks": 1,
         "focusable": true,
         "focusBehavior": "respects-focus",
-        "effect": "Áp The Call trong 8 giây: -20% Haste và -20% hồi máu nhận vào. Người mang The Call không được dùng để hoàn thành cửa sổ Zone 4 giây. Người còn sạch dấu chuẩn bị Taunt thay trước Zone. Trong 5 giây đầu, The Call chuyển các buff hợp lệ từ đồng minh sang boss và debuff hợp lệ từ boss sang đồng minh. Áp dụng cho cả hiệu ứng có sẵn và mới nhận. Không chuyển hiệu ứng thuộc Drowned Choir, trạng thái pha, Migration hay nội tại bất biến. Không gây Stun.",
+        "effect": "Áp The Call trong 8 giây: -20% Haste và -20% hồi máu nhận vào. Hero mang The Call tại thời điểm Zone tắt sẽ làm kiểm tra thất bại nếu là người duy nhất đứng trong Zone. Cử Hero sạch dấu xử lý Zone. Trong 5 giây đầu, The Call chuyển các buff hợp lệ từ đồng minh sang boss và debuff hợp lệ từ boss sang đồng minh. Áp dụng cho cả hiệu ứng có sẵn và mới nhận. Không chuyển hiệu ứng thuộc Drowned Choir, trạng thái pha, Migration hay nội tại bất biến. Không gây Stun.",
         "transfer": {
           "alliedBuffsTo": "boss",
           "bossDebuffsTo": "party",
@@ -1404,13 +1334,13 @@
         "startsAtStacks": 0,
         "maxStacks": 5,
         "gains": [
-          "+1 nếu Zone không có người hợp lệ giữ liên tục 4 giây",
-          "+1 nếu Drowned Choir chưa bị hạ trong 18 giây",
+          "+1 nếu Zone thất bại tại thời điểm tắt sáng",
+          "+1 mỗi lần Choir dùng Extinction of the Nameless",
           "+1 khi Equation quá tải ở 3 tầng (tối đa một lần mỗi chu kỳ 18 giây)"
         ],
         "reductions": [
           "-1 khi Zone được hoàn thành hợp lệ (mỗi lần Zone tối đa một lần)",
-          "-1 khi Drowned Choir được phá trong thời hạn (mỗi Drowned Choir tối đa một lần)"
+          "-1 khi hạ Drowned Choir trước Nuke đầu tiên"
         ],
         "atMaxStacks": "Migration đạt 5 stack, niệm 20 giây.",
         "playerPenaltyPerStack": {
@@ -1422,13 +1352,13 @@
     "failConditions": [
       {
         "id": "zone-failure",
-        "when": "Thiếu đúng một người hợp lệ đứng liên tục 4 giây trong cửa sổ Zone.",
-        "result": "Thất bại gây 35% HP tối đa lên cả đội. Pha 3 tăng 1 Migration."
+        "when": "Khi Zone tắt, số Hero còn sống bên trong khác 1 hoặc Hero duy nhất đang mang Ones hay The Call",
+        "result": "Thất bại: mọi Hero còn sống chịu 35% HP tối đa. Pha 3 tăng 1 Migration."
       },
       {
         "id": "drowned-choir-failure",
-        "when": "Drowned Choir còn sống ở giây 18",
-        "result": "Đủ 18 giây, Choir còn sống dùng Extinction of the Nameless một lần: gây 20% HP tối đa True Damage lên mỗi người chơi còn hoạt động, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP), áp hiệu ứng đến khi Choir bị hạ và tăng 1 Migration riêng ở Pha 3."
+        "when": "Drowned Choir còn sống đến mốc Nuke 18, 36, 54 giây hoặc các mốc sau",
+        "result": "Extinction of the Nameless kích hoạt lần đầu ở giây 18 rồi lặp lại mỗi 18 giây khi Choir còn sống, bất kể Haste. Mỗi lần gây đúng 20% HP tối đa True Damage lên từng Hero còn sống, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP) và tăng 1 Migration ở Pha 3."
       },
       {
         "id": "evolution",
@@ -1444,6 +1374,11 @@
         "id": "final-wipe",
         "when": "Pha 3 vượt 150 giây",
         "result": "Party wipe"
+      },
+      {
+        "id": "party-death-reset",
+        "when": "Toàn bộ Hero đang tham gia tử trận",
+        "result": "Đặt lại toàn bộ encounter về thời điểm mở Pha 1."
       }
     ],
     "inspirationSources": [
@@ -1493,13 +1428,7 @@
       "choirDamageEligiblePosition": "outside-zone",
       "choirDamageFromInsideZone": false,
       "zonePlayerMustTauntBoss": false,
-      "zonePlayerMustRemainCleanOf": [
-        "Ones",
-        "The Call"
-      ],
-      "choirHp": 200000,
-      "choirTimeoutSeconds": 18,
-      "zoneValidationSeconds": 4,
+      "choirHp": 300000,
       "normalAttackCyclePausedDuringChoir": false,
       "positions": [
         {
@@ -1507,29 +1436,59 @@
           "count": 1,
           "position": "inside-zone",
           "target": "Thalu’neth the Firstborn",
-          "action": "Giữ Focus/Taunt boss trong lúc ba đồng đội đứng ngoài Zone hạ Drowned Choir. Không đánh Drowned Choir. Phải là người không mang Ones hoặc The Call."
+          "action": "Cử Hero sạch Ones/The Call vào Zone trước lúc tắt sáng. Hero đó có thể giữ boss nếu phù hợp và chỉ có thể đánh Choir khi ra ngoài Zone."
         },
         {
           "role": "drowned-choir-breakers",
           "count": 3,
           "position": "outside-zone",
           "target": "Drowned Choir",
-          "action": "Cả ba người ngoài Zone tấn công Drowned Choir; không giữ Taunt boss. Người mang Ones vẫn được đánh Drowned Choir vì hiệu ứng chỉ chuyển damage gây lên boss."
+          "action": "Người ngoài Zone có thể đánh Drowned Choir, kể cả khi còn ít hơn ba người hoặc đang mang Ones."
         }
       ],
-      "tauntSwap": "Nếu người giữ Zone nhận Ones/The Call, đổi sang người sạch dấu. Luân phiên Focus/Taunt theo mục tiêu của từng monster.",
-      "success": "Hạ Choir gỡ bảo vệ boss và mọi hiệu ứng do Choir tạo ra. Pha 3 hạ trước giây 18 giảm 1 Migration.",
-      "failure": "Đủ 18 giây, Choir còn sống dùng Extinction of the Nameless một lần: gây 20% HP tối đa True Damage lên mỗi người chơi còn hoạt động, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP), áp hiệu ứng đến khi Choir bị hạ và tăng 1 Migration riêng ở Pha 3.",
-      "specStatus": "AQWVNC encounter design, not a statement of an implemented AQW server mechanic"
+      "tauntSwap": "Đổi người vào Zone nếu Hero dự kiến còn Ones hoặc The Call khi Zone sắp tắt. Luân phiên Focus/Taunt theo mục tiêu của từng monster.",
+      "success": "Hạ Choir dừng đòn đánh và bộ đếm Nuke, gỡ bảo vệ boss, buff của Choir, debuff và DoT do Choir áp lên Hero, cùng buff Hit Chance và Crit Chance do Choir cấp cho boss. HP đã hồi và Migration đã nhận vẫn được giữ. Ở Pha 3, chỉ khi hạ Choir trước Nuke đầu tiên mới giảm 1 Migration.",
+      "failure": "Extinction of the Nameless kích hoạt lần đầu ở giây 18 rồi lặp lại mỗi 18 giây khi Choir còn sống, bất kể Haste. Mỗi lần gây đúng 20% HP tối đa True Damage lên từng Hero còn sống, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP) và tăng 1 Migration ở Pha 3.",
+      "specStatus": "AQWVNC encounter design, not a statement of an implemented AQW server mechanic",
+      "choirFirstNukeSeconds": 18,
+      "choirNukeCooldownSeconds": 18,
+      "zoneGlowSeconds": 4,
+      "zonePlayerIneligibleEffects": [
+        "Ones",
+        "The Call"
+      ]
     },
     "revisionNotes": [
       "Drowned Choir kích hoạt một lần mỗi pha.",
-      "Hạ Drowned Choir trước mốc 70%, 35% và trước đòn kết liễu. Nếu Choir còn sống sau khi toàn bộ đòn đánh được xử lý, Thalu’neth khóa chuyển pha và niệm Evolution trong 5 giây."
+      "Hạ Drowned Choir trước mốc 70%, 35% và trước đòn kết liễu. Nếu Choir còn sống sau khi toàn bộ đòn đánh được xử lý, Thalu’neth khóa chuyển pha và niệm Evolution trong 5 giây.",
+      "Extinction of the Nameless kích hoạt lần đầu ở giây 18 rồi lặp lại mỗi 18 giây khi Choir còn sống, bất kể Haste. Mỗi lần gây đúng 20% HP tối đa True Damage lên từng Hero còn sống, hồi Thalu’neth 1.000.000 HP (tối đa 8.000.000 HP) và tăng 1 Migration ở Pha 3.",
+      "Hai monster chạy hồi chiêu độc lập. Zone có thể trùng Ones, The Call hoặc Song. Hunter, Catastrophe và Call of the Drowned Choir có thể trùng Nuke của Choir, kể cả khi boss đang niệm. Evolution và Extinction of Humanity vẫn loại trừ nhau."
     ],
     "bossShield": {
       "threshold": 150000,
       "exponent": 0.1
-    }
+    },
+    "rotationSummary": "Hai monster chạy hồi chiêu độc lập. Zone có thể trùng Ones, The Call hoặc Song. Hunter, Catastrophe và Call of the Drowned Choir có thể trùng Nuke của Choir, kể cả khi boss đang niệm. Evolution và Extinction of Humanity vẫn loại trừ nhau.",
+    "heroDeath": {
+      "cleanse": "Hero tử trận được xóa toàn bộ debuff cá nhân của encounter, kể cả Equation, Tide of Erosion, Ones, The Call, Prey’s Smell, Vết thương vực sâu, Oath of Drowning và DoT từ Extinction of the Nameless. Hero được hồi sinh nhiều lần và có thể chiến đấu ngay. Migration hiện tại vẫn áp dụng và kỹ năng sau đó có thể gây debuff mới.",
+      "persistence": "Boss và Choir tiếp tục tấn công khi còn ít nhất một Hero. HP, pha, buff, Migration, stack Choir, cooldown, đồng hồ Pha 3 và các đòn đang niệm tiếp tục theo nhịp hiện tại. Hero tử trận không tạo hồi máu, buff, Migration hay triệu hồi Choir. Chỉ khi toàn bộ Hero tử trận mới reset vì Hero Death, đưa boss về 8.000.000 HP ở Pha 1, tái kích hoạt Choir và đặt lại toàn bộ trạng thái giao tranh. Pha 3 vẫn có giới hạn 150 giây."
+    },
+    "strategies": [
+      {
+        "id": "survival",
+        "title": "Survival",
+        "goal": "Duy trì khả năng sống sót của cả đội qua những nhịp kỹ năng chồng lấn.",
+        "priorities": "Ưu tiên tank, hồi máu và hỗ trợ phòng thủ. Luân phiên Taunt và người vào Zone, kiểm soát Equation và Migration, hạ Drowned Choir trước Nuke đầu tiên.",
+        "team": "Đội hình tham khảo: Chaos Avenger, ArchPaladin, Lord of Order và Legion Revenant. Có thể đổi class theo vai trò và khả năng giữ đội sống sót."
+      },
+      {
+        "id": "sacrifice",
+        "title": "Sacrifice",
+        "goal": "Giữ encounter tiếp diễn khi đội chấp nhận mất một Hero để xóa debuff của Hero đó.",
+        "priorities": "Luân phiên Focus khi người giữ đòn ngã xuống. Ưu tiên DPS hoặc chấp nhận trượt một cơ chế khi cần xử lý cơ chế khác. Hero hồi sinh quay lại hỗ trợ đội.",
+        "cost": "Trong lúc thiếu người, đội mất DPS, hồi máu hoặc hỗ trợ và có ít người xử lý cơ chế hơn. Boss vẫn tấn công, Choir vẫn tích tầng, Nuke và đồng hồ Pha 3 vẫn chạy. Chiến thuật này có nguy cơ wipe khi Hero cuối cùng ngã xuống."
+      }
+    ]
   },
   "drops": [
     {
@@ -1570,5 +1529,6 @@
     "resetTime": null,
     "source": "aqwvnc-spec",
     "notes": "Chỉ có misc drop từ boss; Deep Insignia ×5 nhận khi turn-in quest Weekly, không trực tiếp rơi từ boss."
-  }
+  },
+  "encounterVersion": 12
 }

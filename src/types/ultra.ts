@@ -151,6 +151,7 @@ export interface EncounterMonster {
   level: number | null;
   maxHp: number | null;
   baseDamageResistancePercent?: number;
+  stackLimit?: "unlimited";
   damageType?: string;
   specialDamageType?: string;
   count: number;
