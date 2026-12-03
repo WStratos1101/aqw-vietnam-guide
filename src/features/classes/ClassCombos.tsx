@@ -193,7 +193,7 @@ export function ClassCombos({
                             onSelectSkill?.(s.id);
                           }}
                         />
-                        {flow.showInstruction ? (
+                        {/* AQW_OWNER_HIDE_EMPTY_COMBO_TEXT */ !flow.sourceText.trim() ? null : flow.showInstruction ? (
                           <p className="combo-flow-condition">{flow.sourceText}</p>
                         ) : flows.find((f) => f.sourceText === flow.sourceText)
                           ?.id === flow.id && (

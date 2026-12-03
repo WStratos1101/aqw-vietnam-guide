@@ -19,21 +19,27 @@
       "conceptImage": "/images/aqw/class-skills/auh/01_nameless_slash.png",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
+          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 4% All In, khiến bản thân nhận thêm sát thương, tối đa 80%.",
           "targets": [
             "SELF"
           ]
         },
         {
-          "text": "Damage thay đổi theo số lượng stack Corrupted Hunter: 0–6 stack gây Physical Damage, 7–13 stack gây Magical Damage, 14–20 stack gây True Damage.",
+          "text": "Damage thay đổi theo số lượng stack Corrupted Hunter: 0–6 stack gây Physical Damage, 7–13 stack gây Hybrid Damage, 14–20 stack gây True Damage dựa trên Hybrid Damage.",
           "targets": []
         },
         {
-          "text": "Tidal Momentum tăng 1 stack cho mỗi đòn đánh trúng. Mỗi stack tăng 2% Haste trong 4 giây, tối đa 5 stack. Áp lại làm mới thời hạn.",
+          "text": "Tidal Momentum tăng 1 stack cho mỗi đòn đánh trúng. Mỗi stack tăng 4% Haste trong 4 giây, tối đa 5 stack. Áp lại làm mới thời hạn.",
           "targets": [
             "SELF"
           ],
           "name": "Tidal Momentum"
+        },
+        {
+          "text": "Class sử dụng Humanity thay cho Mana, tối đa 25. Humanity được hồi phục thông qua Rest, Skill 5 và Homeland Elegy.",
+          "targets": [
+            "SELF"
+          ]
         }
       ]
     },
@@ -52,27 +58,27 @@
       "usageNotes": [],
       "source": "aqwvnc-aegir-v1.5-concept",
       "conceptImage": "/images/aqw/class-skills/auh/02_hunters_equation.png",
-      "damageDisplay": "210% sức mạnh kỹ năng · Physical / Magical / True theo stack",
+      "damageDisplay": "210% sức mạnh kỹ năng · Physical / Hybrid / True theo stack",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
+          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 4% All In, khiến bản thân nhận thêm sát thương, tối đa 80%.",
           "targets": [
             "SELF"
           ]
         },
         {
-          "text": "Damage thay đổi theo số lượng stack Corrupted Hunter: 0–6 stack gây Physical Damage, 7–13 stack gây Magical Damage, 14–20 stack gây True Damage.",
+          "text": "Damage thay đổi theo số lượng stack Corrupted Hunter: 0–6 stack gây Physical Damage, 7–13 stack gây Hybrid Damage, 14–20 stack gây True Damage dựa trên Hybrid Damage.",
           "targets": []
         },
         {
-          "text": "Predator's Insight tăng 1 stack khi đánh trúng. Mỗi stack tăng 3% Crit Chance và 2% Crit Damage trong 8 giây, tối đa 6 stack. Mỗi lần áp làm mới thời hạn.",
+          "text": "Predator's Insight tăng 1 stack khi đánh trúng. Mỗi stack tăng 6% Crit Chance và 4% Crit Damage trong 8 giây, tối đa 6 stack. Mỗi lần áp làm mới thời hạn.",
           "targets": [
             "SELF"
           ],
           "name": "Predator's Insight"
         },
         {
-          "text": "Prey's Smell tăng 1 stack khi đánh trúng. Mỗi stack giảm 3% Damage Resistance và 2% Hit Chance trong 8 giây, tối đa 6 stack. Mỗi lần áp làm mới thời hạn.",
+          "text": "Prey's Smell tăng 1 stack khi đánh trúng. Mỗi stack giảm 6% Damage Resistance và 4% Hit Chance trong 8 giây, tối đa 6 stack. Mỗi lần áp làm mới thời hạn.",
           "targets": [
             "ENEMY"
           ],
@@ -95,16 +101,16 @@
       "usageNotes": [],
       "source": "aqwvnc-aegir-v1.5-concept",
       "conceptImage": "/images/aqw/class-skills/auh/03_covenant_of_the_still_sea.png",
-      "damageDisplay": "150% sức mạnh kỹ năng · Physical / Magical / True theo stack",
+      "damageDisplay": "150% sức mạnh kỹ năng · Physical / Hybrid / True theo stack",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
+          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 4% All In, khiến bản thân nhận thêm sát thương, tối đa 80%.",
           "targets": [
             "SELF"
           ]
         },
         {
-          "text": "Damage thay đổi theo số lượng stack Corrupted Hunter: 0–6 stack gây Physical Damage, 7–13 stack gây Magical Damage, 14–20 stack gây True Damage.",
+          "text": "Damage thay đổi theo số lượng stack Corrupted Hunter: 0–6 stack gây Physical Damage, 7–13 stack gây Hybrid Damage, 14–20 stack gây True Damage dựa trên Hybrid Damage.",
           "targets": []
         },
         {
@@ -151,16 +157,16 @@
       "usageNotes": [],
       "source": "aqwvnc-aegir-v1.5-concept",
       "conceptImage": "/images/aqw/class-skills/auh/04_migration_of_the_firstborn.png",
-      "damageDisplay": "280% sức mạnh kỹ năng · Physical / Magical / True theo stack",
+      "damageDisplay": "280% sức mạnh kỹ năng · Physical / Hybrid / True theo stack",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
+          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 4% All In, khiến bản thân nhận thêm sát thương, tối đa 80%.",
           "targets": [
             "SELF"
           ]
         },
         {
-          "text": "Damage thay đổi theo số lượng stack Corrupted Hunter: 0–6 stack gây Physical Damage, 7–13 stack gây Magical Damage, 14–20 stack gây True Damage.",
+          "text": "Damage thay đổi theo số lượng stack Corrupted Hunter: 0–6 stack gây Physical Damage, 7–13 stack gây Hybrid Damage, 14–20 stack gây True Damage dựa trên Hybrid Damage.",
           "targets": []
         },
         {
@@ -170,14 +176,14 @@
           ]
         },
         {
-          "text": "Equation Break tăng 1 stack khi đánh trúng, tối đa 6 stack, thời hạn 4 giây. Mỗi lần áp làm mới thời hạn. Mỗi stack tăng 2% All Out, 2% Haste, giảm 2% All In. Tối đa tăng 12% All Out và 12% Haste, giảm 12% All In.",
+          "text": "Equation Break tăng 1 stack khi đánh trúng, tối đa 6 stack, thời hạn 4 giây. Mỗi lần áp làm mới thời hạn. Mỗi stack tăng 4% All Out, 4% Haste, giảm 4% All In. Tối đa tăng 24% All Out và 24% Haste, giảm 24% All In.",
           "targets": [
             "SELF"
           ],
           "name": "Equation Break"
         },
         {
-          "text": "Erosion tăng 1 stack khi đánh trúng. Mỗi stack giảm 1% Dodge và 3% All Out của mục tiêu, tối đa 6 stack. Stack tồn tại 4 giây và làm mới mỗi khi áp.",
+          "text": "Erosion tăng 1 stack khi đánh trúng. Mỗi stack giảm 2% Dodge và 6% All Out của mục tiêu, tối đa 6 stack. Stack tồn tại 4 giây và làm mới mỗi khi áp.",
           "targets": [
             "ENEMY"
           ],
@@ -216,7 +222,7 @@
       "damageDisplay": "Sát thương theo Corrupted Hunter trên bản thân",
       "effects": [
         {
-          "text": "Damage thay đổi theo số lượng stack Corrupted Hunter: 0–6 stack gây Physical Damage, 7–13 stack gây Magical Damage, 14–20 stack gây True Damage.",
+          "text": "Damage thay đổi theo số lượng stack Corrupted Hunter: 0–6 stack gây Physical Damage, 7–13 stack gây Hybrid Damage, 14–20 stack gây True Damage dựa trên Hybrid Damage.",
           "targets": []
         },
         {
@@ -250,13 +256,13 @@
           ]
         },
         {
-          "text": "Tiêu thụ toàn bộ Predator's Insight. Mỗi stack được tiêu thụ tăng 2% Crit Damage, 1% Crit Chance và 1% Hit Chance trong 15 giây.",
+          "text": "Tiêu thụ toàn bộ Predator's Insight. Mỗi stack được tiêu thụ tăng 4% Crit Damage, 2% Crit Chance và 2% Hit Chance trong 15 giây.",
           "targets": [
             "SELF"
           ]
         },
         {
-          "text": "Tiêu thụ toàn bộ Tidal Momentum, tăng 2% END trên mỗi stack được tiêu thụ trong 15 giây.",
+          "text": "Tiêu thụ toàn bộ Tidal Momentum, tăng 4% END trên mỗi stack được tiêu thụ trong 15 giây.",
           "targets": [
             "SELF"
           ]
@@ -416,7 +422,7 @@
       "id": "burst",
       "title": "Nuke",
       "situation": "Nuke",
-      "explanation": "Khi có trên 2 Humanity, để Auto Attack tự chạy. Mở đầu theo thứ tự icon, rồi ưu tiên kỹ năng đã hồi chiêu.",
+      "explanation": "",
       "notes": [],
       "sequence": [
         4,
@@ -434,8 +440,8 @@
               3
             ]
           ],
-          "sourceText": "Khi có trên 2 Humanity, để Auto Attack tự chạy. Mở đầu theo thứ tự icon, rồi ưu tiên kỹ năng đã hồi chiêu.",
-          "showInstruction": true,
+          "sourceText": "",
+          "showInstruction": false,
           "kind": "sequence"
         },
         {
@@ -448,8 +454,8 @@
               3
             ]
           ],
-          "sourceText": "Lặp theo thứ tự ưu tiên dưới đây sau mỗi Skill 5. Khi còn 2 Humanity, Auto Attack tự dừng. Giữ phần Humanity này cho Skill 5. Khi chơi cùng đội, cân nhắc hoãn Skill 3 lúc đồng minh cần dồn sát thương hoặc hồi máu.",
-          "showInstruction": true,
+          "sourceText": "",
+          "showInstruction": false,
           "kind": "loop"
         },
         {
@@ -502,9 +508,28 @@
           "map": "Ultra Thalu’neth",
           "mapHref": "/ultra-boss/ultra-thaluneth",
           "source": null,
-          "npc": null,
-          "materials": null,
-          "rawMaterials": [],
+          "npc": "The Last Nameless Hunter",
+          "materials": {
+            "kind": "allOf",
+            "requirements": [
+              {
+                "kind": "item",
+                "itemId": "the-peace-before",
+                "name": "The peace before",
+                "quantity": 1
+              },
+              {
+                "kind": "item",
+                "itemId": "seaborn-insigina",
+                "name": "Deep Insignia",
+                "quantity": 5
+              }
+            ]
+          },
+          "rawMaterials": [
+            "The peace before ×1",
+            "Deep Insignia ×5"
+          ],
           "prerequisiteItems": [],
           "requiredQuests": []
         },

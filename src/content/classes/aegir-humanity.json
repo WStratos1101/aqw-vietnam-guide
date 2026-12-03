@@ -7,10 +7,21 @@
     "initial": 25,
     "automaticCombatRecovery": false,
     "naturalRecovery": "Rest",
-    "skillCosts": { "1": 1, "2": 1, "3": 1, "4": 1, "5": 2 },
+    "skillCosts": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 2
+    },
     "autoAttackHoldsAtOrBelow": 2,
     "passiveCost": 0,
-    "finisherRecovery": { "zero": 0, "partialMinStacks": 1, "partial": 10, "fullAtStacks": 20 },
+    "finisherRecovery": {
+      "zero": 0,
+      "partialMinStacks": 1,
+      "partial": 10,
+      "fullAtStacks": 20
+    },
     "description": [
       "Class sử dụng Humanity thay cho Mana (tối đa 25). Skill 1–4 tiêu hao 1 Humanity, Skill 5 tiêu hao 2 Humanity.",
       "Auto Attack tạm dừng khi còn 2 Humanity trở xuống và tự chạy lại khi có trên 2. Humanity được hồi phục thông qua Rest, Skill 5 và Homeland Elegy."
@@ -27,7 +38,7 @@
         "classId": "aegirs-unnamed-hunter",
         "summary": "Chỉ có thể sử dụng khi Humanity dưới 5. Hồi 10 Humanity và giảm 5 stack Corrupted Hunter của bản thân. Làm mới thời hạn Corrupted Hunter thành 6 giây nếu vẫn còn stack. Thời gian hồi: 30 giây.",
         "group": "consumable",
-        "image": "/images/aqw/class-items/tidal-elegy.png",
+        "image": "/images/aqw/classes/auh-concept-portrait.png",
         "cooldownSeconds": 30,
         "humanityCost": 0,
         "humanityBelow": 5,

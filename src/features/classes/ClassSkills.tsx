@@ -69,13 +69,7 @@ export function ClassSkills({
           Bộ skill
         </h2>
       </div>
-      {usesHumanity && (
-        <p className="class-humanity-description">
-          {aegirHumanity.resource.description[0]}
-          <br />
-          {aegirHumanity.resource.description[1]}
-        </p>
-      )}
+      
       {!selected ? (
         <p className="class-empty">Kỹ năng: Chưa xác minh.</p>
       ) : (

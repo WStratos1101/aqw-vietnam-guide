@@ -1,3 +1,4 @@
+import enhancementLore from "../../content/classes/enhancement-lore-owner.json";
 import aegir from "../../content/classes/aegir-concept.json";
 import aegirEnhancements from "../../content/classes/aegir-enhancements.json";
 import { useEffect, useMemo, useState } from "react";
@@ -48,12 +49,18 @@ function AegirEnhancements() {
   const { builds, statModel } = aegirEnhancements;
   const recommended = builds.find(build => build.recommended) ?? builds[0];
   const [selected, setSelected] = useState(recommended.id);
+  const [mode, setMode] = useState<"forge" | "awe">("forge");
   const build = builds.find(candidate => candidate.id === selected) ?? recommended;
   return (
     <section className="aqw-class-enh" data-class-enhancement={aegir.name}>
       <div className="aqw-class-enh__heading">
-        <div><h2>Enhancement</h2></div>
+        <div><h2>Enhancement</h2><p>{enhancementLore[aegir.id as keyof typeof enhancementLore]}</p></div>
       </div>
+      <div className="aqw-class-enh__modes" role="group" aria-label="Chế độ Enhancement">
+        <button type="button" aria-pressed={mode === "forge"} onClick={() => setMode("forge")}>Forge</button>
+        <button type="button" aria-pressed={mode === "awe"} onClick={() => setMode("awe")}>Awe / Chưa có Forge</button>
+      </div>
+      {mode === "forge" && (<>
       <div className="aqw-class-enh__modes" role="group" aria-label="Bộ Enhancement">
         {builds.map(candidate => (
           <button key={candidate.id} type="button" aria-pressed={candidate.id === build.id}
@@ -71,6 +78,8 @@ function AegirEnhancements() {
         <div className="aqw-class-enh__choices"><span>{build.class}</span></div>
       </div>
       <EnhancementSlots choicesFor={slot => [build[slot]]} selected={build} />
+      </>)}
+      {mode === "awe" && <p className="aqw-class-enh__unknown">Chưa có cấu hình Awe được xác nhận cho ANH.</p>}
     </section>
   );
 }
@@ -128,6 +137,7 @@ function SourceClassEnhancementPanel({
     return (
       <div className="aqw-class-enh" data-class-enhancement="unverified">
         <h2>Enhancement</h2>
+        <p>{enhancementLore[profile.id as keyof typeof enhancementLore]}</p>
         <p>Chưa có dòng Enhancement khớp chính xác với <strong>{variantName || profile.name}</strong>.</p>
         <p>Không tự gán cấu hình của Class khác hoặc biến thể khác.</p>
         <a href={enhancementSourceUrl} target="_blank" rel="noreferrer">Đối chiếu bảng nguồn</a>
@@ -141,7 +151,7 @@ function SourceClassEnhancementPanel({
         <div>
 
           <h2>Enhancement</h2>
-          <p>Chọn loại Enhancement cho <strong>{row.name}</strong>, sau đó xem các lựa chọn từng slot.</p>
+          <p>{enhancementLore[profile.id as keyof typeof enhancementLore]}</p>
         </div>
         <a href={enhancementSourceUrl} target="_blank" rel="noreferrer">Nguồn dữ liệu ↗</a>
       </div>
