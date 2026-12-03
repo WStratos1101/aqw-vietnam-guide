@@ -5,7 +5,7 @@ import { applyRecoveredFarmMetadata } from "./lib/farm-metadata-recovery.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { applyFarmV3Scope, applyVerifiedFarmFields } from "./lib/farm-v3-scope.mjs";
-import { importUltraFarm } from "./lib/farm-ultra-import.mjs";
+import { importUltraFarm, importThalunethEquipment } from "./lib/farm-ultra-import.mjs";
 import { assignFarmGroups } from "./lib/farm-groups.mjs";
 import { createHash } from "node:crypto";
 import { validateFarmV2 } from "../src/lib/farm-v2.mjs";
@@ -17,6 +17,9 @@ import { farmWikiDetails } from "./lib/farm-wiki-details.mjs";
 import { verifiedFarmAsset, farmAssetEvidence } from "./lib/farm-image-evidence.mjs";
 import { enrichFarmReview, loadFarmReviewPages } from "./lib/farm-review-enrichment.mjs";
 import { applyResearchedFarmRoutes } from "./lib/farm-researched-routes.mjs";
+import { applyPhase02aFarmRecovery } from "./lib/farm-phase-02a-recovery.mjs";
+import { applyPhase02b2Expansion } from "./lib/farm-phase-02b2-expansion.mjs";
+import { applyReviewedStoryPrerequisites } from "./lib/farm-prerequisite-recovery.mjs";
 import { applyBatch006FarmRecovery } from "./lib/farm-batch006-recovery.mjs";
 import { applyBatch007FarmRecovery } from "./lib/farm-batch007-recovery.mjs";
 import { applyBatch009FarmRecovery } from "./lib/farm-batch009-recovery.mjs";
@@ -30,9 +33,13 @@ import { applyBatch016FarmRecovery } from "./lib/farm-batch016-recovery.mjs";
 import { applyBatch017FarmRecovery } from "./lib/farm-batch017-recovery.mjs";
 import { applyBatch018FarmRecovery } from "./lib/farm-batch018-recovery.mjs";
 import { applyBatch019FarmRecovery } from "./lib/farm-batch019-recovery.mjs";
+import { applyBatch020FarmRecovery } from "./lib/farm-batch020-recovery.mjs";
+import { applyBatch021FarmRecovery } from "./lib/farm-batch021-recovery.mjs";
+import { applyBatch023FarmRecovery } from "./lib/farm-batch023-recovery.mjs";
+import { applyBatch022FarmRecovery } from "./lib/farm-batch022-recovery.mjs";
 import { applyBatch008FarmRecovery } from "./lib/farm-batch008-recovery.mjs";
 import { applyFarmRouteCorrections } from "./lib/farm-route-corrections.mjs";
-import { applyFarmPublicWorkflows } from "./lib/farm-public-workflows.mjs";
+import { applyFarmPublicWorkflows, attachTercessMapAccess } from "./lib/farm-public-workflows.mjs";
 import { buildReviewedFarmWorkflows, writeFarmWorkflowReports } from "./lib/farm-quest-workflows.mjs";
 import { loadVerifiedFarmPages } from "./lib/farm-review-parser.mjs";
 import { buildEquipmentSets } from "./lib/farm-equipment-sets.mjs";
@@ -611,7 +618,11 @@ applyVerifiedFarmFields(items,publicWorkflows.pages,read("content-sources/farm/r
 if(fs.existsSync("content-sources/farm/refinement/v3-4-metadata-review.json"))
   applyRecoveredFarmMetadata(items,publicWorkflows.pages,read("content-sources/farm/refinement/v3-4-metadata-review.json").records);
 const isolation = isolateFarmQuests(items,publicWorkflows.registry,publicWorkflows.pages);
-write("Update/FARM_V3_4_QUEST_ISOLATION_AUDIT.json",isolation);
+write("Update/FARM_V3_4_QUEST_ISOLATION_AUDIT.json",{
+  ...isolation,
+  scope: "pre-overlay-quest-isolation",
+  itemIds: items.map(item => item.id),
+});
 write("Update/FARM_V3_4_MATERIAL_AUDIT.json",{schemaVersion:1,status:"PARTIAL",routesAudited:isolation.routesAudited,
   routes:isolation.records.map(({itemId,routeId,directMaterialsAfter,dependenciesRetained,verificationStatus,materialTotalsComplete})=>
     ({itemId,routeId,directMaterials:directMaterialsAfter,dependenciesRetained,verificationStatus,materialTotalsComplete}))});
@@ -749,6 +760,17 @@ applyBatch016FarmRecovery(items, publicWorkflows.registry, read("content-sources
 applyBatch017FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-017.json"));
 applyBatch018FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-018.json"));
 applyBatch019FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-019.json"));
+applyBatch020FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-020.json"));
+applyBatch021FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-021.json"));
+applyBatch022FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-022.json"));
+applyBatch023FarmRecovery(items, publicWorkflows.registry, read("content-sources/farm/source-recovery/batch-023.json"));
+applyPhase02aFarmRecovery(items, publicWorkflows.audit.removedRoutes, read("content-sources/farm/source-recovery/phase-02a.json"));
+attachTercessMapAccess(items, publicWorkflows);
+applyReviewedStoryPrerequisites(publicWorkflows, [
+  ...read("content-sources/farm/source-recovery/phase-02b1-prerequisites.json"),
+  ...read("content-sources/farm/source-recovery/phase-02b2-prerequisites.json"),
+]);
+applyPhase02b2Expansion(items, publicWorkflows.registry, assets, ultraRecovery.equipment, review.materialSources);
 write("src/content/farm/quest-workflows.generated.json", publicWorkflows.registry);
 // Canonical Enhancement profiles are researched objects, not physical gear.
 // This overlay is deliberately after the item import/recovery stages so normal
@@ -761,6 +783,9 @@ for (const profile of enhancementCatalog.entries) {
   if (enhancementIds.has(profile.id) || items.some(item => item.id === profile.id))
     throw new Error(`Duplicate Enhancement identity: ${profile.id}`);
   enhancementIds.add(profile.id);
+  const unlockRequirements = profile.acquisition.req;
+  if (!Array.isArray(unlockRequirements) || unlockRequirements.some(value => typeof value !== "string" || !value.trim()))
+    throw new Error(`Invalid Enhancement requirements: ${profile.id}`);
   const sourcePageUrl = profile.wikiShopUrl;
   const guideFile = profile.guideExcerptPath;
   const groupId = profile.family === "Awe" ? "awe" : "blacksmithing";
@@ -778,7 +803,6 @@ for (const profile of enhancementCatalog.entries) {
       kind: "user-guide-research",
       monster: sourceName,
       mapJoin: map,
-      unlockRequirements: profile.acquisition.requirements,
       evidence: [{ url: enhancementCatalog.sources.guide }],
     }],
   }));
@@ -816,14 +840,14 @@ for (const profile of enhancementCatalog.entries) {
       quest: profile.acquisition.quest,
       level: profile.acquisition.level,
       rank: profile.acquisition.rank,
-      prerequisites: profile.acquisition.requirements,
+      prerequisites: unlockRequirements,
       steps: profile.acquisition.steps,
       source: profile.wikiQuestUrl,
       guideSource: enhancementCatalog.sources.guide,
       guideExcerpt: guideFile,
       guideExcerptSha256: guideHash,
     },
-    ...(materials.length ? { materialTree: { kind: "allOf", requirements: materials } } : {}),
+    ...(materials.length ? { directMaterials: materials, materialTree: { kind: "allOf", requirements: materials } } : {}),
     materialTotalsComplete: false,
   };
   items.push({
@@ -882,6 +906,7 @@ for (const profile of enhancementCatalog.entries) {
     provenance: [{ sourceDocument: "batch051-enhancement-source", sourceUrl: enhancementCatalog.sources.guide, lines: [profile.acquisition.line], lastChecked: profile.reviewDate }],
   });
 }
+importThalunethEquipment(items);
 const usedRegions = new Set(items.flatMap((i) => i.regions));
 const catalog = {
   schemaVersion: 2,

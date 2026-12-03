@@ -45,7 +45,7 @@ export function ClassCard({ profile }: { profile: AqwClass }) {
         )}
         <h2>{name}</h2>
         {identity?.primaryAbbreviation && <small className="class-abbreviation">{identity.primaryAbbreviation}</small>}
-        <ArrowRight size={18} />
+        <ArrowRight size={18} aria-hidden="true" />
       </div>
     </a>
   );
@@ -117,10 +117,13 @@ export function ClassDirectory() {
       <p className="aqwvn-page-quip" data-aqwvn-typo="v1">Kiếm, phép, khiên hay dao găm? Chọn Class cho hợp tay trước đã. Boss không quan tâm bạn mặc đồ đẹp đến đâu đâu.</p>
       <section className="class-filter-panel" aria-label="Tìm và lọc Class">
         <label className="class-search">
-          <Search size={20} />
+          <Search size={20} aria-hidden="true" />
           <span className="sr-only">Tìm tên Class</span>
           <input
+            id="class-search"
             type="search"
+            name="q"
+            autoComplete="off"
             value={query}
             placeholder="Tìm Class, ví dụ ArchPaladin…"
             onChange={(e) => update(setQuery, e.target.value)}
@@ -142,7 +145,7 @@ export function ClassDirectory() {
                   setPage(1);
                 }}
               >
-                {value === "all" ? "TẤT CẢ" : value === "Calendar" ? "CALENDER" : value.toUpperCase()}
+                {value === "all" ? "Tất cả" : value}
               </button>
             ),
           )}

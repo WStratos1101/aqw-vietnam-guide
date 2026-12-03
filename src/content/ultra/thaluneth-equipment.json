@@ -1,0 +1,82 @@
+{
+  "source": "aqwvnc-editor-thaluneth-progression",
+  "bossId": "ultra-thaluneth",
+  "map": "ultrathaluneth",
+  "materialAliases": {
+    "seaborn-insignia": "seaborn-insigina"
+  },
+  "items": [
+    {
+      "routeId": "ish-v7-greatsword",
+      "farmId": "greatsword-of-aegir-nameless-hunter",
+      "name": "Greatsword of Aegir Nameless Hunter",
+      "category": "Weapons",
+      "subtype": "Sword",
+      "level": 95,
+      "boost": {
+        "value": 51,
+        "targetType": "All Damage"
+      },
+      "stable": true,
+      "baseDamage": "30-30",
+      "artwork": {
+        "id": "thaluneth-greatsword-h01-a",
+        "imagePath": "/images/aqw/thaluneth/unnamed-aegirs-hunter-greatsword-h01-a.png",
+        "width": 5719,
+        "height": 2056,
+        "fileHash": "bb6adcd77df93891d327f111546f3c09bc64e2b3f9e62729d2b6e372918da231",
+        "source": "user-provided:working-tree-thaluneth-greatsword-art",
+        "originalFilename": "unnamed-aegirs-hunter-greatsword-h01-a.png"
+      },
+      "materials": [
+        {
+          "itemId": "seaborn-insignia",
+          "name": "Deep Insignia",
+          "quantity": 5
+        },
+        {
+          "itemId": "nameless-sword-bag",
+          "name": "Nameless Sword Bag",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "routeId": "ish-v7-armor",
+      "farmId": "aegir-nameless-hunter-armor",
+      "name": "Aegir Nameless Hunter",
+      "category": "Armors",
+      "level": 80,
+      "boost": {
+        "value": 50,
+        "targetType": "Chaos, Dragon, Elemental, Human, and Undead monsters"
+      },
+      "stable": false,
+      "artwork": {
+        "id": "aegir-concept-portrait"
+      },
+      "materials": [
+        {
+          "itemId": "endless-dream",
+          "name": "Endless Dream",
+          "quantity": 1
+        },
+        {
+          "itemId": "hopeless-life",
+          "name": "Hopeless Life",
+          "quantity": 1
+        },
+        {
+          "itemId": "loneliness-soul",
+          "name": "Loneliness Soul",
+          "quantity": 1
+        },
+        {
+          "itemId": "pure-love",
+          "name": "Pure Love",
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}

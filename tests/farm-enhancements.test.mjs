@@ -54,6 +54,7 @@ test("Enhancement sources, effects, unlock evidence and stat tables are retained
     const bytes = fs.readFileSync(unlock.guideExcerpt);
     assert.equal(createHash("sha256").update(bytes).digest("hex"), unlock.guideExcerptSha256, entry.id);
     assert.equal(unlock.source, entry.wikiQuestUrl);
+    assert.deepEqual(unlock.prerequisites, entry.acquisition.req, entry.id);
     assert.ok(item.enhancement.effectDetailsVi.length || item.enhancement.traitKind === "none");
     assert.equal(item.image, null, "no unverified Enhancement artwork is invented");
     if (entry.family === "Forge") assert.ok(item.enhancement.stats.length > 0, `${entry.id} stats`);
@@ -67,6 +68,7 @@ test("Enhancement sources, effects, unlock evidence and stat tables are retained
       for (const material of item.acquisitionRoutes[0].materialTree.requirements) {
         assert.ok(material.source.startsWith("https://aqwwiki.wikidot.com/"));
         assert.ok(material.sourceDetails?.length);
+        assert.equal(material.sourceDetails[0].unlockRequirements, undefined);
       }
     }
   }

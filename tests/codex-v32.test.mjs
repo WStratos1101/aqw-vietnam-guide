@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { comboFlow } from "../src/lib/class-presentation.mjs";
 import { comboContext } from "../src/lib/combo-context.mjs";
 import { validateFarmV2 } from "../src/lib/farm-v2.mjs";
+import { parseFarmReviewPage } from "../scripts/lib/farm-review-parser.mjs";
 const read = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 test("every combo branch and priority slot resolves to its own canonical skill and approved local asset", () => {
   for (const profile of read("src/content/classes/catalog.json")) {
@@ -108,20 +109,52 @@ test("Ultra import is canonical, recipe verified, preserves operators and record
   // Enhancement tables document several distinct effects on one Wiki page.
   // Equipment still has one identity per canonical URL; enhancement identities
   // must distinguish family, equipment slot and named effect on that page.
+  // Project equipment uses its boss and equipment route as source identity.
   const identities = catalog.items.map((item) => item.entityType === "enhancement"
     ? JSON.stringify([item.wikiUrl, item.enhancementIdentity.family,
       item.enhancementIdentity.slot, item.enhancementIdentity.traitName])
-    : item.wikiUrl);
+    : item.projectIdentity
+      ? JSON.stringify([item.projectIdentity.bossId, item.projectIdentity.routeId, item.category])
+      : item.wikiUrl);
   assert.equal(new Set(identities).size, catalog.items.length);
+  const { fireAvatarShop } = read("content-sources/farm/source-recovery/batch-021.json");
   for (const id of audit.added) {
     const item = catalog.items.find((i) => i.id === id),
       source = recovery.equipment[id];
     assert.ok(item);
     assert.equal(source.materialConfidenceStatus, "verified");
-    assert.deepEqual(
-      item.acquisitionRoutes[0].materialTree,
-      source.materialTree,
-    );
+    const route = item.acquisitionRoutes[0];
+    const fireCosts = fireAvatarShop.costs[id];
+    if (fireCosts) {
+      const expectedLeaves = [
+        ["Avatar Tyndarius Insignia", fireCosts[0]],
+        ["Fire Avatar's Favor", fireCosts[1]],
+      ];
+      assert.deepEqual(source.materialTree.requirements.map(row => [row.name, row.quantity]), expectedLeaves, id);
+      assert.ok(route.sources.some(entry => entry.url === fireAvatarShop.url), id);
+      assert.deepEqual(route.materialTree, {
+        ...source.materialTree,
+        requirements: source.materialTree.requirements.map(row => ({ ...row, source: fireAvatarShop.url })),
+      }, id);
+    } else if (id === "radiant-goddess-of-war") {
+      const questSource = read("content-sources/farm/source-recovery/batch-023.json").quests["vohu-s-quests"];
+      const html = fs.readFileSync(questSource.sourceFile);
+      assert.equal(createHash("sha256").update(html).digest("hex"), questSource.sourceHash);
+      const page = parseFarmReviewPage(html.toString("utf8"), questSource.url);
+      const panels = page.quests.filter(quest => quest.fixedRewards.some(reward => reward.name === item.originalName));
+      assert.equal(panels.length, 1);
+      assert.equal(route.fieldEvidence.directMaterials, questSource.url);
+      assert.deepEqual(route.materialTree, {
+        ...source.materialTree,
+        requirements: source.materialTree.requirements.map(row => {
+          const proof = panels[0].required.find(required => required.name === row.name);
+          assert.equal(proof?.quantity, row.quantity, row.name);
+          return { ...row, wikiUrl: proof.wikiUrl };
+        }),
+      }, id);
+    } else {
+      assert.deepEqual(route.materialTree, source.materialTree, id);
+    }
     assert.ok(item.groupIds.length <= 1);
     assert.ok(audit.records.some((r) => r.id === id && r.sourceTextHash));
   }

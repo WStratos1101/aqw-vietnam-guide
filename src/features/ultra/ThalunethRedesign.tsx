@@ -4,7 +4,6 @@ import type { CSSProperties } from "react";
 import { ArrowLeft } from "lucide-react";
 import type { UltraBoss } from "../../types/ultra";
 import dossier from "../../content/ultra/thaluneth-presentation";
-import balance from "../../content/ultra/thaluneth-v10-balance.json";
 import { BossPhaseProvider } from "./BossPhaseInspection";
 import { BossOfficialTitle } from "./BossOfficialTitle";
 import { BossRecommendations } from "./BossRecommendations";
@@ -38,12 +37,6 @@ export function ThalunethRedesign({ boss }: { boss: UltraBoss }) {
           {dossier.detail.storyDescription.split("\n\n").map(paragraph => (
             <p className="ultra-description thaluneth-lore" key={paragraph}>{paragraph}</p>
           ))}
-          <details className="thaluneth-dialogue">
-            <summary>Lời thoại của Thalu’neth</summary>
-            {[...dossier.detail.bossDialogue, { id: "zone", ...balance.mechanics.zone.dialogue }].map(line => (
-              <blockquote key={line.id}><p lang="en">{line.en}</p><p>{line.vi}</p></blockquote>
-            ))}
-          </details>
           <dl className="ultra-hero-meta">
             <div><dt>Map</dt><dd>{boss.location}</dd></div>
             <div><dt>Mở khóa</dt><dd>{boss.accessRequirements[0]}</dd></div>

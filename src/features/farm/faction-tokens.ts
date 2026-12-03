@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 // Interface accents, not claims about official faction colors.
 const palettes: Record<string, [string, string]> = {
+  aegir: ["#a6c7fa", "#244a76"],
   all: ["#e0bc70", "#795612"],
   awe: ["#e8c16b", "#79530c"],
   good: ["#8dc8f1", "#24618b"],

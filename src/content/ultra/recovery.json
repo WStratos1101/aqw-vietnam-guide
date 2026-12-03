@@ -5600,7 +5600,9 @@
       "accessRequirements": [
         "Level 75 trở lên để vào map."
       ],
-      "questRequirements": [],
+      "questRequirements": [
+        "The Molten Heart: Chưa xác minh điều kiện nhận riêng. Quest hằng ngày của Anina cần nộp Molten Heart ×1 do Kasuko thả và thưởng Volcanic Essence ×1."
+      ],
       "images": {
         "portrait": "challenge-kasuko"
       },
@@ -6625,6 +6627,13 @@
           "id": "monster",
           "title": "Kasuko — Monster",
           "url": "https://aqwwiki.wikidot.com/kasuko",
+          "kind": "community",
+          "verified": "2026-11-08"
+        },
+        {
+          "id": "quest-access",
+          "title": "The Molten Heart — Quest",
+          "url": "https://aqwwiki.wikidot.com/anina-s-quests",
           "kind": "community",
           "verified": "2026-11-08"
         },

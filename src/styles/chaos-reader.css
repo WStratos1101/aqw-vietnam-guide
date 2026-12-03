@@ -1,0 +1,61 @@
+.article-page.chaos-reader {
+  --reader-ink: #272320;
+  --reader-rule: #b8aa97;
+  --reader-link: #75431d;
+  color: var(--reader-ink);
+  max-width: 100%;
+}
+html[data-theme="dark"] .article-page.chaos-reader {
+  --reader-ink: #f0e8db;
+  --reader-rule: #716358;
+  --reader-link: #f0c28e;
+}
+.chaos-reader :is(.chaos-reader-heading,.chaos-reader-prose,.chaos-reader-reference) {
+  width: min(100% - 2.25rem, 66ch);
+  margin-inline: auto;
+  color: var(--reader-ink);
+}
+.chaos-reader .chaos-reader-heading { padding-block: 2.5rem 1rem; }
+.chaos-reader .chaos-reader-heading h1 {
+  font-family: var(--body-font, "Source Sans 3", sans-serif);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  margin: 0 0 .75rem;
+  overflow-wrap: anywhere;
+}
+.chaos-reader nav ol,
+.chaos-reader nav ul { padding-inline-start: 1.4rem; margin: .5rem 0; }
+.chaos-reader :is(.chaos-reader-prose,.chaos-reader-heading,.chaos-reader-reference) p {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  margin: 0 0 1em;
+  text-align: start !important;
+}
+.chaos-reader .chaos-reader-prose {
+  width: min(100% - 2.25rem, 54ch);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.125rem;
+}
+.chaos-reader .chaos-reader-prose :is(h2,h3) {
+  font-size: 1.5rem;
+  margin: 1.65em 0 .6em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.chaos-reader a { color: var(--reader-link); text-decoration: underline; text-underline-offset: .16em; }
+.chaos-reader :is(a,summary):focus-visible { outline: 2px solid var(--reader-link); outline-offset: .2rem; }
+.chaos-reader .chaos-reader-reference {
+  border-block-start: 1px solid var(--reader-rule);
+  padding-block: 1.5rem 2rem;
+  margin-block-start: 2rem;
+}
+.chaos-reader .chaos-reader-archive { border-block-start: 1px solid var(--reader-rule); margin-block-start: 1.5rem; }
+.chaos-reader summary { min-height: 44px; padding-block: .6rem; cursor: pointer; font-weight: 700; }
+.chaos-reader .source-table { max-width: 100%; overflow-x: auto; }
+.chaos-reader :is(h2, h3, section, p, span)[id] { scroll-margin-top: 5.5rem; }
+.chaos-reader .guide-topic { overflow-wrap: anywhere; }
+@media (max-width: 480px) {
+  .chaos-reader :is(.chaos-reader-heading,.chaos-reader-prose,.chaos-reader-reference) { width: calc(100% - 1.5rem); }
+  .chaos-reader :is(.chaos-reader-prose,.chaos-reader-heading,.chaos-reader-reference) p { font-size: 1.0625rem; }
+}

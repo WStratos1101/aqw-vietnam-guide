@@ -113,6 +113,48 @@ var aegir_concept_default = {
   }
 };
 
+// src/content/classes/conditional-guidance.json
+var conditional_guidance_default = {
+  "legion-swordmaster-assassin": {
+    source: "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+    date: "2026-03-20",
+    notes: [
+      "D\xF9ng River of Blood (4) khi Blood Arts \u0111ang ho\u1EA1t \u0111\u1ED9ng \u0111\u1EC3 chuy\u1EC3n sang Burning Sensation. Khi \u0111\xF3 c\xE1c \u0111\xF2n tr\u1EDF th\xE0nh \u0111\u01A1n m\u1EE5c ti\xEAu v\xE0 k\u1EF9 n\u0103ng h\u1EBFt hao HP.",
+      "Consuming Blades (2) h\u1ED3i HP theo s\u1ED1 \u0111\u1ECBch tr\xFAng, tr\u1EEB khi \u0111ang c\xF3 Burning Sensation. Khi Blood Arts \u0111ang ho\u1EA1t \u0111\u1ED9ng, Diminished Steel (5) k\u1EBFt th\xFAc c\xE1c hi\u1EC7u \u1EE9ng c\u1EE7a n\xF3."
+    ]
+  },
+  "cardclasher-cc": {
+    source: "https://www.aq.com/gamedesignnotes/AQW-HeroMartClassUpdates-30Jul26-10415",
+    date: "2026-08-05",
+    notes: [
+      "Sau Draw (2), d\xF9ng Play (3) n\u1EBFu mu\u1ED1n k\xEDch ho\u1EA1t b\xE0i c\u1EE7a \u0111\u1ED1i th\u1EE7. D\xF9ng Deal (4) n\u1EBFu mu\u1ED1n d\xF9ng b\xE0i m\xECnh gi\u1EEF \u0111\u1EC3 h\u1ED7 tr\u1EE3 nh\xF3m.",
+      "Draw l\u1EA1i s\u1EBD thay b\xE0i ch\u01B0a d\xF9ng."
+    ]
+  },
+  "paladinslayer-ps": {
+    source: "https://www.aq.com/gamedesignnotes/AQW-HeroMartClassUpdates-30Jul26-10415",
+    date: "2026-08-05",
+    notes: [
+      "Voiduminance (5) \xE1p Morph trong 4 gi\xE2y. D\xF9ng Fear the Light (2) trong kho\u1EA3ng n\xE0y \u0111\u1EC3 th\xEAm s\xE1t th\u01B0\u01A1ng theo th\u1EDDi gian, ho\u1EB7c d\xF9ng Shadow Grasp (3) \u0111\u1EC3 c\u01B0\u1EDDng h\xF3a Shadow Grip."
+    ]
+  },
+  "scion-of-flames-sof": {
+    source: "https://www.aq.com/gamedesignnotes/aqw-05may26-2026classpreview-10340",
+    date: "2026-05-05",
+    notes: [
+      "D\xF9ng Fuel the Flames (1) tr\u01B0\u1EDBc Flame of Rubedo (5) \u0111\u1EC3 m\u1EDF Transcending Flames, cho ph\xE9p c\xE1c k\u1EF9 n\u0103ng g\xE2y s\xE1t th\u01B0\u01A1ng \u0111\xE1nh nhi\u1EC1u m\u1EE5c ti\xEAu.",
+      "N\u1EBFu c\u1EA7n ph\xF2ng th\u1EE7, d\xF9ng Fuel the Flames (1) tr\u01B0\u1EDBc Flame of Citrinitas (4) \u0111\u1EC3 t\u0103ng hi\u1EC7u l\u1EF1c Burning Ward."
+    ]
+  },
+  "kathool-adept-ka": {
+    source: "https://www.aq.com/gamedesignnotes/aqw-kathoolclasspreview-17oct26-10496",
+    date: "2026-10-17",
+    notes: [
+      "D\xF9ng Tentacle Slam (2) \u0111\u1EC3 t\xEDch Feeding. Khi c\xF3 \xEDt nh\u1EA5t 5 c\u1ED9ng d\u1ED3n, Frenzied Feast (4) ti\xEAu 5 \u0111\u1EC3 t\u0103ng s\xE1t th\u01B0\u01A1ng v\xE0 t\u1ED1c \u0111\u1ED9 t\xEDch Madness."
+    ]
+  }
+};
+
 // src/lib/class-presentation.mjs
 var aqwvnHeroMartIds = /* @__PURE__ */ new Set([
   "cardclasher-cc",
@@ -167,11 +209,11 @@ function alternativeChoices(variants, classId, name) {
   const all = variants.filter((a) => a.classId === classId && a.verificationStatus === "verified" && a.usageStatus === "approved_noncommercial");
   const primary = all.find((a) => a.variantType === "art") || all[0];
   if (!primary) return [];
-  const clean = (s) => s.replace(/\s*·\s*(Male|Female)$/i, "").replace(/\s*\([^)]*\)/g, "").trim();
-  const mainName = clean(name.split(/\s+-\s+|\//)[0]);
+  const clean2 = (s) => s.replace(/\s*·\s*(Male|Female)$/i, "").replace(/\s*\([^)]*\)/g, "").trim();
+  const mainName = clean2(name.split(/\s+-\s+|\//)[0]);
   const choices = [{ ...primary, variantName: mainName }];
   for (const a of all.filter((a2) => a2.variantType === "class_skin")) {
-    const label = clean(a.variantName);
+    const label = clean2(a.variantName);
     if (!choices.some((c) => c.variantName === label || c.imagePath === a.imagePath)) choices.push({ ...a, variantName: label });
   }
   return choices;
@@ -608,9 +650,9 @@ function SkillSequenceFlow({
   label,
   onSelect
 }) {
-  return /* @__PURE__ */ jsx4("ol", { className: "skill-sequence-flow", "aria-label": label, children: sequence.map((slot, index) => {
+  return /* @__PURE__ */ jsx4("ol", { className: "skill-sequence-flow", "aria-label": label, children: sequence.map((slot2, index) => {
     const skill = skills.find(
-      (s) => s.skillNumber === slot && !s.quarantined
+      (s) => s.skillNumber === slot2 && !s.quarantined
     );
     return /* @__PURE__ */ jsxs3("li", { children: [
       index > 0 && /* @__PURE__ */ jsx4(
@@ -626,15 +668,15 @@ function SkillSequenceFlow({
         {
           type: "button",
           onClick: () => skill && onSelect(skill),
-          title: skill?.name || `Slot ${slot}: ch\u01B0a x\xE1c minh`,
-          "aria-label": `B\u01B0\u1EDBc ${index + 1}: ${skill?.name || "Slot " + slot}`,
+          title: skill?.name || `Slot ${slot2}: ch\u01B0a x\xE1c minh`,
+          "aria-label": `B\u01B0\u1EDBc ${index + 1}: ${skill?.name || "Slot " + slot2}`,
           disabled: !skill,
           children: [
             skill && /* @__PURE__ */ jsx4(SkillIcon, { skill }),
-            /* @__PURE__ */ jsx4("kbd", { children: slot }),
+            /* @__PURE__ */ jsx4("kbd", { children: slot2 }),
             skill ? /* @__PURE__ */ jsx4("span", { className: "combo-skill-tooltip", role: "tooltip", children: skill.name }) : /* @__PURE__ */ jsxs3("small", { children: [
               "Slot ",
-              slot,
+              slot2,
               " \xB7 Ch\u01B0a x\xE1c minh"
             ] })
           ]
@@ -761,10 +803,10 @@ function AbyssalConditionIcons({
     { slot: 4, when: "C\u1EA7n h\u1ED3i m\xE1u", effect: "D\xF9ng skill 4", Icon: CircleHelp }
   ];
   const supported = cases.filter(
-    ({ slot }) => slot === 3 ? /vantage.point/i.test(text2) : slot === 5 ? /mana.*ngưng sử dụng 5/i.test(text2) : /heal.*sử dụng 4/i.test(text2)
+    ({ slot: slot2 }) => slot2 === 3 ? /vantage.point/i.test(text2) : slot2 === 5 ? /mana.*ngưng sử dụng 5/i.test(text2) : /heal.*sử dụng 4/i.test(text2)
   );
   if (!supported.length) return null;
-  return /* @__PURE__ */ jsx5("div", { className: "combo-conditional-guide", "aria-label": "\u0110i\u1EC1u ki\u1EC7n d\xF9ng skill", children: supported.map(({ slot, when, effect, Icon }, i) => /* @__PURE__ */ jsxs4("div", { children: [
+  return /* @__PURE__ */ jsx5("div", { className: "combo-conditional-guide", "aria-label": "\u0110i\u1EC1u ki\u1EC7n d\xF9ng skill", children: supported.map(({ slot: slot2, when, effect, Icon }, i) => /* @__PURE__ */ jsxs4("div", { children: [
     /* @__PURE__ */ jsxs4("span", { children: [
       /* @__PURE__ */ jsx5(Icon, { size: 13, "aria-hidden": "true" }),
       " ",
@@ -773,7 +815,7 @@ function AbyssalConditionIcons({
     /* @__PURE__ */ jsx5(
       SkillSequenceFlow,
       {
-        sequence: [slot],
+        sequence: [slot2],
         skills,
         label: effect,
         onSelect: (skill) => onSelect?.(skill)
@@ -799,15 +841,25 @@ function ClassCombos({
   const original = combos[selected] || combos[0];
   const active = original ? selectedComboContent(combos, original) : void 0;
   const canonical = (line) => line.toLowerCase().replace(/^[→◆*\s]+/, "").replace(/^[^:\n]{1,42}:\s*/, "").replace(/\s+/g, " ").trim();
+  const guidance = classId && Object.hasOwn(conditional_guidance_default, classId) ? conditional_guidance_default[classId] : void 0;
   const flows = active ? comboFlow(active) : [];
   const flowText = new Set(flows.map((flow) => canonical(flow.sourceText)));
   const extraNotes = (active?.notes || []).filter((note, index, all) => {
-    const normalized2 = canonical(note);
-    return normalized2.length > 0 && !flowText.has(normalized2) && normalized2 !== canonical(active?.explanation || "") && all.findIndex((n) => canonical(n) === normalized2) === index;
+    const normalized = canonical(note);
+    return normalized.length > 0 && !flowText.has(normalized) && normalized !== canonical(active?.explanation || "") && all.findIndex((n) => canonical(n) === normalized) === index;
   });
   return /* @__PURE__ */ jsxs5("section", { className: "class-section", id: "combo", "aria-labelledby": "combo-title", "data-class-id": classId, children: [
     /* @__PURE__ */ jsx6("div", { className: "class-section-title", children: /* @__PURE__ */ jsx6("h2", { id: "combo-title", tabIndex: -1, children: classId === aegir_concept_default.id && combos.length === 1 ? active?.title : "H\u01B0\u1EDBng d\u1EABn combo" }) }),
-    active ? /* @__PURE__ */ jsxs5("div", { className: "class-combo-book", "data-ui": "class-codex", children: [
+    guidance && /* @__PURE__ */ jsxs5("section", { className: "class-practice-notes", "aria-label": "T\u01B0\u01A1ng t\xE1c k\u1EF9 n\u0103ng", children: [
+      /* @__PURE__ */ jsx6("h3", { children: "T\u01B0\u01A1ng t\xE1c k\u1EF9 n\u0103ng \u0111\xE3 \u0111\u1ED1i chi\u1EBFu" }),
+      /* @__PURE__ */ jsx6("ul", { children: guidance.notes.map((note) => /* @__PURE__ */ jsx6("li", { children: note }, note)) }),
+      /* @__PURE__ */ jsx6("p", { children: "Chu\u1ED7i ho\xE0n ch\u1EC9nh: ch\u01B0a x\xE1c minh." }),
+      /* @__PURE__ */ jsxs5("a", { href: guidance.source, children: [
+        "Ghi ch\xFA c\xE2n b\u1EB1ng Artix \xB7 ",
+        guidance.date
+      ] })
+    ] }),
+    active && (!guidance || active.verificationStatus !== "needs_review") ? /* @__PURE__ */ jsxs5("div", { className: "class-combo-book", "data-ui": "class-codex", children: [
       combos.length > 1 && /* @__PURE__ */ jsx6(
         "div",
         {
@@ -944,7 +996,7 @@ function ClassCombos({
           ] }, active.id)
         }
       )
-    ] }) : /* @__PURE__ */ jsx6("div", { className: "class-empty", children: /* @__PURE__ */ jsx6("p", { children: "Combo: Ch\u01B0a x\xE1c minh." }) })
+    ] }) : !guidance && /* @__PURE__ */ jsx6("div", { className: "class-empty", children: /* @__PURE__ */ jsx6("p", { children: "Combo: Ch\u01B0a x\xE1c minh." }) })
   ] });
 }
 
@@ -952,7 +1004,7 @@ function ClassCombos({
 var class_roles_default = ["DPS", "Tank", "Support", "Healer", "Solo", "Farming", "PvP", "Utility"];
 
 // src/content/classes/abbreviations-runtime.json
-var abbreviations_runtime_default = [{ classId: "abyssal-angel-aa-abyssal-angel-s-shadow-aas", officialName: "Abyssal Angel", primary: true, primaryAbbreviation: "AA", alternativeAbbreviations: [], nicknames: [], familyId: "abyssal-angel-aa-abyssal-angel-s-shadow-aas" }, { classId: "alpha-omega-doommega-ao", officialName: "Alpha Omega", primary: true, primaryAbbreviation: "AO", alternativeAbbreviations: [], nicknames: [], familyId: "alpha-omega-doommega-ao" }, { classId: "alpha-pirate-pirate", officialName: "Alpha Pirate", primary: true, primaryAbbreviation: "AP", alternativeAbbreviations: [], nicknames: [], familyId: "alpha-pirate-pirate" }, { classId: "alpha-pirate-pirate", officialName: "Pirate", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "alpha-pirate-pirate" }, { classId: "arachnomancer-arach", officialName: "Arachnomancer", primary: true, primaryAbbreviation: "Arach", alternativeAbbreviations: [], nicknames: [], familyId: "arachnomancer-arach" }, { classId: "arcana-invoker-ai", officialName: "Arcana Invoker", primary: true, primaryAbbreviation: "AI", alternativeAbbreviations: [], nicknames: [], familyId: "arcana-invoker-ai" }, { classId: "archfiend-af", officialName: "ArchFiend", primary: true, primaryAbbreviation: "AF", alternativeAbbreviations: [], nicknames: [], familyId: "archfiend-af" }, { classId: "archmage-am", officialName: "ArchMage", primary: true, primaryAbbreviation: "AM", alternativeAbbreviations: [], nicknames: [], familyId: "archmage-am" }, { classId: "archpaladin-ap", officialName: "ArchPaladin", primary: true, primaryAbbreviation: "AP", alternativeAbbreviations: [], nicknames: [], familyId: "archpaladin-ap" }, { classId: "artifact-antique-hunter-ah", officialName: "Artifact Hunter", primary: true, primaryAbbreviation: "AH", alternativeAbbreviations: [], nicknames: [], familyId: "artifact-antique-hunter-ah" }, { classId: "artifact-antique-hunter-ah", officialName: "Antique Hunter", primary: false, primaryAbbreviation: "AH", alternativeAbbreviations: [], nicknames: [], familyId: "artifact-antique-hunter-ah" }, { classId: "bard-troubador-of-love", officialName: "Bard", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "bard-troubador-of-love" }, { classId: "barber", officialName: "Barber", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "barber" }, { classId: "battlemage-dark-royal-battlemage-dbm-rbm", officialName: "BattleMage", primary: true, primaryAbbreviation: "RBM", alternativeAbbreviations: [], nicknames: [], familyId: "battlemage-dark-royal-battlemage-dbm-rbm" }, { classId: "beastmaster", officialName: "BeastMaster", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "beastmaster" }, { classId: "berserker-beta-berserker-brutal-berserker", officialName: "Berserker", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: ["Zerker"], familyId: "berserker-beta-berserker-brutal-berserker" }, { classId: "berserker-beta-berserker-brutal-berserker", officialName: "Brutal Berserker", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "berserker-beta-berserker-brutal-berserker" }, { classId: "blaze-binder-bb-firelord-summoner-fls", officialName: "Blaze Binder", primary: true, primaryAbbreviation: "BB", alternativeAbbreviations: [], nicknames: [], familyId: "blaze-binder-bb-firelord-summoner-fls" }, { classId: "blood-ancient-ba", officialName: "Blood Ancient", primary: true, primaryAbbreviation: "BA", alternativeAbbreviations: [], nicknames: [], familyId: "blood-ancient-ba" }, { classId: "blood-titan-bt-frostblood-titan-fbt", officialName: "Blood Titan", primary: true, primaryAbbreviation: "BT", alternativeAbbreviations: [], nicknames: [], familyId: "blood-titan-bt-frostblood-titan-fbt" }, { classId: "blood-titan-bt-frostblood-titan-fbt", officialName: "Frostblood Titan", primary: false, primaryAbbreviation: "FBT", alternativeAbbreviations: [], nicknames: [], familyId: "blood-titan-bt-frostblood-titan-fbt" }, { classId: "chaos-avenger-cav", officialName: "Chaos Avenger", primary: true, primaryAbbreviation: "CAv", alternativeAbbreviations: [], nicknames: [], familyId: "chaos-avenger-cav" }, { classId: "chaos-shaper-csp", officialName: "Chaos Shaper", primary: true, primaryAbbreviation: "CSP", alternativeAbbreviations: [], nicknames: [], familyId: "chaos-shaper-csp" }, { classId: "chaos-slayer-cs-chaos-champion-prime-ccp", officialName: "Chaos Slayer Berserker", primary: true, primaryAbbreviation: "CS", alternativeAbbreviations: [], nicknames: [], familyId: "chaos-slayer-cs-chaos-champion-prime-ccp" }, { classId: "chrono-assassin-ca", officialName: "Chrono Assassin", primary: true, primaryAbbreviation: "CA", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-assassin-ca" }, { classId: "chunin-imperial-chunin-imc", officialName: "Chunin", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "chunin-imperial-chunin-imc" }, { classId: "chunin-imperial-chunin-imc", officialName: "Imperial Chunin", primary: false, primaryAbbreviation: "ImC", alternativeAbbreviations: [], nicknames: [], familyId: "chunin-imperial-chunin-imc" }, { classId: "classic-legion-doomknight-cldk", officialName: "Classic Legion DoomKnight", primary: true, primaryAbbreviation: "CLDK", alternativeAbbreviations: [], nicknames: [], familyId: "classic-legion-doomknight-cldk" }, { classId: "classic-ninja", officialName: "Classic Ninja", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "classic-ninja" }, { classId: "cryomancer-cryo-dark-sakura-cryomancer", officialName: "Cryomancer", primary: true, primaryAbbreviation: "Cryo", alternativeAbbreviations: [], nicknames: [], familyId: "cryomancer-cryo-dark-sakura-cryomancer" }, { classId: "cryomancer-cryo-dark-sakura-cryomancer", officialName: "Sakura Cryomancer", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "cryomancer-cryo-dark-sakura-cryomancer" }, { classId: "daimon", officialName: "Daimon", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "daimon" }, { classId: "dark-lord-dl-darkside", officialName: "Dark Lord", primary: true, primaryAbbreviation: "DL", alternativeAbbreviations: [], nicknames: [], familyId: "dark-lord-dl-darkside" }, { classId: "darkblood-stormking-dbsk", officialName: "Darkblood StormKing", primary: true, primaryAbbreviation: "DBSK", alternativeAbbreviations: [], nicknames: [], familyId: "darkblood-stormking-dbsk" }, { classId: "deathknight-dk", officialName: "DeathKnight", primary: true, primaryAbbreviation: "DK", alternativeAbbreviations: [], nicknames: [], familyId: "deathknight-dk" }, { classId: "deathknight-lord-dkl", officialName: "DeathKnight Lord", primary: true, primaryAbbreviation: "DKL", alternativeAbbreviations: [], nicknames: [], familyId: "deathknight-lord-dkl" }, { classId: "doomknight-dmk", officialName: "DoomKnight", primary: true, primaryAbbreviation: "DmK", alternativeAbbreviations: [], nicknames: [], familyId: "doomknight-dmk" }, { classId: "dragon-drakkar-draco-knight-drk", officialName: "Dragon Knight", primary: true, primaryAbbreviation: "DrK", alternativeAbbreviations: [], nicknames: [], familyId: "dragon-drakkar-draco-knight-drk" }, { classId: "dragon-of-time-dt-edot", officialName: "Dragon of Time", primary: true, primaryAbbreviation: "DT", alternativeAbbreviations: ["EDoT"], nicknames: [], familyId: "dragon-of-time-dt-edot" }, { classId: "dragon-dragonsoul-shadow-dragon-shinobi-dss-sds", officialName: "Dragon Shinobi", primary: true, primaryAbbreviation: "DSS", alternativeAbbreviations: [], nicknames: [], familyId: "dragon-dragonsoul-shadow-dragon-shinobi-dss-sds" }, { classId: "dragonlord-drl", officialName: "Dragonlord", primary: true, primaryAbbreviation: "DrL", alternativeAbbreviations: [], nicknames: [], familyId: "dragonlord-drl" }, { classId: "dragonslayer-ds", officialName: "Dragonslayer", primary: true, primaryAbbreviation: "DS", alternativeAbbreviations: [], nicknames: [], familyId: "dragonslayer-ds" }, { classId: "dragonslayer-ds", officialName: "Dragonslayer (Infinity)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "dragonslayer-ds" }, { classId: "drakel-warlord-dw", officialName: "Drakel Warlord", primary: true, primaryAbbreviation: "DW", alternativeAbbreviations: [], nicknames: [], familyId: "drakel-warlord-dw" }, { classId: "elemental-dracomancer-ed-love-caster", officialName: "Elemental Dracomancer", primary: true, primaryAbbreviation: "ED", alternativeAbbreviations: [], nicknames: [], familyId: "elemental-dracomancer-ed-love-caster" }, { classId: "enforcer-protosartorium", officialName: "Enforcer", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "enforcer-protosartorium" }, { classId: "eternal-inversionist-ei", officialName: "Eternal Inversionist", primary: true, primaryAbbreviation: "EI", alternativeAbbreviations: [], nicknames: [], familyId: "eternal-inversionist-ei" }, { classId: "evolved-leprechaun-el", officialName: "Evolved Leprechaun", primary: true, primaryAbbreviation: "EL", alternativeAbbreviations: [], nicknames: [], familyId: "evolved-leprechaun-el" }, { classId: "evolved-pumpkin-lord-epl", officialName: "Evolved Pumpkin Lord", primary: true, primaryAbbreviation: "EPL", alternativeAbbreviations: [], nicknames: [], familyId: "evolved-pumpkin-lord-epl" }, { classId: "evolved-shaman-es", officialName: "Evolved Shaman", primary: true, primaryAbbreviation: "ES", alternativeAbbreviations: [], nicknames: [], familyId: "evolved-shaman-es" }, { classId: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh", officialName: "Exalted Soul Cleaver", primary: true, primaryAbbreviation: "ESC", alternativeAbbreviations: [], nicknames: [], familyId: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh" }, { classId: "flame-dragon-warrior-fdw", officialName: "Flame Dragon Warrior", primary: true, primaryAbbreviation: "FDW", alternativeAbbreviations: [], nicknames: [], familyId: "flame-dragon-warrior-fdw" }, { classId: "frost-spiritreaver-fsr", officialName: "Frost SpiritReaver", primary: true, primaryAbbreviation: "FSR", alternativeAbbreviations: [], nicknames: [], familyId: "frost-spiritreaver-fsr" }, { classId: "frostval-barbarian-fb", officialName: "Frostval Barbarian", primary: true, primaryAbbreviation: "FB", alternativeAbbreviations: [], nicknames: [], familyId: "frostval-barbarian-fb" }, { classId: "glacial-berserker-gb", officialName: "Glacial Berserker", primary: true, primaryAbbreviation: "GB", alternativeAbbreviations: [], nicknames: [], familyId: "glacial-berserker-gb" }, { classId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw", officialName: "Glacial Warlord", primary: true, primaryAbbreviation: "GW", alternativeAbbreviations: [], nicknames: [], familyId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw" }, { classId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw", officialName: "Glaceran Warlord", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw" }, { classId: "grim-necromancer-gn", officialName: "Grim Necromancer", primary: true, primaryAbbreviation: "GN", alternativeAbbreviations: [], nicknames: [], familyId: "grim-necromancer-gn" }, { classId: "guardian", officialName: "Guardian", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "guardian" }, { classId: "healer-acolyte-witch", officialName: "Healer", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "healer-acolyte-witch" }, { classId: "highseas-commander-hsc", officialName: "HighSeas Commander", primary: true, primaryAbbreviation: "HSC", alternativeAbbreviations: [], nicknames: [], familyId: "highseas-commander-hsc" }, { classId: "hollowborn-vindicator-hbv", officialName: "Hollowborn Vindicator", primary: true, primaryAbbreviation: "HBV", alternativeAbbreviations: [], nicknames: [], familyId: "hollowborn-vindicator-hbv" }, { classId: "horc-evader-he", officialName: "Horc Evader", primary: true, primaryAbbreviation: "HE", alternativeAbbreviations: [], nicknames: [], familyId: "horc-evader-he" }, { classId: "kathool-adept-ka", officialName: "Kathool Adept", primary: true, primaryAbbreviation: "KA", alternativeAbbreviations: [], nicknames: [], familyId: "kathool-adept-ka" }, { classId: "king-s-echo-ke", officialName: "King's Echo", primary: true, primaryAbbreviation: "KE", alternativeAbbreviations: [], nicknames: [], familyId: "king-s-echo-ke" }, { classId: "legendary-hero-lh-dark-legendary-hero-dlh", officialName: "Legendary Hero", primary: true, primaryAbbreviation: "LH", alternativeAbbreviations: [], nicknames: [], familyId: "legendary-hero-lh-dark-legendary-hero-dlh" }, { classId: "legendary-hero-lh-dark-legendary-hero-dlh", officialName: "Dark Legendary Hero", primary: false, primaryAbbreviation: "DLH", alternativeAbbreviations: [], nicknames: [], familyId: "legendary-hero-lh-dark-legendary-hero-dlh" }, { classId: "legendary-ultra-mythic-elemental-warrior-lew-uew-mew", officialName: "Legendary Elemental Warrior", primary: true, primaryAbbreviation: "LEW", alternativeAbbreviations: [], nicknames: [], familyId: "legendary-ultra-mythic-elemental-warrior-lew-uew-mew" }, { classId: "legion-doomknight-ldk", officialName: "Legion DoomKnight", primary: true, primaryAbbreviation: "LDK", alternativeAbbreviations: [], nicknames: [], familyId: "legion-doomknight-ldk" }, { classId: "legion-revenant-lr", officialName: "Legion Revenant", primary: true, primaryAbbreviation: "LR", alternativeAbbreviations: [], nicknames: [], familyId: "legion-revenant-lr" }, { classId: "lich", officialName: "Lich", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "lich" }, { classId: "lightcaster-lc", officialName: "LightCaster", primary: true, primaryAbbreviation: "LC", alternativeAbbreviations: [], nicknames: [], familyId: "lightcaster-lc" }, { classId: "lord-of-order-loo", officialName: "Lord Of Order", primary: true, primaryAbbreviation: "LoO", alternativeAbbreviations: ["LOO"], nicknames: ["Lorder"], familyId: "lord-of-order-loo" }, { classId: "lycan", officialName: "Lycan", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "lycan" }, { classId: "mage-sorcerer", officialName: "Mage", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "mage-sorcerer" }, { classId: "martial-artist-ma-master-martial-artist-mma", officialName: "Martial Artist", primary: true, primaryAbbreviation: "MA", alternativeAbbreviations: [], nicknames: [], familyId: "martial-artist-ma-master-martial-artist-mma" }, { classId: "martial-artist-ma-master-martial-artist-mma", officialName: "Master Martial Artist", primary: false, primaryAbbreviation: "MMA", alternativeAbbreviations: [], nicknames: [], familyId: "martial-artist-ma-master-martial-artist-mma" }, { classId: "master-ranger-mr-ranger", officialName: "Master Ranger", primary: true, primaryAbbreviation: "MR", alternativeAbbreviations: [], nicknames: [], familyId: "master-ranger-mr-ranger" }, { classId: "master-ranger-mr-ranger", officialName: "Ranger", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "master-ranger-mr-ranger" }, { classId: "mechajouster-mj", officialName: "MechaJouster", primary: true, primaryAbbreviation: "MJ", alternativeAbbreviations: [], nicknames: [], familyId: "mechajouster-mj" }, { classId: "mindbreaker-mb", officialName: "MindBreaker", primary: true, primaryAbbreviation: "MB", alternativeAbbreviations: [], nicknames: [], familyId: "mindbreaker-mb" }, { classId: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc", officialName: "Naval Commander", primary: true, primaryAbbreviation: "NC", alternativeAbbreviations: [], nicknames: [], familyId: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc" }, { classId: "necromancer-necro-pinkomancer", officialName: "Necromancer", primary: true, primaryAbbreviation: "Necro", alternativeAbbreviations: [], nicknames: [], familyId: "necromancer-necro-pinkomancer" }, { classId: "ninja-assassin-ninja-warrior", officialName: "Ninja", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "ninja-assassin-ninja-warrior" }, { classId: "northlands-monk-nlm", officialName: "Northlands Monk", primary: true, primaryAbbreviation: "NLM", alternativeAbbreviations: [], nicknames: [], familyId: "northlands-monk-nlm" }, { classId: "northlands-monk-nlm", officialName: "Northlands Monk (Free Player)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "northlands-monk-nlm" }, { classId: "oracle", officialName: "Oracle", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "oracle" }, { classId: "paladin-silver-paladin", officialName: "Paladin", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: ["Pally"], familyId: "paladin-silver-paladin" }, { classId: "paladin-silver-paladin", officialName: "Silver Paladin", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "paladin-silver-paladin" }, { classId: "prismatic-evolved-clawsuit-pcs-ecs", officialName: "Prismatic ClawSuit", primary: true, primaryAbbreviation: "PCS", alternativeAbbreviations: [], nicknames: [], familyId: "prismatic-evolved-clawsuit-pcs-ecs" }, { classId: "psionic-mindbreaker-pmb", officialName: "Psionic MindBreaker", primary: true, primaryAbbreviation: "PMB", alternativeAbbreviations: [], nicknames: [], familyId: "psionic-mindbreaker-pmb" }, { classId: "pyromancer-pyro-pink-romancer-pr", officialName: "Pyromancer", primary: true, primaryAbbreviation: "Pyro", alternativeAbbreviations: [], nicknames: [], familyId: "pyromancer-pyro-pink-romancer-pr" }, { classId: "rogue-renegade", officialName: "Rogue", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "rogue-renegade" }, { classId: "scarlet-sorceress-ss", officialName: "Scarlet Sorceress", primary: true, primaryAbbreviation: "SS", alternativeAbbreviations: [], nicknames: [], familyId: "scarlet-sorceress-ss" }, { classId: "scion-of-flames-sof", officialName: "Scion of Flames", primary: true, primaryAbbreviation: "SoF", alternativeAbbreviations: [], nicknames: [], familyId: "scion-of-flames-sof" }, { classId: "sentinel", officialName: "Sentinel", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "sentinel" }, { classId: "shadowscythe-general-ssg", officialName: "ShadowScythe General", primary: true, primaryAbbreviation: "SSG", alternativeAbbreviations: [], nicknames: [], familyId: "shadowscythe-general-ssg" }, { classId: "shaman", officialName: "Shaman", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "shaman" }, { classId: "skycharged-grenadier-scg", officialName: "SkyCharged Grenadier", primary: true, primaryAbbreviation: "SCG", alternativeAbbreviations: [], nicknames: [], familyId: "skycharged-grenadier-scg" }, { classId: "skyguard-grenadier-sgg", officialName: "SkyGuard Grenadier", primary: true, primaryAbbreviation: "SGG", alternativeAbbreviations: [], nicknames: [], familyId: "skyguard-grenadier-sgg" }, { classId: "sovereign-of-storms-sos", officialName: "Sovereign of Storms", primary: true, primaryAbbreviation: "SoS", alternativeAbbreviations: [], nicknames: [], familyId: "sovereign-of-storms-sos" }, { classId: "star-captain-stc", officialName: "Star Captain", primary: true, primaryAbbreviation: "StC", alternativeAbbreviations: [], nicknames: [], familyId: "star-captain-stc" }, { classId: "stone-crusher-sc-infinity-titan-it", officialName: "StoneCrusher", primary: true, primaryAbbreviation: "SC", alternativeAbbreviations: [], nicknames: [], familyId: "stone-crusher-sc-infinity-titan-it" }, { classId: "thief-of-hours-toh", officialName: "Thief of Hours", primary: true, primaryAbbreviation: "ToH", alternativeAbbreviations: [], nicknames: [], familyId: "thief-of-hours-toh" }, { classId: "troll-spellsmith-tss", officialName: "Troll Spellsmith", primary: true, primaryAbbreviation: "TSS", alternativeAbbreviations: [], nicknames: [], familyId: "troll-spellsmith-tss" }, { classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", officialName: "Ultra OmniKnight", primary: true, primaryAbbreviation: "UOK", alternativeAbbreviations: [], nicknames: [], familyId: "ultra-omniknight-uok-dark-ultra-omninight-duon" }, { classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", officialName: "Dark Ultra OmniNight", primary: false, primaryAbbreviation: "DUON", alternativeAbbreviations: [], nicknames: [], familyId: "ultra-omniknight-uok-dark-ultra-omninight-duon" }, { classId: "undead-goat-unundead-goat-ug", officialName: "Undead Goat", primary: true, primaryAbbreviation: "UG", alternativeAbbreviations: [], nicknames: [], familyId: "undead-goat-unundead-goat-ug" }, { classId: "undeadslayer-us", officialName: "UndeadSlayer", primary: true, primaryAbbreviation: "US", alternativeAbbreviations: [], nicknames: [], familyId: "undeadslayer-us" }, { classId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl", officialName: "Vampire Lord", primary: true, primaryAbbreviation: "VL", alternativeAbbreviations: [], nicknames: [], familyId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl" }, { classId: "verus-doomknight-vdk", officialName: "Verus DoomKnight", primary: true, primaryAbbreviation: "VDK", alternativeAbbreviations: [], nicknames: [], familyId: "verus-doomknight-vdk" }, { classId: "vindicator-of-they-vot-the-collector-tc", officialName: "Vindicator Of They", primary: true, primaryAbbreviation: "VoT", alternativeAbbreviations: [], nicknames: [], familyId: "vindicator-of-they-vot-the-collector-tc" }, { classId: "void-highlord-vhl-debris-highlord-dhl", officialName: "Void Highlord", primary: true, primaryAbbreviation: "VHL", alternativeAbbreviations: [], nicknames: [], familyId: "void-highlord-vhl-debris-highlord-dhl" }, { classId: "void-highlord-vhl-debris-highlord-dhl", officialName: "Debris Highlord", primary: false, primaryAbbreviation: "DHL", alternativeAbbreviations: [], nicknames: [], familyId: "void-highlord-vhl-debris-highlord-dhl" }, { classId: "warrior-beast-warrior-pumpkin-lord-warlord", officialName: "Warrior", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "warrior-beast-warrior-pumpkin-lord-warlord" }, { classId: "yami-no-ronin-ynr", officialName: "Yami no Ronin", primary: true, primaryAbbreviation: "YnR", alternativeAbbreviations: [], nicknames: [], familyId: "yami-no-ronin-ynr" }, { classId: "chronomancer-cm-chronomancer-prime-cmp", officialName: "Chronomancer", primary: true, primaryAbbreviation: "CM", alternativeAbbreviations: [], nicknames: [], familyId: "chronomancer-cm-chronomancer-prime-cmp" }, { classId: "chronomancer-cm-chronomancer-prime-cmp", officialName: "Chronomancer Prime", primary: false, primaryAbbreviation: "CMP", alternativeAbbreviations: [], nicknames: [], familyId: "chronomancer-cm-chronomancer-prime-cmp" }, { classId: "infinity-interstellar-knight-ik", officialName: "Infinity Knight", primary: true, primaryAbbreviation: "IK", alternativeAbbreviations: [], nicknames: [], familyId: "infinity-interstellar-knight-ik" }, { classId: "shadowwalker-stalker-weaver-of-time-swot-ssot", officialName: "ShadowWalker of Time", primary: true, primaryAbbreviation: "SWoT", alternativeAbbreviations: [], nicknames: [], familyId: "shadow-of-time" }, { classId: "shadowwalker-stalker-weaver-of-time-swot-ssot", officialName: "ShadowStalker of Time", primary: false, primaryAbbreviation: "SSoT", alternativeAbbreviations: [], nicknames: [], familyId: "shadow-of-time" }, { classId: "shadowwalker-stalker-weaver-of-time-swot-ssot", officialName: "ShadowWeaver of Time", primary: false, primaryAbbreviation: "SWoT", alternativeAbbreviations: [], nicknames: [], familyId: "shadow-of-time" }, { classId: "eternal-immortal-empyrean-chronomancer-ecm-icm", officialName: "Eternal Chronomancer", primary: true, primaryAbbreviation: "IC", alternativeAbbreviations: ["ECM"], nicknames: [], familyId: "eternal-immortal-empyrean-chronomancer-ecm-icm" }, { classId: "phantom-phantasm-chronomancer-phcm", officialName: "Phantom Chronomancer", primary: true, primaryAbbreviation: "PhCM", alternativeAbbreviations: [], nicknames: [], familyId: "phantom-phantasm-chronomancer-phcm" }, { classId: "phantom-phantasm-chronomancer-phcm", officialName: "Phantasm Chronomancer", primary: false, primaryAbbreviation: "PhCM", alternativeAbbreviations: [], nicknames: [], familyId: "phantom-phantasm-chronomancer-phcm" }, { classId: "archivist-of-time-temporis-aot", officialName: "Archivist of Time", primary: true, primaryAbbreviation: "AoT", alternativeAbbreviations: [], nicknames: [], familyId: "archivist-of-time-temporis-aot" }, { classId: "cardclasher-cc", officialName: "CardClasher", primary: true, primaryAbbreviation: "CC", alternativeAbbreviations: [], nicknames: [], familyId: "cardclasher-cc" }, { classId: "great-thief-gt", officialName: "Great Thief", primary: true, primaryAbbreviation: "GT", alternativeAbbreviations: [], nicknames: [], familyId: "great-thief-gt" }, { classId: "legion-paladin-lp", officialName: "Legion Paladin", primary: true, primaryAbbreviation: "LP", alternativeAbbreviations: [], nicknames: [], familyId: "legion-paladin-lp" }, { classId: "master-of-moglins-mom-dark-master-of-moglins-dmom", officialName: "Master of Moglins", primary: true, primaryAbbreviation: "MoM", alternativeAbbreviations: [], nicknames: [], familyId: "master-of-moglins-mom-dark-master-of-moglins-dmom" }, { classId: "not-a-mod-nam", officialName: "NOT A MOD", primary: true, primaryAbbreviation: "NAM", alternativeAbbreviations: [], nicknames: [], familyId: "not-a-mod-nam" }, { classId: "paladinslayer-ps", officialName: "PaladinSlayer", primary: true, primaryAbbreviation: "PS", alternativeAbbreviations: [], nicknames: [], familyId: "paladinslayer-ps" }, { classId: "calendar-chrono-commandant", officialName: "Chrono Commandant", primary: true, primaryAbbreviation: "CMD", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-command" }, { classId: "calendar-necrotic-chronomancer", officialName: "Necrotic Chronomancer", primary: true, primaryAbbreviation: "NCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-necrotic" }, { classId: "calendar-quantum-chronomancer", officialName: "Quantum Chronomancer", primary: true, primaryAbbreviation: "QCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-quantum" }, { classId: "calendar-chronocommander", officialName: "ChronoCommander", primary: true, primaryAbbreviation: "CMD", alternativeAbbreviations: ["CC"], nicknames: [], familyId: "chrono-command" }, { classId: "calendar-continuum-chronomancer", officialName: "Continuum Chronomancer", primary: true, primaryAbbreviation: "QCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-quantum" }, { classId: "calendar-corrupted-chronomancer", officialName: "Corrupted Chronomancer", primary: true, primaryAbbreviation: "CCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-corrupted" }, { classId: "calendar-nechronomancer", officialName: "Nechronomancer", primary: true, primaryAbbreviation: "NCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-necrotic" }, { classId: "calendar-overworld-chronomancer", officialName: "Overworld Chronomancer", primary: true, primaryAbbreviation: "OCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-underworld" }, { classId: "calendar-timekeeper", officialName: "TimeKeeper", primary: true, primaryAbbreviation: "TK", alternativeAbbreviations: [], nicknames: [], familyId: "timekeeper-timekiller" }, { classId: "calendar-timekiller", officialName: "TimeKiller", primary: true, primaryAbbreviation: "TK", alternativeAbbreviations: [], nicknames: [], familyId: "timekeeper-timekiller" }, { classId: "calendar-timeless-chronomancer", officialName: "Timeless Chronomancer", primary: true, primaryAbbreviation: "TCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-corrupted" }, { classId: "calendar-underworld-chronomancer", officialName: "Underworld Chronomancer", primary: true, primaryAbbreviation: "UCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-underworld" }, { classId: "calendar-chrono-chaorruptor", officialName: "Chrono Chaorruptor", primary: true, primaryAbbreviation: "CCR", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-chaos" }, { classId: "calendar-chronocorruptor", officialName: "ChronoCorruptor", primary: true, primaryAbbreviation: "CCR", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-chaos" }, { classId: "calendar-chrono-dataknight", officialName: "Chrono DataKnight", primary: true, primaryAbbreviation: "CDK", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-dragon" }, { classId: "calendar-chrono-shadowslayer", officialName: "Chrono ShadowSlayer", primary: true, primaryAbbreviation: "CSS", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-shadow-gunslinger" }, { classId: "calendar-chrono-shadowhunter", officialName: "Chrono ShadowHunter", primary: true, primaryAbbreviation: "CSH", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-shadow-gunslinger" }, { classId: "calendar-chrono-dragonknight", officialName: "Chrono DragonKnight", primary: true, primaryAbbreviation: "CDK", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-dragon" }, { classId: "calendar-obsidian-paladin-chronomancer", officialName: "Obsidian Paladin Chronomancer", primary: true, primaryAbbreviation: "PCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-paladin" }, { classId: "calendar-paladin-chronomancer", officialName: "Paladin Chronomancer", primary: true, primaryAbbreviation: "PCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-paladin" }];
+var abbreviations_runtime_default = [{ classId: "abyssal-angel-aa-abyssal-angel-s-shadow-aas", officialName: "Abyssal Angel", primary: true, primaryAbbreviation: "AA", alternativeAbbreviations: [], nicknames: [], familyId: "abyssal-angel-aa-abyssal-angel-s-shadow-aas" }, { classId: "alpha-omega-doommega-ao", officialName: "Alpha Omega", primary: true, primaryAbbreviation: "AO", alternativeAbbreviations: [], nicknames: [], familyId: "alpha-omega-doommega-ao" }, { classId: "alpha-pirate-pirate", officialName: "Alpha Pirate", primary: true, primaryAbbreviation: "AP", alternativeAbbreviations: [], nicknames: [], familyId: "alpha-pirate-pirate" }, { classId: "alpha-pirate-pirate", officialName: "Pirate", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "alpha-pirate-pirate" }, { classId: "arachnomancer-arach", officialName: "Arachnomancer", primary: true, primaryAbbreviation: "Arach", alternativeAbbreviations: [], nicknames: [], familyId: "arachnomancer-arach" }, { classId: "arcana-invoker-ai", officialName: "Arcana Invoker", primary: true, primaryAbbreviation: "AI", alternativeAbbreviations: [], nicknames: [], familyId: "arcana-invoker-ai" }, { classId: "archfiend-af", officialName: "ArchFiend", primary: true, primaryAbbreviation: "AF", alternativeAbbreviations: [], nicknames: [], familyId: "archfiend-af" }, { classId: "archmage-am", officialName: "ArchMage", primary: true, primaryAbbreviation: "AM", alternativeAbbreviations: [], nicknames: [], familyId: "archmage-am" }, { classId: "archpaladin-ap", officialName: "ArchPaladin", primary: true, primaryAbbreviation: "AP", alternativeAbbreviations: [], nicknames: [], familyId: "archpaladin-ap" }, { classId: "artifact-antique-hunter-ah", officialName: "Artifact Hunter", primary: true, primaryAbbreviation: "AH", alternativeAbbreviations: [], nicknames: [], familyId: "artifact-antique-hunter-ah" }, { classId: "artifact-antique-hunter-ah", officialName: "Antique Hunter", primary: false, primaryAbbreviation: "AH", alternativeAbbreviations: [], nicknames: [], familyId: "artifact-antique-hunter-ah" }, { classId: "bard-troubador-of-love", officialName: "Bard", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "bard-troubador-of-love" }, { classId: "barber", officialName: "Barber", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "barber" }, { classId: "battlemage-dark-royal-battlemage-dbm-rbm", officialName: "BattleMage", primary: true, primaryAbbreviation: "RBM", alternativeAbbreviations: [], nicknames: [], familyId: "battlemage-dark-royal-battlemage-dbm-rbm" }, { classId: "beastmaster", officialName: "BeastMaster", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "beastmaster" }, { classId: "berserker-beta-berserker-brutal-berserker", officialName: "Berserker", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: ["Zerker"], familyId: "berserker-beta-berserker-brutal-berserker" }, { classId: "berserker-beta-berserker-brutal-berserker", officialName: "Brutal Berserker", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "berserker-beta-berserker-brutal-berserker" }, { classId: "blaze-binder-bb-firelord-summoner-fls", officialName: "Blaze Binder", primary: true, primaryAbbreviation: "BB", alternativeAbbreviations: [], nicknames: [], familyId: "blaze-binder-bb-firelord-summoner-fls" }, { classId: "blood-ancient-ba", officialName: "Blood Ancient", primary: true, primaryAbbreviation: "BA", alternativeAbbreviations: [], nicknames: [], familyId: "blood-ancient-ba" }, { classId: "blood-titan-bt-frostblood-titan-fbt", officialName: "Blood Titan", primary: true, primaryAbbreviation: "BT", alternativeAbbreviations: [], nicknames: [], familyId: "blood-titan-bt-frostblood-titan-fbt" }, { classId: "blood-titan-bt-frostblood-titan-fbt", officialName: "Frostblood Titan", primary: false, primaryAbbreviation: "FBT", alternativeAbbreviations: [], nicknames: [], familyId: "blood-titan-bt-frostblood-titan-fbt" }, { classId: "chaos-avenger-cav", officialName: "Chaos Avenger", primary: true, primaryAbbreviation: "CAv", alternativeAbbreviations: [], nicknames: [], familyId: "chaos-avenger-cav" }, { classId: "chaos-shaper-csp", officialName: "Chaos Shaper", primary: true, primaryAbbreviation: "CSP", alternativeAbbreviations: [], nicknames: [], familyId: "chaos-shaper-csp" }, { classId: "chaos-slayer-cs-chaos-champion-prime-ccp", officialName: "Chaos Slayer Berserker", primary: true, primaryAbbreviation: "CS", alternativeAbbreviations: [], nicknames: [], familyId: "chaos-slayer-cs-chaos-champion-prime-ccp" }, { classId: "chrono-assassin-ca", officialName: "Chrono Assassin", primary: true, primaryAbbreviation: "CA", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-assassin-ca" }, { classId: "chunin-imperial-chunin-imc", officialName: "Chunin", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "chunin-imperial-chunin-imc" }, { classId: "chunin-imperial-chunin-imc", officialName: "Imperial Chunin", primary: false, primaryAbbreviation: "ImC", alternativeAbbreviations: [], nicknames: [], familyId: "chunin-imperial-chunin-imc" }, { classId: "classic-legion-doomknight-cldk", officialName: "Classic Legion DoomKnight", primary: true, primaryAbbreviation: "CLDK", alternativeAbbreviations: [], nicknames: [], familyId: "classic-legion-doomknight-cldk" }, { classId: "classic-ninja", officialName: "Classic Ninja", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "classic-ninja" }, { classId: "cryomancer-cryo-dark-sakura-cryomancer", officialName: "Cryomancer", primary: true, primaryAbbreviation: "Cryo", alternativeAbbreviations: [], nicknames: [], familyId: "cryomancer-cryo-dark-sakura-cryomancer" }, { classId: "cryomancer-cryo-dark-sakura-cryomancer", officialName: "Sakura Cryomancer", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "cryomancer-cryo-dark-sakura-cryomancer" }, { classId: "daimon", officialName: "Daimon", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "daimon" }, { classId: "dark-lord-dl-darkside", officialName: "Dark Lord", primary: true, primaryAbbreviation: "DL", alternativeAbbreviations: [], nicknames: [], familyId: "dark-lord-dl-darkside" }, { classId: "darkblood-stormking-dbsk", officialName: "Darkblood StormKing", primary: true, primaryAbbreviation: "DBSK", alternativeAbbreviations: [], nicknames: [], familyId: "darkblood-stormking-dbsk" }, { classId: "deathknight-dk", officialName: "DeathKnight", primary: true, primaryAbbreviation: "DK", alternativeAbbreviations: [], nicknames: [], familyId: "deathknight-dk" }, { classId: "deathknight-lord-dkl", officialName: "DeathKnight Lord", primary: true, primaryAbbreviation: "DKL", alternativeAbbreviations: [], nicknames: [], familyId: "deathknight-lord-dkl" }, { classId: "doomknight-dmk", officialName: "DoomKnight", primary: true, primaryAbbreviation: "DmK", alternativeAbbreviations: [], nicknames: [], familyId: "doomknight-dmk" }, { classId: "dragon-drakkar-draco-knight-drk", officialName: "Dragon Knight", primary: true, primaryAbbreviation: "DrK", alternativeAbbreviations: [], nicknames: [], familyId: "dragon-drakkar-draco-knight-drk" }, { classId: "dragon-of-time-dt-edot", officialName: "Dragon of Time", primary: true, primaryAbbreviation: "DT", alternativeAbbreviations: ["EDoT"], nicknames: [], familyId: "dragon-of-time-dt-edot" }, { classId: "dragon-dragonsoul-shadow-dragon-shinobi-dss-sds", officialName: "Dragon Shinobi", primary: true, primaryAbbreviation: "DSS", alternativeAbbreviations: [], nicknames: [], familyId: "dragon-dragonsoul-shadow-dragon-shinobi-dss-sds" }, { classId: "dragonlord-drl", officialName: "Dragonlord", primary: true, primaryAbbreviation: "DrL", alternativeAbbreviations: [], nicknames: [], familyId: "dragonlord-drl" }, { classId: "dragonslayer-ds", officialName: "Dragonslayer", primary: true, primaryAbbreviation: "DS", alternativeAbbreviations: [], nicknames: [], familyId: "dragonslayer-ds" }, { classId: "dragonslayer-ds", officialName: "Dragonslayer (Infinity)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "dragonslayer-ds" }, { classId: "drakel-warlord-dw", officialName: "Drakel Warlord", primary: true, primaryAbbreviation: "DW", alternativeAbbreviations: [], nicknames: [], familyId: "drakel-warlord-dw" }, { classId: "elemental-dracomancer-ed-love-caster", officialName: "Elemental Dracomancer", primary: true, primaryAbbreviation: "ED", alternativeAbbreviations: [], nicknames: [], familyId: "elemental-dracomancer-ed-love-caster" }, { classId: "enforcer-protosartorium", officialName: "Enforcer", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "enforcer-protosartorium" }, { classId: "eternal-inversionist-ei", officialName: "Eternal Inversionist", primary: true, primaryAbbreviation: "EI", alternativeAbbreviations: [], nicknames: [], familyId: "eternal-inversionist-ei" }, { classId: "evolved-leprechaun-el", officialName: "Evolved Leprechaun", primary: true, primaryAbbreviation: "EL", alternativeAbbreviations: [], nicknames: [], familyId: "evolved-leprechaun-el" }, { classId: "evolved-pumpkin-lord-epl", officialName: "Evolved Pumpkin Lord", primary: true, primaryAbbreviation: "EPL", alternativeAbbreviations: [], nicknames: [], familyId: "evolved-pumpkin-lord-epl" }, { classId: "evolved-shaman-es", officialName: "Evolved Shaman", primary: true, primaryAbbreviation: "ES", alternativeAbbreviations: [], nicknames: [], familyId: "evolved-shaman-es" }, { classId: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh", officialName: "Exalted Soul Cleaver", primary: true, primaryAbbreviation: "ESC", alternativeAbbreviations: [], nicknames: [], familyId: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh" }, { classId: "flame-dragon-warrior-fdw", officialName: "Flame Dragon Warrior", primary: true, primaryAbbreviation: "FDW", alternativeAbbreviations: [], nicknames: [], familyId: "flame-dragon-warrior-fdw" }, { classId: "frost-spiritreaver-fsr", officialName: "Frost SpiritReaver", primary: true, primaryAbbreviation: "FSR", alternativeAbbreviations: [], nicknames: [], familyId: "frost-spiritreaver-fsr" }, { classId: "frostval-barbarian-fb", officialName: "Frostval Barbarian", primary: true, primaryAbbreviation: "FB", alternativeAbbreviations: [], nicknames: [], familyId: "frostval-barbarian-fb" }, { classId: "glacial-berserker-gb", officialName: "Glacial Berserker", primary: true, primaryAbbreviation: "GB", alternativeAbbreviations: [], nicknames: [], familyId: "glacial-berserker-gb" }, { classId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw", officialName: "Glacial Warlord", primary: true, primaryAbbreviation: "GW", alternativeAbbreviations: [], nicknames: [], familyId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw" }, { classId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw", officialName: "Glaceran Warlord", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw" }, { classId: "grim-necromancer-gn", officialName: "Grim Necromancer", primary: true, primaryAbbreviation: "GN", alternativeAbbreviations: [], nicknames: [], familyId: "grim-necromancer-gn" }, { classId: "guardian", officialName: "Guardian", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "guardian" }, { classId: "healer-acolyte-witch", officialName: "Healer", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "healer-acolyte-witch" }, { classId: "highseas-commander-hsc", officialName: "HighSeas Commander", primary: true, primaryAbbreviation: "HSC", alternativeAbbreviations: [], nicknames: [], familyId: "highseas-commander-hsc" }, { classId: "hollowborn-vindicator-hbv", officialName: "Hollowborn Vindicator", primary: true, primaryAbbreviation: "HBV", alternativeAbbreviations: [], nicknames: [], familyId: "hollowborn-vindicator-hbv" }, { classId: "horc-evader-he", officialName: "Horc Evader", primary: true, primaryAbbreviation: "HE", alternativeAbbreviations: [], nicknames: [], familyId: "horc-evader-he" }, { classId: "kathool-adept-ka", officialName: "Kathool Adept", primary: true, primaryAbbreviation: "KA", alternativeAbbreviations: [], nicknames: [], familyId: "kathool-adept-ka" }, { classId: "king-s-echo-ke", officialName: "King's Echo", primary: true, primaryAbbreviation: "KE", alternativeAbbreviations: [], nicknames: [], familyId: "king-s-echo-ke" }, { classId: "legendary-hero-lh-dark-legendary-hero-dlh", officialName: "Legendary Hero", primary: true, primaryAbbreviation: "LH", alternativeAbbreviations: [], nicknames: [], familyId: "legendary-hero-lh-dark-legendary-hero-dlh" }, { classId: "legendary-hero-lh-dark-legendary-hero-dlh", officialName: "Dark Legendary Hero", primary: false, primaryAbbreviation: "DLH", alternativeAbbreviations: [], nicknames: [], familyId: "legendary-hero-lh-dark-legendary-hero-dlh" }, { classId: "legendary-ultra-mythic-elemental-warrior-lew-uew-mew", officialName: "Legendary Elemental Warrior", primary: true, primaryAbbreviation: "LEW", alternativeAbbreviations: [], nicknames: [], familyId: "legendary-ultra-mythic-elemental-warrior-lew-uew-mew" }, { classId: "legion-doomknight-ldk", officialName: "Legion DoomKnight", primary: true, primaryAbbreviation: "LDK", alternativeAbbreviations: [], nicknames: [], familyId: "legion-doomknight-ldk" }, { classId: "legion-revenant-lr", officialName: "Legion Revenant", primary: true, primaryAbbreviation: "LR", alternativeAbbreviations: [], nicknames: [], familyId: "legion-revenant-lr" }, { classId: "lich", officialName: "Lich", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "lich" }, { classId: "lightcaster-lc", officialName: "LightCaster", primary: true, primaryAbbreviation: "LC", alternativeAbbreviations: [], nicknames: [], familyId: "lightcaster-lc" }, { classId: "lord-of-order-loo", officialName: "Lord Of Order", primary: true, primaryAbbreviation: "LoO", alternativeAbbreviations: ["LOO"], nicknames: ["Lorder"], familyId: "lord-of-order-loo" }, { classId: "lycan", officialName: "Lycan", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "lycan" }, { classId: "mage-sorcerer", officialName: "Mage", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "mage-sorcerer" }, { classId: "martial-artist-ma-master-martial-artist-mma", officialName: "Martial Artist", primary: true, primaryAbbreviation: "MA", alternativeAbbreviations: [], nicknames: [], familyId: "martial-artist-ma-master-martial-artist-mma" }, { classId: "martial-artist-ma-master-martial-artist-mma", officialName: "Master Martial Artist", primary: false, primaryAbbreviation: "MMA", alternativeAbbreviations: [], nicknames: [], familyId: "martial-artist-ma-master-martial-artist-mma" }, { classId: "master-ranger-mr-ranger", officialName: "Master Ranger", primary: true, primaryAbbreviation: "MR", alternativeAbbreviations: [], nicknames: [], familyId: "master-ranger-mr-ranger" }, { classId: "master-ranger-mr-ranger", officialName: "Ranger", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "master-ranger-mr-ranger" }, { classId: "mechajouster-mj", officialName: "MechaJouster", primary: true, primaryAbbreviation: "MJ", alternativeAbbreviations: [], nicknames: [], familyId: "mechajouster-mj" }, { classId: "mindbreaker-mb", officialName: "MindBreaker", primary: true, primaryAbbreviation: "MB", alternativeAbbreviations: [], nicknames: [], familyId: "mindbreaker-mb" }, { classId: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc", officialName: "Naval Commander", primary: true, primaryAbbreviation: "NC", alternativeAbbreviations: [], nicknames: [], familyId: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc" }, { classId: "necromancer-necro-pinkomancer", officialName: "Necromancer", primary: true, primaryAbbreviation: "Necro", alternativeAbbreviations: [], nicknames: [], familyId: "necromancer-necro-pinkomancer" }, { classId: "ninja-assassin-ninja-warrior", officialName: "Ninja", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "ninja-assassin-ninja-warrior" }, { classId: "northlands-monk-nlm", officialName: "Northlands Monk", primary: true, primaryAbbreviation: "NLM", alternativeAbbreviations: [], nicknames: [], familyId: "northlands-monk-nlm" }, { classId: "northlands-monk-nlm", officialName: "Northlands Monk (Free Player)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "northlands-monk-nlm" }, { classId: "oracle", officialName: "Oracle", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "oracle" }, { classId: "paladin-silver-paladin", officialName: "Paladin", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: ["Pally"], familyId: "paladin-silver-paladin" }, { classId: "paladin-silver-paladin", officialName: "Silver Paladin", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "paladin-silver-paladin" }, { classId: "prismatic-evolved-clawsuit-pcs-ecs", officialName: "Prismatic ClawSuit", primary: true, primaryAbbreviation: "PCS", alternativeAbbreviations: [], nicknames: [], familyId: "prismatic-evolved-clawsuit-pcs-ecs" }, { classId: "psionic-mindbreaker-pmb", officialName: "Psionic MindBreaker", primary: true, primaryAbbreviation: "PMB", alternativeAbbreviations: [], nicknames: [], familyId: "psionic-mindbreaker-pmb" }, { classId: "pyromancer-pyro-pink-romancer-pr", officialName: "Pyromancer", primary: true, primaryAbbreviation: "Pyro", alternativeAbbreviations: [], nicknames: [], familyId: "pyromancer-pyro-pink-romancer-pr" }, { classId: "rogue-renegade", officialName: "Rogue", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "rogue-renegade" }, { classId: "scarlet-sorceress-ss", officialName: "Scarlet Sorceress", primary: true, primaryAbbreviation: "SS", alternativeAbbreviations: [], nicknames: [], familyId: "scarlet-sorceress-ss" }, { classId: "scion-of-flames-sof", officialName: "Scion of Flames", primary: true, primaryAbbreviation: "SoF", alternativeAbbreviations: [], nicknames: [], familyId: "scion-of-flames-sof" }, { classId: "sentinel", officialName: "Sentinel", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "sentinel" }, { classId: "shadowscythe-general-ssg", officialName: "ShadowScythe General", primary: true, primaryAbbreviation: "SSG", alternativeAbbreviations: [], nicknames: [], familyId: "shadowscythe-general-ssg" }, { classId: "shaman", officialName: "Shaman", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "shaman" }, { classId: "skycharged-grenadier-scg", officialName: "SkyCharged Grenadier", primary: true, primaryAbbreviation: "SCG", alternativeAbbreviations: [], nicknames: [], familyId: "skycharged-grenadier-scg" }, { classId: "skyguard-grenadier-sgg", officialName: "SkyGuard Grenadier", primary: true, primaryAbbreviation: "SGG", alternativeAbbreviations: [], nicknames: [], familyId: "skyguard-grenadier-sgg" }, { classId: "sovereign-of-storms-sos", officialName: "Sovereign of Storms", primary: true, primaryAbbreviation: "SoS", alternativeAbbreviations: [], nicknames: [], familyId: "sovereign-of-storms-sos" }, { classId: "star-captain-stc", officialName: "Star Captain", primary: true, primaryAbbreviation: "StC", alternativeAbbreviations: [], nicknames: [], familyId: "star-captain-stc" }, { classId: "stone-crusher-sc-infinity-titan-it", officialName: "StoneCrusher", primary: true, primaryAbbreviation: "SC", alternativeAbbreviations: [], nicknames: [], familyId: "stone-crusher-sc-infinity-titan-it" }, { classId: "thief-of-hours-toh", officialName: "Thief of Hours", primary: true, primaryAbbreviation: "ToH", alternativeAbbreviations: [], nicknames: [], familyId: "thief-of-hours-toh" }, { classId: "troll-spellsmith-tss", officialName: "Troll Spellsmith", primary: true, primaryAbbreviation: "TSS", alternativeAbbreviations: [], nicknames: [], familyId: "troll-spellsmith-tss" }, { classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", officialName: "Ultra OmniKnight", primary: true, primaryAbbreviation: "UOK", alternativeAbbreviations: [], nicknames: [], familyId: "ultra-omniknight-uok-dark-ultra-omninight-duon" }, { classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", officialName: "Dark Ultra OmniNight", primary: false, primaryAbbreviation: "DUON", alternativeAbbreviations: [], nicknames: [], familyId: "ultra-omniknight-uok-dark-ultra-omninight-duon" }, { classId: "undead-goat-unundead-goat-ug", officialName: "Undead Goat", primary: true, primaryAbbreviation: "UG", alternativeAbbreviations: [], nicknames: [], familyId: "undead-goat-unundead-goat-ug" }, { classId: "undeadslayer-us", officialName: "UndeadSlayer", primary: true, primaryAbbreviation: "US", alternativeAbbreviations: [], nicknames: [], familyId: "undeadslayer-us" }, { classId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl", officialName: "Vampire Lord", primary: true, primaryAbbreviation: "VL", alternativeAbbreviations: [], nicknames: [], familyId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl" }, { classId: "verus-doomknight-vdk", officialName: "Verus DoomKnight", primary: true, primaryAbbreviation: "VDK", alternativeAbbreviations: [], nicknames: [], familyId: "verus-doomknight-vdk" }, { classId: "vindicator-of-they-vot-the-collector-tc", officialName: "Vindicator Of They", primary: true, primaryAbbreviation: "VoT", alternativeAbbreviations: [], nicknames: [], familyId: "vindicator-of-they-vot-the-collector-tc" }, { classId: "void-highlord-vhl-debris-highlord-dhl", officialName: "Void Highlord", primary: true, primaryAbbreviation: "VHL", alternativeAbbreviations: [], nicknames: [], familyId: "void-highlord-vhl-debris-highlord-dhl" }, { classId: "void-highlord-vhl-debris-highlord-dhl", officialName: "Debris Highlord", primary: false, primaryAbbreviation: "DHL", alternativeAbbreviations: [], nicknames: [], familyId: "void-highlord-vhl-debris-highlord-dhl" }, { classId: "warrior-beast-warrior-pumpkin-lord-warlord", officialName: "Warrior", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "warrior-beast-warrior-pumpkin-lord-warlord" }, { classId: "yami-no-ronin-ynr", officialName: "Yami no Ronin", primary: true, primaryAbbreviation: "YnR", alternativeAbbreviations: [], nicknames: [], familyId: "yami-no-ronin-ynr" }, { classId: "chronomancer-cm-chronomancer-prime-cmp", officialName: "Chronomancer", primary: true, primaryAbbreviation: "CM", alternativeAbbreviations: [], nicknames: [], familyId: "chronomancer-cm-chronomancer-prime-cmp" }, { classId: "chronomancer-cm-chronomancer-prime-cmp", officialName: "Chronomancer Prime", primary: false, primaryAbbreviation: "CMP", alternativeAbbreviations: [], nicknames: [], familyId: "chronomancer-cm-chronomancer-prime-cmp" }, { classId: "infinity-interstellar-knight-ik", officialName: "Infinity Knight", primary: true, primaryAbbreviation: "IK", alternativeAbbreviations: [], nicknames: [], familyId: "infinity-interstellar-knight-ik" }, { classId: "shadowwalker-stalker-weaver-of-time-swot-ssot", officialName: "ShadowWalker of Time", primary: true, primaryAbbreviation: "SWoT", alternativeAbbreviations: [], nicknames: [], familyId: "shadow-of-time" }, { classId: "shadowwalker-stalker-weaver-of-time-swot-ssot", officialName: "ShadowStalker of Time", primary: false, primaryAbbreviation: "SSoT", alternativeAbbreviations: [], nicknames: [], familyId: "shadow-of-time" }, { classId: "shadowwalker-stalker-weaver-of-time-swot-ssot", officialName: "ShadowWeaver of Time", primary: false, primaryAbbreviation: "SWoT", alternativeAbbreviations: [], nicknames: [], familyId: "shadow-of-time" }, { classId: "eternal-immortal-empyrean-chronomancer-ecm-icm", officialName: "Eternal Chronomancer", primary: true, primaryAbbreviation: "IC", alternativeAbbreviations: ["ECM"], nicknames: [], familyId: "eternal-immortal-empyrean-chronomancer-ecm-icm" }, { classId: "phantom-phantasm-chronomancer-phcm", officialName: "Phantom Chronomancer", primary: true, primaryAbbreviation: "PhCM", alternativeAbbreviations: [], nicknames: [], familyId: "phantom-phantasm-chronomancer-phcm" }, { classId: "phantom-phantasm-chronomancer-phcm", officialName: "Phantasm Chronomancer", primary: false, primaryAbbreviation: "PhCM", alternativeAbbreviations: [], nicknames: [], familyId: "phantom-phantasm-chronomancer-phcm" }, { classId: "archivist-of-time-temporis-aot", officialName: "Archivist of Time", primary: true, primaryAbbreviation: "AoT", alternativeAbbreviations: [], nicknames: [], familyId: "archivist-of-time-temporis-aot" }, { classId: "cardclasher-cc", officialName: "CardClasher", primary: true, primaryAbbreviation: "CC", alternativeAbbreviations: [], nicknames: [], familyId: "cardclasher-cc" }, { classId: "great-thief-gt", officialName: "Great Thief", primary: true, primaryAbbreviation: "GT", alternativeAbbreviations: [], nicknames: [], familyId: "great-thief-gt" }, { classId: "legion-paladin-lp", officialName: "Legion Paladin", primary: true, primaryAbbreviation: "LP", alternativeAbbreviations: [], nicknames: [], familyId: "legion-paladin-lp" }, { classId: "master-of-moglins-mom-dark-master-of-moglins-dmom", officialName: "Master of Moglins", primary: true, primaryAbbreviation: "MoM", alternativeAbbreviations: [], nicknames: [], familyId: "master-of-moglins-mom-dark-master-of-moglins-dmom" }, { classId: "not-a-mod-nam", officialName: "NOT A MOD", primary: true, primaryAbbreviation: "NAM", alternativeAbbreviations: [], nicknames: [], familyId: "not-a-mod-nam" }, { classId: "paladinslayer-ps", officialName: "PaladinSlayer", primary: true, primaryAbbreviation: "PS", alternativeAbbreviations: [], nicknames: [], familyId: "paladinslayer-ps" }, { classId: "calendar-chrono-commandant", officialName: "Chrono Commandant", primary: true, primaryAbbreviation: "CMD", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-command" }, { classId: "calendar-necrotic-chronomancer", officialName: "Necrotic Chronomancer", primary: true, primaryAbbreviation: "NCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-necrotic" }, { classId: "calendar-quantum-chronomancer", officialName: "Quantum Chronomancer", primary: true, primaryAbbreviation: "QCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-quantum" }, { classId: "calendar-chronocommander", officialName: "ChronoCommander", primary: true, primaryAbbreviation: "CMD", alternativeAbbreviations: ["CC"], nicknames: [], familyId: "chrono-command" }, { classId: "calendar-continuum-chronomancer", officialName: "Continuum Chronomancer", primary: true, primaryAbbreviation: "QCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-quantum" }, { classId: "calendar-corrupted-chronomancer", officialName: "Corrupted Chronomancer", primary: true, primaryAbbreviation: "CCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-corrupted" }, { classId: "calendar-nechronomancer", officialName: "Nechronomancer", primary: true, primaryAbbreviation: "NCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-necrotic" }, { classId: "calendar-overworld-chronomancer", officialName: "Overworld Chronomancer", primary: true, primaryAbbreviation: "OCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-underworld" }, { classId: "calendar-timekeeper", officialName: "TimeKeeper", primary: true, primaryAbbreviation: "TK", alternativeAbbreviations: [], nicknames: [], familyId: "timekeeper-timekiller" }, { classId: "calendar-timekiller", officialName: "TimeKiller", primary: true, primaryAbbreviation: "TK", alternativeAbbreviations: [], nicknames: [], familyId: "timekeeper-timekiller" }, { classId: "calendar-timeless-chronomancer", officialName: "Timeless Chronomancer", primary: true, primaryAbbreviation: "TCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-corrupted" }, { classId: "calendar-underworld-chronomancer", officialName: "Underworld Chronomancer", primary: true, primaryAbbreviation: "UCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-underworld" }, { classId: "calendar-chrono-chaorruptor", officialName: "Chrono Chaorruptor", primary: true, primaryAbbreviation: "CCR", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-chaos" }, { classId: "calendar-chronocorruptor", officialName: "ChronoCorruptor", primary: true, primaryAbbreviation: "CCR", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-chaos" }, { classId: "calendar-chrono-dataknight", officialName: "Chrono DataKnight", primary: true, primaryAbbreviation: "CDK", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-dragon" }, { classId: "calendar-chrono-shadowslayer", officialName: "Chrono ShadowSlayer", primary: true, primaryAbbreviation: "CSS", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-shadow-gunslinger" }, { classId: "calendar-chrono-shadowhunter", officialName: "Chrono ShadowHunter", primary: true, primaryAbbreviation: "CSH", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-shadow-gunslinger" }, { classId: "calendar-chrono-dragonknight", officialName: "Chrono DragonKnight", primary: true, primaryAbbreviation: "CDK", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-dragon" }, { classId: "calendar-obsidian-paladin-chronomancer", officialName: "Obsidian Paladin Chronomancer", primary: true, primaryAbbreviation: "PCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-paladin" }, { classId: "calendar-paladin-chronomancer", officialName: "Paladin Chronomancer", primary: true, primaryAbbreviation: "PCM", alternativeAbbreviations: [], nicknames: [], familyId: "chrono-paladin" }, { classId: "swordmaster", officialName: "SwordMaster", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "blademaster" }, { classId: "swordmaster", officialName: "SwordMaster (Class) (AC)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "blademaster" }, { classId: "swordmaster", officialName: "SwordMaster (Class) (Merge)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "blademaster" }, { classId: "swordmaster", officialName: "BladeMaster (Class) (0 AC)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "blademaster" }, { classId: "swordmaster", officialName: "BladeMaster (Class) (AC)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "blademaster" }, { classId: "infinite-dark-caster", officialName: "Infinite Dark Caster", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "evolved-dark-caster" }, { classId: "infinite-dark-caster", officialName: "Infinite Legion Dark Caster", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "evolved-dark-caster" }, { classId: "infinite-dark-caster", officialName: "Infinite Dark Caster (AC)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "evolved-dark-caster" }, { classId: "infinite-dark-caster", officialName: "Infinite Dark Caster (0 AC)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "evolved-dark-caster" }, { classId: "infinite-dark-caster", officialName: "Evolved Dark Caster", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "evolved-dark-caster" }, { classId: "infinite-dark-caster", officialName: "Legion Evolved Dark Caster (Class)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "evolved-dark-caster" }, { classId: "immortal-dark-caster", officialName: "Immortal Dark Caster", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "dark-caster" }, { classId: "immortal-dark-caster", officialName: "Immortal Dark Caster (Class) (AC)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "dark-caster" }, { classId: "immortal-dark-caster", officialName: "Immortal Dark Caster (Class) (0 AC)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "dark-caster" }, { classId: "immortal-dark-caster", officialName: "Dark Caster (Class)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "dark-caster" }, { classId: "timeless-dark-caster", officialName: "Timeless Dark Caster", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "dark-caster" }, { classId: "timeless-dark-caster", officialName: "Timeless Dark Caster (AC)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "dark-caster" }, { classId: "timeless-dark-caster", officialName: "Timeless Dark Caster (0 AC)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "dark-caster" }, { classId: "timeless-dark-caster", officialName: "Timeless Dark Caster (Quest)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "dark-caster" }, { classId: "timeless-dark-caster", officialName: "Arcane Dark Caster", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "dark-caster" }, { classId: "timeless-dark-caster", officialName: "Mystical Dark Caster", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "dark-caster" }, { classId: "swordmaster-assassin", officialName: "SwordMaster Assassin", primary: true, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "blademaster" }, { classId: "swordmaster-assassin", officialName: "SwordMaster Assassin (AC)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "blademaster" }, { classId: "swordmaster-assassin", officialName: "SwordMaster Assassin (0 AC)", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "blademaster" }, { classId: "swordmaster-assassin", officialName: "BladeMaster Assassin", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "blademaster" }, { classId: "legion-swordmaster-assassin", officialName: "Legion SwordMaster Assassin", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "blademaster" }, { classId: "legion-swordmaster-assassin", officialName: "Legion BladeMaster Assassin", primary: false, primaryAbbreviation: null, alternativeAbbreviations: [], nicknames: [], familyId: "blademaster" }];
 
 // src/lib/class-identity.ts
 var identities = [...abbreviations_runtime_default, {
@@ -3713,13 +3765,24 @@ var catalog_default = [
     codexVersion: "12.1",
     roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/deathknight-lord-merge",
     difficulty: "Midgame",
-    difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
+    difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m theo Level y\xEAu c\u1EA7u \u0111\xE3 x\xE1c minh (50); c\u1EA7n ti\u1EBFp t\u1EE5c r\xE0 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
     progressionTier: "Midgame",
     progressionTierVerification: {
       status: "unverified",
       confidence: "low",
-      evidence: []
+      evidence: [
+        {
+          kind: "level_requirement",
+          value: 50,
+          source: "https://aqwwiki.wikidot.com/deathknight-lord-merge"
+        },
+        {
+          kind: "level_requirement",
+          value: 50,
+          source: "https://aqwwiki.wikidot.com/deathknight-lord-merge"
+        }
+      ]
     },
     displayCategory: "Midgame"
   },
@@ -4023,9 +4086,14 @@ var catalog_default = [
     difficultyStatus: "editorial",
     progressionTier: "Endgame",
     progressionTierVerification: {
-      status: "unverified",
-      confidence: "low",
+      status: "editorial_inferred",
+      confidence: "medium",
       evidence: [
+        {
+          kind: "level_requirement",
+          value: 75,
+          source: "https://aqwwiki.wikidot.com/dragon-of-time-class"
+        },
         {
           kind: "quest_reward",
           value: "Hero's Heartbeat",
@@ -7799,6 +7867,11 @@ var catalog_default = [
         },
         {
           kind: "prerequisite",
+          value: "Must have purchased membership between October 1 and October 31, 2011.",
+          source: "https://aqwwiki.wikidot.com/sentinel"
+        },
+        {
+          kind: "prerequisite",
           value: "Must have purchased a membership any time from October 1st to October 31st, 2012.",
           source: "https://aqwwiki.wikidot.com/sentinel"
         },
@@ -7830,6 +7903,11 @@ var catalog_default = [
         {
           kind: "prerequisite",
           value: "Must have had active membership expiring on or after November 4, 2019.",
+          source: "https://aqwwiki.wikidot.com/sentinel"
+        },
+        {
+          kind: "prerequisite",
+          value: "Must have had active membership expiring on or after November 2, 2020.",
           source: "https://aqwwiki.wikidot.com/sentinel"
         },
         {
@@ -9078,7 +9156,7 @@ var catalog_default = [
     ],
     playstyle: "Gi\u1EEF n\xE9 b\u1EB1ng c\xE1ch x\xF3a Flash v\xE0 Revealed",
     acquisitionType: [],
-    acquisitionSummary: "Legacy \xB7 Ho\xE0n th\xE0nh Quest: Yami no Ronin",
+    acquisitionSummary: "Ho\xE0n th\xE0nh Quest: Yami no Ronin",
     strengths: [],
     weaknesses: [],
     skills: [],
@@ -9117,12 +9195,27 @@ var catalog_default = [
     difficultyStatus: "editorial",
     progressionTier: "Lategame",
     progressionTierVerification: {
-      status: "unverified",
-      confidence: "low",
+      status: "editorial_inferred",
+      confidence: "medium",
       evidence: [
         {
           kind: "quest_reward",
           value: "Yami no Ronin",
+          source: "https://aqwwiki.wikidot.com/yami-no-ronin-class"
+        },
+        {
+          kind: "prerequisite",
+          value: "Complete Defeat the Underfiend to access the Yami no Ronin quest chain.",
+          source: "https://aqwwiki.wikidot.com/yami-no-ronin-class"
+        },
+        {
+          kind: "material",
+          value: "Yokai Sword Scroll \xD71",
+          source: "https://aqwwiki.wikidot.com/yami-no-ronin-class"
+        },
+        {
+          kind: "material",
+          value: "Blademaster Sword Scroll \xD71",
           source: "https://aqwwiki.wikidot.com/yami-no-ronin-class"
         }
       ]
@@ -9947,7 +10040,7 @@ var catalog_default = [
     slug: "paladinslayer-ps",
     aliases: [],
     name: "PaladinSlayer (PS)",
-    shortDescription: "PaladinSlayer d\xF9ng Morph \u0111\u1EC3 \xE9p \u0111\u1ECBch t\u1EA5n c\xF4ng m\xECnh v\xE0 c\u01B0\u1EDDng h\xF3a Decay, Shadow Grip.",
+    shortDescription: "PaladinSlayer d\xF9ng Morph \u0111\u1EC3 \xE9p \u0111\u1ECBch t\u1EA5n c\xF4ng m\xECnh v\xE0 ph\u1ED1i h\u1EE3p hi\u1EC7u \u1EE9ng c\u1EE7a Fear the Light, Shadow Grasp.",
     longDescription: "Voiduminance gi\u1EA3m kh\xE1ng s\xE1t th\u01B0\u01A1ng c\u1EE7a \u0111\u1ECBch v\xE0 \xE1p Morph ng\u1EAFn. Shadow Grasp c\xF3 cho\xE1ng c\xF9ng debuff, c\xF2n More Skulls t\u1EA1o l\xE1 ch\u1EAFn v\xE0 buff s\xE1t th\u01B0\u01A1ng/ch\xED m\u1EA1ng.",
     image: "class-paladinslayer-ps",
     role: [
@@ -10041,6 +10134,720 @@ var catalog_default = [
       ]
     },
     displayCategory: "HeroMart"
+  },
+  {
+    id: "swordmaster",
+    name: "SwordMaster",
+    slug: "swordmaster",
+    aliases: [
+      "blademaster"
+    ],
+    role: [
+      "Farming",
+      "DPS"
+    ],
+    playstyle: "C\u1EADn chi\u1EBFn n\xE9 \u0111\xF2n, xen k\u1EF9 n\u0103ng t\u1EA7m xa v\xE0 t\u1EADn d\u1EE5ng Technique.",
+    strengths: [
+      "Bladefury \u0111\xE1nh t\u1ED1i \u0111a b\u1ED1n \u0111\u1ECBch.",
+      "Uke Negashi l\xE0m m\u1EDBi Technique."
+    ],
+    weaknesses: [
+      "Hi\u1EC7u \u1EE9ng c\u1EE7a Nukiuchi c\xF3 x\xE1c su\u1EA5t ngo\xE0i c\u1EEDa s\u1ED5 Technique."
+    ],
+    shortDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\u1EADt l\xFD d\xF9ng n\xE9 \u0111\xF2n \u0111\u1EC3 h\u1ED3i HP v\xE0 Mana. Technique b\u1ED5 sung s\xE1t th\u01B0\u01A1ng theo th\u1EDDi gian v\xE0 \u1ED5n \u0111\u1ECBnh hi\u1EC7u \u1EE9ng x\xE1c su\u1EA5t c\u1EE7a \u0111\xF2n k\u1EBF ti\u1EBFp.",
+    longDescription: "B\u1ED9 k\u1EF9 n\u0103ng v\u1EADt l\xFD d\xF9ng n\xE9 \u0111\xF2n \u0111\u1EC3 h\u1ED3i HP v\xE0 Mana. Technique b\u1ED5 sung s\xE1t th\u01B0\u01A1ng theo th\u1EDDi gian v\xE0 \u1ED5n \u0111\u1ECBnh hi\u1EC7u \u1EE9ng x\xE1c su\u1EA5t c\u1EE7a \u0111\xF2n k\u1EBF ti\u1EBFp.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/swordmaster-class-ac",
+    normalEnhancement: "Thief",
+    image: "class-swordmaster",
+    bodyUrl: "/content/classes/swordmaster.json",
+    acquisitionType: [
+      "ac-shop",
+      "token",
+      "questline"
+    ],
+    acquisitionSummary: "2,000 ACs \xB7 Class Shop \xB7 Game Menu / Class Shop \xB7 +3 ph\u01B0\u01A1ng \xE1n",
+    skills: [],
+    obtainSteps: [],
+    combos: [],
+    relatedClasses: [],
+    sources: [
+      {
+        id: "phase03a-wiki",
+        title: "SwordMaster \u2014 AQWorlds Wiki",
+        url: "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+        type: "wiki",
+        verification: "checked",
+        verifiedAt: "2026-12-02"
+      },
+      {
+        id: "phase03a-patch",
+        title: "Artix Class Balance \xB7 2026-03-06",
+        url: "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+        type: "official",
+        verification: "checked",
+        verifiedAt: "2026-12-02"
+      },
+      {
+        id: "phase03a-lineage",
+        title: "Artix Class lineage",
+        url: "https://www.aq.com/gamedesignnotes/date/2020/03",
+        type: "official",
+        verification: "checked",
+        verifiedAt: "2026-12-02"
+      },
+      {
+        id: "phase03b-community",
+        title: "CLASS GUIDE \xB7 AQW Vietnam",
+        url: "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit?tab=t.0",
+        type: "community-guide",
+        verification: "community",
+        verifiedAt: "2026-12-02"
+      }
+    ],
+    lastVerified: "2026-12-02",
+    status: "\u0110ang c\u1EADp nh\u1EADt",
+    accent: "#b7c8c3",
+    featured: false,
+    skillCount: 8,
+    codexVersion: "12.1",
+    difficulty: "Midgame",
+    difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
+    difficultyStatus: "editorial",
+    progressionTier: "Midgame",
+    progressionTierVerification: {
+      status: "editorial_inferred",
+      confidence: "medium",
+      evidence: [
+        {
+          kind: "prerequisite",
+          value: "Ho\xE0n th\xE0nh Fail to the King.",
+          source: "https://aqwwiki.wikidot.com/swordmaster-class-ac"
+        },
+        {
+          kind: "material",
+          value: "Legion Token \xD72000",
+          source: "https://aqwwiki.wikidot.com/swordmaster-class-merge"
+        },
+        {
+          kind: "quest_reward",
+          value: "SwordMaster Class",
+          source: "https://aqwwiki.wikidot.com/swordmaster-class-merge"
+        },
+        {
+          kind: "prerequisite",
+          value: "Gi\u1EEF BladeMaster (Class) (AC) v\u1EDBi \xEDt nh\u1EA5t 1 Class Point.",
+          source: "https://aqwwiki.wikidot.com/swordmaster-class-merge"
+        },
+        {
+          kind: "quest_reward",
+          value: "SwordMaster Class",
+          source: "https://aqwwiki.wikidot.com/swordmaster-class-merge"
+        },
+        {
+          kind: "prerequisite",
+          value: "Gi\u1EEF BladeMaster (Class) (0 AC) v\u1EDBi \xEDt nh\u1EA5t 1 Class Point.",
+          source: "https://aqwwiki.wikidot.com/swordmaster-class-merge"
+        }
+      ]
+    },
+    displayCategory: "Midgame"
+  },
+  {
+    id: "infinite-dark-caster",
+    name: "Infinite Dark Caster",
+    slug: "infinite-dark-caster",
+    aliases: [
+      "infinite-legion-dark-caster",
+      "evolved-dark-caster",
+      "legion-evolved-dark-caster"
+    ],
+    role: [
+      "Farming",
+      "Healer"
+    ],
+    playstyle: "D\xF9ng k\u1EF9 n\u0103ng t\u1EA7m xa \u0111\xE1nh nhi\u1EC1u \u0111\u1ECBch, gom Souls r\u1ED3i ch\u1ECDn l\xFAc h\u1ED3i m\xE1u.",
+    strengths: [
+      "Ba k\u1EF9 n\u0103ng t\u1EA7m xa \u0111\xE1nh t\u1ED1i \u0111a ba \u0111\u1ECBch.",
+      "Stygian Pact h\u1ED3i m\xE1u cho nhi\u1EC1u \u0111\u1ED3ng minh."
+    ],
+    weaknesses: [
+      "Stygian Pact ti\xEAu to\xE0n b\u1ED9 Souls."
+    ],
+    shortDescription: "K\u1EBF th\u1EEBa b\u1ED9 Evolved Dark Caster. Thu Souls t\u1EEB k\u1EF9 n\u0103ng g\xE2y s\xE1t th\u01B0\u01A1ng \u0111\u1EC3 t\u0103ng hi\u1EC7u qu\u1EA3 Stygian Pact. Mana h\u1ED3i khi \u0111\xE1nh tr\xFAng, t\xF9y s\xE1t th\u01B0\u01A1ng so v\u1EDBi t\u1ED5ng HP c\u1EE7a m\xECnh.",
+    longDescription: "K\u1EBF th\u1EEBa b\u1ED9 Evolved Dark Caster. Thu Souls t\u1EEB k\u1EF9 n\u0103ng g\xE2y s\xE1t th\u01B0\u01A1ng \u0111\u1EC3 t\u0103ng hi\u1EC7u qu\u1EA3 Stygian Pact. Mana h\u1ED3i khi \u0111\xE1nh tr\xFAng, t\xF9y s\xE1t th\u01B0\u01A1ng so v\u1EDBi t\u1ED5ng HP c\u1EE7a m\xECnh.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+    normalEnhancement: "Wizard",
+    image: "class-infinite-dark-caster",
+    bodyUrl: "/content/classes/infinite-dark-caster.json",
+    acquisitionType: [
+      "ac-shop",
+      "token",
+      "questline"
+    ],
+    acquisitionSummary: "Merge t\u1EA1i: Undead Legion Merge \xB7 +5 ph\u01B0\u01A1ng \xE1n",
+    skills: [],
+    obtainSteps: [],
+    combos: [],
+    relatedClasses: [],
+    sources: [
+      {
+        id: "phase03a-wiki",
+        title: "Infinite Dark Caster \u2014 AQWorlds Wiki",
+        url: "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+        type: "wiki",
+        verification: "checked",
+        verifiedAt: "2026-12-02"
+      },
+      {
+        id: "phase03a-patch",
+        title: "Artix Class Balance \xB7 2026-03-13",
+        url: "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+        type: "official",
+        verification: "checked",
+        verifiedAt: "2026-12-02"
+      },
+      {
+        id: "phase03a-lineage",
+        title: "Artix Class lineage",
+        url: "https://www.aq.com/gamedesignnotes/date/2019/03",
+        type: "official",
+        verification: "checked",
+        verifiedAt: "2026-12-02"
+      },
+      {
+        id: "phase03b-community",
+        title: "CLASS GUIDE \xB7 AQW Vietnam",
+        url: "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit?tab=t.0",
+        type: "community-guide",
+        verification: "community",
+        verifiedAt: "2026-12-02"
+      }
+    ],
+    lastVerified: "2026-12-02",
+    status: "\u0110ang c\u1EADp nh\u1EADt",
+    accent: "#b7c8c3",
+    featured: false,
+    skillCount: 8,
+    codexVersion: "12.1",
+    difficulty: "Midgame",
+    difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
+    difficultyStatus: "editorial",
+    progressionTier: "Midgame",
+    progressionTierVerification: {
+      status: "editorial_inferred",
+      confidence: "medium",
+      evidence: [
+        {
+          kind: "material",
+          value: "Legion Token \xD72000",
+          source: "https://aqwwiki.wikidot.com/infinite-legion-dark-caster"
+        },
+        {
+          kind: "material",
+          value: "Legion Token \xD72000",
+          source: "https://aqwwiki.wikidot.com/infinite-legion-dark-caster"
+        },
+        {
+          kind: "prerequisite",
+          value: "C\xF3 quy\u1EC1n truy c\u1EADp Dark Rider Chest Pet 2019.",
+          source: "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+        },
+        {
+          kind: "quest_reward",
+          value: "Unlock the Infinite Dark Caster (Evolved)",
+          source: "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+        },
+        {
+          kind: "prerequisite",
+          value: "Gi\u1EEF Evolved Dark Caster v\u1EDBi \xEDt nh\u1EA5t 1 Class Point.",
+          source: "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+        },
+        {
+          kind: "material",
+          value: "Bone Sigil \xD71",
+          source: "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+        },
+        {
+          kind: "quest_reward",
+          value: "Unlock the Infinite Dark Caster (Legion)",
+          source: "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+        },
+        {
+          kind: "prerequisite",
+          value: "Gi\u1EEF Legion Evolved Dark Caster (Class) v\u1EDBi \xEDt nh\u1EA5t 1 Class Point.",
+          source: "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+        },
+        {
+          kind: "material",
+          value: "Bone Sigil \xD71",
+          source: "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+        }
+      ]
+    },
+    displayCategory: "Midgame"
+  },
+  {
+    id: "immortal-dark-caster",
+    name: "Immortal Dark Caster",
+    slug: "immortal-dark-caster",
+    aliases: [
+      "dark-caster",
+      "dark-caster-class"
+    ],
+    role: [
+      "DPS",
+      "Support"
+    ],
+    playstyle: "Nh\xE1nh Soul Charge k\u1EBFt h\u1EE3p h\u1ED3i m\xE1u \u0111\u1ED3ng minh v\u1EDBi s\xE1t th\u01B0\u01A1ng \u0111\u01A1n m\u1EE5c ti\xEAu.",
+    strengths: [
+      "Forbidden Rite h\u1ED3i m\xE1u nhi\u1EC1u \u0111\u1ED3ng minh.",
+      "C\xF3 th\u1EC3 gi\u1EA3m kh\xE1ng ph\xE9p c\u1EE7a m\u1ED9t m\u1EE5c ti\xEAu."
+    ],
+    weaknesses: [
+      "Forbidden Rite v\xE0 Legion Strike c\xF9ng ti\xEAu Soul Charge."
+    ],
+    shortDescription: "Hai \u1EA5n h\u1ED3n chuy\u1EC3n th\xE0nh Soul Charge \u0111\u1EC3 c\u01B0\u1EDDng h\xF3a h\u1ED3i m\xE1u ho\u1EB7c Legion Strike.",
+    longDescription: "Hai \u1EA5n h\u1ED3n chuy\u1EC3n th\xE0nh Soul Charge \u0111\u1EC3 c\u01B0\u1EDDng h\xF3a h\u1ED3i m\xE1u ho\u1EB7c Legion Strike.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac",
+    normalEnhancement: "Wizard",
+    image: "class-immortal-dark-caster",
+    bodyUrl: "/content/classes/immortal-dark-caster.json",
+    acquisitionType: [
+      "ac-shop",
+      "token",
+      "questline"
+    ],
+    acquisitionSummary: "2,000 ACs \xB7 Dage\u2019s Dark Birthday Shop \xB7 Dark Birthday / Game Menu \xB7 +3 ph\u01B0\u01A1ng \xE1n",
+    skills: [],
+    obtainSteps: [],
+    combos: [],
+    relatedClasses: [],
+    sources: [
+      {
+        id: "phase03a-wiki",
+        title: "Immortal Dark Caster \u2014 AQWorlds Wiki",
+        url: "https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac",
+        type: "wiki",
+        verification: "checked",
+        verifiedAt: "2026-12-02"
+      },
+      {
+        id: "phase03a-patch",
+        title: "Artix Class Balance \xB7 2026-03-06",
+        url: "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+        type: "official",
+        verification: "checked",
+        verifiedAt: "2026-12-02"
+      },
+      {
+        id: "phase03a-lineage",
+        title: "Artix Class lineage",
+        url: "https://www.aq.com/gamedesignnotes/date/2019/03",
+        type: "official",
+        verification: "checked",
+        verifiedAt: "2026-12-02"
+      },
+      {
+        id: "phase03b-community",
+        title: "CLASS GUIDE \xB7 AQW Vietnam",
+        url: "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit?tab=t.0",
+        type: "community-guide",
+        verification: "community",
+        verifiedAt: "2026-12-02"
+      }
+    ],
+    lastVerified: "2026-12-02",
+    status: "\u0110ang c\u1EADp nh\u1EADt",
+    accent: "#b7c8c3",
+    featured: false,
+    skillCount: 8,
+    codexVersion: "12.1",
+    difficulty: "Midgame",
+    difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
+    difficultyStatus: "editorial",
+    progressionTier: "Midgame",
+    progressionTierVerification: {
+      status: "editorial_inferred",
+      confidence: "medium",
+      evidence: [
+        {
+          kind: "prerequisite",
+          value: "C\xF3 quy\u1EC1n truy c\u1EADp Dark Rider Chest Pet 2019.",
+          source: "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac"
+        },
+        {
+          kind: "quest_reward",
+          value: "Unlock the Immortal Dark Caster",
+          source: "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac"
+        },
+        {
+          kind: "prerequisite",
+          value: "Gi\u1EEF Dark Caster (Class) v\u1EDBi \xEDt nh\u1EA5t 1 Class Point.",
+          source: "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac"
+        },
+        {
+          kind: "material",
+          value: "Bone Sigil \xD71",
+          source: "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac"
+        },
+        {
+          kind: "quest_reward",
+          value: "Obtain the Dark Caster Class",
+          source: "https://aqwwiki.wikidot.com/dark-caster-class"
+        },
+        {
+          kind: "prerequisite",
+          value: "Gi\u1EEF Classic Dark Caster (armor) trong kho.",
+          source: "https://aqwwiki.wikidot.com/dark-caster-class"
+        },
+        {
+          kind: "material",
+          value: "Legion Token \xD7200",
+          source: "https://aqwwiki.wikidot.com/dark-caster-class"
+        },
+        {
+          kind: "material",
+          value: "Tasty Cookie \xD71",
+          source: "https://aqwwiki.wikidot.com/dark-caster-class"
+        }
+      ]
+    },
+    displayCategory: "Midgame"
+  },
+  {
+    id: "timeless-dark-caster",
+    name: "Timeless Dark Caster",
+    slug: "timeless-dark-caster",
+    aliases: [
+      "arcane-dark-caster",
+      "mystical-dark-caster"
+    ],
+    role: [
+      "DPS",
+      "Solo"
+    ],
+    playstyle: "Duy tr\xEC DoT v\xE0 Pact tr\u01B0\u1EDBc c\u1EEDa s\u1ED5 Arcane Overwhelming.",
+    strengths: [
+      "C\xF3 h\u1ED3i ph\u1EE5c \u0111\u01A1n m\u1EE5c ti\xEAu t\u1EEB Dark Leech.",
+      "T\u0103ng s\xE1t th\u01B0\u01A1ng v\xE0 ph\xF2ng th\u1EE7 b\u1EB1ng Pact."
+    ],
+    weaknesses: [
+      "Trong Arcane Overwhelming kh\xF4ng d\xF9ng \u0111\u01B0\u1EE3c k\u1EF9 n\u0103ng t\u1ED1n Mana."
+    ],
+    shortDescription: "B\u1ED9 Arcane/Timeless d\xF9ng Consumed by Shadows \u0111\u1EC3 c\u01B0\u1EDDng h\xF3a Dark Pulse trong Arcane Overwhelming. Dark Leech cung c\u1EA5p h\u1ED3i ph\u1EE5c t\u1EEB s\xE1t th\u01B0\u01A1ng.",
+    longDescription: "B\u1ED9 Arcane/Timeless d\xF9ng Consumed by Shadows \u0111\u1EC3 c\u01B0\u1EDDng h\xF3a Dark Pulse trong Arcane Overwhelming. Dark Leech cung c\u1EA5p h\u1ED3i ph\u1EE5c t\u1EEB s\xE1t th\u01B0\u01A1ng.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/timeless-dark-caster-ac",
+    normalEnhancement: "Wizard",
+    image: "class-timeless-dark-caster",
+    bodyUrl: "/content/classes/timeless-dark-caster.json",
+    acquisitionType: [
+      "ac-shop",
+      "token",
+      "questline"
+    ],
+    acquisitionSummary: "2,000 ACs \xB7 Dage\u2019s Dark Birthday Shop \xB7 Dark Birthday / Game Menu \xB7 +4 ph\u01B0\u01A1ng \xE1n",
+    skills: [],
+    obtainSteps: [],
+    combos: [],
+    relatedClasses: [],
+    sources: [
+      {
+        id: "phase03a-wiki",
+        title: "Timeless Dark Caster \u2014 AQWorlds Wiki",
+        url: "https://aqwwiki.wikidot.com/timeless-dark-caster-ac",
+        type: "wiki",
+        verification: "checked",
+        verifiedAt: "2026-12-02"
+      },
+      {
+        id: "phase03a-patch",
+        title: "Artix Class Balance \xB7 2026-03-20",
+        url: "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+        type: "official",
+        verification: "checked",
+        verifiedAt: "2026-12-02"
+      },
+      {
+        id: "phase03a-lineage",
+        title: "Artix Class lineage",
+        url: "https://www.aq.com/gamedesignnotes/date/2019/03",
+        type: "official",
+        verification: "checked",
+        verifiedAt: "2026-12-02"
+      },
+      {
+        id: "phase03b-community",
+        title: "CLASS GUIDE \xB7 AQW Vietnam",
+        url: "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit?tab=t.0",
+        type: "community-guide",
+        verification: "community",
+        verifiedAt: "2026-12-02"
+      }
+    ],
+    lastVerified: "2026-12-02",
+    status: "\u0110ang c\u1EADp nh\u1EADt",
+    accent: "#b7c8c3",
+    featured: false,
+    skillCount: 8,
+    codexVersion: "12.1",
+    difficulty: "Midgame",
+    difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
+    difficultyStatus: "editorial",
+    progressionTier: "Midgame",
+    progressionTierVerification: {
+      status: "editorial_inferred",
+      confidence: "medium",
+      evidence: [
+        {
+          kind: "prerequisite",
+          value: "C\xF3 quy\u1EC1n truy c\u1EADp Dark Rider Chest Pet 2019.",
+          source: "https://aqwwiki.wikidot.com/timeless-dark-caster-0-ac"
+        },
+        {
+          kind: "quest_reward",
+          value: "Unlock the Timeless Dark Caster (Arcane)",
+          source: "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+        },
+        {
+          kind: "prerequisite",
+          value: "Gi\u1EEF Arcane Dark Caster v\u1EDBi \xEDt nh\u1EA5t 1 Class Point.",
+          source: "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+        },
+        {
+          kind: "material",
+          value: "Bone Sigil \xD71",
+          source: "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+        },
+        {
+          kind: "quest_reward",
+          value: "Unlock the Timeless Dark Caster (Mystical)",
+          source: "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+        },
+        {
+          kind: "prerequisite",
+          value: "Gi\u1EEF Mystical Dark Caster v\u1EDBi \xEDt nh\u1EA5t 1 Class Point.",
+          source: "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+        },
+        {
+          kind: "material",
+          value: "Bone Sigil \xD71",
+          source: "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+        },
+        {
+          kind: "material",
+          value: "Arcane Class Token \xD71",
+          source: "https://aqwwiki.wikidot.com/mystical-dark-caster"
+        }
+      ]
+    },
+    displayCategory: "Midgame"
+  },
+  {
+    id: "swordmaster-assassin",
+    name: "SwordMaster Assassin",
+    slug: "swordmaster-assassin",
+    aliases: [
+      "blademaster-assassin"
+    ],
+    role: [
+      "DPS",
+      "Farming"
+    ],
+    playstyle: "T\xEDch Prepared Strike trong Sheathe, sau \u0111\xF3 ch\u1ECDn c\xE1ch r\xFAt ki\u1EBFm ph\xF9 h\u1EE3p t\xECnh hu\u1ED1ng.",
+    strengths: [
+      "C\xF3 \u0111\xF2n r\xFAt ki\u1EBFm tr\xFAng t\u1ED1i \u0111a s\xE1u \u0111\u1ECBch.",
+      "C\xF3 th\u1EC3 ch\u1ECDn t\u0103ng ch\xED m\u1EA1ng ho\u1EB7c gi\u1EA3m kh\xE1ng c\u1EE7a m\u1EE5c ti\xEAu."
+    ],
+    weaknesses: [
+      "Sheathe kh\xF3a k\u1EF9 n\u0103ng g\xE2y s\xE1t th\u01B0\u01A1ng trong hai gi\xE2y."
+    ],
+    shortDescription: "Iaijutsu t\u1EA1o th\u1EBF tra ki\u1EBFm. Trong l\xFAc ch\u1EDD, Death\u2019s Dance chu\u1EA9n b\u1ECB nh\xE1t \u0111\u1EA7u. Simple Solution v\xE0 Umbral Shuriken cho hai hi\u1EC7u \u1EE9ng ri\xEAng khi r\xFAt ki\u1EBFm.",
+    longDescription: "Iaijutsu t\u1EA1o th\u1EBF tra ki\u1EBFm. Trong l\xFAc ch\u1EDD, Death\u2019s Dance chu\u1EA9n b\u1ECB nh\xE1t \u0111\u1EA7u. Simple Solution v\xE0 Umbral Shuriken cho hai hi\u1EC7u \u1EE9ng ri\xEAng khi r\xFAt ki\u1EBFm.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/swordmaster-assassin-ac",
+    normalEnhancement: "Thief",
+    image: "class-swordmaster-assassin",
+    bodyUrl: "/content/classes/swordmaster-assassin.json",
+    acquisitionType: [
+      "ac-shop",
+      "token",
+      "questline"
+    ],
+    acquisitionSummary: "2,000 ACs \xB7 Dage\u2019s Dark Birthday Shop \xB7 Dark Birthday / Game Menu \xB7 +1 ph\u01B0\u01A1ng \xE1n",
+    skills: [],
+    obtainSteps: [],
+    combos: [],
+    relatedClasses: [],
+    sources: [
+      {
+        id: "phase03a-wiki",
+        title: "SwordMaster Assassin \u2014 AQWorlds Wiki",
+        url: "https://aqwwiki.wikidot.com/swordmaster-assassin-ac",
+        type: "wiki",
+        verification: "checked",
+        verifiedAt: "2026-12-02"
+      },
+      {
+        id: "phase03a-patch",
+        title: "Artix Class Balance \xB7 2026-03-13",
+        url: "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+        type: "official",
+        verification: "checked",
+        verifiedAt: "2026-12-02"
+      },
+      {
+        id: "phase03a-lineage",
+        title: "Artix Class lineage",
+        url: "https://www.aq.com/gamedesignnotes/date/2020/03",
+        type: "official",
+        verification: "checked",
+        verifiedAt: "2026-12-02"
+      },
+      {
+        id: "phase03b-community",
+        title: "CLASS GUIDE \xB7 AQW Vietnam",
+        url: "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit?tab=t.0",
+        type: "community-guide",
+        verification: "community",
+        verifiedAt: "2026-12-02"
+      }
+    ],
+    lastVerified: "2026-12-02",
+    status: "\u0110ang c\u1EADp nh\u1EADt",
+    accent: "#b7c8c3",
+    featured: false,
+    skillCount: 8,
+    codexVersion: "12.1",
+    difficulty: "Midgame",
+    difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
+    difficultyStatus: "editorial",
+    progressionTier: "Midgame",
+    progressionTierVerification: {
+      status: "editorial_inferred",
+      confidence: "medium",
+      evidence: [
+        {
+          kind: "quest_reward",
+          value: "SwordMaster Assassin Class",
+          source: "https://aqwwiki.wikidot.com/swordmaster-assassin-0-ac"
+        },
+        {
+          kind: "prerequisite",
+          value: "Gi\u1EEF BladeMaster Assassin v\u1EDBi \xEDt nh\u1EA5t 1 Class Point.",
+          source: "https://aqwwiki.wikidot.com/swordmaster-assassin-0-ac"
+        }
+      ]
+    },
+    displayCategory: "Midgame"
+  },
+  {
+    id: "legion-swordmaster-assassin",
+    name: "Legion SwordMaster Assassin",
+    slug: "legion-swordmaster-assassin",
+    aliases: [
+      "legion-blademaster-assassin"
+    ],
+    role: [
+      "DPS",
+      "Farming"
+    ],
+    playstyle: "D\xF9ng Blood Arts cho nhi\u1EC1u m\u1EE5c ti\xEAu ho\u1EB7c \u0111\u1ED5i sang Burning Sensation \u0111\u1EC3 t\u1EADp trung ch\xED m\u1EA1ng.",
+    strengths: [
+      "K\u1EF9 n\u0103ng \u0111\xE1nh t\u1ED1i \u0111a ba \u0111\u1ECBch \u1EDF ch\u1EBF \u0111\u1ED9 nhi\u1EC1u m\u1EE5c ti\xEAu.",
+      "Consuming Blades h\u1ED3i HP theo s\u1ED1 m\u1EE5c ti\xEAu tr\xFAng \u0111\xF2n."
+    ],
+    weaknesses: [
+      "Blood Arts \u0111\xE1nh \u0111\u1ED5i HP v\xE0 ch\u1EB7n h\u1ED3i m\xE1u ngo\xE0i lifesteal.",
+      "Burning Sensation b\u1ECF AoE v\xE0 h\u1EA1 Dodge."
+    ],
+    shortDescription: "Hai tr\u1EA1ng th\xE1i c\u1EE7a River of Blood thay \u0111\u1ED5i ph\u1EA1m vi \u0111\xF2n \u0111\xE1nh, h\u1ED3i ph\u1EE5c v\xE0 \u0111\u1ED9 s\u1ED1ng s\xF3t. Diminished Steel c\xF3 th\u1EC3 k\u1EBFt th\xFAc Blood Arts.",
+    longDescription: "Hai tr\u1EA1ng th\xE1i c\u1EE7a River of Blood thay \u0111\u1ED5i ph\u1EA1m vi \u0111\xF2n \u0111\xE1nh, h\u1ED3i ph\u1EE5c v\xE0 \u0111\u1ED9 s\u1ED1ng s\xF3t. Diminished Steel c\xF3 th\u1EC3 k\u1EBFt th\xFAc Blood Arts.",
+    roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+    normalEnhancement: "Thief",
+    image: "class-legion-swordmaster-assassin",
+    bodyUrl: "/content/classes/legion-swordmaster-assassin.json",
+    acquisitionType: [
+      "ac-shop",
+      "token",
+      "questline"
+    ],
+    acquisitionSummary: "Merge t\u1EA1i: Dark Birthday Token Merge \xB7 +1 ph\u01B0\u01A1ng \xE1n",
+    skills: [],
+    obtainSteps: [],
+    combos: [],
+    relatedClasses: [],
+    sources: [
+      {
+        id: "phase03a-wiki",
+        title: "Legion SwordMaster Assassin \u2014 AQWorlds Wiki",
+        url: "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+        type: "wiki",
+        verification: "checked",
+        verifiedAt: "2026-12-02"
+      },
+      {
+        id: "phase03a-patch",
+        title: "Artix Class Balance \xB7 2026-03-20",
+        url: "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+        type: "official",
+        verification: "checked",
+        verifiedAt: "2026-12-02"
+      },
+      {
+        id: "phase03a-lineage",
+        title: "Artix Class lineage",
+        url: "https://www.aq.com/gamedesignnotes/date/2020/03",
+        type: "official",
+        verification: "checked",
+        verifiedAt: "2026-12-02"
+      }
+    ],
+    lastVerified: "2026-12-02",
+    status: "\u0110ang c\u1EADp nh\u1EADt",
+    accent: "#b7c8c3",
+    featured: false,
+    skillCount: 8,
+    codexVersion: "12.1",
+    difficulty: "Midgame",
+    difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
+    difficultyStatus: "editorial",
+    progressionTier: "Midgame",
+    progressionTierVerification: {
+      status: "editorial_inferred",
+      confidence: "medium",
+      evidence: [
+        {
+          kind: "material",
+          value: "Legion Token \xD75000",
+          source: "https://aqwwiki.wikidot.com/legion-swordmaster-assassin"
+        },
+        {
+          kind: "material",
+          value: "Obsidian Rock \xD7300",
+          source: "https://aqwwiki.wikidot.com/legion-swordmaster-assassin"
+        },
+        {
+          kind: "quest_reward",
+          value: "Legion SwordMaster Assassin Class",
+          source: "https://aqwwiki.wikidot.com/legion-swordmaster-assassin"
+        },
+        {
+          kind: "prerequisite",
+          value: "Gi\u1EEF Legion BladeMaster Assassin v\u1EDBi \xEDt nh\u1EA5t 1 Class Point.",
+          source: "https://aqwwiki.wikidot.com/legion-swordmaster-assassin"
+        },
+        {
+          kind: "material",
+          value: "Legion Token \xD75000",
+          source: "https://aqwwiki.wikidot.com/legion-blademaster-assassin"
+        },
+        {
+          kind: "material",
+          value: "Obsidian Rock \xD7300",
+          source: "https://aqwwiki.wikidot.com/legion-blademaster-assassin"
+        }
+      ]
+    },
+    displayCategory: "Midgame"
   },
   {
     id: "calendar-chrono-commandant",
@@ -11298,8 +12105,8 @@ var catalog_default = [
           source: "https://aqwwiki.wikidot.com/chrono-shadowhunter"
         },
         {
-          kind: "material",
-          value: "HeroPoint \xD75",
+          kind: "prerequisite",
+          value: "Must have the 2024 Timelock Key (Misc) in your inventory.",
           source: "https://aqwwiki.wikidot.com/chrono-shadowhunter"
         },
         {
@@ -11436,13 +12243,13 @@ var catalog_default = [
           source: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class"
         },
         {
-          kind: "material",
-          value: "HeroPoint \xD75",
+          kind: "prerequisite",
+          value: "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart.",
           source: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class"
         },
         {
-          kind: "material",
-          value: "HeroPoint \xD75",
+          kind: "prerequisite",
+          value: "Must have the 2023 Timelock Key (Misc) in your inventory.",
           source: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class"
         },
         {
@@ -11510,6 +12317,11 @@ var catalog_default = [
         {
           kind: "prerequisite",
           value: 'Must have purchased the 2023 Artix Calendar "BattleOn Forever" Poster - Regular Edition from Heromart.',
+          source: "https://aqwwiki.wikidot.com/paladin-chronomancer-class"
+        },
+        {
+          kind: "prerequisite",
+          value: "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart.",
           source: "https://aqwwiki.wikidot.com/paladin-chronomancer-class"
         }
       ]
@@ -12761,6 +13573,96 @@ var portraits_default = [
     height: 580,
     sourceUrl: "https://aqwwiki.wikidot.com/paladin-chronomancer-class",
     verificationStatus: "verified"
+  },
+  {
+    id: "class-swordmaster",
+    classId: "swordmaster",
+    name: "SwordMaster",
+    imagePath: "/images/aqw/classes/7ee19a48dde0427168888c.png",
+    width: 377,
+    height: 614,
+    sha256: "7ee19a48dde0427168888c3b2b9f78c02f8ae57f690f6139fbf6454cce512a50",
+    sourceUrl: "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+    originalImageUrl: "https://i.imgur.com/G2YkurI.png",
+    verificationStatus: "verified",
+    verificationMethod: "Exact Wiki Class appearance panel; PNG decoded with sips. SwordMaster family shares artwork where each page links the same image.",
+    usageStatus: "approved_noncommercial",
+    policyUrl: "https://www.artix.com/community/brand-and-assets-usage/"
+  },
+  {
+    id: "class-infinite-dark-caster",
+    classId: "infinite-dark-caster",
+    name: "Infinite Dark Caster",
+    imagePath: "/images/aqw/classes/add0ac53207d2094f15889.png",
+    width: 398,
+    height: 569,
+    sha256: "add0ac53207d2094f15889407eac339d588d41e6c27e349f26091fe47f071b0f",
+    sourceUrl: "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+    originalImageUrl: "https://i.imgur.com/NPZUz6Y.png",
+    verificationStatus: "verified",
+    verificationMethod: "Exact Wiki Class appearance panel; PNG decoded with sips. SwordMaster family shares artwork where each page links the same image.",
+    usageStatus: "approved_noncommercial",
+    policyUrl: "https://www.artix.com/community/brand-and-assets-usage/"
+  },
+  {
+    id: "class-immortal-dark-caster",
+    classId: "immortal-dark-caster",
+    name: "Immortal Dark Caster",
+    imagePath: "/images/aqw/classes/de88c2b7dc7423a3be39fd.png",
+    width: 380,
+    height: 577,
+    sha256: "de88c2b7dc7423a3be39fd580baa1500b81ac85ca5d0342f223a841c8504cc32",
+    sourceUrl: "https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac",
+    originalImageUrl: "https://i.imgur.com/DeERdRC.png",
+    verificationStatus: "verified",
+    verificationMethod: "Exact Wiki Class appearance panel; PNG decoded with sips. SwordMaster family shares artwork where each page links the same image.",
+    usageStatus: "approved_noncommercial",
+    policyUrl: "https://www.artix.com/community/brand-and-assets-usage/"
+  },
+  {
+    id: "class-timeless-dark-caster",
+    classId: "timeless-dark-caster",
+    name: "Timeless Dark Caster",
+    imagePath: "/images/aqw/classes/d6807957538b8cdcdf21f8.png",
+    width: 370,
+    height: 576,
+    sha256: "d6807957538b8cdcdf21f8d035d33e1f68b7724910e3cc6e636a40949be2b042",
+    sourceUrl: "https://aqwwiki.wikidot.com/timeless-dark-caster-ac",
+    originalImageUrl: "https://i.imgur.com/cg1j9f8.png",
+    verificationStatus: "verified",
+    verificationMethod: "Exact Wiki Class appearance panel; PNG decoded with sips. SwordMaster family shares artwork where each page links the same image.",
+    usageStatus: "approved_noncommercial",
+    policyUrl: "https://www.artix.com/community/brand-and-assets-usage/"
+  },
+  {
+    id: "class-swordmaster-assassin",
+    classId: "swordmaster-assassin",
+    name: "SwordMaster Assassin",
+    imagePath: "/images/aqw/classes/7ee19a48dde0427168888c.png",
+    width: 377,
+    height: 614,
+    sha256: "7ee19a48dde0427168888c3b2b9f78c02f8ae57f690f6139fbf6454cce512a50",
+    sourceUrl: "https://aqwwiki.wikidot.com/swordmaster-assassin-ac",
+    originalImageUrl: "https://i.imgur.com/G2YkurI.png",
+    verificationStatus: "verified",
+    verificationMethod: "Exact Wiki Class appearance panel; PNG decoded with sips. SwordMaster family shares artwork where each page links the same image.",
+    usageStatus: "approved_noncommercial",
+    policyUrl: "https://www.artix.com/community/brand-and-assets-usage/"
+  },
+  {
+    id: "class-legion-swordmaster-assassin",
+    classId: "legion-swordmaster-assassin",
+    name: "Legion SwordMaster Assassin",
+    imagePath: "/images/aqw/classes/7ee19a48dde0427168888c.png",
+    width: 377,
+    height: 614,
+    sha256: "7ee19a48dde0427168888c3b2b9f78c02f8ae57f690f6139fbf6454cce512a50",
+    sourceUrl: "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+    originalImageUrl: "https://i.imgur.com/G2YkurI.png",
+    verificationStatus: "verified",
+    verificationMethod: "Exact Wiki Class appearance panel; PNG decoded with sips. SwordMaster family shares artwork where each page links the same image.",
+    usageStatus: "approved_noncommercial",
+    policyUrl: "https://www.artix.com/community/brand-and-assets-usage/"
   }
 ];
 
@@ -13020,7 +13922,7 @@ function ClassCard({ profile }) {
           calendar_membership_default.some((e) => e.classId === profile.id) && /* @__PURE__ */ jsx8("small", { className: "calendar-year", children: family?.year || calendar_membership_default.filter((e) => e.classId === profile.id && e.year).map((e) => e.year).sort((a, b) => (a || 0) - (b || 0))[0] || "N\u0103m ch\u01B0a x\xE1c minh" }),
           /* @__PURE__ */ jsx8("h2", { children: name }),
           identity?.primaryAbbreviation && /* @__PURE__ */ jsx8("small", { className: "class-abbreviation", children: identity.primaryAbbreviation }),
-          /* @__PURE__ */ jsx8(ArrowRight2, { size: 18 })
+          /* @__PURE__ */ jsx8(ArrowRight2, { size: 18, "aria-hidden": "true" })
         ] })
       ]
     }
@@ -13085,12 +13987,15 @@ function ClassDirectory() {
     /* @__PURE__ */ jsx8("p", { className: "aqwvn-page-quip", "data-aqwvn-typo": "v1", children: "Ki\u1EBFm, ph\xE9p, khi\xEAn hay dao g\u0103m? Ch\u1ECDn Class cho h\u1EE3p tay tr\u01B0\u1EDBc \u0111\xE3. Boss kh\xF4ng quan t\xE2m b\u1EA1n m\u1EB7c \u0111\u1ED3 \u0111\u1EB9p \u0111\u1EBFn \u0111\xE2u \u0111\xE2u." }),
     /* @__PURE__ */ jsxs7("section", { className: "class-filter-panel", "aria-label": "T\xECm v\xE0 l\u1ECDc Class", children: [
       /* @__PURE__ */ jsxs7("label", { className: "class-search", children: [
-        /* @__PURE__ */ jsx8(Search, { size: 20 }),
+        /* @__PURE__ */ jsx8(Search, { size: 20, "aria-hidden": "true" }),
         /* @__PURE__ */ jsx8("span", { className: "sr-only", children: "T\xECm t\xEAn Class" }),
         /* @__PURE__ */ jsx8(
           "input",
           {
+            id: "class-search",
             type: "search",
+            name: "q",
+            autoComplete: "off",
             value: query,
             placeholder: "T\xECm Class, v\xED d\u1EE5 ArchPaladin\u2026",
             onChange: (e) => update(setQuery, e.target.value)
@@ -13113,7 +14018,7 @@ function ClassDirectory() {
                   setDifficulty("all");
                   setPage(1);
                 },
-                children: value === "all" ? "T\u1EA4T C\u1EA2" : value === "Calendar" ? "CALENDER" : value.toUpperCase()
+                children: value === "all" ? "T\u1EA5t c\u1EA3" : value
               },
               value
             )
@@ -23383,7 +24288,9 @@ var recovery_default = {
       accessRequirements: [
         "Level 75 tr\u1EDF l\xEAn \u0111\u1EC3 v\xE0o map."
       ],
-      questRequirements: [],
+      questRequirements: [
+        "The Molten Heart: Ch\u01B0a x\xE1c minh \u0111i\u1EC1u ki\u1EC7n nh\u1EADn ri\xEAng. Quest h\u1EB1ng ng\xE0y c\u1EE7a Anina c\u1EA7n n\u1ED9p Molten Heart \xD71 do Kasuko th\u1EA3 v\xE0 th\u01B0\u1EDFng Volcanic Essence \xD71."
+      ],
       images: {
         portrait: "challenge-kasuko"
       },
@@ -24408,6 +25315,13 @@ var recovery_default = {
           id: "monster",
           title: "Kasuko \u2014 Monster",
           url: "https://aqwwiki.wikidot.com/kasuko",
+          kind: "community",
+          verified: "2026-11-08"
+        },
+        {
+          id: "quest-access",
+          title: "The Molten Heart \u2014 Quest",
+          url: "https://aqwwiki.wikidot.com/anina-s-quests",
           kind: "community",
           verified: "2026-11-08"
         },
@@ -59028,9 +59942,9 @@ var roles = [
   { pattern: /DPS|damage dealer/i, label: "DPS", Icon: Swords }
 ];
 function roleFor(choice) {
-  const normalized2 = (name) => name.replace(/\([^)]*\)/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const normalized = (name) => name.replace(/\([^)]*\)/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
   const profile = classProfiles.find(
-    (p) => p.name.split(" - ").some((n) => normalized2(n) === normalized2(choice.name))
+    (p) => p.name.split(" - ").some((n) => normalized(n) === normalized(choice.name))
   );
   const resolvedRoles = choice.roles?.length ? choice.roles : profile?.role || [];
   const text2 = resolvedRoles.length ? resolvedRoles.join(" ") : choice.instructions.filter((t) => !/không.*(?:taunt|heal)/i.test(t)).join(" ");
@@ -59148,8 +60062,8 @@ function assignmentsFor(slug, teamId) {
 }
 
 // src/features/challenges/ChallengeCodex.tsx
-import { useEffect as useEffect8, useState as useState19 } from "react";
-import { ArrowLeft, Check as Check2, MapPin as MapPin3, ChevronRight as ChevronRight4, Swords as Swords8, ScrollText } from "lucide-react";
+import { useEffect as useEffect8, useState as useState21 } from "react";
+import { ArrowLeft, Check as Check2, MapPin as MapPin3, ChevronRight as ChevronRight3, Swords as Swords8, ScrollText as ScrollText2 } from "lucide-react";
 
 // src/content/challenges/catalog.json
 var catalog_default2 = [
@@ -70570,14 +71484,14 @@ function monsterDisplayName(monster) {
 
 // src/features/ultra/EnemyInspection.tsx
 import {
-  ChevronDown as ChevronDown3,
-  Clock3 as Clock33,
+  ChevronDown as ChevronDown2,
+  Clock3 as Clock34,
   HeartPulse as HeartPulse2,
   Shield as Shield8,
   Swords as Swords6,
   Zap as Zap2
 } from "lucide-react";
-import { useId as useId7, useState as useState17 } from "react";
+import { useId as useId7, useState as useState19 } from "react";
 
 // src/content/ultra/inspection.json
 var inspection_default = {
@@ -70638,11 +71552,11 @@ var inspection_default = {
         monsterId: "boss",
         name: "Counter Cast \u2192 Counter Attack",
         type: "Charge / Reflect",
-        activation: "Counter Cast ni\u1EC7m tr\u01B0\u1EDBc khi Counter Attack \u0111\u01B0\u1EE3c tung ra.",
+        activation: "Counter Cast ni\u1EC7m 2 gi\xE2y tr\u01B0\u1EDBc khi Ezrajal d\xF9ng Counter Attack.",
         cooldown: "40 gi\xE2y",
         playerEffects: [],
         bossEffects: [
-          "Counter Attack khi\u1EBFn boss ch\u1EB7n v\xE0 ph\u1EA3n s\xE1t th\u01B0\u01A1ng trong th\u1EDDi gian hi\u1EC7u l\u1EF1c."
+          "Counter Attack v\xF4 hi\u1EC7u h\xF3a s\xE1t th\u01B0\u01A1ng nh\u1EADn v\xE0o v\xE0 ph\u1EA3n l\u1EA1i ng\u01B0\u1EDDi t\u1EA5n c\xF4ng trong 6 gi\xE2y."
         ],
         source: "https://aqwwiki.wikidot.com/ultra-ezrajal-monster",
         confidenceStatus: "needs_verification",
@@ -70895,11 +71809,11 @@ var inspection_default = {
         monsterId: "defense-drone",
         name: "Counter Attack",
         type: "Reflect",
-        activation: "Defense Drone ni\u1EC7m r\u1ED3i t\u1EF1 \xE1p d\u1EE5ng Counter Attack.",
+        activation: "M\u1ED7i 20 gi\xE2y, Defense Drone ni\u1EC7m 2 gi\xE2y r\u1ED3i t\u1EF1 \xE1p d\u1EE5ng Counter Attack.",
         cooldown: "20 gi\xE2y",
         playerEffects: [],
         bossEffects: [
-          "Defense Drone ph\u1EA3n s\xE1t th\u01B0\u01A1ng trong th\u1EDDi gian Counter Attack."
+          "Counter Attack ph\u1EA3n s\xE1t th\u01B0\u01A1ng l\u1EA1i ng\u01B0\u1EDDi t\u1EA5n c\xF4ng trong 6 gi\xE2y."
         ],
         source: "https://aqwwiki.wikidot.com/defense-drone",
         confidenceStatus: "needs_verification",
@@ -71311,9 +72225,9 @@ var inspection_default = {
         id: "contracts",
         monsterId: "boss",
         name: "Contracts of the Abyss",
-        activation: "L\u1EB7p theo chu k\u1EF3.",
+        activation: "H\u1ED3i chi\xEAu 7 gi\xE2y.",
         cooldown: "7 gi\xE2y",
-        damage: "Kh\xF4ng c\xF3 s\u1ED1 li\u1EC7u \u0111\xE1ng tin c\u1EADy tr\xEAn Wiki.",
+        damage: "Ch\u01B0a x\xE1c minh gi\xE1 tr\u1ECB s\xE1t th\u01B0\u01A1ng.",
         targets: "4 m\u1EE5c ti\xEAu",
         playerEffects: [
           "Contract of Frailty: gi\u1EA3m Defense 50% trong 10 gi\xE2y.",
@@ -71323,7 +72237,7 @@ var inspection_default = {
         source: "https://aqwwiki.wikidot.com/nulgath-the-archfiend",
         confidenceStatus: "needs_verification",
         bossEffects: [],
-        damageConfidenceStatus: "verified"
+        damageConfidenceStatus: "needs_verification"
       },
       {
         id: "wrath",
@@ -71870,7 +72784,7 @@ function normalizeThalunethSkill(input) {
 
 // src/content/ultra/thaluneth-v10-balance.json
 var thaluneth_v10_balance_default = {
-  schemaVersion: "11",
+  schemaVersion: "12",
   status: "custom-fan-design-not-official-aqw-data",
   bossSlug: "ultra-thaluneth",
   references: [
@@ -71906,13 +72820,13 @@ var thaluneth_v10_balance_default = {
       startsAtStacks: 0,
       maxStacks: 5,
       gains: [
-        "+1 n\u1EBFu Zone kh\xF4ng c\xF3 ng\u01B0\u1EDDi h\u1EE3p l\u1EC7 gi\u1EEF li\xEAn t\u1EE5c 4 gi\xE2y",
-        "+1 n\u1EBFu Drowned Choir ch\u01B0a b\u1ECB h\u1EA1 trong 18 gi\xE2y",
+        "+1 n\u1EBFu Zone th\u1EA5t b\u1EA1i t\u1EA1i th\u1EDDi \u0111i\u1EC3m t\u1EAFt s\xE1ng",
+        "+1 m\u1ED7i l\u1EA7n Choir d\xF9ng Extinction of the Nameless",
         "+1 khi Equation qu\xE1 t\u1EA3i \u1EDF 3 t\u1EA7ng (t\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i chu k\u1EF3 18 gi\xE2y)"
       ],
       reductions: [
         "-1 khi Zone \u0111\u01B0\u1EE3c ho\xE0n th\xE0nh h\u1EE3p l\u1EC7 (m\u1ED7i l\u1EA7n Zone t\u1ED1i \u0111a m\u1ED9t l\u1EA7n)",
-        "-1 khi Drowned Choir \u0111\u01B0\u1EE3c ph\xE1 trong th\u1EDDi h\u1EA1n (m\u1ED7i Drowned Choir t\u1ED1i \u0111a m\u1ED9t l\u1EA7n)"
+        "-1 khi h\u1EA1 Drowned Choir tr\u01B0\u1EDBc Nuke \u0111\u1EA7u ti\xEAn"
       ],
       atMaxStacks: "Migration \u0111\u1EA1t 5 stack, ni\u1EC7m 20 gi\xE2y.",
       playerPenaltyPerStack: {
@@ -71961,26 +72875,47 @@ var thaluneth_v10_balance_default = {
         "special-triggers"
       ],
       bossPausesWhileChoirAlive: false,
-      choirNukePausesBoss: false
+      choirNukePausesBoss: false,
+      allowMechanicOverlap: true,
+      zoneMayOverlap: [
+        "truth",
+        "listen",
+        "song"
+      ],
+      choirNukeMayOverlap: [
+        "hunter",
+        "catastrophe",
+        "finale",
+        "boss-special-casts"
+      ]
     },
     zone: {
       cooldownSeconds: 29,
-      requiredEligiblePlayers: 1,
-      continuousOccupancySeconds: 4,
       ineligibleEffects: [
         "Ones",
         "The Call"
       ],
-      deferWindowUntilClearOfPartyWideOnes: true,
       pausesCombat: false,
       success: {
         partyTideOfErosionRemoved: 2,
         holderEquationRemovedUpTo: 2,
-        phase3MigrationDelta: -1
+        phase3MigrationDelta: -1,
+        targets: "living-heroes"
       },
       failure: {
         partyMaxHpDamagePercent: 35,
-        phase3MigrationDelta: 1
+        phase3MigrationDelta: 1,
+        targets: "living-heroes"
+      },
+      requiredLivingHeroesInside: 1,
+      glowDurationSeconds: 4,
+      checksPositionAndStatusAt: "glow-end",
+      occupantsMustHoldFocus: false,
+      defersForOtherMechanics: false,
+      extendsForOtherMechanics: false,
+      dialogue: {
+        en: "Let one descend, while the others remain.",
+        vi: "H\xE3y \u0111\u1EC3 m\u1ED9t k\u1EBB b\u01B0\u1EDBc xu\u1ED1ng v\u1EF1c s\xE2u, trong khi nh\u1EEFng k\u1EBB c\xF2n l\u1EA1i \u1EDF l\u1EA1i."
       }
     },
     transition: {
@@ -72045,7 +72980,39 @@ var thaluneth_v10_balance_default = {
       castPriority: "evolution",
       preemption: "end-humanity-cast-and-vulnerability-without-refunding-consumed-migration",
       message: "All life shall return to the One."
-    }
+    },
+    heroDeath: {
+      resetAtLivingHeroes: 0,
+      clear: "encounter-debuffs-on-dead-hero-only",
+      directMonsterBenefits: false,
+      preserves: [
+        "boss-hp",
+        "choir-hp",
+        "phase",
+        "migration",
+        "monster-buffs",
+        "choir-stacks",
+        "other-hero-debuffs",
+        "timers",
+        "cooldowns",
+        "pending-special-casts"
+      ],
+      respawn: {
+        rejoin: true,
+        limit: null,
+        restoresClearedDebuffs: false,
+        affectedByMigration: true
+      },
+      reset: [
+        "boss-hp-to-max",
+        "phase-1",
+        "migration",
+        "timers",
+        "all-combat-state",
+        "initial-choir"
+      ]
+    },
+    phase3TimeLimitSeconds: 150
   },
   skills: {
     auto: {
@@ -72059,7 +73026,7 @@ var thaluneth_v10_balance_default = {
         "1.300\u20131.750"
       ],
       damageFormat: "range",
-      targets: "4 ng\u01B0\u1EDDi ch\u01A1i",
+      targets: "To\xE0n b\u1ED9 Hero c\xF2n s\u1ED1ng (t\u1ED1i \u0111a 4)",
       playerEffects: [
         "G\xE2y \xE1p l\u1EF1c s\xE1t th\u01B0\u01A1ng \u1ED5n \u0111\u1ECBnh l\xEAn c\u1EA3 \u0111\u1ED9i; kh\xF4ng t\u1EF1 t\u0103ng Migration."
       ],
@@ -72117,9 +73084,9 @@ var thaluneth_v10_balance_default = {
       ],
       damageType: "Status",
       damageFormat: "conditional",
-      targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+      targets: "To\xE0n b\u1ED9 Hero c\xF2n s\u1ED1ng (t\u1ED1i \u0111a 4)",
       playerEffects: [
-        "C\u1EA3 4 ng\u01B0\u1EDDi ch\u01A1i nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus.",
+        "M\u1ECDi Hero c\xF2n s\u1ED1ng nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus.",
         "Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1).",
         "Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt."
       ],
@@ -72159,23 +73126,24 @@ var thaluneth_v10_balance_default = {
       name: "Sanctuary of the Sunless Sea",
       type: "Zone / Cleanse",
       cooldown: "29 gi\xE2y",
-      activation: "H\u1ED3i chi\xEAu 29 gi\xE2y. D\u1EDDi c\u1EEDa s\u1ED5 ki\u1EC3m tra 4 gi\xE2y n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i, giao tranh v\u1EABn ti\u1EBFp di\u1EC5n.",
+      activation: "Zone ph\xE1t s\xE1ng 4 gi\xE2y. Ch\u1EC9 ki\u1EC3m tra v\u1ECB tr\xED v\xE0 tr\u1EA1ng th\xE1i c\u1EE7a ng\u01B0\u1EDDi c\xF2n s\u1ED1ng khi \xE1nh s\xE1ng t\u1EAFt. Zone c\xF3 th\u1EC3 tr\xF9ng Ones ho\u1EB7c The Call.",
       phaseDamage: [
-        "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng",
-        "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng",
-        "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng"
+        "35% HP t\u1ED1i \u0111a khi th\u1EA5t b\u1EA1i",
+        "35% HP t\u1ED1i \u0111a khi th\u1EA5t b\u1EA1i",
+        "35% HP t\u1ED1i \u0111a khi th\u1EA5t b\u1EA1i"
       ],
       damageType: "Mechanic",
-      damageFormat: "conditional",
-      targets: "M\u1ED9t ng\u01B0\u1EDDi gi\u1EEF Zone, hi\u1EC7u \u1EE9ng l\xE0m s\u1EA1ch \xE1p d\u1EE5ng c\u1EA3 \u0111\u1ED9i",
+      damageFormat: "max-hp",
+      targets: "Ki\u1EC3m tra ng\u01B0\u1EDDi c\xF2n s\u1ED1ng trong Zone. K\u1EBFt qu\u1EA3 \xE1p d\u1EE5ng cho ng\u01B0\u1EDDi c\xF2n s\u1ED1ng.",
       playerEffects: [
-        "M\u1ED9t ng\u01B0\u1EDDi kh\xF4ng mang Ones ho\u1EB7c The Call \u0111\u1EE9ng trong Zone li\xEAn t\u1EE5c 4 gi\xE2y.",
-        "Th\xE0nh c\xF4ng: x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation kh\u1ECFi ng\u01B0\u1EDDi \u0111\u1EE9ng Zone.",
-        "Phase 3: Zone h\u1EE3p l\u1EC7 gi\u1EA3m 1 Migration; th\u1EA5t b\u1EA1i t\u0103ng 1 Migration.",
-        "Th\u1EA5t b\u1EA1i: c\u1EA3 \u0111\u1ED9i ch\u1ECBu 35% HP t\u1ED1i \u0111a.",
-        "\u0110\u1ED9i h\xECnh \u0111\u1EC1 xu\u1EA5t khi Choir c\xF2n s\u1ED1ng: 1 ng\u01B0\u1EDDi gi\u1EEF boss trong Zone, 3 ng\u01B0\u1EDDi \u0111\xE1nh Choir ngo\xE0i Zone."
+        "Khi Zone t\u1EAFt, ph\u1EA3i c\xF3 \u0111\xFAng m\u1ED9t Hero c\xF2n s\u1ED1ng trong Zone v\xE0 Hero \u0111\xF3 kh\xF4ng mang Ones ho\u1EB7c The Call. M\u1ED9t Hero s\u1ED1ng s\xF3t v\u1EABn c\xF3 th\u1EC3 gi\u1EA3i Zone. Focus kh\xF4ng ph\u1EA3i \u0111i\u1EC1u ki\u1EC7n.",
+        "Th\xE0nh c\xF4ng: x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn m\u1ED7i Hero c\xF2n s\u1ED1ng v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi trong Zone. Pha 3 gi\u1EA3m 1 Migration.",
+        "Th\u1EA5t b\u1EA1i: m\u1ECDi Hero c\xF2n s\u1ED1ng ch\u1ECBu 35% HP t\u1ED1i \u0111a. Pha 3 t\u0103ng 1 Migration."
       ],
-      bossEffects: []
+      bossEffects: [
+        "Let one descend, while the others remain.",
+        "H\xE3y \u0111\u1EC3 m\u1ED9t k\u1EBB b\u01B0\u1EDBc xu\u1ED1ng v\u1EF1c s\xE2u, trong khi nh\u1EEFng k\u1EBB c\xF2n l\u1EA1i \u1EDF l\u1EA1i."
+      ]
     },
     song: {
       name: "Song of the We Many",
@@ -72188,7 +73156,7 @@ var thaluneth_v10_balance_default = {
         "1.900\u20132.500"
       ],
       damageFormat: "range",
-      targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+      targets: "To\xE0n b\u1ED9 Hero c\xF2n s\u1ED1ng (t\u1ED1i \u0111a 4)",
       playerEffects: [
         "\xC1p 1 t\u1EA7ng Tide of Erosion trong 24 gi\xE2y. Song c\u1ED9ng t\u1EA7ng \u0111\u1EBFn ng\u01B0\u1EE1ng 5.",
         "M\u1ED7i t\u1EA7ng Tide of Erosion: -6% Defense. Zone th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng cho c\u1EA3 \u0111\u1ED9i."
@@ -72216,7 +73184,7 @@ var thaluneth_v10_balance_default = {
         "2.900\u20133.800"
       ],
       damageFormat: "range",
-      targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+      targets: "To\xE0n b\u1ED9 Hero c\xF2n s\u1ED1ng (t\u1ED1i \u0111a 4)",
       playerEffects: [
         "B\u1ECF qua Focus, lu\xF4n tr\xFAng, kh\xF4ng ch\xED m\u1EA1ng.",
         "N\u1EBFu Drowned Choir c\xF2n s\u1ED1ng khi Catastrophe k\xEDch ho\u1EA1t: t\u0103ng 50% s\xE1t th\u01B0\u01A1ng Catastrophe.",
@@ -72240,7 +73208,7 @@ var thaluneth_v10_balance_default = {
         "3.500\u20134.500"
       ],
       damageFormat: "range",
-      targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
+      targets: "To\xE0n b\u1ED9 Hero c\xF2n s\u1ED1ng (t\u1ED1i \u0111a 4)",
       playerEffects: [
         "B\u1ECF qua Focus; kh\xF4ng th\u1EC3 n\xE9; kh\xF4ng ch\xED m\u1EA1ng.",
         "M\u1ED7i stack Migration gi\u1EA3m 30% damage g\xE2y ra b\u1EDFi ng\u01B0\u1EDDi ch\u01A1i, t\u0103ng damage nh\u1EADn v\xE0o th\xEAm 20% cho m\u1ED7i stack.",
@@ -72264,7 +73232,7 @@ var thaluneth_v10_balance_default = {
     damage: "100.000.000",
     damageFormat: "fixed",
     damageType: "True Damage",
-    targets: "T\u1EA5t c\u1EA3 ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng",
+    targets: "T\u1EA5t c\u1EA3 Hero c\xF2n s\u1ED1ng",
     playerEffects: [
       "\u0110\xF2n nuke g\xE2y \u0111\xFAng 100.000.000 True Damage cho t\u1EEBng m\u1EE5c ti\xEAu; lu\xF4n tr\xFAng, kh\xF4ng th\u1EC3 n\xE9, kh\xF4ng ch\xED m\u1EA1ng, b\u1ECF qua Focus/Taunt.",
       "Sau nuke, ng\u01B0\u1EDDi s\u1ED1ng s\xF3t nh\u1EADn DoT Extinction: 2.000.000 s\xE1t th\u01B0\u01A1ng m\u1ED7i 2 gi\xE2y trong 10 gi\xE2y."
@@ -72278,7 +73246,7 @@ var thaluneth_v10_balance_default = {
   choir: {
     monsterId: "drowned-choir",
     level: 100,
-    maxHp: 2e5,
+    maxHp: 3e5,
     baseDamageResistancePercent: 25,
     primaryDamageType: "Physical Damage",
     specialDamageType: "True Damage",
@@ -72301,7 +73269,6 @@ var thaluneth_v10_balance_default = {
         "cooldowns",
         "target",
         "focus",
-        "full-stack-timer",
         "nuke-timer"
       ],
       respawnsWithinPhase: false
@@ -72329,10 +73296,10 @@ var thaluneth_v10_balance_default = {
       ],
       transferable: false,
       preserveUnrelatedEffects: true,
-      reverseCompletedDamageOrHealing: false
+      reverseCompletedDamageOrHealing: false,
+      playerDebuffsAlsoClearOnHeroDeath: true,
+      preserveMigration: true
     },
-    fullStackSeconds: 15,
-    objectiveSeconds: 18,
     baselineAssumes: [
       "successful-hits",
       "uninterrupted-combat",
@@ -72353,7 +73320,7 @@ var thaluneth_v10_balance_default = {
         effects: {
           "Tidal Momentum": {
             target: "self",
-            stacks: 5,
+            stacks: "unlimited",
             modifiers: {
               Haste: 1
             },
@@ -72375,7 +73342,7 @@ var thaluneth_v10_balance_default = {
         effects: {
           "Predator's Insight": {
             target: "self",
-            stacks: 3,
+            stacks: "unlimited",
             modifiers: {
               "Crit Chance": 2,
               "Crit Damage": 1
@@ -72384,7 +73351,7 @@ var thaluneth_v10_balance_default = {
           },
           "Prey's Smell": {
             target: "hit-player",
-            stacks: 3,
+            stacks: "unlimited",
             modifiers: {
               "Damage Resistance": -2,
               "Hit Chance": -1
@@ -72442,7 +73409,7 @@ var thaluneth_v10_balance_default = {
         effects: {
           "Equation Break": {
             target: "self",
-            stacks: 3,
+            stacks: "unlimited",
             modifiers: {
               "All Out": 1,
               Haste: 1,
@@ -72451,14 +73418,15 @@ var thaluneth_v10_balance_default = {
             trigger: "successful-activation",
             maxStacksPerCast: 1
           },
-          Erosion: {
+          "Abyssal Wound": {
             target: "hit-player",
-            stacks: 3,
+            stacks: "unlimited",
             modifiers: {
               Dodge: -1,
               "All Out": -1
             },
-            trigger: "hit"
+            trigger: "hit",
+            localizedName: "V\u1EBFt th\u01B0\u01A1ng v\u1EF1c s\xE2u"
           },
           "Abyssal Precision (Crit Damage)": {
             target: "self",
@@ -72487,19 +73455,18 @@ var thaluneth_v10_balance_default = {
       controller: "drowned-choir",
       triggerSecondsAfterActivation: 18,
       requiresAlive: true,
-      maxActivationsPerPhase: 1,
+      maxActivationsPerPhase: "unlimited",
       damage: {
         type: "True Damage",
         targetMaxHpPercent: 20,
         fixed: true
       },
-      targets: "all-active-players",
+      targets: "all-living-heroes",
       alwaysHits: true,
       cannotDodge: true,
       cannotCrit: true,
       ignoresFocus: true,
       ignoresTaunt: true,
-      conditionalCooldown: true,
       stackRead: "snapshot-at-activation",
       consumesStacks: false,
       predatorInsight: {
@@ -72507,26 +73474,41 @@ var thaluneth_v10_balance_default = {
           "Crit Damage": 1,
           "Crit Chance": 0.5,
           "Hit Chance": 0.5
-        },
-        maxStacks: 3
+        }
       },
       dot: {
         type: "Damage over Time",
         trueDamage: false,
         tickSeconds: 2,
         damagePerCombinedStack: 50,
-        maxCombinedStacks: 6,
         effects: [
-          "Erosion",
-          "Prey's Smell"
+          "Prey's Smell",
+          "Abyssal Wound"
         ],
-        target: "each-affected-player"
+        target: "each-affected-player",
+        updateMode: "replace-per-hero",
+        clearsOn: [
+          "choir-death",
+          "affected-hero-death"
+        ]
       },
       tidalMomentum: {
-        damageResistancePercentPerStack: 1,
-        maxStacks: 5
+        damageResistancePercentPerStack: 1
       },
-      equationBreak: {
+      migration: {
+        phase: 3,
+        delta: 1,
+        everyActivation: true
+      },
+      despawnsChoir: false,
+      repeats: true,
+      pausesBossRotation: false,
+      cooldownSeconds: 18,
+      affectedByHaste: false,
+      cannotMiss: true,
+      ignoresDamageModifiers: true,
+      snapshotReplacesPreviousBonuses: true,
+      bossSupport: {
         target: "boss",
         healHp: 1e6,
         capHealingAtMaxHp: true,
@@ -72534,20 +73516,16 @@ var thaluneth_v10_balance_default = {
         modifiers: {
           "Hit Chance": 5,
           "Crit Chance": 5
-        }
-      },
-      migration: {
-        phase: 3,
-        delta: 1
-      },
-      despawnsChoir: false,
-      repeats: false,
-      pausesBossRotation: false
+        },
+        stacks: false,
+        clearsOn: "choir-death"
+      }
     },
     timelyClear: {
       phase: 3,
       beforeSeconds: 18,
-      migrationDelta: -1
+      migrationDelta: -1,
+      requiresNoNukeCast: true
     },
     passives: {
       "fathomless-instinct": {
@@ -72567,7 +73545,20 @@ var thaluneth_v10_balance_default = {
           "Crit Damage": 15
         }
       }
-    }
+    },
+    progressionSampleSeconds: [
+      0,
+      5,
+      15,
+      18,
+      36,
+      54,
+      72,
+      90,
+      108,
+      126,
+      144
+    ]
   }
 };
 
@@ -72633,15 +73624,15 @@ var thaluneth_encounter_default = {
       {
         key: "core-hp",
         label: "Drowned Choir \u2014 HP",
-        value: 2e5,
+        value: 3e5,
         explanation: "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song.",
         source: "aqwvnc-spec"
       },
       {
         key: "core-timeout",
-        label: "Th\u1EDDi h\u1EA1n h\u1EA1 Drowned Choir",
+        label: "Extinction of the Nameless \u2014 h\u1ED3i chi\xEAu",
         value: 18,
-        explanation: "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
+        explanation: "Extinction of the Nameless k\xEDch ho\u1EA1t l\u1EA7n \u0111\u1EA7u \u1EDF gi\xE2y 18 r\u1ED3i l\u1EB7p l\u1EA1i m\u1ED7i 18 gi\xE2y khi Choir c\xF2n s\u1ED1ng, b\u1EA5t k\u1EC3 Haste. M\u1ED7i l\u1EA7n g\xE2y \u0111\xFAng 20% HP t\u1ED1i \u0111a True Damage l\xEAn t\u1EEBng Hero c\xF2n s\u1ED1ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP) v\xE0 t\u0103ng 1 Migration \u1EDF Pha 3.",
         source: "aqwvnc-spec",
         unit: "gi\xE2y"
       },
@@ -72649,38 +73640,14 @@ var thaluneth_encounter_default = {
         key: "zone-players",
         label: "S\u1ED1 ng\u01B0\u1EDDi trong Zone",
         value: 1,
-        explanation: "M\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call trong c\u1EEDa s\u1ED5 ki\u1EC3m tra Zone.",
+        explanation: "Khi Zone t\u1EAFt, ph\u1EA3i c\xF3 \u0111\xFAng m\u1ED9t Hero c\xF2n s\u1ED1ng trong Zone v\xE0 Hero \u0111\xF3 kh\xF4ng mang Ones ho\u1EB7c The Call. M\u1ED9t Hero s\u1ED1ng s\xF3t v\u1EABn c\xF3 th\u1EC3 gi\u1EA3i Zone. Focus kh\xF4ng ph\u1EA3i \u0111i\u1EC1u ki\u1EC7n.",
         source: "aqwvnc-spec"
       },
       {
         key: "zone-duration",
-        label: "Th\u1EDDi gian \u0111\u1EE9ng Zone",
+        label: "Th\u1EDDi gian Zone ph\xE1t s\xE1ng",
         value: 4,
-        explanation: "\u0110\u1EE9ng Zone li\xEAn t\u1EE5c 4 gi\xE2y v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call. Th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi gi\u1EEF Zone. Pha 3 gi\u1EA3m 1 Migration.",
-        source: "aqwvnc-spec",
-        unit: "gi\xE2y"
-      },
-      {
-        key: "cycle-p1",
-        label: "Chu k\u1EF3 Pha 1",
-        value: 30,
-        explanation: "M\u1ED9t chu k\u1EF3 k\u1EF9 n\u0103ng ti\xEAu chu\u1EA9n.",
-        source: "aqwvnc-spec",
-        unit: "gi\xE2y"
-      },
-      {
-        key: "cycle-p2",
-        label: "Chu k\u1EF3 Pha 2",
-        value: 27,
-        explanation: "\xC1p l\u1EF1c nhanh h\u01A1n so v\u1EDBi Pha 1.",
-        source: "aqwvnc-spec",
-        unit: "gi\xE2y"
-      },
-      {
-        key: "cycle-p3",
-        label: "Chu k\u1EF3 Pha 3",
-        value: 24,
-        explanation: "\xC1p l\u1EF1c cao nh\u1EA5t, c\u1EA7n lu\xE2n phi\xEAn \u0111\xFAng.",
+        explanation: "Khi Zone t\u1EAFt, ph\u1EA3i c\xF3 \u0111\xFAng m\u1ED9t Hero c\xF2n s\u1ED1ng trong Zone v\xE0 Hero \u0111\xF3 kh\xF4ng mang Ones ho\u1EB7c The Call. M\u1ED9t Hero s\u1ED1ng s\xF3t v\u1EABn c\xF3 th\u1EC3 gi\u1EA3i Zone. Focus kh\xF4ng ph\u1EA3i \u0111i\u1EC1u ki\u1EC7n. Th\xE0nh c\xF4ng: x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn m\u1ED7i Hero c\xF2n s\u1ED1ng v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi trong Zone. Pha 3 gi\u1EA3m 1 Migration.",
         source: "aqwvnc-spec",
         unit: "gi\xE2y"
       },
@@ -72688,7 +73655,7 @@ var thaluneth_encounter_default = {
         key: "erosion-max",
         label: "Tide of Erosion \u2014 t\u1ED1i \u0111a",
         value: 8,
-        explanation: "M\u1ED7i stack gi\u1EA3m 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o; v\xF9ng \u0111\u1EE9ng \u0111\xFAng g\u1EE1 2 stack cho to\xE0n \u0111\u1ED9i.",
+        explanation: "M\u1ED7i stack gi\u1EA3m 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o; Zone th\xE0nh c\xF4ng g\u1EE1 2 t\u1EA7ng tr\xEAn m\u1ED7i Hero c\xF2n s\u1ED1ng.",
         source: "aqwvnc-spec"
       },
       {
@@ -72708,16 +73675,16 @@ var thaluneth_encounter_default = {
       },
       {
         key: "drowned-choir-outside-dps",
-        label: "Ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir b\xEAn ngo\xE0i Zone",
+        label: "Ng\u01B0\u1EDDi \u0111\xE1nh Choir ngo\xE0i Zone (\u0111\u1EC1 xu\u1EA5t)",
         value: 3,
-        explanation: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        explanation: "\u0110\u1ED9i \u0111\u1EE7 b\u1ED1n ng\u01B0\u1EDDi c\xF3 th\u1EC3 c\u1EED m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call v\xE0o Zone v\xE0 ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. Hero \u1EDF ngo\xE0i Zone \u0111\u01B0\u1EE3c \u0111\xE1nh Choir k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
         source: "aqwvnc-spec"
       },
       {
         key: "drowned-choir-zone-tank",
-        label: "Ng\u01B0\u1EDDi gi\u1EEF boss trong Zone",
+        label: "Ng\u01B0\u1EDDi v\xE0o Zone (\u0111\u1EC1 xu\u1EA5t)",
         value: 1,
-        explanation: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        explanation: "\u0110\u1ED9i \u0111\u1EE7 b\u1ED1n ng\u01B0\u1EDDi c\xF3 th\u1EC3 c\u1EED m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call v\xE0o Zone v\xE0 ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. Hero \u1EDF ngo\xE0i Zone \u0111\u01B0\u1EE3c \u0111\xE1nh Choir k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
         source: "aqwvnc-spec"
       }
     ],
@@ -72736,7 +73703,7 @@ var thaluneth_encounter_default = {
         name: "Tide of Erosion",
         phase: "To\xE0n tr\u1EADn",
         description: "M\u1ED7i 15 gi\xE2y, c\u1EA3 \u0111\u1ED9i nh\u1EADn m\u1ED9t stack Tide of Erosion (t\u1ED1i \u0111a 8). M\u1ED7i stack gi\u1EA3m 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o; \u1EDF 8 stack, \u0111\xF2n ti\u1EBFp theo k\xEDch ho\u1EA1t s\xF3ng di\u1EC7n r\u1ED9ng.",
-        counterStrategy: "\u0110\u1EE9ng Zone chu\u1EA9n x\xE1c \u0111\u1EC3 gi\u1EA3i 2 stack cho c\u1EA3 \u0111\u1ED9i; \u0111i\u1EC1u ti\u1EBFt h\u1ED3i m\xE1u v\xE0 \u01B0u ti\xEAn gi\u1EA3m stack.",
+        counterStrategy: "\u0110\u1EE9ng Zone chu\u1EA9n x\xE1c \u0111\u1EC3 gi\u1EA3i 2 t\u1EA7ng tr\xEAn m\u1ED7i Hero c\xF2n s\u1ED1ng; \u0111i\u1EC1u ti\u1EBFt h\u1ED3i m\xE1u v\xE0 \u01B0u ti\xEAn gi\u1EA3m stack.",
         severity: "danger",
         source: "aqwvnc-spec"
       },
@@ -72753,7 +73720,7 @@ var thaluneth_encounter_default = {
         id: "truth",
         name: "Ones",
         phase: "M\u1ECDi pha",
-        description: "C\u1EA3 4 ng\u01B0\u1EDDi ch\u01A1i nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus. Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1). Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt.",
+        description: "M\u1ECDi Hero c\xF2n s\u1ED1ng nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus. Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1). Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt.",
         counterStrategy: "Ng\u1EEBng \u0111\xE1nh boss trong 5 gi\xE2y. Ng\u01B0\u1EDDi ngo\xE0i Zone v\u1EABn \u0111\xE1nh \u0111\u01B0\u1EE3c Drowned Choir.",
         severity: "danger",
         source: "aqwvnc-spec"
@@ -72762,7 +73729,7 @@ var thaluneth_encounter_default = {
         id: "listen",
         name: "The Call",
         phase: "M\u1ECDi pha",
-        description: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+        description: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Hero mang The Call t\u1EA1i th\u1EDDi \u0111i\u1EC3m Zone t\u1EAFt s\u1EBD l\xE0m ki\u1EC3m tra th\u1EA5t b\u1EA1i n\u1EBFu l\xE0 ng\u01B0\u1EDDi duy nh\u1EA5t \u0111\u1EE9ng trong Zone. C\u1EED Hero s\u1EA1ch d\u1EA5u x\u1EED l\xFD Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
         counterStrategy: "\u0110i\u1EC1u h\u01B0\u1EDBng The Call b\u1EB1ng Focus. Ch\u1ECDn ng\u01B0\u1EDDi s\u1EA1ch d\u1EA5u \u0111\u1EC3 gi\u1EEF Zone.",
         severity: "danger",
         source: "aqwvnc-spec"
@@ -72771,8 +73738,8 @@ var thaluneth_encounter_default = {
         id: "zone",
         name: "Sanctuary of the Sunless Sea",
         phase: "M\u1ECDi pha",
-        description: "\u0110\u1EE9ng Zone li\xEAn t\u1EE5c 4 gi\xE2y v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call. Th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi gi\u1EEF Zone. Pha 3 gi\u1EA3m 1 Migration. Th\u1EA5t b\u1EA1i g\xE2y 35% HP t\u1ED1i \u0111a l\xEAn c\u1EA3 \u0111\u1ED9i. Pha 3 t\u0103ng 1 Migration. H\u1ED3i chi\xEAu 29 gi\xE2y. D\u1EDDi c\u1EEDa s\u1ED5 ki\u1EC3m tra 4 gi\xE2y n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i, giao tranh v\u1EABn ti\u1EBFp di\u1EC5n.",
-        counterStrategy: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        description: "Khi Zone t\u1EAFt, ph\u1EA3i c\xF3 \u0111\xFAng m\u1ED9t Hero c\xF2n s\u1ED1ng trong Zone v\xE0 Hero \u0111\xF3 kh\xF4ng mang Ones ho\u1EB7c The Call. M\u1ED9t Hero s\u1ED1ng s\xF3t v\u1EABn c\xF3 th\u1EC3 gi\u1EA3i Zone. Focus kh\xF4ng ph\u1EA3i \u0111i\u1EC1u ki\u1EC7n. Th\xE0nh c\xF4ng: x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn m\u1ED7i Hero c\xF2n s\u1ED1ng v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi trong Zone. Pha 3 gi\u1EA3m 1 Migration. Th\u1EA5t b\u1EA1i: m\u1ECDi Hero c\xF2n s\u1ED1ng ch\u1ECBu 35% HP t\u1ED1i \u0111a. Pha 3 t\u0103ng 1 Migration. H\u1ED3i chi\xEAu 29 gi\xE2y. Zone ph\xE1t s\xE1ng 4 gi\xE2y. Ch\u1EC9 ki\u1EC3m tra v\u1ECB tr\xED v\xE0 tr\u1EA1ng th\xE1i c\u1EE7a ng\u01B0\u1EDDi c\xF2n s\u1ED1ng khi \xE1nh s\xE1ng t\u1EAFt. Zone c\xF3 th\u1EC3 tr\xF9ng Ones ho\u1EB7c The Call.",
+        counterStrategy: "\u0110\u1ED9i \u0111\u1EE7 b\u1ED1n ng\u01B0\u1EDDi c\xF3 th\u1EC3 c\u1EED m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call v\xE0o Zone v\xE0 ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. Hero \u1EDF ngo\xE0i Zone \u0111\u01B0\u1EE3c \u0111\xE1nh Choir k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
         severity: "danger",
         source: "aqwvnc-spec"
       },
@@ -72780,7 +73747,7 @@ var thaluneth_encounter_default = {
         id: "song",
         name: "Song of the We Many",
         phase: "M\u1ECDi pha",
-        description: "\xC1p 1 t\u1EA7ng Tide of Erosion trong 24 gi\xE2y. Song c\u1ED9ng t\u1EA7ng \u0111\u1EBFn ng\u01B0\u1EE1ng 5. M\u1ED7i t\u1EA7ng Tide of Erosion: -6% Defense. Zone th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng cho c\u1EA3 \u0111\u1ED9i.",
+        description: "\xC1p 1 t\u1EA7ng Tide of Erosion trong 24 gi\xE2y. Song c\u1ED9ng t\u1EA7ng \u0111\u1EBFn ng\u01B0\u1EE1ng 5. M\u1ED7i t\u1EA7ng Tide of Erosion: -6% Defense. Zone th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng tr\xEAn m\u1ED7i Hero c\xF2n s\u1ED1ng.",
         counterStrategy: "H\u1ED3i m\xE1u tr\u01B0\u1EDBc nh\u1ECBp Song v\xE0 d\xF9ng Zone \u0111\u1EC3 gi\u1EA3m Tide of Erosion.",
         severity: "danger",
         source: "aqwvnc-spec"
@@ -72789,8 +73756,8 @@ var thaluneth_encounter_default = {
         id: "drowned-choir",
         name: "Drowned Choir",
         phase: "M\u1ECDi pha",
-        description: "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song. \u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
-        counterStrategy: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        description: "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song. Extinction of the Nameless k\xEDch ho\u1EA1t l\u1EA7n \u0111\u1EA7u \u1EDF gi\xE2y 18 r\u1ED3i l\u1EB7p l\u1EA1i m\u1ED7i 18 gi\xE2y khi Choir c\xF2n s\u1ED1ng, b\u1EA5t k\u1EC3 Haste. M\u1ED7i l\u1EA7n g\xE2y \u0111\xFAng 20% HP t\u1ED1i \u0111a True Damage l\xEAn t\u1EEBng Hero c\xF2n s\u1ED1ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP) v\xE0 t\u0103ng 1 Migration \u1EDF Pha 3.",
+        counterStrategy: "\u0110\u1ED9i \u0111\u1EE7 b\u1ED1n ng\u01B0\u1EDDi c\xF3 th\u1EC3 c\u1EED m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call v\xE0o Zone v\xE0 ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. Hero \u1EDF ngo\xE0i Zone \u0111\u01B0\u1EE3c \u0111\xE1nh Choir k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
         severity: "danger",
         source: "aqwvnc-spec"
       },
@@ -72829,13 +73796,22 @@ var thaluneth_encounter_default = {
         counterStrategy: "D\u1ED3n s\xE1t th\u01B0\u01A1ng trong c\u1EEDa s\u1ED5 20 gi\xE2y.",
         severity: "danger",
         source: "aqwvnc-spec"
+      },
+      {
+        id: "hero-death",
+        name: "Hero Death v\xE0 h\u1ED3i sinh",
+        phase: "M\u1ECDi pha",
+        description: "Hero t\u1EED tr\u1EADn \u0111\u01B0\u1EE3c x\xF3a to\xE0n b\u1ED9 debuff c\xE1 nh\xE2n c\u1EE7a encounter, k\u1EC3 c\u1EA3 Equation, Tide of Erosion, Ones, The Call, Prey\u2019s Smell, V\u1EBFt th\u01B0\u01A1ng v\u1EF1c s\xE2u, Oath of Drowning v\xE0 DoT t\u1EEB Extinction of the Nameless. Hero \u0111\u01B0\u1EE3c h\u1ED3i sinh nhi\u1EC1u l\u1EA7n v\xE0 c\xF3 th\u1EC3 chi\u1EBFn \u0111\u1EA5u ngay. Migration hi\u1EC7n t\u1EA1i v\u1EABn \xE1p d\u1EE5ng v\xE0 k\u1EF9 n\u0103ng sau \u0111\xF3 c\xF3 th\u1EC3 g\xE2y debuff m\u1EDBi.",
+        counterStrategy: "Boss v\xE0 Choir ti\u1EBFp t\u1EE5c t\u1EA5n c\xF4ng khi c\xF2n \xEDt nh\u1EA5t m\u1ED9t Hero. HP, pha, buff, Migration, stack Choir, cooldown, \u0111\u1ED3ng h\u1ED3 Pha 3 v\xE0 c\xE1c \u0111\xF2n \u0111ang ni\u1EC7m ti\u1EBFp t\u1EE5c theo nh\u1ECBp hi\u1EC7n t\u1EA1i. Hero t\u1EED tr\u1EADn kh\xF4ng t\u1EA1o h\u1ED3i m\xE1u, buff, Migration hay tri\u1EC7u h\u1ED3i Choir. Ch\u1EC9 khi to\xE0n b\u1ED9 Hero t\u1EED tr\u1EADn m\u1EDBi reset v\xEC Hero Death, \u0111\u01B0a boss v\u1EC1 8.000.000 HP \u1EDF Pha 1, t\xE1i k\xEDch ho\u1EA1t Choir v\xE0 \u0111\u1EB7t l\u1EA1i to\xE0n b\u1ED9 tr\u1EA1ng th\xE1i giao tranh. Pha 3 v\u1EABn c\xF3 gi\u1EDBi h\u1EA1n 150 gi\xE2y.",
+        severity: "danger",
+        source: "aqwvnc-spec"
       }
     ],
     recommendedTeams: [
       {
         id: "hunter-formation",
         title: "\u0110\u1ED9i h\xECnh khuy\u1EBFn ngh\u1ECB: 2 Taunt \xB7 1 Zone \xB7 1 DPS",
-        description: "\u0110\u1ED9i h\xECnh 4 ng\u01B0\u1EDDi: hai v\u1ECB tr\xED lu\xE2n phi\xEAn Taunt, m\u1ED9t v\u1ECB tr\xED x\u1EED l\xFD Zone v\xE0 m\u1ED9t v\u1ECB tr\xED g\xE2y s\xE1t th\u01B0\u01A1ng. \u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        description: "\u0110\u1ED9i h\xECnh 4 ng\u01B0\u1EDDi: hai v\u1ECB tr\xED lu\xE2n phi\xEAn Taunt, m\u1ED9t v\u1ECB tr\xED x\u1EED l\xFD Zone v\xE0 m\u1ED9t v\u1ECB tr\xED g\xE2y s\xE1t th\u01B0\u01A1ng. \u0110\u1ED9i \u0111\u1EE7 b\u1ED1n ng\u01B0\u1EDDi c\xF3 th\u1EC3 c\u1EED m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call v\xE0o Zone v\xE0 ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. Hero \u1EDF ngo\xE0i Zone \u0111\u01B0\u1EE3c \u0111\xE1nh Choir k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
         classes: [
           {
             className: "Chaos Avenger",
@@ -72852,7 +73828,7 @@ var thaluneth_encounter_default = {
             icon: "class-archpaladin",
             role: "Taunter B / h\u1ED3i m\xE1u / ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir ngo\xE0i Zone",
             enhancement: "",
-            notes: "Lu\xE2n phi\xEAn Taunt ngo\xE0i pha Drowned Choir; khi Drowned Choir xu\u1EA5t hi\u1EC7n \u0111\u1EE9ng ngo\xE0i Zone \u0111\xE1nh Drowned Choir v\xE0 h\u1ED7 tr\u1EE3 h\u1ED3i m\xE1u. N\u1EBFu c\xF3 Focus ph\xF9 h\u1EE3p, s\u1EB5n s\xE0ng nh\u1EADn l\u01B0\u1EE3t Zone tank khi \u0111\u1ED5i.",
+            notes: "Lu\xE2n phi\xEAn Taunt ngo\xE0i pha Drowned Choir; khi Drowned Choir xu\u1EA5t hi\u1EC7n \u0111\u1EE9ng ngo\xE0i Zone \u0111\xE1nh Drowned Choir v\xE0 h\u1ED7 tr\u1EE3 h\u1ED3i m\xE1u. S\u1EB5n s\xE0ng \u0111\u1ED5i l\u01B0\u1EE3t v\xE0o Zone khi s\u1EA1ch Ones/The Call.",
             alternatives: [
               "Paladin Chronomancer"
             ]
@@ -72862,7 +73838,7 @@ var thaluneth_encounter_default = {
             icon: "class-lord-of-order",
             role: "Support / ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir ngo\xE0i Zone",
             enhancement: "",
-            notes: "\u0110\u1EE9ng ngo\xE0i Zone v\xE0 \u0111\xE1nh Drowned Choir c\xF9ng \u0111\u1ED9i trong pha Drowned Choir; ki\u1EC3m so\xE1t buff khi mang The Call. Ch\u1EC9 nh\u1EADn vai Zone tank n\u1EBFu c\xF3 kh\u1EA3 n\u0103ng Focus/Taunt ph\xF9 h\u1EE3p.",
+            notes: "\u0110\u1EE9ng ngo\xE0i Zone v\xE0 \u0111\xE1nh Drowned Choir c\xF9ng \u0111\u1ED9i trong pha Drowned Choir; ki\u1EC3m so\xE1t buff khi mang The Call. C\xF3 th\u1EC3 x\u1EED l\xFD Zone khi c\xF2n s\u1ED1ng v\xE0 s\u1EA1ch Ones/The Call.",
             alternatives: []
           },
           {
@@ -72870,7 +73846,7 @@ var thaluneth_encounter_default = {
             icon: "",
             role: "DPS / ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir ngo\xE0i Zone",
             enhancement: "",
-            notes: "\u0110\u1EE9ng ngo\xE0i Zone, d\u1ED3n s\xE1t th\u01B0\u01A1ng Drowned Choir trong 18 gi\xE2y; n\u1EBFu d\xEDnh Ones v\u1EABn \u0111\xE1nh Drowned Choir \u0111\u01B0\u1EE3c, nh\u01B0ng kh\xF4ng \u0111\xE1nh boss.",
+            notes: "\u0110\u1EE9ng ngo\xE0i Zone, \u01B0u ti\xEAn h\u1EA1 Drowned Choir tr\u01B0\u1EDBc Nuke \u0111\u1EA7u ti\xEAn; n\u1EBFu d\xEDnh Ones v\u1EABn \u0111\xE1nh Drowned Choir \u0111\u01B0\u1EE3c, nh\u01B0ng kh\xF4ng \u0111\xE1nh boss.",
             alternatives: [
               "Arcana Invoker"
             ]
@@ -72881,15 +73857,15 @@ var thaluneth_encounter_default = {
           "Ones 5 gi\xE2y: ng\u1EEBng \u0111\xE1nh boss, tr\xE1nh chuy\u1EC3n damage th\xE0nh h\u1ED3i m\xE1u. C\xF3 th\u1EC3 \u0111\xE1nh Drowned Choir khi \u1EDF ngo\xE0i Zone.",
           "The Call k\xE9o d\xE0i 8 gi\xE2y. D\xF9ng Focus \u0111\u1EC3 \u0111i\u1EC1u h\u01B0\u1EDBng \u0111\xF2n v\xE0 h\u1EA1n ch\u1EBF chuy\u1EC3n tr\u1EA1ng th\xE1i trong 5 gi\xE2y \u0111\u1EA7u.",
           "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song.",
-          "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
-          "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3."
+          "\u0110\u1ED9i \u0111\u1EE7 b\u1ED1n ng\u01B0\u1EDDi c\xF3 th\u1EC3 c\u1EED m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call v\xE0o Zone v\xE0 ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. Hero \u1EDF ngo\xE0i Zone \u0111\u01B0\u1EE3c \u0111\xE1nh Choir k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+          "Extinction of the Nameless k\xEDch ho\u1EA1t l\u1EA7n \u0111\u1EA7u \u1EDF gi\xE2y 18 r\u1ED3i l\u1EB7p l\u1EA1i m\u1ED7i 18 gi\xE2y khi Choir c\xF2n s\u1ED1ng, b\u1EA5t k\u1EC3 Haste. M\u1ED7i l\u1EA7n g\xE2y \u0111\xFAng 20% HP t\u1ED1i \u0111a True Damage l\xEAn t\u1EEBng Hero c\xF2n s\u1ED1ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP) v\xE0 t\u0103ng 1 Migration \u1EDF Pha 3."
         ],
         source: "aqwvnc-spec"
       },
       {
         id: "alternative-formation",
         title: "\u0110\u1ED9i h\xECnh thay th\u1EBF: 2 Taunt \xB7 h\u1ED3i m\xE1u m\u1EA1nh \xB7 burst",
-        description: "\u0110\u1ED9i h\xECnh thay th\u1EBF \u0111\u1EC3 ph\xE2n vai v\xE0 th\u1EED chi\u1EBFn thu\u1EADt trong nh\u1EEFng pha \xE1p l\u1EF1c cao. \u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        description: "\u0110\u1ED9i h\xECnh thay th\u1EBF \u0111\u1EC3 ph\xE2n vai v\xE0 th\u1EED chi\u1EBFn thu\u1EADt trong nh\u1EEFng pha \xE1p l\u1EF1c cao. \u0110\u1ED9i \u0111\u1EE7 b\u1ED1n ng\u01B0\u1EDDi c\xF3 th\u1EC3 c\u1EED m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call v\xE0o Zone v\xE0 ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. Hero \u1EDF ngo\xE0i Zone \u0111\u01B0\u1EE3c \u0111\xE1nh Choir k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
         classes: [
           {
             className: "Verus DoomKnight",
@@ -72904,7 +73880,7 @@ var thaluneth_encounter_default = {
             className: "Paladin Chronomancer",
             icon: "",
             role: "Taunter B / h\u1ED3i m\xE1u / ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir ngo\xE0i Zone",
-            notes: "Lu\xE2n phi\xEAn Taunt ngo\xE0i pha Drowned Choir; khi Drowned Choir xu\u1EA5t hi\u1EC7n \u0111\u1EE9ng ngo\xE0i Zone \u0111\xE1nh Drowned Choir v\xE0 h\u1ED7 tr\u1EE3 h\u1ED3i m\xE1u. N\u1EBFu c\xF3 Focus ph\xF9 h\u1EE3p, s\u1EB5n s\xE0ng nh\u1EADn l\u01B0\u1EE3t Zone tank khi \u0111\u1ED5i.",
+            notes: "Lu\xE2n phi\xEAn Taunt ngo\xE0i pha Drowned Choir; khi Drowned Choir xu\u1EA5t hi\u1EC7n \u0111\u1EE9ng ngo\xE0i Zone \u0111\xE1nh Drowned Choir v\xE0 h\u1ED7 tr\u1EE3 h\u1ED3i m\xE1u. S\u1EB5n s\xE0ng \u0111\u1ED5i l\u01B0\u1EE3t v\xE0o Zone khi s\u1EA1ch Ones/The Call.",
             alternatives: [
               "ArchPaladin"
             ]
@@ -72913,14 +73889,14 @@ var thaluneth_encounter_default = {
             className: "Lord of Order",
             icon: "class-lord-of-order",
             role: "Support / ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir ngo\xE0i Zone",
-            notes: "\u0110\u1EE9ng ngo\xE0i Zone v\xE0 \u0111\xE1nh Drowned Choir c\xF9ng \u0111\u1ED9i trong pha Drowned Choir; ki\u1EC3m so\xE1t buff khi mang The Call. Ch\u1EC9 nh\u1EADn vai Zone tank n\u1EBFu c\xF3 kh\u1EA3 n\u0103ng Focus/Taunt ph\xF9 h\u1EE3p.",
+            notes: "\u0110\u1EE9ng ngo\xE0i Zone v\xE0 \u0111\xE1nh Drowned Choir c\xF9ng \u0111\u1ED9i trong pha Drowned Choir; ki\u1EC3m so\xE1t buff khi mang The Call. C\xF3 th\u1EC3 x\u1EED l\xFD Zone khi c\xF2n s\u1ED1ng v\xE0 s\u1EA1ch Ones/The Call.",
             alternatives: []
           },
           {
             className: "Legion Revenant",
             icon: "",
             role: "DPS / ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir ngo\xE0i Zone",
-            notes: "\u0110\u1EE9ng ngo\xE0i Zone, d\u1ED3n s\xE1t th\u01B0\u01A1ng Drowned Choir trong 18 gi\xE2y; n\u1EBFu d\xEDnh Ones v\u1EABn \u0111\xE1nh Drowned Choir \u0111\u01B0\u1EE3c, nh\u01B0ng kh\xF4ng \u0111\xE1nh boss.",
+            notes: "\u0110\u1EE9ng ngo\xE0i Zone, \u01B0u ti\xEAn h\u1EA1 Drowned Choir tr\u01B0\u1EDBc Nuke \u0111\u1EA7u ti\xEAn; n\u1EBFu d\xEDnh Ones v\u1EABn \u0111\xE1nh Drowned Choir \u0111\u01B0\u1EE3c, nh\u01B0ng kh\xF4ng \u0111\xE1nh boss.",
             alternatives: [
               "Arcana Invoker"
             ]
@@ -72931,8 +73907,8 @@ var thaluneth_encounter_default = {
           "Ones 5 gi\xE2y: ng\u1EEBng \u0111\xE1nh boss, tr\xE1nh chuy\u1EC3n damage th\xE0nh h\u1ED3i m\xE1u. C\xF3 th\u1EC3 \u0111\xE1nh Drowned Choir khi \u1EDF ngo\xE0i Zone.",
           "The Call k\xE9o d\xE0i 8 gi\xE2y. D\xF9ng Focus \u0111\u1EC3 \u0111i\u1EC1u h\u01B0\u1EDBng \u0111\xF2n v\xE0 h\u1EA1n ch\u1EBF chuy\u1EC3n tr\u1EA1ng th\xE1i trong 5 gi\xE2y \u0111\u1EA7u.",
           "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song.",
-          "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
-          "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3."
+          "\u0110\u1ED9i \u0111\u1EE7 b\u1ED1n ng\u01B0\u1EDDi c\xF3 th\u1EC3 c\u1EED m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call v\xE0o Zone v\xE0 ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. Hero \u1EDF ngo\xE0i Zone \u0111\u01B0\u1EE3c \u0111\xE1nh Choir k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+          "Extinction of the Nameless k\xEDch ho\u1EA1t l\u1EA7n \u0111\u1EA7u \u1EDF gi\xE2y 18 r\u1ED3i l\u1EB7p l\u1EA1i m\u1ED7i 18 gi\xE2y khi Choir c\xF2n s\u1ED1ng, b\u1EA5t k\u1EC3 Haste. M\u1ED7i l\u1EA7n g\xE2y \u0111\xFAng 20% HP t\u1ED1i \u0111a True Damage l\xEAn t\u1EEBng Hero c\xF2n s\u1ED1ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP) v\xE0 t\u0103ng 1 Migration \u1EDF Pha 3."
         ],
         source: "aqwvnc-spec"
       }
@@ -73059,7 +74035,7 @@ var thaluneth_encounter_default = {
         type: "C\u01A1 ch\u1EBF n\u1EC1n / Passive",
         trigger: "To\xE0n tr\u1EADn",
         effect: "M\u1ED7i 15 gi\xE2y nh\u1EADn m\u1ED9t stack Tide of Erosion (t\u1ED1i \u0111a 8). M\u1ED7i stack l\xE0m gi\u1EA3m 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o; \u1EDF 8 stack \u0111\xF2n k\u1EBF ti\u1EBFp k\xEDch ho\u1EA1t c\u01A1n s\xF3ng s\xE1t th\u01B0\u01A1ng di\u1EC7n r\u1ED9ng.",
-        response: "\u0110\u1EE9ng Zone chu\u1EA9n x\xE1c \u0111\u1EC3 gi\u1EA3i 2 stack cho c\u1EA3 \u0111\u1ED9i; \u0111i\u1EC1u ti\u1EBFt h\u1ED3i m\xE1u v\xE0 \u01B0u ti\xEAn gi\u1EA3m stack.",
+        response: "\u0110\u1EE9ng Zone chu\u1EA9n x\xE1c \u0111\u1EC3 gi\u1EA3i 2 t\u1EA7ng tr\xEAn m\u1ED7i Hero c\xF2n s\u1ED1ng; \u0111i\u1EC1u ti\u1EBFt h\u1ED3i m\xE1u v\xE0 \u01B0u ti\xEAn gi\u1EA3m stack.",
         severity: "danger",
         notes: [],
         relatedStats: [
@@ -73086,7 +74062,7 @@ var thaluneth_encounter_default = {
         name: "Ones",
         type: "Magic \xB7 Non-Focusable",
         trigger: "M\u1ED7i 37 gi\xE2y; hi\u1EC7u \u1EE9ng t\u1ED3n t\u1EA1i 5 gi\xE2y.",
-        effect: "C\u1EA3 4 ng\u01B0\u1EDDi ch\u01A1i nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus. Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1). Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt.",
+        effect: "M\u1ECDi Hero c\xF2n s\u1ED1ng nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus. Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1). Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt.",
         response: "Ng\u1EEBng \u0111\xE1nh boss trong 5 gi\xE2y. Ng\u01B0\u1EDDi ngo\xE0i Zone v\u1EABn \u0111\xE1nh \u0111\u01B0\u1EE3c Drowned Choir.",
         severity: "danger",
         notes: [],
@@ -73101,7 +74077,7 @@ var thaluneth_encounter_default = {
         name: "The Call",
         type: "Magic \xB7 Focusable",
         trigger: "M\u1ED7i 22 gi\xE2y; c\u1EA3nh b\xE1o \u0111\u1ED5i ng\u01B0\u1EDDi ch\u1ECBu \u0111\xF2n.",
-        effect: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+        effect: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Hero mang The Call t\u1EA1i th\u1EDDi \u0111i\u1EC3m Zone t\u1EAFt s\u1EBD l\xE0m ki\u1EC3m tra th\u1EA5t b\u1EA1i n\u1EBFu l\xE0 ng\u01B0\u1EDDi duy nh\u1EA5t \u0111\u1EE9ng trong Zone. C\u1EED Hero s\u1EA1ch d\u1EA5u x\u1EED l\xFD Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
         response: "\u0110i\u1EC1u h\u01B0\u1EDBng The Call b\u1EB1ng Focus. Ch\u1ECDn ng\u01B0\u1EDDi s\u1EA1ch d\u1EA5u \u0111\u1EC3 gi\u1EEF Zone.",
         severity: "danger",
         notes: [],
@@ -73114,9 +74090,9 @@ var thaluneth_encounter_default = {
         id: "zone",
         name: "Sanctuary of the Sunless Sea",
         type: "Zone / Raid Check",
-        trigger: "H\u1ED3i chi\xEAu 29 gi\xE2y. D\u1EDDi c\u1EEDa s\u1ED5 ki\u1EC3m tra 4 gi\xE2y n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i, giao tranh v\u1EABn ti\u1EBFp di\u1EC5n.",
-        effect: "\u0110\u1EE9ng Zone li\xEAn t\u1EE5c 4 gi\xE2y v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call. Th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi gi\u1EEF Zone. Pha 3 gi\u1EA3m 1 Migration. Th\u1EA5t b\u1EA1i g\xE2y 35% HP t\u1ED1i \u0111a l\xEAn c\u1EA3 \u0111\u1ED9i. Pha 3 t\u0103ng 1 Migration. H\u1ED3i chi\xEAu 29 gi\xE2y. D\u1EDDi c\u1EEDa s\u1ED5 ki\u1EC3m tra 4 gi\xE2y n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i, giao tranh v\u1EABn ti\u1EBFp di\u1EC5n.",
-        response: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        trigger: "H\u1ED3i chi\xEAu 29 gi\xE2y. Zone ph\xE1t s\xE1ng 4 gi\xE2y. Ch\u1EC9 ki\u1EC3m tra v\u1ECB tr\xED v\xE0 tr\u1EA1ng th\xE1i c\u1EE7a ng\u01B0\u1EDDi c\xF2n s\u1ED1ng khi \xE1nh s\xE1ng t\u1EAFt. Zone c\xF3 th\u1EC3 tr\xF9ng Ones ho\u1EB7c The Call.",
+        effect: "Khi Zone t\u1EAFt, ph\u1EA3i c\xF3 \u0111\xFAng m\u1ED9t Hero c\xF2n s\u1ED1ng trong Zone v\xE0 Hero \u0111\xF3 kh\xF4ng mang Ones ho\u1EB7c The Call. M\u1ED9t Hero s\u1ED1ng s\xF3t v\u1EABn c\xF3 th\u1EC3 gi\u1EA3i Zone. Focus kh\xF4ng ph\u1EA3i \u0111i\u1EC1u ki\u1EC7n. Th\xE0nh c\xF4ng: x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn m\u1ED7i Hero c\xF2n s\u1ED1ng v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi trong Zone. Pha 3 gi\u1EA3m 1 Migration. Th\u1EA5t b\u1EA1i: m\u1ECDi Hero c\xF2n s\u1ED1ng ch\u1ECBu 35% HP t\u1ED1i \u0111a. Pha 3 t\u0103ng 1 Migration. H\u1ED3i chi\xEAu 29 gi\xE2y. Zone ph\xE1t s\xE1ng 4 gi\xE2y. Ch\u1EC9 ki\u1EC3m tra v\u1ECB tr\xED v\xE0 tr\u1EA1ng th\xE1i c\u1EE7a ng\u01B0\u1EDDi c\xF2n s\u1ED1ng khi \xE1nh s\xE1ng t\u1EAFt. Zone c\xF3 th\u1EC3 tr\xF9ng Ones ho\u1EB7c The Call.",
+        response: "\u0110\u1ED9i \u0111\u1EE7 b\u1ED1n ng\u01B0\u1EDDi c\xF3 th\u1EC3 c\u1EED m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call v\xE0o Zone v\xE0 ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. Hero \u1EDF ngo\xE0i Zone \u0111\u01B0\u1EE3c \u0111\xE1nh Choir k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
         severity: "danger",
         notes: [],
         relatedStats: [
@@ -73129,7 +74105,7 @@ var thaluneth_encounter_default = {
         name: "Song of the We Many",
         type: "AoE / Debuff",
         trigger: "M\u1ED7i 18 gi\xE2y, t\u1EA1o m\u1ED9t \u0111\u1EE3t th\u1EE7y tri\u1EC1u.",
-        effect: "\xC1p 1 t\u1EA7ng Tide of Erosion trong 24 gi\xE2y. Song c\u1ED9ng t\u1EA7ng \u0111\u1EBFn ng\u01B0\u1EE1ng 5. M\u1ED7i t\u1EA7ng Tide of Erosion: -6% Defense. Zone th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng cho c\u1EA3 \u0111\u1ED9i.",
+        effect: "\xC1p 1 t\u1EA7ng Tide of Erosion trong 24 gi\xE2y. Song c\u1ED9ng t\u1EA7ng \u0111\u1EBFn ng\u01B0\u1EE1ng 5. M\u1ED7i t\u1EA7ng Tide of Erosion: -6% Defense. Zone th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng tr\xEAn m\u1ED7i Hero c\xF2n s\u1ED1ng.",
         response: "H\u1ED3i m\xE1u tr\u01B0\u1EDBc nh\u1ECBp Song v\xE0 d\xF9ng Zone \u0111\u1EC3 gi\u1EA3m Tide of Erosion.",
         severity: "danger",
         notes: [],
@@ -73143,8 +74119,8 @@ var thaluneth_encounter_default = {
         name: "Drowned Choir",
         type: "Summon / Shield",
         trigger: "M\u1EDF tr\u1EADn, chuy\u1EC3n pha th\xE0nh c\xF4ng \u1EDF 70% v\xE0 35% HP",
-        effect: "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song. \u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
-        response: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        effect: "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song. Extinction of the Nameless k\xEDch ho\u1EA1t l\u1EA7n \u0111\u1EA7u \u1EDF gi\xE2y 18 r\u1ED3i l\u1EB7p l\u1EA1i m\u1ED7i 18 gi\xE2y khi Choir c\xF2n s\u1ED1ng, b\u1EA5t k\u1EC3 Haste. M\u1ED7i l\u1EA7n g\xE2y \u0111\xFAng 20% HP t\u1ED1i \u0111a True Damage l\xEAn t\u1EEBng Hero c\xF2n s\u1ED1ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP) v\xE0 t\u0103ng 1 Migration \u1EDF Pha 3.",
+        response: "\u0110\u1ED9i \u0111\u1EE7 b\u1ED1n ng\u01B0\u1EDDi c\xF3 th\u1EC3 c\u1EED m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call v\xE0o Zone v\xE0 ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. Hero \u1EDF ngo\xE0i Zone \u0111\u01B0\u1EE3c \u0111\xE1nh Choir k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
         severity: "danger",
         notes: [],
         relatedStats: [
@@ -73208,6 +74184,18 @@ var thaluneth_encounter_default = {
           "hp"
         ],
         source: "aqwvnc-spec"
+      },
+      {
+        id: "hero-death",
+        name: "Hero Death v\xE0 h\u1ED3i sinh",
+        type: "Encounter Persistence",
+        trigger: "Khi m\u1ED9t Hero t\u1EED tr\u1EADn",
+        effect: "Hero t\u1EED tr\u1EADn \u0111\u01B0\u1EE3c x\xF3a to\xE0n b\u1ED9 debuff c\xE1 nh\xE2n c\u1EE7a encounter, k\u1EC3 c\u1EA3 Equation, Tide of Erosion, Ones, The Call, Prey\u2019s Smell, V\u1EBFt th\u01B0\u01A1ng v\u1EF1c s\xE2u, Oath of Drowning v\xE0 DoT t\u1EEB Extinction of the Nameless. Hero \u0111\u01B0\u1EE3c h\u1ED3i sinh nhi\u1EC1u l\u1EA7n v\xE0 c\xF3 th\u1EC3 chi\u1EBFn \u0111\u1EA5u ngay. Migration hi\u1EC7n t\u1EA1i v\u1EABn \xE1p d\u1EE5ng v\xE0 k\u1EF9 n\u0103ng sau \u0111\xF3 c\xF3 th\u1EC3 g\xE2y debuff m\u1EDBi.",
+        response: "Boss v\xE0 Choir ti\u1EBFp t\u1EE5c t\u1EA5n c\xF4ng khi c\xF2n \xEDt nh\u1EA5t m\u1ED9t Hero. HP, pha, buff, Migration, stack Choir, cooldown, \u0111\u1ED3ng h\u1ED3 Pha 3 v\xE0 c\xE1c \u0111\xF2n \u0111ang ni\u1EC7m ti\u1EBFp t\u1EE5c theo nh\u1ECBp hi\u1EC7n t\u1EA1i. Hero t\u1EED tr\u1EADn kh\xF4ng t\u1EA1o h\u1ED3i m\xE1u, buff, Migration hay tri\u1EC7u h\u1ED3i Choir. Ch\u1EC9 khi to\xE0n b\u1ED9 Hero t\u1EED tr\u1EADn m\u1EDBi reset v\xEC Hero Death, \u0111\u01B0a boss v\u1EC1 8.000.000 HP \u1EDF Pha 1, t\xE1i k\xEDch ho\u1EA1t Choir v\xE0 \u0111\u1EB7t l\u1EA1i to\xE0n b\u1ED9 tr\u1EA1ng th\xE1i giao tranh. Pha 3 v\u1EABn c\xF3 gi\u1EDBi h\u1EA1n 150 gi\xE2y.",
+        severity: "danger",
+        notes: [],
+        relatedStats: [],
+        source: "aqwvnc-spec"
       }
     ],
     stats: [
@@ -73259,7 +74247,7 @@ var thaluneth_encounter_default = {
       {
         key: "core-hp",
         label: "Drowned Choir \u2014 HP",
-        value: 2e5,
+        value: 3e5,
         explanation: "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song.",
         source: "aqwvnc-spec",
         group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
@@ -73267,9 +74255,9 @@ var thaluneth_encounter_default = {
       },
       {
         key: "core-timeout",
-        label: "Th\u1EDDi gian ph\xE1 l\xF5i",
+        label: "Extinction of the Nameless \u2014 h\u1ED3i chi\xEAu",
         value: 18,
-        explanation: "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
+        explanation: "Extinction of the Nameless k\xEDch ho\u1EA1t l\u1EA7n \u0111\u1EA7u \u1EDF gi\xE2y 18 r\u1ED3i l\u1EB7p l\u1EA1i m\u1ED7i 18 gi\xE2y khi Choir c\xF2n s\u1ED1ng, b\u1EA5t k\u1EC3 Haste. M\u1ED7i l\u1EA7n g\xE2y \u0111\xFAng 20% HP t\u1ED1i \u0111a True Damage l\xEAn t\u1EEBng Hero c\xF2n s\u1ED1ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP) v\xE0 t\u0103ng 1 Migration \u1EDF Pha 3.",
         source: "aqwvnc-spec",
         unit: "gi\xE2y",
         group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
@@ -73279,46 +74267,16 @@ var thaluneth_encounter_default = {
         key: "zone-players",
         label: "S\u1ED1 ng\u01B0\u1EDDi trong Zone",
         value: 1,
-        explanation: "M\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call trong c\u1EEDa s\u1ED5 ki\u1EC3m tra Zone.",
+        explanation: "Khi Zone t\u1EAFt, ph\u1EA3i c\xF3 \u0111\xFAng m\u1ED9t Hero c\xF2n s\u1ED1ng trong Zone v\xE0 Hero \u0111\xF3 kh\xF4ng mang Ones ho\u1EB7c The Call. M\u1ED9t Hero s\u1ED1ng s\xF3t v\u1EABn c\xF3 th\u1EC3 gi\u1EA3i Zone. Focus kh\xF4ng ph\u1EA3i \u0111i\u1EC1u ki\u1EC7n.",
         source: "aqwvnc-spec",
         group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
         subject: "Ultra Thalu\u2019neth"
       },
       {
         key: "zone-duration",
-        label: "Th\u1EDDi gian \u0111\u1EE9ng Zone",
+        label: "Th\u1EDDi gian Zone ph\xE1t s\xE1ng",
         value: 4,
-        explanation: "\u0110\u1EE9ng Zone li\xEAn t\u1EE5c 4 gi\xE2y v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call. Th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi gi\u1EEF Zone. Pha 3 gi\u1EA3m 1 Migration.",
-        source: "aqwvnc-spec",
-        unit: "gi\xE2y",
-        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
-        subject: "Ultra Thalu\u2019neth"
-      },
-      {
-        key: "cycle-p1",
-        label: "Chu k\u1EF3 Pha 1",
-        value: 30,
-        explanation: "M\u1ED9t chu k\u1EF3 k\u1EF9 n\u0103ng ti\xEAu chu\u1EA9n.",
-        source: "aqwvnc-spec",
-        unit: "gi\xE2y",
-        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
-        subject: "Ultra Thalu\u2019neth"
-      },
-      {
-        key: "cycle-p2",
-        label: "Chu k\u1EF3 Pha 2",
-        value: 27,
-        explanation: "\xC1p l\u1EF1c nhanh h\u01A1n so v\u1EDBi Pha 1.",
-        source: "aqwvnc-spec",
-        unit: "gi\xE2y",
-        group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
-        subject: "Ultra Thalu\u2019neth"
-      },
-      {
-        key: "cycle-p3",
-        label: "Chu k\u1EF3 Pha 3",
-        value: 24,
-        explanation: "\xC1p l\u1EF1c cao nh\u1EA5t, c\u1EA7n lu\xE2n phi\xEAn \u0111\xFAng.",
+        explanation: "Khi Zone t\u1EAFt, ph\u1EA3i c\xF3 \u0111\xFAng m\u1ED9t Hero c\xF2n s\u1ED1ng trong Zone v\xE0 Hero \u0111\xF3 kh\xF4ng mang Ones ho\u1EB7c The Call. M\u1ED9t Hero s\u1ED1ng s\xF3t v\u1EABn c\xF3 th\u1EC3 gi\u1EA3i Zone. Focus kh\xF4ng ph\u1EA3i \u0111i\u1EC1u ki\u1EC7n. Th\xE0nh c\xF4ng: x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn m\u1ED7i Hero c\xF2n s\u1ED1ng v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi trong Zone. Pha 3 gi\u1EA3m 1 Migration.",
         source: "aqwvnc-spec",
         unit: "gi\xE2y",
         group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
@@ -73328,7 +74286,7 @@ var thaluneth_encounter_default = {
         key: "erosion-max",
         label: "Tide of Erosion \u2014 t\u1ED1i \u0111a",
         value: 8,
-        explanation: "M\u1ED7i stack gi\u1EA3m 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o; v\xF9ng \u0111\u1EE9ng \u0111\xFAng g\u1EE1 2 stack cho to\xE0n \u0111\u1ED9i.",
+        explanation: "M\u1ED7i stack gi\u1EA3m 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o; Zone th\xE0nh c\xF4ng g\u1EE1 2 t\u1EA7ng tr\xEAn m\u1ED7i Hero c\xF2n s\u1ED1ng.",
         source: "aqwvnc-spec",
         group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
         subject: "Ultra Thalu\u2019neth"
@@ -73383,18 +74341,18 @@ var thaluneth_encounter_default = {
       },
       {
         key: "drowned-choir-outside-dps",
-        label: "Ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir b\xEAn ngo\xE0i Zone",
+        label: "Ng\u01B0\u1EDDi \u0111\xE1nh Choir ngo\xE0i Zone (\u0111\u1EC1 xu\u1EA5t)",
         value: 3,
-        explanation: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        explanation: "\u0110\u1ED9i \u0111\u1EE7 b\u1ED1n ng\u01B0\u1EDDi c\xF3 th\u1EC3 c\u1EED m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call v\xE0o Zone v\xE0 ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. Hero \u1EDF ngo\xE0i Zone \u0111\u01B0\u1EE3c \u0111\xE1nh Choir k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
         source: "aqwvnc-spec",
         group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
         subject: "Ultra Thalu\u2019neth"
       },
       {
         key: "drowned-choir-zone-tank",
-        label: "Ng\u01B0\u1EDDi gi\u1EEF boss trong Zone",
+        label: "Ng\u01B0\u1EDDi v\xE0o Zone (\u0111\u1EC1 xu\u1EA5t)",
         value: 1,
-        explanation: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        explanation: "\u0110\u1ED9i \u0111\u1EE7 b\u1ED1n ng\u01B0\u1EDDi c\xF3 th\u1EC3 c\u1EED m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call v\xE0o Zone v\xE0 ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. Hero \u1EDF ngo\xE0i Zone \u0111\u01B0\u1EE3c \u0111\xE1nh Choir k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
         source: "aqwvnc-spec",
         group: "C\u01A1 ch\u1EBF & hi\u1EC7u \u1EE9ng",
         subject: "Ultra Thalu\u2019neth"
@@ -73421,7 +74379,7 @@ var thaluneth_encounter_default = {
         canonicalName: "Drowned Choir",
         role: "Th\u1EE3 s\u0103n \u0111\xE3 \u0111\u1ED3ng h\xF3a",
         level: 100,
-        maxHp: 2e5,
+        maxHp: 3e5,
         count: 1,
         source: "aqwvnc-spec",
         imageAssetId: "ultra-thaluneth-drowned-choir",
@@ -73482,7 +74440,7 @@ var thaluneth_encounter_default = {
         damageFormat: "conditional",
         targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
         playerEffects: [
-          "C\u1EA3 4 ng\u01B0\u1EDDi ch\u01A1i nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus.",
+          "M\u1ECDi Hero c\xF2n s\u1ED1ng nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus.",
           "Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1).",
           "Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt."
         ],
@@ -73518,20 +74476,21 @@ var thaluneth_encounter_default = {
         monsterId: "boss",
         name: "Sanctuary of the Sunless Sea",
         type: "Zone / Cleanse",
-        activation: "H\u1ED3i chi\xEAu 29 gi\xE2y. D\u1EDDi c\u1EEDa s\u1ED5 ki\u1EC3m tra 4 gi\xE2y n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i, giao tranh v\u1EABn ti\u1EBFp di\u1EC5n.",
+        activation: "H\u1ED3i chi\xEAu 29 gi\xE2y. Zone ph\xE1t s\xE1ng 4 gi\xE2y. Ch\u1EC9 ki\u1EC3m tra v\u1ECB tr\xED v\xE0 tr\u1EA1ng th\xE1i c\u1EE7a ng\u01B0\u1EDDi c\xF2n s\u1ED1ng khi \xE1nh s\xE1ng t\u1EAFt. Zone c\xF3 th\u1EC3 tr\xF9ng Ones ho\u1EB7c The Call.",
         cooldown: "29 gi\xE2y",
-        damage: "Kh\xF4ng g\xE2y s\xE1t th\u01B0\u01A1ng",
+        damage: "35% HP t\u1ED1i \u0111a khi th\u1EA5t b\u1EA1i",
         damageType: "Mechanic",
-        damageFormat: "conditional",
-        targets: "M\u1ED9t ng\u01B0\u1EDDi gi\u1EEF Zone, hi\u1EC7u \u1EE9ng l\xE0m s\u1EA1ch \xE1p d\u1EE5ng c\u1EA3 \u0111\u1ED9i",
+        damageFormat: "max-hp",
+        targets: "Ki\u1EC3m tra ng\u01B0\u1EDDi c\xF2n s\u1ED1ng trong Zone. K\u1EBFt qu\u1EA3 \xE1p d\u1EE5ng cho ng\u01B0\u1EDDi c\xF2n s\u1ED1ng.",
         playerEffects: [
-          "M\u1ED9t ng\u01B0\u1EDDi kh\xF4ng mang Ones ho\u1EB7c The Call \u0111\u1EE9ng trong Zone li\xEAn t\u1EE5c 4 gi\xE2y.",
-          "Th\xE0nh c\xF4ng: x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation kh\u1ECFi ng\u01B0\u1EDDi \u0111\u1EE9ng Zone.",
-          "Phase 3: Zone h\u1EE3p l\u1EC7 gi\u1EA3m 1 Migration; th\u1EA5t b\u1EA1i t\u0103ng 1 Migration.",
-          "Th\u1EA5t b\u1EA1i: c\u1EA3 \u0111\u1ED9i ch\u1ECBu 35% HP t\u1ED1i \u0111a.",
-          "\u0110\u1ED9i h\xECnh \u0111\u1EC1 xu\u1EA5t khi Choir c\xF2n s\u1ED1ng: 1 ng\u01B0\u1EDDi gi\u1EEF boss trong Zone, 3 ng\u01B0\u1EDDi \u0111\xE1nh Choir ngo\xE0i Zone."
+          "Khi Zone t\u1EAFt, ph\u1EA3i c\xF3 \u0111\xFAng m\u1ED9t Hero c\xF2n s\u1ED1ng trong Zone v\xE0 Hero \u0111\xF3 kh\xF4ng mang Ones ho\u1EB7c The Call. M\u1ED9t Hero s\u1ED1ng s\xF3t v\u1EABn c\xF3 th\u1EC3 gi\u1EA3i Zone. Focus kh\xF4ng ph\u1EA3i \u0111i\u1EC1u ki\u1EC7n.",
+          "Th\xE0nh c\xF4ng: x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn m\u1ED7i Hero c\xF2n s\u1ED1ng v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi trong Zone. Pha 3 gi\u1EA3m 1 Migration.",
+          "Th\u1EA5t b\u1EA1i: m\u1ECDi Hero c\xF2n s\u1ED1ng ch\u1ECBu 35% HP t\u1ED1i \u0111a. Pha 3 t\u0103ng 1 Migration."
         ],
-        bossEffects: [],
+        bossEffects: [
+          "Let one descend, while the others remain.",
+          "H\xE3y \u0111\u1EC3 m\u1ED9t k\u1EBB b\u01B0\u1EDBc xu\u1ED1ng v\u1EF1c s\xE2u, trong khi nh\u1EEFng k\u1EBB c\xF2n l\u1EA1i \u1EDF l\u1EA1i."
+        ],
         phase: "M\u1ECDi pha",
         source: "aqwvnc-spec"
       },
@@ -73548,7 +74507,7 @@ var thaluneth_encounter_default = {
         targets: "To\xE0n b\u1ED9 4 ng\u01B0\u1EDDi ch\u01A1i",
         playerEffects: [
           "\xC1p 1 t\u1EA7ng Tide of Erosion trong 24 gi\xE2y. Song c\u1ED9ng t\u1EA7ng \u0111\u1EBFn ng\u01B0\u1EE1ng 5.",
-          "M\u1ED7i t\u1EA7ng Tide of Erosion: -6% Defense. Zone th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng cho c\u1EA3 \u0111\u1ED9i."
+          "M\u1ED7i t\u1EA7ng Tide of Erosion: -6% Defense. Zone th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng tr\xEAn m\u1ED7i Hero c\xF2n s\u1ED1ng."
         ],
         bossEffects: [],
         phase: "M\u1ECDi pha",
@@ -73602,7 +74561,7 @@ var thaluneth_encounter_default = {
         name: "Tide of Erosion",
         label: "Tide of Erosion",
         condition: "M\u1ED7i 15 gi\xE2y v\xE0 sau Song",
-        effect: "Tide of Erosion gi\u1EA3m 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o m\u1ED7i t\u1EA7ng, t\u1ED1i \u0111a 8 t\u1EA7ng t\u1EEB c\u01A1 ch\u1EBF n\u1EC1n. Song of the We Many c\u1ED9ng t\u1EA7ng \u0111\u1EBFn ng\u01B0\u1EE1ng 5 v\xE0 m\u1ED7i t\u1EA7ng gi\u1EA3m 6% Defense trong 24 gi\xE2y. Zone h\u1EE3p l\u1EC7 x\xF3a 2 t\u1EA7ng cho c\u1EA3 \u0111\u1ED9i.",
+        effect: "Tide of Erosion gi\u1EA3m 5% h\u1ED3i m\xE1u nh\u1EADn v\xE0o m\u1ED7i t\u1EA7ng, t\u1ED1i \u0111a 8 t\u1EA7ng t\u1EEB c\u01A1 ch\u1EBF n\u1EC1n. Song of the We Many c\u1ED9ng t\u1EA7ng \u0111\u1EBFn ng\u01B0\u1EE1ng 5 v\xE0 m\u1ED7i t\u1EA7ng gi\u1EA3m 6% Defense trong 24 gi\xE2y. Zone h\u1EE3p l\u1EC7 x\xF3a 2 t\u1EA7ng tr\xEAn m\u1ED7i Hero c\xF2n s\u1ED1ng.",
         values: [
           "1\u20138 stack",
           "Gi\u1EDBi h\u1EA1n 8"
@@ -73650,7 +74609,7 @@ var thaluneth_encounter_default = {
     ]
   },
   detail: {
-    storyDescription: "Thalu\u2019neth \u0111\xE3 t\u1ED3n t\u1EA1i d\u01B0\u1EDBi v\u1EF1c s\xE2u t\u1EEB tr\u01B0\u1EDBc khi nh\u1EEFng ng\u1ECDn \u0111\xE8n \u0111\u1EA7u ti\xEAn \u0111\u01B0\u1EE3c th\u1EAFp tr\xEAn b\u1EDD bi\u1EC3n. H\u1EAFn mu\u1ED1n h\u1EE3p nh\u1EA5t m\u1ECDi sinh m\u1EC7nh th\xE0nh m\u1ED9t \xFD th\u1EE9c. V\u1EDBi h\u1EAFn, s\u1EF1 \u0111\u1ED3ng h\xF3a l\xE0 c\xE1ch ch\u1EA5m d\u1EE9t c\xF4 \u0111\u1ED9c, chia c\xE1ch v\xE0 xung \u0111\u1ED9t gi\u1EEFa c\xE1c c\xE1 th\u1EC3. Drowned Choir t\u1EEBng l\xE0 nh\u1EEFng Hunter chi\u1EBFn \u0111\u1EA5u ch\u1ED1ng l\u1EA1i sinh v\u1EADt d\u01B0\u1EDBi v\u1EF1c. S\u1EE9c m\u1EA1nh \u0111\u1EA1i d\u01B0\u01A1ng tha h\xF3a h\u1ECD, cu\u1ED1n \xFD th\u1EE9c \u0111\u1ED9c l\u1EADp c\u1EE7a t\u1EEBng ng\u01B0\u1EDDi v\xE0o \xFD th\u1EE9c Thalu\u2019neth. H\u1ECD v\u1EABn gi\u1EEF h\xECnh h\xE0i, k\xFD \u1EE9c v\xE0 kh\u1EA3 n\u0103ng chi\u1EBFn \u0111\u1EA5u n\u0103m x\u01B0a, nh\u01B0ng kh\xF4ng c\xF2n \xFD ch\xED ri\xEAng. Kh\xF4ng c\u1EA7n ai \u0111i\u1EC1u khi\u1EC3n t\u1EEB b\xEAn ngo\xE0i, b\u1EDFi ch\xEDnh h\u1ECD \u0111\xE3 tr\u1EDF th\xE0nh m\u1ED9t ph\u1EA7n c\u1EE7a Thalu\u2019neth.",
+    storyDescription: "Thalu\u2019neth \u0111\xE3 t\u1ED3n t\u1EA1i d\u01B0\u1EDBi v\u1EF1c s\xE2u t\u1EEB tr\u01B0\u1EDBc khi nh\u1EEFng ng\u1ECDn \u0111\xE8n \u0111\u1EA7u ti\xEAn \u0111\u01B0\u1EE3c th\u1EAFp tr\xEAn b\u1EDD bi\u1EC3n. H\u1EAFn mu\u1ED1n h\u1EE3p nh\u1EA5t m\u1ECDi sinh m\u1EC7nh th\xE0nh m\u1ED9t \xFD th\u1EE9c. V\u1EDBi h\u1EAFn, s\u1EF1 \u0111\u1ED3ng h\xF3a l\xE0 c\xE1ch ch\u1EA5m d\u1EE9t c\xF4 \u0111\u1ED9c, chia c\xE1ch v\xE0 xung \u0111\u1ED9t gi\u1EEFa c\xE1c c\xE1 th\u1EC3. Drowned Choir t\u1EEBng l\xE0 nh\u1EEFng Hunter chi\u1EBFn \u0111\u1EA5u ch\u1ED1ng l\u1EA1i sinh v\u1EADt d\u01B0\u1EDBi v\u1EF1c. S\u1EE9c m\u1EA1nh \u0111\u1EA1i d\u01B0\u01A1ng tha h\xF3a h\u1ECD, cu\u1ED1n \xFD th\u1EE9c \u0111\u1ED9c l\u1EADp c\u1EE7a t\u1EEBng ng\u01B0\u1EDDi v\xE0o \xFD th\u1EE9c Thalu\u2019neth. H\u1ECD v\u1EABn gi\u1EEF h\xECnh h\xE0i, k\xFD \u1EE9c v\xE0 kh\u1EA3 n\u0103ng chi\u1EBFn \u0111\u1EA5u n\u0103m x\u01B0a, nh\u01B0ng kh\xF4ng c\xF2n \xFD ch\xED ri\xEAng. Kh\xF4ng c\u1EA7n ai \u0111i\u1EC1u khi\u1EC3n t\u1EEB b\xEAn ngo\xE0i, b\u1EDFi ch\xEDnh h\u1ECD \u0111\xE3 tr\u1EDF th\xE0nh m\u1ED9t ph\u1EA7n c\u1EE7a Thalu\u2019neth.\n\n\u0110\u1ED1i v\u1EDBi Thalu\u2019neth, c\xE1i ch\u1EBFt ch\u01B0a bao gi\u1EDD l\xE0 \u0111\xEDch \u0111\u1EBFn. H\u1EAFn kh\xF4ng t\xECm ki\u1EBFm linh h\u1ED3n c\u1EE7a nh\u1EEFng k\u1EBB \u0111\xE3 ng\xE3 xu\u1ED1ng, m\xE0 h\u01B0\u1EDBng \u0111\u1EBFn \xFD th\u1EE9c c\u1EE7a nh\u1EEFng sinh m\u1EC7nh v\u1EABn c\xF2n ch\u1ED1ng tr\u1EA3. Ch\u1EEBng n\xE0o v\u1EABn c\xF2n m\u1ED9t Hunter \u0111\u1EE9ng gi\u1EEFa v\u1EF1c s\xE2u, kh\xE1t v\u1ECDng h\u1EE3p nh\u1EA5t c\u1EE7a Firstborn v\u1EABn ch\u01B0a th\u1EC3 ho\xE0n th\xE0nh.",
     storyStatus: "Lore v\xE0 \u0111\u1EB7c t\u1EA3 giao tranh c\u1EE7a Migration of Sea do AQWVNC bi\xEAn so\u1EA1n.",
     resetInfo: {
       label: "Weekly Boss",
@@ -73670,7 +74629,7 @@ var thaluneth_encounter_default = {
         id: "taunt",
         icon: "taunt",
         label: "Ones b\u1ECF qua Focus / The Call c\xF3 Focus",
-        text: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+        text: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Hero mang The Call t\u1EA1i th\u1EDDi \u0111i\u1EC3m Zone t\u1EAFt s\u1EBD l\xE0m ki\u1EC3m tra th\u1EA5t b\u1EA1i n\u1EBFu l\xE0 ng\u01B0\u1EDDi duy nh\u1EA5t \u0111\u1EE9ng trong Zone. C\u1EED Hero s\u1EA1ch d\u1EA5u x\u1EED l\xFD Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
         severity: "danger",
         source: "aqwvnc-spec"
       },
@@ -73678,15 +74637,15 @@ var thaluneth_encounter_default = {
         id: "zone",
         icon: "zone",
         label: "M\u1ED9t ng\u01B0\u1EDDi v\xE0o Zone",
-        text: "\u0110\u1EE9ng Zone li\xEAn t\u1EE5c 4 gi\xE2y v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call. Th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi gi\u1EEF Zone. Pha 3 gi\u1EA3m 1 Migration. Th\u1EA5t b\u1EA1i g\xE2y 35% HP t\u1ED1i \u0111a l\xEAn c\u1EA3 \u0111\u1ED9i. Pha 3 t\u0103ng 1 Migration.",
+        text: "Khi Zone t\u1EAFt, ph\u1EA3i c\xF3 \u0111\xFAng m\u1ED9t Hero c\xF2n s\u1ED1ng trong Zone v\xE0 Hero \u0111\xF3 kh\xF4ng mang Ones ho\u1EB7c The Call. M\u1ED9t Hero s\u1ED1ng s\xF3t v\u1EABn c\xF3 th\u1EC3 gi\u1EA3i Zone. Focus kh\xF4ng ph\u1EA3i \u0111i\u1EC1u ki\u1EC7n. Th\xE0nh c\xF4ng: x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn m\u1ED7i Hero c\xF2n s\u1ED1ng v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi trong Zone. Pha 3 gi\u1EA3m 1 Migration. Th\u1EA5t b\u1EA1i: m\u1ECDi Hero c\xF2n s\u1ED1ng ch\u1ECBu 35% HP t\u1ED1i \u0111a. Pha 3 t\u0103ng 1 Migration.",
         severity: "danger",
         source: "aqwvnc-spec"
       },
       {
         id: "drowned-choir",
         icon: "timer",
-        label: "Drowned Choir: 18 gi\xE2y",
-        text: "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song. \u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
+        label: "Drowned Choir \xB7 Nuke m\u1ED7i 18 gi\xE2y",
+        text: "Drowned Choir c\xF3 m\u1EB7t l\xFAc m\u1EDF tr\u1EADn v\xE0 tr\u1EDF l\u1EA1i m\u1ED9t l\u1EA7n sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng. Khi Choir c\xF2n s\u1ED1ng, Thalu\u2019neth ch\u1EC9 nh\u1EADn 50% s\xE1t th\u01B0\u01A1ng v\xE0 c\u1EA3 hai v\u1EABn t\u1EA5n c\xF4ng song song. Extinction of the Nameless k\xEDch ho\u1EA1t l\u1EA7n \u0111\u1EA7u \u1EDF gi\xE2y 18 r\u1ED3i l\u1EB7p l\u1EA1i m\u1ED7i 18 gi\xE2y khi Choir c\xF2n s\u1ED1ng, b\u1EA5t k\u1EC3 Haste. M\u1ED7i l\u1EA7n g\xE2y \u0111\xFAng 20% HP t\u1ED1i \u0111a True Damage l\xEAn t\u1EEBng Hero c\xF2n s\u1ED1ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP) v\xE0 t\u0103ng 1 Migration \u1EDF Pha 3.",
         severity: "danger",
         source: "aqwvnc-spec"
       },
@@ -73702,7 +74661,7 @@ var thaluneth_encounter_default = {
         id: "drowned-choir-zone-role",
         icon: "zone",
         label: "Drowned Choir ngo\xE0i Zone \u2014 tank trong Zone",
-        text: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
+        text: "\u0110\u1ED9i \u0111\u1EE7 b\u1ED1n ng\u01B0\u1EDDi c\xF3 th\u1EC3 c\u1EED m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call v\xE0o Zone v\xE0 ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. Hero \u1EDF ngo\xE0i Zone \u0111\u01B0\u1EE3c \u0111\xE1nh Choir k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus.",
         severity: "danger",
         source: "aqwvnc-spec"
       },
@@ -73713,14 +74672,6 @@ var thaluneth_encounter_default = {
         text: "Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
         severity: "normal",
         source: "aqwvnc-spec"
-      },
-      {
-        id: "choir-full-stack",
-        icon: "clock",
-        label: "15 gi\xE2y \xB7 Full Stack",
-        text: "N\u1EBFu c\xE1c \u0111\xF2n \u0111\u1EC1u tr\xFAng v\xE0 nh\u1ECBp c\u01A1 b\u1EA3n kh\xF4ng gi\xE1n \u0111o\u1EA1n, Tidal Momentum \u0111\u1EA1t 5 t\u1EA7ng \u1EDF gi\xE2y 13, Predator\u2019s Insight \u0111\u1EA1t 3 t\u1EA7ng \u1EDF gi\xE2y 14 v\xE0 Equation Break \u0111\u1EA1t 3 t\u1EA7ng \u1EDF gi\xE2y 15.",
-        source: "aqwvnc-spec",
-        severity: "normal"
       },
       {
         id: "evolution",
@@ -73743,7 +74694,7 @@ var thaluneth_encounter_default = {
       {
         id: "taunt-a",
         target: "Hunter of the Sunless Tide",
-        timing: "\u0110\u1EA7u chu k\u1EF3",
+        timing: "Theo h\u1ED3i chi\xEAu 8 gi\xE2y",
         role: "Taunter A",
         instruction: "Focus nh\u1EADn Hunter, sau \u0111\xF3 nh\u01B0\u1EDDng aggro; l\u01B0u \xFD Ones b\u1ECF qua Focus.",
         failureRisk: "Nh\u1EADn li\xEAn ti\u1EBFp hai Hunter g\xE2y g\u1EA5p \u0111\xF4i s\xE1t th\u01B0\u01A1ng.",
@@ -73752,18 +74703,18 @@ var thaluneth_encounter_default = {
       {
         id: "taunt-b",
         target: "Ones",
-        timing: "6 gi\xE2y trong chu k\u1EF3",
+        timing: "Theo h\u1ED3i chi\xEAu 37 gi\xE2y",
         role: "Kh\xF4ng c\xF3 taunter h\u1EE3p l\u1EC7",
-        instruction: "C\u1EA3 4 ng\u01B0\u1EDDi ch\u01A1i nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus. Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1). Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt.",
+        instruction: "M\u1ECDi Hero c\xF2n s\u1ED1ng nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus. Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1). Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt.",
         failureRisk: "Damage l\xEAn boss t\u1EEB ng\u01B0\u1EDDi c\xF3 Ones bi\u1EBFn th\xE0nh h\u1ED3i m\xE1u cho Thalu\u2019neth. Kh\xF4ng \u0111i Zone.",
         source: "aqwvnc-spec"
       },
       {
         id: "taunt-c",
         target: "The Call",
-        timing: "12 gi\xE2y trong chu k\u1EF3",
+        timing: "Theo h\u1ED3i chi\xEAu 22 gi\xE2y",
         role: "Taunter B theo l\u1ECBch Focus",
-        instruction: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+        instruction: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Hero mang The Call t\u1EA1i th\u1EDDi \u0111i\u1EC3m Zone t\u1EAFt s\u1EBD l\xE0m ki\u1EC3m tra th\u1EA5t b\u1EA1i n\u1EBFu l\xE0 ng\u01B0\u1EDDi duy nh\u1EA5t \u0111\u1EE9ng trong Zone. C\u1EED Hero s\u1EA1ch d\u1EA5u x\u1EED l\xFD Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
         failureRisk: "M\u1EA5t buff \u0111\u1ED3ng minh, boss nh\u1EADn buff, team nh\u1EADn debuff; ng\u01B0\u1EDDi n\xE0y kh\xF4ng \u0111i Zone.",
         source: "aqwvnc-spec"
       },
@@ -73771,9 +74722,9 @@ var thaluneth_encounter_default = {
         id: "taunt-drowned-choir-zone",
         target: "Thalu\u2019neth the Firstborn (khi Drowned Choir xu\u1EA5t hi\u1EC7n)",
         timing: "Ngay khi b\u1EAFt \u0111\u1EA7u v\xE0 sau m\u1ED7i l\u1EA7n chuy\u1EC3n pha th\xE0nh c\xF4ng",
-        role: "1 Zone tank gi\u1EEF boss; 3 ng\u01B0\u1EDDi \u0111\xE1nh Drowned Choir \u0111\u1EE9ng ngo\xE0i Zone",
-        instruction: "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
-        failureRisk: "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
+        role: "\u0110\u1EC1 xu\u1EA5t khi \u0111\u1EE7 \u0111\u1ED9i: 1 trong Zone, 3 ngo\xE0i Zone",
+        instruction: "\u0110\u1ED9i \u0111\u1EE7 b\u1ED1n ng\u01B0\u1EDDi c\xF3 th\u1EC3 c\u1EED m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call v\xE0o Zone v\xE0 ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. Hero \u1EDF ngo\xE0i Zone \u0111\u01B0\u1EE3c \u0111\xE1nh Choir k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus. H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+        failureRisk: "Extinction of the Nameless k\xEDch ho\u1EA1t l\u1EA7n \u0111\u1EA7u \u1EDF gi\xE2y 18 r\u1ED3i l\u1EB7p l\u1EA1i m\u1ED7i 18 gi\xE2y khi Choir c\xF2n s\u1ED1ng, b\u1EA5t k\u1EC3 Haste. M\u1ED7i l\u1EA7n g\xE2y \u0111\xFAng 20% HP t\u1ED1i \u0111a True Damage l\xEAn t\u1EEBng Hero c\xF2n s\u1ED1ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP) v\xE0 t\u0103ng 1 Migration \u1EDF Pha 3.",
         source: "aqwvnc-spec"
       }
     ],
@@ -73782,6 +74733,13 @@ var thaluneth_encounter_default = {
     sources: [
       "https://aqwwiki.wikidot.com/darkon-the-conductor",
       "https://aqwwiki.wikidot.com/the-first-speaker"
+    ],
+    bossDialogue: [
+      {
+        id: "survivor",
+        en: "So long as one of you remains, we are not yet whole.",
+        vi: "Ch\u1EEBng n\xE0o v\u1EABn c\xF2n m\u1ED9t k\u1EBB trong s\u1ED1 c\xE1c ng\u01B0\u01A1i, ch\xFAng ta v\u1EABn ch\u01B0a th\u1EC3 tr\u1EDF th\xE0nh m\u1ED9t."
+      }
     ]
   },
   design: {
@@ -73797,7 +74755,6 @@ var thaluneth_encounter_default = {
         title: "Pha 1 \u2014 Still Sea",
         startHpPercent: 100,
         endHpPercent: 70,
-        cycleSeconds: 30,
         telegraph: "Drowned Choir xu\u1EA5t hi\u1EC7n ngay khi m\u1EDF tr\u1EADn.",
         mechanics: [
           "drowned-choir",
@@ -73808,7 +74765,8 @@ var thaluneth_encounter_default = {
           "truth",
           "listen",
           "zone",
-          "song"
+          "song",
+          "hero-death"
         ],
         tactics: "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc khi ch\u1EA1m 70% HP (5.600.000 HP). N\u1EBFu Choir c\xF2n s\u1ED1ng t\u1EA1i m\u1ED1c n\xE0y, Thalu\u2019neth ni\u1EC7m Evolution trong 5 gi\xE2y.",
         startHp: 8e6,
@@ -73821,7 +74779,6 @@ var thaluneth_encounter_default = {
         title: "Pha 2 \u2014 Abyssal Chorus",
         startHpPercent: 70,
         endHpPercent: 35,
-        cycleSeconds: 27,
         telegraph: "Drowned Choir tr\u1EDF l\u1EA1i sau khi chuy\u1EC3n pha th\xE0nh c\xF4ng \u1EDF 70% HP.",
         mechanics: [
           "drowned-choir",
@@ -73832,7 +74789,8 @@ var thaluneth_encounter_default = {
           "truth",
           "listen",
           "zone",
-          "song"
+          "song",
+          "hero-death"
         ],
         tactics: "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc khi ch\u1EA1m 35% HP (2.800.000 HP). N\u1EBFu Choir c\xF2n s\u1ED1ng t\u1EA1i m\u1ED1c n\xE0y, Thalu\u2019neth ni\u1EC7m Evolution trong 5 gi\xE2y.",
         startHp: 56e5,
@@ -73845,7 +74803,6 @@ var thaluneth_encounter_default = {
         title: "Pha 3 \u2014 Tidal Calamity",
         startHpPercent: 35,
         endHpPercent: 0,
-        cycleSeconds: 24,
         telegraph: "Drowned Choir tr\u1EDF l\u1EA1i l\u1EA7n cu\u1ED1i sau khi chuy\u1EC3n pha th\xE0nh c\xF4ng \u1EDF 35% HP.",
         mechanics: [
           "drowned-choir",
@@ -73858,7 +74815,8 @@ var thaluneth_encounter_default = {
           "zone",
           "song",
           "erosion",
-          "extinction-of-humanity"
+          "extinction-of-humanity",
+          "hero-death"
         ],
         tactics: "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc khi g\xE2y \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng t\u1EA1i m\u1ED1c n\xE0y, Thalu\u2019neth ni\u1EC7m Evolution trong 5 gi\xE2y.",
         startHp: 28e5,
@@ -73866,51 +74824,14 @@ var thaluneth_encounter_default = {
         damageType: "Magical / True Damage"
       }
     ],
-    eventCycle: [
-      {
-        relativeTimeSeconds: 0,
-        mechanicId: "hunter",
-        callout: "The Hunt Begins",
-        target: "tank",
-        counter: "Taunter A nh\u1EADn Hunter, chu\u1EA9n b\u1ECB \u0111\u1ED5i Taunt."
-      },
-      {
-        relativeTimeSeconds: 6,
-        mechanicId: "truth",
-        callout: "We Are Many \xB7 Ones",
-        target: "party-ignore-focus",
-        counter: "Ng\u1EEBng \u0111\xE1nh boss trong 5 gi\xE2y. Ng\u01B0\u1EDDi ngo\xE0i Zone v\u1EABn \u0111\xE1nh \u0111\u01B0\u1EE3c Drowned Choir."
-      },
-      {
-        relativeTimeSeconds: 12,
-        mechanicId: "listen",
-        callout: "The Call",
-        target: "focus-target",
-        counter: "\u0110i\u1EC1u h\u01B0\u1EDBng The Call b\u1EB1ng Focus. Ch\u1ECDn ng\u01B0\u1EDDi s\u1EA1ch d\u1EA5u \u0111\u1EC3 gi\u1EEF Zone. \xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun."
-      },
-      {
-        relativeTimeSeconds: 18,
-        mechanicId: "zone",
-        callout: "The Deep Welcomes One",
-        target: "one-clean-player",
-        counter: "\u0110\u1EE9ng Zone li\xEAn t\u1EE5c 4 gi\xE2y v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call. Th\xE0nh c\xF4ng x\xF3a 2 t\u1EA7ng Tide of Erosion tr\xEAn c\u1EA3 \u0111\u1ED9i v\xE0 t\u1ED1i \u0111a 2 t\u1EA7ng Equation tr\xEAn ng\u01B0\u1EDDi gi\u1EEF Zone. Pha 3 gi\u1EA3m 1 Migration."
-      },
-      {
-        relativeTimeSeconds: 24,
-        mechanicId: "song",
-        callout: "We Many Are One",
-        target: "party",
-        counter: "H\u1ED3i ph\u1EE5c v\xE0 gi\u1EA3m stack Tide of Erosion."
-      }
-    ],
     exceptions: [
       "M\u1ED7i monster c\xF3 v\xF2ng k\u1EF9 n\u0103ng, h\u1ED3i chi\xEAu, m\u1EE5c ti\xEAu, Focus v\xE0 hi\u1EC7u \u1EE9ng ri\xEAng. Drowned Choir v\xE0 Thalu\u2019neth t\u1EA5n c\xF4ng \u0111\u1ED3ng th\u1EDDi.",
       "Gi\u1EA3i quy\u1EBFt to\xE0n b\u1ED9 s\xE1t th\u01B0\u01A1ng trong m\u1ED9t \u0111\xF2n, r\u1ED3i ki\u1EC3m tra Choir \u0111\xE3 b\u1ECB h\u1EA1 ch\u01B0a tr\u01B0\u1EDBc khi x\xE9t ng\u01B0\u1EE1ng. M\u1ED9t \u0111\xF2n di\u1EC7n r\u1ED9ng c\xF3 th\u1EC3 h\u1EA1 Choir c\xF9ng l\xFAc ch\u1EA1m ng\u01B0\u1EE1ng.",
       "M\u1ED7i \u0111\xF2n ch\u1EC9 chuy\u1EC3n t\u1ED1i \u0111a m\u1ED9t pha. H\u1ED3i m\xE1u kh\xF4ng quay l\u1EA1i pha c\u0169, h\u1EE7y Evolution hay m\u1EDF kh\xF3a HP.",
-      "H\u1ED3i chi\xEAu 29 gi\xE2y. D\u1EDDi c\u1EEDa s\u1ED5 ki\u1EC3m tra 4 gi\xE2y n\u1EBFu tr\xF9ng Ones to\xE0n \u0111\u1ED9i, giao tranh v\u1EABn ti\u1EBFp di\u1EC5n.",
-      "C\u1EA3 4 ng\u01B0\u1EDDi ch\u01A1i nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus. Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1). Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt.",
-      "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
-      "\u0110\u1EC1 xu\u1EA5t m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call gi\u1EEF boss trong Zone, ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. M\u1ECDi ng\u01B0\u1EDDi \u0111\u1EE9ng ngo\xE0i Zone \u0111\u1EC1u c\xF3 th\u1EC3 \u0111\xE1nh Choir, k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus."
+      "H\u1ED3i chi\xEAu 29 gi\xE2y. Zone ph\xE1t s\xE1ng 4 gi\xE2y. Ch\u1EC9 ki\u1EC3m tra v\u1ECB tr\xED v\xE0 tr\u1EA1ng th\xE1i c\u1EE7a ng\u01B0\u1EDDi c\xF2n s\u1ED1ng khi \xE1nh s\xE1ng t\u1EAFt. Zone c\xF3 th\u1EC3 tr\xF9ng Ones ho\u1EB7c The Call.",
+      "M\u1ECDi Hero c\xF2n s\u1ED1ng nh\u1EADn Ones trong 5 gi\xE2y, b\u1EA5t k\u1EC3 Focus. Trong 5 gi\xE2y n\xE0y, m\u1ED7i \u0111i\u1EC3m s\xE1t th\u01B0\u01A1ng g\xE2y l\xEAn Thalu\u2019neth chuy\u1EC3n th\xE0nh 1 \u0111i\u1EC3m h\u1ED3i m\xE1u cho boss (1:1). Ng\u01B0\u1EDDi c\xF3 Ones c\xF3 th\u1EC3 t\u1EA5n c\xF4ng Drowned Choir khi \u0111\u1EE9ng ngo\xE0i Zone. D\u1EEBng \u0111\xE1nh Thalu\u2019neth cho \u0111\u1EBFn khi Ones h\u1EBFt.",
+      "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Hero mang The Call t\u1EA1i th\u1EDDi \u0111i\u1EC3m Zone t\u1EAFt s\u1EBD l\xE0m ki\u1EC3m tra th\u1EA5t b\u1EA1i n\u1EBFu l\xE0 ng\u01B0\u1EDDi duy nh\u1EA5t \u0111\u1EE9ng trong Zone. C\u1EED Hero s\u1EA1ch d\u1EA5u x\u1EED l\xFD Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+      "\u0110\u1ED9i \u0111\u1EE7 b\u1ED1n ng\u01B0\u1EDDi c\xF3 th\u1EC3 c\u1EED m\u1ED9t ng\u01B0\u1EDDi s\u1EA1ch Ones/The Call v\xE0o Zone v\xE0 ba ng\u01B0\u1EDDi ngo\xE0i Zone \u0111\xE1nh Drowned Choir. Hero \u1EDF ngo\xE0i Zone \u0111\u01B0\u1EE3c \u0111\xE1nh Choir k\u1EC3 c\u1EA3 khi boss kh\xF4ng c\xF3 Focus."
     ],
     debuffs: [
       {
@@ -73919,7 +74840,7 @@ var thaluneth_encounter_default = {
         durationSeconds: null,
         maxStacks: 8,
         effect: "-5% h\u1ED3i m\xE1u m\u1ED7i stack",
-        clear: "Zone th\xE0nh c\xF4ng: -2 stack cho to\xE0n \u0111\u1ED9i"
+        clear: "Zone th\xE0nh c\xF4ng: -2 t\u1EA7ng tr\xEAn m\u1ED7i Hero c\xF2n s\u1ED1ng"
       },
       {
         id: "ones",
@@ -73943,7 +74864,7 @@ var thaluneth_encounter_default = {
         maxStacks: 1,
         focusable: true,
         focusBehavior: "respects-focus",
-        effect: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Ng\u01B0\u1EDDi mang The Call kh\xF4ng \u0111\u01B0\u1EE3c d\xF9ng \u0111\u1EC3 ho\xE0n th\xE0nh c\u1EEDa s\u1ED5 Zone 4 gi\xE2y. Ng\u01B0\u1EDDi c\xF2n s\u1EA1ch d\u1EA5u chu\u1EA9n b\u1ECB Taunt thay tr\u01B0\u1EDBc Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
+        effect: "\xC1p The Call trong 8 gi\xE2y: -20% Haste v\xE0 -20% h\u1ED3i m\xE1u nh\u1EADn v\xE0o. Hero mang The Call t\u1EA1i th\u1EDDi \u0111i\u1EC3m Zone t\u1EAFt s\u1EBD l\xE0m ki\u1EC3m tra th\u1EA5t b\u1EA1i n\u1EBFu l\xE0 ng\u01B0\u1EDDi duy nh\u1EA5t \u0111\u1EE9ng trong Zone. C\u1EED Hero s\u1EA1ch d\u1EA5u x\u1EED l\xFD Zone. Trong 5 gi\xE2y \u0111\u1EA7u, The Call chuy\u1EC3n c\xE1c buff h\u1EE3p l\u1EC7 t\u1EEB \u0111\u1ED3ng minh sang boss v\xE0 debuff h\u1EE3p l\u1EC7 t\u1EEB boss sang \u0111\u1ED3ng minh. \xC1p d\u1EE5ng cho c\u1EA3 hi\u1EC7u \u1EE9ng c\xF3 s\u1EB5n v\xE0 m\u1EDBi nh\u1EADn. Kh\xF4ng chuy\u1EC3n hi\u1EC7u \u1EE9ng thu\u1ED9c Drowned Choir, tr\u1EA1ng th\xE1i pha, Migration hay n\u1ED9i t\u1EA1i b\u1EA5t bi\u1EBFn. Kh\xF4ng g\xE2y Stun.",
         transfer: {
           alliedBuffsTo: "boss",
           bossDebuffsTo: "party",
@@ -73978,13 +74899,13 @@ var thaluneth_encounter_default = {
         startsAtStacks: 0,
         maxStacks: 5,
         gains: [
-          "+1 n\u1EBFu Zone kh\xF4ng c\xF3 ng\u01B0\u1EDDi h\u1EE3p l\u1EC7 gi\u1EEF li\xEAn t\u1EE5c 4 gi\xE2y",
-          "+1 n\u1EBFu Drowned Choir ch\u01B0a b\u1ECB h\u1EA1 trong 18 gi\xE2y",
+          "+1 n\u1EBFu Zone th\u1EA5t b\u1EA1i t\u1EA1i th\u1EDDi \u0111i\u1EC3m t\u1EAFt s\xE1ng",
+          "+1 m\u1ED7i l\u1EA7n Choir d\xF9ng Extinction of the Nameless",
           "+1 khi Equation qu\xE1 t\u1EA3i \u1EDF 3 t\u1EA7ng (t\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i chu k\u1EF3 18 gi\xE2y)"
         ],
         reductions: [
           "-1 khi Zone \u0111\u01B0\u1EE3c ho\xE0n th\xE0nh h\u1EE3p l\u1EC7 (m\u1ED7i l\u1EA7n Zone t\u1ED1i \u0111a m\u1ED9t l\u1EA7n)",
-          "-1 khi Drowned Choir \u0111\u01B0\u1EE3c ph\xE1 trong th\u1EDDi h\u1EA1n (m\u1ED7i Drowned Choir t\u1ED1i \u0111a m\u1ED9t l\u1EA7n)"
+          "-1 khi h\u1EA1 Drowned Choir tr\u01B0\u1EDBc Nuke \u0111\u1EA7u ti\xEAn"
         ],
         atMaxStacks: "Migration \u0111\u1EA1t 5 stack, ni\u1EC7m 20 gi\xE2y.",
         playerPenaltyPerStack: {
@@ -73996,13 +74917,13 @@ var thaluneth_encounter_default = {
     failConditions: [
       {
         id: "zone-failure",
-        when: "Thi\u1EBFu \u0111\xFAng m\u1ED9t ng\u01B0\u1EDDi h\u1EE3p l\u1EC7 \u0111\u1EE9ng li\xEAn t\u1EE5c 4 gi\xE2y trong c\u1EEDa s\u1ED5 Zone.",
-        result: "Th\u1EA5t b\u1EA1i g\xE2y 35% HP t\u1ED1i \u0111a l\xEAn c\u1EA3 \u0111\u1ED9i. Pha 3 t\u0103ng 1 Migration."
+        when: "Khi Zone t\u1EAFt, s\u1ED1 Hero c\xF2n s\u1ED1ng b\xEAn trong kh\xE1c 1 ho\u1EB7c Hero duy nh\u1EA5t \u0111ang mang Ones hay The Call",
+        result: "Th\u1EA5t b\u1EA1i: m\u1ECDi Hero c\xF2n s\u1ED1ng ch\u1ECBu 35% HP t\u1ED1i \u0111a. Pha 3 t\u0103ng 1 Migration."
       },
       {
         id: "drowned-choir-failure",
-        when: "Drowned Choir c\xF2n s\u1ED1ng \u1EDF gi\xE2y 18",
-        result: "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3."
+        when: "Drowned Choir c\xF2n s\u1ED1ng \u0111\u1EBFn m\u1ED1c Nuke 18, 36, 54 gi\xE2y ho\u1EB7c c\xE1c m\u1ED1c sau",
+        result: "Extinction of the Nameless k\xEDch ho\u1EA1t l\u1EA7n \u0111\u1EA7u \u1EDF gi\xE2y 18 r\u1ED3i l\u1EB7p l\u1EA1i m\u1ED7i 18 gi\xE2y khi Choir c\xF2n s\u1ED1ng, b\u1EA5t k\u1EC3 Haste. M\u1ED7i l\u1EA7n g\xE2y \u0111\xFAng 20% HP t\u1ED1i \u0111a True Damage l\xEAn t\u1EEBng Hero c\xF2n s\u1ED1ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP) v\xE0 t\u0103ng 1 Migration \u1EDF Pha 3."
       },
       {
         id: "evolution",
@@ -74018,6 +74939,11 @@ var thaluneth_encounter_default = {
         id: "final-wipe",
         when: "Pha 3 v\u01B0\u1EE3t 150 gi\xE2y",
         result: "Party wipe"
+      },
+      {
+        id: "party-death-reset",
+        when: "To\xE0n b\u1ED9 Hero \u0111ang tham gia t\u1EED tr\u1EADn",
+        result: "\u0110\u1EB7t l\u1EA1i to\xE0n b\u1ED9 encounter v\u1EC1 th\u1EDDi \u0111i\u1EC3m m\u1EDF Pha 1."
       }
     ],
     inspirationSources: [
@@ -74067,13 +74993,7 @@ var thaluneth_encounter_default = {
       choirDamageEligiblePosition: "outside-zone",
       choirDamageFromInsideZone: false,
       zonePlayerMustTauntBoss: false,
-      zonePlayerMustRemainCleanOf: [
-        "Ones",
-        "The Call"
-      ],
-      choirHp: 2e5,
-      choirTimeoutSeconds: 18,
-      zoneValidationSeconds: 4,
+      choirHp: 3e5,
       normalAttackCyclePausedDuringChoir: false,
       positions: [
         {
@@ -74081,29 +75001,59 @@ var thaluneth_encounter_default = {
           count: 1,
           position: "inside-zone",
           target: "Thalu\u2019neth the Firstborn",
-          action: "Gi\u1EEF Focus/Taunt boss trong l\xFAc ba \u0111\u1ED3ng \u0111\u1ED9i \u0111\u1EE9ng ngo\xE0i Zone h\u1EA1 Drowned Choir. Kh\xF4ng \u0111\xE1nh Drowned Choir. Ph\u1EA3i l\xE0 ng\u01B0\u1EDDi kh\xF4ng mang Ones ho\u1EB7c The Call."
+          action: "C\u1EED Hero s\u1EA1ch Ones/The Call v\xE0o Zone tr\u01B0\u1EDBc l\xFAc t\u1EAFt s\xE1ng. Hero \u0111\xF3 c\xF3 th\u1EC3 gi\u1EEF boss n\u1EBFu ph\xF9 h\u1EE3p v\xE0 ch\u1EC9 c\xF3 th\u1EC3 \u0111\xE1nh Choir khi ra ngo\xE0i Zone."
         },
         {
           role: "drowned-choir-breakers",
           count: 3,
           position: "outside-zone",
           target: "Drowned Choir",
-          action: "C\u1EA3 ba ng\u01B0\u1EDDi ngo\xE0i Zone t\u1EA5n c\xF4ng Drowned Choir; kh\xF4ng gi\u1EEF Taunt boss. Ng\u01B0\u1EDDi mang Ones v\u1EABn \u0111\u01B0\u1EE3c \u0111\xE1nh Drowned Choir v\xEC hi\u1EC7u \u1EE9ng ch\u1EC9 chuy\u1EC3n damage g\xE2y l\xEAn boss."
+          action: "Ng\u01B0\u1EDDi ngo\xE0i Zone c\xF3 th\u1EC3 \u0111\xE1nh Drowned Choir, k\u1EC3 c\u1EA3 khi c\xF2n \xEDt h\u01A1n ba ng\u01B0\u1EDDi ho\u1EB7c \u0111ang mang Ones."
         }
       ],
-      tauntSwap: "N\u1EBFu ng\u01B0\u1EDDi gi\u1EEF Zone nh\u1EADn Ones/The Call, \u0111\u1ED5i sang ng\u01B0\u1EDDi s\u1EA1ch d\u1EA5u. Lu\xE2n phi\xEAn Focus/Taunt theo m\u1EE5c ti\xEAu c\u1EE7a t\u1EEBng monster.",
-      success: "H\u1EA1 Choir g\u1EE1 b\u1EA3o v\u1EC7 boss v\xE0 m\u1ECDi hi\u1EC7u \u1EE9ng do Choir t\u1EA1o ra. Pha 3 h\u1EA1 tr\u01B0\u1EDBc gi\xE2y 18 gi\u1EA3m 1 Migration.",
-      failure: "\u0110\u1EE7 18 gi\xE2y, Choir c\xF2n s\u1ED1ng d\xF9ng Extinction of the Nameless m\u1ED9t l\u1EA7n: g\xE2y 20% HP t\u1ED1i \u0111a True Damage l\xEAn m\u1ED7i ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP), \xE1p hi\u1EC7u \u1EE9ng \u0111\u1EBFn khi Choir b\u1ECB h\u1EA1 v\xE0 t\u0103ng 1 Migration ri\xEAng \u1EDF Pha 3.",
-      specStatus: "AQWVNC encounter design, not a statement of an implemented AQW server mechanic"
+      tauntSwap: "\u0110\u1ED5i ng\u01B0\u1EDDi v\xE0o Zone n\u1EBFu Hero d\u1EF1 ki\u1EBFn c\xF2n Ones ho\u1EB7c The Call khi Zone s\u1EAFp t\u1EAFt. Lu\xE2n phi\xEAn Focus/Taunt theo m\u1EE5c ti\xEAu c\u1EE7a t\u1EEBng monster.",
+      success: "H\u1EA1 Choir d\u1EEBng \u0111\xF2n \u0111\xE1nh v\xE0 b\u1ED9 \u0111\u1EBFm Nuke, g\u1EE1 b\u1EA3o v\u1EC7 boss, buff c\u1EE7a Choir, debuff v\xE0 DoT do Choir \xE1p l\xEAn Hero, c\xF9ng buff Hit Chance v\xE0 Crit Chance do Choir c\u1EA5p cho boss. HP \u0111\xE3 h\u1ED3i v\xE0 Migration \u0111\xE3 nh\u1EADn v\u1EABn \u0111\u01B0\u1EE3c gi\u1EEF. \u1EDE Pha 3, ch\u1EC9 khi h\u1EA1 Choir tr\u01B0\u1EDBc Nuke \u0111\u1EA7u ti\xEAn m\u1EDBi gi\u1EA3m 1 Migration.",
+      failure: "Extinction of the Nameless k\xEDch ho\u1EA1t l\u1EA7n \u0111\u1EA7u \u1EDF gi\xE2y 18 r\u1ED3i l\u1EB7p l\u1EA1i m\u1ED7i 18 gi\xE2y khi Choir c\xF2n s\u1ED1ng, b\u1EA5t k\u1EC3 Haste. M\u1ED7i l\u1EA7n g\xE2y \u0111\xFAng 20% HP t\u1ED1i \u0111a True Damage l\xEAn t\u1EEBng Hero c\xF2n s\u1ED1ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP) v\xE0 t\u0103ng 1 Migration \u1EDF Pha 3.",
+      specStatus: "AQWVNC encounter design, not a statement of an implemented AQW server mechanic",
+      choirFirstNukeSeconds: 18,
+      choirNukeCooldownSeconds: 18,
+      zoneGlowSeconds: 4,
+      zonePlayerIneligibleEffects: [
+        "Ones",
+        "The Call"
+      ]
     },
     revisionNotes: [
       "Drowned Choir k\xEDch ho\u1EA1t m\u1ED9t l\u1EA7n m\u1ED7i pha.",
-      "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y."
+      "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc m\u1ED1c 70%, 35% v\xE0 tr\u01B0\u1EDBc \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng sau khi to\xE0n b\u1ED9 \u0111\xF2n \u0111\xE1nh \u0111\u01B0\u1EE3c x\u1EED l\xFD, Thalu\u2019neth kh\xF3a chuy\u1EC3n pha v\xE0 ni\u1EC7m Evolution trong 5 gi\xE2y.",
+      "Extinction of the Nameless k\xEDch ho\u1EA1t l\u1EA7n \u0111\u1EA7u \u1EDF gi\xE2y 18 r\u1ED3i l\u1EB7p l\u1EA1i m\u1ED7i 18 gi\xE2y khi Choir c\xF2n s\u1ED1ng, b\u1EA5t k\u1EC3 Haste. M\u1ED7i l\u1EA7n g\xE2y \u0111\xFAng 20% HP t\u1ED1i \u0111a True Damage l\xEAn t\u1EEBng Hero c\xF2n s\u1ED1ng, h\u1ED3i Thalu\u2019neth 1.000.000 HP (t\u1ED1i \u0111a 8.000.000 HP) v\xE0 t\u0103ng 1 Migration \u1EDF Pha 3.",
+      "Hai monster ch\u1EA1y h\u1ED3i chi\xEAu \u0111\u1ED9c l\u1EADp. Zone c\xF3 th\u1EC3 tr\xF9ng Ones, The Call ho\u1EB7c Song. Hunter, Catastrophe v\xE0 Call of the Drowned Choir c\xF3 th\u1EC3 tr\xF9ng Nuke c\u1EE7a Choir, k\u1EC3 c\u1EA3 khi boss \u0111ang ni\u1EC7m. Evolution v\xE0 Extinction of Humanity v\u1EABn lo\u1EA1i tr\u1EEB nhau."
     ],
     bossShield: {
       threshold: 15e4,
       exponent: 0.1
-    }
+    },
+    rotationSummary: "Hai monster ch\u1EA1y h\u1ED3i chi\xEAu \u0111\u1ED9c l\u1EADp. Zone c\xF3 th\u1EC3 tr\xF9ng Ones, The Call ho\u1EB7c Song. Hunter, Catastrophe v\xE0 Call of the Drowned Choir c\xF3 th\u1EC3 tr\xF9ng Nuke c\u1EE7a Choir, k\u1EC3 c\u1EA3 khi boss \u0111ang ni\u1EC7m. Evolution v\xE0 Extinction of Humanity v\u1EABn lo\u1EA1i tr\u1EEB nhau.",
+    heroDeath: {
+      cleanse: "Hero t\u1EED tr\u1EADn \u0111\u01B0\u1EE3c x\xF3a to\xE0n b\u1ED9 debuff c\xE1 nh\xE2n c\u1EE7a encounter, k\u1EC3 c\u1EA3 Equation, Tide of Erosion, Ones, The Call, Prey\u2019s Smell, V\u1EBFt th\u01B0\u01A1ng v\u1EF1c s\xE2u, Oath of Drowning v\xE0 DoT t\u1EEB Extinction of the Nameless. Hero \u0111\u01B0\u1EE3c h\u1ED3i sinh nhi\u1EC1u l\u1EA7n v\xE0 c\xF3 th\u1EC3 chi\u1EBFn \u0111\u1EA5u ngay. Migration hi\u1EC7n t\u1EA1i v\u1EABn \xE1p d\u1EE5ng v\xE0 k\u1EF9 n\u0103ng sau \u0111\xF3 c\xF3 th\u1EC3 g\xE2y debuff m\u1EDBi.",
+      persistence: "Boss v\xE0 Choir ti\u1EBFp t\u1EE5c t\u1EA5n c\xF4ng khi c\xF2n \xEDt nh\u1EA5t m\u1ED9t Hero. HP, pha, buff, Migration, stack Choir, cooldown, \u0111\u1ED3ng h\u1ED3 Pha 3 v\xE0 c\xE1c \u0111\xF2n \u0111ang ni\u1EC7m ti\u1EBFp t\u1EE5c theo nh\u1ECBp hi\u1EC7n t\u1EA1i. Hero t\u1EED tr\u1EADn kh\xF4ng t\u1EA1o h\u1ED3i m\xE1u, buff, Migration hay tri\u1EC7u h\u1ED3i Choir. Ch\u1EC9 khi to\xE0n b\u1ED9 Hero t\u1EED tr\u1EADn m\u1EDBi reset v\xEC Hero Death, \u0111\u01B0a boss v\u1EC1 8.000.000 HP \u1EDF Pha 1, t\xE1i k\xEDch ho\u1EA1t Choir v\xE0 \u0111\u1EB7t l\u1EA1i to\xE0n b\u1ED9 tr\u1EA1ng th\xE1i giao tranh. Pha 3 v\u1EABn c\xF3 gi\u1EDBi h\u1EA1n 150 gi\xE2y."
+    },
+    strategies: [
+      {
+        id: "survival",
+        title: "Survival",
+        goal: "Duy tr\xEC kh\u1EA3 n\u0103ng s\u1ED1ng s\xF3t c\u1EE7a c\u1EA3 \u0111\u1ED9i qua nh\u1EEFng nh\u1ECBp k\u1EF9 n\u0103ng ch\u1ED3ng l\u1EA5n.",
+        priorities: "\u01AFu ti\xEAn tank, h\u1ED3i m\xE1u v\xE0 h\u1ED7 tr\u1EE3 ph\xF2ng th\u1EE7. Lu\xE2n phi\xEAn Taunt v\xE0 ng\u01B0\u1EDDi v\xE0o Zone, ki\u1EC3m so\xE1t Equation v\xE0 Migration, h\u1EA1 Drowned Choir tr\u01B0\u1EDBc Nuke \u0111\u1EA7u ti\xEAn.",
+        team: "\u0110\u1ED9i h\xECnh tham kh\u1EA3o: Chaos Avenger, ArchPaladin, Lord of Order v\xE0 Legion Revenant. C\xF3 th\u1EC3 \u0111\u1ED5i class theo vai tr\xF2 v\xE0 kh\u1EA3 n\u0103ng gi\u1EEF \u0111\u1ED9i s\u1ED1ng s\xF3t."
+      },
+      {
+        id: "sacrifice",
+        title: "Sacrifice",
+        goal: "Gi\u1EEF encounter ti\u1EBFp di\u1EC5n khi \u0111\u1ED9i ch\u1EA5p nh\u1EADn m\u1EA5t m\u1ED9t Hero \u0111\u1EC3 x\xF3a debuff c\u1EE7a Hero \u0111\xF3.",
+        priorities: "Lu\xE2n phi\xEAn Focus khi ng\u01B0\u1EDDi gi\u1EEF \u0111\xF2n ng\xE3 xu\u1ED1ng. \u01AFu ti\xEAn DPS ho\u1EB7c ch\u1EA5p nh\u1EADn tr\u01B0\u1EE3t m\u1ED9t c\u01A1 ch\u1EBF khi c\u1EA7n x\u1EED l\xFD c\u01A1 ch\u1EBF kh\xE1c. Hero h\u1ED3i sinh quay l\u1EA1i h\u1ED7 tr\u1EE3 \u0111\u1ED9i.",
+        cost: "Trong l\xFAc thi\u1EBFu ng\u01B0\u1EDDi, \u0111\u1ED9i m\u1EA5t DPS, h\u1ED3i m\xE1u ho\u1EB7c h\u1ED7 tr\u1EE3 v\xE0 c\xF3 \xEDt ng\u01B0\u1EDDi x\u1EED l\xFD c\u01A1 ch\u1EBF h\u01A1n. Boss v\u1EABn t\u1EA5n c\xF4ng, Choir v\u1EABn t\xEDch t\u1EA7ng, Nuke v\xE0 \u0111\u1ED3ng h\u1ED3 Pha 3 v\u1EABn ch\u1EA1y. Chi\u1EBFn thu\u1EADt n\xE0y c\xF3 nguy c\u01A1 wipe khi Hero cu\u1ED1i c\xF9ng ng\xE3 xu\u1ED1ng."
+      }
+    ]
   },
   drops: [
     {
@@ -74144,13 +75094,15 @@ var thaluneth_encounter_default = {
     resetTime: null,
     source: "aqwvnc-spec",
     notes: "Ch\u1EC9 c\xF3 misc drop t\u1EEB boss; Deep Insignia \xD75 nh\u1EADn khi turn-in quest Weekly, kh\xF4ng tr\u1EF1c ti\u1EBFp r\u01A1i t\u1EEB boss."
-  }
+  },
+  encounterVersion: 12
 };
 
 // src/features/ultra/thaluneth-choir.ts
 var choir = thaluneth_v10_balance_default.choir;
 var source = "aqwvnc-spec";
 var persists = "T\u1ED3n t\u1EA1i cho \u0111\u1EBFn khi Drowned Choir b\u1ECB ti\xEAu di\u1EC7t.";
+var playerPersists = "T\u1ED3n t\u1EA1i \u0111\u1EBFn khi Drowned Choir ho\u1EB7c Hero mang hi\u1EC7u \u1EE9ng t\u1EED tr\u1EADn.";
 var conditional = "Theo \u0111i\u1EC1u ki\u1EC7n k\xEDch ho\u1EA1t";
 var number = new Intl.NumberFormat("vi-VN");
 var signed = (value) => (value > 0 ? "+" : "") + number.format(value) + "%";
@@ -74159,13 +75111,15 @@ function modifiers(values) {
 }
 function describeEffect(name, effect) {
   if ("inflictedDamagePercent" in effect) {
-    return `${name} (SELF): h\u1ED3i ${effect.inflictedDamagePercent}% s\xE1t th\u01B0\u01A1ng th\u1EF1c g\xE2y ra, t\u1ED1i \u0111a ${effect.maxHealPercentOfOwnMaxHp}% HP t\u1ED1i \u0111a m\u1ED7i l\u1EA7n d\xF9ng.`;
+    const maxHeal = choir.maxHp * effect.maxHealPercentOfOwnMaxHp / 100;
+    return `${name} (SELF): h\u1ED3i ${effect.inflictedDamagePercent}% s\xE1t th\u01B0\u01A1ng th\u1EF1c g\xE2y ra, t\u1ED1i \u0111a ${number.format(maxHeal)} HP (${effect.maxHealPercentOfOwnMaxHp}% HP t\u1ED1i \u0111a) m\u1ED7i l\u1EA7n d\xF9ng.`;
   }
   const target = effect.target === "self" ? "SELF" : "ENEMY";
   const trigger = effect.requiresPreySmellStacks ? `Khi \u0111\xE1nh tr\xFAng ng\u01B0\u1EDDi c\xF3 \xEDt nh\u1EA5t ${effect.requiresPreySmellStacks} t\u1EA7ng Prey's Smell.` : effect.trigger === "activation" ? "Khi d\xF9ng k\u1EF9 n\u0103ng." : effect.trigger === "successful-activation" ? "Khi k\u1EF9 n\u0103ng \u0111\xE1nh tr\xFAng \xEDt nh\u1EA5t m\u1ED9t m\u1EE5c ti\xEAu. Ch\u1EC9 nh\u1EADn 1 t\u1EA7ng m\u1ED7i l\u1EA7n d\xF9ng." : "Khi \u0111\xE1nh tr\xFAng.";
   const values = modifiers(effect.modifiers);
-  const cap = effect.stacks === 1 ? `${values}. Kh\xF4ng c\u1ED9ng d\u1ED3n.` : `+1 t\u1EA7ng, t\u1ED1i \u0111a ${effect.stacks} t\u1EA7ng${target === "ENEMY" ? " tr\xEAn m\u1ED7i ng\u01B0\u1EDDi tr\xFAng" : ""}. M\u1ED7i t\u1EA7ng: ${values}.`;
-  return `${name} (${target}): ${trigger} ${cap} ${persists}`;
+  const stacking = effect.stacks === "unlimited" ? `+1 t\u1EA7ng${target === "ENEMY" ? " ri\xEAng tr\xEAn m\u1ED7i Hero tr\xFAng \u0111\xF2n" : ""}. M\u1ED7i t\u1EA7ng: ${values}. Kh\xF4ng gi\u1EDBi h\u1EA1n stack.` : `${values}. Kh\xF4ng c\u1ED9ng d\u1ED3n.`;
+  const title = effect.localizedName ? `${name} \xB7 ${effect.localizedName}` : name;
+  return `${title} (${target}): ${trigger} ${stacking} ${target === "ENEMY" ? playerPersists : persists}`;
 }
 var ordinary = Object.entries(choir.attacks).map(([id, skill]) => {
   const effects2 = Object.entries(skill.effects);
@@ -74192,24 +75146,24 @@ var choirCombatSkills = [...ordinary, {
   monsterId: choir.monsterId,
   source,
   name: nuke.name,
-  type: "Conditional Nuke",
+  type: "Recurring Nuke",
   damageType: nuke.damage.type,
   damageFormat: "max-hp",
-  damage: `${nuke.damage.targetMaxHpPercent}% HP t\u1ED1i \u0111a m\u1ED7i ng\u01B0\u1EDDi`,
-  activation: `\u0110\xFAng gi\xE2y ${nuke.triggerSecondsAfterActivation} k\u1EC3 t\u1EEB khi Choir k\xEDch ho\u1EA1t, n\u1EBFu c\xF2n s\u1ED1ng. T\u1ED1i \u0111a m\u1ED9t l\u1EA7n m\u1ED7i pha.`,
-  cooldown: conditional,
-  targets: "T\u1EA5t c\u1EA3 ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng",
+  damage: `${nuke.damage.targetMaxHpPercent}% HP t\u1ED1i \u0111a m\u1ED7i Hero`,
+  activation: `L\u1EA7n \u0111\u1EA7u \u1EDF gi\xE2y ${nuke.triggerSecondsAfterActivation} k\u1EC3 t\u1EEB khi Choir k\xEDch ho\u1EA1t. L\u1EB7p l\u1EA1i khi Choir c\xF2n s\u1ED1ng, v\u1EDBi b\u1ED9 \u0111\u1EBFm \u0111\u1ED9c l\u1EADp v\xE0 c\xF3 chu k\u1EF3 c\u1ED1 \u0111\u1ECBnh b\u1EA5t k\u1EC3 Haste.`,
+  cooldown: `${nuke.cooldownSeconds} gi\xE2y`,
+  targets: "T\u1EA5t c\u1EA3 Hero c\xF2n s\u1ED1ng",
   focusBehavior: "ignored",
   playerEffects: [
-    "Lu\xF4n tr\xFAng, kh\xF4ng th\u1EC3 n\xE9, kh\xF4ng ch\xED m\u1EA1ng v\xE0 b\u1ECF qua Taunt. S\xE1t th\u01B0\u01A1ng tr\u1EF1c ti\u1EBFp c\u1ED1 \u0111\u1ECBnh theo HP t\u1ED1i \u0111a c\u1EE7a t\u1EEBng m\u1EE5c ti\xEAu.",
-    `Erosion + Prey's Smell (ENEMY): ch\u1ED1t s\u1ED1 t\u1EA7ng ri\xEAng c\u1EE7a t\u1EEBng ng\u01B0\u1EDDi khi nuke k\xEDch ho\u1EA1t. DoT g\xE2y ${nuke.dot.damagePerCombinedStack} s\xE1t th\u01B0\u01A1ng \xD7 t\u1ED5ng s\u1ED1 t\u1EA7ng m\u1ED7i ${nuke.dot.tickSeconds} gi\xE2y, t\u1ED1i \u0111a ${nuke.dot.maxCombinedStacks} t\u1EA7ng v\xE0 ${nuke.dot.damagePerCombinedStack * nuke.dot.maxCombinedStacks} s\xE1t th\u01B0\u01A1ng m\u1ED7i nh\u1ECBp. Lo\u1EA1i s\xE1t th\u01B0\u01A1ng: DoT. ${persists}`,
-    "Pha 3: +1 Migration m\u1ED9t l\u1EA7n."
+    "Lu\xF4n tr\xFAng, kh\xF4ng th\u1EC3 n\xE9, kh\xF4ng ch\xED m\u1EA1ng v\xE0 b\u1ECF qua Focus/Taunt. S\xE1t th\u01B0\u01A1ng tr\u1EF1c ti\u1EBFp c\u1ED1 \u0111\u1ECBnh theo HP t\u1ED1i \u0111a, b\u1EA5t k\u1EC3 Migration, stack ho\u1EB7c h\u1EC7 s\u1ED1 s\xE1t th\u01B0\u01A1ng kh\xE1c.",
+    `${nuke.dot.effects.join(" + ")} (ENEMY): ch\u1ED1t s\u1ED1 t\u1EA7ng ri\xEAng c\u1EE7a t\u1EEBng Hero khi Nuke k\xEDch ho\u1EA1t. DoT g\xE2y ${nuke.dot.damagePerCombinedStack} s\xE1t th\u01B0\u01A1ng \xD7 t\u1ED5ng s\u1ED1 t\u1EA7ng m\u1ED7i ${nuke.dot.tickSeconds} gi\xE2y. Kh\xF4ng gi\u1EDBi h\u1EA1n stack. M\u1ED7i Nuke c\u1EADp nh\u1EADt DoT \u0111ang c\xF3 tr\xEAn Hero \u0111\xF3. Lo\u1EA1i s\xE1t th\u01B0\u01A1ng: DoT. ${playerPersists}`
   ],
   bossEffects: [
-    "Gi\u1EEF nguy\xEAn t\u1EA5t c\u1EA3 c\xE1c t\u1EA7ng hi\u1EC7n c\xF3. C\xE1c hi\u1EC7u \u1EE9ng b\u1ED5 sung \u0111\u01B0\u1EE3c ch\u1ED1t t\u1EA1i th\u1EDDi \u0111i\u1EC3m k\xEDch ho\u1EA1t.",
-    `Predator's Insight (SELF): m\u1ED7i t\u1EA7ng hi\u1EC7n c\xF3 c\u1ED9ng th\xEAm ${modifiers(nuke.predatorInsight.perStack)}, t\u1ED1i \u0111a ${nuke.predatorInsight.maxStacks} t\u1EA7ng. ${persists}`,
-    `Tidal Momentum (SELF): +${nuke.tidalMomentum.damageResistancePercentPerStack}% Damage Resistance m\u1ED7i t\u1EA7ng hi\u1EC7n c\xF3, t\u1ED1i \u0111a +${nuke.tidalMomentum.maxStacks * nuke.tidalMomentum.damageResistancePercentPerStack}%. ${persists}`,
-    `Equation Break (ALLY \xB7 Thalu\u2019neth): h\u1ED3i ngay ${number.format(nuke.equationBreak.healHp)} HP, gi\u1EDBi h\u1EA1n \u1EDF HP t\u1ED1i \u0111a. L\u01B0\u1EE3ng h\u1ED3i c\u1ED1 \u0111\u1ECBnh. Boss nh\u1EADn ${modifiers(nuke.equationBreak.modifiers)}. ${persists}`
+    "Gi\u1EEF nguy\xEAn m\u1ECDi t\u1EA7ng. M\u1ED7i Nuke thay bonus c\u0169 b\u1EB1ng gi\xE1 tr\u1ECB t\xEDnh t\u1EEB s\u1ED1 t\u1EA7ng hi\u1EC7n t\u1EA1i.",
+    `Predator's Insight (SELF): m\u1ED7i t\u1EA7ng hi\u1EC7n c\xF3 c\u1ED9ng th\xEAm ${modifiers(nuke.predatorInsight.perStack)}. Kh\xF4ng gi\u1EDBi h\u1EA1n stack. ${persists}`,
+    `Tidal Momentum (SELF): +${nuke.tidalMomentum.damageResistancePercentPerStack}% Damage Resistance m\u1ED7i t\u1EA7ng hi\u1EC7n c\xF3. Kh\xF4ng gi\u1EDBi h\u1EA1n stack. ${persists}`,
+    `H\u1ED7 tr\u1EE3 Thalu\u2019neth (ALLY): h\u1ED3i ngay ${number.format(nuke.bossSupport.healHp)} HP, t\u1ED1i \u0111a b\u1EB1ng HP t\u1ED1i \u0111a c\u1EE7a boss. L\u01B0\u1EE3ng h\u1ED3i c\u1ED1 \u0111\u1ECBnh v\xE0 pha hi\u1EC7n t\u1EA1i \u0111\u01B0\u1EE3c gi\u1EEF nguy\xEAn. Boss nh\u1EADn ${modifiers(nuke.bossSupport.modifiers)}. Kh\xF4ng c\u1ED9ng d\u1ED3n. ${persists}`,
+    `Pha ${nuke.migration.phase}: +${nuke.migration.delta} Migration m\u1ED7i Nuke.`
   ]
 }];
 var choirPassives = Object.entries(choir.passives).map(([id, passive]) => ({
@@ -74233,45 +75187,40 @@ var evolutionSkill = {
   damage: number.format(evolution.damage),
   damageFormat: "fixed",
   damageType: evolution.damageType,
-  targets: "T\u1EA5t c\u1EA3 ng\u01B0\u1EDDi ch\u01A1i c\xF2n ho\u1EA1t \u0111\u1ED9ng",
+  targets: "T\u1EA5t c\u1EA3 Hero c\xF2n s\u1ED1ng",
   focusBehavior: "ignored",
-  playerEffects: ["Lu\xF4n tr\xFAng, kh\xF4ng th\u1EC3 n\xE9, kh\xF4ng ch\xED m\u1EA1ng v\xE0 b\u1ECF qua Taunt.", evolution.message],
+  playerEffects: ["Lu\xF4n tr\xFAng, kh\xF4ng th\u1EC3 n\xE9, kh\xF4ng ch\xED m\u1EA1ng, b\u1ECF qua Focus/Taunt v\xE0 kh\xF4ng th\u1EC3 ng\u1EAFt ni\u1EC7m.", evolution.message],
   bossEffects: [
     "Kh\xF3a chuy\u1EC3n pha v\xE0 tri\u1EC7u h\u1ED3i m\u1EDBi. Boss d\u1EEBng v\xF2ng t\u1EA5n c\xF4ng th\u01B0\u1EDDng trong l\xFAc ni\u1EC7m.",
     `Pha cu\u1ED1i: kh\xF3a boss \u1EDF ${evolution.finalPhaseHpLock} HP. H\u1EA1 Choir ho\u1EB7c h\u1ED3i m\xE1u sau khi b\u1EAFt \u0111\u1EA7u ni\u1EC7m \u0111\u1EC1u kh\xF4ng h\u1EE7y \u0111\xF2n.`,
     "Ch\u1EC9 m\u1ED9t \u0111\xF2n ni\u1EC7m \u0111\u1EB7c bi\u1EC7t c\u1EE7a boss \u0111\u01B0\u1EE3c duy tr\xEC t\u1EA1i m\u1ED9t th\u1EDDi \u0111i\u1EC3m. Evolution \u0111\u01B0\u1EE3c \u01B0u ti\xEAn."
   ]
 };
-var attacks = Object.entries(choir.attacks);
-var choirBaseline = attacks.flatMap(([id, attack]) => {
-  const times = [];
-  for (let second = attack.initialSeconds; second <= choir.fullStackSeconds; second += attack.cooldownSeconds) {
-    times.push({ id, name: attack.name, second });
-  }
-  return times;
-}).sort((a, b) => a.second - b.second);
-var choirFullStack = attacks.flatMap(
-  ([id, attack]) => Object.entries(attack.effects).flatMap(([name, effect]) => effect.target === "self" && "stacks" in effect && effect.stacks > 1 ? [{ id, name, stacks: effect.stacks, second: attack.initialSeconds + (effect.stacks - 1) * attack.cooldownSeconds }] : [])
-);
-var coreEffects = attacks.flatMap(([, attack]) => Object.values(attack.effects));
-function fullPower(target, initial = {}) {
-  const totals = { ...initial };
-  for (const effect of coreEffects) {
-    if (effect.target !== target || !("modifiers" in effect)) continue;
-    for (const [stat, value] of Object.entries(effect.modifiers)) {
-      totals[stat] = (totals[stat] ?? 0) + value * effect.stacks;
-    }
-  }
-  return modifiers(totals);
+function activationsAt(second, initialSeconds, cooldownSeconds) {
+  return Math.max(0, 1 + Math.floor((second - initialSeconds) / cooldownSeconds));
 }
-var choirFullPower = {
-  self: fullPower("self", {
-    "Damage Resistance": choir.baseDamageResistancePercent,
-    ...choir.passives["fathomless-instinct"].modifiers,
-    ...choir.passives["hunter-song"].modifiers
-  }),
-  players: fullPower("hit-player")
-};
+var choirPowerProgression = choir.progressionSampleSeconds.map((second) => {
+  const slash = choir.attacks["nameless-slash"];
+  const equation = choir.attacks["hunters-equation"];
+  const migration = choir.attacks["migration-of-the-firstborn"];
+  const covenant = choir.attacks["covenant-of-the-still-sea"];
+  const nukes = activationsAt(second, nuke.triggerSecondsAfterActivation, nuke.cooldownSeconds);
+  const lastNuke = nuke.triggerSecondsAfterActivation + (nukes - 1) * nuke.cooldownSeconds;
+  const tidalSnapshot = nukes > 0 ? activationsAt(lastNuke, slash.initialSeconds, slash.cooldownSeconds) : 0;
+  const sanctuary = second >= covenant.initialSeconds ? covenant.effects["Abyssal Sanctuary"].modifiers["Damage Resistance"] : 0;
+  return {
+    second,
+    tidalMomentum: activationsAt(second, slash.initialSeconds, slash.cooldownSeconds),
+    predatorsInsight: activationsAt(second, equation.initialSeconds, equation.cooldownSeconds),
+    equationBreak: activationsAt(second, migration.initialSeconds, migration.cooldownSeconds),
+    nukes,
+    damageResistance: choir.baseDamageResistancePercent + sanctuary + tidalSnapshot * nuke.tidalMomentum.damageResistancePercentPerStack
+  };
+});
+var choirDotExamples = [3, 6, 9].map((stacksPerEffect) => ({
+  stacksPerEffect,
+  damage: stacksPerEffect * nuke.dot.effects.length * nuke.dot.damagePerCombinedStack
+}));
 
 // src/features/ultra/thaluneth-v10-balance.ts
 var THALUNETH_PHASE_DAMAGE_LABELS = thaluneth_encounter_default.design.phases.map((phase) => phase.damageType);
@@ -74371,10 +75320,22 @@ function inspectionForThalunethV10(phase) {
   const passiveSkills = thaluneth_encounter_default.inspection.passiveSkills.filter((passive) => passive.id !== "wrath" || phase === 2).map(rebalanceThalunethPassive);
   return {
     ...thaluneth_encounter_default.inspection,
+    monsters: thaluneth_encounter_default.inspection.monsters.map((monster) => monster.id === thaluneth_v10_balance_default.choir.monsterId ? {
+      ...monster,
+      level: thaluneth_v10_balance_default.choir.level,
+      maxHp: thaluneth_v10_balance_default.choir.maxHp,
+      baseDamageResistancePercent: thaluneth_v10_balance_default.choir.baseDamageResistancePercent,
+      damageType: thaluneth_v10_balance_default.choir.primaryDamageType,
+      specialDamageType: thaluneth_v10_balance_default.choir.specialDamageType,
+      stackLimit: "unlimited"
+    } : monster),
     activeSkills: [...activeSkills, ...choirCombatSkills],
     passiveSkills: [bossShield, EQUATION_PASSIVE, ...passiveSkills, ...choirPassives]
   };
 }
+
+// src/features/ultra/BossTactics.tsx
+import { useState as useState16 } from "react";
 
 // src/lib/thaluneth-display.ts
 var GREAT_SWORD_LABEL = "Greatsword of Aegir Nameless Hunter";
@@ -74416,10 +75377,10 @@ function normalizeThalunethDisplay(value, slug) {
 
 // src/features/ultra/BossTactics.tsx
 import {
-  AlertTriangle as AlertTriangle2,
+  AlertTriangle,
   Heart as Heart2,
-  Crosshair as Crosshair6,
-  Shield as Shield6,
+  Crosshair as Crosshair5,
+  Shield as Shield5,
   Clock as Clock4,
   MapPin as MapPin2
 } from "lucide-react";
@@ -82606,17 +83567,18 @@ function CopyCommand({ command }) {
 
 // src/features/RichContent.tsx
 import { Fragment as Fragment5, jsx as jsx14, jsxs as jsxs13 } from "react/jsx-runtime";
-function Runs({ runs }) {
+function Runs({ runs, canonSources = false }) {
   return /* @__PURE__ */ jsx14(Fragment5, { children: runs.map((run, i) => {
     let text2 = /* @__PURE__ */ jsx14(Fragment5, { children: run.text });
     if (run.bold) text2 = /* @__PURE__ */ jsx14("strong", { children: text2 });
     if (run.italic) text2 = /* @__PURE__ */ jsx14("em", { children: text2 });
     if (run.sup) text2 = /* @__PURE__ */ jsx14("sup", { children: text2 });
-    return run.href && !/^https?:/.test(run.href) ? /* @__PURE__ */ jsx14(
+    const externalLink = run.href?.startsWith("https://");
+    return run.href && (!/^https?:/.test(run.href) || canonSources && externalLink) ? /* @__PURE__ */ jsx14(
       "a",
       {
         href: run.href,
-        .../^https?:/.test(run.href) ? { target: "_blank", rel: "noreferrer" } : {},
+        ...externalLink ? { target: "_blank", rel: "noreferrer" } : {},
         children: text2
       },
       i
@@ -82638,7 +83600,9 @@ function RichContent({
   blocks,
   depth = 0,
   parentId,
-  grouped = false
+  grouped = false,
+  sceneHeadings = false,
+  canonSources = false
 }) {
   if (depth === 0 && !grouped && parentId) {
     const groups = [];
@@ -82653,7 +83617,16 @@ function RichContent({
         {
           className: "guide-subtopic",
           "aria-label": `Chi ti\u1EBFt ${index + 1}`,
-          children: /* @__PURE__ */ jsx14(RichContent, { blocks: group, grouped: true, parentId })
+          children: /* @__PURE__ */ jsx14(
+            RichContent,
+            {
+              blocks: group,
+              grouped: true,
+              parentId,
+              sceneHeadings,
+              canonSources
+            }
+          )
         },
         group[0].id
       )) });
@@ -82706,13 +83679,13 @@ function RichContent({
     }
     const plain = block.runs.map((r) => r.text).join("").trim();
     if (block.type === "heading") {
-      const Heading = plain.length > 140 ? "p" : "h3";
+      const Heading = plain.length > 140 ? "p" : sceneHeadings && block.level === 4 ? "h4" : "h3";
       rendered.push(
-        /* @__PURE__ */ jsx14(Heading, { id: block.id, children: /* @__PURE__ */ jsx14(Runs, { runs: block.runs }) }, block.id)
+        /* @__PURE__ */ jsx14(Heading, { id: block.id, children: /* @__PURE__ */ jsx14(Runs, { runs: block.runs, canonSources }) }, block.id)
       );
     } else {
       rendered.push(
-        /* @__PURE__ */ jsx14("p", { id: block.id, children: /* @__PURE__ */ jsx14(Runs, { runs: block.runs }) }, block.id)
+        /* @__PURE__ */ jsx14("p", { id: block.id, children: /* @__PURE__ */ jsx14(Runs, { runs: block.runs, canonSources }) }, block.id)
       );
       const command = knownCommands.has(plain) ? plain : plain.split(/\s+/)[0];
       if (depth === 0 && knownCommands.has(command))
@@ -82725,8 +83698,10120 @@ function RichContent({
 }
 
 // src/features/ultra/TacticalBoard.tsx
-import { useState as useState15 } from "react";
-import { Info, Crosshair as Crosshair4, MapPin } from "lucide-react";
+import { useState as useState14 } from "react";
+import { Info, Crosshair as Crosshair3, MapPin } from "lucide-react";
+
+// src/features/ultra/Teams.tsx
+import { useState as useState13 } from "react";
+import { Crosshair as Crosshair2 } from "lucide-react";
+
+// src/features/ultra/TacticalFormation.tsx
+import { useId as useId4, useState as useState12 } from "react";
+import { ArrowLeftRight, Clock as Clock3, Repeat2 as Repeat22, ScrollText, UserRound as UserRound3 } from "lucide-react";
+
+// src/content/classes/calendar-variant-runtime.json
+var calendar_variant_runtime_default = {
+  chronocorruptor: {
+    skillNameOverrides: [],
+    familyId: "chrono-chaos",
+    portrait: {
+      imagePath: "/images/aqw/classes/f947821610e122540a50e8e1.png",
+      width: 341,
+      height: 549,
+      source: "https://aqwwiki.wikidot.com/chronocorruptor"
+    },
+    acquisition: {
+      classId: "calendar-chronocorruptor",
+      methods: [
+        {
+          id: "chronocorruptor-shop-0",
+          classId: "calendar-chronocorruptor",
+          type: "shop",
+          variantName: "ChronoCorruptor",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/chronocorruptor",
+          sourceHash: "f423aa6d3c96b0300833be44592c45ced2f9868a104ceca3962c4bc4337bb6e7",
+          prerequisites: [
+            "Must have purchased the AE 2012 Calendar from HeroMart to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/chronocorruptor",
+            linkedSource: "https://aqwwiki.wikidot.com/chronocorruptor-shop",
+            priceText: "0 AC",
+            locationText: [
+              "ChronoCorruptor Shop - Book of Lore"
+            ],
+            linkedSourceHash: "0efff618f2d8bcce5574a1f18d5276c6b8fe73817d0430b56fc38a131fa084f6",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "ChronoCorruptor Shop",
+            source: "https://aqwwiki.wikidot.com/chronocorruptor-shop",
+            npc: null,
+            map: "ChronoCorruptor / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "ac_purchase",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "ChronoCorruptor Shop",
+            npc: null,
+            map: "ChronoCorruptor / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              "Must have purchased the AE 2012 Calendar from HeroMart to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/chronocorruptor",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/chronocorruptor"
+      ],
+      issues: []
+    },
+    sourceHash: "f423aa6d3c96b0300833be44592c45ced2f9868a104ceca3962c4bc4337bb6e7"
+  },
+  "chrono-chaorruptor": {
+    skillNameOverrides: [],
+    familyId: "chrono-chaos",
+    portrait: {
+      imagePath: "/images/aqw/classes/bc00a2beabc583b484ace8ce.png",
+      width: 375,
+      height: 582,
+      source: "https://aqwwiki.wikidot.com/chrono-chaorruptor"
+    },
+    acquisition: {
+      classId: "calendar-chrono-chaorruptor",
+      methods: [
+        {
+          id: "chrono-chaorruptor-merge-0",
+          classId: "calendar-chrono-chaorruptor",
+          type: "merge",
+          variantName: "Chrono Chaorruptor",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/chrono-chaorruptor",
+          sourceHash: "78f86c38e62582721798cdf0a4fa84ffe519e38327c99a06d9e104883d44fc41",
+          prerequisites: [
+            "Must have 2012 Timelock Key (Misc) in your inventory to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/chrono-chaorruptor",
+            linkedSource: "https://aqwwiki.wikidot.com/2012-timelock-key-shop",
+            priceText: null,
+            locationText: [
+              "2012 Timelock Key (Shop) - HeroMart"
+            ],
+            linkedSourceHash: "ab2835e8dc69ad951607a5a3ffb89507492eba569e75d9c1b4c98ec20f3c2130",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "2012 Timelock Key (Shop)",
+            source: "https://aqwwiki.wikidot.com/2012-timelock-key-shop",
+            npc: null,
+            map: "Stryche / HeroMart",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "2012 Timelock Key (Shop)",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [
+              "Must have 2012 Timelock Key (Misc) in your inventory to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/chrono-chaorruptor",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "chrono-chaorruptor-merge-1",
+          classId: "calendar-chrono-chaorruptor",
+          type: "merge",
+          variantName: "Chrono Chaorruptor",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/chrono-chaorruptor",
+          sourceHash: "78f86c38e62582721798cdf0a4fa84ffe519e38327c99a06d9e104883d44fc41",
+          prerequisites: [
+            "Must have purchased the AE 2012 Calendar from HeroMart to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/chrono-chaorruptor",
+            linkedSource: "https://aqwwiki.wikidot.com/chronocorruptor-shop",
+            priceText: null,
+            locationText: [
+              "ChronoCorruptor Shop - Book of Lore"
+            ],
+            linkedSourceHash: "0efff618f2d8bcce5574a1f18d5276c6b8fe73817d0430b56fc38a131fa084f6",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "ChronoCorruptor Shop",
+            source: "https://aqwwiki.wikidot.com/chronocorruptor-shop",
+            npc: null,
+            map: "ChronoCorruptor / Book of Lore",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "ChronoCorruptor Shop",
+            npc: null,
+            map: "ChronoCorruptor / Book of Lore",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [
+              "Must have purchased the AE 2012 Calendar from HeroMart to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/chrono-chaorruptor",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "chrono-chaorruptor-merge-2",
+          classId: "calendar-chrono-chaorruptor",
+          type: "merge",
+          variantName: "Chrono Chaorruptor",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/chrono-chaorruptor",
+          sourceHash: "78f86c38e62582721798cdf0a4fa84ffe519e38327c99a06d9e104883d44fc41",
+          prerequisites: [],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/chrono-chaorruptor",
+            linkedSource: "https://aqwwiki.wikidot.com/heropoints-merge",
+            priceText: null,
+            locationText: [
+              "HeroPoints Merge - HeroMart"
+            ],
+            linkedSourceHash: "c73df8ae675ec9e94869aece2375e9f2770a79c9b40709d0bef792de658f0d4e",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "HeroPoints Merge",
+            source: "https://aqwwiki.wikidot.com/heropoints-merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "HeroPoints Merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/chrono-chaorruptor",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/chrono-chaorruptor"
+      ],
+      issues: []
+    },
+    sourceHash: "78f86c38e62582721798cdf0a4fa84ffe519e38327c99a06d9e104883d44fc41"
+  },
+  timekeeper: {
+    skillNameOverrides: [],
+    familyId: "timekeeper-timekiller",
+    portrait: {
+      imagePath: "/images/aqw/classes/d3f24fb75bcc2faf0f97a053.png",
+      width: 360,
+      height: 597,
+      source: "https://aqwwiki.wikidot.com/timekeeper"
+    },
+    acquisition: {
+      classId: "calendar-timekeeper",
+      methods: [
+        {
+          id: "timekeeper-merge-0",
+          classId: "calendar-timekeeper",
+          type: "merge",
+          variantName: "TimeKeeper",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/timekeeper",
+          sourceHash: "9d1820102083db799352b05cf13af751d2aa0628012306e0ff40797e4bb66c29",
+          prerequisites: [
+            "Must have purchased the 2013 Calendar to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/timekeeper",
+            linkedSource: "https://aqwwiki.wikidot.com/2013-calendar-shop",
+            priceText: null,
+            locationText: [
+              "2013 Calendar Shop - Book of Lore"
+            ],
+            linkedSourceHash: "0f25e77bf7cb5e2d8e0d3cb11af81703a80f431b992f6a18b657a9d12869a247",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "2013 Calendar Shop",
+            source: "https://aqwwiki.wikidot.com/2013-calendar-shop",
+            npc: null,
+            map: "TimeKiller / Book of Lore",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "2013 Calendar Shop",
+            npc: null,
+            map: "TimeKiller / Book of Lore",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [
+              "Must have purchased the 2013 Calendar to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/timekeeper",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "timekeeper-merge-1",
+          classId: "calendar-timekeeper",
+          type: "merge",
+          variantName: "TimeKeeper",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/timekeeper",
+          sourceHash: "9d1820102083db799352b05cf13af751d2aa0628012306e0ff40797e4bb66c29",
+          prerequisites: [
+            "Must have 2013 Timelock Key (Misc) in your inventory to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/timekeeper",
+            linkedSource: "https://aqwwiki.wikidot.com/2013-timelock-key-shop",
+            priceText: null,
+            locationText: [
+              "2013 Timelock Key (Shop) - HeroMart"
+            ],
+            linkedSourceHash: "a836b83abbae0e0a1cd0372897140126770b3cec29fb712ae4834de387659699",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "2013 Timelock Key (Shop)",
+            source: "https://aqwwiki.wikidot.com/2013-timelock-key-shop",
+            npc: null,
+            map: "Stryche / HeroMart",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "2013 Timelock Key (Shop)",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [
+              "Must have 2013 Timelock Key (Misc) in your inventory to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/timekeeper",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "timekeeper-merge-2",
+          classId: "calendar-timekeeper",
+          type: "merge",
+          variantName: "TimeKeeper",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/timekeeper",
+          sourceHash: "9d1820102083db799352b05cf13af751d2aa0628012306e0ff40797e4bb66c29",
+          prerequisites: [],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/timekeeper",
+            linkedSource: "https://aqwwiki.wikidot.com/heropoints-merge",
+            priceText: null,
+            locationText: [
+              "HeroPoints Merge - HeroMart"
+            ],
+            linkedSourceHash: "c73df8ae675ec9e94869aece2375e9f2770a79c9b40709d0bef792de658f0d4e",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "HeroPoints Merge",
+            source: "https://aqwwiki.wikidot.com/heropoints-merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "HeroPoints Merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/timekeeper",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/timekeeper"
+      ],
+      issues: []
+    },
+    sourceHash: "9d1820102083db799352b05cf13af751d2aa0628012306e0ff40797e4bb66c29"
+  },
+  timekiller: {
+    skillNameOverrides: [],
+    familyId: "timekeeper-timekiller",
+    portrait: {
+      imagePath: "/images/aqw/classes/91aef4d17deafbee7567dec9.png",
+      width: 296,
+      height: 559,
+      source: "https://aqwwiki.wikidot.com/timekiller"
+    },
+    acquisition: {
+      classId: "calendar-timekiller",
+      methods: [
+        {
+          id: "timekiller-shop-0",
+          classId: "calendar-timekiller",
+          type: "shop",
+          variantName: "TimeKiller",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/timekiller",
+          sourceHash: "b22c39c31cccd9c536f65e2b8bb5a9787d072398a93b773be0db4c6cb0057528",
+          prerequisites: [
+            "Must have purchased the 2013 Calendar to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/timekiller",
+            linkedSource: "https://aqwwiki.wikidot.com/2013-calendar-shop",
+            priceText: "0 AC",
+            locationText: [
+              "2013 Calendar Shop - Book of Lore"
+            ],
+            linkedSourceHash: "0f25e77bf7cb5e2d8e0d3cb11af81703a80f431b992f6a18b657a9d12869a247",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2013 Calendar Shop",
+            source: "https://aqwwiki.wikidot.com/2013-calendar-shop",
+            npc: null,
+            map: "TimeKiller / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2013 Calendar Shop",
+            npc: null,
+            map: "TimeKiller / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              "Must have purchased the 2013 Calendar to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/timekiller",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/timekiller"
+      ],
+      issues: []
+    },
+    sourceHash: "b22c39c31cccd9c536f65e2b8bb5a9787d072398a93b773be0db4c6cb0057528"
+  },
+  chronocommander: {
+    skillNameOverrides: [],
+    familyId: "chrono-command",
+    portrait: {
+      imagePath: "/images/aqw/classes/39a1a71d2cce19b56201077d.png",
+      width: 338,
+      height: 580,
+      source: "https://aqwwiki.wikidot.com/chronocommander"
+    },
+    acquisition: {
+      classId: "calendar-chronocommander",
+      methods: [
+        {
+          id: "chronocommander-shop-0",
+          classId: "calendar-chronocommander",
+          type: "shop",
+          variantName: "ChronoCommander",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/chronocommander",
+          sourceHash: "11e7d852187371b5d588e27d601984314d75a25c6763c002a2177bbde04bc4e5",
+          prerequisites: [
+            "Must have purchased the AE 2014 Calendar to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/chronocommander",
+            linkedSource: "https://aqwwiki.wikidot.com/2014-calendar",
+            priceText: "0 AC",
+            locationText: [
+              "2014 Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "9e47193b9150abc44eb193b3470e38fb772b22967617fe308a87affe03bc0055",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2014 Calendar",
+            source: "https://aqwwiki.wikidot.com/2014-calendar",
+            npc: null,
+            map: "Chrono Commander / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2014 Calendar",
+            npc: null,
+            map: "Chrono Commander / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              "Must have purchased the AE 2014 Calendar to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/chronocommander",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/chronocommander"
+      ],
+      issues: []
+    },
+    sourceHash: "11e7d852187371b5d588e27d601984314d75a25c6763c002a2177bbde04bc4e5"
+  },
+  "chrono-commandant": {
+    skillNameOverrides: [],
+    familyId: "chrono-command",
+    portrait: {
+      imagePath: "/images/aqw/classes/e91cdbc676ac9331ba7182df.png",
+      width: 313,
+      height: 577,
+      source: "https://aqwwiki.wikidot.com/chrono-commandant"
+    },
+    acquisition: {
+      classId: "calendar-chrono-commandant",
+      methods: [
+        {
+          id: "chrono-commandant-merge-0",
+          classId: "calendar-chrono-commandant",
+          type: "merge",
+          variantName: "Chrono Commandant",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/chrono-commandant",
+          sourceHash: "74d64ea95089f93ab0abaed8a05680e4d35826dd7fc66e7049c18aaf5e54e8d2",
+          prerequisites: [
+            "Must have purchased the AE 2014 Calendar to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/chrono-commandant",
+            linkedSource: "https://aqwwiki.wikidot.com/2014-calendar",
+            priceText: null,
+            locationText: [
+              "2014 Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "9e47193b9150abc44eb193b3470e38fb772b22967617fe308a87affe03bc0055",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "2014 Calendar",
+            source: "https://aqwwiki.wikidot.com/2014-calendar",
+            npc: null,
+            map: "Chrono Commander / Book of Lore",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "2014 Calendar",
+            npc: null,
+            map: "Chrono Commander / Book of Lore",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [
+              "Must have purchased the AE 2014 Calendar to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/chrono-commandant",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "chrono-commandant-merge-1",
+          classId: "calendar-chrono-commandant",
+          type: "merge",
+          variantName: "Chrono Commandant",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/chrono-commandant",
+          sourceHash: "74d64ea95089f93ab0abaed8a05680e4d35826dd7fc66e7049c18aaf5e54e8d2",
+          prerequisites: [
+            "Must have 2014 Timelock Key (Misc) in your inventory to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/chrono-commandant",
+            linkedSource: "https://aqwwiki.wikidot.com/2014-timelock-key-shop",
+            priceText: null,
+            locationText: [
+              "2014 Timelock Key (Shop) - HeroMart"
+            ],
+            linkedSourceHash: "09bffa6911207e3214055e64a4b7ec5de1ca1a9cbaee9e0a2821857ba82b534d",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "2014 Timelock Key (Shop)",
+            source: "https://aqwwiki.wikidot.com/2014-timelock-key-shop",
+            npc: null,
+            map: "Stryche / HeroMart",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "2014 Timelock Key (Shop)",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [
+              "Must have 2014 Timelock Key (Misc) in your inventory to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/chrono-commandant",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "chrono-commandant-merge-2",
+          classId: "calendar-chrono-commandant",
+          type: "merge",
+          variantName: "Chrono Commandant",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/chrono-commandant",
+          sourceHash: "74d64ea95089f93ab0abaed8a05680e4d35826dd7fc66e7049c18aaf5e54e8d2",
+          prerequisites: [],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/chrono-commandant",
+            linkedSource: "https://aqwwiki.wikidot.com/heropoints-merge",
+            priceText: null,
+            locationText: [
+              "HeroPoints Merge - HeroMart"
+            ],
+            linkedSourceHash: "c73df8ae675ec9e94869aece2375e9f2770a79c9b40709d0bef792de658f0d4e",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "HeroPoints Merge",
+            source: "https://aqwwiki.wikidot.com/heropoints-merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "HeroPoints Merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/chrono-commandant",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/chrono-commandant"
+      ],
+      issues: []
+    },
+    sourceHash: "74d64ea95089f93ab0abaed8a05680e4d35826dd7fc66e7049c18aaf5e54e8d2"
+  },
+  "chrono-dragonknight-class": {
+    skillNameOverrides: [],
+    familyId: "chrono-dragon",
+    portrait: {
+      imagePath: "/images/aqw/classes/ff3dd464a9899f08647cb3f3.png",
+      width: 352,
+      height: 551,
+      source: "https://aqwwiki.wikidot.com/chrono-dragonknight-class"
+    },
+    acquisition: {
+      classId: "calendar-chrono-dragonknight",
+      methods: [
+        {
+          id: "chrono-dragonknight-class-shop-0",
+          classId: "calendar-chrono-dragonknight",
+          type: "shop",
+          variantName: "Chrono DragonKnight (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/chrono-dragonknight-class",
+          sourceHash: "4ea49a2058953079d1c1c536fd0dad1268a9eb204361a545bdb6a10de6d7d96f",
+          prerequisites: [
+            "Must have purchased the 2015 Calendar to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/chrono-dragonknight-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2015-calendar",
+            priceText: "0 AC",
+            locationText: [
+              "2015 Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "3d4b30ebb0df0258d2ea9fec28518d0295dee0633849c9a4e244d64e4d84bba8",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2015 Calendar",
+            source: "https://aqwwiki.wikidot.com/2015-calendar",
+            npc: null,
+            map: "2015 Calendar / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2015 Calendar",
+            npc: null,
+            map: "2015 Calendar / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              "Must have purchased the 2015 Calendar to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/chrono-dragonknight-class",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/chrono-dragonknight-class"
+      ],
+      excludedSources: [],
+      issues: []
+    },
+    sourceHash: "4ea49a2058953079d1c1c536fd0dad1268a9eb204361a545bdb6a10de6d7d96f"
+  },
+  "chrono-dataknight": {
+    skillNameOverrides: [],
+    familyId: "chrono-dragon",
+    portrait: {
+      imagePath: "/images/aqw/classes/a709295a719666dd48d5ad2e.png",
+      width: 374,
+      height: 584,
+      source: "https://aqwwiki.wikidot.com/chrono-dataknight"
+    },
+    acquisition: {
+      classId: "calendar-chrono-dataknight",
+      methods: [
+        {
+          id: "chrono-dataknight-merge-0",
+          classId: "calendar-chrono-dataknight",
+          type: "merge",
+          variantName: "Chrono DataKnight",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/chrono-dataknight",
+          sourceHash: "0c8ecf898c3501c1b34ba1a2e81bea9fcd3cca57b7b48c2653edb8c93a1ca02a",
+          prerequisites: [
+            "Must have purchased the 2015 Calendar to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/chrono-dataknight",
+            linkedSource: "https://aqwwiki.wikidot.com/2015-calendar",
+            priceText: null,
+            locationText: [
+              "2015 Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "3d4b30ebb0df0258d2ea9fec28518d0295dee0633849c9a4e244d64e4d84bba8",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "2015 Calendar",
+            source: "https://aqwwiki.wikidot.com/2015-calendar",
+            npc: null,
+            map: "2015 Calendar / Book of Lore",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "2015 Calendar",
+            npc: null,
+            map: "2015 Calendar / Book of Lore",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [
+              "Must have purchased the 2015 Calendar to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/chrono-dataknight",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "chrono-dataknight-merge-1",
+          classId: "calendar-chrono-dataknight",
+          type: "merge",
+          variantName: "Chrono DataKnight",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/chrono-dataknight",
+          sourceHash: "0c8ecf898c3501c1b34ba1a2e81bea9fcd3cca57b7b48c2653edb8c93a1ca02a",
+          prerequisites: [
+            "Must have 2015 Timelock Key (Misc) in your inventory to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/chrono-dataknight",
+            linkedSource: "https://aqwwiki.wikidot.com/2015-timelock-key-shop",
+            priceText: null,
+            locationText: [
+              "2015 Timelock Key (Shop) - HeroMart"
+            ],
+            linkedSourceHash: "39e893a8f8491f756a28f22b17fb4e6d7033a4c87d8559bd2901359908521b2c",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "2015 Timelock Key (Shop)",
+            source: "https://aqwwiki.wikidot.com/2015-timelock-key-shop",
+            npc: null,
+            map: "Stryche / HeroMart",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "2015 Timelock Key (Shop)",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [
+              "Must have 2015 Timelock Key (Misc) in your inventory to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/chrono-dataknight",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "chrono-dataknight-merge-2",
+          classId: "calendar-chrono-dataknight",
+          type: "merge",
+          variantName: "Chrono DataKnight",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/chrono-dataknight",
+          sourceHash: "0c8ecf898c3501c1b34ba1a2e81bea9fcd3cca57b7b48c2653edb8c93a1ca02a",
+          prerequisites: [],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/chrono-dataknight",
+            linkedSource: "https://aqwwiki.wikidot.com/heropoints-merge",
+            priceText: null,
+            locationText: [
+              "HeroPoints Merge - HeroMart"
+            ],
+            linkedSourceHash: "c73df8ae675ec9e94869aece2375e9f2770a79c9b40709d0bef792de658f0d4e",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "HeroPoints Merge",
+            source: "https://aqwwiki.wikidot.com/heropoints-merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "HeroPoints Merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/chrono-dataknight",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/chrono-dataknight"
+      ],
+      issues: []
+    },
+    sourceHash: "0c8ecf898c3501c1b34ba1a2e81bea9fcd3cca57b7b48c2653edb8c93a1ca02a"
+  },
+  "shadowwalker-of-time-class": {
+    skillNameOverrides: [],
+    familyId: "shadow-of-time",
+    portrait: {
+      imagePath: "/images/aqw/class-art/4d2878cf1802d7778881c718.png",
+      width: 457,
+      height: 649,
+      source: "https://aqwwiki.wikidot.com/shadowwalker-of-time-class"
+    },
+    acquisition: {
+      classId: "shadowwalker-stalker-weaver-of-time-swot-ssot",
+      methods: [
+        {
+          id: "shadowwalker-of-time-class-shop-0",
+          classId: "shadowwalker-stalker-weaver-of-time-swot-ssot",
+          type: "shop",
+          variantName: "ShadowWalker of Time (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/shadowwalker-of-time-class",
+          sourceHash: "083a6e22b76644d2a778799a30af7383b0bbe2ce7f9ef7cb6552893efa296cec",
+          prerequisites: [],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/shadowwalker-of-time-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2017-calendar",
+            priceText: "0 AC",
+            locationText: [
+              "2017 Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "81b06292e5a218a5b5012c742749ea16152935dae959c99416e2d6b263dd51e4",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2017 Calendar",
+            source: "https://aqwwiki.wikidot.com/2017-calendar",
+            npc: null,
+            map: "2017 Calendar / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2017 Calendar",
+            npc: null,
+            map: "2017 Calendar / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/shadowwalker-of-time-class",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/shadowwalker-of-time-class",
+        "https://aqwwiki.wikidot.com/shadowstalker-of-time-class",
+        "https://aqwwiki.wikidot.com/shadowweaver-of-time"
+      ],
+      issues: []
+    },
+    sourceHash: "083a6e22b76644d2a778799a30af7383b0bbe2ce7f9ef7cb6552893efa296cec"
+  },
+  "shadowstalker-of-time-class": {
+    skillNameOverrides: [],
+    familyId: "shadow-of-time",
+    portrait: {
+      imagePath: "/images/aqw/class-art/48f837be456d02a61d7db5f9.png",
+      width: 456,
+      height: 653,
+      source: "https://aqwwiki.wikidot.com/shadowstalker-of-time-class"
+    },
+    acquisition: {
+      classId: "shadowwalker-stalker-weaver-of-time-swot-ssot",
+      methods: [
+        {
+          id: "shadowstalker-of-time-class-shop-0",
+          classId: "shadowwalker-stalker-weaver-of-time-swot-ssot",
+          type: "shop",
+          variantName: "ShadowStalker of Time (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/shadowstalker-of-time-class",
+          sourceHash: "cbfbe28b381a101a66f6e49ab336d5f6506c8ffda5a7183ca884dc8e6f3b9a29",
+          prerequisites: [],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/shadowstalker-of-time-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2017-calendar",
+            priceText: "0 AC",
+            locationText: [
+              "2017 Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "81b06292e5a218a5b5012c742749ea16152935dae959c99416e2d6b263dd51e4",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2017 Calendar",
+            source: "https://aqwwiki.wikidot.com/2017-calendar",
+            npc: null,
+            map: "2017 Calendar / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2017 Calendar",
+            npc: null,
+            map: "2017 Calendar / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/shadowstalker-of-time-class",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "shadowstalker-of-time-class-shop-1",
+          classId: "shadowwalker-stalker-weaver-of-time-swot-ssot",
+          type: "shop",
+          variantName: "ShadowStalker of Time (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/shadowstalker-of-time-class",
+          sourceHash: "cbfbe28b381a101a66f6e49ab336d5f6506c8ffda5a7183ca884dc8e6f3b9a29",
+          prerequisites: [
+            "Must have 2017 Timelock Key in your inventory in order to purchase items from this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/shadowstalker-of-time-class",
+            linkedSource: "https://aqwwiki.wikidot.com/shadow-stalker-set",
+            priceText: "0 AC",
+            locationText: [
+              "Shadow Stalker Set - Curiosities"
+            ],
+            linkedSourceHash: "5744aa6a3a16435f576111591375871b551e835386a3c909571260c8694424d1",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "Shadow Stalker Set",
+            source: "https://aqwwiki.wikidot.com/shadow-stalker-set",
+            npc: null,
+            map: "Catalogue of Oddities / Curiosities",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "ac_purchase",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "Shadow Stalker Set",
+            npc: null,
+            map: "Catalogue of Oddities / Curiosities",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              "Must have 2017 Timelock Key in your inventory in order to purchase items from this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/shadowstalker-of-time-class",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/shadowwalker-of-time-class",
+        "https://aqwwiki.wikidot.com/shadowstalker-of-time-class",
+        "https://aqwwiki.wikidot.com/shadowweaver-of-time"
+      ],
+      issues: []
+    },
+    sourceHash: "cbfbe28b381a101a66f6e49ab336d5f6506c8ffda5a7183ca884dc8e6f3b9a29"
+  },
+  "shadowweaver-of-time": {
+    skillNameOverrides: [],
+    familyId: "shadow-of-time",
+    portrait: {
+      imagePath: "/images/aqw/class-art/cd3c48ea4eca4965dafd83f8.png",
+      width: 376,
+      height: 595,
+      source: "https://aqwwiki.wikidot.com/shadowweaver-of-time"
+    },
+    acquisition: {
+      classId: "shadowwalker-stalker-weaver-of-time-swot-ssot",
+      methods: [
+        {
+          id: "shadowweaver-of-time-merge-0",
+          classId: "shadowwalker-stalker-weaver-of-time-swot-ssot",
+          type: "merge",
+          variantName: "ShadowWeaver of Time",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/shadowweaver-of-time",
+          sourceHash: "54973b279716bb8098a87eb515645779c99791e9cb4d4818b51a499102d168ea",
+          prerequisites: [],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/shadowweaver-of-time",
+            linkedSource: "https://aqwwiki.wikidot.com/2017-calendar",
+            priceText: null,
+            locationText: [
+              "2017 Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "81b06292e5a218a5b5012c742749ea16152935dae959c99416e2d6b263dd51e4",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "2017 Calendar",
+            source: "https://aqwwiki.wikidot.com/2017-calendar",
+            npc: null,
+            map: "2017 Calendar / Book of Lore",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: [],
+            dependencies: [
+              {
+                source: "https://aqwwiki.wikidot.com/heropoint",
+                sourceHash: "a0e8709fb199f7e129764bbe4bdac6f667ad2e2a1fd6bc46cd44aaecac7ba7eb",
+                name: "HeroPoint",
+                type: "quest",
+                verificationStatus: "verified",
+                materials: null,
+                rawMaterials: [],
+                questName: "Free HeroPoints!",
+                questSource: "https://aqwwiki.wikidot.com/stryche-s-quests#1",
+                locations: [
+                  "N/A"
+                ],
+                prerequisites: [],
+                issue: null,
+                itemId: "heropoint",
+                itemName: "HeroPoint",
+                requiredQuantity: 5
+              }
+            ]
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "2017 Calendar",
+            npc: null,
+            map: "2017 Calendar / Book of Lore",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/shadowweaver-of-time",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "shadowweaver-of-time-merge-1",
+          classId: "shadowwalker-stalker-weaver-of-time-swot-ssot",
+          type: "merge",
+          variantName: "ShadowWeaver of Time",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/shadowweaver-of-time",
+          sourceHash: "54973b279716bb8098a87eb515645779c99791e9cb4d4818b51a499102d168ea",
+          prerequisites: [],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/shadowweaver-of-time",
+            linkedSource: "https://aqwwiki.wikidot.com/2017-timelock-key-2-0-shop",
+            priceText: null,
+            locationText: [
+              "2017 Timelock Key 2.0 (Shop) - HeroMart"
+            ],
+            linkedSourceHash: "4160a59b8c2e4640264cd2e3774ebbb8b1b4a20ee13a8edd3e69ef0b156c186d",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "2017 Timelock Key 2.0 (Shop)",
+            source: "https://aqwwiki.wikidot.com/2017-timelock-key-2-0-shop",
+            npc: null,
+            map: "Stryche / HeroMart",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: [],
+            dependencies: [
+              {
+                source: "https://aqwwiki.wikidot.com/heropoint",
+                sourceHash: "a0e8709fb199f7e129764bbe4bdac6f667ad2e2a1fd6bc46cd44aaecac7ba7eb",
+                name: "HeroPoint",
+                type: "quest",
+                verificationStatus: "verified",
+                materials: null,
+                rawMaterials: [],
+                questName: "Free HeroPoints!",
+                questSource: "https://aqwwiki.wikidot.com/stryche-s-quests#1",
+                locations: [
+                  "N/A"
+                ],
+                prerequisites: [],
+                issue: null,
+                itemId: "heropoint",
+                itemName: "HeroPoint",
+                requiredQuantity: 5
+              }
+            ]
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "2017 Timelock Key 2.0 (Shop)",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/shadowweaver-of-time",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "shadowweaver-of-time-merge-2",
+          classId: "shadowwalker-stalker-weaver-of-time-swot-ssot",
+          type: "merge",
+          variantName: "ShadowWeaver of Time",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/shadowweaver-of-time",
+          sourceHash: "54973b279716bb8098a87eb515645779c99791e9cb4d4818b51a499102d168ea",
+          prerequisites: [],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/shadowweaver-of-time",
+            linkedSource: "https://aqwwiki.wikidot.com/heropoints-merge",
+            priceText: null,
+            locationText: [
+              "HeroPoints Merge - HeroMart"
+            ],
+            linkedSourceHash: "c73df8ae675ec9e94869aece2375e9f2770a79c9b40709d0bef792de658f0d4e",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "HeroPoints Merge",
+            source: "https://aqwwiki.wikidot.com/heropoints-merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: [],
+            dependencies: [
+              {
+                source: "https://aqwwiki.wikidot.com/heropoint",
+                sourceHash: "a0e8709fb199f7e129764bbe4bdac6f667ad2e2a1fd6bc46cd44aaecac7ba7eb",
+                name: "HeroPoint",
+                type: "quest",
+                verificationStatus: "verified",
+                materials: null,
+                rawMaterials: [],
+                questName: "Free HeroPoints!",
+                questSource: "https://aqwwiki.wikidot.com/stryche-s-quests#1",
+                locations: [
+                  "N/A"
+                ],
+                prerequisites: [],
+                issue: null,
+                itemId: "heropoint",
+                itemName: "HeroPoint",
+                requiredQuantity: 5
+              }
+            ]
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "HeroPoints Merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/shadowweaver-of-time",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "shadowweaver-of-time-merge-3",
+          classId: "shadowwalker-stalker-weaver-of-time-swot-ssot",
+          type: "merge",
+          variantName: "ShadowWeaver of Time",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/shadowweaver-of-time",
+          sourceHash: "54973b279716bb8098a87eb515645779c99791e9cb4d4818b51a499102d168ea",
+          prerequisites: [
+            "Must have 2017 Timelock Key in your inventory in order to purchase items from this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/shadowweaver-of-time",
+            linkedSource: "https://aqwwiki.wikidot.com/shadow-stalker-set",
+            priceText: null,
+            locationText: [
+              "Shadow Stalker Set - Curiosities"
+            ],
+            linkedSourceHash: "5744aa6a3a16435f576111591375871b551e835386a3c909571260c8694424d1",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "Shadow Stalker Set",
+            source: "https://aqwwiki.wikidot.com/shadow-stalker-set",
+            npc: null,
+            map: "Catalogue of Oddities / Curiosities",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: [],
+            dependencies: [
+              {
+                source: "https://aqwwiki.wikidot.com/heropoint",
+                sourceHash: "a0e8709fb199f7e129764bbe4bdac6f667ad2e2a1fd6bc46cd44aaecac7ba7eb",
+                name: "HeroPoint",
+                type: "quest",
+                verificationStatus: "verified",
+                materials: null,
+                rawMaterials: [],
+                questName: "Free HeroPoints!",
+                questSource: "https://aqwwiki.wikidot.com/stryche-s-quests#1",
+                locations: [
+                  "N/A"
+                ],
+                prerequisites: [],
+                issue: null,
+                itemId: "heropoint",
+                itemName: "HeroPoint",
+                requiredQuantity: 5
+              }
+            ]
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "Shadow Stalker Set",
+            npc: null,
+            map: "Catalogue of Oddities / Curiosities",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [
+              "Must have 2017 Timelock Key in your inventory in order to purchase items from this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/shadowweaver-of-time",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/shadowwalker-of-time-class",
+        "https://aqwwiki.wikidot.com/shadowstalker-of-time-class",
+        "https://aqwwiki.wikidot.com/shadowweaver-of-time"
+      ],
+      issues: []
+    },
+    sourceHash: "54973b279716bb8098a87eb515645779c99791e9cb4d4818b51a499102d168ea"
+  },
+  "corrupted-chronomancer": {
+    skillNameOverrides: [],
+    familyId: "chrono-corrupted",
+    portrait: {
+      imagePath: "/images/aqw/classes/dcbc765c5d113e1dcdb84ffd.png",
+      width: 453,
+      height: 652,
+      source: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class"
+    },
+    acquisition: {
+      classId: "calendar-corrupted-chronomancer",
+      methods: [
+        {
+          id: "corrupted-chronomancer-class-shop-0",
+          classId: "calendar-corrupted-chronomancer",
+          type: "shop",
+          variantName: "Corrupted Chronomancer (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class",
+          sourceHash: "d8e34674c3a7353fed6fc4f990052fa61a0f293dc4009f5e24ea5898a66be27c",
+          prerequisites: [
+            'Must have purchased the Calendar "Epic Villains of Lore" from HeroMart in order to access this shop.'
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2019-calendar",
+            priceText: "0 AC",
+            locationText: [
+              "2019 Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "2e0897bbd86f4153589c539d7e68ac115d39e88a72a187bf18d9979dccd3ea2f",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2019 Calendar",
+            source: "https://aqwwiki.wikidot.com/2019-calendar",
+            npc: null,
+            map: "2019 Calendar / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2019 Calendar",
+            npc: null,
+            map: "2019 Calendar / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              'Must have purchased the Calendar "Epic Villains of Lore" from HeroMart in order to access this shop.'
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class",
+            verificationStatus: "verified"
+          },
+          importEvidence: [
+            {
+              classPage: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class",
+              linkedSource: "https://aqwwiki.wikidot.com/2019-calendar",
+              priceText: "0 AC",
+              locationText: [
+                "2019 Calendar - Book of Lore"
+              ],
+              linkedSourceHash: "2e0897bbd86f4153589c539d7e68ac115d39e88a72a187bf18d9979dccd3ea2f",
+              availabilityTags: [],
+              issues: []
+            },
+            {
+              classPage: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class",
+              linkedSource: "https://aqwwiki.wikidot.com/2019-calendar",
+              priceText: "0 AC",
+              locationText: [
+                "2019 Calendar - Hourglass Pet (1)"
+              ],
+              linkedSourceHash: "2e0897bbd86f4153589c539d7e68ac115d39e88a72a187bf18d9979dccd3ea2f",
+              availabilityTags: [],
+              issues: []
+            }
+          ]
+        },
+        {
+          id: "corrupted-chronomancer-class-shop-2",
+          classId: "calendar-corrupted-chronomancer",
+          type: "shop",
+          variantName: "Corrupted Chronomancer (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class",
+          sourceHash: "d8e34674c3a7353fed6fc4f990052fa61a0f293dc4009f5e24ea5898a66be27c",
+          prerequisites: [
+            `Must have purchased the Collector's Edition 2019 Calendar "Epic Villains of Lore" from HeroMart in order to access this shop.`
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2019-calendar-collectors",
+            priceText: "0 AC",
+            locationText: [
+              "2019 Calendar Collectors - Book of Lore"
+            ],
+            linkedSourceHash: "9b2c64c4bf91ea4a735bbb669251c3a7fd5db59e1b00c048d7ccfcd270873469",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2019 Calendar Collectors",
+            source: "https://aqwwiki.wikidot.com/2019-calendar-collectors",
+            npc: null,
+            map: "2019 Calendar Collectors / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2019 Calendar Collectors",
+            npc: null,
+            map: "2019 Calendar Collectors / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              `Must have purchased the Collector's Edition 2019 Calendar "Epic Villains of Lore" from HeroMart in order to access this shop.`
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class",
+            verificationStatus: "verified"
+          },
+          importEvidence: [
+            {
+              classPage: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class",
+              linkedSource: "https://aqwwiki.wikidot.com/2019-calendar-collectors",
+              priceText: "0 AC",
+              locationText: [
+                "2019 Calendar Collectors - Book of Lore"
+              ],
+              linkedSourceHash: "9b2c64c4bf91ea4a735bbb669251c3a7fd5db59e1b00c048d7ccfcd270873469",
+              availabilityTags: [],
+              issues: []
+            },
+            {
+              classPage: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class",
+              linkedSource: "https://aqwwiki.wikidot.com/2019-calendar-collectors",
+              priceText: "0 AC",
+              locationText: [
+                "2019 Calendar Collectors - Hourglass Pet (2)"
+              ],
+              linkedSourceHash: "9b2c64c4bf91ea4a735bbb669251c3a7fd5db59e1b00c048d7ccfcd270873469",
+              availabilityTags: [],
+              issues: []
+            }
+          ]
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/corrupted-chronomancer-class"
+      ],
+      issues: []
+    },
+    sourceHash: "d8e34674c3a7353fed6fc4f990052fa61a0f293dc4009f5e24ea5898a66be27c"
+  },
+  "timeless-chronomancer": {
+    skillNameOverrides: [],
+    familyId: "chrono-corrupted",
+    portrait: {
+      imagePath: "/images/aqw/classes/edc8f67fabcc3044570d6c84.png",
+      width: 397,
+      height: 591,
+      source: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac"
+    },
+    acquisition: {
+      classId: "calendar-timeless-chronomancer",
+      methods: [
+        {
+          id: "timeless-chronomancer-class-ac-shop-0",
+          classId: "calendar-timeless-chronomancer",
+          type: "shop",
+          variantName: "Timeless Chronomancer (Class) (AC)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac",
+          sourceHash: "2095cc640fa7225ef833109efd17df605ef827acd611542ec6464b36ce2222d4",
+          prerequisites: [
+            'Must have purchased the Calendar "Epic Villains of Lore" from HeroMart in order to access this shop.'
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac",
+            linkedSource: "https://aqwwiki.wikidot.com/2019-calendar",
+            priceText: "0 AC",
+            locationText: [
+              "2019 Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "2e0897bbd86f4153589c539d7e68ac115d39e88a72a187bf18d9979dccd3ea2f",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2019 Calendar",
+            source: "https://aqwwiki.wikidot.com/2019-calendar",
+            npc: null,
+            map: "2019 Calendar / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2019 Calendar",
+            npc: null,
+            map: "2019 Calendar / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              'Must have purchased the Calendar "Epic Villains of Lore" from HeroMart in order to access this shop.'
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac",
+            verificationStatus: "verified"
+          },
+          importEvidence: [
+            {
+              classPage: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac",
+              linkedSource: "https://aqwwiki.wikidot.com/2019-calendar",
+              priceText: "0 AC",
+              locationText: [
+                "2019 Calendar - Book of Lore"
+              ],
+              linkedSourceHash: "2e0897bbd86f4153589c539d7e68ac115d39e88a72a187bf18d9979dccd3ea2f",
+              availabilityTags: [],
+              issues: []
+            },
+            {
+              classPage: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac",
+              linkedSource: "https://aqwwiki.wikidot.com/2019-calendar",
+              priceText: "0 AC",
+              locationText: [
+                "2019 Calendar - Hourglass Pet (1)"
+              ],
+              linkedSourceHash: "2e0897bbd86f4153589c539d7e68ac115d39e88a72a187bf18d9979dccd3ea2f",
+              availabilityTags: [],
+              issues: []
+            }
+          ]
+        },
+        {
+          id: "timeless-chronomancer-class-ac-shop-2",
+          classId: "calendar-timeless-chronomancer",
+          type: "shop",
+          variantName: "Timeless Chronomancer (Class) (AC)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac",
+          sourceHash: "2095cc640fa7225ef833109efd17df605ef827acd611542ec6464b36ce2222d4",
+          prerequisites: [
+            `Must have purchased the Collector's Edition 2019 Calendar "Epic Villains of Lore" from HeroMart in order to access this shop.`
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac",
+            linkedSource: "https://aqwwiki.wikidot.com/2019-calendar-collectors",
+            priceText: "0 AC",
+            locationText: [
+              "2019 Calendar Collectors - Book of Lore"
+            ],
+            linkedSourceHash: "9b2c64c4bf91ea4a735bbb669251c3a7fd5db59e1b00c048d7ccfcd270873469",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2019 Calendar Collectors",
+            source: "https://aqwwiki.wikidot.com/2019-calendar-collectors",
+            npc: null,
+            map: "2019 Calendar Collectors / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2019 Calendar Collectors",
+            npc: null,
+            map: "2019 Calendar Collectors / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              `Must have purchased the Collector's Edition 2019 Calendar "Epic Villains of Lore" from HeroMart in order to access this shop.`
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac",
+            verificationStatus: "verified"
+          },
+          importEvidence: [
+            {
+              classPage: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac",
+              linkedSource: "https://aqwwiki.wikidot.com/2019-calendar-collectors",
+              priceText: "0 AC",
+              locationText: [
+                "2019 Calendar Collectors - Book of Lore"
+              ],
+              linkedSourceHash: "9b2c64c4bf91ea4a735bbb669251c3a7fd5db59e1b00c048d7ccfcd270873469",
+              availabilityTags: [],
+              issues: []
+            },
+            {
+              classPage: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac",
+              linkedSource: "https://aqwwiki.wikidot.com/2019-calendar-collectors",
+              priceText: "0 AC",
+              locationText: [
+                "2019 Calendar Collectors - Hourglass Pet (2)"
+              ],
+              linkedSourceHash: "9b2c64c4bf91ea4a735bbb669251c3a7fd5db59e1b00c048d7ccfcd270873469",
+              availabilityTags: [],
+              issues: []
+            }
+          ]
+        },
+        {
+          id: "timeless-chronomancer-class-ac-shop-4",
+          classId: "calendar-timeless-chronomancer",
+          type: "shop",
+          variantName: "Timeless Chronomancer (Class) (AC)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac",
+          sourceHash: "2095cc640fa7225ef833109efd17df605ef827acd611542ec6464b36ce2222d4",
+          prerequisites: [
+            "Must have 2019 Timelock Key (Misc) in your inventory to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac",
+            linkedSource: "https://aqwwiki.wikidot.com/2019-timelock-key-shop",
+            priceText: "0 AC",
+            locationText: [
+              "2019 Timelock Key (Shop) - HeroMart"
+            ],
+            linkedSourceHash: "b832d48667bb267740c3b068f1f9744e1f53f6b6c35823351e59f14a77b99362",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2019 Timelock Key (Shop)",
+            source: "https://aqwwiki.wikidot.com/2019-timelock-key-shop",
+            npc: null,
+            map: "Stryche / HeroMart",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "heromart",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2019 Timelock Key (Shop)",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              "Must have 2019 Timelock Key (Misc) in your inventory to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "timeless-chronomancer-class-merge-merge-0",
+          classId: "calendar-timeless-chronomancer",
+          type: "merge",
+          variantName: "Timeless Chronomancer (Class) (Merge)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-merge",
+          sourceHash: "e66d5e4596a5c75cb680a39299ab46ba8b3f9c967496954fcbd11349c4cf9450",
+          prerequisites: [],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-merge",
+            linkedSource: "https://aqwwiki.wikidot.com/heropoints-merge",
+            priceText: "N/A",
+            locationText: [
+              "HeroPoints Merge - HeroMart"
+            ],
+            linkedSourceHash: "c73df8ae675ec9e94869aece2375e9f2770a79c9b40709d0bef792de658f0d4e",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "HeroPoints Merge",
+            source: "https://aqwwiki.wikidot.com/heropoints-merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "HeroPoints Merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-merge",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac",
+        "https://aqwwiki.wikidot.com/timeless-chronomancer-class-merge"
+      ],
+      issues: []
+    },
+    sourceHash: "2095cc640fa7225ef833109efd17df605ef827acd611542ec6464b36ce2222d4"
+  },
+  "underworld-chronomancer": {
+    skillNameOverrides: [],
+    familyId: "chrono-underworld",
+    portrait: {
+      imagePath: "/images/aqw/classes/d1adff238385502a00baf511.png",
+      width: 433,
+      height: 558,
+      source: "https://aqwwiki.wikidot.com/underworld-chronomancer-class"
+    },
+    acquisition: {
+      classId: "calendar-underworld-chronomancer",
+      methods: [
+        {
+          id: "underworld-chronomancer-class-shop-0",
+          classId: "calendar-underworld-chronomancer",
+          type: "shop",
+          variantName: "Underworld Chronomancer (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/underworld-chronomancer-class",
+          sourceHash: "2f7ac7530c66d0838db0528fc63e4f4289f4310a3c2cd513705355816f0a6406",
+          prerequisites: [
+            "Must have purchased the 2020 Artix Calendar from HeroMart in order to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/underworld-chronomancer-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2020-calendar-shop",
+            priceText: "0 AC",
+            locationText: [
+              "2020 Calendar Shop - Book of Lore"
+            ],
+            linkedSourceHash: "fb0ad537162e1a7da13672d9a9c0f4f78b74461776f932ab14a89453d1187acf",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2020 Calendar Shop",
+            source: "https://aqwwiki.wikidot.com/2020-calendar-shop",
+            npc: null,
+            map: "2020 Calendar / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2020 Calendar Shop",
+            npc: null,
+            map: "2020 Calendar / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              "Must have purchased the 2020 Artix Calendar from HeroMart in order to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/underworld-chronomancer-class",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "underworld-chronomancer-class-shop-1",
+          classId: "calendar-underworld-chronomancer",
+          type: "shop",
+          variantName: "Underworld Chronomancer (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/underworld-chronomancer-class",
+          sourceHash: "2f7ac7530c66d0838db0528fc63e4f4289f4310a3c2cd513705355816f0a6406",
+          prerequisites: [
+            "Must have purchased the Collector's Edition 2020 Calendar from HeroMart in order to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/underworld-chronomancer-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2020-collector-s-calendar",
+            priceText: "0 AC",
+            locationText: [
+              "2020 Collector's Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "04be7d81ffaa3449eb9dba89ed755e6aff64c27b393147ce22fec66c3e121bf3",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2020 Collector's Calendar",
+            source: "https://aqwwiki.wikidot.com/2020-collector-s-calendar",
+            npc: null,
+            map: "2020 Calendar Collectors / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2020 Collector's Calendar",
+            npc: null,
+            map: "2020 Calendar Collectors / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              "Must have purchased the Collector's Edition 2020 Calendar from HeroMart in order to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/underworld-chronomancer-class",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/underworld-chronomancer-class"
+      ],
+      issues: []
+    },
+    sourceHash: "2f7ac7530c66d0838db0528fc63e4f4289f4310a3c2cd513705355816f0a6406"
+  },
+  "overworld-chronomancer": {
+    skillNameOverrides: [],
+    familyId: "chrono-underworld",
+    portrait: {
+      imagePath: "/images/aqw/classes/a6c5deecc2a204eb1bc9bc4f.png",
+      width: 393,
+      height: 524,
+      source: "https://aqwwiki.wikidot.com/overworld-chronomancer-ac"
+    },
+    acquisition: {
+      classId: "calendar-overworld-chronomancer",
+      methods: [
+        {
+          id: "overworld-chronomancer-ac-shop-0",
+          classId: "calendar-overworld-chronomancer",
+          type: "shop",
+          variantName: "Overworld Chronomancer (AC)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/overworld-chronomancer-ac",
+          sourceHash: "ced600b1d5cb56ea0d8e95f885b1c3209651a218e92c8cee329a354078e2b421",
+          prerequisites: [
+            "Must have purchased the 2020 Artix Calendar from HeroMart in order to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/overworld-chronomancer-ac",
+            linkedSource: "https://aqwwiki.wikidot.com/2020-calendar-shop",
+            priceText: "0 AC",
+            locationText: [
+              "2020 Calendar Shop - Book of Lore"
+            ],
+            linkedSourceHash: "fb0ad537162e1a7da13672d9a9c0f4f78b74461776f932ab14a89453d1187acf",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2020 Calendar Shop",
+            source: "https://aqwwiki.wikidot.com/2020-calendar-shop",
+            npc: null,
+            map: "2020 Calendar / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2020 Calendar Shop",
+            npc: null,
+            map: "2020 Calendar / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              "Must have purchased the 2020 Artix Calendar from HeroMart in order to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/overworld-chronomancer-ac",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "overworld-chronomancer-ac-shop-1",
+          classId: "calendar-overworld-chronomancer",
+          type: "shop",
+          variantName: "Overworld Chronomancer (AC)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/overworld-chronomancer-ac",
+          sourceHash: "ced600b1d5cb56ea0d8e95f885b1c3209651a218e92c8cee329a354078e2b421",
+          prerequisites: [
+            "Must have purchased the Collector's Edition 2020 Calendar from HeroMart in order to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/overworld-chronomancer-ac",
+            linkedSource: "https://aqwwiki.wikidot.com/2020-collector-s-calendar",
+            priceText: "0 AC",
+            locationText: [
+              "2020 Collector's Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "04be7d81ffaa3449eb9dba89ed755e6aff64c27b393147ce22fec66c3e121bf3",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2020 Collector's Calendar",
+            source: "https://aqwwiki.wikidot.com/2020-collector-s-calendar",
+            npc: null,
+            map: "2020 Calendar Collectors / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2020 Collector's Calendar",
+            npc: null,
+            map: "2020 Calendar Collectors / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              "Must have purchased the Collector's Edition 2020 Calendar from HeroMart in order to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/overworld-chronomancer-ac",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "overworld-chronomancer-ac-shop-2",
+          classId: "calendar-overworld-chronomancer",
+          type: "shop",
+          variantName: "Overworld Chronomancer (AC)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/overworld-chronomancer-ac",
+          sourceHash: "ced600b1d5cb56ea0d8e95f885b1c3209651a218e92c8cee329a354078e2b421",
+          prerequisites: [
+            "Must have 2020 Timelock Key (Misc) in your inventory to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/overworld-chronomancer-ac",
+            linkedSource: "https://aqwwiki.wikidot.com/2020-timelock-key-shop",
+            priceText: "0 AC",
+            locationText: [
+              "2020 Timelock Key (Shop) - HeroMart"
+            ],
+            linkedSourceHash: "426af670669c630ac73785a87684a9ae291e2b2b2dba21ffc3183f122ea8351b",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2020 Timelock Key (Shop)",
+            source: "https://aqwwiki.wikidot.com/2020-timelock-key-shop",
+            npc: null,
+            map: "Stryche / HeroMart",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "heromart",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2020 Timelock Key (Shop)",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              "Must have 2020 Timelock Key (Misc) in your inventory to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/overworld-chronomancer-ac",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "overworld-chronomancer-merge-merge-0",
+          classId: "calendar-overworld-chronomancer",
+          type: "merge",
+          variantName: "Overworld Chronomancer (Merge)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/overworld-chronomancer-merge",
+          sourceHash: "18e96ae2d913f6901cec14634f350d2781efb651c957f3b2cd243a2cf4982ac9",
+          prerequisites: [],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/overworld-chronomancer-merge",
+            linkedSource: "https://aqwwiki.wikidot.com/heropoints-merge",
+            priceText: "N/A",
+            locationText: [
+              "HeroPoints Merge - HeroMart"
+            ],
+            linkedSourceHash: "c73df8ae675ec9e94869aece2375e9f2770a79c9b40709d0bef792de658f0d4e",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "HeroPoints Merge",
+            source: "https://aqwwiki.wikidot.com/heropoints-merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "HeroPoints Merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/overworld-chronomancer-merge",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/overworld-chronomancer-ac",
+        "https://aqwwiki.wikidot.com/overworld-chronomancer-merge"
+      ],
+      issues: []
+    },
+    sourceHash: "ced600b1d5cb56ea0d8e95f885b1c3209651a218e92c8cee329a354078e2b421"
+  },
+  nechronomancer: {
+    skillNameOverrides: [],
+    familyId: "chrono-necrotic",
+    portrait: {
+      imagePath: "/images/aqw/classes/54427568e9331e1e31424d22.png",
+      width: 376,
+      height: 576,
+      source: "https://aqwwiki.wikidot.com/nechronomancer"
+    },
+    acquisition: {
+      classId: "calendar-nechronomancer",
+      methods: [
+        {
+          id: "nechronomancer-shop-0",
+          classId: "calendar-nechronomancer",
+          type: "shop",
+          variantName: "Nechronomancer",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/nechronomancer",
+          sourceHash: "35779d260811b19a424fa7dcd89ea65635ed677f10fee99283a1e1352fd52158",
+          prerequisites: [
+            'Must have purchased the 2021 Artix Calendar "ShadowScythe Poster" from Heromart.'
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/nechronomancer",
+            linkedSource: "https://aqwwiki.wikidot.com/2021-calendar",
+            priceText: "0 AC",
+            locationText: [
+              "2021 Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "698fe98678c180939b19636a93b21628abc7c6a33f807624eed5ba53bab33520",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2021 Calendar",
+            source: "https://aqwwiki.wikidot.com/2021-calendar",
+            npc: null,
+            map: "2021 Artix Calendar / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2021 Calendar",
+            npc: null,
+            map: "2021 Artix Calendar / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              'Must have purchased the 2021 Artix Calendar "ShadowScythe Poster" from Heromart.'
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/nechronomancer",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "nechronomancer-shop-1",
+          classId: "calendar-nechronomancer",
+          type: "shop",
+          variantName: "Nechronomancer",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/nechronomancer",
+          sourceHash: "35779d260811b19a424fa7dcd89ea65635ed677f10fee99283a1e1352fd52158",
+          prerequisites: [
+            `Must have purchased the Collector's Edition 2021 Artix Calendar "ShadowScythe Poster" from Heromart.`
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/nechronomancer",
+            linkedSource: "https://aqwwiki.wikidot.com/2021-collector-s-calendar",
+            priceText: "0 AC",
+            locationText: [
+              "2021 Collector's Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "c28b2a948805ac8251fdae10265239adbc7aae2e036833d691566e3fb7f3891b",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2021 Collector's Calendar",
+            source: "https://aqwwiki.wikidot.com/2021-collector-s-calendar",
+            npc: null,
+            map: "2021 Artix Calendar / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2021 Collector's Calendar",
+            npc: null,
+            map: "2021 Artix Calendar / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              `Must have purchased the Collector's Edition 2021 Artix Calendar "ShadowScythe Poster" from Heromart.`
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/nechronomancer",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/nechronomancer"
+      ],
+      issues: []
+    },
+    sourceHash: "35779d260811b19a424fa7dcd89ea65635ed677f10fee99283a1e1352fd52158"
+  },
+  "necrotic-chronomancer": {
+    skillNameOverrides: [],
+    familyId: "chrono-necrotic",
+    portrait: {
+      imagePath: "/images/aqw/classes/83bc2d2cc10ab43943f5b8b3.png",
+      width: 397,
+      height: 614,
+      source: "https://aqwwiki.wikidot.com/necrotic-chronomancer"
+    },
+    acquisition: {
+      classId: "calendar-necrotic-chronomancer",
+      methods: [
+        {
+          id: "necrotic-chronomancer-merge-0",
+          classId: "calendar-necrotic-chronomancer",
+          type: "merge",
+          variantName: "Necrotic Chronomancer",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/necrotic-chronomancer",
+          sourceHash: "142f9aaadddc43c2fd6d568ceb17ac07381a528329d5de6d6338517c407f79d3",
+          prerequisites: [
+            'Must have purchased the 2021 Artix Calendar "ShadowScythe Poster" from Heromart.'
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/necrotic-chronomancer",
+            linkedSource: "https://aqwwiki.wikidot.com/2021-calendar",
+            priceText: null,
+            locationText: [
+              "2021 Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "698fe98678c180939b19636a93b21628abc7c6a33f807624eed5ba53bab33520",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "2021 Calendar",
+            source: "https://aqwwiki.wikidot.com/2021-calendar",
+            npc: null,
+            map: "2021 Artix Calendar / Book of Lore",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "2021 Calendar",
+            npc: null,
+            map: "2021 Artix Calendar / Book of Lore",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [
+              'Must have purchased the 2021 Artix Calendar "ShadowScythe Poster" from Heromart.'
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/necrotic-chronomancer",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "necrotic-chronomancer-merge-1",
+          classId: "calendar-necrotic-chronomancer",
+          type: "merge",
+          variantName: "Necrotic Chronomancer",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/necrotic-chronomancer",
+          sourceHash: "142f9aaadddc43c2fd6d568ceb17ac07381a528329d5de6d6338517c407f79d3",
+          prerequisites: [
+            `Must have purchased the Collector's Edition 2021 Artix Calendar "ShadowScythe Poster" from Heromart.`
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/necrotic-chronomancer",
+            linkedSource: "https://aqwwiki.wikidot.com/2021-collector-s-calendar",
+            priceText: null,
+            locationText: [
+              "2021 Collector's Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "c28b2a948805ac8251fdae10265239adbc7aae2e036833d691566e3fb7f3891b",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "2021 Collector's Calendar",
+            source: "https://aqwwiki.wikidot.com/2021-collector-s-calendar",
+            npc: null,
+            map: "2021 Artix Calendar / Book of Lore",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "2021 Collector's Calendar",
+            npc: null,
+            map: "2021 Artix Calendar / Book of Lore",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [
+              `Must have purchased the Collector's Edition 2021 Artix Calendar "ShadowScythe Poster" from Heromart.`
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/necrotic-chronomancer",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "necrotic-chronomancer-merge-2",
+          classId: "calendar-necrotic-chronomancer",
+          type: "merge",
+          variantName: "Necrotic Chronomancer",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/necrotic-chronomancer",
+          sourceHash: "142f9aaadddc43c2fd6d568ceb17ac07381a528329d5de6d6338517c407f79d3",
+          prerequisites: [
+            "Must have 2021 Timelock Key (Misc) in your inventory to access this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/necrotic-chronomancer",
+            linkedSource: "https://aqwwiki.wikidot.com/2021-timelock-key-shop",
+            priceText: null,
+            locationText: [
+              "2021 Timelock Key (Shop) - HeroMart"
+            ],
+            linkedSourceHash: "765d2b78302dbef8e6042d95c28a46e7a805a69a4bc77ca25b07373e06b5fc18",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "2021 Timelock Key (Shop)",
+            source: "https://aqwwiki.wikidot.com/2021-timelock-key-shop",
+            npc: null,
+            map: "Stryche / HeroMart",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "2021 Timelock Key (Shop)",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [
+              "Must have 2021 Timelock Key (Misc) in your inventory to access this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/necrotic-chronomancer",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "necrotic-chronomancer-merge-3",
+          classId: "calendar-necrotic-chronomancer",
+          type: "merge",
+          variantName: "Necrotic Chronomancer",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/necrotic-chronomancer",
+          sourceHash: "142f9aaadddc43c2fd6d568ceb17ac07381a528329d5de6d6338517c407f79d3",
+          prerequisites: [],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/necrotic-chronomancer",
+            linkedSource: "https://aqwwiki.wikidot.com/heropoints-merge",
+            priceText: null,
+            locationText: [
+              "HeroPoints Merge - HeroMart"
+            ],
+            linkedSourceHash: "c73df8ae675ec9e94869aece2375e9f2770a79c9b40709d0bef792de658f0d4e",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "HeroPoints Merge",
+            source: "https://aqwwiki.wikidot.com/heropoints-merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "HeroPoints Merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/necrotic-chronomancer",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/necrotic-chronomancer"
+      ],
+      issues: []
+    },
+    sourceHash: "142f9aaadddc43c2fd6d568ceb17ac07381a528329d5de6d6338517c407f79d3"
+  },
+  "quantum-chronomancer": {
+    skillNameOverrides: [],
+    familyId: "chrono-quantum",
+    portrait: {
+      imagePath: "/images/aqw/classes/1b983f0de32b918d54479d79.png",
+      width: 330,
+      height: 580,
+      source: "https://aqwwiki.wikidot.com/quantum-chronomancer-class"
+    },
+    acquisition: {
+      classId: "calendar-quantum-chronomancer",
+      methods: [
+        {
+          id: "quantum-chronomancer-class-merge-0",
+          classId: "calendar-quantum-chronomancer",
+          type: "merge",
+          variantName: "Quantum Chronomancer (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/quantum-chronomancer-class",
+          sourceHash: "6a1957e2430431c197895e39da8afc8585b08585baeee6e2b085e40a805a5bd3",
+          prerequisites: [
+            'Must have purchased the 2022 Artix Calendar "20th Anniversary Poster" from Heromart.'
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/quantum-chronomancer-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2022-artix-calendar",
+            priceText: null,
+            locationText: [
+              "2022 Artix Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "af8c9f5017fb8f9e9497a522987ac87095883c8ac65f9f64a609fec407fd28e7",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "2022 Artix Calendar",
+            source: "https://aqwwiki.wikidot.com/2022-artix-calendar",
+            npc: null,
+            map: "2022 Artix Calendar / Book of Lore",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "2022 Artix Calendar",
+            npc: null,
+            map: "2022 Artix Calendar / Book of Lore",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [
+              'Must have purchased the 2022 Artix Calendar "20th Anniversary Poster" from Heromart.'
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/quantum-chronomancer-class",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "quantum-chronomancer-class-merge-1",
+          classId: "calendar-quantum-chronomancer",
+          type: "merge",
+          variantName: "Quantum Chronomancer (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/quantum-chronomancer-class",
+          sourceHash: "6a1957e2430431c197895e39da8afc8585b08585baeee6e2b085e40a805a5bd3",
+          prerequisites: [
+            `Must have purchased the Collector's Edition 2022 Artix Calendar "20th Anniversary Poster" from Heromart.`
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/quantum-chronomancer-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2022-artix-calendar-collector",
+            priceText: null,
+            locationText: [
+              "2022 Artix Calendar Collector - Book of Lore"
+            ],
+            linkedSourceHash: "48caa1026743423851477f4e9b5fea12970e04dbf255d0d3625357f374f40687",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "2022 Artix Calendar Collector",
+            source: "https://aqwwiki.wikidot.com/2022-artix-calendar-collector",
+            npc: null,
+            map: "2022 Artix Calendar / Book of Lore",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "2022 Artix Calendar Collector",
+            npc: null,
+            map: "2022 Artix Calendar / Book of Lore",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [
+              `Must have purchased the Collector's Edition 2022 Artix Calendar "20th Anniversary Poster" from Heromart.`
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/quantum-chronomancer-class",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "quantum-chronomancer-class-merge-2",
+          classId: "calendar-quantum-chronomancer",
+          type: "merge",
+          variantName: "Quantum Chronomancer (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/quantum-chronomancer-class",
+          sourceHash: "6a1957e2430431c197895e39da8afc8585b08585baeee6e2b085e40a805a5bd3",
+          prerequisites: [
+            "Must have 2022 Timelock Key (Misc) in your inventory to purchase items from this shop."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/quantum-chronomancer-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2022-timelock-key-shop",
+            priceText: null,
+            locationText: [
+              "2022 Timelock Key (Shop) - HeroMart"
+            ],
+            linkedSourceHash: "983c653d6c70d681112a6187a9f2037ce1fce25ec24041b33278b34dccf81e9f",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "2022 Timelock Key (Shop)",
+            source: "https://aqwwiki.wikidot.com/2022-timelock-key-shop",
+            npc: null,
+            map: "Stryche / HeroMart",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "2022 Timelock Key (Shop)",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [
+              "Must have 2022 Timelock Key (Misc) in your inventory to purchase items from this shop."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/quantum-chronomancer-class",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "quantum-chronomancer-class-merge-3",
+          classId: "calendar-quantum-chronomancer",
+          type: "merge",
+          variantName: "Quantum Chronomancer (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/quantum-chronomancer-class",
+          sourceHash: "6a1957e2430431c197895e39da8afc8585b08585baeee6e2b085e40a805a5bd3",
+          prerequisites: [],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/quantum-chronomancer-class",
+            linkedSource: "https://aqwwiki.wikidot.com/heropoints-merge",
+            priceText: null,
+            locationText: [
+              "HeroPoints Merge - HeroMart"
+            ],
+            linkedSourceHash: "c73df8ae675ec9e94869aece2375e9f2770a79c9b40709d0bef792de658f0d4e",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "HeroPoints Merge",
+            source: "https://aqwwiki.wikidot.com/heropoints-merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "HeroPoints Merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/quantum-chronomancer-class",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/quantum-chronomancer-class"
+      ],
+      issues: []
+    },
+    sourceHash: "6a1957e2430431c197895e39da8afc8585b08585baeee6e2b085e40a805a5bd3"
+  },
+  "continuum-chronomancer": {
+    skillNameOverrides: [
+      {
+        skillId: "wiki-passive-quantumspiral",
+        variantSkillId: "wiki-passive-quantummending",
+        name: "Quantum Mending",
+        source: "https://aqwwiki.wikidot.com/continuum-chronomancer-class"
+      }
+    ],
+    familyId: "chrono-quantum",
+    portrait: {
+      imagePath: "/images/aqw/classes/f86ea8d82e7f2b490f603ec5.png",
+      width: 308,
+      height: 581,
+      source: "https://aqwwiki.wikidot.com/continuum-chronomancer-class"
+    },
+    acquisition: {
+      classId: "calendar-continuum-chronomancer",
+      methods: [
+        {
+          id: "continuum-chronomancer-class-shop-0",
+          classId: "calendar-continuum-chronomancer",
+          type: "shop",
+          variantName: "Continuum Chronomancer (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/continuum-chronomancer-class",
+          sourceHash: "b806c7ed129950279676f6fbdbdf454ff93a692c4c3c26e8b4b17af1c40af4a1",
+          prerequisites: [
+            'Must have purchased the 2022 Artix Calendar "20th Anniversary Poster" from Heromart.'
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/continuum-chronomancer-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2022-artix-calendar",
+            priceText: "0 AC",
+            locationText: [
+              "2022 Artix Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "af8c9f5017fb8f9e9497a522987ac87095883c8ac65f9f64a609fec407fd28e7",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2022 Artix Calendar",
+            source: "https://aqwwiki.wikidot.com/2022-artix-calendar",
+            npc: null,
+            map: "2022 Artix Calendar / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2022 Artix Calendar",
+            npc: null,
+            map: "2022 Artix Calendar / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              'Must have purchased the 2022 Artix Calendar "20th Anniversary Poster" from Heromart.'
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/continuum-chronomancer-class",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "continuum-chronomancer-class-shop-1",
+          classId: "calendar-continuum-chronomancer",
+          type: "shop",
+          variantName: "Continuum Chronomancer (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/continuum-chronomancer-class",
+          sourceHash: "b806c7ed129950279676f6fbdbdf454ff93a692c4c3c26e8b4b17af1c40af4a1",
+          prerequisites: [
+            `Must have purchased the Collector's Edition 2022 Artix Calendar "20th Anniversary Poster" from Heromart.`
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/continuum-chronomancer-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2022-artix-calendar-collector",
+            priceText: "0 AC",
+            locationText: [
+              "2022 Artix Calendar Collector - Book of Lore"
+            ],
+            linkedSourceHash: "48caa1026743423851477f4e9b5fea12970e04dbf255d0d3625357f374f40687",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2022 Artix Calendar Collector",
+            source: "https://aqwwiki.wikidot.com/2022-artix-calendar-collector",
+            npc: null,
+            map: "2022 Artix Calendar / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2022 Artix Calendar Collector",
+            npc: null,
+            map: "2022 Artix Calendar / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              `Must have purchased the Collector's Edition 2022 Artix Calendar "20th Anniversary Poster" from Heromart.`
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/continuum-chronomancer-class",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/continuum-chronomancer-class"
+      ],
+      issues: []
+    },
+    sourceHash: "b806c7ed129950279676f6fbdbdf454ff93a692c4c3c26e8b4b17af1c40af4a1"
+  },
+  "paladin-chronomancer-class": {
+    skillNameOverrides: [],
+    familyId: "chrono-paladin",
+    portrait: {
+      imagePath: "/images/aqw/classes/cb5fc34b3522a7a932905e50.png",
+      width: 319,
+      height: 580,
+      source: "https://aqwwiki.wikidot.com/paladin-chronomancer-class"
+    },
+    acquisition: {
+      classId: "calendar-paladin-chronomancer",
+      methods: [
+        {
+          id: "paladin-chronomancer-class-shop-0",
+          classId: "calendar-paladin-chronomancer",
+          type: "shop",
+          variantName: "Paladin Chronomancer (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/paladin-chronomancer-class",
+          sourceHash: "8b41eb2a182327902d7bcc3658ed289ea2f8157aee876c640e957d6a1a91a916",
+          prerequisites: [
+            'Must have purchased the 2023 Artix Calendar "BattleOn Forever" Poster - Regular Edition from Heromart.'
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/paladin-chronomancer-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2023-calendar",
+            priceText: "0 AC",
+            locationText: [
+              "2023 Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "2bbf1be45dce74fb94b7510fa304b9f86d4a53ac151eea4e9e63a7abe7f342e1",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2023 Calendar",
+            source: "https://aqwwiki.wikidot.com/2023-calendar",
+            npc: null,
+            map: "2023 Artix Calendar / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2023 Calendar",
+            npc: null,
+            map: "2023 Artix Calendar / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              'Must have purchased the 2023 Artix Calendar "BattleOn Forever" Poster - Regular Edition from Heromart.'
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/paladin-chronomancer-class",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "paladin-chronomancer-class-shop-1",
+          classId: "calendar-paladin-chronomancer",
+          type: "shop",
+          variantName: "Paladin Chronomancer (Class)",
+          isAvailable: null,
+          availability: "limited",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/paladin-chronomancer-class",
+          sourceHash: "8b41eb2a182327902d7bcc3658ed289ea2f8157aee876c640e957d6a1a91a916",
+          prerequisites: [
+            "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/paladin-chronomancer-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+            priceText: "0 AC",
+            locationText: [
+              "2023 Collector's Calendar - Book of Lore"
+            ],
+            availabilityTags: [],
+            issues: [],
+            recovery: {
+              source: "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+              verifiedAt: "2026-12-01",
+              reason: "Exact 0 AC Class row and access requirement on the linked shop page.",
+              method: "Exact named page/row review; original class source retained"
+            },
+            purchasePrice: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC",
+              source: "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+              method: "Exact Class item row in reviewed Shop page"
+            }
+          },
+          shop: {
+            shopName: "2023 Collector's Calendar",
+            source: "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+            npc: null,
+            map: "Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2023 Collector's Calendar",
+            npc: null,
+            map: "Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart."
+            ],
+            availability: "limited",
+            sourceUrl: "https://aqwwiki.wikidot.com/paladin-chronomancer-class",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/paladin-chronomancer-class"
+      ],
+      excludedSources: [],
+      issues: []
+    },
+    sourceHash: "8b41eb2a182327902d7bcc3658ed289ea2f8157aee876c640e957d6a1a91a916"
+  },
+  "obsidian-paladin-chronomancer-class": {
+    skillNameOverrides: [],
+    familyId: "chrono-paladin",
+    portrait: {
+      imagePath: "/images/aqw/classes/27ad1e693effc4edf3ede045.png",
+      width: 330,
+      height: 576,
+      source: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class"
+    },
+    acquisition: {
+      classId: "calendar-obsidian-paladin-chronomancer",
+      methods: [
+        {
+          id: "obsidian-paladin-chronomancer-class-merge-0",
+          classId: "calendar-obsidian-paladin-chronomancer",
+          type: "merge",
+          variantName: "Obsidian Paladin Chronomancer (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
+          sourceHash: "6b7340f64c1b3966ea87ed6e961e4a8bc6176f6d94abc53276dce36e1f942326",
+          prerequisites: [
+            'Must have purchased the 2023 Artix Calendar "BattleOn Forever" Poster - Regular Edition from Heromart.'
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2023-calendar",
+            priceText: null,
+            locationText: [
+              "2023 Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "2bbf1be45dce74fb94b7510fa304b9f86d4a53ac151eea4e9e63a7abe7f342e1",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "2023 Calendar",
+            source: "https://aqwwiki.wikidot.com/2023-calendar",
+            npc: null,
+            map: "2023 Artix Calendar / Book of Lore",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "2023 Calendar",
+            npc: null,
+            map: "2023 Artix Calendar / Book of Lore",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [
+              'Must have purchased the 2023 Artix Calendar "BattleOn Forever" Poster - Regular Edition from Heromart.'
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "obsidian-paladin-chronomancer-class-merge-1",
+          classId: "calendar-obsidian-paladin-chronomancer",
+          type: "shop",
+          variantName: "Obsidian Paladin Chronomancer (Class)",
+          isAvailable: null,
+          availability: "limited",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
+          sourceHash: "6b7340f64c1b3966ea87ed6e961e4a8bc6176f6d94abc53276dce36e1f942326",
+          prerequisites: [
+            "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+            priceText: null,
+            locationText: [
+              "2023 Collector's Calendar - Book of Lore"
+            ],
+            availabilityTags: [],
+            issues: [],
+            recovery: {
+              source: "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+              verifiedAt: "2026-12-01",
+              reason: "Exact 0 AC Class row and access requirement on the linked shop page.",
+              method: "Exact named page/row review; original class source retained"
+            },
+            purchasePrice: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC",
+              source: "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+              method: "Exact Class item row in reviewed Shop page"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2023 Collector's Calendar",
+            npc: null,
+            map: "Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart."
+            ],
+            availability: "limited",
+            sourceUrl: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
+            verificationStatus: "verified"
+          },
+          shop: {
+            shopName: "2023 Collector's Calendar",
+            source: "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+            npc: null,
+            map: "Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          }
+        },
+        {
+          id: "obsidian-paladin-chronomancer-class-merge-2",
+          classId: "calendar-obsidian-paladin-chronomancer",
+          type: "shop",
+          variantName: "Obsidian Paladin Chronomancer (Class)",
+          isAvailable: null,
+          availability: "limited",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
+          sourceHash: "6b7340f64c1b3966ea87ed6e961e4a8bc6176f6d94abc53276dce36e1f942326",
+          prerequisites: [
+            "Must have the 2023 Timelock Key (Misc) in your inventory."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2023-timelock-key-shop",
+            priceText: null,
+            locationText: [
+              "2023 Timelock Key (Shop) - HeroMart"
+            ],
+            availabilityTags: [],
+            issues: [],
+            recovery: {
+              source: "https://aqwwiki.wikidot.com/2023-timelock-key-shop",
+              verifiedAt: "2026-12-01",
+              reason: "Exact 0 AC Class row and access requirement on the linked shop page.",
+              method: "Exact named page/row review; original class source retained"
+            },
+            purchasePrice: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC",
+              source: "https://aqwwiki.wikidot.com/2023-timelock-key-shop",
+              method: "Exact Class item row in reviewed Shop page"
+            }
+          },
+          acquisitionKind: "heromart",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2023 Timelock Key (Shop)",
+            npc: "Stryche",
+            map: "HeroMart",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              "Must have the 2023 Timelock Key (Misc) in your inventory."
+            ],
+            availability: "limited",
+            sourceUrl: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
+            verificationStatus: "verified"
+          },
+          shop: {
+            shopName: "2023 Timelock Key (Shop)",
+            source: "https://aqwwiki.wikidot.com/2023-timelock-key-shop",
+            npc: "Stryche",
+            map: "HeroMart",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          }
+        },
+        {
+          id: "obsidian-paladin-chronomancer-class-merge-3",
+          classId: "calendar-obsidian-paladin-chronomancer",
+          type: "merge",
+          variantName: "Obsidian Paladin Chronomancer (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
+          sourceHash: "6b7340f64c1b3966ea87ed6e961e4a8bc6176f6d94abc53276dce36e1f942326",
+          prerequisites: [],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
+            linkedSource: "https://aqwwiki.wikidot.com/heropoints-merge",
+            priceText: null,
+            locationText: [
+              "HeroPoints Merge - HeroMart"
+            ],
+            linkedSourceHash: "c73df8ae675ec9e94869aece2375e9f2770a79c9b40709d0bef792de658f0d4e",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "HeroPoints Merge",
+            source: "https://aqwwiki.wikidot.com/heropoints-merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "HeroPoints Merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class"
+      ],
+      excludedSources: [],
+      issues: []
+    },
+    sourceHash: "6b7340f64c1b3966ea87ed6e961e4a8bc6176f6d94abc53276dce36e1f942326"
+  },
+  "chrono-shadowslayer-class": {
+    skillNameOverrides: [],
+    familyId: "chrono-shadow-gunslinger",
+    portrait: {
+      imagePath: "/images/aqw/classes/534d3fc1182e1e78f117ad90.png",
+      width: 340,
+      height: 581,
+      source: "https://aqwwiki.wikidot.com/chrono-shadowslayer-class"
+    },
+    acquisition: {
+      classId: "calendar-chrono-shadowslayer",
+      methods: [
+        {
+          id: "chrono-shadowslayer-class-shop-0",
+          classId: "calendar-chrono-shadowslayer",
+          type: "shop",
+          variantName: "Chrono ShadowSlayer (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/chrono-shadowslayer-class",
+          sourceHash: "7c8ba0f5055cadf421447a72e1db3d74828a47af1c2dd6045dbaedbe0db0aced",
+          prerequisites: [
+            "Must have purchased the 2024 Artix Calendar from Heromart."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/chrono-shadowslayer-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2024-calendar",
+            priceText: "0 AC",
+            locationText: [
+              "2024 Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "e643a88dcd1c1408fb3348db19e616e17d55b2ac34f5b40b96bfd20469a38043",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2024 Calendar",
+            source: "https://aqwwiki.wikidot.com/2024-calendar",
+            npc: null,
+            map: "2024 Artix Calendar / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2024 Calendar",
+            npc: null,
+            map: "2024 Artix Calendar / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              "Must have purchased the 2024 Artix Calendar from Heromart."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/chrono-shadowslayer-class",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "chrono-shadowslayer-class-shop-1",
+          classId: "calendar-chrono-shadowslayer",
+          type: "shop",
+          variantName: "Chrono ShadowSlayer (Class)",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/chrono-shadowslayer-class",
+          sourceHash: "7c8ba0f5055cadf421447a72e1db3d74828a47af1c2dd6045dbaedbe0db0aced",
+          prerequisites: [
+            "Must have purchased the 2024 Artix Calendar - Collector's Edition from Heromart."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/chrono-shadowslayer-class",
+            linkedSource: "https://aqwwiki.wikidot.com/2024-calendar-collector",
+            priceText: "0 AC",
+            locationText: [
+              "2024 Calendar Collector - Book of Lore"
+            ],
+            linkedSourceHash: "5a66d45b988b1eefd5ac21a9f08c8312cdc02fa3277e24527903c72d8cec5efb",
+            availabilityTags: [],
+            issues: []
+          },
+          shop: {
+            shopName: "2024 Calendar Collector",
+            source: "https://aqwwiki.wikidot.com/2024-calendar-collector",
+            npc: null,
+            map: "2024 Artix Collector's / Book of Lore",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          },
+          acquisitionKind: "calendar_code",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2024 Calendar Collector",
+            npc: null,
+            map: "2024 Artix Collector's / Book of Lore",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              "Must have purchased the 2024 Artix Calendar - Collector's Edition from Heromart."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/chrono-shadowslayer-class",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/chrono-shadowslayer-class"
+      ],
+      excludedSources: [],
+      issues: []
+    },
+    sourceHash: "7c8ba0f5055cadf421447a72e1db3d74828a47af1c2dd6045dbaedbe0db0aced"
+  },
+  "chrono-shadowhunter": {
+    skillNameOverrides: [],
+    familyId: "chrono-shadow-gunslinger",
+    portrait: {
+      imagePath: "/images/aqw/classes/aa71355733a543f1b0f6aa15.png",
+      width: 329,
+      height: 524,
+      source: "https://aqwwiki.wikidot.com/chrono-shadowhunter"
+    },
+    acquisition: {
+      classId: "calendar-chrono-shadowhunter",
+      methods: [
+        {
+          id: "chrono-shadowhunter-merge-0",
+          classId: "calendar-chrono-shadowhunter",
+          type: "merge",
+          variantName: "Chrono ShadowHunter",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/chrono-shadowhunter",
+          sourceHash: "4f7107662a18181776c237c84e28ea77fad5cb27f333a59fcc5c391b6d3302f4",
+          prerequisites: [
+            "Must have purchased the 2024 Artix Calendar from Heromart."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/chrono-shadowhunter",
+            linkedSource: "https://aqwwiki.wikidot.com/2024-calendar",
+            priceText: null,
+            locationText: [
+              "2024 Calendar - Book of Lore"
+            ],
+            linkedSourceHash: "e643a88dcd1c1408fb3348db19e616e17d55b2ac34f5b40b96bfd20469a38043",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "2024 Calendar",
+            source: "https://aqwwiki.wikidot.com/2024-calendar",
+            npc: null,
+            map: "2024 Artix Calendar / Book of Lore",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "2024 Calendar",
+            npc: null,
+            map: "2024 Artix Calendar / Book of Lore",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [
+              "Must have purchased the 2024 Artix Calendar from Heromart."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/chrono-shadowhunter",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "chrono-shadowhunter-merge-1",
+          classId: "calendar-chrono-shadowhunter",
+          type: "merge",
+          variantName: "Chrono ShadowHunter",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/chrono-shadowhunter",
+          sourceHash: "4f7107662a18181776c237c84e28ea77fad5cb27f333a59fcc5c391b6d3302f4",
+          prerequisites: [
+            "Must have purchased the 2024 Artix Calendar - Collector's Edition from Heromart."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/chrono-shadowhunter",
+            linkedSource: "https://aqwwiki.wikidot.com/2024-calendar-collector",
+            priceText: null,
+            locationText: [
+              "2024 Calendar Collector - Book of Lore"
+            ],
+            linkedSourceHash: "5a66d45b988b1eefd5ac21a9f08c8312cdc02fa3277e24527903c72d8cec5efb",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "2024 Calendar Collector",
+            source: "https://aqwwiki.wikidot.com/2024-calendar-collector",
+            npc: null,
+            map: "2024 Artix Collector's / Book of Lore",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "2024 Calendar Collector",
+            npc: null,
+            map: "2024 Artix Collector's / Book of Lore",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [
+              "Must have purchased the 2024 Artix Calendar - Collector's Edition from Heromart."
+            ],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/chrono-shadowhunter",
+            verificationStatus: "verified"
+          }
+        },
+        {
+          id: "chrono-shadowhunter-merge-2",
+          classId: "calendar-chrono-shadowhunter",
+          type: "shop",
+          variantName: "Chrono ShadowHunter",
+          isAvailable: null,
+          availability: "limited",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/chrono-shadowhunter",
+          sourceHash: "4f7107662a18181776c237c84e28ea77fad5cb27f333a59fcc5c391b6d3302f4",
+          prerequisites: [
+            "Must have the 2024 Timelock Key (Misc) in your inventory."
+          ],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/chrono-shadowhunter",
+            linkedSource: "https://aqwwiki.wikidot.com/2024-timelock-key-shop",
+            priceText: null,
+            locationText: [
+              "2024 Timelock Key (Shop) - HeroMart"
+            ],
+            availabilityTags: [],
+            issues: [],
+            recovery: {
+              source: "https://aqwwiki.wikidot.com/2024-timelock-key-shop",
+              verifiedAt: "2026-12-01",
+              reason: "Exact 0 AC Class row and access requirement on the linked shop page.",
+              method: "Exact named page/row review; original class source retained"
+            },
+            purchasePrice: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC",
+              source: "https://aqwwiki.wikidot.com/2024-timelock-key-shop",
+              method: "Exact Class item row in reviewed Shop page"
+            }
+          },
+          acquisitionKind: "heromart",
+          purchaseKind: "ac_purchase",
+          verifiedFields: {
+            shopName: "2024 Timelock Key (Shop)",
+            npc: "Stryche",
+            map: "HeroMart",
+            currency: "AC",
+            price: 0,
+            requiredQuest: null,
+            materials: null,
+            prerequisites: [
+              "Must have the 2024 Timelock Key (Misc) in your inventory."
+            ],
+            availability: "limited",
+            sourceUrl: "https://aqwwiki.wikidot.com/chrono-shadowhunter",
+            verificationStatus: "verified"
+          },
+          shop: {
+            shopName: "2024 Timelock Key (Shop)",
+            source: "https://aqwwiki.wikidot.com/2024-timelock-key-shop",
+            npc: "Stryche",
+            map: "HeroMart",
+            price: {
+              amount: 0,
+              currency: "AC",
+              sourceText: "0 AC"
+            }
+          }
+        },
+        {
+          id: "chrono-shadowhunter-merge-3",
+          classId: "calendar-chrono-shadowhunter",
+          type: "merge",
+          variantName: "Chrono ShadowHunter",
+          isAvailable: true,
+          availability: "available",
+          verificationStatus: "verified",
+          detailsStatus: "complete",
+          source: "https://aqwwiki.wikidot.com/chrono-shadowhunter",
+          sourceHash: "4f7107662a18181776c237c84e28ea77fad5cb27f333a59fcc5c391b6d3302f4",
+          prerequisites: [],
+          notes: [],
+          membershipRequirement: null,
+          levelRequirement: null,
+          baseLevel: null,
+          evidence: {
+            classPage: "https://aqwwiki.wikidot.com/chrono-shadowhunter",
+            linkedSource: "https://aqwwiki.wikidot.com/heropoints-merge",
+            priceText: null,
+            locationText: [
+              "HeroPoints Merge - HeroMart"
+            ],
+            linkedSourceHash: "c73df8ae675ec9e94869aece2375e9f2770a79c9b40709d0bef792de658f0d4e",
+            availabilityTags: [],
+            issues: []
+          },
+          merge: {
+            mergeShop: "HeroPoints Merge",
+            source: "https://aqwwiki.wikidot.com/heropoints-merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            rawMaterials: [
+              "HeroPoint x5"
+            ],
+            prerequisiteItems: [],
+            requiredQuests: []
+          },
+          acquisitionKind: "heropoints",
+          purchaseKind: null,
+          verifiedFields: {
+            shopName: "HeroPoints Merge",
+            npc: null,
+            map: "Stryche / HeroMart",
+            currency: null,
+            price: null,
+            requiredQuest: null,
+            materials: {
+              kind: "allOf",
+              requirements: [
+                {
+                  kind: "item",
+                  itemId: "heropoint",
+                  name: "HeroPoint",
+                  quantity: 5,
+                  source: "https://aqwwiki.wikidot.com/heropoint"
+                }
+              ]
+            },
+            prerequisites: [],
+            availability: "available",
+            sourceUrl: "https://aqwwiki.wikidot.com/chrono-shadowhunter",
+            verificationStatus: "verified"
+          }
+        }
+      ],
+      reviewStatus: "reviewed",
+      reviewedPages: [
+        "https://aqwwiki.wikidot.com/chrono-shadowhunter"
+      ],
+      excludedSources: [],
+      issues: []
+    },
+    sourceHash: "4f7107662a18181776c237c84e28ea77fad5cb27f333a59fcc5c391b6d3302f4"
+  }
+};
+
+// src/content/classes/skill-registry.json
+var classes = {
+  "abyssal-angel-aa-abyssal-angel-s-shadow-aas": {
+    classId: "abyssal-angel-aa-abyssal-angel-s-shadow-aas",
+    name: "Abyssal Angel (AA) - Abyssal Angel's Shadow (AAS)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/abyssal-angel-legend",
+      "https://aqwwiki.wikidot.com/abyssal-angel-non-legend"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/abyssal-angel-legend",
+    sourceHash: "bf9a30c9b8c66385fbb287a884f4a927d6c30d4b29ce443cfc928737e20f9843",
+    sameSkillVariants: [
+      {
+        name: "Abyssal Angel (Non-Legend)",
+        url: "https://aqwwiki.wikidot.com/abyssal-angel-non-legend"
+      },
+      {
+        name: "Abyssal Angel's Shadow (0 AC)",
+        url: "https://aqwwiki.wikidot.com/abyssal-angel-s-shadow-0-ac"
+      },
+      {
+        name: "Abyssal Angel's Shadow (AC)",
+        url: "https://aqwwiki.wikidot.com/abyssal-angel-s-shadow-ac"
+      }
+    ],
+    portraitUrl: "https://aqwwiki.wdfiles.com/local--files/abyssal-angel-non-legend/AbyssalAngelM.png",
+    location: "Location: Abyssal Angel Class - Game Menu\nPrice: 200,000 Gold",
+    status: "source_read",
+    errors: []
+  },
+  "alpha-omega-doommega-ao": {
+    classId: "alpha-omega-doommega-ao",
+    name: "Alpha Omega/DOOMmega (AO)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/alpha-omega-legend",
+      "https://aqwwiki.wikidot.com/alpha-omega-non-legend"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/alpha-omega-legend",
+    sourceHash: "48fbe601dbd43324b96f70463ce4a4048302b6b1ae0963e63200a958e1bbc9b5",
+    sameSkillVariants: [
+      {
+        name: "Alpha DOOMmega",
+        url: "https://aqwwiki.wikidot.com/alpha-doommega"
+      },
+      {
+        name: "Alpha Omega (Non-Legend)",
+        url: "https://aqwwiki.wikidot.com/alpha-omega-non-legend"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/d0lvSFw.png",
+    location: "Locations:\n\nAlpha Omega Merge\n\n8-Bit Battleon\nBattleon\nNorthpointe\n\n\n\nPrice: N/A\n\nMerge the following:\n\nCombat Trophy  x300",
+    status: "source_read",
+    errors: []
+  },
+  "alpha-pirate-pirate": {
+    classId: "alpha-pirate-pirate",
+    name: "Alpha Pirate - Pirate",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/alpha-pirate-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/alpha-pirate-class",
+    sourceHash: "b688e25e806fa3b08d4921919e9de70dbcb08856510a59c2d626d27be8488ba0",
+    sameSkillVariants: [
+      {
+        name: "Pirate",
+        url: "https://aqwwiki.wikidot.com/pirate"
+      }
+    ],
+    portraitUrl: "https://aqwwiki.wdfiles.com/local--files/classic-alpha-pirate/AlphaPirateMaleNew.png",
+    location: "Locations:\n\nBlazebeard Merge - Blazebeard (Location)\nBlazebeard Merge - Mana Cannon\n\nPrice: N/A\n\nMerge the following:\n\nAlpha Pirate Class Token x1",
+    status: "source_read",
+    errors: []
+  },
+  "arachnomancer-arach": {
+    classId: "arachnomancer-arach",
+    name: "Arachnomancer (Arach)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/arachnomancer-ac",
+      "https://aqwwiki.wikidot.com/arachnomancer-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/arachnomancer-ac",
+    sourceHash: "7d2c0148a99ff1f23a721295297db6fe605c73fe3e2cce95446c1ecf22b494a9",
+    sameSkillVariants: [
+      {
+        name: "Arachnomancer (0 AC)",
+        url: "https://aqwwiki.wikidot.com/arachnomancer-0-ac"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/KvHMFpv.png",
+    location: "Locations:\n\nArachnomancer Shop - Ravenloss\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nClass Hall B\nClass Hall C\nGame Menu\nNorthpointe\n\n\nRavenloss War Rewards - Ravenloss\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "arcana-invoker-ai": {
+    classId: "arcana-invoker-ai",
+    name: "Arcana Invoker (AI)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/arcana-invoker"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/arcana-invoker",
+    sourceHash: "907143798578a2b7b4f17e1f6f4ba245e5719d08ce93435fa4025177ea0d45fc",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/JWGdbUP.png",
+    location: "Location: Arcana Invoker Class Shop - Arcana (Location)\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "archfiend-af": {
+    classId: "archfiend-af",
+    name: "ArchFiend (AF)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/archfiend-0-ac",
+      "https://aqwwiki.wikidot.com/archfiend-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/archfiend-0-ac",
+    sourceHash: "ef2d70c2835044a4a911a671f8dfd36a443cdbb18cd02e3c1f61cf559c60e14c",
+    sameSkillVariants: [
+      {
+        name: "ArchFiend (AC)",
+        url: "https://aqwwiki.wikidot.com/archfiend-ac"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/4jCPcxA.png",
+    location: "Location: ArchFiend Merge - Tercessuinotlim\nPrice: N/A\n\nMerge the following:\n\nAbyssal Contract x1",
+    status: "source_read",
+    errors: []
+  },
+  "archmage-am": {
+    classId: "archmage-am",
+    name: "ArchMage (AM)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/archmage-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/archmage-class",
+    sourceHash: "d3015f3ffd47e503b32284fc02321261689e806748bc93fe51db1f1acbec61aa",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/dwzd3rd.png",
+    location: "Location: ArchMage (Location)\nPrice: N/A (Reward from the 'Archmage's Ascension' quest)",
+    status: "source_read",
+    errors: []
+  },
+  "archpaladin-ap": {
+    verifiedVariantPages: [],
+    classId: "archpaladin-ap",
+    name: "ArchPaladin",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/archpaladin-0-ac",
+      "https://aqwwiki.wikidot.com/archpaladin-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/archpaladin-0-ac",
+    sourceHash: "e8c6346cce95abd642d705b7f1367e90b26401259428088b1c12125b880ec9a2",
+    sameSkillVariants: [
+      {
+        name: "ArchPaladin (AC)",
+        url: "https://aqwwiki.wikidot.com/archpaladin-ac"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/lqq9RWF.png",
+    location: "Location: ArchPaladin Shop - Throne of Darkness Hub\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "bard-troubador-of-love": {
+    classId: "bard-troubador-of-love",
+    name: "Bard - Troubador of Love",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/bard",
+      "https://aqwwiki.wikidot.com/troubador-of-love-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/bard",
+    sourceHash: "9a788ac8d5e04037cbffdf460d6149df604ddf307e3ea6ab8365125858418d33",
+    sameSkillVariants: [
+      {
+        name: "Troubador of Love (Class)",
+        url: "https://aqwwiki.wikidot.com/troubador-of-love-class"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/g7peUMK.png",
+    location: "Locations:\n\nBard Class - Class Hall A\nMythsong Rep - Mythsong City\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "artifact-antique-hunter-ah": {
+    classId: "artifact-antique-hunter-ah",
+    name: "Artifact/Antique Hunter (AH)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/artifact-hunter-class-ac",
+      "https://aqwwiki.wikidot.com/artifact-hunter-class-merge",
+      "https://aqwwiki.wikidot.com/antique-hunter-class-ac",
+      "https://aqwwiki.wikidot.com/antique-hunter-class-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/artifact-hunter-class-ac",
+    sourceHash: "20f143af952d9cf37eaa2b285a98c3c0a54653856c1a205865c50e491dfd92c7",
+    sameSkillVariants: [
+      {
+        name: "Antique Hunter (Class) (0 AC)",
+        url: "https://aqwwiki.wikidot.com/antique-hunter-class-0-ac"
+      },
+      {
+        name: "Antique Hunter (Class) (AC)",
+        url: "https://aqwwiki.wikidot.com/antique-hunter-class-ac"
+      },
+      {
+        name: "Artifact Hunter (Class) (Merge)",
+        url: "https://aqwwiki.wikidot.com/artifact-hunter-class-merge"
+      }
+    ],
+    portraitUrl: "https://aqwwiki.wdfiles.com/local--files/artifact-hunter-class-ac/ArtifactHunterM.png",
+    location: "Locations:\n\n6th Birthday Class - Artixpointe \n6th Birthday Class - Gravefang (Location) \n6th Birthday Rares \n\nArtixpointe\nGravefang (Location)\n\n\nHaunted Muffins - Artixpointe\nHaunted Muffins - Gravefang (Location)\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  barber: {
+    classId: "barber",
+    name: "Barber",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/barber"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/barber",
+    sourceHash: "cdf91eb05fb12f0560be04e0f53ae320fc1a307e1cd7987f2ca6a084cbed7d4a",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/AiBGm3N.png",
+    location: "Locations:\n\nBarber Class - Class Hall A\nBev's Wig Shop - Battleon Town\nBev's Wig Shop - GardenQuest \nClass Shop\n\n8-Bit Battleon\nBattleon\nNorthpointe\n\n\nFeatured Item Showcase - Game Menu \n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "battlemage-dark-royal-battlemage-dbm-rbm": {
+    classId: "battlemage-dark-royal-battlemage-dbm-rbm",
+    name: "BattleMage - Dark/Royal BattleMage (DBM/RBM)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/battlemage-class",
+      "https://aqwwiki.wikidot.com/dark-battlemage-legend",
+      "https://aqwwiki.wikidot.com/dark-battlemage-non-legend",
+      "https://aqwwiki.wikidot.com/royal-battlemage"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/battlemage-class",
+    sourceHash: "658ced5cbb954244546dea9477b15789d00a5636d154666be5f988790499a40e",
+    sameSkillVariants: [
+      {
+        name: "BattleMage of Love",
+        url: "https://aqwwiki.wikidot.com/battlemage-of-love"
+      },
+      {
+        name: "Dark BattleMage (Legend)",
+        url: "https://aqwwiki.wikidot.com/dark-battlemage-legend"
+      },
+      {
+        name: "Dark BattleMage (Non-Legend)",
+        url: "https://aqwwiki.wikidot.com/dark-battlemage-non-legend"
+      },
+      {
+        name: "Royal BattleMage",
+        url: "https://aqwwiki.wikidot.com/royal-battlemage"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/CsxyPny.png",
+    location: "Locations:\n\nBattleMage (Shop)\n\nSwordhaven Castle (Location)\nSwordhaven Castle Roof\nSwordhaven Falls\nUltra Alteon (Location)\n\n\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nClass Hall B\nClass Hall C\nGame Menu\nNorthpointe\n\n\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "berserker-beta-berserker-brutal-berserker": {
+    classId: "berserker-beta-berserker-brutal-berserker",
+    name: "Berserker/Beta Berserker/Brutal Berserker",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/berserker",
+      "https://aqwwiki.wikidot.com/beta-berserker",
+      "https://aqwwiki.wikidot.com/brutal-berserker-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/berserker",
+    sourceHash: "3c79ead8f7d1f9e0bb756abaf2f2e97e41530faa60ac4d071987e53501f08769",
+    sameSkillVariants: [
+      {
+        name: "Beta Berserker",
+        url: "https://aqwwiki.wikidot.com/beta-berserker"
+      },
+      {
+        name: "Brutal Berserker (Class)",
+        url: "https://aqwwiki.wikidot.com/brutal-berserker-class"
+      },
+      {
+        name: "Chaos Avenger Member Preview",
+        url: "https://aqwwiki.wikidot.com/chaos-avenger-member-preview"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/hqMqHMd.png",
+    location: "Locations:\n\nClass Armors - Battleon \nLegend Only\n\n8-Bit Battleon\nBattleon\nNorthpointe\n\n\nThok's Shop\n\n8-Bit Trainers\nBoss Challenge\nClass Hall A\nGrave Challenge\nTraining Hall\n\n\nThok's Upgrade Shop\n\n8-Bit Trainers\nBoss Challenge\nClass Hall A\nEbil Trainers \nGrave Challenge\n\n\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  beastmaster: {
+    classId: "beastmaster",
+    name: "BeastMaster",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/beastmaster-ac",
+      "https://aqwwiki.wikidot.com/beastmaster-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/beastmaster-ac",
+    sourceHash: "ee497fcaecc62c00563ffe2b4928a961000b0f21c3e050ebcb9825f8c2442a08",
+    sameSkillVariants: [
+      {
+        name: "BeastMaster (0 AC)",
+        url: "https://aqwwiki.wikidot.com/beastmaster-0-ac"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/sx0d1uY.png",
+    location: "Locations:\n\nBeastMaster AC Shop - Northpointe \nBeastMaster Class - Northpointe \nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nClass Hall B\nClass Hall C\nGame Menu\nNorthpointe\n\n\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "blood-ancient-ba": {
+    classId: "blood-ancient-ba",
+    name: "Blood Ancient (BA)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/blood-ancient-ac",
+      "https://aqwwiki.wikidot.com/blood-ancient-merge"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/blood-ancient-ac",
+    sourceHash: "2ffc96d616a7ca50611dbc6a91e67f732bd09f31d058502cd2d3fc62642774df",
+    sameSkillVariants: [
+      {
+        name: "Blood Ancient (Merge)",
+        url: "https://aqwwiki.wikidot.com/blood-ancient-merge"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/eSISFaI.png",
+    location: "Locations:\n\nBlood Ancient Class - Class Hall C\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nClass Hall B\nClass Hall C\nGame Menu\nNorthpointe\n\n\nMember Class Shop\n\nClass Hall B\nClass Hall C\nGame Menu\n\n\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "blaze-binder-bb-firelord-summoner-fls": {
+    classId: "blaze-binder-bb-firelord-summoner-fls",
+    name: "Blaze Binder",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/blaze-binder-merge",
+      "https://aqwwiki.wikidot.com/blaze-binder-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/blaze-binder-merge",
+    sourceHash: "d8f17893a8b96c93dd1d63cadf7d6783f6e915a0cc93a374cb3cb21daf152d25",
+    sameSkillVariants: [
+      {
+        name: "Blaze Binder (AC)",
+        url: "https://aqwwiki.wikidot.com/blaze-binder-ac"
+      },
+      {
+        name: "FireLord Summoner (Class)",
+        url: "https://aqwwiki.wikidot.com/firelord-summoner-class"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/yIrEyCI.png",
+    location: "Locations:\n\nBlaze Binder Rep Class - Battleon \nBlaze Binder Rep Class - Firestorm Forge\n\nPrice: N/A\n\nMerge the following:\n\nDarkness Sigil x1 \nFlame Sigil x1",
+    status: "source_read",
+    errors: []
+  },
+  "blood-titan-bt-frostblood-titan-fbt": {
+    classId: "blood-titan-bt-frostblood-titan-fbt",
+    name: "Blood Titan (BT) - FrostBlood Titan (FBT)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/blood-titan-legend",
+      "https://aqwwiki.wikidot.com/blood-titan-non-legend"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/blood-titan-legend",
+    sourceHash: "445422b3ed486173aeeafc277b7962462cb92b89e7976054a60107d30707f1ea",
+    sameSkillVariants: [
+      {
+        name: "Blood Titan (Non-Legend)",
+        url: "https://aqwwiki.wikidot.com/blood-titan-non-legend"
+      },
+      {
+        name: "Frostblood Titan",
+        url: "https://aqwwiki.wikidot.com/frostblood-titan"
+      }
+    ],
+    portraitUrl: null,
+    location: "Locations:\n\nBlood Titan Merge - Class Hall C\nBlood Titan Merge - Greenguard East\n\nPrice: N/A\n\nMerge the following:\n\nBlood Titan Token x200",
+    status: "source_read",
+    errors: []
+  },
+  "chaos-avenger-cav": {
+    classId: "chaos-avenger-cav",
+    name: "Chaos Avenger (CAv)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/chaos-avenger"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/chaos-avenger",
+    sourceHash: "0df114e811c5c3d7e566e4843e0881a96447b2102b26f48c225ecf08eb809d94",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/vnp2Qf7.png",
+    location: "Location: Chaos Avenger Class - Champion Drakath (Location)\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "chaos-slayer-cs-chaos-champion-prime-ccp": {
+    classId: "chaos-slayer-cs-chaos-champion-prime-ccp",
+    name: "Chaos Slayer (CS) - Chaos Champion Prime (CCP)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/chaos-slayer-berserker-ac",
+      "https://aqwwiki.wikidot.com/chaos-slayer-berserker-0-ac",
+      "https://aqwwiki.wikidot.com/chaos-slayer-cleric-ac",
+      "https://aqwwiki.wikidot.com/chaos-slayer-cleric-0-ac",
+      "https://aqwwiki.wikidot.com/chaos-champion-prime-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/chaos-slayer-berserker-ac",
+    sourceHash: "c19b7462b42741584ddeed34cdcfbef9033188dbead6fcb6eea35e5882414854",
+    sameSkillVariants: [
+      {
+        name: "Chaos Champion Prime (Class)",
+        url: "https://aqwwiki.wikidot.com/chaos-champion-prime-class"
+      },
+      {
+        name: "Chaos Slayer Berserker (0 AC)",
+        url: "https://aqwwiki.wikidot.com/chaos-slayer-berserker-0-ac"
+      },
+      {
+        name: "Chaos Slayer Cleric (AC)",
+        url: "https://aqwwiki.wikidot.com/chaos-slayer-cleric-ac"
+      },
+      {
+        name: "Chaos Slayer Cleric (0 AC)",
+        url: "https://aqwwiki.wikidot.com/chaos-slayer-cleric-0-ac"
+      },
+      {
+        name: "Chaos Slayer Mystic (AC)",
+        url: "https://aqwwiki.wikidot.com/chaos-slayer-mystic-ac"
+      },
+      {
+        name: "Chaos Slayer Mystic (0 AC)",
+        url: "https://aqwwiki.wikidot.com/chaos-slayer-mystic-0-ac"
+      },
+      {
+        name: "Chaos Slayer Thief (AC)",
+        url: "https://aqwwiki.wikidot.com/chaos-slayer-thief-ac"
+      },
+      {
+        name: "Chaos Slayer Thief (0 AC)",
+        url: "https://aqwwiki.wikidot.com/chaos-slayer-thief-0-ac"
+      },
+      {
+        name: "Dark Chaos Berserker",
+        url: "https://aqwwiki.wikidot.com/dark-chaos-berserker"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/VWVeOHO.png",
+    location: "Locations:\n\nChaos Slayer Class\n\nBattle Drakath\nBattleon PvP \nBattleon War (Location) \nChaos Beast\nConfrontation (Location)\nCrownsreach\nDarkovia Forest - Attack \nDarkovia Forest - Defend \nDoomwood Forest - Attack \nDoomwood Forest - Defend \nMount Doomskull (Location)\nNew Finale\nVasalkar Lair - Attack (1) \nVasalkar Lair - Defend (1) \nWillow Creek - Attack \nWillow Creek - Defend \nWorld War Lore (Location) \n\n\nTwilly - New Finale\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "chaos-shaper-csp": {
+    classId: "chaos-shaper-csp",
+    name: "Chaos Shaper (CSP)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/chaos-shaper-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/chaos-shaper-class",
+    sourceHash: "74a598560a12f6a587b7bf4b588522432684cbb2d62c4afc8ed781f8a27ee13c",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/czmH8sq.png",
+    location: "Location: 15 Month Legend Shop - Book of Lore\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "chunin-imperial-chunin-imc": {
+    classId: "chunin-imperial-chunin-imc",
+    name: "Chunin - Imperial Chunin (ImC)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/chunin-ac",
+      "https://aqwwiki.wikidot.com/chunin-merge"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/chunin-ac",
+    sourceHash: "cb7fdde98fa7e667266e35befb3f449421f3630cb29418b039c2db7161ba78cf",
+    sameSkillVariants: [
+      {
+        name: "Chunin (Merge)",
+        url: "https://aqwwiki.wikidot.com/chunin-merge"
+      },
+      {
+        name: "Imperial Chunin",
+        url: "https://aqwwiki.wikidot.com/imperial-chunin"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/rwhzPd5.png",
+    location: "Locations:\n\nClass Shop\n\nBattleon\nBook of Lore\nGame Menu\n\n\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "chrono-assassin-ca": {
+    classId: "chrono-assassin-ca",
+    name: "Chrono Assassin (CA)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/chrono-assassin-ac",
+      "https://aqwwiki.wikidot.com/chrono-assassin-merge"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/chrono-assassin-ac",
+    sourceHash: "06c4930c893699e81ef7a1a784a520ee8ec3d52de5e8c24dac838bfb0801172d",
+    sameSkillVariants: [
+      {
+        name: "Chrono Assassin (Merge)",
+        url: "https://aqwwiki.wikidot.com/chrono-assassin-merge"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/pmapmGK.png",
+    location: "Location: Tachyon Gear - Game Menu\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "classic-legion-doomknight-cldk": {
+    classId: "classic-legion-doomknight-cldk",
+    name: "Classic Legion DoomKnight (CLDK)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-2",
+      "https://aqwwiki.wikidot.com/classic-legion-doomknight-ac",
+      "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-1"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-2",
+    sourceHash: "7e6f037eec175d961bc0515a2fd650613b6b8feabb81704aec6e1f69ec43c1c4",
+    sameSkillVariants: [
+      {
+        name: "Classic Legion DoomKnight (AC)",
+        url: "https://aqwwiki.wikidot.com/classic-legion-doomknight-ac"
+      },
+      {
+        name: "Classic Legion DoomKnight (Merge) (1)",
+        url: "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-1"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/PVSEyfY.png",
+    location: "Location: Legion DoomKnight Merge - Battleon\nPrice: N/A\n\nMerge the following:\n\nDark Sepulchure's Badge  x100",
+    status: "source_read",
+    errors: []
+  },
+  "classic-ninja": {
+    classId: "classic-ninja",
+    name: "Classic Ninja",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/classic-ninja"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/classic-ninja",
+    sourceHash: "9f528fe38b555a569f87e02e98f316065a2bb6c685a7640f37cb373cd91e92fb",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/VyIGvwU.png",
+    location: "Location: Willow Creek\nPrice: N/A (Dropped by Hidden Spy)",
+    status: "source_read",
+    errors: []
+  },
+  daimon: {
+    classId: "daimon",
+    name: "Daimon",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/daimon-legend",
+      "https://aqwwiki.wikidot.com/daimon-non-legend"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/daimon-legend",
+    sourceHash: "9641e25b469b2135d1e9e10ebb83885c4a3ac68fa7c046e257e3a5afbe9c445e",
+    sameSkillVariants: [
+      {
+        name: "Daimon (Non-Legend)",
+        url: "https://aqwwiki.wikidot.com/daimon-non-legend"
+      }
+    ],
+    portraitUrl: "https://imgur.com/ucOmtGn.png",
+    location: "Locations:\n\nZiri's Shop\n\nBacon Cat You\nFlying Bacon Cat Fortress\nFlying Bacon Cat Fortress B\n\n\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "cryomancer-cryo-dark-sakura-cryomancer": {
+    classId: "cryomancer-cryo-dark-sakura-cryomancer",
+    name: "Cryomancer (Cryo) - Dark/Sakura Cryomancer",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/cryomancer-merge",
+      "https://aqwwiki.wikidot.com/cryomancer-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/cryomancer-merge",
+    sourceHash: "ab20b31dcc65a0a6138404ff8f17082d224a3878f72541750dc8cc3ac380cab2",
+    sameSkillVariants: [
+      {
+        name: "Cryomancer (AC)",
+        url: "https://aqwwiki.wikidot.com/cryomancer-ac"
+      },
+      {
+        name: "Dark Cryomancer",
+        url: "https://aqwwiki.wikidot.com/dark-cryomancer"
+      },
+      {
+        name: "Sakura Cryomancer (Class)",
+        url: "https://aqwwiki.wikidot.com/sakura-cryomancer-class"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/MmsVO0x.png",
+    location: "Locations:\n\nCryomancer Class\n\nFrozen Ruins\nFrozen Tower\nGlacera\nNorthstar\n\n\n\nPrice: N/A\n\nMerge the following:\n\nGlacera Ice Token x84",
+    status: "source_read",
+    errors: []
+  },
+  "dark-lord-dl-darkside": {
+    classId: "dark-lord-dl-darkside",
+    name: "Dark Lord (DL) - Darkside",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/dark-lord"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/dark-lord",
+    sourceHash: "6d53a4eb5a7e7355d33a34673817c0f815b3df416a3069ade4115a1de5e76c04",
+    sameSkillVariants: [
+      {
+        name: "Darkside",
+        url: "https://aqwwiki.wikidot.com/darkside"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/aPfsNcS.png",
+    location: "Locations:\n\nCuriosities \nMurder Moon Merge - Murder Moon \n\nPrice: N/A\n\nReward from the 'Darkside Gear' quest\nMerge the following:\n\nCyber Crystal x66\nS Ring x15\nFifth Lord's Filtrinator x15\nDark Helmet x1\nDotty x15\nGold Voucher 25k x4",
+    status: "source_read",
+    errors: []
+  },
+  "darkblood-stormking-dbsk": {
+    classId: "darkblood-stormking-dbsk",
+    name: "Darkblood StormKing (DBSK)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/darkblood-stormking-ac",
+      "https://aqwwiki.wikidot.com/darkblood-stormking-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/darkblood-stormking-ac",
+    sourceHash: "f41c2e7e39711bda6c5043c9002db7ccaddc3d1c754cf4b1cae1efa189352d5d",
+    sameSkillVariants: [
+      {
+        name: "Darkblood StormKing (0 AC)",
+        url: "https://aqwwiki.wikidot.com/darkblood-stormking-0-ac"
+      }
+    ],
+    portraitUrl: "https://imgur.com/3asoH4h.png",
+    location: "Locations:\n\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nClass Hall B\nClass Hall C\nGame Menu\nNorthpointe\n\n\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "deathknight-lord-dkl": {
+    classId: "deathknight-lord-dkl",
+    name: "Deathknight Lord (DKL)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/deathknight-lord-merge",
+      "https://aqwwiki.wikidot.com/deathknight-lord-ac-1",
+      "https://aqwwiki.wikidot.com/deathknight-lord-ac-2"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/deathknight-lord-merge",
+    sourceHash: "da630199a83165295db7c655db9215b9afc1834caa16d1e3d966c2bae8524dfa",
+    sameSkillVariants: [
+      {
+        name: "DeathKnight Lord (AC) (1)",
+        url: "https://aqwwiki.wikidot.com/deathknight-lord-ac-1"
+      },
+      {
+        name: "DeathKnight Lord (AC) (2)",
+        url: "https://aqwwiki.wikidot.com/deathknight-lord-ac-2"
+      }
+    ],
+    portraitUrl: null,
+    location: "Locations:\n\nBonecastle Merge\n\nCastle of Bone\nCastle of Bone B\nCastle of Bone C\n\n\nBonecastle Tower Merge\n\nCastle of Bone\nCastle of Bone B\nCastle of Bone C\nSkull Tower of Gold \nThe Towers \n\n\n\nPrice: N/A\n\nMerge the following:\n\nDeathKnight Lord Armor \nShadow Skull  x30",
+    status: "source_read",
+    errors: []
+  },
+  "deathknight-dk": {
+    classId: "deathknight-dk",
+    name: "DeathKnight (DK)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/deathknight-class-ac",
+      "https://aqwwiki.wikidot.com/deathknight-class-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/deathknight-class-ac",
+    sourceHash: "f9ca881052cf999b8f5c95460568cea755c894b98f5cc5b64fa3d254e8f4d751",
+    sameSkillVariants: [
+      {
+        name: "DeathKnight (Class) (0 AC)",
+        url: "https://aqwwiki.wikidot.com/deathknight-class-0-ac"
+      }
+    ],
+    portraitUrl: "https://imgur.com/ianJEp3.png",
+    location: "Locations:\n\nArtix's Doomwood Shop - Necropolis\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nClass Hall B\nClass Hall C\nGame Menu\nNorthpointe\n\n\nDoomWood Rep - Lightguard Keep\nDoomwood II Rep - Necropolis\nMember Class Shop - Game Menu \n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "doomknight-dmk": {
+    classId: "doomknight-dmk",
+    name: "DoomKnight (DmK)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/doomknight-ac",
+      "https://aqwwiki.wikidot.com/doomknight-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/doomknight-ac",
+    sourceHash: "8118ee326a953f9f737f115923201c13620f0eb80da05bccbe9b6cc8be2f297a",
+    sameSkillVariants: [
+      {
+        name: "DoomKnight (0 AC)",
+        url: "https://aqwwiki.wikidot.com/doomknight-0-ac"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/vCPX2J9.png",
+    location: "Locations:\n\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nClass Hall B\nClass Hall C\nGame Menu\nNorthpointe\n\n\nDoomKnight Shop - Shadowfall\nLionfang Invasion Acs - Onslaught Tower\nMember Class Shop\n\nClass Hall B\nClass Hall C\n\n\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "dragon-drakkar-draco-knight-drk": {
+    classId: "dragon-drakkar-draco-knight-drk",
+    name: "Dragon/Drakkar/Draco Knight (DrK)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/dragon-knight-class",
+      "https://aqwwiki.wikidot.com/drakkar-knight",
+      "https://aqwwiki.wikidot.com/draco-knight-ac",
+      "https://aqwwiki.wikidot.com/draco-knight-special"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/dragon-knight-class",
+    sourceHash: "078cec696f7dab593a21e0ea2c7dce7eacc562e42e7f9481fce1327cc54bdac9",
+    sameSkillVariants: [
+      {
+        name: "Draco Knight (AC)",
+        url: "https://aqwwiki.wikidot.com/draco-knight-ac"
+      },
+      {
+        name: "Draco Knight (Special)",
+        url: "https://aqwwiki.wikidot.com/draco-knight-special"
+      },
+      {
+        name: "Drakkar Knight",
+        url: "https://aqwwiki.wikidot.com/drakkar-knight"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/sqjDw8A.png",
+    location: "Location: Battle Gems Founder - Book of Lore\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "dragon-dragonsoul-shadow-dragon-shinobi-dss-sds": {
+    classId: "dragon-dragonsoul-shadow-dragon-shinobi-dss-sds",
+    name: "Dragon/DragonSoul/Shadow Dragon Shinobi (DSS/SDS)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/dragon-shinobi-class-ac",
+      "https://aqwwiki.wikidot.com/dragon-shinobi-class-merge",
+      "https://aqwwiki.wikidot.com/dragonsoul-shinobi-class",
+      "https://aqwwiki.wikidot.com/shadow-dragon-shinobi-class-ac",
+      "https://aqwwiki.wikidot.com/shadow-dragon-shinobi-class-merge"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/dragon-shinobi-class-ac",
+    sourceHash: "2aa0aa388a0fca6aaa05d4d305e4170b0de0adbaf71b7cc4e2a36a45c9219881",
+    sameSkillVariants: [
+      {
+        name: "Dragon Shinobi (Class) (Merge)",
+        url: "https://aqwwiki.wikidot.com/dragon-shinobi-class-merge"
+      },
+      {
+        name: "DragonSoul Shinobi (Class)",
+        url: "https://aqwwiki.wikidot.com/dragonsoul-shinobi-class"
+      },
+      {
+        name: "Shadow Dragon Shinobi (Class) (AC)",
+        url: "https://aqwwiki.wikidot.com/shadow-dragon-shinobi-class-ac"
+      },
+      {
+        name: "Shadow Dragon Shinobi (Class) (Merge)",
+        url: "https://aqwwiki.wikidot.com/shadow-dragon-shinobi-class-merge"
+      }
+    ],
+    portraitUrl: "https://aqwwiki.wdfiles.com/local--files/dragon-shinobi-armor-ac/DSAM.png",
+    location: "Locations:\n\nClass Shop\n\nBattleon\nBook of Lore\nGame Menu\n\n\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "dragon-of-time-dt-edot": {
+    classId: "dragon-of-time-dt-edot",
+    name: "Dragon of Time",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/dragon-of-time-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/dragon-of-time-class",
+    sourceHash: "45c4c1860600858f05d41d0c72c253c0e253b91321e0e58b2aae050b0c799cd1",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/GIz1bra.png",
+    location: "Location: Inn at the Edge of Time\nPrice: N/A (Reward from the 'Hero's Heartbeat' quest)",
+    status: "source_read",
+    errors: []
+  },
+  "dragonslayer-ds": {
+    classId: "dragonslayer-ds",
+    name: "Dragonslayer (DS)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/dragonslayer-class",
+      "https://aqwwiki.wikidot.com/dragonslayer-infinity"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/dragonslayer-class",
+    sourceHash: "27358c09b69c04410a77ca0a3462507a54c7791eebc9a339fbb5305610324172",
+    sameSkillVariants: [
+      {
+        name: "Dragonslayer (Infinity)",
+        url: "https://aqwwiki.wikidot.com/dragonslayer-infinity"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/HL03vzj.png",
+    location: "Locations:\n\nDragonslayer (Shop)\n\nBattleCon (Location)\nDragon's Altar \nVasalkar's Lair\n\n\nDragonSlayer Class (Shop) - Class Hall A\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "dragonlord-drl": {
+    classId: "dragonlord-drl",
+    name: "Dragonlord (DrL)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/dragonlord-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/dragonlord-class",
+    sourceHash: "b831a94ee0c5284bc0f749697f921303be38eb74186fca0d0e9904b64a8b98b7",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/EHf7Tuc.png",
+    location: "Location: DragonLord Shop - Guardian Tower (Location) (1)\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "elemental-dracomancer-ed-love-caster": {
+    classId: "elemental-dracomancer-ed-love-caster",
+    name: "Elemental Dracomancer (ED) - Love Caster",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/elemental-dracomancer-ac",
+      "https://aqwwiki.wikidot.com/elemental-dracomancer-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/elemental-dracomancer-ac",
+    sourceHash: "d75db0c4bc50d67247c854a2d095ab3ecb1f89612f21a72f96532bea8c69a778",
+    sameSkillVariants: [
+      {
+        name: "Elemental Dracomancer (0 AC)",
+        url: "https://aqwwiki.wikidot.com/elemental-dracomancer-0-ac"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/0cbaEQ3.png",
+    location: "Locations:\n\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nClass Hall B\nClass Hall C\nGame Menu\nNorthpointe\n\n\nElemental Dracomancer Class\n\nDragon Town\nIce Storm \n\n\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "drakel-warlord-dw": {
+    classId: "drakel-warlord-dw",
+    name: "Drakel Warlord (DW)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/drakel-warlord-legend",
+      "https://aqwwiki.wikidot.com/drakel-warlord-non-legend"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/drakel-warlord-legend",
+    sourceHash: "2ce4266cfd0a22156e41843b7d16dbdd5bbdf5062a1fa707e03280590058cf08",
+    sameSkillVariants: [
+      {
+        name: "Drakel Warlord (Non-Legend)",
+        url: "https://aqwwiki.wikidot.com/drakel-warlord-non-legend"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/vijbHdt.png",
+    location: "Locations:\n\nDeath Pit Arena Rep - Death Pit Arena\nDeath Pit Arena Rep - Death Pit PvP\n\nPrice:\n\nMerge the following:\n\nDeath Pit Arena Medal  x500",
+    status: "source_read",
+    errors: []
+  },
+  "enforcer-protosartorium": {
+    classId: "enforcer-protosartorium",
+    name: "Enforcer - ProtoSartorium",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/enforcer"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/enforcer",
+    sourceHash: "68ca97a3554dc6256352a3fa0ff5e8e45804da0e8765c519172a42a990658559",
+    sameSkillVariants: [],
+    portraitUrl: null,
+    location: "Location: Dwakel Crash Site\nPrice: N/A (Reward from the 'Protosartorium Parts' quest)",
+    status: "source_read",
+    errors: []
+  },
+  "eternal-inversionist-ei": {
+    classId: "eternal-inversionist-ei",
+    name: "Eternal Inversionist (EI)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/eternal-inversionist-class-0-ac",
+      "https://aqwwiki.wikidot.com/eternal-inversionist-class-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/eternal-inversionist-class-0-ac",
+    sourceHash: "b03dfc18cb3c4e8b7b02a1ce007aff42b04e5d6bb58b8056b4e5723cec5a72a8",
+    sameSkillVariants: [
+      {
+        name: "Eternal Inversionist (Class) (AC)",
+        url: "https://aqwwiki.wikidot.com/eternal-inversionist-class-ac"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/clbaCDX.png",
+    location: "Locations:\n\n4D Pyramid Rep - Fourth Dimensional Pyramid\n4D Pyramid Rep - Fourth Dimensional Pyramid B\n4D Pyramid Rep - Yasaris\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "evolved-pumpkin-lord-epl": {
+    classId: "evolved-pumpkin-lord-epl",
+    name: "Evolved Pumpkin Lord (EPL)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/evolved-pumpkin-lord-non-legend",
+      "https://aqwwiki.wikidot.com/evolved-pumpkin-lord-legend"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/evolved-pumpkin-lord-non-legend",
+    sourceHash: "3300abe56ebb77460ebc3d30acc8a16c1600645bce63b516abd9a39723b9d9b6",
+    sameSkillVariants: [
+      {
+        name: "Evolved Pumpkin Lord (Legend)",
+        url: "https://aqwwiki.wikidot.com/evolved-pumpkin-lord-legend"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/6SAzykc.png",
+    location: "Locations:\n\nMogloween AC Shop - BakeShop of Horrors\nMogloween AC Shop - Candy Shoppe\nMogloween Seasonal - Game Menu \n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "evolved-leprechaun-el": {
+    classId: "evolved-leprechaun-el",
+    name: "Evolved Leprechaun (EL)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/evolved-leprechaun-ac",
+      "https://aqwwiki.wikidot.com/evolved-leprechaun-merge"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/evolved-leprechaun-ac",
+    sourceHash: "9657ae3f1592471071f1b47f12eda9b873b716aab87c397000c62236872d5a8e",
+    sameSkillVariants: [
+      {
+        name: "Evolved Leprechaun (Merge)",
+        url: "https://aqwwiki.wikidot.com/evolved-leprechaun-merge"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/DPPOlGu.png",
+    location: "Locations:\n\nLucky Day Shamrock Fair Merge Shop\n\nDark Carnival\nFae Grove\nHedge Maze \nLuck Dragon\nPooka (Location)\nRainbow\nShamrock Fair\nUnlucky Shamrock Fair \n\n\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "evolved-shaman-es": {
+    classId: "evolved-shaman-es",
+    name: "Evolved Shaman (ES)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/evolved-shaman-ac",
+      "https://aqwwiki.wikidot.com/evolved-shaman-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/evolved-shaman-ac",
+    sourceHash: "765650bd027115afe414b165274e54fc1f1b20943f9e046357921bb63ff8acde",
+    sameSkillVariants: [
+      {
+        name: "Evolved Shaman (0 AC)",
+        url: "https://aqwwiki.wikidot.com/evolved-shaman-0-ac"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/xOxdQ6J.png",
+    location: "Locations:\n\nArcangrove Rep Shop - Arcangrove\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nGame Menu\nNorthpointe\nShamrock Fair \n\n\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh": {
+    classId: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh",
+    name: "Exalted Soul Cleaver (ESC) - Exalted/Dark Harbinger (EH/DH)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/exalted-soul-cleaver",
+      "https://aqwwiki.wikidot.com/exalted-harbinger",
+      "https://aqwwiki.wikidot.com/dark-harbinger-ac",
+      "https://aqwwiki.wikidot.com/dark-harbinger-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/exalted-soul-cleaver",
+    sourceHash: "59e5580ecb6edaf6b77a9456659ed2ce8497bb24b26eadd1d27529a074fe8a4d",
+    sameSkillVariants: [
+      {
+        name: "Dark Harbinger (AC)",
+        url: "https://aqwwiki.wikidot.com/dark-harbinger-ac"
+      },
+      {
+        name: "Dark Harbinger (0 AC)",
+        url: "https://aqwwiki.wikidot.com/dark-harbinger-0-ac"
+      },
+      {
+        name: "Exalted Harbinger",
+        url: "https://aqwwiki.wikidot.com/exalted-harbinger"
+      },
+      {
+        name: "Soul Cleaver",
+        url: "https://aqwwiki.wikidot.com/soul-cleaver"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/WNV4NWh.png",
+    location: "Locations:\n\nUndead Legion Merge\n\n8-Bit Battleon Town\nDark Birthday \nDage's House\nDreadrock Citadel\nFrozen Lair\nLegion Arena\nParagon Helm House \nUnderworld\n\n\n\nPrice: N/A\n\nMerge the following:\n\nLegion Token x5,000",
+    status: "source_read",
+    errors: []
+  },
+  "flame-dragon-warrior-fdw": {
+    classId: "flame-dragon-warrior-fdw",
+    name: "Flame Dragon Warrior (FDW)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/flame-dragon-warrior-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/flame-dragon-warrior-class",
+    sourceHash: "13104bfa04b2e347430c6fa7b0c029b71b28e2dfbcde5df6bba94ce4c8a94ec7",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/cDpJDSN.png",
+    location: "Locations:\n\nAQ:Dragons Founder - Book of Lore \nFlame Dragon Warrior (Shop) - Book of Lore\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "frost-spiritreaver-fsr": {
+    classId: "frost-spiritreaver-fsr",
+    name: "Frost SpiritReaver (FSR)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/frost-spiritreaver-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/frost-spiritreaver-class",
+    sourceHash: "9c424b73b0840517b6bf660ddec0f84e5a592b0af4c0df91abe95749dd46bfd0",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/6CEQM3D.png",
+    location: "Location: Ice Dungeon\nPrice: N/A (Reward from the 'Ice See You' quest)",
+    status: "source_read",
+    errors: []
+  },
+  "frostval-barbarian-fb": {
+    classId: "frostval-barbarian-fb",
+    name: "Frostval Barbarian (FB)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/frostval-barbarian-ac",
+      "https://aqwwiki.wikidot.com/frostval-barbarian-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/frostval-barbarian-ac",
+    sourceHash: "de37a709999fb7316c1f12aa3acab5abdea316e1a717a176a8b6b5488943cfa5",
+    sameSkillVariants: [
+      {
+        name: "Frostval Barbarian (0 AC)",
+        url: "https://aqwwiki.wikidot.com/frostval-barbarian-0-ac"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/GkVr9PW.png",
+    location: "Location: Frostvale Barbarian - Frostvale\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "glacial-berserker-gb": {
+    classId: "glacial-berserker-gb",
+    name: "Glacial Berserker (GB)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/glacial-berserker-class-ac",
+      "https://aqwwiki.wikidot.com/glacial-berserker-class-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/glacial-berserker-class-ac",
+    sourceHash: "ee30b6eb02face42c90a9cdcb7704a2c48b451c260d9ebeed0bfca443a4a7250",
+    sameSkillVariants: [
+      {
+        name: "Glacial Berserker (Class) (0 AC)",
+        url: "https://aqwwiki.wikidot.com/glacial-berserker-class-0-ac"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/vTCbIa3.png",
+    location: "Locations:\n\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nClass Hall B\nClass Hall C\nGame Menu\nNorthpointe\n\n\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw": {
+    classId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw",
+    name: "Glacial/Glaceran Warlord - Dark/Savage Glaceran Warlord (GW/DGW/SGW)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/glacial-warlord-class",
+      "https://aqwwiki.wikidot.com/glaceran-warlord",
+      "https://aqwwiki.wikidot.com/dark-glaceran-warlord-class-ac",
+      "https://aqwwiki.wikidot.com/dark-glaceran-warlord-class-0-ac",
+      "https://aqwwiki.wikidot.com/savage-glaceran-warlord-class-ac",
+      "https://aqwwiki.wikidot.com/savage-glaceran-warlord-class-special"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/glacial-warlord-class",
+    sourceHash: "9605c506e93613b8a2db43193a05603c1a619bf2e63d695d8a3090a57ee4061b",
+    sameSkillVariants: [
+      {
+        name: "Dark Glaceran Warlord (Class) (0 AC)",
+        url: "https://aqwwiki.wikidot.com/dark-glaceran-warlord-class-0-ac"
+      },
+      {
+        name: "Dark Glaceran Warlord (Class) (AC)",
+        url: "https://aqwwiki.wikidot.com/dark-glaceran-warlord-class-ac"
+      },
+      {
+        name: "Glaceran Warlord",
+        url: "https://aqwwiki.wikidot.com/glaceran-warlord"
+      },
+      {
+        name: "Savage Glaceran Warlord (Class) (AC)",
+        url: "https://aqwwiki.wikidot.com/savage-glaceran-warlord-class-ac"
+      },
+      {
+        name: "Savage Glaceran Warlord (Class) (Special)",
+        url: "https://aqwwiki.wikidot.com/savage-glaceran-warlord-class-special"
+      }
+    ],
+    portraitUrl: null,
+    location: "Location: Glacial Warlord (Shop) - Book of Lore\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "grim-necromancer-gn": {
+    classId: "grim-necromancer-gn",
+    name: "Grim Necromancer (GN)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/grim-necromancer-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/grim-necromancer-class",
+    sourceHash: "87c6e1fcf7f59bb6047d0aca2c8a2b772eb8e611a2482f30f4433bdfcc83572d",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/lrJDXOB.png",
+    location: "Location: GrimTea\nPrice: N/A (Reward from the 'One Small Step' quest)",
+    status: "source_read",
+    errors: []
+  },
+  "healer-acolyte-witch": {
+    classId: "healer-acolyte-witch",
+    name: "Healer - Acolyte - Witch",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/healer",
+      "https://aqwwiki.wikidot.com/healer-rare"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/healer",
+    sourceHash: "43bc5885ea5c624baa803526599e7129a6e7fea150260c448c2feb0451b11f1b",
+    sameSkillVariants: [
+      {
+        name: "Healer (Rare)",
+        url: "https://aqwwiki.wikidot.com/healer-rare"
+      },
+      {
+        name: "Hollowborn Vindicator Member Preview",
+        url: "https://aqwwiki.wikidot.com/hollowborn-vindicator-member-preview"
+      }
+    ],
+    portraitUrl: "https://imgur.com/nPd6t8W.png",
+    location: "Locations:\n\nCharacter Creation\nJuvania's Shop\n\n8-Bit Trainers\nBoss Challenge\nClass Hall A\nGrave Challenge \nTraining Hall\n\n\nPaladin (Shop) - Lightguard Keep\nPaladin (Shop) - Necropolis\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  guardian: {
+    classId: "guardian",
+    name: "Guardian",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/guardian-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/guardian-class",
+    sourceHash: "1d3a6328c6fce58f307a5b4ced72ea845a18ee544fb4c8e975c12ab5d58d2a13",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/buyGrEE.png",
+    location: "Locations:\n\nGuardian Shop\n\nGuardian Tower (Location) (1)\nMuseum\n\n\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "highseas-commander-hsc": {
+    classId: "highseas-commander-hsc",
+    name: "HighSeas Commander (HSC)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/highseas-commander"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/highseas-commander",
+    sourceHash: "358b3fc5cb78bac12e03ce7d334fc111cebbb2640a56953967cd0db1357a6e42",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/iBuDlCA.png",
+    location: "Location: HighSeas\nPrice: N/A (Reward from the 'The Next Step' quest)",
+    status: "source_read",
+    errors: []
+  },
+  "hollowborn-vindicator-hbv": {
+    classId: "hollowborn-vindicator-hbv",
+    name: "Hollowborn Vindicator (HBV)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/hollowborn-vindicator"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/hollowborn-vindicator",
+    sourceHash: "26070ab3fac1067a80fb7aa481bce4924f8306c592feb00ee1e62b8e124342fe",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/MQiMvkj.png",
+    location: "Locations:\n\nGramiel's Merge - Ultra Gramiel\nGramiel's Merge - Ultra Gramiel Hub\n\nPrice: N/A\n\nMerge the following:\n\nCondensed Grace x4",
+    status: "source_read",
+    errors: []
+  },
+  "horc-evader-he": {
+    classId: "horc-evader-he",
+    name: "Horc Evader (HE)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/horc-evader-ac",
+      "https://aqwwiki.wikidot.com/horc-evader-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/horc-evader-ac",
+    sourceHash: "12ce91558c4f33f1ce1293f046038e24769d005bde0e08c2721e9bda3a82fb1c",
+    sameSkillVariants: [
+      {
+        name: "Horc Evader (0 AC)",
+        url: "https://aqwwiki.wikidot.com/horc-evader-0-ac"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/zdGgxic.png",
+    location: "Locations:\n\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nClass Hall B\nClass Hall C\nGame Menu\nNorthpointe\n\n\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "kathool-adept-ka": {
+    classId: "kathool-adept-ka",
+    name: "Kathool Adept (KA)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/kathool-adept"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/kathool-adept",
+    sourceHash: "71d90e93e5cdadf43ab5b82e2534a384ceaffaf9ed46bf3c64f1216d1b4aaec1",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/TgWZBhD.png",
+    location: "Location: Call of Kathool\nPrice: N/A (Reward from the 'Call of Kathool' quest)",
+    status: "source_read",
+    errors: []
+  },
+  "legendary-hero-lh-dark-legendary-hero-dlh": {
+    classId: "legendary-hero-lh-dark-legendary-hero-dlh",
+    name: "Legendary Hero (LH) - Dark Legendary Hero (DLH)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/legendary-hero-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/legendary-hero-class",
+    sourceHash: "b7c5b1ba751969da85e77d1c01f9d546b5ca8a35b17643b7d52f6397bbea8b30",
+    sameSkillVariants: [
+      {
+        name: "Dark Legendary Hero",
+        url: "https://aqwwiki.wikidot.com/dark-legendary-hero"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/3ep0TlE.png",
+    location: "Locations:\n\nLegendary Hero (Shop) - Book of Lore\nLegendary Hero (Shop) - Class Hall A\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "king-s-echo-ke": {
+    classId: "king-s-echo-ke",
+    name: "King's Echo (KE)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/king-s-echo"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/king-s-echo",
+    sourceHash: "a307b11ac7f4bd7b496a097824ab4f88d5a937d8d1077ccb4255fae479824624",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/zpLhEl4.png",
+    location: "Location: Alteon's Gear - Termina Temple\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "legendary-ultra-mythic-elemental-warrior-lew-uew-mew": {
+    classId: "legendary-ultra-mythic-elemental-warrior-lew-uew-mew",
+    name: "Legendary/Ultra/Mythic Elemental Warrior (LEW/UEW/MEW)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/legendary-elemental-warrior",
+      "https://aqwwiki.wikidot.com/ultra-elemental-warrior",
+      "https://aqwwiki.wikidot.com/mythic-elemental-warrior-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/legendary-elemental-warrior",
+    sourceHash: "5ef5faaee2d0fbd3f9d3fde197a6798fe097f3870d6f908b20084734d0add9ce",
+    sameSkillVariants: [
+      {
+        name: "Mythic Elemental Warrior (Class)",
+        url: "https://aqwwiki.wikidot.com/mythic-elemental-warrior-class"
+      },
+      {
+        name: "Ultra Elemental Warrior",
+        url: "https://aqwwiki.wikidot.com/ultra-elemental-warrior"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/4ZMfl4A.png",
+    location: "Locations:\n\nLegendary Elemental Class\n\n8-Bit Battleon Town \nClass Hall C\nCuriosities \n\n\n\nPrice: N/A\n\nMerge the following:\n\nLegendary Darkness Orb x1 \nLegendary Earth Orb x1 \nLegendary Energy Orb x1 \nLegendary Fire Orb x1 \nLegendary Ice Orb x1 \nLegendary Light Orb x1 \nLegendary Water Orb x1 \nLegendary Wind Orb x1",
+    status: "source_read",
+    errors: []
+  },
+  "legion-doomknight-ldk": {
+    classId: "legion-doomknight-ldk",
+    name: "Legion DoomKnight (LDK)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/legion-doomknight-class-0-ac",
+      "https://aqwwiki.wikidot.com/legion-doomknight-class-ac",
+      "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-1",
+      "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-2"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/legion-doomknight-class-0-ac",
+    sourceHash: "60265bdb26229d8bfed9aba4ecd608dc54569b8f07dcbdac179452de3895d22f",
+    sameSkillVariants: [
+      {
+        name: "Legion Doomknight (Class) (AC)",
+        url: "https://aqwwiki.wikidot.com/legion-doomknight-class-ac"
+      },
+      {
+        name: "Legion DoomKnight (Class) (Merge) (1)",
+        url: "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-1"
+      },
+      {
+        name: "Legion DoomKnight (Class) (Merge) (2)",
+        url: "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-2"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/PVSEyfY.png",
+    location: "Location: Bonus Legion DmK Class - Underworld\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "legion-revenant-lr": {
+    classId: "legion-revenant-lr",
+    name: "Legion Revenant (LR)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/legion-revenant-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/legion-revenant-class",
+    sourceHash: "780eb0711d35cd7b573a2da6fe0f9dcc060daaaa700170c3c553875ca44c5911",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/dF9m16T.png",
+    location: "Location: Revenant (Location)\nPrice: N/A (Reward from the 'Legion Fealty 4' quest)",
+    status: "source_read",
+    errors: []
+  },
+  lich: {
+    classId: "lich",
+    name: "Lich",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/lich-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/lich-class",
+    sourceHash: "808a3592d1c1768fd04ef3bc9e6b394a327e71ad33b80e6bdcbf6ab3c1c3b1cf",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/wE2U5kE.png",
+    location: "Location: More Skulls (Location)\nPrice: N/A (Reward from the 'Lich Class' quest)",
+    status: "source_read",
+    errors: []
+  },
+  "lightcaster-lc": {
+    classId: "lightcaster-lc",
+    name: "LightCaster (LC)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/lightcaster-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/lightcaster-class",
+    sourceHash: "0e1fbc45372371fef1259adc1dbac64da4c6d55af04897aa9e9a19ca6c4eed51",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/zdCmRlN.png",
+    location: "Locations:\n\nCelestial Realm\nLightCaster Class (Shop) (1) - Game Menu \nLightCaster Class (Shop) (2) - Game Menu \nLightCaster Class (Shop) (3) - Celestial Realm \n\nPrice: N/A (Reward from the 'LightCaster Class' quest)",
+    status: "source_read",
+    errors: []
+  },
+  "lord-of-order-loo": {
+    classId: "lord-of-order-loo",
+    name: "Lord of Order",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/lord-of-order-quest",
+      "https://aqwwiki.wikidot.com/lord-of-order-ac",
+      "https://aqwwiki.wikidot.com/lord-of-order-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/lord-of-order-quest",
+    sourceHash: "7c0acada21102831d659776e6e68345785fd25fcbafa24be442093210d963776",
+    sameSkillVariants: [
+      {
+        name: "Lord Of Order (0 AC)",
+        url: "https://aqwwiki.wikidot.com/lord-of-order-0-ac"
+      },
+      {
+        name: "Lord Of Order (AC)",
+        url: "https://aqwwiki.wikidot.com/lord-of-order-ac"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/6I5Gum8.png",
+    location: "Location: BattleOff\nPrice: N/A (Reward from the 'The Final Challenge' quest)",
+    status: "source_read",
+    errors: []
+  },
+  lycan: {
+    classId: "lycan",
+    name: "Lycan",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/lycan-class-ac",
+      "https://aqwwiki.wikidot.com/lycan-class-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/lycan-class-ac",
+    sourceHash: "b481e4114eefeac7d691551305286d077ae296bd5a9df42d9dbddf9f28f31120",
+    sameSkillVariants: [
+      {
+        name: "Lycan (Class) (0 AC)",
+        url: "https://aqwwiki.wikidot.com/lycan-class-0-ac"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/31apS0Z.png",
+    location: "Locations:\n\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nClass Hall B\nClass Hall C\nGame Menu\nNorthpointe\n\n\nMogloween AC Shop \n\nBakeShop of Horrors\nCandy Shoppe\n\n\nMogloween Rares \n\nBattleon\nGame Menu\nPoe Hub\n\n\nThe Wyvern Shop - Poe Hub \n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "mage-sorcerer": {
+    classId: "mage-sorcerer",
+    name: "Mage - Sorcerer",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/mage",
+      "https://aqwwiki.wikidot.com/mage-rare"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/mage",
+    sourceHash: "fc84a0f3e2bf79baa00e926db02381a295971b33838851b61c1e0e5a84195a49",
+    sameSkillVariants: [
+      {
+        name: "Mage (Rare)",
+        url: "https://aqwwiki.wikidot.com/mage-rare"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/sLCvSbz.png",
+    location: "Locations:\n\nCharacter creation\nArcana's Shop\n\n8-Bit Trainers\nBoss Challenge\nClass Hall A\nGrave Challenge \nTraining Hall\n\n\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "master-ranger-mr-ranger": {
+    classId: "master-ranger-mr-ranger",
+    name: "Master Ranger (MR) - Ranger",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/master-ranger"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/master-ranger",
+    sourceHash: "4feb4349475b379f6362f1aa9d2acb43d206579dbd3ff129c3d25ace41fd341a",
+    sameSkillVariants: [
+      {
+        name: "Ranger",
+        url: "https://aqwwiki.wikidot.com/ranger"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/8qcmrPO.png",
+    location: "Locations:\n\nRanger Class - Class Hall A\nSandsea Rep Shop - Oasis\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "martial-artist-ma-master-martial-artist-mma": {
+    classId: "martial-artist-ma-master-martial-artist-mma",
+    name: "Martial Artist (MA) - Master Martial Artist (MMA)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/martial-artist-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/martial-artist-class",
+    sourceHash: "0f94172625dd9d2c330a6f5ae323b638aa106ad0a2aeda78e87d6bc401367f98",
+    sameSkillVariants: [
+      {
+        name: "Master Martial Artist (Class) (0 AC)",
+        url: "https://aqwwiki.wikidot.com/master-martial-artist-class-0-ac"
+      },
+      {
+        name: "Master Martial Artist (Class) (AC)",
+        url: "https://aqwwiki.wikidot.com/master-martial-artist-class-ac"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/RjfHPrz.png",
+    location: "Location: Martial Artist (Shop) - Haku Village\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "mindbreaker-mb": {
+    classId: "mindbreaker-mb",
+    name: "MindBreaker (MB)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/mindbreaker"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/mindbreaker",
+    sourceHash: "996eae9e9621158a9e9a3896ec9e68f836775cc9e1e1366a103072804f1e38cd",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/Xu09aQx.png",
+    location: "Location: MindBreaker 12K AC Shop - Book of Lore\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "mechajouster-mj": {
+    classId: "mechajouster-mj",
+    name: "MechaJouster (MJ)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/mechajouster"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/mechajouster",
+    sourceHash: "71e4d3ee1518871ca603ff39767a8ba57071098d8d83adef68a60ca71995a4f1",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/LWpBwkF.png",
+    location: "Locations:\n\nAir Storm\nDestiny \nDestiny Merge - Destiny \nDoom Merge (2)\n\nAir Storm\nDoom\n\n\n\nPrice: N/A\n\nMerge the following:\n\nTreasure Potion  x30\n\n\nReward from the:\n\n'Quest to Unlock Jouster Class' quest\nWheel of Destiny \nWheel of Doom",
+    status: "source_read",
+    errors: []
+  },
+  "necromancer-necro-pinkomancer": {
+    classId: "necromancer-necro-pinkomancer",
+    name: "Necromancer (Necro) - Pinkomancer",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/necromancer-ac",
+      "https://aqwwiki.wikidot.com/necromancer-ptr",
+      "https://aqwwiki.wikidot.com/necromancer-merge"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/necromancer-ac",
+    sourceHash: "a8916ff628553a705da468f416c6eff1a2e27ccf6c229c8f437af45f73557397",
+    sameSkillVariants: [
+      {
+        name: "Necromancer (Merge)",
+        url: "https://aqwwiki.wikidot.com/necromancer-merge"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/ssyRNtY.png",
+    location: "Locations:\n\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nClass Hall B\nClass Hall C\nGame Menu\nNorthpointe\n\n\nVayle's Necromancer Shop - Necropolis\nZorbak's Revenge - Chopping Maul\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc": {
+    classId: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc",
+    name: "Naval Commander (NC) - Heroic/Legendary Naval Commander (HNC/LNC)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/naval-commander-class",
+      "https://aqwwiki.wikidot.com/heroic-naval-commander",
+      "https://aqwwiki.wikidot.com/legendary-naval-commander"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/naval-commander-class",
+    sourceHash: "901ee9f7e6c1671c14b7422c3ad22da0b0e234a97fef1ed6fa06431ad8ad9354",
+    sameSkillVariants: [
+      {
+        name: "Heroic Naval Commander",
+        url: "https://aqwwiki.wikidot.com/heroic-naval-commander"
+      },
+      {
+        name: "Legendary Naval Commander",
+        url: "https://aqwwiki.wikidot.com/legendary-naval-commander"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/t8Vi8rh.png",
+    location: "Location: 0 AC Naval Commander - Naval Commander Chest\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "ninja-assassin-ninja-warrior": {
+    classId: "ninja-assassin-ninja-warrior",
+    name: "Ninja - Assassin - Ninja Warrior",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/ninja-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/ninja-class",
+    sourceHash: "c81590f833af019012ab349c7ca193e63692f1b9399a61e56c5d3167b57331e0",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/VyIGvwU.png",
+    location: "Locations:\n\nMazumi's Shop\n\nClass Hall A\nGreenguard West\n\n\nNinja Warrior (Shop) - Akiba\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "northlands-monk-nlm": {
+    classId: "northlands-monk-nlm",
+    name: "Northlands Monk (NLM)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/northlands-monk-class-0-ac",
+      "https://aqwwiki.wikidot.com/northlands-monk-class-ac",
+      "https://aqwwiki.wikidot.com/northlands-monk-class-free-player"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/northlands-monk-class-0-ac",
+    sourceHash: "9e3bd3d7256269504b76bdff91050c65f9cb6f1504c426d7018c781d9e4e0c48",
+    sameSkillVariants: [
+      {
+        name: "Northlands Monk (Class) (AC)",
+        url: "https://aqwwiki.wikidot.com/northlands-monk-class-ac"
+      },
+      {
+        name: "Northlands Monk (Class) (Free Player)",
+        url: "https://aqwwiki.wikidot.com/northlands-monk-class-free-player"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/U6YRQ3r.png",
+    location: "Location: Frostval the 13th Collection - Frostval the 13th Collection Sleigh 2019\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "paladin-silver-paladin": {
+    classId: "paladin-silver-paladin",
+    name: "Paladin - Silver Paladin",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/paladin-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/paladin-class",
+    sourceHash: "7cefb17d34e0e1024719b3cce899f91aca95e27082fdcc12468ab9ed667360f3",
+    sameSkillVariants: [
+      {
+        name: "Silver Paladin",
+        url: "https://aqwwiki.wikidot.com/silver-paladin"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/By1q4Kb.png",
+    location: "Locations:\n\nPaladin (Shop) - Lightguard Keep\nPaladin (Shop) - Necropolis\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  oracle: {
+    classId: "oracle",
+    name: "Oracle",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/oracle"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/oracle",
+    sourceHash: "169c00b60f17783ba7cef3b06cd17fb80b236c929bce0f6e46ac0871fe9c5994",
+    sameSkillVariants: [],
+    portraitUrl: "https://imgur.com/LwLCQXc.png",
+    location: "Locations:\n\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nGame Menu\nNorthpointe\n\n\nOracle Class - Class Hall A\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "prismatic-evolved-clawsuit-pcs-ecs": {
+    classId: "prismatic-evolved-clawsuit-pcs-ecs",
+    name: "Prismatic/Evolved ClawSuit (PCS/ECS)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/prismatic-clawsuit-class",
+      "https://aqwwiki.wikidot.com/evolved-clawsuit"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/prismatic-clawsuit-class",
+    sourceHash: "b95f51a751712d4ddd2f1b9bb101782296523e0a421a06cd0d2df8883a898367",
+    sameSkillVariants: [
+      {
+        name: "Evolved ClawSuit",
+        url: "https://aqwwiki.wikidot.com/evolved-clawsuit"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/U6quv7L.png",
+    location: "Prismatic ClawSuit (Seasonal Version)\nPrismatic ClawSuit (2013 Version)\nPrismatic ClawSuit (2012 Version)\n\n\n\nLocations:\n\nFrostval Gift Boxes!\n\nBattleon\nGame Menu\nIce Storm\n\n\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "psionic-mindbreaker-pmb": {
+    classId: "psionic-mindbreaker-pmb",
+    name: "Psionic MindBreaker (PMB)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/psionic-mindbreaker"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/psionic-mindbreaker",
+    sourceHash: "db2b4c5f513d98eadb344c73bcd35dfadfe6091fd76ff3213c35b7a728c230d1",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/f9IZSQp.png",
+    location: "Location: MindBreaker 12K AC Shop - Book of Lore\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "pyromancer-pyro-pink-romancer-pr": {
+    classId: "pyromancer-pyro-pink-romancer-pr",
+    name: "Pyromancer (Pyro) - Pink Romancer (PR)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/pyromancer-class-ac",
+      "https://aqwwiki.wikidot.com/pyromancer-class-merge"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/pyromancer-class-ac",
+    sourceHash: "c28faa5f117a437ff9f91d972293b575f0f9b9585b7d6d5227c36df51ab67952",
+    sameSkillVariants: [
+      {
+        name: "Pyromancer (Class) (Merge)",
+        url: "https://aqwwiki.wikidot.com/pyromancer-class-merge"
+      },
+      {
+        name: "Pink Romancer (Class)",
+        url: "https://aqwwiki.wikidot.com/pink-romancer-class"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/gif5acN.png",
+    location: "Locations:\n\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nClass Hall B\nClass Hall C\nGame Menu\nNorthpointe\n\n\nPyromancer Shop - Ruins of Shurpu\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "rogue-renegade": {
+    classId: "rogue-renegade",
+    name: "Rogue - Renegade",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/rogue",
+      "https://aqwwiki.wikidot.com/rogue-rare"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/rogue",
+    sourceHash: "68665200839c0f1863a750267c73e42c3a375847b4983ca9da7e0cb86fa7ee5a",
+    sameSkillVariants: [
+      {
+        name: "Classic Alpha Pirate",
+        url: "https://aqwwiki.wikidot.com/classic-alpha-pirate"
+      },
+      {
+        name: "Classic Barber",
+        url: "https://aqwwiki.wikidot.com/classic-barber"
+      },
+      {
+        name: "Classic Pirate (Class)",
+        url: "https://aqwwiki.wikidot.com/classic-pirate-class"
+      },
+      {
+        name: "Rogue (Rare)",
+        url: "https://aqwwiki.wikidot.com/rogue-rare"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/jMXLjzA.png",
+    location: "Locations:\n\nCharacter creation\nMetrea's Shop\n\n8-Bit Trainers\nBoss Challenge\nClass Hall A\nGrave Challenge \nTraining Hall\n\n\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "scion-of-flames-sof": {
+    classId: "scion-of-flames-sof",
+    name: "Scion of Flames (SoF)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/scion-of-flames-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/scion-of-flames-class",
+    sourceHash: "ba8420dc9d19c23caf612647abfb668de3cba9901042469e9b5014d4553566b5",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/dmMclaY.png",
+    location: "Location: Rubedo Peak\nPrice: N/A (Reward from the 'Scion of Flames Class' quest)",
+    status: "source_read",
+    errors: []
+  },
+  "scarlet-sorceress-ss": {
+    classId: "scarlet-sorceress-ss",
+    name: "Scarlet Sorceress (SS)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/scarlet-sorceress-ac",
+      "https://aqwwiki.wikidot.com/scarlet-sorceress-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/scarlet-sorceress-ac",
+    sourceHash: "2a95f088b456ecc59eaafffa22dca019db6c83c7839dccc63523266642cad2cf",
+    sameSkillVariants: [
+      {
+        name: "Scarlet Sorceress (0 AC)",
+        url: "https://aqwwiki.wikidot.com/scarlet-sorceress-0-ac"
+      }
+    ],
+    portraitUrl: null,
+    location: "Locations:\n\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nClass Hall B\nClass Hall C\nGame Menu\nNorthpointe\n\n\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  sentinel: {
+    classId: "sentinel",
+    name: "Sentinel",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/sentinel"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/sentinel",
+    sourceHash: "da70ba6fa0f033d2ed3b24990f10bce26fc3df83bc4f5a4727c65c2bf51cc11f",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/YGxPQlD.png",
+    location: "Locations:\n\n+\xA0Locations\n\n-\xA0Locations\n\n\n1st Upholder - Book of Lore\n2nd Upholder - Book of Lore\n3rd Upholder - Book of Lore\n4th Upholder - Book of Lore\n5th Upholder - Book of Lore\n6th Upholder - Book of Lore\n7th Upholder - Book of Lore\n8th Upholder - Book of Lore\n9th Upholder - Book of Lore\n10th Upholder - Book of Lore\n11th Upholder - Book of Lore\n12th Upholder - Book of Lore\n13th Upholder - Book of Lore\n14th Upholder - Book of Lore\n15th Upholder - Book of Lore\n16th Upholder - Book of Lore\n17th Upholder - Book of Lore\nFounder Shop - Book of Lore\n\n\n\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "shadowscythe-general-ssg": {
+    classId: "shadowscythe-general-ssg",
+    name: "ShadowScythe General (SSG)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/shadowscythe-general-class-ac",
+      "https://aqwwiki.wikidot.com/shadowscythe-general-class-merge"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/shadowscythe-general-class-ac",
+    sourceHash: "425fcd9e87fd3d840fe34f8aa50ee1cd2fb4c5ea83c1187c1d4f810cad963dbe",
+    sameSkillVariants: [
+      {
+        name: "ShadowScythe General (Class) (Merge)",
+        url: "https://aqwwiki.wikidot.com/shadowscythe-general-class-merge"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/O77zrUL.png",
+    location: "Locations:\n\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nClass Hall B\nClass Hall C\nGame Menu\nNorthpointe\n\n\nShadowScythe General Shop - Shadowfall\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  shaman: {
+    classId: "shaman",
+    name: "Shaman",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/shaman"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/shaman",
+    sourceHash: "19c11323a5223d8e8fd6ff03eb0c03200cb9466455065a808f399d768ade8e10",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/y1d1qWp.png",
+    location: "Location: Arcangrove Rep Shop - Arcangrove\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "skycharged-grenadier-scg": {
+    classId: "skycharged-grenadier-scg",
+    name: "SkyCharged Grenadier (SCG)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/skycharged-grenadier"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/skycharged-grenadier",
+    sourceHash: "b77bc2e0cda8c96d82b06c56738f7f84b4414af49edc32c87bbb97a5122db416",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/aDfw070.png",
+    location: "Location: SkyCharged\nPrice: N/A (Reward from the 'Shocking Excitement' quest)",
+    status: "source_read",
+    errors: []
+  },
+  "skyguard-grenadier-sgg": {
+    classId: "skyguard-grenadier-sgg",
+    name: "SkyGuard Grenadier (SGG)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/skyguard-grenadier-ac",
+      "https://aqwwiki.wikidot.com/skyguard-grenadier-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/skyguard-grenadier-ac",
+    sourceHash: "007ca4d60aac14651428935ffe7cea17ec4d1e60cf936c78f3fc8aed28127f79",
+    sameSkillVariants: [
+      {
+        name: "SkyGuard Grenadier (0 AC)",
+        url: "https://aqwwiki.wikidot.com/skyguard-grenadier-0-ac"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/9nVw7Ke.png",
+    location: "Locations:\n\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nClass Hall B\nClass Hall C\nGame Menu\nNorthpointe\n\n\nMember Class Shop - Game Menu\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "sovereign-of-storms-sos": {
+    classId: "sovereign-of-storms-sos",
+    name: "Sovereign of Storms (SoS)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/sovereign-of-storms"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/sovereign-of-storms",
+    sourceHash: "882a75e50dc47cad02317a956fa4d82a0b3a0815d95758852634d802ba83564b",
+    sameSkillVariants: [],
+    portraitUrl: null,
+    location: "Location: Lothian Treasury - Queen Iona Challenge Fight\nPrice: N/A\n\nMerge the following:\n\nLothian's Lightning x10\nStormKing's Storm Bolt x1\nSkye Warden of the East x1\nSkye Warden of the West x1\nSkye Warden of the South x1\nQueen Iona's Royal Attire x1",
+    status: "source_read",
+    errors: []
+  },
+  "stone-crusher-sc-infinity-titan-it": {
+    classId: "stone-crusher-sc-infinity-titan-it",
+    name: "Stone Crusher (SC) - Infinity Titan (IT)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/stonecrusher-ac",
+      "https://aqwwiki.wikidot.com/stonecrusher-merge"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/stonecrusher-ac",
+    sourceHash: "5f20deca818ee864809d79323898a705498471d887dd73c33070c0ad0f127eb1",
+    sameSkillVariants: [
+      {
+        name: "StoneCrusher (Merge)",
+        url: "https://aqwwiki.wikidot.com/stonecrusher-merge"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/PWbgpDM.png",
+    location: "Locations:\n\nBrightoak Gear - Brightoak Grove\nBrightoak Gear - Gaiazor (Location)\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nClass Hall B\nClass Hall C\nGame Menu\nNorthpointe\n\n\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "star-captain-stc": {
+    classId: "star-captain-stc",
+    name: "Star Captain (StC)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/star-captain"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/star-captain",
+    sourceHash: "9d1a56b5883a847446d842d8d331f3522d3cef536346239de79f75116ce0ccf4",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/3Jwa0v1.png",
+    location: "Locations:\n\nStar Captain Shop\n\nDread Space (Location)\nGuardian Tower (Location) (1)\n\n\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "thief-of-hours-toh": {
+    classId: "thief-of-hours-toh",
+    name: "Thief of Hours (ToH)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/thief-of-hours-ac",
+      "https://aqwwiki.wikidot.com/thief-of-hours-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/thief-of-hours-ac",
+    sourceHash: "d26a4886c06140f42c5eb32f9e33b26040a33422a3e781c6b39badd9e1dc609a",
+    sameSkillVariants: [
+      {
+        name: "Thief of Hours (0 AC)",
+        url: "https://aqwwiki.wikidot.com/thief-of-hours-0-ac"
+      }
+    ],
+    portraitUrl: "https://imgur.com/M6GXoPg.png",
+    location: "Locations:\n\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nGame Menu\nNorthpointe\n\n\nThe Span Rep Shop - The Span\nThief of Hours (Shop) - Class Hall A\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "troll-spellsmith-tss": {
+    classId: "troll-spellsmith-tss",
+    name: "Troll Spellsmith (TSS)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/troll-spellsmith-ac",
+      "https://aqwwiki.wikidot.com/troll-spellsmith-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/troll-spellsmith-ac",
+    sourceHash: "02f963e69b89426ac3a83d48a235bb308d3e09adfdcfbc4f799f5c57a383c779",
+    sameSkillVariants: [
+      {
+        name: "Troll Spellsmith (0 AC)",
+        url: "https://aqwwiki.wikidot.com/troll-spellsmith-0-ac"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/DaWMlVa.png",
+    location: "Locations:\n\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nClass Hall B\nClass Hall C\nGame Menu\nNorthpointe\n\n\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "ultra-omniknight-uok-dark-ultra-omninight-duon": {
+    classId: "ultra-omniknight-uok-dark-ultra-omninight-duon",
+    name: "Ultra OmniKnight (UOK) - Dark Ultra OmniNight (DUON)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/ultra-omniknight-ac",
+      "https://aqwwiki.wikidot.com/ultra-omniknight-merge"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/ultra-omniknight-ac",
+    sourceHash: "10d919daf334884ffb381b284d8cde4127a342c60dcab5e43f765b32ed34ba8f",
+    sameSkillVariants: [
+      {
+        name: "Dark Ultra OmniNight (0 AC)",
+        url: "https://aqwwiki.wikidot.com/dark-ultra-omninight-0-ac"
+      },
+      {
+        name: "Dark Ultra OmniNight (AC)",
+        url: "https://aqwwiki.wikidot.com/dark-ultra-omninight-ac"
+      },
+      {
+        name: "Ultra OmniKnight (Merge)",
+        url: "https://aqwwiki.wikidot.com/ultra-omniknight-merge"
+      }
+    ],
+    portraitUrl: "https://aqwwiki.wdfiles.com/local--files/ultra-omniknight-ac/UOKm.png",
+    location: "Locations:\n\n13th Anniversary Merge - Ravenbreak Ridge\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nGame Menu\nNorthpointe\n\n\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "undead-goat-unundead-goat-ug": {
+    classId: "undead-goat-unundead-goat-ug",
+    name: "Undead Goat - Unundead Goat (UG)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/undead-goat",
+      "https://aqwwiki.wikidot.com/unundead-goat"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/undead-goat",
+    sourceHash: "3c486a6ca28f59de3ccaaa8914abc199cd678fc6c3e6f5477a3d35678e6a6843",
+    sameSkillVariants: [
+      {
+        name: "Unundead Goat",
+        url: "https://aqwwiki.wikidot.com/unundead-goat"
+      }
+    ],
+    portraitUrl: "https://aqwwiki.wdfiles.com/local--files/undead-goat/UndeadGoatM.png",
+    location: "Location: Undead Goat Merge - Battle Under B\nPrice: N/A\n\nMerge the following:\n\nGolden Goat Cheezburger x1",
+    status: "source_read",
+    errors: []
+  },
+  "undeadslayer-us": {
+    classId: "undeadslayer-us",
+    name: "UndeadSlayer (US)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/undeadslayer-ac",
+      "https://aqwwiki.wikidot.com/undeadslayer-0-ac"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/undeadslayer-ac",
+    sourceHash: "af8c6ac0bb885d02e906da1f876ea22c3876374708be83061b031899610ac11e",
+    sameSkillVariants: [
+      {
+        name: "UndeadSlayer (0 AC)",
+        url: "https://aqwwiki.wikidot.com/undeadslayer-0-ac"
+      }
+    ],
+    portraitUrl: "https://imgur.com/AtzGEq8.png",
+    location: "Locations:\n\nClass Shop\n\n8-Bit Battleon\nBattleon\nBook of Lore\nGame Menu\nNorthpointe\n\n\nDoomwood Rep - Lightguard Keep\nMember Class Shop - Game Menu\nPaladin (Shop) - Lightguard Keep\nPaladin (Shop) - Necropolis\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl": {
+    classId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl",
+    name: "Vampire Lord (VL) - Enchanted/Royal Vampire Lord (EVL/RVL)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/vampire-lord-class-ac",
+      "https://aqwwiki.wikidot.com/vampire-lord-class-merge",
+      "https://aqwwiki.wikidot.com/enchanted-vampire-lord-class",
+      "https://aqwwiki.wikidot.com/royal-vampire-lord-class-ac",
+      "https://aqwwiki.wikidot.com/royal-vampire-lord-class-merge"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/vampire-lord-class-ac",
+    sourceHash: "be8b5d89833f3eb8301eca46e4e59e70cd6d07705e37c0269546991a69d233b8",
+    sameSkillVariants: [
+      {
+        name: "Enchanted Vampire Lord (Class)",
+        url: "https://aqwwiki.wikidot.com/enchanted-vampire-lord-class"
+      },
+      {
+        name: "Royal Vampire Lord (Class) (AC)",
+        url: "https://aqwwiki.wikidot.com/royal-vampire-lord-class-ac"
+      },
+      {
+        name: "Royal Vampire Lord (Class) (Merge)",
+        url: "https://aqwwiki.wikidot.com/royal-vampire-lord-class-merge"
+      },
+      {
+        name: "Vampire",
+        url: "https://aqwwiki.wikidot.com/vampire"
+      },
+      {
+        name: "Vampire Lord (Class) (Merge)",
+        url: "https://aqwwiki.wikidot.com/vampire-lord-class-merge"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/D9mRtjP.png",
+    location: "Locations:\n\nVampire Lord Class\n\nEvent Hub (October)\nMystcroft\n\n\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: []
+  },
+  "vindicator-of-they-vot-the-collector-tc": {
+    classId: "vindicator-of-they-vot-the-collector-tc",
+    name: "Vindicator Of They (VoT) - The Collector (TC)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/vindicator-of-they-ac",
+      "https://aqwwiki.wikidot.com/vindicator-of-they-merge",
+      "https://aqwwiki.wikidot.com/the-collector-class-ac",
+      "https://aqwwiki.wikidot.com/the-collector-class-0-ac",
+      "https://aqwwiki.wikidot.com/the-collector-class-merge"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/vindicator-of-they-ac",
+    sourceHash: "ab36ae7f4ea18944840b8cf07c44ffd6a64fa47ce211b61f29f020e65bb14ab9",
+    sameSkillVariants: [
+      {
+        name: "Vindicator Of They (Merge)",
+        url: "https://aqwwiki.wikidot.com/vindicator-of-they-merge"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/ZRHF7Ti.png",
+    location: "Locations:\n\nClass Shop - Battleon\nVindicator Of They Shop (1) - The Collector (Location)\n\nPrice: 2,000 AC",
+    status: "source_read",
+    errors: [],
+    verifiedVariantPages: [
+      {
+        url: "https://aqwwiki.wikidot.com/the-collector-class-ac",
+        sourceHash: "2482b11c8533f298cbf946c48af445147616e6868031146449cb45f5bd04c7ea",
+        relation: "Named variant in this profile; matched independently, no assumption of identical skill sets"
+      }
+    ]
+  },
+  "verus-doomknight-vdk": {
+    classId: "verus-doomknight-vdk",
+    name: "Verus DoomKnight (VDK)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/verus-doomknight-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/verus-doomknight-class",
+    sourceHash: "6938d7aaae69fbb56d531473017a144db9560755791c246fb66c4015e6cece34",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/bVigqoz.png",
+    location: "Location: Verus DoomKnight (Shop) - Termina Temple\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "warrior-beast-warrior-pumpkin-lord-warlord": {
+    classId: "warrior-beast-warrior-pumpkin-lord-warlord",
+    name: "Warrior - Beast Warrior - Pumpkin Lord - Warlord",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/warrior-rare",
+      "https://aqwwiki.wikidot.com/warrior-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/warrior-rare",
+    sourceHash: "d8607c58463d569c09779b378f039810f93223c26bfa6499e20e90c98543bf0b",
+    sameSkillVariants: [
+      {
+        name: "Warrior (Class)",
+        url: "https://aqwwiki.wikidot.com/warrior-class"
+      }
+    ],
+    portraitUrl: "https://imgur.com/FZpvCDz.png",
+    location: "Locations:\n\nCharacter Creation\nClass Armors \nPaladin (Shop) - Necropolis\nThok's Shop - Ebil Trainers\nThok's Shop - Training Hall\n\nPrice: 1,000 Gold",
+    status: "source_read",
+    errors: []
+  },
+  "void-highlord-vhl-debris-highlord-dhl": {
+    classId: "void-highlord-vhl-debris-highlord-dhl",
+    name: "Void Highlord (VHL) - Debris Highlord (DHL)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/void-highlord-class",
+      "https://aqwwiki.wikidot.com/void-highlord-ioda-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/void-highlord-class",
+    sourceHash: "0728d59e278b3d7b148f0e12993811105b5c79353aa2f680fd838853ab8188e9",
+    sameSkillVariants: [
+      {
+        name: "Debris Highlord (Class)",
+        url: "https://aqwwiki.wikidot.com/debris-highlord-class"
+      },
+      {
+        name: "Void Highlord (IoDA) (Class)",
+        url: "https://aqwwiki.wikidot.com/void-highlord-ioda-class"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/yMNewwX.png",
+    location: "Location: Void Highlord Merge Shop - Tercessuinotlim\nPrice: N/A\n\nMerge the following:\n\nRoentgenium of Nulgath x15\nVoid Crystal A x1\nVoid Crystal B x1",
+    status: "source_read",
+    errors: []
+  },
+  "chronomancer-cm-chronomancer-prime-cmp": {
+    classId: "chronomancer-cm-chronomancer-prime-cmp",
+    name: "Chronomancer (CM) - Chronomancer Prime (CMP)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/chronomancer"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/chronomancer",
+    sourceHash: "49baef4266e6a548c63a9cfb89f27edef1bf1ecf8e15fb54243519ed82dd6f7d",
+    sameSkillVariants: [
+      {
+        name: "Chronomancer Prime",
+        url: "https://aqwwiki.wikidot.com/chronomancer-prime"
+      }
+    ],
+    portraitUrl: "https://aqwwiki.wdfiles.com/local--files/chronomancer/ChronomancerMale.png",
+    location: "Location: AE Calendar Shop - Book of Lore\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "yami-no-ronin-ynr": {
+    classId: "yami-no-ronin-ynr",
+    name: "Yami no Ronin (YnR)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/yami-no-ronin-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/yami-no-ronin-class",
+    sourceHash: "3edabd23ec43213e41feec693b1e92de5ef81e14444e407d1de7040934b4768c",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/PezGr7e.png",
+    location: "Location: Dark Ally\nPrice: N/A (Reward from the 'Yami no Ronin' quest)",
+    status: "source_read",
+    errors: []
+  },
+  "shadowwalker-stalker-weaver-of-time-swot-ssot": {
+    classId: "shadowwalker-stalker-weaver-of-time-swot-ssot",
+    name: "ShadowWalker/Stalker/Weaver of Time (SWoT/SSoT)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/shadowwalker-of-time-class",
+      "https://aqwwiki.wikidot.com/shadowstalker-of-time-class",
+      "https://aqwwiki.wikidot.com/shadowweaver-of-time"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/shadowwalker-of-time-class",
+    sourceHash: "083a6e22b76644d2a778799a30af7383b0bbe2ce7f9ef7cb6552893efa296cec",
+    sameSkillVariants: [
+      {
+        name: "ShadowStalker of Time (Class)",
+        url: "https://aqwwiki.wikidot.com/shadowstalker-of-time-class"
+      },
+      {
+        name: "ShadowWeaver of Time",
+        url: "https://aqwwiki.wikidot.com/shadowweaver-of-time"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/EhC6zEX.png",
+    location: "Location: 2017 Calendar - Book of Lore\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "infinity-interstellar-knight-ik": {
+    classId: "infinity-interstellar-knight-ik",
+    name: "Infinity/Interstellar Knight (IK)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/infinity-knight",
+      "https://aqwwiki.wikidot.com/interstellar-knight"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/infinity-knight",
+    sourceHash: "b52b7eb4a7a9c25775e3252bd0d37f6bf2f2fe824ad24b33722715c1b10e89ec",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/5TgCi6P.png",
+    location: "Location: 2016 Calendar - Book of Lore\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "phantom-phantasm-chronomancer-phcm": {
+    classId: "phantom-phantasm-chronomancer-phcm",
+    name: "Phantom/Phantasm Chronomancer (PhCM)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/phantom-chronomancer-class",
+      "https://aqwwiki.wikidot.com/phantasm-chronomancer"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/phantom-chronomancer-class",
+    sourceHash: "2f42441939e139e939811aadb053ba6c81276d31ddcbbc8ba5be89bbe70ba05f",
+    sameSkillVariants: [
+      {
+        name: "Phantasm Chronomancer",
+        url: "https://aqwwiki.wikidot.com/phantasm-chronomancer"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/oqlTSKn.png",
+    location: "Locations:\n\n2025 Calendar - Book of Lore\n2025 Calendar Collector - Book of Lore\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "eternal-immortal-empyrean-chronomancer-ecm-icm": {
+    classId: "eternal-immortal-empyrean-chronomancer-ecm-icm",
+    name: "Eternal/Immortal/Empyrean Chronomancer (ECM/ICM)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/eternal-chronomancer-class",
+      "https://aqwwiki.wikidot.com/immortal-chronomancer-class-ac",
+      "https://aqwwiki.wikidot.com/immortal-chronomancer-class-special",
+      "https://aqwwiki.wikidot.com/empyrean-chronomancer"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/eternal-chronomancer-class",
+    sourceHash: "0f65598027693b2ece4f1823041799552104d368c0ff4cb5ec8e8b6946aeed0f",
+    sameSkillVariants: [
+      {
+        name: "Empyrean Chronomancer",
+        url: "https://aqwwiki.wikidot.com/empyrean-chronomancer"
+      },
+      {
+        name: "Immortal Chronomancer (Class) (AC)",
+        url: "https://aqwwiki.wikidot.com/immortal-chronomancer-class-ac"
+      },
+      {
+        name: "Immortal Chronomancer (Class) (Special)",
+        url: "https://aqwwiki.wikidot.com/immortal-chronomancer-class-special"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/K3B1kpT.png",
+    location: "Location: 2018 Calendar - Book of Lore\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "cardclasher-cc": {
+    classId: "cardclasher-cc",
+    name: "CardClasher (CC)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/cardclasher-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/cardclasher-class",
+    sourceHash: "81e98054555fd8ca67a337093f17b4ac18b16e6052cf590da7c8d6709bc5f632",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/1QaCPlN.png",
+    location: "Location: CardClasher Shop - Book of Lore\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "archivist-of-time-temporis-aot": {
+    classId: "archivist-of-time-temporis-aot",
+    name: "Archivist of Time/Temporis (AoT)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/archivist-of-time",
+      "https://aqwwiki.wikidot.com/archivist-of-temporis"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/archivist-of-time",
+    sourceHash: "828e510abe1a595e788ce6e7a538002f515edcc1f1d17b71bde804151a3bc720",
+    sameSkillVariants: [
+      {
+        name: "Archivist of Temporis",
+        url: "https://aqwwiki.wikidot.com/archivist-of-temporis"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/QvOCGAI.png",
+    location: "Locations:\n\n2026 Artix Calendar - Book of Lore\n2026 Artix Calendar Collector - Book of Lore\n\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "legion-paladin-lp": {
+    classId: "legion-paladin-lp",
+    name: "Legion Paladin (LP)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/legion-paladin-class"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/legion-paladin-class",
+    sourceHash: "3d3e0b78df0918f560db4a9b528f1f9a8e15a9cfde5c41a4859d851fbeb0d645",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/BNsVQ4n.png",
+    location: "Location: Legion Paladin (Shop) - Book of Lore\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "great-thief-gt": {
+    classId: "great-thief-gt",
+    name: "Great Thief (GT)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/great-thief"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/great-thief",
+    sourceHash: "58642aff5f583a8d9fa5fff6f13cda2d067a3018628c47ee6ce5800e9cbc676e",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/0e4vRCb.png",
+    location: "Location: HeroPoints Merge - HeroMart\nPrice: N/A\n\nReward from the 'Spend Ten HeroPoints' quest \nMerge the following:\n\nHeroPoint x10",
+    status: "source_read",
+    errors: []
+  },
+  "not-a-mod-nam": {
+    classId: "not-a-mod-nam",
+    name: "NOT A MOD (NAM)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/not-a-mod"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/not-a-mod",
+    sourceHash: "3a42e16441e76b9273ba0aa8736f97540a84c027479d87924fab75e7d239755e",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/Sc6KaAZ.png",
+    location: "Location: Not A Mod Shirt - Book of Lore\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "master-of-moglins-mom-dark-master-of-moglins-dmom": {
+    classId: "master-of-moglins-mom-dark-master-of-moglins-dmom",
+    name: "Master of Moglins (MoM) - Dark Master of Moglins (DMoM)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/master-of-moglins-class-2",
+      "https://aqwwiki.wikidot.com/master-of-moglins-class-1",
+      "https://aqwwiki.wikidot.com/dark-master-of-moglins"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/master-of-moglins-class-2",
+    sourceHash: "2607f4d4550d93290e80287cbf8ddb66398f88edf0360cb7a2bd0726ebc33723",
+    sameSkillVariants: [
+      {
+        name: "Dark Master of Moglins",
+        url: "https://aqwwiki.wikidot.com/dark-master-of-moglins"
+      },
+      {
+        name: "Master of Moglins (Class) (1)",
+        url: "https://aqwwiki.wikidot.com/master-of-moglins-class-1"
+      }
+    ],
+    portraitUrl: "https://i.imgur.com/aPThKia.png",
+    location: "Location: Master of Moglins Class - Book of Lore\nPrice: 0 AC",
+    status: "source_read",
+    errors: []
+  },
+  "paladinslayer-ps": {
+    classId: "paladinslayer-ps",
+    name: "PaladinSlayer (PS)",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/paladinslayer",
+      "https://aqwwiki.wikidot.com/paladinslayer-2"
+    ],
+    sourceUrl: "https://aqwwiki.wikidot.com/paladinslayer",
+    sourceHash: "cb2e92e37f573c519dd932aeadd1f068962e8d735308d2bc43d1114df8fdf485",
+    sameSkillVariants: [],
+    portraitUrl: "https://i.imgur.com/L0hmcEc.png",
+    location: "Location: PaladinSlayer Gear - Book of Lore\nPrice: N/A\n\nMerge the following:\n\nLeft Half of PaladinSlayer Class x1\nRight Half of PaladinSlayer Class x1",
+    status: "source_read",
+    errors: []
+  },
+  "calendar-chrono-commandant": {
+    classId: "calendar-chrono-commandant",
+    name: "Chrono Commandant",
+    sourceUrl: "https://aqwwiki.wikidot.com/chrono-commandant",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/chrono-commandant"
+    ],
+    sameSkillVariants: [],
+    sourceHash: "74d64ea95089f93ab0abaed8a05680e4d35826dd7fc66e7049c18aaf5e54e8d2",
+    portraitUrl: "https://i.imgur.com/jAjACxO.png",
+    location: "Locations:\n\n2014 Calendar - Book of Lore  \n2014 Timelock Key (Shop) - HeroMart\nHeroPoints Merge - HeroMart\n\nPrice:\n\n0 AC\nMerge the following:\n\nHeroPoint x5",
+    status: "source_read"
+  },
+  "calendar-necrotic-chronomancer": {
+    classId: "calendar-necrotic-chronomancer",
+    name: "Necrotic Chronomancer",
+    sourceUrl: "https://aqwwiki.wikidot.com/necrotic-chronomancer",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/necrotic-chronomancer"
+    ],
+    sameSkillVariants: [
+      {
+        name: "Nechronomancer",
+        url: "https://aqwwiki.wikidot.com/nechronomancer"
+      }
+    ],
+    sourceHash: "142f9aaadddc43c2fd6d568ceb17ac07381a528329d5de6d6338517c407f79d3",
+    portraitUrl: "https://i.imgur.com/eoGGDs0.png",
+    location: "Locations:\n\n2021 Calendar - Book of Lore \n2021 Collector's Calendar - Book of Lore \n2021 Timelock Key (Shop) - HeroMart\nHeroPoints Merge - HeroMart\n\nPrice:\n\n0 AC\nMerge the following:\n\nHeroPoint x5",
+    status: "source_read"
+  },
+  "calendar-quantum-chronomancer": {
+    classId: "calendar-quantum-chronomancer",
+    name: "Quantum Chronomancer",
+    sourceUrl: "https://aqwwiki.wikidot.com/quantum-chronomancer-class",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/quantum-chronomancer-class"
+    ],
+    sameSkillVariants: [
+      {
+        name: "Continuum Chronomancer (Class)",
+        url: "https://aqwwiki.wikidot.com/continuum-chronomancer-class"
+      }
+    ],
+    sourceHash: "6a1957e2430431c197895e39da8afc8585b08585baeee6e2b085e40a805a5bd3",
+    portraitUrl: "https://i.imgur.com/lkgcvzY.png",
+    location: "Locations:\n\n2022 Artix Calendar - Book of Lore \n2022 Artix Calendar Collector - Book of Lore \n2022 Timelock Key (Shop) - HeroMart\nHeroPoints Merge - HeroMart\n\nPrice:\n\n0 AC\nMerge the following:\n\nHeroPoint x5",
+    status: "source_read"
+  },
+  "calendar-chronocommander": {
+    classId: "calendar-chronocommander",
+    name: "ChronoCommander",
+    sourceUrl: "https://aqwwiki.wikidot.com/chronocommander",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/chronocommander"
+    ],
+    sameSkillVariants: [
+      {
+        name: "Chrono Commandant",
+        url: "https://aqwwiki.wikidot.com/chrono-commandant"
+      }
+    ],
+    sourceHash: "11e7d852187371b5d588e27d601984314d75a25c6763c002a2177bbde04bc4e5",
+    portraitUrl: "https://aqwwiki.wdfiles.com/local--files/chronocommander/ChronoCommander.png",
+    location: "Location: 2014 Calendar - Book of Lore\nPrice: 0 AC",
+    status: "source_read"
+  },
+  "calendar-continuum-chronomancer": {
+    classId: "calendar-continuum-chronomancer",
+    name: "Continuum Chronomancer",
+    sourceUrl: "https://aqwwiki.wikidot.com/continuum-chronomancer-class",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/continuum-chronomancer-class"
+    ],
+    sameSkillVariants: [
+      {
+        name: "Quantum Chronomancer (Class)",
+        url: "https://aqwwiki.wikidot.com/quantum-chronomancer-class"
+      }
+    ],
+    sourceHash: "b806c7ed129950279676f6fbdbdf454ff93a692c4c3c26e8b4b17af1c40af4a1",
+    portraitUrl: "https://i.imgur.com/hyZeN5c.png",
+    location: "Locations:\n\n2022 Artix Calendar - Book of Lore\n2022 Artix Calendar Collector - Book of Lore\n\nPrice: 0 AC",
+    status: "source_read"
+  },
+  "calendar-corrupted-chronomancer": {
+    classId: "calendar-corrupted-chronomancer",
+    name: "Corrupted Chronomancer",
+    sourceUrl: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/corrupted-chronomancer-class"
+    ],
+    sameSkillVariants: [
+      {
+        name: "Overworld Chronomancer (AC)",
+        url: "https://aqwwiki.wikidot.com/overworld-chronomancer-ac"
+      },
+      {
+        name: "Overworld Chronomancer (Merge)",
+        url: "https://aqwwiki.wikidot.com/overworld-chronomancer-merge"
+      },
+      {
+        name: "Timeless Chronomancer (Class) (AC)",
+        url: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac"
+      },
+      {
+        name: "Timeless Chronomancer (Class) (Merge)",
+        url: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-merge"
+      },
+      {
+        name: "Underworld Chronomancer (Class)",
+        url: "https://aqwwiki.wikidot.com/underworld-chronomancer-class"
+      }
+    ],
+    sourceHash: "d8e34674c3a7353fed6fc4f990052fa61a0f293dc4009f5e24ea5898a66be27c",
+    portraitUrl: "https://i.imgur.com/Z6eu3g9.png",
+    location: "Locations:\n\n2019 Calendar - Book of Lore\n2019 Calendar - Hourglass Pet (1)\n2019 Calendar Collectors - Book of Lore\n2019 Calendar Collectors - Hourglass Pet (2)\n\nPrice: 0 AC",
+    status: "source_read"
+  },
+  "calendar-nechronomancer": {
+    classId: "calendar-nechronomancer",
+    name: "Nechronomancer",
+    sourceUrl: "https://aqwwiki.wikidot.com/nechronomancer",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/nechronomancer"
+    ],
+    sameSkillVariants: [
+      {
+        name: "Necrotic Chronomancer",
+        url: "https://aqwwiki.wikidot.com/necrotic-chronomancer"
+      }
+    ],
+    sourceHash: "35779d260811b19a424fa7dcd89ea65635ed677f10fee99283a1e1352fd52158",
+    portraitUrl: "https://i.imgur.com/Y4CAqjR.png",
+    location: "Locations:\n\n2021 Calendar - Book of Lore\n2021 Collector's Calendar - Book of Lore\n\nPrice: 0 AC",
+    status: "source_read"
+  },
+  "calendar-overworld-chronomancer": {
+    classId: "calendar-overworld-chronomancer",
+    name: "Overworld Chronomancer (AC)",
+    sourceUrl: "https://aqwwiki.wikidot.com/overworld-chronomancer-ac",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/overworld-chronomancer-ac"
+    ],
+    sameSkillVariants: [
+      {
+        name: "Corrupted Chronomancer (Class)",
+        url: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class"
+      },
+      {
+        name: "Overworld Chronomancer (Merge)",
+        url: "https://aqwwiki.wikidot.com/overworld-chronomancer-merge"
+      },
+      {
+        name: "Timeless Chronomancer (Class) (AC)",
+        url: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac"
+      },
+      {
+        name: "Timeless Chronomancer (Class) (Merge)",
+        url: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-merge"
+      },
+      {
+        name: "Underworld Chronomancer (Class)",
+        url: "https://aqwwiki.wikidot.com/underworld-chronomancer-class"
+      }
+    ],
+    sourceHash: "ced600b1d5cb56ea0d8e95f885b1c3209651a218e92c8cee329a354078e2b421",
+    portraitUrl: "https://i.imgur.com/fixv9K6.png",
+    location: "Locations:\n\n2020 Calendar Shop - Book of Lore \n2020 Collector's Calendar - Book of Lore \n2020 Timelock Key (Shop) - HeroMart\n\nPrice: 0 AC",
+    status: "source_read"
+  },
+  "calendar-timekeeper": {
+    classId: "calendar-timekeeper",
+    name: "TimeKeeper",
+    sourceUrl: "https://aqwwiki.wikidot.com/timekeeper",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/timekeeper"
+    ],
+    sameSkillVariants: [
+      {
+        name: "TimeKiller",
+        url: "https://aqwwiki.wikidot.com/timekiller"
+      }
+    ],
+    sourceHash: "9d1820102083db799352b05cf13af751d2aa0628012306e0ff40797e4bb66c29",
+    portraitUrl: "https://i.imgur.com/fGihWKU.png",
+    location: "Locations:\n\n2013 Calendar Shop - Book of Lore  \n2013 Timelock Key (Shop) - HeroMart\nHeroPoints Merge - HeroMart\n\nPrice:\n\n0 AC\nMerge the following:\n\nHeroPoint x5",
+    status: "source_read"
+  },
+  "calendar-timekiller": {
+    classId: "calendar-timekiller",
+    name: "TimeKiller",
+    sourceUrl: "https://aqwwiki.wikidot.com/timekiller",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/timekiller"
+    ],
+    sameSkillVariants: [],
+    sourceHash: "b22c39c31cccd9c536f65e2b8bb5a9787d072398a93b773be0db4c6cb0057528",
+    portraitUrl: "https://aqwwiki.wdfiles.com/local--files/timekiller/TimekillerM.png",
+    location: "Location: 2013 Calendar Shop - Book of Lore\nPrice: 0 AC",
+    status: "source_read"
+  },
+  "calendar-timeless-chronomancer": {
+    classId: "calendar-timeless-chronomancer",
+    name: "Timeless Chronomancer (AC)",
+    sourceUrl: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac"
+    ],
+    sameSkillVariants: [
+      {
+        name: "Corrupted Chronomancer (Class)",
+        url: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class"
+      },
+      {
+        name: "Overworld Chronomancer (AC)",
+        url: "https://aqwwiki.wikidot.com/overworld-chronomancer-ac"
+      },
+      {
+        name: "Overworld Chronomancer (Merge)",
+        url: "https://aqwwiki.wikidot.com/overworld-chronomancer-merge"
+      },
+      {
+        name: "Timeless Chronomancer (Class) (Merge)",
+        url: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-merge"
+      },
+      {
+        name: "Underworld Chronomancer (Class)",
+        url: "https://aqwwiki.wikidot.com/underworld-chronomancer-class"
+      }
+    ],
+    sourceHash: "2095cc640fa7225ef833109efd17df605ef827acd611542ec6464b36ce2222d4",
+    portraitUrl: "https://i.imgur.com/0x5kcjU.png",
+    location: "Locations:\n\n2019 Calendar - Book of Lore \n2019 Calendar - Hourglass Pet (1) \n2019 Calendar Collectors - Book of Lore \n2019 Calendar Collectors - Hourglass Pet (2) \n2019 Timelock Key (Shop) - HeroMart\n\nPrice: 0 AC",
+    status: "source_read"
+  },
+  "calendar-underworld-chronomancer": {
+    classId: "calendar-underworld-chronomancer",
+    name: "Underworld Chronomancer",
+    sourceUrl: "https://aqwwiki.wikidot.com/underworld-chronomancer-class",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/underworld-chronomancer-class"
+    ],
+    sameSkillVariants: [
+      {
+        name: "Corrupted Chronomancer (Class)",
+        url: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class"
+      },
+      {
+        name: "Overworld Chronomancer (AC)",
+        url: "https://aqwwiki.wikidot.com/overworld-chronomancer-ac"
+      },
+      {
+        name: "Overworld Chronomancer (Merge)",
+        url: "https://aqwwiki.wikidot.com/overworld-chronomancer-merge"
+      },
+      {
+        name: "Timeless Chronomancer (Class) (AC)",
+        url: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac"
+      },
+      {
+        name: "Timeless Chronomancer (Class) (Merge)",
+        url: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-merge"
+      }
+    ],
+    sourceHash: "2f7ac7530c66d0838db0528fc63e4f4289f4310a3c2cd513705355816f0a6406",
+    portraitUrl: "https://i.imgur.com/ENYLnCh.png",
+    location: "Locations:\n\n2020 Calendar Shop - Book of Lore\n2020 Collector's Calendar - Book of Lore\n\nPrice: 0 AC",
+    status: "source_read"
+  },
+  "calendar-chrono-chaorruptor": {
+    classId: "calendar-chrono-chaorruptor",
+    name: "Chrono Chaorruptor",
+    sourceUrl: "https://aqwwiki.wikidot.com/chrono-chaorruptor",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/chrono-chaorruptor"
+    ],
+    sameSkillVariants: [
+      {
+        name: "ChronoCorruptor",
+        url: "https://aqwwiki.wikidot.com/chronocorruptor"
+      }
+    ],
+    sourceHash: "78f86c38e62582721798cdf0a4fa84ffe519e38327c99a06d9e104883d44fc41",
+    portraitUrl: "https://i.imgur.com/RgV9bRo.png",
+    location: "Locations:\n\n2012 Timelock Key (Shop) - HeroMart\nChronoCorruptor Shop - Book of Lore  \nHeroPoints Merge - HeroMart\n\nPrice:\n\n0 AC\nMerge the following:\n\nHeroPoint x5",
+    status: "source_read"
+  },
+  "calendar-chronocorruptor": {
+    classId: "calendar-chronocorruptor",
+    name: "ChronoCorruptor",
+    sourceUrl: "https://aqwwiki.wikidot.com/chronocorruptor",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/chronocorruptor"
+    ],
+    sameSkillVariants: [
+      {
+        name: "Chrono Chaorruptor",
+        url: "https://aqwwiki.wikidot.com/chrono-chaorruptor"
+      }
+    ],
+    sourceHash: "f423aa6d3c96b0300833be44592c45ced2f9868a104ceca3962c4bc4337bb6e7",
+    portraitUrl: "https://aqwwiki.wdfiles.com/local--files/chronocorruptor/ChronoCorruptorMale.png",
+    location: "Location: ChronoCorruptor Shop - Book of Lore\nPrice: 0 AC",
+    status: "source_read"
+  },
+  "calendar-chrono-dataknight": {
+    classId: "calendar-chrono-dataknight",
+    name: "Chrono DataKnight",
+    sourceUrl: "https://aqwwiki.wikidot.com/chrono-dataknight",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/chrono-dataknight"
+    ],
+    sameSkillVariants: [],
+    sourceHash: "0c8ecf898c3501c1b34ba1a2e81bea9fcd3cca57b7b48c2653edb8c93a1ca02a",
+    portraitUrl: "https://i.imgur.com/Z2HJUZS.png",
+    location: "Locations:\n\n2015 Calendar - Book of Lore  \n2015 Timelock Key (Shop) - HeroMart\nHeroPoints Merge - HeroMart\n\nPrice:\n\n0 AC\nMerge the following:\n\nHeroPoint x5",
+    status: "source_read"
+  },
+  "calendar-chrono-shadowslayer": {
+    classId: "calendar-chrono-shadowslayer",
+    name: "Chrono ShadowSlayer",
+    sourceUrl: "https://aqwwiki.wikidot.com/chrono-shadowslayer-class",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/chrono-shadowslayer-class"
+    ],
+    sameSkillVariants: [
+      {
+        name: "Chrono ShadowHunter",
+        url: "https://aqwwiki.wikidot.com/chrono-shadowhunter"
+      }
+    ],
+    sourceHash: "7c8ba0f5055cadf421447a72e1db3d74828a47af1c2dd6045dbaedbe0db0aced",
+    portraitUrl: "https://i.imgur.com/6WNSwai.png",
+    location: "Locations:\n\n2024 Calendar - Book of Lore\n2024 Calendar Collector - Book of Lore\n\nPrice: 0 AC",
+    status: "source_read"
+  },
+  "calendar-chrono-shadowhunter": {
+    classId: "calendar-chrono-shadowhunter",
+    name: "Chrono ShadowHunter",
+    sourceUrl: "https://aqwwiki.wikidot.com/chrono-shadowhunter",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/chrono-shadowhunter"
+    ],
+    sameSkillVariants: [
+      {
+        name: "Chrono ShadowSlayer (Class)",
+        url: "https://aqwwiki.wikidot.com/chrono-shadowslayer-class"
+      }
+    ],
+    sourceHash: "4f7107662a18181776c237c84e28ea77fad5cb27f333a59fcc5c391b6d3302f4",
+    portraitUrl: "https://i.imgur.com/SQyQbTw.png",
+    location: "Locations:\n\n2024 Calendar - Book of Lore \n2024 Calendar Collector - Book of Lore \n2024 Timelock Key (Shop) - HeroMart\nHeroPoints Merge - HeroMart\n\nPrice:\n\n0 AC\nMerge the following:\n\nHeroPoint x5",
+    status: "source_read"
+  },
+  "calendar-chrono-dragonknight": {
+    classId: "calendar-chrono-dragonknight",
+    name: "Chrono DragonKnight",
+    sourceUrl: "https://aqwwiki.wikidot.com/chrono-dragonknight-class",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/chrono-dragonknight-class"
+    ],
+    sameSkillVariants: [
+      {
+        name: "Chrono DataKnight",
+        url: "https://aqwwiki.wikidot.com/chrono-dataknight"
+      }
+    ],
+    sourceHash: "4ea49a2058953079d1c1c536fd0dad1268a9eb204361a545bdb6a10de6d7d96f",
+    portraitUrl: "https://aqwwiki.wdfiles.com/local--files/chrono-dragonknight-armor/ChronoDragonknightM.png",
+    location: "Location: 2015 Calendar - Book of Lore\nPrice: 0 AC",
+    status: "source_read"
+  },
+  "calendar-obsidian-paladin-chronomancer": {
+    classId: "calendar-obsidian-paladin-chronomancer",
+    name: "Obsidian Paladin Chronomancer",
+    sourceUrl: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class"
+    ],
+    sameSkillVariants: [
+      {
+        name: "Paladin Chronomancer (Class)",
+        url: "https://aqwwiki.wikidot.com/paladin-chronomancer-class"
+      }
+    ],
+    sourceHash: "6b7340f64c1b3966ea87ed6e961e4a8bc6176f6d94abc53276dce36e1f942326",
+    portraitUrl: "https://i.imgur.com/XXY9LVY.png",
+    location: "Locations:\n\n2023 Calendar - Book of Lore \n2023 Collector's Calendar - Book of Lore \n2023 Timelock Key (Shop) - HeroMart\nHeroPoints Merge - HeroMart\n\nPrice:\n\n0 AC\nMerge the following:\n\nHeroPoint x5",
+    status: "source_read"
+  },
+  "calendar-paladin-chronomancer": {
+    classId: "calendar-paladin-chronomancer",
+    name: "Paladin Chronomancer",
+    sourceUrl: "https://aqwwiki.wikidot.com/paladin-chronomancer-class",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/paladin-chronomancer-class"
+    ],
+    sameSkillVariants: [
+      {
+        name: "Obsidian Paladin Chronomancer (Class)",
+        url: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class"
+      }
+    ],
+    sourceHash: "8b41eb2a182327902d7bcc3658ed289ea2f8157aee876c640e957d6a1a91a916",
+    portraitUrl: "https://i.imgur.com/cDPj0yY.png",
+    location: "Locations:\n\n2023 Calendar - Book of Lore\n2023 Collector's Calendar - Book of Lore\n\nPrice: 0 AC",
+    status: "source_read"
+  },
+  swordmaster: {
+    classId: "swordmaster",
+    name: "SwordMaster",
+    sourceUrl: "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+    sourceHash: "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+    sameSkillVariants: [
+      {
+        name: "SwordMaster (Class) (AC)",
+        url: "https://aqwwiki.wikidot.com/swordmaster-class-ac"
+      },
+      {
+        name: "SwordMaster (Class) (Merge)",
+        url: "https://aqwwiki.wikidot.com/swordmaster-class-merge"
+      },
+      {
+        name: "BladeMaster (Class) (0 AC)",
+        url: "https://aqwwiki.wikidot.com/blademaster-class-0-ac"
+      },
+      {
+        name: "BladeMaster (Class) (AC)",
+        url: "https://aqwwiki.wikidot.com/blademaster-class-ac"
+      }
+    ],
+    status: "verified",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/swordmaster-class-ac"
+    ]
+  },
+  "infinite-dark-caster": {
+    classId: "infinite-dark-caster",
+    name: "Infinite Dark Caster",
+    sourceUrl: "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+    sourceHash: "f2a133b99a79a4598a2bc78732d047269dcd7180045afa6e55a42da5332dec6e",
+    sameSkillVariants: [
+      {
+        name: "Infinite Legion Dark Caster",
+        url: "https://aqwwiki.wikidot.com/infinite-legion-dark-caster"
+      },
+      {
+        name: "Infinite Dark Caster (AC)",
+        url: "https://aqwwiki.wikidot.com/infinite-dark-caster-ac"
+      },
+      {
+        name: "Infinite Dark Caster (0 AC)",
+        url: "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+      },
+      {
+        name: "Evolved Dark Caster",
+        url: "https://aqwwiki.wikidot.com/evolved-dark-caster"
+      },
+      {
+        name: "Legion Evolved Dark Caster (Class)",
+        url: "https://aqwwiki.wikidot.com/legion-evolved-dark-caster-class"
+      }
+    ],
+    status: "verified",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/infinite-legion-dark-caster"
+    ]
+  },
+  "immortal-dark-caster": {
+    classId: "immortal-dark-caster",
+    name: "Immortal Dark Caster",
+    sourceUrl: "https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac",
+    sourceHash: "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+    sameSkillVariants: [
+      {
+        name: "Immortal Dark Caster (Class) (AC)",
+        url: "https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac"
+      },
+      {
+        name: "Immortal Dark Caster (Class) (0 AC)",
+        url: "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac"
+      },
+      {
+        name: "Dark Caster (Class)",
+        url: "https://aqwwiki.wikidot.com/dark-caster-class"
+      }
+    ],
+    status: "verified",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac"
+    ]
+  },
+  "timeless-dark-caster": {
+    classId: "timeless-dark-caster",
+    name: "Timeless Dark Caster",
+    sourceUrl: "https://aqwwiki.wikidot.com/timeless-dark-caster-ac",
+    sourceHash: "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+    sameSkillVariants: [
+      {
+        name: "Timeless Dark Caster (AC)",
+        url: "https://aqwwiki.wikidot.com/timeless-dark-caster-ac"
+      },
+      {
+        name: "Timeless Dark Caster (0 AC)",
+        url: "https://aqwwiki.wikidot.com/timeless-dark-caster-0-ac"
+      },
+      {
+        name: "Timeless Dark Caster (Quest)",
+        url: "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+      },
+      {
+        name: "Arcane Dark Caster",
+        url: "https://aqwwiki.wikidot.com/arcane-dark-caster"
+      },
+      {
+        name: "Mystical Dark Caster",
+        url: "https://aqwwiki.wikidot.com/mystical-dark-caster"
+      }
+    ],
+    status: "verified",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/timeless-dark-caster-ac"
+    ]
+  },
+  "swordmaster-assassin": {
+    classId: "swordmaster-assassin",
+    name: "SwordMaster Assassin",
+    sourceUrl: "https://aqwwiki.wikidot.com/swordmaster-assassin-ac",
+    sourceHash: "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+    sameSkillVariants: [
+      {
+        name: "SwordMaster Assassin (AC)",
+        url: "https://aqwwiki.wikidot.com/swordmaster-assassin-ac"
+      },
+      {
+        name: "SwordMaster Assassin (0 AC)",
+        url: "https://aqwwiki.wikidot.com/swordmaster-assassin-0-ac"
+      },
+      {
+        name: "BladeMaster Assassin",
+        url: "https://aqwwiki.wikidot.com/blademaster-assassin"
+      }
+    ],
+    status: "verified",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/swordmaster-assassin-ac"
+    ]
+  },
+  "legion-swordmaster-assassin": {
+    classId: "legion-swordmaster-assassin",
+    name: "Legion SwordMaster Assassin",
+    sourceUrl: "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+    sourceHash: "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+    sameSkillVariants: [
+      {
+        name: "Legion SwordMaster Assassin",
+        url: "https://aqwwiki.wikidot.com/legion-swordmaster-assassin"
+      },
+      {
+        name: "Legion BladeMaster Assassin",
+        url: "https://aqwwiki.wikidot.com/legion-blademaster-assassin"
+      }
+    ],
+    status: "verified",
+    candidateUrls: [
+      "https://aqwwiki.wikidot.com/legion-swordmaster-assassin"
+    ]
+  }
+};
+
+// src/features/classes/useClassBody.ts
+import { useEffect as useEffect5, useState as useState11 } from "react";
+
+// src/lib/imported.ts
+function initialImportedBody() {
+  if (typeof document === "undefined") return globalThis.__AQW_BODY__ || null;
+  const element = document.getElementById("aqw-page-data");
+  if (!element) return null;
+  try {
+    return JSON.parse(element.textContent || "null");
+  } catch {
+    return null;
+  }
+}
+
+// src/features/classes/useClassBody.ts
+function useClassBody(profile) {
+  const [body, setBody] = useState11(() => {
+    const seed = initialImportedBody();
+    return isClassBody(seed, profile.id) ? seed : null;
+  });
+  const [error, setError] = useState11("");
+  const [attempt, setAttempt] = useState11(0);
+  useEffect5(() => {
+    if (body) return;
+    const controller = new AbortController();
+    fetch(profile.bodyUrl, { signal: controller.signal }).then((r) => {
+      if (!r.ok) throw Error("Kh\xF4ng t\u1EA3i \u0111\u01B0\u1EE3c n\u1ED9i dung Class.");
+      return r.json();
+    }).then((value) => {
+      if (!isClassBody(value, profile.id))
+        throw Error("N\u1ED9i dung Class ch\u01B0a h\u1EE3p l\u1EC7.");
+      setBody(value);
+      setError("");
+    }).catch((e) => {
+      if (e.name !== "AbortError") setError(e.message);
+    });
+    return () => controller.abort();
+  }, [body, profile, attempt]);
+  return { body, error, retry: () => setAttempt((n) => n + 1) };
+}
+
+// src/features/ultra/tactical-rotation.ts
+var skillList = String.raw`[2-5](?:(?:\s*[-→/,]\s*|\s+(?:và\s+)?)[2-5])*`;
+var prebuff = new RegExp(String.raw`^pre[- ]?buff\s*(?:với\s+)?(?:skill\s+)?(${skillList})(?=$|[,. ;])`, "i");
+var opening = new RegExp(String.raw`^(?:combo\s*(?:mở đầu\s*)?(?:[:=]|với|bằng)?\s*|mở đầu\s*(?:với|bằng|:)?\s*|dùng\s+|sử dụng\s+)(${skillList})(?=$|[,. (;])`, "i");
+var followingCombo = new RegExp(String.raw`^\s*(?:sau đó(?:\s+thì)?\s+)?(?:l[ặậ]p lại\s+(?:rotation\s+|combo\s+)?|(?:(?:chỉ|thì)\s+)?spam\s+(?:skill\s+)?)(${skillList})(?=$|[,. (;])`, "i");
+var compoundToken = String.raw`(?:[2-5]|\([2-5]\)|\[${skillList}\]\s*×\d+)`;
+var compoundRun = String.raw`${compoundToken}(?:\s*[-→]\s*${compoundToken})*`;
+var compoundOpening = new RegExp(String.raw`^(?:(?:dùng|sử dụng)\s+)?combo\s*:?\s*(${compoundRun})(?=$|[., (;])`, "i");
+var phaseOneRun = new RegExp(String.raw`^(Phase 1: Riêng Phase này không sử dụng skill 4, thay vào đó dùng)\s+(${compoundRun})(?=$|[., (;])`, "i");
+var cooldownUse = new RegExp(String.raw`^sau đó(?:\s+thì)?\s+dùng\s+(${skillList})\s+`, "i");
+var cooldownFollow = new RegExp(String.raw`^đến khi(?: nào)?\s+(?:skill\s+)?([2-5])\s+(?:CD(?: xong)?|hồi xong)\s+thì\s+(?:(?:ngay(?: lập tức| lặp tức))\s+)?dùng\s+(${skillList})(?=$|[,. ;])`, "i");
+var focusCycle = /^Cách loop Focus\/Taunt: Dùng skill ([2-5]) đầu tiên, đến khi CD được gần (\d+\/\d+) thì dùng SoE, canh CD SoE gần đến (\d+\/\d+) mới dùng lại \1\. Sau đó cứ lập lại\.$/i;
+var numbers = (text2) => (text2.match(/[2-5]/g) ?? []).map(Number);
+var clean = (text2) => text2.trim().replace(/^[,.;:\s]+/, "").trim();
+var slot = (capture) => Number(capture.match(/[2-5]/)?.[0]);
+function inlineSkillRuns(text2) {
+  const runs = [];
+  let end = 0;
+  const explicitRun = /(?:dùng(?: lại)?|xài|spam|skill|mở đầu(?: với)?|combo)\s+(?:skill\s+)?([2-5](?:\s*[-→]\s*[2-5])+)(?=$|[\s.,;)])/gi;
+  for (const match of text2.matchAll(explicitRun)) {
+    const from = match.index + match[0].length - match[1].length;
+    runs.push({ text: text2.slice(end, from) }, { steps: numbers(match[1]) });
+    end = from + match[1].length;
+  }
+  return [...runs, { text: text2.slice(end) }];
+}
+function situational(text2) {
+  const cycle = text2.match(focusCycle);
+  if (cycle) {
+    return { text: text2, taunt: true, tauntCycle: { skill: Number(cycle[1]), skillCooldown: cycle[2], scrollCooldown: cycle[3] } };
+  }
+  const taunt = /\b(?:taunt|taunter|SoE)\b|Scroll of Enrage|\bFocus\b/i.test(text2) && /giữ|dùng|luân phiên|đảm nhận|thực hiện|phối hợp|bàn giao|dự phòng|so le|loop|hồi|ngưng|trống|đè/i.test(text2);
+  if (taunt) return { text: text2, taunt, useScroll: /\bSoE\b|Scroll of Enrage/i.test(text2) };
+  const heal = text2.match(/(?:heal|hồi máu)\s*(?:skill\s*)?([2-5])\b|(?:skill\s*|dùng(?:\s+lại)?\s+)([2-5])\b[^.!;]{0,25}(?:heal|hồi máu)/i);
+  if (heal) return { skill: slot(heal[0]), label: "Heal", text: text2 };
+  const response = text2.match(/(?:skill\s+([2-5])|(?:dừng|giữ lại|chỉ dùng|dùng lại|ngừng dùng)\s+([2-5]))\b/i);
+  return response ? { skill: slot(response[0]), text: text2 } : { text: text2 };
+}
+function presentPhaseRotation(sequence, notes, openingPhase, classId) {
+  const prep = notes.match(/\bpre[- ]?buff\s*(?:với\s+)?((?:[2-5])(?:(?:\s*[-→/,]\s*|\s+và\s+)[2-5])*)/i);
+  let text2 = prep ? clean(notes.replace(prep[0], "")) : notes;
+  if (prep) text2 = text2.replace(/^Thay PCM ở Team 3:\s*;/, "Thay PCM \u1EDF Team 3.");
+  const contextual = /archpaladin|paladin-chronomancer|arcana-invoker/.test(classId);
+  const priority = /lightcaster/.test(classId);
+  const verifiedOpening = openingPhase && /paladin-chronomancer|arcana-invoker/.test(classId);
+  const steps = contextual && !verifiedOpening ? [] : sequence.map(Number);
+  if (steps.length && !priority) {
+    const run = steps.join(String.raw`\s*→\s*`);
+    text2 = text2.replace(new RegExp(String.raw`(?:\b(?:mở|dùng)\s+|^)${run}(?=\s*[;,.])`, "i"), "").replace(/\s+([,;])/g, "$1");
+    text2 = clean(text2);
+  }
+  if (priority) text2 = text2.replace(/^dùng chính 2\/3\/5[,;]\s*/i, "");
+  const commands = text2.split(/(?<=[.!?])\s+(?=[A-ZÀ-Ỹ])|;\s*/).map(clean).filter(Boolean);
+  return {
+    prebuff: prep && openingPhase ? numbers(prep[1]) : [],
+    combos: steps.length ? [{ steps, mode: priority ? "priority" : "sequence", label: verifiedOpening ? "M\u1EDF \u0111\u1EA7u" : void 0 }] : [],
+    notes: commands.map(situational)
+  };
+}
+
+// src/features/ultra/TacticalFormation.tsx
+import { Fragment as Fragment6, jsx as jsx15, jsxs as jsxs14 } from "react/jsx-runtime";
+var tacticalClassKey = (value) => value.replace(/\([^)]*\)/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+function tacticalProfile(classId, name) {
+  return classProfiles.find((profile) => profile.id === classId || profile.slug === classId) ?? classProfiles.find(
+    (profile) => classIdentity(profile.id, name) || [...profile.name.split(" - "), ...profile.aliases].some(
+      (alias) => tacticalClassKey(alias) === tacticalClassKey(name)
+    )
+  );
+}
+function calendarVariant(profile, name) {
+  const variant = calendarFamily(profile.id)?.variants.find((entry) => tacticalClassKey(entry.name) === tacticalClassKey(name));
+  return variant && calendar_variant_runtime_default[variant.id];
+}
+function hasOwnProfile(profile, name) {
+  const identity = classIdentity(profile.id, name);
+  return identity ? identity.primary : tacticalClassKey(profile.name.split(" - ")[0]) === tacticalClassKey(name);
+}
+function hasVerifiedSkillProfile(profile, name) {
+  const registry = classes;
+  return hasOwnProfile(profile, name) || calendarVariant(profile, name) || registry[profile.id]?.sameSkillVariants?.some((variant) => tacticalClassKey(variant.name) === tacticalClassKey(name));
+}
+function Portrait({ profile, name }) {
+  const nameKey = tacticalClassKey(name);
+  const variantPortrait = profile && calendarVariant(profile, name)?.portrait;
+  const specific = variantPortrait ?? art_runtime_default.find((entry) => entry.classId === profile?.id && entry.verificationStatus === "verified" && entry.usageStatus === "approved_noncommercial" && tacticalClassKey(entry.variantName.replace(/\s*·\s*(Male|Female)$/i, "")) === nameKey);
+  const [failed, setFailed] = useState12(false);
+  if (specific && !failed) return /* @__PURE__ */ jsx15("img", { src: specific.imagePath, width: specific.width, height: specific.height, loading: "lazy", decoding: "async", alt: "", onError: () => setFailed(true) });
+  if (!specific && profile && hasOwnProfile(profile, name)) return /* @__PURE__ */ jsx15(ClassAsset, { id: profile.image, compact: true, name });
+  return /* @__PURE__ */ jsx15(UserRound3, { size: 24, "aria-hidden": "true" });
+}
+function tacticalAbbreviation(choice) {
+  const profile = tacticalProfile(choice.classId, choice.name);
+  const identity = profile && classIdentity(profile.id, choice.name);
+  return identity?.primaryAbbreviation || choice.abbreviation || choice.name;
+}
+function FormationCard({ position, current, primary, choices, role, selected, onSelect, onReplace, children }) {
+  const profile = tacticalProfile(current.classId, current.name);
+  return /* @__PURE__ */ jsxs14("div", { className: `formation-slot tactical-card${selected ? " is-selected" : ""}`, children: [
+    /* @__PURE__ */ jsxs14("button", { type: "button", className: "formation-primary", "aria-pressed": selected, onClick: onSelect, children: [
+      /* @__PURE__ */ jsx15("span", { className: "tactical-portrait", "aria-hidden": "true", children: /* @__PURE__ */ jsx15(Portrait, { profile, name: current.name }, current.classId) }),
+      /* @__PURE__ */ jsxs14("span", { children: [
+        /* @__PURE__ */ jsxs14("small", { children: [
+          "V\u1ECB tr\xED ",
+          position
+        ] }),
+        /* @__PURE__ */ jsx15("strong", { children: current.name }),
+        /* @__PURE__ */ jsx15("small", { children: role })
+      ] })
+    ] }),
+    children,
+    choices.length > 1 ? /* @__PURE__ */ jsx15("div", { className: "formation-alternatives", role: "group", "aria-label": `Class thay th\u1EBF v\u1ECB tr\xED ${position}`, children: choices.map((option) => /* @__PURE__ */ jsxs14(
+      "button",
+      {
+        type: "button",
+        title: option.name,
+        "aria-label": `${option.name} \xB7 ${option.classId === primary ? "Class ch\xEDnh" : "Class thay th\u1EBF"}`,
+        "aria-pressed": current.classId === option.classId,
+        "data-primary": option.classId === primary || void 0,
+        onClick: () => onReplace(option.classId),
+        children: [
+          tacticalAbbreviation(option),
+          /* @__PURE__ */ jsxs14("span", { className: "tactical-choice-label", "aria-hidden": "true", children: [
+            option.name,
+            option.classId === primary ? " \xB7 ch\xEDnh" : ""
+          ] })
+        ]
+      },
+      option.classId
+    )) }) : /* @__PURE__ */ jsx15("span", { className: "tactical-class-abbreviation", children: tacticalAbbreviation(current) })
+  ] });
+}
+function RotationHeader({ name, role, context }) {
+  return /* @__PURE__ */ jsx15("header", { className: "tactical-rotation-header", children: /* @__PURE__ */ jsxs14("div", { children: [
+    context && /* @__PURE__ */ jsx15("span", { children: context }),
+    /* @__PURE__ */ jsxs14("div", { className: "tactical-role-heading", children: [
+      /* @__PURE__ */ jsx15("h4", { children: name }),
+      role && /* @__PURE__ */ jsxs14("span", { children: [
+        "\xB7 ",
+        role
+      ] })
+    ] })
+  ] }) });
+}
+function RotationContent({ presentation, skills }) {
+  const id = useId4();
+  const [selected, setSelected] = useState12();
+  const skillFor = (ref) => {
+    const matches = skills.filter((skill) => !skill.passive && !skill.quarantined && (skill.verificationStatus === "verified" || skill.classId === "aegirs-unnamed-hunter" && skill.conceptImage) && (typeof ref === "number" ? skill.skillNumber === ref : tacticalClassKey(skill.name) === tacticalClassKey(ref)));
+    return matches.length === 1 ? matches[0] : void 0;
+  };
+  const scrollToken = /* @__PURE__ */ jsxs14("span", { className: "tactical-item-token", title: "Scroll of Enrage (SoE) \xB7 \u1EA3nh v\u1EADt ph\u1EA9m ch\u01B0a c\xF3 trong registry", children: [
+    /* @__PURE__ */ jsx15(ScrollText, { size: 16, "aria-hidden": "true" }),
+    /* @__PURE__ */ jsx15("span", { children: "SoE" }),
+    /* @__PURE__ */ jsx15("span", { className: "sr-only", children: "Scroll of Enrage" })
+  ] });
+  const skillButton = (ref) => {
+    const item = ref === 6 && presentation.classConsumable;
+    if (item) {
+      const show = () => setSelected({ id: item.name, name: item.name, description: item.summary });
+      return /* @__PURE__ */ jsxs14(
+        "button",
+        {
+          type: "button",
+          "aria-label": `Slot 6 \xB7 ${item.name}`,
+          "aria-controls": id,
+          "aria-expanded": selected?.id === item.name,
+          onFocus: show,
+          onClick: show,
+          children: [
+            /* @__PURE__ */ jsx15("img", { src: item.image, alt: "", width: 32, height: 32 }),
+            /* @__PURE__ */ jsx15("span", { "aria-hidden": "true", children: "6" })
+          ]
+        }
+      );
+    }
+    const skill = skillFor(ref);
+    if (!skill) return typeof ref === "number" ? /* @__PURE__ */ jsx15(
+      "span",
+      {
+        className: "tactical-slot-pending",
+        role: "img",
+        "aria-label": `Ph\xEDm ${ref} \xB7 ch\u01B0a c\xF3 icon x\xE1c minh`,
+        title: "Ch\u01B0a c\xF3 icon x\xE1c minh",
+        children: ref
+      }
+    ) : /* @__PURE__ */ jsx15("span", { className: "tactical-unresolved-skill", children: ref });
+    const exactImage = Boolean(skill.classId === "aegirs-unnamed-hunter" && skill.conceptImage) || skill.iconAsset?.verificationStatus === "verified" && skill.iconAsset.usageStatus === "approved_noncommercial" && skill.iconAsset.skillId === skill.id && skill.iconAsset.classId === skill.classId;
+    return /* @__PURE__ */ jsxs14(
+      "button",
+      {
+        type: "button",
+        title: `${skill.name} \xB7 ${skill.effectType || skill.description}`,
+        "aria-label": `Skill ${skill.skillNumber} \xB7 ${skill.name}`,
+        "aria-controls": id,
+        "aria-expanded": selected?.id === skill.id,
+        onFocus: () => setSelected(skill),
+        onClick: () => setSelected(skill),
+        children: [
+          exactImage ? /* @__PURE__ */ jsx15(SkillIcon, { skill }) : /* @__PURE__ */ jsx15("span", { className: "tactical-slot-pending", role: "img", "aria-label": "Ch\u01B0a c\xF3 icon x\xE1c minh", children: skill.skillNumber }),
+          exactImage && /* @__PURE__ */ jsx15("span", { "aria-hidden": "true", children: skill.skillNumber })
+        ]
+      }
+    );
+  };
+  const arrow = /* @__PURE__ */ jsx15("span", { "aria-hidden": "true", children: "\u2192" });
+  const skillList2 = (steps, mode) => /* @__PURE__ */ jsx15("ol", { className: "tactical-rotation-sequence", children: steps.map((ref, index) => /* @__PURE__ */ jsxs14("li", { children: [
+    index > 0 && (mode === "ordered" ? arrow : mode === "alternating" ? /* @__PURE__ */ jsx15(ArrowLeftRight, { size: 13, "aria-hidden": "true" }) : null),
+    typeof ref !== "object" ? skillButton(ref) : ref.kind === "repeat" ? /* @__PURE__ */ jsxs14("span", { className: "tactical-repeat-group", role: "group", "aria-label": `L\u1EB7p ${ref.times} l\u1EA7n`, children: [
+      ref.skills.map((skill, i) => /* @__PURE__ */ jsxs14("span", { children: [
+        i > 0 && arrow,
+        skillButton(skill)
+      ] }, i)),
+      /* @__PURE__ */ jsxs14("small", { children: [
+        "\xD7",
+        ref.times
+      ] })
+    ] }) : /* @__PURE__ */ jsxs14("span", { className: "tactical-optional-step", title: "Skill t\xF9y t\xECnh hu\u1ED1ng", children: [
+      skillButton(ref.skill),
+      " ",
+      /* @__PURE__ */ jsx15("small", { children: "T\xF9y t\xECnh hu\u1ED1ng" })
+    ] })
+  ] }, index)) });
+  const tauntNotes = presentation.notes.filter((note) => note.taunt);
+  const otherNotes = presentation.notes.filter((note) => !note.taunt);
+  const notes = (entries) => /* @__PURE__ */ jsx15("ul", { className: "tactical-skill-notes", children: entries.map(({ skill, label, text: text2, useScroll, tauntCycle }, i) => {
+    const runs = inlineSkillRuns(text2);
+    return /* @__PURE__ */ jsx15("li", { children: tauntCycle ? /* @__PURE__ */ jsx15("figure", { className: "tactical-taunt-cycle", "aria-label": text2, title: text2, children: /* @__PURE__ */ jsxs14("div", { className: "tactical-action-line tactical-rotation-sequence", children: [
+      skillButton(tauntCycle.skill),
+      arrow,
+      /* @__PURE__ */ jsxs14("span", { children: [
+        /* @__PURE__ */ jsx15(Clock3, { size: 14, "aria-hidden": "true" }),
+        " CD ",
+        tauntCycle.skill,
+        " g\u1EA7n ",
+        tauntCycle.skillCooldown
+      ] }),
+      arrow,
+      scrollToken,
+      arrow,
+      /* @__PURE__ */ jsxs14("span", { children: [
+        /* @__PURE__ */ jsx15(Clock3, { size: 14, "aria-hidden": "true" }),
+        " CD SoE g\u1EA7n ",
+        tauntCycle.scrollCooldown
+      ] }),
+      arrow,
+      skillButton(tauntCycle.skill),
+      " ",
+      /* @__PURE__ */ jsx15(Repeat22, { size: 14, "aria-label": "L\u1EB7p l\u1EA1i" })
+    ] }) }) : /* @__PURE__ */ jsxs14(Fragment6, { children: [
+      skill !== void 0 && runs.length === 1 && /* @__PURE__ */ jsx15("span", { className: "tactical-rotation-sequence", children: skillButton(skill) }),
+      useScroll && scrollToken,
+      /* @__PURE__ */ jsxs14("span", { children: [
+        label && /* @__PURE__ */ jsxs14("strong", { children: [
+          label,
+          " \xB7 "
+        ] }),
+        runs.map((part, index) => "steps" in part && part.steps ? /* @__PURE__ */ jsx15("span", { className: "tactical-inline-run tactical-rotation-sequence", children: part.steps.map((slot2, position) => /* @__PURE__ */ jsxs14("span", { children: [
+          position > 0 && arrow,
+          skillButton(slot2)
+        ] }, position)) }, index) : /* @__PURE__ */ jsx15("span", { children: part.text }, index))
+      ] })
+    ] }) }, i);
+  }) });
+  return /* @__PURE__ */ jsxs14("div", { className: "tactical-rotation-parts", children: [
+    presentation.prebuff.length > 0 && /* @__PURE__ */ jsxs14("section", { children: [
+      /* @__PURE__ */ jsx15("h5", { children: "Prebuff" }),
+      skillList2(presentation.prebuff, "ordered")
+    ] }),
+    presentation.combos.length > 0 && /* @__PURE__ */ jsxs14("section", { children: [
+      /* @__PURE__ */ jsx15("h5", { children: "Combo" }),
+      presentation.combos.map((combo, i) => /* @__PURE__ */ jsxs14("div", { className: "tactical-combo", title: combo.cooldown?.source, children: [
+        combo.label && /* @__PURE__ */ jsx15("small", { children: combo.label }),
+        /* @__PURE__ */ jsxs14("div", { children: [
+          skillList2(combo.steps, combo.mode === "spam" && combo.cooldown ? "alternating" : combo.mode === "sequence" || combo.mode === "loop" ? "ordered" : "priority"),
+          combo.mode === "loop" && /* @__PURE__ */ jsxs14("small", { children: [
+            /* @__PURE__ */ jsx15(Repeat22, { size: 14, "aria-hidden": "true" }),
+            " LOOP"
+          ] }),
+          combo.mode === "spam" && /* @__PURE__ */ jsx15("small", { children: "SPAM" }),
+          combo.mode === "priority" && /* @__PURE__ */ jsx15("small", { children: "\u01AFu ti\xEAn" })
+        ] }),
+        combo.cooldown && /* @__PURE__ */ jsxs14("div", { className: "tactical-cooldown tactical-rotation-sequence", "aria-label": combo.cooldown.source, children: [
+          /* @__PURE__ */ jsx15(Clock3, { size: 16, "aria-hidden": "true" }),
+          " ",
+          skillButton(combo.cooldown.skill),
+          /* @__PURE__ */ jsx15("span", { children: "s\u1EB5n s\xE0ng" }),
+          arrow,
+          skillList2(combo.cooldown.then, "ordered")
+        ] })
+      ] }, i))
+    ] }),
+    presentation.warnings?.map((warning) => /* @__PURE__ */ jsx15("p", { className: "tactical-rotation-warning", children: warning }, warning)),
+    tauntNotes.length > 0 && /* @__PURE__ */ jsxs14("details", { className: "tactical-rotation-fold", children: [
+      /* @__PURE__ */ jsx15("summary", { children: "Loop Taunt" }),
+      notes(tauntNotes)
+    ] }),
+    otherNotes.length > 0 && /* @__PURE__ */ jsxs14("details", { className: "tactical-rotation-fold", children: [
+      /* @__PURE__ */ jsx15("summary", { children: "L\u01B0u \xFD kh\xE1c" }),
+      notes(otherNotes)
+    ] }),
+    /* @__PURE__ */ jsx15("div", { id, className: "tactical-skill-preview", hidden: !selected, children: selected && /* @__PURE__ */ jsxs14(Fragment6, { children: [
+      /* @__PURE__ */ jsx15("strong", { children: selected.name }),
+      /* @__PURE__ */ jsx15("p", { children: selected.description })
+    ] }) })
+  ] });
+}
+function ProfileRotation({ profile, className, presentation }) {
+  const variant = calendarVariant(profile, className);
+  const bodyProfile = variant ? classProfiles.find((entry) => entry.id === primaryCalendarClass(profile.id)) ?? profile : profile;
+  const { body, error, retry } = useClassBody(bodyProfile);
+  const skills = (body?.skills ?? []).map((skill) => {
+    const override = variant?.skillNameOverrides.find((entry) => entry.skillId === skill.id);
+    return override ? { ...skill, name: override.name } : skill;
+  });
+  return /* @__PURE__ */ jsxs14(Fragment6, { children: [
+    /* @__PURE__ */ jsx15(RotationContent, { presentation: presentation(body), skills }),
+    error && /* @__PURE__ */ jsxs14("p", { children: [
+      error,
+      " ",
+      /* @__PURE__ */ jsx15("button", { type: "button", onClick: retry, children: "Th\u1EED l\u1EA1i" })
+    ] }),
+    /* @__PURE__ */ jsx15("a", { className: "tactical-source", href: `/class/${profile.slug}`, children: "M\u1EDF Class Codex" })
+  ] });
+}
+function TacticalRotation({ profile, className, presentation }) {
+  if (profile && hasVerifiedSkillProfile(profile, className)) {
+    return /* @__PURE__ */ jsx15(ProfileRotation, { profile, className, presentation }, profile.id + className);
+  }
+  return /* @__PURE__ */ jsxs14(Fragment6, { children: [
+    /* @__PURE__ */ jsx15(RotationContent, { presentation: presentation(null), skills: [] }),
+    profile && /* @__PURE__ */ jsx15("a", { className: "tactical-source", href: `/class/${profile.slug}`, children: "M\u1EDF Class Codex" })
+  ] });
+}
+
+// src/features/ultra/Teams.tsx
+import { Fragment as Fragment7, jsx as jsx16, jsxs as jsxs15 } from "react/jsx-runtime";
+
+// src/features/ultra/TacticalBoard.tsx
+import { jsx as jsx17, jsxs as jsxs16 } from "react/jsx-runtime";
+
+// src/features/ultra/SpeakerTutorial.tsx
+import { Crosshair as Crosshair4, TriangleAlert as TriangleAlert2, Shield as Shield3, Repeat, ArrowDown } from "lucide-react";
+import { jsx as jsx18, jsxs as jsxs17 } from "react/jsx-runtime";
+
+// src/content/ultra/thaluneth-equipment.json
+var thaluneth_equipment_default = {
+  source: "aqwvnc-editor-thaluneth-progression",
+  bossId: "ultra-thaluneth",
+  map: "ultrathaluneth",
+  materialAliases: {
+    "seaborn-insignia": "seaborn-insigina"
+  },
+  items: [
+    {
+      routeId: "ish-v7-greatsword",
+      farmId: "greatsword-of-aegir-nameless-hunter",
+      name: "Greatsword of Aegir Nameless Hunter",
+      category: "Weapons",
+      subtype: "Sword",
+      level: 95,
+      boost: {
+        value: 51,
+        targetType: "All Damage"
+      },
+      stable: true,
+      baseDamage: "30-30",
+      artwork: {
+        id: "thaluneth-greatsword-h01-a",
+        imagePath: "/images/aqw/thaluneth/unnamed-aegirs-hunter-greatsword-h01-a.png",
+        width: 5719,
+        height: 2056,
+        fileHash: "bb6adcd77df93891d327f111546f3c09bc64e2b3f9e62729d2b6e372918da231",
+        source: "user-provided:working-tree-thaluneth-greatsword-art",
+        originalFilename: "unnamed-aegirs-hunter-greatsword-h01-a.png"
+      },
+      materials: [
+        {
+          itemId: "seaborn-insignia",
+          name: "Deep Insignia",
+          quantity: 5
+        },
+        {
+          itemId: "nameless-sword-bag",
+          name: "Nameless Sword Bag",
+          quantity: 1
+        }
+      ]
+    },
+    {
+      routeId: "ish-v7-armor",
+      farmId: "aegir-nameless-hunter-armor",
+      name: "Aegir Nameless Hunter",
+      category: "Armors",
+      level: 80,
+      boost: {
+        value: 50,
+        targetType: "Chaos, Dragon, Elemental, Human, and Undead monsters"
+      },
+      stable: false,
+      artwork: {
+        id: "aegir-concept-portrait"
+      },
+      materials: [
+        {
+          itemId: "endless-dream",
+          name: "Endless Dream",
+          quantity: 1
+        },
+        {
+          itemId: "hopeless-life",
+          name: "Hopeless Life",
+          quantity: 1
+        },
+        {
+          itemId: "loneliness-soul",
+          name: "Loneliness Soul",
+          quantity: 1
+        },
+        {
+          itemId: "pure-love",
+          name: "Pure Love",
+          quantity: 1
+        }
+      ]
+    }
+  ]
+};
+
+// src/lib/farm-catalog.mjs
+var farmTypes = Object.freeze([
+  { id: "weapon", label: "Weapons" },
+  { id: "armor", label: "Armors" },
+  { id: "helm", label: "Helms" },
+  { id: "cape", label: "Capes / Back Items" },
+  { id: "pet", label: "Pets" },
+  { id: "class", label: "Classes" }
+]);
+function farmItemHref(id) {
+  return "/farm/item/" + id;
+}
+
+// src/features/ultra/thaluneth-equipment.tsx
+import { Package } from "lucide-react";
+import { jsx as jsx19, jsxs as jsxs18 } from "react/jsx-runtime";
+var THALUNETH_EQUIPMENT_SOURCE = thaluneth_equipment_default.source;
+var definitions = thaluneth_equipment_default.items.map(({ artwork, materials, ...item }) => ({
+  ...item,
+  baseDamage: item.baseDamage,
+  artwork: artwork.id === aegir_portrait_default.id ? aegir_portrait_default : artwork,
+  materials: materials.map((material) => ({ ...material, source: THALUNETH_EQUIPMENT_SOURCE }))
+}));
+var normalize2 = (name) => name.normalize("NFKC").replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim().toLowerCase();
+function thalunethEquipmentFor(bossSlug, name) {
+  if (bossSlug !== "ultra-thaluneth" || !name) return void 0;
+  return definitions.find((d) => normalize2(d.name) === normalize2(name));
+}
+function thalunethRouteWithProgression(bossSlug, route) {
+  const definition = thalunethEquipmentFor(bossSlug, route.itemName);
+  if (!definition) return route;
+  const quests = definition.materials.map((m) => ({
+    // Keep V10.6 keys, independently scoped by boss and route in progressKey.
+    id: `collect-${m.itemId}`,
+    name: `${m.name} \xD7${m.quantity}`,
+    repeatability: "once",
+    dependencies: [],
+    requirements: [`Thu th\u1EADp ${m.name} \xD7${m.quantity} cho ${definition.name}.`],
+    items: [`${m.name} \xD7${m.quantity}`],
+    reward: `\u0110\xE3 ho\xE0n t\u1EA5t m\u1ED1c ${m.name} \xD7${m.quantity}`,
+    source: THALUNETH_EQUIPMENT_SOURCE
+  }));
+  return { ...route, source: THALUNETH_EQUIPMENT_SOURCE, quests };
+}
+var THALUNETH_EQUIPMENT_ROUTES = definitions.map((d) => thalunethRouteWithProgression("ultra-thaluneth", {
+  id: d.routeId,
+  itemName: d.name,
+  category: d.category,
+  image: d.artwork?.id,
+  note: d.stable ? "Stable weapon" : "Armor",
+  prerequisites: [],
+  quests: [],
+  rewards: [d.name],
+  source: THALUNETH_EQUIPMENT_SOURCE
+}));
+function ThalunethMaterialRequirements({ bossSlug, name }) {
+  const definition = thalunethEquipmentFor(bossSlug, name);
+  if (!definition) return null;
+  return /* @__PURE__ */ jsxs18("details", { className: "material-requirements", children: [
+    /* @__PURE__ */ jsxs18("summary", { children: [
+      "Nguy\xEAn li\u1EC7u c\u1EA7n thi\u1EBFt",
+      /* @__PURE__ */ jsx19("span", { "aria-hidden": "true", children: "\u2304" })
+    ] }),
+    /* @__PURE__ */ jsx19("ul", { className: "equipment-materials", children: definition.materials.map((m) => /* @__PURE__ */ jsxs18("li", { children: [
+      /* @__PURE__ */ jsx19(Package, { size: 15, "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx19("span", { children: m.name }),
+      /* @__PURE__ */ jsxs18("strong", { children: [
+        "\xD7",
+        m.quantity.toLocaleString("vi-VN")
+      ] })
+    ] }, m.itemId)) }),
+    /* @__PURE__ */ jsx19("a", { href: farmItemHref(definition.farmId), children: "Xem l\u1ED9 tr\xECnh trong Farming" })
+  ] });
+}
+
+// src/content/challenges/equipment.json
+var equipment_default = {
+  entities: {
+    "greatblade-of-the-solstice-moon": {
+      id: "greatblade-of-the-solstice-moon",
+      name: "Greatblade of the Solstice Moon",
+      image: "equipment-greatblade-of-the-solstice-moon",
+      equipmentType: "weapon",
+      category: "weapon",
+      levelRequirement: 70,
+      damageBoost: {
+        value: 25,
+        targetType: "All Monsters",
+        source: "https://aqwwiki.wikidot.com/greatblade-of-the-solstice-moon"
+      },
+      weaponStability: "stable",
+      baseDamage: "30-30",
+      weaponDamageRange: {
+        minimum: 30,
+        maximum: 30,
+        classification: "stable",
+        officialRangeCategory: null,
+        source: "https://aqwwiki.wikidot.com/greatblade-of-the-solstice-moon",
+        verifiedAt: "2026-11-10"
+      },
+      materialRequirements: [
+        {
+          kind: "item",
+          itemId: "blade-of-the-glowing-moon",
+          name: "Blade of the Glowing Moon",
+          quantity: 1,
+          source: "https://aqwwiki.wikidot.com/blade-of-the-glowing-moon"
+        },
+        {
+          kind: "item",
+          itemId: "sliver-of-moonlight",
+          name: "Sliver of Moonlight",
+          quantity: 100,
+          source: "https://aqwwiki.wikidot.com/sliver-of-moonlight"
+        }
+      ],
+      materialTree: {
+        kind: "allOf",
+        requirements: [
+          {
+            kind: "item",
+            itemId: "blade-of-the-glowing-moon",
+            name: "Blade of the Glowing Moon",
+            quantity: 1,
+            source: "https://aqwwiki.wikidot.com/blade-of-the-glowing-moon"
+          },
+          {
+            kind: "item",
+            itemId: "sliver-of-moonlight",
+            name: "Sliver of Moonlight",
+            quantity: 100,
+            source: "https://aqwwiki.wikidot.com/sliver-of-moonlight"
+          }
+        ]
+      },
+      source: "https://aqwwiki.wikidot.com/greatblade-of-the-solstice-moon",
+      lastVerified: "2026-11-10"
+    },
+    "greatblade-of-the-midnight-sun": {
+      id: "greatblade-of-the-midnight-sun",
+      name: "Greatblade of the Midnight Sun",
+      image: "equipment-greatblade-of-the-midnight-sun",
+      equipmentType: "weapon",
+      category: "weapon",
+      levelRequirement: 70,
+      damageBoost: {
+        value: 25,
+        targetType: "All Monsters",
+        source: "https://aqwwiki.wikidot.com/greatblade-of-the-midnight-sun"
+      },
+      weaponStability: "stable",
+      baseDamage: "30-30",
+      weaponDamageRange: {
+        minimum: 30,
+        maximum: 30,
+        classification: "stable",
+        officialRangeCategory: null,
+        source: "https://aqwwiki.wikidot.com/greatblade-of-the-midnight-sun",
+        verifiedAt: "2026-11-10"
+      },
+      materialRequirements: [
+        {
+          kind: "item",
+          itemId: "blade-of-the-burning-sun",
+          name: "Blade of the Burning Sun",
+          quantity: 1,
+          source: "https://aqwwiki.wikidot.com/blade-of-the-burning-sun"
+        },
+        {
+          kind: "item",
+          itemId: "sliver-of-sunlight",
+          name: "Sliver of Sunlight",
+          quantity: 100,
+          source: "https://aqwwiki.wikidot.com/sliver-of-sunlight"
+        }
+      ],
+      materialTree: {
+        kind: "allOf",
+        requirements: [
+          {
+            kind: "item",
+            itemId: "blade-of-the-burning-sun",
+            name: "Blade of the Burning Sun",
+            quantity: 1,
+            source: "https://aqwwiki.wikidot.com/blade-of-the-burning-sun"
+          },
+          {
+            kind: "item",
+            itemId: "sliver-of-sunlight",
+            name: "Sliver of Sunlight",
+            quantity: 100,
+            source: "https://aqwwiki.wikidot.com/sliver-of-sunlight"
+          }
+        ]
+      },
+      source: "https://aqwwiki.wikidot.com/greatblade-of-the-midnight-sun",
+      lastVerified: "2026-11-10"
+    },
+    "greatblade-of-the-entwined-eclipse": {
+      id: "greatblade-of-the-entwined-eclipse",
+      name: "Greatblade of the Entwined Eclipse",
+      image: "equipment-greatblade-of-the-entwined-eclipse",
+      equipmentType: "weapon",
+      category: "weapon",
+      levelRequirement: 95,
+      damageBoost: {
+        value: 51,
+        targetType: "All Monsters",
+        source: "https://aqwwiki.wikidot.com/greatblade-of-the-entwined-eclipse"
+      },
+      weaponStability: "stable",
+      baseDamage: "30-30",
+      weaponDamageRange: {
+        minimum: 30,
+        maximum: 30,
+        classification: "stable",
+        officialRangeCategory: null,
+        source: "https://aqwwiki.wikidot.com/greatblade-of-the-entwined-eclipse",
+        verifiedAt: "2026-11-10"
+      },
+      materialRequirements: [
+        {
+          kind: "item",
+          itemId: "blade-of-the-bound-eclipse",
+          name: "Blade of the Bound Eclipse",
+          quantity: 1,
+          source: "https://aqwwiki.wikidot.com/blade-of-the-bound-eclipse"
+        },
+        {
+          kind: "item",
+          itemId: "greatblade-of-the-solstice-moon",
+          name: "Greatblade of the Solstice Moon",
+          quantity: 1,
+          source: "https://aqwwiki.wikidot.com/greatblade-of-the-solstice-moon"
+        },
+        {
+          kind: "item",
+          itemId: "greatblade-of-the-midnight-sun",
+          name: "Greatblade of the Midnight Sun",
+          quantity: 1,
+          source: "https://aqwwiki.wikidot.com/greatblade-of-the-midnight-sun"
+        },
+        {
+          kind: "item",
+          itemId: "ecliptic-offering",
+          name: "Ecliptic Offering",
+          quantity: 100,
+          source: "https://aqwwiki.wikidot.com/ecliptic-offering"
+        }
+      ],
+      materialTree: {
+        kind: "allOf",
+        requirements: [
+          {
+            kind: "item",
+            itemId: "blade-of-the-bound-eclipse",
+            name: "Blade of the Bound Eclipse",
+            quantity: 1,
+            source: "https://aqwwiki.wikidot.com/blade-of-the-bound-eclipse"
+          },
+          {
+            kind: "item",
+            itemId: "greatblade-of-the-solstice-moon",
+            name: "Greatblade of the Solstice Moon",
+            quantity: 1,
+            source: "https://aqwwiki.wikidot.com/greatblade-of-the-solstice-moon"
+          },
+          {
+            kind: "item",
+            itemId: "greatblade-of-the-midnight-sun",
+            name: "Greatblade of the Midnight Sun",
+            quantity: 1,
+            source: "https://aqwwiki.wikidot.com/greatblade-of-the-midnight-sun"
+          },
+          {
+            kind: "item",
+            itemId: "ecliptic-offering",
+            name: "Ecliptic Offering",
+            quantity: 100,
+            source: "https://aqwwiki.wikidot.com/ecliptic-offering"
+          }
+        ]
+      },
+      source: "https://aqwwiki.wikidot.com/greatblade-of-the-entwined-eclipse",
+      lastVerified: "2026-11-10"
+    }
+  },
+  routes: [
+    {
+      id: "greatblade-of-the-solstice-moon",
+      canonicalId: "greatblade-of-the-solstice-moon",
+      itemName: "Greatblade of the Solstice Moon",
+      image: "equipment-greatblade-of-the-solstice-moon",
+      category: "weapon",
+      note: "Celestial Temple Forge \xB7 Eclipse Ascent",
+      prerequisites: [],
+      quests: [],
+      rewards: [],
+      source: "https://aqwwiki.wikidot.com/greatblade-of-the-solstice-moon"
+    },
+    {
+      id: "greatblade-of-the-midnight-sun",
+      canonicalId: "greatblade-of-the-midnight-sun",
+      itemName: "Greatblade of the Midnight Sun",
+      image: "equipment-greatblade-of-the-midnight-sun",
+      category: "weapon",
+      note: "Celestial Temple Forge \xB7 Eclipse Ascent",
+      prerequisites: [],
+      quests: [],
+      rewards: [],
+      source: "https://aqwwiki.wikidot.com/greatblade-of-the-midnight-sun"
+    },
+    {
+      id: "greatblade-of-the-entwined-eclipse",
+      canonicalId: "greatblade-of-the-entwined-eclipse",
+      itemName: "Greatblade of the Entwined Eclipse",
+      image: "equipment-greatblade-of-the-entwined-eclipse",
+      category: "weapon",
+      note: "Celestial Temple Forge \xB7 Eclipse Ascent",
+      prerequisites: [],
+      quests: [],
+      rewards: [],
+      source: "https://aqwwiki.wikidot.com/greatblade-of-the-entwined-eclipse"
+    }
+  ],
+  assets: [
+    {
+      imagePath: "/images/aqw/challenges/afa443aae08044cce16048fc.png",
+      width: 691,
+      height: 279,
+      sha256: "afa443aae08044cce16048fc066b0a1085608674ea8dff51fb67c6d178b082c0",
+      sourceUrl: "https://aqwwiki.wikidot.com/greatblade-of-the-solstice-moon",
+      verificationStatus: "verified",
+      usageStatus: "approved",
+      policyUrl: "https://www.artix.com/community/brand-and-assets-usage/",
+      id: "equipment-greatblade-of-the-solstice-moon",
+      name: "Greatblade of the Solstice Moon",
+      entity: "greatblade-of-the-solstice-moon",
+      originalImageUrl: "https://imgur.com/BxsuY0C.png",
+      credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
+      usageNote: "Exact item artwork from canonical Wiki item page",
+      localPath: "/images/aqw/challenges/afa443aae08044cce16048fc.png"
+    },
+    {
+      imagePath: "/images/aqw/challenges/e508ae0b91cfbdb99875233f.png",
+      width: 691,
+      height: 279,
+      sha256: "e508ae0b91cfbdb99875233f657ed0e239390d940877efb2fd8c2e4b50b059c1",
+      sourceUrl: "https://aqwwiki.wikidot.com/greatblade-of-the-midnight-sun",
+      verificationStatus: "verified",
+      usageStatus: "approved",
+      policyUrl: "https://www.artix.com/community/brand-and-assets-usage/",
+      id: "equipment-greatblade-of-the-midnight-sun",
+      name: "Greatblade of the Midnight Sun",
+      entity: "greatblade-of-the-midnight-sun",
+      originalImageUrl: "https://imgur.com/CGg35ub.png",
+      credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
+      usageNote: "Exact item artwork from canonical Wiki item page",
+      localPath: "/images/aqw/challenges/e508ae0b91cfbdb99875233f.png"
+    },
+    {
+      imagePath: "/images/aqw/challenges/ea9e9977b56437b88c2f32d3.png",
+      width: 734,
+      height: 312,
+      sha256: "ea9e9977b56437b88c2f32d31c8bf201b52a79608bc19d70573810332b1e1195",
+      sourceUrl: "https://aqwwiki.wikidot.com/greatblade-of-the-entwined-eclipse",
+      verificationStatus: "verified",
+      usageStatus: "approved",
+      policyUrl: "https://www.artix.com/community/brand-and-assets-usage/",
+      id: "equipment-greatblade-of-the-entwined-eclipse",
+      name: "Greatblade of the Entwined Eclipse",
+      entity: "greatblade-of-the-entwined-eclipse",
+      originalImageUrl: "https://imgur.com/ZvvA30n.png",
+      credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
+      usageNote: "Exact item artwork from canonical Wiki item page",
+      localPath: "/images/aqw/challenges/ea9e9977b56437b88c2f32d3.png"
+    }
+  ]
+};
+
+// src/features/ultra/EquipmentMetadata.tsx
+import { ArrowRight as ArrowRight3, Package as Package3, Shield as Shield4, Swords as Swords2 } from "lucide-react";
+
+// src/content/ultra/equipment.json
+var equipment_default2 = {
+  aliases: {
+    "Sin of the Abyss (SoA)": "Sin of the Abyss"
+  },
+  entities: {
+    "exalted-apotheosis": {
+      id: "exalted-apotheosis",
+      name: "Exalted Apotheosis",
+      image: "item-apotheosis",
+      levelRequirement: 95,
+      damageBoost: {
+        value: 51,
+        targetType: "All Damage",
+        source: "https://aqwwiki.wikidot.com/exalted-apotheosis"
+      },
+      weaponStability: "stable",
+      baseDamage: "30-30",
+      materialTree: {
+        kind: "allOf",
+        requirements: [
+          {
+            kind: "item",
+            itemId: "exalted-penultima",
+            name: "Exalted Penultima",
+            quantity: 1,
+            source: "https://aqwwiki.wikidot.com/exalted-apotheosis"
+          },
+          {
+            kind: "item",
+            itemId: "ezrajal-insignia",
+            name: "Ezrajal Insignia",
+            quantity: 4,
+            source: "https://aqwwiki.wikidot.com/exalted-apotheosis"
+          },
+          {
+            kind: "item",
+            itemId: "warden-insignia",
+            name: "Warden Insignia",
+            quantity: 4,
+            source: "https://aqwwiki.wikidot.com/exalted-apotheosis"
+          },
+          {
+            kind: "item",
+            itemId: "engineer-insignia",
+            name: "Engineer Insignia",
+            quantity: 8,
+            source: "https://aqwwiki.wikidot.com/exalted-apotheosis"
+          }
+        ]
+      },
+      materialConfidenceStatus: "verified",
+      materialRequirements: [
+        {
+          kind: "item",
+          itemId: "exalted-penultima",
+          name: "Exalted Penultima",
+          quantity: 1,
+          source: "https://aqwwiki.wikidot.com/exalted-apotheosis"
+        },
+        {
+          kind: "item",
+          itemId: "ezrajal-insignia",
+          name: "Ezrajal Insignia",
+          quantity: 4,
+          source: "https://aqwwiki.wikidot.com/exalted-apotheosis"
+        },
+        {
+          kind: "item",
+          itemId: "warden-insignia",
+          name: "Warden Insignia",
+          quantity: 4,
+          source: "https://aqwwiki.wikidot.com/exalted-apotheosis"
+        },
+        {
+          kind: "item",
+          itemId: "engineer-insignia",
+          name: "Engineer Insignia",
+          quantity: 8,
+          source: "https://aqwwiki.wikidot.com/exalted-apotheosis"
+        }
+      ],
+      source: "https://aqwwiki.wikidot.com/exalted-apotheosis",
+      lastVerified: "2026-11-08",
+      category: "weapon",
+      sourceStatus: "verified",
+      equipmentType: "weapon",
+      boostStatus: "verified",
+      weaponDamageRange: {
+        minimum: 30,
+        maximum: 30,
+        classification: "stable",
+        officialRangeCategory: null,
+        source: "https://aqwwiki.wikidot.com/exalted-apotheosis",
+        verifiedAt: "2026-11-08"
+      },
+      questProgression: [
+        {
+          bossId: "ultra-ezrajal",
+          routeId: "apotheosis"
+        },
+        {
+          bossId: "ultra-warden",
+          routeId: "apotheosis"
+        },
+        {
+          bossId: "ultra-engineer",
+          routeId: "apotheosis"
+        }
+      ]
+    },
+    "dual-exalted-apotheosis": {
+      id: "dual-exalted-apotheosis",
+      name: "Dual Exalted Apotheosis",
+      image: "equipment-dual-exalted-apotheosis",
+      levelRequirement: 95,
+      damageBoost: {
+        value: 51,
+        targetType: "All Damage",
+        source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis"
+      },
+      weaponStability: "stable",
+      baseDamage: "30-30",
+      materialTree: {
+        kind: "allOf",
+        requirements: [
+          {
+            kind: "item",
+            itemId: "exalted-apotheosis",
+            name: "Exalted Apotheosis",
+            quantity: 1,
+            source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis"
+          },
+          {
+            kind: "item",
+            itemId: "ezrajal-insignia",
+            name: "Ezrajal Insignia",
+            quantity: 14,
+            source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis"
+          },
+          {
+            kind: "item",
+            itemId: "warden-insignia",
+            name: "Warden Insignia",
+            quantity: 14,
+            source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis"
+          },
+          {
+            kind: "item",
+            itemId: "engineer-insignia",
+            name: "Engineer Insignia",
+            quantity: 14,
+            source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis"
+          }
+        ]
+      },
+      materialConfidenceStatus: "verified",
+      materialRequirements: [
+        {
+          kind: "item",
+          itemId: "exalted-apotheosis",
+          name: "Exalted Apotheosis",
+          quantity: 1,
+          source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis"
+        },
+        {
+          kind: "item",
+          itemId: "ezrajal-insignia",
+          name: "Ezrajal Insignia",
+          quantity: 14,
+          source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis"
+        },
+        {
+          kind: "item",
+          itemId: "warden-insignia",
+          name: "Warden Insignia",
+          quantity: 14,
+          source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis"
+        },
+        {
+          kind: "item",
+          itemId: "engineer-insignia",
+          name: "Engineer Insignia",
+          quantity: 14,
+          source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis"
+        }
+      ],
+      source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis",
+      lastVerified: "2026-11-08",
+      category: "weapon",
+      sourceStatus: "verified",
+      equipmentType: "weapon",
+      boostStatus: "verified",
+      weaponDamageRange: {
+        minimum: 30,
+        maximum: 30,
+        classification: "stable",
+        officialRangeCategory: null,
+        source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis",
+        verifiedAt: "2026-11-08"
+      }
+    },
+    "exalted-duality": {
+      id: "exalted-duality",
+      name: "Exalted Duality",
+      image: "equipment-exalted-duality",
+      levelRequirement: 95,
+      damageBoost: {
+        value: 40,
+        targetType: "All Damage",
+        source: "https://aqwwiki.wikidot.com/exalted-duality"
+      },
+      weaponStability: "unknown",
+      baseDamage: "27-33",
+      materialTree: {
+        kind: "allOf",
+        requirements: [
+          {
+            kind: "item",
+            itemId: "thaumaturgus-ultima",
+            name: "Thaumaturgus Ultima",
+            quantity: 1,
+            source: "https://aqwwiki.wikidot.com/exalted-duality"
+          },
+          {
+            kind: "item",
+            itemId: "apostate-ultima",
+            name: "Apostate Ultima",
+            quantity: 1,
+            source: "https://aqwwiki.wikidot.com/exalted-duality"
+          },
+          {
+            kind: "item",
+            itemId: "ezrajal-insignia",
+            name: "Ezrajal Insignia",
+            quantity: 4,
+            source: "https://aqwwiki.wikidot.com/exalted-duality"
+          },
+          {
+            kind: "item",
+            itemId: "warden-insignia",
+            name: "Warden Insignia",
+            quantity: 4,
+            source: "https://aqwwiki.wikidot.com/exalted-duality"
+          },
+          {
+            kind: "item",
+            itemId: "engineer-insignia",
+            name: "Engineer Insignia",
+            quantity: 4,
+            source: "https://aqwwiki.wikidot.com/exalted-duality"
+          }
+        ]
+      },
+      materialConfidenceStatus: "verified",
+      materialRequirements: [
+        {
+          kind: "item",
+          itemId: "thaumaturgus-ultima",
+          name: "Thaumaturgus Ultima",
+          quantity: 1,
+          source: "https://aqwwiki.wikidot.com/exalted-duality"
+        },
+        {
+          kind: "item",
+          itemId: "apostate-ultima",
+          name: "Apostate Ultima",
+          quantity: 1,
+          source: "https://aqwwiki.wikidot.com/exalted-duality"
+        },
+        {
+          kind: "item",
+          itemId: "ezrajal-insignia",
+          name: "Ezrajal Insignia",
+          quantity: 4,
+          source: "https://aqwwiki.wikidot.com/exalted-duality"
+        },
+        {
+          kind: "item",
+          itemId: "warden-insignia",
+          name: "Warden Insignia",
+          quantity: 4,
+          source: "https://aqwwiki.wikidot.com/exalted-duality"
+        },
+        {
+          kind: "item",
+          itemId: "engineer-insignia",
+          name: "Engineer Insignia",
+          quantity: 4,
+          source: "https://aqwwiki.wikidot.com/exalted-duality"
+        }
+      ],
+      source: "https://aqwwiki.wikidot.com/exalted-duality",
+      lastVerified: "2026-11-08",
+      category: "weapon",
+      sourceStatus: "verified",
+      equipmentType: "weapon",
+      boostStatus: "verified",
+      weaponDamageRange: {
+        minimum: 27,
+        maximum: 33,
+        classification: "unknown",
+        officialRangeCategory: null,
+        source: "https://aqwwiki.wikidot.com/exalted-duality",
+        verifiedAt: "2026-11-08"
+      }
+    },
+    "infernal-flame-khopesh": {
+      id: "infernal-flame-khopesh",
+      name: "Infernal Flame Khopesh",
+      image: "equipment-infernal-flame-khopesh",
+      levelRequirement: null,
+      damageBoost: {
+        value: 75,
+        targetType: "Elementals",
+        source: "https://aqwwiki.wikidot.com/infernal-flame-khopesh"
+      },
+      weaponStability: "stable",
+      baseDamage: "30-30",
+      materialTree: {
+        kind: "allOf",
+        requirements: [
+          {
+            kind: "item",
+            itemId: "avatar-tyndarius-insignia",
+            name: "Avatar Tyndarius Insignia",
+            quantity: 14,
+            source: "https://aqwwiki.wikidot.com/infernal-flame-khopesh"
+          },
+          {
+            kind: "item",
+            itemId: "fire-avatar-s-favor",
+            name: "Fire Avatar's Favor",
+            quantity: 40,
+            source: "https://aqwwiki.wikidot.com/infernal-flame-khopesh"
+          }
+        ]
+      },
+      materialConfidenceStatus: "verified",
+      materialRequirements: [
+        {
+          kind: "item",
+          itemId: "avatar-tyndarius-insignia",
+          name: "Avatar Tyndarius Insignia",
+          quantity: 14,
+          source: "https://aqwwiki.wikidot.com/infernal-flame-khopesh"
+        },
+        {
+          kind: "item",
+          itemId: "fire-avatar-s-favor",
+          name: "Fire Avatar's Favor",
+          quantity: 40,
+          source: "https://aqwwiki.wikidot.com/infernal-flame-khopesh"
+        }
+      ],
+      source: "https://aqwwiki.wikidot.com/infernal-flame-khopesh",
+      lastVerified: "2026-11-08",
+      category: "weapon",
+      sourceStatus: "verified",
+      equipmentType: "weapon",
+      boostStatus: "verified",
+      weaponDamageRange: {
+        minimum: 30,
+        maximum: 30,
+        classification: "stable",
+        officialRangeCategory: null,
+        source: "https://aqwwiki.wikidot.com/infernal-flame-khopesh",
+        verifiedAt: "2026-11-08"
+      },
+      questProgression: [
+        {
+          bossId: "ultra-tyndarius",
+          routeId: "infernal-khopesh"
+        }
+      ]
+    },
+    "infernal-flame-pyromancer": {
+      id: "infernal-flame-pyromancer",
+      name: "Infernal Flame Pyromancer",
+      image: "equipment-infernal-flame-pyromancer",
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "infernal-flame-horns": {
+      id: "infernal-flame-horns",
+      name: "Infernal Flame Horns",
+      image: "equipment-infernal-flame-horns",
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "infernal-claws-runes": {
+      id: "infernal-claws-runes",
+      name: "Infernal Claws + Runes",
+      image: "equipment-infernal-claws-runes",
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "necrotic-blade-of-the-underworld": {
+      id: "necrotic-blade-of-the-underworld",
+      name: "Necrotic Blade of the Underworld",
+      image: "item-nbou",
+      levelRequirement: null,
+      damageBoost: {
+        value: 51,
+        targetType: "All Damage",
+        source: "https://aqwwiki.wikidot.com/necrotic-blade-of-the-underworld"
+      },
+      weaponStability: "stable",
+      baseDamage: "30-30",
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: "https://aqwwiki.wikidot.com/necrotic-blade-of-the-underworld",
+      lastVerified: "2026-11-08",
+      category: "weapon",
+      sourceStatus: "verified",
+      equipmentType: "weapon",
+      boostStatus: "verified",
+      weaponDamageRange: {
+        minimum: 30,
+        maximum: 30,
+        classification: "stable",
+        officialRangeCategory: null,
+        source: "https://aqwwiki.wikidot.com/necrotic-blade-of-the-underworld",
+        verifiedAt: "2026-11-08"
+      },
+      questProgression: [
+        {
+          bossId: "ultra-dage",
+          routeId: "nbou"
+        }
+      ]
+    },
+    "empowered-undead-champion": {
+      id: "empowered-undead-champion",
+      name: "Empowered Undead Champion",
+      image: "item-euc",
+      levelRequirement: null,
+      damageBoost: {
+        value: 50,
+        targetType: "Undead",
+        source: "https://aqwwiki.wikidot.com/empowered-undead-champion"
+      },
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: "https://aqwwiki.wikidot.com/empowered-undead-champion",
+      lastVerified: "2026-11-08",
+      category: "armor",
+      sourceStatus: "verified",
+      equipmentType: "armor",
+      boostStatus: "verified",
+      questProgression: [
+        {
+          bossId: "ultra-dage",
+          routeId: "euc"
+        }
+      ]
+    },
+    "sin-of-the-abyss": {
+      id: "sin-of-the-abyss",
+      name: "Sin of the Abyss",
+      image: "equipment-sin-of-the-abyss",
+      levelRequirement: 95,
+      damageBoost: {
+        value: 51,
+        targetType: "All Damage",
+        source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
+      },
+      weaponStability: "stable",
+      baseDamage: "30-30",
+      materialTree: {
+        kind: "allOf",
+        requirements: [
+          {
+            kind: "item",
+            itemId: "blood-gem-of-the-archfiend",
+            name: "Blood Gem of the Archfiend",
+            quantity: 50,
+            source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
+          },
+          {
+            kind: "item",
+            itemId: "dark-crystal-shard",
+            name: "Dark Crystal Shard",
+            quantity: 200,
+            source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
+          },
+          {
+            kind: "item",
+            itemId: "diamond-of-nulgath",
+            name: "Diamond of Nulgath",
+            quantity: 500,
+            source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
+          },
+          {
+            kind: "item",
+            itemId: "gem-of-nulgath",
+            name: "Gem of Nulgath",
+            quantity: 150,
+            source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
+          },
+          {
+            kind: "item",
+            itemId: "nulgath-insignia",
+            name: "Nulgath Insignia",
+            quantity: 20,
+            source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
+          },
+          {
+            kind: "item",
+            itemId: "sin-of-revontheus-sword",
+            name: "Sin of Revontheus (Sword)",
+            quantity: 1,
+            source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
+          },
+          {
+            kind: "item",
+            itemId: "tainted-gem",
+            name: "Tainted Gem",
+            quantity: 300,
+            source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
+          },
+          {
+            kind: "item",
+            itemId: "totem-of-nulgath",
+            name: "Totem of Nulgath",
+            quantity: 50,
+            source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
+          }
+        ]
+      },
+      materialConfidenceStatus: "verified",
+      materialRequirements: [
+        {
+          kind: "item",
+          itemId: "blood-gem-of-the-archfiend",
+          name: "Blood Gem of the Archfiend",
+          quantity: 50,
+          source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
+        },
+        {
+          kind: "item",
+          itemId: "dark-crystal-shard",
+          name: "Dark Crystal Shard",
+          quantity: 200,
+          source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
+        },
+        {
+          kind: "item",
+          itemId: "diamond-of-nulgath",
+          name: "Diamond of Nulgath",
+          quantity: 500,
+          source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
+        },
+        {
+          kind: "item",
+          itemId: "gem-of-nulgath",
+          name: "Gem of Nulgath",
+          quantity: 150,
+          source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
+        },
+        {
+          kind: "item",
+          itemId: "nulgath-insignia",
+          name: "Nulgath Insignia",
+          quantity: 20,
+          source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
+        },
+        {
+          kind: "item",
+          itemId: "sin-of-revontheus-sword",
+          name: "Sin of Revontheus (Sword)",
+          quantity: 1,
+          source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
+        },
+        {
+          kind: "item",
+          itemId: "tainted-gem",
+          name: "Tainted Gem",
+          quantity: 300,
+          source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
+        },
+        {
+          kind: "item",
+          itemId: "totem-of-nulgath",
+          name: "Totem of Nulgath",
+          quantity: 50,
+          source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
+        }
+      ],
+      source: "https://aqwwiki.wikidot.com/sin-of-the-abyss",
+      lastVerified: "2026-11-08",
+      category: "weapon",
+      sourceStatus: "verified",
+      equipmentType: "weapon",
+      boostStatus: "verified",
+      weaponDamageRange: {
+        minimum: 30,
+        maximum: 30,
+        classification: "stable",
+        officialRangeCategory: null,
+        source: "https://aqwwiki.wikidot.com/sin-of-the-abyss",
+        verifiedAt: "2026-11-08"
+      },
+      questProgression: [
+        {
+          bossId: "ultra-nulgath",
+          routeId: "sin-abyss"
+        }
+      ]
+    },
+    "empowered-overfiend-blade": {
+      id: "empowered-overfiend-blade",
+      name: "Empowered Overfiend Blade",
+      image: "equipment-empowered-overfiend-blade",
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "empowered-ungodly-reavers": {
+      id: "empowered-ungodly-reavers",
+      name: "Empowered Ungodly Reavers",
+      image: "equipment-empowered-ungodly-reavers",
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "empowered-prismatic-manslayer-v\xE0-empowered-prismatic-manslayers": {
+      id: "empowered-prismatic-manslayer-v\xE0-empowered-prismatic-manslayers",
+      name: "Empowered Prismatic Manslayer v\xE0 Empowered Prismatic Manslayers",
+      image: null,
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "empowered-evolved-fiend-eef-v\xE0-empowered-evolved-void": {
+      id: "empowered-evolved-fiend-eef-v\xE0-empowered-evolved-void",
+      name: "Empowered Evolved Fiend (EEF) v\xE0 Empowered Evolved Void",
+      image: null,
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "empowered-evolved-blood-eeb-empowered-evolved-hex-eeh-v\xE0-empowered-evolved-shadow": {
+      id: "empowered-evolved-blood-eeb-empowered-evolved-hex-eeh-v\xE0-empowered-evolved-shadow",
+      name: "Empowered Evolved Blood (EEB), Empowered Evolved Hex (EEH) v\xE0 Empowered Evolved Shadow",
+      image: null,
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "empowered-shadow-spear": {
+      id: "empowered-shadow-spear",
+      name: "Empowered Shadow Spear",
+      image: "equipment-empowered-shadow-spear",
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "empowered-bloodletter": {
+      id: "empowered-bloodletter",
+      name: "Empowered Bloodletter",
+      image: "equipment-empowered-bloodletter",
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "empowered-sole-bloodletter": {
+      id: "empowered-sole-bloodletter",
+      name: "Empowered Sole Bloodletter",
+      image: "equipment-empowered-sole-bloodletter",
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "empowered-oblivion-blade": {
+      id: "empowered-oblivion-blade",
+      name: "Empowered Oblivion Blade",
+      image: "equipment-empowered-oblivion-blade",
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "empowered-charged-oblivion-blade": {
+      id: "empowered-charged-oblivion-blade",
+      name: "Empowered Charged Oblivion Blade",
+      image: "equipment-empowered-charged-oblivion-blade",
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "empowered-legacy-of-nulgath-elon": {
+      id: "empowered-legacy-of-nulgath-elon",
+      name: "Empowered Legacy of Nulgath (ELoN)",
+      image: null,
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "empowered-worshipper-of-nulgath-ewon": {
+      id: "empowered-worshipper-of-nulgath-ewon",
+      name: "Empowered Worshipper of Nulgath (EWoN)",
+      image: null,
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "drago-s-royal-guard": {
+      id: "drago-s-royal-guard",
+      name: "Drago's Royal Guard",
+      image: "equipment-drago-s-royal-guard",
+      levelRequirement: 80,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialTree: {
+        kind: "allOf",
+        requirements: [
+          {
+            kind: "item",
+            itemId: "king-drago-insignia",
+            name: "King Drago Insignia",
+            quantity: 5,
+            source: "https://aqwwiki.wikidot.com/drago-s-royal-guard"
+          }
+        ]
+      },
+      materialConfidenceStatus: "verified",
+      materialRequirements: [
+        {
+          kind: "item",
+          itemId: "king-drago-insignia",
+          name: "King Drago Insignia",
+          quantity: 5,
+          source: "https://aqwwiki.wikidot.com/drago-s-royal-guard"
+        }
+      ],
+      source: "https://aqwwiki.wikidot.com/drago-s-royal-guard",
+      lastVerified: "2026-11-08",
+      category: "armor",
+      sourceStatus: "verified",
+      equipmentType: "armor",
+      boostStatus: "none",
+      questProgression: [
+        {
+          bossId: "ultra-drago",
+          routeId: "royal-guard"
+        }
+      ]
+    },
+    "algie-s-bow": {
+      id: "algie-s-bow",
+      name: "Algie's Bow",
+      image: "equipment-algie-s-bow",
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "dene-s-axe": {
+      id: "dene-s-axe",
+      name: "Dene's Axe",
+      image: "equipment-dene-s-axe",
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "prince-darkon-s-poleaxe": {
+      id: "prince-darkon-s-poleaxe",
+      name: "Prince Darkon's Poleaxe",
+      image: "equipment-prince-darkon-s-poleaxe",
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "c\xE1c-items-c\xF2n-l\u1EA1i-c\u1EE7a-drago-s-royal-guard-set": {
+      id: "c\xE1c-items-c\xF2n-l\u1EA1i-c\u1EE7a-drago-s-royal-guard-set",
+      name: "C\xE1c items c\xF2n l\u1EA1i c\u1EE7a Drago's Royal Guard Set",
+      image: null,
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "malgor-s-shadowflame-blade": {
+      id: "malgor-s-shadowflame-blade",
+      name: "Malgor's ShadowFlame Blade",
+      image: "equipment-malgor-s-shadowflame-blade",
+      levelRequirement: 95,
+      damageBoost: {
+        value: 51,
+        targetType: "All Damage",
+        source: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade"
+      },
+      weaponStability: "stable",
+      baseDamage: "30-30",
+      materialTree: {
+        kind: "allOf",
+        requirements: [
+          {
+            kind: "item",
+            itemId: "malgor-insignia",
+            name: "Malgor Insignia",
+            quantity: 20,
+            source: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade"
+          },
+          {
+            kind: "item",
+            itemId: "shadowflame-dragon-blade",
+            name: "ShadowFlame Dragon Blade",
+            quantity: 1,
+            source: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade"
+          },
+          {
+            kind: "item",
+            itemId: "elemental-core",
+            name: "Elemental Core",
+            quantity: 20,
+            source: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade"
+          }
+        ]
+      },
+      materialConfidenceStatus: "verified",
+      materialRequirements: [
+        {
+          kind: "item",
+          itemId: "malgor-insignia",
+          name: "Malgor Insignia",
+          quantity: 20,
+          source: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade"
+        },
+        {
+          kind: "item",
+          itemId: "shadowflame-dragon-blade",
+          name: "ShadowFlame Dragon Blade",
+          quantity: 1,
+          source: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade"
+        },
+        {
+          kind: "item",
+          itemId: "elemental-core",
+          name: "Elemental Core",
+          quantity: 20,
+          source: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade"
+        }
+      ],
+      source: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade",
+      lastVerified: "2026-11-08",
+      category: "weapon",
+      sourceStatus: "verified",
+      equipmentType: "weapon",
+      boostStatus: "verified",
+      weaponDamageRange: {
+        minimum: 30,
+        maximum: 30,
+        classification: "stable",
+        officialRangeCategory: null,
+        source: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade",
+        verifiedAt: "2026-11-08"
+      },
+      questProgression: [
+        {
+          bossId: "ultra-speaker",
+          routeId: "shadowflame-blade"
+        }
+      ]
+    },
+    "war-blade-of-courage-wboc": {
+      id: "war-blade-of-courage-wboc",
+      name: "War Blade of Courage (WBoC)",
+      image: null,
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "war-blade-of-power-wbop": {
+      id: "war-blade-of-power-wbop",
+      name: "War Blade of Power (WBoP)",
+      image: null,
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "war-blade-of-speed-wbosp": {
+      id: "war-blade-of-speed-wbosp",
+      name: "War Blade of Speed (WBoSp)",
+      image: null,
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "war-blade-of-strength-wbost": {
+      id: "war-blade-of-strength-wbost",
+      name: "War Blade of Strength (WBoSt)",
+      image: null,
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "war-blade-of-wisdom-wbow": {
+      id: "war-blade-of-wisdom-wbow",
+      name: "War Blade of Wisdom (WBoW)",
+      image: null,
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "goddess-of-war-blades-gowb": {
+      id: "goddess-of-war-blades-gowb",
+      name: "Goddess Of War Blades (GoWB)",
+      image: null,
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "goddess-of-war-cloak-gowc": {
+      id: "goddess-of-war-cloak-gowc",
+      name: "Goddess of War Cloak (GoWC)",
+      image: null,
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "goddess-of-war-prestige-cloak-gowpc": {
+      id: "goddess-of-war-prestige-cloak-gowpc",
+      name: "Goddess Of War Prestige Cloak (GoWPC)",
+      image: null,
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "goddess-of-war-gow": {
+      id: "goddess-of-war-gow",
+      name: "Goddess Of War (GoW)",
+      image: null,
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    },
+    "radiant-goddess-of-war-rgow": {
+      id: "radiant-goddess-of-war-rgow",
+      name: "Radiant Goddess Of War (RGoW)",
+      image: null,
+      levelRequirement: null,
+      damageBoost: null,
+      weaponStability: "unknown",
+      baseDamage: null,
+      materialConfidenceStatus: "needs_verification",
+      materialRequirements: [],
+      source: null,
+      lastVerified: null,
+      category: "unknown",
+      sourceStatus: "needs_review",
+      equipmentType: "unknown",
+      boostStatus: "unknown"
+    }
+  },
+  progressionPaths: [
+    {
+      id: "time-inn",
+      bosses: [
+        "ultra-ezrajal",
+        "ultra-warden",
+        "ultra-engineer"
+      ],
+      steps: [
+        "Apostate + Thaumaturgus",
+        "Exalted Unity",
+        "Exalted Penultima",
+        "Exalted Apotheosis"
+      ],
+      source: "https://aqwwiki.wikidot.com/exaltia-merge"
+    }
+  ]
+};
+
+// src/features/ultra/MaterialTree.tsx
+import { useEffect as useEffect6, useId as useId5, useState as useState15 } from "react";
+import { Package as Package2 } from "lucide-react";
+
+// src/lib/material-requirements.mjs
+function selectedMaterials(tree, selections = {}, path = "root") {
+  if (!tree) return [];
+  if (tree.kind === "item") return [{ ...tree, path }];
+  const raw = selections[path], selected = tree.kind === "anyOf" ? Array.isArray(raw) ? [...new Set(raw.filter((i) => Number.isInteger(i) && i >= 0 && i < tree.requirements.length))].slice(0, tree.requiredChoices) : [...Array(tree.requiredChoices).keys()] : tree.requirements.map((_, i) => i);
+  return selected.flatMap((i) => tree.requirements[i] ? selectedMaterials(tree.requirements[i], selections, path + "." + i) : []);
+}
+function materialProgress(tree, selections = {}, done = []) {
+  const leaves = selectedMaterials(tree, selections);
+  return { total: leaves.length, done: leaves.filter((n) => done.includes(n.path + ":" + n.itemId)).length };
+}
+
+// src/features/ultra/MaterialTree.tsx
+import { jsx as jsx20, jsxs as jsxs19 } from "react/jsx-runtime";
+function isState(value) {
+  if (!value || typeof value !== "object") return false;
+  const s = value;
+  return !!s.selections && typeof s.selections === "object" && !Array.isArray(s.selections) && Object.values(s.selections).every((v) => Array.isArray(v) && v.every((n) => Number.isInteger(n) && n >= 0)) && Array.isArray(s.done) && s.done.every((v) => typeof v === "string");
+}
+function MaterialTree({ tree, scope, renderItem }) {
+  const key2 = "aqw:materials:v2:" + scope, id = useId5();
+  const [state, setState] = useState15({ selections: {}, done: [] });
+  const [error, setError] = useState15("");
+  useEffect6(() => {
+    const load = () => setState(readStoredValue(key2, { selections: {}, done: [] }, isState));
+    load();
+    window.addEventListener("aqw-material-change", load);
+    window.addEventListener("storage", load);
+    return () => {
+      window.removeEventListener("aqw-material-change", load);
+      window.removeEventListener("storage", load);
+    };
+  }, [key2]);
+  function update(next) {
+    setState(next);
+    const ok = writeStored(key2, next);
+    setError(ok ? "" : "B\u1ED9 nh\u1EDB b\u1ECB ch\u1EB7n; ti\u1EBFn \u0111\u1ED9 ch\u1EC9 gi\u1EEF trong phi\xEAn n\xE0y.");
+    if (ok) window.dispatchEvent(new Event("aqw-material-change"));
+  }
+  function render(node, path = "root") {
+    if (node.kind === "item") {
+      const token = path + ":" + node.itemId;
+      const asset = aqw_assets_default.find((a) => a.entityType === "item" && a.entityName === node.name && a.verificationStatus === "verified" && a.usageStatus === "approved" && a.imagePath);
+      const checkbox = /* @__PURE__ */ jsx20("input", { type: "checkbox", checked: state.done.includes(token), onChange: () => update({ ...state, done: state.done.includes(token) ? state.done.filter((k) => k !== token) : [...state.done, token] }) });
+      const image = asset ? /* @__PURE__ */ jsx20("img", { src: asset.imagePath, alt: "", width: 24, height: 24, loading: "lazy", style: { objectFit: "contain" } }) : /* @__PURE__ */ jsx20(Package2, { size: 15, "aria-hidden": "true" });
+      return /* @__PURE__ */ jsx20("li", { className: "material-tree-item", children: renderItem ? renderItem(node, checkbox, image) : /* @__PURE__ */ jsxs19("label", { children: [
+        checkbox,
+        image,
+        /* @__PURE__ */ jsx20("span", { children: node.name }),
+        /* @__PURE__ */ jsxs19("strong", { children: [
+          "\xD7",
+          node.quantity.toLocaleString("vi-VN")
+        ] })
+      ] }) }, path);
+    }
+    const stored = state.selections[path];
+    const choices = Array.isArray(stored) ? stored : Array.from({ length: node.requiredChoices || 1 }, (_, i) => i);
+    return /* @__PURE__ */ jsx20("li", { className: "material-tree-group " + node.kind, children: node.kind === "anyOf" ? /* @__PURE__ */ jsxs19("fieldset", { children: [
+      /* @__PURE__ */ jsxs19("legend", { children: [
+        "Ch\u1ECDn ",
+        node.requiredChoices || 1,
+        " trong c\xE1c ph\u01B0\u01A1ng \xE1n"
+      ] }),
+      node.requirements.map((child, i) => /* @__PURE__ */ jsxs19("div", { children: [
+        /* @__PURE__ */ jsxs19("label", { className: "material-option", children: [
+          /* @__PURE__ */ jsx20("input", { type: (node.requiredChoices || 1) === 1 ? "radio" : "checkbox", name: id + path, checked: choices.includes(i), onChange: () => {
+            let selected = (node.requiredChoices || 1) === 1 ? [i] : choices.includes(i) ? choices.filter((c) => c !== i) : [...choices, i].slice(-(node.requiredChoices || 1));
+            update({ ...state, selections: { ...state.selections, [path]: selected } });
+          } }),
+          child.kind === "item" ? `${child.name} \xD7${child.quantity}` : `Ph\u01B0\u01A1ng \xE1n ${i + 1}`
+        ] }),
+        choices.includes(i) && /* @__PURE__ */ jsx20("ul", { children: render(child, path + "." + i) })
+      ] }, i))
+    ] }) : /* @__PURE__ */ jsx20("ul", { children: node.requirements.map((n, i) => render(n, path + "." + i)) }) }, path);
+  }
+  const progress = materialProgress(tree, state.selections, state.done);
+  const count = selectedMaterials(tree, state.selections).length;
+  return /* @__PURE__ */ jsxs19("div", { className: "material-tree", children: [
+    /* @__PURE__ */ jsxs19("p", { className: "material-progress", children: [
+      "Nguy\xEAn li\u1EC7u \u0111\xE3 \u0111\xE1nh d\u1EA5u: ",
+      progress.done,
+      " / ",
+      count,
+      " lo\u1EA1i theo ph\u01B0\u01A1ng \xE1n \u0111ang ch\u1ECDn"
+    ] }),
+    /* @__PURE__ */ jsx20("ul", { children: render(tree) }),
+    error && /* @__PURE__ */ jsx20("p", { role: "status", children: error })
+  ] });
+}
+
+// src/features/ultra/EquipmentMetadata.tsx
+import { jsx as jsx21, jsxs as jsxs20 } from "react/jsx-runtime";
+var equipmentId = (name) => name.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
+var isRecord = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+var nullableString = (v) => v === null || typeof v === "string";
+function isEquipment(v) {
+  if (!isRecord(v)) return false;
+  const boost = v.damageBoost;
+  return typeof v.id === "string" && typeof v.name === "string" && nullableString(v.image) && (v.levelRequirement === null || typeof v.levelRequirement === "number") && (boost === null || isRecord(boost) && typeof boost.value === "number" && typeof boost.targetType === "string" && typeof boost.source === "string") && ["stable", "normal", "unstable", "unknown"].some((s) => s === v.weaponStability) && nullableString(v.baseDamage) && nullableString(v.source) && nullableString(v.lastVerified) && Array.isArray(v.materialRequirements) && v.materialRequirements.every((m) => isRecord(m) && typeof m.itemId === "string" && typeof m.name === "string" && typeof m.quantity === "number" && typeof m.source === "string");
+}
+function equipmentFor(name, bossSlug) {
+  const custom = thalunethEquipmentFor(bossSlug, name);
+  if (custom) return {
+    id: equipmentId(custom.name),
+    name: custom.name,
+    image: custom.artwork?.id ?? null,
+    category: custom.category,
+    equipmentType: custom.stable ? "weapon" : "armor",
+    levelRequirement: custom.level,
+    damageBoost: { value: custom.boost.value, targetType: custom.boost.targetType, source: THALUNETH_EQUIPMENT_SOURCE },
+    weaponStability: custom.stable ? "stable" : "unknown",
+    baseDamage: custom.baseDamage ?? null,
+    materialRequirements: custom.materials.map((m) => ({ ...m, source: THALUNETH_EQUIPMENT_SOURCE })),
+    source: THALUNETH_EQUIPMENT_SOURCE,
+    lastVerified: null
+  };
+  const aliases2 = { ...equipment_default2.aliases, ...recovery_default.equipmentAliases };
+  const entities = { ...equipment_default2.entities, ...recovery_default.equipment, ...equipment_default.entities };
+  const result = entities[equipmentId(aliases2[name] || name)];
+  return isEquipment(result) ? result : void 0;
+}
+function EquipmentStatStrip({ name, bossSlug }) {
+  const item = equipmentFor(name, bossSlug), range = item?.weaponDamageRange;
+  const custom = thalunethEquipmentFor(bossSlug, name);
+  const stability = range ? `${range.minimum}\u2013${range.maximum} \xB7 ${range.classification === "unknown" ? "Ch\u01B0a x\xE1c minh" : range.classification.toUpperCase()}` : custom?.stable ? `${item?.baseDamage ? `${item.baseDamage} \u2022 ` : ""}STABLE` : "Ch\u01B0a x\xE1c minh";
+  return /* @__PURE__ */ jsxs20("dl", { className: "weapon-stat-strip", children: [
+    /* @__PURE__ */ jsxs20("div", { children: [
+      /* @__PURE__ */ jsxs20("dt", { children: [
+        /* @__PURE__ */ jsx21(Shield4, { size: 12 }),
+        "Level lock"
+      ] }),
+      /* @__PURE__ */ jsx21("dd", { children: item?.levelRequirement == null ? "Ch\u01B0a x\xE1c minh" : `LV. ${item.levelRequirement}` })
+    ] }),
+    /* @__PURE__ */ jsxs20("div", { children: [
+      /* @__PURE__ */ jsxs20("dt", { children: [
+        /* @__PURE__ */ jsx21(Swords2, { size: 12 }),
+        "Damage boost"
+      ] }),
+      /* @__PURE__ */ jsx21("dd", { children: item?.damageBoost ? `+${item.damageBoost.value}% ${item.damageBoost.targetType}` : item?.boostStatus === "none" ? "Kh\xF4ng" : "Ch\u01B0a x\xE1c minh" })
+    ] }),
+    item?.equipmentType === "weapon" && /* @__PURE__ */ jsxs20("div", { children: [
+      /* @__PURE__ */ jsx21("dt", { children: "Weapon range / stability" }),
+      /* @__PURE__ */ jsx21("dd", { children: stability })
+    ] })
+  ] });
+}
+function MaterialRequirements({ name, bossSlug }) {
+  if (thalunethEquipmentFor(bossSlug, name)) return /* @__PURE__ */ jsx21(ThalunethMaterialRequirements, { bossSlug, name });
+  const e = equipmentFor(name), materials = e?.materialRequirements ?? [], tree = e?.materialTree;
+  return /* @__PURE__ */ jsxs20("details", { className: "material-requirements", children: [
+    /* @__PURE__ */ jsxs20("summary", { children: [
+      "Nguy\xEAn li\u1EC7u c\u1EA7n thi\u1EBFt",
+      /* @__PURE__ */ jsx21("span", { "aria-hidden": "true", children: "\u2304" })
+    ] }),
+    tree ? /* @__PURE__ */ jsx21(MaterialTree, { tree, scope: e.id }) : materials.length ? /* @__PURE__ */ jsx21("ul", { className: "equipment-materials", children: materials.map((m) => /* @__PURE__ */ jsxs20("li", { children: [
+      /* @__PURE__ */ jsx21(Package3, { size: 15, "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx21("span", { children: m.name }),
+      /* @__PURE__ */ jsxs20("strong", { children: [
+        "\xD7",
+        m.quantity.toLocaleString("vi-VN")
+      ] })
+    ] }, m.itemId)) }) : /* @__PURE__ */ jsx21("p", { className: "material-pending", children: "\u0110ang x\xE1c minh nguy\xEAn li\u1EC7u." })
+  ] });
+}
+
+// src/lib/combat-inspection.ts
+function attackDamageFor(skills, monsterId) {
+  const scalar = /^[\d.,]+(?:[–−-][\d.,]+)?$/;
+  return skills.map(
+    (s) => s.damage ? { ...s, damage: s.damage.replace(/\s*([–−-])\s*/g, "$1") } : s
+  ).filter(
+    (s) => s.monsterId === monsterId && s.damage && (s.damageFormat === "conditional" || scalar.test(s.damage) || /HP (?:hiện tại|tối đa)/.test(s.damage) || /^\d+ \((?:before Crit Damage modifiers|trước hệ số sát thương chí mạng)\)$/.test(
+      s.damage
+    ) || /^(Instant Death|Death)$/.test(s.damage))
+  ).flatMap((s) => {
+    const displayDamage = s.damage;
+    const numbers2 = scalar.test(displayDamage) ? displayDamage.split(/[–−-]/).map((v) => Number(v.replace(/[.,]/g, ""))) : [];
+    return s.name.split(" / ").map((name) => ({
+      phase: s.phase,
+      skillId: s.id,
+      officialSkillName: name.split(" \u2192 ").at(-1),
+      damageType: s.damageType || null,
+      minDamage: numbers2[0] ?? null,
+      maxDamage: numbers2.at(-1) ?? null,
+      damageFormula: numbers2.length ? null : displayDamage,
+      displayDamage,
+      source: s.source
+    }));
+  });
+}
+function combatNoteText(text2) {
+  return text2.replace(
+    /^(?:Wiki ghi|Theo Wiki|Wiki cho biết|Nguồn ghi rằng|Theo dữ liệu|Đối chiếu Wiki)[,:\s]*/i,
+    ""
+  ).replace(/^Guide cộng đồng ưu tiên /, "\u01AFu ti\xEAn ").replace(
+    /^đòn này bỏ qua Focus; ưu tiên giữ nhịp hồi phục\.$/i,
+    "B\u1ECF qua Focus; duy tr\xEC h\u1ED3i m\xE1u."
+  );
+}
+function combatNotesFor(notes) {
+  return notes.map((n) => ({
+    id: n.id,
+    icon: n.icon,
+    shortText: combatNoteText(n.text),
+    severity: n.severity,
+    source: n.source
+  })).filter(
+    (n, i, all) => n.shortText.trim() && all.findIndex((o) => o.shortText === n.shortText) === i
+  );
+}
+
+// src/features/ultra/BossTactics.tsx
+import { jsx as jsx22, jsxs as jsxs21 } from "react/jsx-runtime";
+var detailFor = (slug) => normalizeThalunethDisplay(slug === "ultra-thaluneth" ? thaluneth_encounter_default.detail : { ...details_default, ...recovery_default.details }[slug], slug);
+var icons = {
+  heal: Heart2,
+  taunt: Crosshair5,
+  target: Crosshair5,
+  shield: Shield5,
+  timer: Clock4,
+  zone: MapPin2
+};
+function QuickNotes({ detail }) {
+  const notes = combatNotesFor(detail.notes);
+  if (!notes.length) return null;
+  return /* @__PURE__ */ jsx22("div", { className: "boss-quick-notes", children: notes.map((n) => {
+    const Icon = icons[n.icon] || AlertTriangle;
+    return /* @__PURE__ */ jsxs21("article", { children: [
+      /* @__PURE__ */ jsx22(Icon, { size: 20, "aria-hidden": "true" }),
+      /* @__PURE__ */ jsx22("p", { children: n.shortText })
+    ] }, n.id);
+  }) });
+}
+
+// src/features/ultra/PassivePanel.tsx
+import { Shield as Shield6, ShieldCheck, ShieldPlus, Footprints, Swords as Swords3, Activity, Crosshair as Crosshair6, ArrowUp, ArrowDown as ArrowDown2, Info as Info2 } from "lucide-react";
+import { jsx as jsx23, jsxs as jsxs22 } from "react/jsx-runtime";
+function iconFor(text2) {
+  if (/stun/i.test(text2)) return ShieldCheck;
+  if (/dodge/i.test(text2)) return Footprints;
+  if (/DoT/i.test(text2)) return Activity;
+  if (/hit chance/i.test(text2)) return Crosshair6;
+  if (/defense|phòng thủ/i.test(text2)) return ShieldPlus;
+  if (/damage|sát thương/i.test(text2)) return Swords3;
+  if (/tăng|\+/i.test(text2)) return ArrowUp;
+  if (/giảm|−/i.test(text2)) return ArrowDown2;
+  return Shield6;
+}
+function PassivePanel({ entries }) {
+  return /* @__PURE__ */ jsx23("div", { className: "passive-compact-grid", children: entries.map((p) => {
+    const stun = /miễn nhiễm Stun/i.test(p.effect);
+    const title = p.name || (stun ? "Mi\u1EC5n nhi\u1EC5m Stun" : p.label);
+    const values = p.values?.length ? p.values : [p.effect];
+    const Icon = iconFor(stun ? "stun" : p.name === "Boss Shield" ? "shield" : p.effect);
+    return /* @__PURE__ */ jsxs22("article", { className: "passive-compact", children: [
+      /* @__PURE__ */ jsxs22("h4", { children: [
+        /* @__PURE__ */ jsx23(Icon, { size: 17, "aria-hidden": "true" }),
+        title
+      ] }),
+      /* @__PURE__ */ jsx23("div", { className: "passive-chips", children: values.map((v) => {
+        const ValueIcon = iconFor(p.name === "Boss Shield" ? "shield" : v);
+        return /* @__PURE__ */ jsxs22("span", { children: [
+          /* @__PURE__ */ jsx23(ValueIcon, { size: 14, "aria-hidden": "true" }),
+          v
+        ] }, v);
+      }) }),
+      /* @__PURE__ */ jsxs22("details", { children: [
+        /* @__PURE__ */ jsxs22("summary", { "aria-label": `Gi\u1EA3i th\xEDch ${title}`, children: [
+          /* @__PURE__ */ jsx23(Info2, { size: 14 }),
+          " Chi ti\u1EBFt"
+        ] }),
+        /* @__PURE__ */ jsxs22("div", { children: [
+          /* @__PURE__ */ jsx23("p", { children: p.condition }),
+          p.values?.length && p.label !== "Ch\u1EC9 s\u1ED1 n\u1EC1n" && /* @__PURE__ */ jsx23("p", { children: p.effect }),
+          p.name === "Boss Shield" && /* @__PURE__ */ jsx23("p", { children: "Ng\u01B0\u1EE1ng v\xE0 h\u1EC7 s\u1ED1 \u1EDF tr\xEAn thu\u1ED9c ri\xEAng Monster n\xE0y. Quy t\u1EAFc gi\u1EA3m ch\u1EC9 \xE1p d\u1EE5ng khi s\xE1t th\u01B0\u01A1ng v\u01B0\u1EE3t ng\u01B0\u1EE1ng; k\u1EBFt qu\u1EA3 kh\xF4ng b\u1ECB h\u1EA1 th\u1EA5p h\u01A1n ng\u01B0\u1EE1ng. Kh\xF4ng \xE1p d\u1EE5ng h\u1EC7 s\u1ED1 c\u1EE7a encounter kh\xE1c." })
+        ] })
+      ] })
+    ] }, p.id);
+  }) });
+}
+
+// src/features/ultra/MonsterPortrait.tsx
+import { jsx as jsx24 } from "react/jsx-runtime";
+function MonsterPortrait({ assetId, source: source2, name, compact = false }) {
+  if (assetId) return /* @__PURE__ */ jsx24(Asset, { id: assetId, label: name, compact });
+  const verified = aqw_assets_default.find((asset) => asset.entityType === "monster" && asset.sourcePage === source2 && asset.verificationStatus === "verified" && asset.usageStatus === "approved");
+  const extra = assets_default.find((asset) => asset.sourceUrl === source2 && asset.usageStatus === "approved");
+  return /* @__PURE__ */ jsx24(
+    Asset,
+    {
+      asset: extra,
+      id: verified?.assetId || extra?.id || "pending-monster",
+      label: name,
+      compact
+    }
+  );
+}
+
+// src/features/ultra/AttackDamageTable.tsx
+import { Swords as Swords4 } from "lucide-react";
+import { jsx as jsx25, jsxs as jsxs23 } from "react/jsx-runtime";
+function AttackDamageTable({ encounter, monster }) {
+  const rows = attackDamageFor(encounter.activeSkills, monster.id);
+  return /* @__PURE__ */ jsxs23("section", { className: "attack-damage-section", children: [
+    /* @__PURE__ */ jsx25("h4", { className: "attack-damage-heading", children: "S\xE1t th\u01B0\u01A1ng k\u1EF9 n\u0103ng" }),
+    !rows.length ? /* @__PURE__ */ jsx25("p", { className: "material-pending", children: "Ch\u01B0a x\xE1c minh s\xE1t th\u01B0\u01A1ng \u0111\u1ECBnh l\u01B0\u1EE3ng." }) : /* @__PURE__ */ jsxs23("div", { className: "attack-damage-table", role: "table", "aria-label": `S\xE1t th\u01B0\u01A1ng ${monster.canonicalName}`, children: [
+      /* @__PURE__ */ jsxs23("div", { role: "row", className: "attack-damage-row", children: [
+        /* @__PURE__ */ jsx25("span", { role: "columnheader", children: "Skill" }),
+        /* @__PURE__ */ jsx25("span", { role: "columnheader", children: "Damage Type" }),
+        /* @__PURE__ */ jsx25("span", { role: "columnheader", children: "Damage" })
+      ] }),
+      rows.map((row) => /* @__PURE__ */ jsxs23("div", { role: "row", className: "attack-damage-row", children: [
+        /* @__PURE__ */ jsxs23("span", { role: "cell", children: [
+          /* @__PURE__ */ jsx25(Swords4, { size: 14, "aria-hidden": "true" }),
+          /* @__PURE__ */ jsxs23("span", { children: [
+            row.officialSkillName,
+            row.phase && /* @__PURE__ */ jsx25("small", { className: "attack-phase-label", children: row.phase })
+          ] })
+        ] }),
+        /* @__PURE__ */ jsx25("span", { role: "cell", children: row.damageType || "Ch\u01B0a x\xE1c minh" }),
+        /* @__PURE__ */ jsx25("strong", { role: "cell", children: row.displayDamage })
+      ] }, row.skillId + row.officialSkillName))
+    ] })
+  ] });
+}
 
 // src/content/ultra/darkon-phases.json
 var darkon_phases_default = {
@@ -84490,9 +95575,9 @@ var darkon_phases_default = {
 
 // src/lib/boss-phases.ts
 var phaseSystemFor = (slug) => slug === darkon_phases_default.bossId ? darkon_phases_default : null;
-function encounterForPhase(encounter, phase, attacks2) {
+function encounterForPhase(encounter, phase, attacks) {
   const activeSkills = phase.activeSkillIds.map((id) => {
-    const a = attacks2.find((a2) => a2.id === id);
+    const a = attacks.find((a2) => a2.id === id);
     const e = a.phaseEffects.find((e2) => e2.phaseId === phase.id);
     return {
       id: a.id,
@@ -84514,22 +95599,22 @@ function encounterForPhase(encounter, phase, attacks2) {
 }
 
 // src/features/ultra/PhaseTransitionIndicator.tsx
-import { Clock3, HeartPulse, ChevronRight } from "lucide-react";
-import { Fragment as Fragment6, jsx as jsx15, jsxs as jsxs14 } from "react/jsx-runtime";
+import { Clock3 as Clock32, HeartPulse, ChevronRight } from "lucide-react";
+import { Fragment as Fragment8, jsx as jsx26, jsxs as jsxs24 } from "react/jsx-runtime";
 var indicators = {
   overture: { from: 100, to: 70, next: "Recitative" },
   recitative: { from: 70, to: 20, next: "Aria" }
 };
 function PhaseHp({ hp, marker, label, rush = false }) {
-  return /* @__PURE__ */ jsxs14("div", { className: rush ? "darkon-hp darkon-hp-rush" : "darkon-hp", children: [
-    /* @__PURE__ */ jsx15("strong", { children: label }),
-    /* @__PURE__ */ jsxs14("div", { className: "darkon-hp-track", role: "meter", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": hp, "aria-valuetext": marker === void 0 ? `${hp}% HP` : `${hp}% HP, m\u1ED1c ${marker}%`, children: [
-      /* @__PURE__ */ jsx15("span", { style: { width: `${hp}%` } }),
-      marker !== void 0 && /* @__PURE__ */ jsx15("i", { style: { left: `${marker}%` }, "data-hp-marker": marker })
+  return /* @__PURE__ */ jsxs24("div", { className: rush ? "darkon-hp darkon-hp-rush" : "darkon-hp", children: [
+    /* @__PURE__ */ jsx26("strong", { children: label }),
+    /* @__PURE__ */ jsxs24("div", { className: "darkon-hp-track", role: "meter", "aria-label": label, "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": hp, "aria-valuetext": marker === void 0 ? `${hp}% HP` : `${hp}% HP, m\u1ED1c ${marker}%`, children: [
+      /* @__PURE__ */ jsx26("span", { style: { width: `${hp}%` } }),
+      marker !== void 0 && /* @__PURE__ */ jsx26("i", { style: { left: `${marker}%` }, "data-hp-marker": marker })
     ] }),
-    /* @__PURE__ */ jsxs14("div", { className: "darkon-hp-scale", children: [
-      /* @__PURE__ */ jsx15("span", { children: "0% HP" }),
-      /* @__PURE__ */ jsx15("span", { children: "100% HP" })
+    /* @__PURE__ */ jsxs24("div", { className: "darkon-hp-scale", children: [
+      /* @__PURE__ */ jsx26("span", { children: "0% HP" }),
+      /* @__PURE__ */ jsx26("span", { children: "100% HP" })
     ] })
   ] });
 }
@@ -84538,48 +95623,48 @@ function PhaseTransitionIndicator({
   id
 }) {
   const hp = indicators[phase.id];
-  return /* @__PURE__ */ jsxs14(
+  return /* @__PURE__ */ jsxs24(
     "div",
     {
       className: "boss-phase-transition phase-transition-status",
       id,
       "data-phase-indicator": phase.id,
       children: [
-        /* @__PURE__ */ jsxs14("div", { className: "phase-status-heading", children: [
-          /* @__PURE__ */ jsx15("strong", { children: phase.name }),
-          /* @__PURE__ */ jsx15("small", { children: "Minh h\u1ECDa \xB7 ch\u1ECDn phase th\u1EE7 c\xF4ng" })
+        /* @__PURE__ */ jsxs24("div", { className: "phase-status-heading", children: [
+          /* @__PURE__ */ jsx26("strong", { children: phase.name }),
+          /* @__PURE__ */ jsx26("small", { children: "Minh h\u1ECDa \xB7 ch\u1ECDn phase th\u1EE7 c\xF4ng" })
         ] }),
-        hp ? /* @__PURE__ */ jsxs14(Fragment6, { children: [
-          /* @__PURE__ */ jsx15(PhaseHp, { hp: hp.from, marker: hp.to, label: `${hp.from}% HP \xB7 m\u1ED1c ${hp.to}%` }),
-          /* @__PURE__ */ jsxs14("p", { children: [
+        hp ? /* @__PURE__ */ jsxs24(Fragment8, { children: [
+          /* @__PURE__ */ jsx26(PhaseHp, { hp: hp.from, marker: hp.to, label: `${hp.from}% HP \xB7 m\u1ED1c ${hp.to}%` }),
+          /* @__PURE__ */ jsxs24("p", { children: [
             hp.to,
             "% HP ",
-            /* @__PURE__ */ jsx15(ChevronRight, { size: 14 }),
+            /* @__PURE__ */ jsx26(ChevronRight, { size: 14 }),
             hp.next
           ] })
-        ] }) : phase.id === "madness" ? /* @__PURE__ */ jsxs14(Fragment6, { children: [
-          /* @__PURE__ */ jsx15(PhaseHp, { hp: 20, marker: 20, label: "Tr\u01B0\u1EDBc Aria \xB7 20% HP" }),
-          /* @__PURE__ */ jsxs14("div", { className: "phase-aria-event", children: [
-            /* @__PURE__ */ jsx15(HeartPulse, { size: 22 }),
-            /* @__PURE__ */ jsx15("strong", { children: "Aria h\u1ED3i m\xE1u" }),
-            /* @__PURE__ */ jsx15(ChevronRight, { size: 16 })
+        ] }) : phase.id === "madness" ? /* @__PURE__ */ jsxs24(Fragment8, { children: [
+          /* @__PURE__ */ jsx26(PhaseHp, { hp: 20, marker: 20, label: "Tr\u01B0\u1EDBc Aria \xB7 20% HP" }),
+          /* @__PURE__ */ jsxs24("div", { className: "phase-aria-event", children: [
+            /* @__PURE__ */ jsx26(HeartPulse, { size: 22 }),
+            /* @__PURE__ */ jsx26("strong", { children: "Aria h\u1ED3i m\xE1u" }),
+            /* @__PURE__ */ jsx26(ChevronRight, { size: 16 })
           ] }),
-          /* @__PURE__ */ jsx15(PhaseHp, { hp: 90, marker: 90, label: "Sau Aria \xB7 90% HP" }),
-          /* @__PURE__ */ jsx15("p", { children: "S\u1ED1ng s\xF3t trong Aria \u2192 c\xE1c buff ch\u1EE7 ch\u1ED1t h\u1EBFt h\u1EA1n \u2192 Rush" })
-        ] }) : /* @__PURE__ */ jsxs14(Fragment6, { children: [
-          /* @__PURE__ */ jsxs14("div", { className: "phase-aria-event", children: [
-            /* @__PURE__ */ jsx15(Clock3, { size: 22 }),
-            /* @__PURE__ */ jsx15("span", { children: "50 gi\xE2y t\u1EEB Aria" }),
-            /* @__PURE__ */ jsx15(ChevronRight, { size: 16 }),
-            /* @__PURE__ */ jsx15("strong", { children: "RUSH" })
+          /* @__PURE__ */ jsx26(PhaseHp, { hp: 90, marker: 90, label: "Sau Aria \xB7 90% HP" }),
+          /* @__PURE__ */ jsx26("p", { children: "S\u1ED1ng s\xF3t trong Aria \u2192 c\xE1c buff ch\u1EE7 ch\u1ED1t h\u1EBFt h\u1EA1n \u2192 Rush" })
+        ] }) : /* @__PURE__ */ jsxs24(Fragment8, { children: [
+          /* @__PURE__ */ jsxs24("div", { className: "phase-aria-event", children: [
+            /* @__PURE__ */ jsx26(Clock32, { size: 22 }),
+            /* @__PURE__ */ jsx26("span", { children: "50 gi\xE2y t\u1EEB Aria" }),
+            /* @__PURE__ */ jsx26(ChevronRight, { size: 16 }),
+            /* @__PURE__ */ jsx26("strong", { children: "RUSH" })
           ] }),
-          /* @__PURE__ */ jsx15(PhaseHp, { hp: 90, rush: true, label: "HP minh h\u1ECDa theo m\u1EE9c h\u1ED3i c\u1EE7a Aria" }),
-          /* @__PURE__ */ jsx15("p", { children: "K\u1EBFt th\xFAc tr\u1EADn tr\u01B0\u1EDBc Curtain Call \xB7 kh\xF4ng c\xF3 ng\u01B0\u1EE1ng HP ri\xEAng" })
+          /* @__PURE__ */ jsx26(PhaseHp, { hp: 90, rush: true, label: "HP minh h\u1ECDa theo m\u1EE9c h\u1ED3i c\u1EE7a Aria" }),
+          /* @__PURE__ */ jsx26("p", { children: "K\u1EBFt th\xFAc tr\u1EADn tr\u01B0\u1EDBc Curtain Call \xB7 kh\xF4ng c\xF3 ng\u01B0\u1EE1ng HP ri\xEAng" })
         ] }),
-        /* @__PURE__ */ jsxs14("details", { children: [
-          /* @__PURE__ */ jsx15("summary", { children: "\u0110i\u1EC1u ki\u1EC7n chuy\u1EC3n phase" }),
-          /* @__PURE__ */ jsx15("p", { children: phase.trigger }),
-          /* @__PURE__ */ jsx15("p", { children: phase.exitCondition })
+        /* @__PURE__ */ jsxs24("details", { children: [
+          /* @__PURE__ */ jsx26("summary", { children: "\u0110i\u1EC1u ki\u1EC7n chuy\u1EC3n phase" }),
+          /* @__PURE__ */ jsx26("p", { children: phase.trigger }),
+          /* @__PURE__ */ jsx26("p", { children: phase.exitCondition })
         ] })
       ]
     }
@@ -84587,16 +95672,14 @@ function PhaseTransitionIndicator({
 }
 
 // src/features/ultra/DarkonTacticalInspection.tsx
-import { useState as useState12 } from "react";
+import { useState as useState17 } from "react";
 import {
   Compass,
-  Crosshair as Crosshair2,
-  Shield as Shield3,
-  AlertTriangle,
-  Repeat2 as Repeat22,
-  Swords as Swords2,
-  ChevronRight as ChevronRight2,
-  ArrowUpRight
+  Crosshair as Crosshair7,
+  Shield as Shield7,
+  AlertTriangle as AlertTriangle2,
+  Repeat2 as Repeat23,
+  Swords as Swords5
 } from "lucide-react";
 
 // src/content/ultra/bosses.json
@@ -88180,192 +99263,78 @@ var importedUltraBosses = [...bosses_default, ...recovery_default.bosses].map((b
 var ultraBosses = [...importedUltraBosses.filter((b) => b.slug !== thalunethBoss.slug), thalunethBoss];
 var findBoss = (slug) => ultraBosses.find((boss2) => boss2.slug === slug);
 
-// src/features/classes/useClassBody.ts
-import { useEffect as useEffect5, useState as useState11 } from "react";
-
-// src/lib/imported.ts
-function initialImportedBody() {
-  if (typeof document === "undefined") return globalThis.__AQW_BODY__ || null;
-  const element = document.getElementById("aqw-page-data");
-  if (!element) return null;
-  try {
-    return JSON.parse(element.textContent || "null");
-  } catch {
-    return null;
-  }
-}
-
-// src/features/classes/useClassBody.ts
-function useClassBody(profile) {
-  const [body, setBody] = useState11(() => {
-    const seed = initialImportedBody();
-    return isClassBody(seed, profile.id) ? seed : null;
-  });
-  const [error, setError] = useState11("");
-  const [attempt, setAttempt] = useState11(0);
-  useEffect5(() => {
-    if (body) return;
-    const controller = new AbortController();
-    fetch(profile.bodyUrl, { signal: controller.signal }).then((r) => {
-      if (!r.ok) throw Error("Kh\xF4ng t\u1EA3i \u0111\u01B0\u1EE3c n\u1ED9i dung Class.");
-      return r.json();
-    }).then((value) => {
-      if (!isClassBody(value, profile.id))
-        throw Error("N\u1ED9i dung Class ch\u01B0a h\u1EE3p l\u1EC7.");
-      setBody(value);
-      setError("");
-    }).catch((e) => {
-      if (e.name !== "AbortError") setError(e.message);
-    });
-    return () => controller.abort();
-  }, [body, profile, attempt]);
-  return { body, error, retry: () => setAttempt((n) => n + 1) };
-}
-
 // src/features/ultra/DarkonTacticalInspection.tsx
-import { Fragment as Fragment7, jsx as jsx16, jsxs as jsxs15 } from "react/jsx-runtime";
-var normalized = (s) => s.toLowerCase().replace(/\([^)]*\)/g, "").replace(/[^a-z0-9]/g, "");
-function profileForTacticalClass(name) {
-  return classProfiles.find(
-    (c) => [...c.name.split(" - "), ...c.aliases].some(
-      (n) => normalized(n) === normalized(name)
-    )
-  );
+import { Fragment as Fragment9, jsx as jsx27, jsxs as jsxs25 } from "react/jsx-runtime";
+function darkonRole(choice, tauntNames) {
+  const role = roleFor(choice).label;
+  return tauntNames.includes(choice.name) && !/taunt/i.test(role) ? `${role} / Taunt` : role;
 }
-function ResolvedRotation({
-  profile,
-  sequence
-}) {
-  const { body } = useClassBody(profile);
-  const [selected, setSelected] = useState12();
-  return /* @__PURE__ */ jsxs15(Fragment7, { children: [
-    /* @__PURE__ */ jsx16(
-      "ol",
+function Rotation({ choice, phase, teamId, role }) {
+  const rotation = phase.recommendedRotations.find(
+    (entry) => entry.teamIds.includes(teamId) && entry.className.split(" / ").some((name) => tacticalClassKey(name) === tacticalClassKey(choice.name))
+  );
+  const profile = tacticalProfile(choice.classId, choice.name);
+  return /* @__PURE__ */ jsxs25("section", { className: "tactical-class-inspection", "aria-label": "Class Rotation theo phase", children: [
+    /* @__PURE__ */ jsx27("h5", { children: "Class Rotation" }),
+    /* @__PURE__ */ jsx27(RotationHeader, { name: choice.name, role, context: `Nhi\u1EC7m v\u1EE5 \xB7 ${phase.name}` }),
+    rotation ? /* @__PURE__ */ jsx27(
+      TacticalRotation,
       {
-        className: "tactical-rotation-sequence",
-        "aria-label": "Rotation theo phase",
-        children: sequence.map((n, i) => {
-          const matches = body?.skills.filter(
-            (s) => !s.passive && !s.quarantined && s.skillNumber === Number(n)
-          ) || [];
-          const skill = matches.length === 1 ? matches[0] : null;
-          return /* @__PURE__ */ jsxs15("li", { children: [
-            i > 0 && /* @__PURE__ */ jsx16(ChevronRight2, { size: 14, "aria-hidden": "true" }),
-            /* @__PURE__ */ jsxs15(
-              "button",
-              {
-                type: "button",
-                disabled: !skill,
-                "aria-label": skill ? `Xem ${skill.name}` : `Slot ${n}: ch\u01B0a \u0111\u1ED1i chi\u1EBFu icon`,
-                onClick: () => skill && setSelected(skill),
-                children: [
-                  skill ? /* @__PURE__ */ jsx16(SkillIcon, { skill }, skill.id) : /* @__PURE__ */ jsx16("span", { className: "tactical-slot-pending", children: n }),
-                  /* @__PURE__ */ jsx16("span", { children: n })
-                ]
-              }
-            )
-          ] }, i);
-        })
+        profile,
+        className: choice.name,
+        presentation: () => presentPhaseRotation(rotation.sequence, rotation.notes, phase.id === "overture", choice.classId)
       }
-    ),
-    selected && /* @__PURE__ */ jsxs15("div", { className: "tactical-skill-preview", children: [
-      /* @__PURE__ */ jsx16("strong", { children: selected.name }),
-      /* @__PURE__ */ jsx16("p", { children: selected.description })
+    ) : /* @__PURE__ */ jsxs25(Fragment9, { children: [
+      /* @__PURE__ */ jsx27("p", { children: "Ch\u01B0a c\xF3 rotation ri\xEAng cho l\u1EF1a ch\u1ECDn n\xE0y trong phase hi\u1EC7n t\u1EA1i." }),
+      profile && /* @__PURE__ */ jsx27("a", { href: `/class/${profile.slug}`, className: "tactical-source", children: "M\u1EDF Class Codex" })
     ] }),
-    /* @__PURE__ */ jsxs15("a", { href: "/class/" + profile.slug, className: "tactical-source", children: [
-      "M\u1EDF Class Codex ",
-      /* @__PURE__ */ jsx16(ArrowUpRight, { size: 13 })
+    choice.enhancement.length > 0 && /* @__PURE__ */ jsxs25("div", { className: "tactical-enhancement", children: [
+      /* @__PURE__ */ jsx27("strong", { children: "Enhancement" }),
+      choice.enhancement.map((entry) => /* @__PURE__ */ jsx27("p", { children: entry }, entry))
     ] })
   ] });
 }
-function Rotation({
-  choice,
-  phase,
-  teamId
-}) {
-  const rotation = phase.recommendedRotations.find(
-    (r) => r.teamIds.includes(teamId) && r.className.split(" / ").some((n) => normalized(n) === normalized(choice.name))
-  );
-  const profile = profileForTacticalClass(choice.name);
-  return /* @__PURE__ */ jsxs15(
-    "section",
-    {
-      className: "tactical-class-inspection",
-      "aria-label": "Class Rotation theo phase",
-      children: [
-        /* @__PURE__ */ jsxs15("header", { children: [
-          /* @__PURE__ */ jsxs15("div", { children: [
-            /* @__PURE__ */ jsxs15("span", { children: [
-              "Nhi\u1EC7m v\u1EE5 \xB7 ",
-              phase.name
-            ] }),
-            /* @__PURE__ */ jsx16("h4", { children: choice.name })
-          ] }),
-          /* @__PURE__ */ jsx16(Swords2, { size: 20 })
-        ] }),
-        rotation ? /* @__PURE__ */ jsxs15(Fragment7, { children: [
-          /* @__PURE__ */ jsx16("p", { className: "tactical-assignment", children: rotation.notes }),
-          rotation.sequence.length ? profile ? /* @__PURE__ */ jsx16(
-            ResolvedRotation,
-            {
-              profile,
-              sequence: rotation.sequence
-            },
-            choice.classId + phase.id
-          ) : /* @__PURE__ */ jsxs15(Fragment7, { children: [
-            /* @__PURE__ */ jsx16("div", { className: "tactical-rotation-fallback", children: rotation.sequence.join(" \u2192 ") }),
-            /* @__PURE__ */ jsx16("p", { className: "tactical-muted", children: "Ch\u01B0a c\xF3 h\u1ED3 s\u01A1 Class t\u01B0\u01A1ng \u1EE9ng \u0111\u1EC3 l\u1EA5y icon; gi\u1EEF slot theo h\u01B0\u1EDBng d\u1EABn." })
-          ] }) : /* @__PURE__ */ jsx16("p", { className: "tactical-muted", children: "Canh th\u1EDDi \u0111i\u1EC3m theo nhi\u1EC7m v\u1EE5; ch\u01B0a c\xF3 chu\u1ED7i ph\xEDm ri\xEAng cho phase n\xE0y." })
-        ] }) : /* @__PURE__ */ jsx16("p", { children: "Ch\u01B0a c\xF3 rotation ri\xEAng cho l\u1EF1a ch\u1ECDn n\xE0y trong phase hi\u1EC7n t\u1EA1i." }),
-        choice.enhancement.length > 0 && /* @__PURE__ */ jsxs15("div", { className: "tactical-enhancement", children: [
-          /* @__PURE__ */ jsx16("strong", { children: "Enhancement" }),
-          choice.enhancement.map((e) => /* @__PURE__ */ jsx16("p", { children: e }, e))
-        ] })
-      ]
-    }
-  );
-}
 function DarkonTacticalInspection({ phase }) {
   const boss2 = findBoss("darkon-the-conductor");
-  const [teamId, setTeamId] = useState12(boss2.recommendedTeams[0].id);
-  const [slot, setSlot] = useState12(0);
-  const [alternatives, setAlternatives] = useState12({});
-  const [tauntMethod, setTauntMethod] = useState12("docs");
+  const [teamId, setTeamId] = useState17(boss2.recommendedTeams[0].id);
+  const [slot2, setSlot] = useState17(0);
+  const [alternatives, setAlternatives] = useState17({});
+  const [tauntMethod, setTauntMethod] = useState17("docs");
   const team = boss2.recommendedTeams.find((t) => t.id === teamId) || boss2.recommendedTeams[0];
   const assignments = assignmentsFor(boss2.slug, team.id);
-  const activeSlot = assignments[Math.min(slot, assignments.length - 1)];
+  const activeSlot = assignments[Math.min(slot2, assignments.length - 1)];
   const selected = (assignment) => [assignment.primaryClass, ...assignment.alternativeClasses].find(
     (c) => c.classId === alternatives[assignment.id]
   ) || assignment.primaryClass;
   const active = activeSlot && selected(activeSlot);
   const tauntNames = team.id.endsWith("-4") ? [assignments[2], assignments[3]].map((a) => selected(a).name) : [assignments[1], assignments[2]].map((a) => selected(a).name);
   const risk = phase.id === "overture" ? "Stun l\u1EB7p v\xE0 Do Dusk" : phase.id === "recitative" ? "Grown \u2192 Harvested" : phase.id === "madness" ? "Heal In \u221280% v\xE0 ng\u01B0\u1EDDi Taunt t\u1EED vong" : "The Last Symphony v\xE0 Mana Cost t\xEDch l\u0169y";
-  return /* @__PURE__ */ jsxs15(
+  return /* @__PURE__ */ jsxs25(
     "section",
     {
       className: "darkon-tactical-inspection",
       "aria-labelledby": "darkon-tactical-title",
       "data-ui": "darkon-tactical",
       children: [
-        /* @__PURE__ */ jsxs15("header", { className: "tactical-heading", children: [
-          /* @__PURE__ */ jsx16("h3", { id: "darkon-tactical-title", children: "Tactical Inspection" }),
-          /* @__PURE__ */ jsx16("span", { children: phase.name === phase.officialState ? phase.name : `${phase.name} \xB7 ${phase.officialState}` })
+        /* @__PURE__ */ jsxs25("header", { className: "tactical-heading", children: [
+          /* @__PURE__ */ jsx27("h3", { id: "darkon-tactical-title", children: "Tactical Inspection" }),
+          /* @__PURE__ */ jsx27("span", { children: phase.name === phase.officialState ? phase.name : `${phase.name} \xB7 ${phase.officialState}` })
         ] }),
-        /* @__PURE__ */ jsxs15("div", { className: "tactical-layout", children: [
-          /* @__PURE__ */ jsxs15("div", { className: "tactical-overview", children: [
-            /* @__PURE__ */ jsxs15("h4", { children: [
-              /* @__PURE__ */ jsx16(Compass, { size: 18 }),
+        /* @__PURE__ */ jsxs25("div", { className: "tactical-layout", children: [
+          /* @__PURE__ */ jsxs25("div", { className: "tactical-overview", children: [
+            /* @__PURE__ */ jsxs25("h4", { children: [
+              /* @__PURE__ */ jsx27(Compass, { size: 18 }),
               "Tactical Overview"
             ] }),
-            /* @__PURE__ */ jsxs15("div", { className: "tactical-objective", children: [
-              /* @__PURE__ */ jsx16("strong", { children: "Phase Objective" }),
-              /* @__PURE__ */ jsx16("p", { children: phase.objective })
+            /* @__PURE__ */ jsxs25("div", { className: "tactical-objective", children: [
+              /* @__PURE__ */ jsx27("strong", { children: "Phase Objective" }),
+              /* @__PURE__ */ jsx27("p", { children: phase.objective })
             ] }),
-            /* @__PURE__ */ jsxs15("section", { className: "tactical-focus", "aria-label": "Focus / Taunt", children: [
-              /* @__PURE__ */ jsxs15("header", { children: [
-                /* @__PURE__ */ jsx16("h5", { children: "Focus / Taunt" }),
-                /* @__PURE__ */ jsxs15("div", { role: "group", "aria-label": "Ph\u01B0\u01A1ng \xE1n Taunt", children: [
-                  /* @__PURE__ */ jsx16(
+            /* @__PURE__ */ jsxs25("section", { className: "tactical-focus", "aria-label": "Focus / Taunt", children: [
+              /* @__PURE__ */ jsxs25("header", { children: [
+                /* @__PURE__ */ jsx27("h5", { children: "Focus / Taunt" }),
+                /* @__PURE__ */ jsxs25("div", { role: "group", "aria-label": "Ph\u01B0\u01A1ng \xE1n Taunt", children: [
+                  /* @__PURE__ */ jsx27(
                     "button",
                     {
                       "aria-pressed": tauntMethod === "docs",
@@ -88373,7 +99342,7 @@ function DarkonTacticalInspection({ phase }) {
                       children: "2 ng\u01B0\u1EDDi ch\xEDnh"
                     }
                   ),
-                  /* @__PURE__ */ jsx16(
+                  /* @__PURE__ */ jsx27(
                     "button",
                     {
                       "aria-pressed": tauntMethod === "site",
@@ -88383,75 +99352,83 @@ function DarkonTacticalInspection({ phase }) {
                   )
                 ] })
               ] }),
-              /* @__PURE__ */ jsxs15("div", { className: "tactical-focus-row", children: [
-                /* @__PURE__ */ jsx16(Crosshair2, { size: 18 }),
-                /* @__PURE__ */ jsxs15("div", { children: [
-                  /* @__PURE__ */ jsx16("strong", { children: "Focus" }),
-                  /* @__PURE__ */ jsx16("p", { children: "Target: Darkon. Auto Attack b\u1ECF qua Focus." })
+              /* @__PURE__ */ jsxs25("div", { className: "tactical-focus-row", children: [
+                /* @__PURE__ */ jsx27(Crosshair7, { size: 18 }),
+                /* @__PURE__ */ jsxs25("div", { children: [
+                  /* @__PURE__ */ jsx27("strong", { children: "Focus" }),
+                  /* @__PURE__ */ jsx27("p", { children: "Target: Darkon. Auto Attack b\u1ECF qua Focus." })
                 ] })
               ] }),
-              /* @__PURE__ */ jsxs15("div", { className: "tactical-focus-row", children: [
-                /* @__PURE__ */ jsx16(Shield3, { size: 18 }),
-                /* @__PURE__ */ jsxs15("div", { children: [
-                  /* @__PURE__ */ jsx16("strong", { children: "Taunt assignment" }),
-                  tauntMethod === "docs" ? /* @__PURE__ */ jsxs15("ul", { children: [
-                    /* @__PURE__ */ jsxs15("li", { children: [
+              /* @__PURE__ */ jsxs25("div", { className: "tactical-focus-row", children: [
+                /* @__PURE__ */ jsx27(Shield7, { size: 18 }),
+                /* @__PURE__ */ jsxs25("div", { children: [
+                  /* @__PURE__ */ jsx27("strong", { children: "Taunt assignment" }),
+                  tauntMethod === "docs" ? /* @__PURE__ */ jsxs25("ul", { children: [
+                    /* @__PURE__ */ jsxs25("li", { children: [
                       tauntNames.join(" \u2194 "),
                       " \xB7 hai ng\u01B0\u1EDDi Taunt ch\xEDnh."
                     ] }),
-                    /* @__PURE__ */ jsx16("li", { children: "B\u1EADt Class Actives/Auras UI; d\xF9ng SoE so le khi Focus c\xF2n kho\u1EA3ng 1/8." }),
-                    /* @__PURE__ */ jsx16("li", { children: team.id.endsWith("-4") ? "\u0110\u1ED9i Speedrun: LR v\xE0 LoO gi\u1EEF ph\xE2n c\xF4ng Taunt ch\xEDnh." : "LoO c\xF3 th\u1EC3 d\u1EF1 b\u1ECB khi m\u1ED9t ng\u01B0\u1EDDi ch\xEDnh ch\u1EBFt, \u0111\u1EBFn khi h\u1ECD tr\u1EDF l\u1EA1i." }),
-                    /* @__PURE__ */ jsx16("li", { children: "DPS ch\xEDnh kh\xF4ng Taunt th\u01B0\u1EDDng quy." })
-                  ] }) : /* @__PURE__ */ jsxs15("ul", { children: [
-                    /* @__PURE__ */ jsx16("li", { children: "LoO m\u1EDF \u0111\u1EA7u v\xE0 d\xF9ng Scroll of Enrage khi h\u1ED3i xong." }),
-                    /* @__PURE__ */ jsx16("li", { children: "Hai Support c\xF2n l\u1EA1i so le khi Focus c\xF2n kho\u1EA3ng 1/8\u20131/10." }),
-                    /* @__PURE__ */ jsx16("li", { children: "N\u1EBFu LoO ch\u1EBFt ho\u1EB7c Stun: hai Support b\xF9 nh\u1ECBp \u0111\u1EBFn khi LoO tr\u1EDF l\u1EA1i." }),
-                    /* @__PURE__ */ jsx16("li", { children: "Kh\xF4ng nh\u1EA7m icon Decay c\u1EE7a LR v\u1EDBi Focus." })
+                    /* @__PURE__ */ jsx27("li", { children: "B\u1EADt Class Actives/Auras UI; d\xF9ng SoE so le khi Focus c\xF2n kho\u1EA3ng 1/8." }),
+                    /* @__PURE__ */ jsx27("li", { children: team.id.endsWith("-4") ? "\u0110\u1ED9i Speedrun: LR v\xE0 LoO gi\u1EEF ph\xE2n c\xF4ng Taunt ch\xEDnh." : "LoO c\xF3 th\u1EC3 d\u1EF1 b\u1ECB khi m\u1ED9t ng\u01B0\u1EDDi ch\xEDnh ch\u1EBFt, \u0111\u1EBFn khi h\u1ECD tr\u1EDF l\u1EA1i." }),
+                    /* @__PURE__ */ jsx27("li", { children: "DPS ch\xEDnh kh\xF4ng Taunt th\u01B0\u1EDDng quy." })
+                  ] }) : /* @__PURE__ */ jsxs25("ul", { children: [
+                    /* @__PURE__ */ jsx27("li", { children: "LoO m\u1EDF \u0111\u1EA7u v\xE0 d\xF9ng Scroll of Enrage khi h\u1ED3i xong." }),
+                    /* @__PURE__ */ jsx27("li", { children: "Hai Support c\xF2n l\u1EA1i so le khi Focus c\xF2n kho\u1EA3ng 1/8\u20131/10." }),
+                    /* @__PURE__ */ jsx27("li", { children: "N\u1EBFu LoO ch\u1EBFt ho\u1EB7c Stun: hai Support b\xF9 nh\u1ECBp \u0111\u1EBFn khi LoO tr\u1EDF l\u1EA1i." }),
+                    /* @__PURE__ */ jsx27("li", { children: "Kh\xF4ng nh\u1EA7m icon Decay c\u1EE7a LR v\u1EDBi Focus." })
                   ] })
                 ] })
               ] }),
-              /* @__PURE__ */ jsxs15("div", { className: "tactical-focus-row", children: [
-                /* @__PURE__ */ jsx16(Repeat22, { size: 18 }),
-                /* @__PURE__ */ jsxs15("div", { children: [
-                  /* @__PURE__ */ jsx16("strong", { children: "Tactical Sequence" }),
-                  /* @__PURE__ */ jsx16("p", { children: tauntMethod === "docs" ? "Taunter 1 \u2192 Focus g\u1EA7n h\u1EBFt \u2192 Taunter 2 \u2192 l\u1EB7p; LoO d\u1EF1 b\u1ECB theo \u0111\u1ED9i h\xECnh." : "LoO \u2192 Support 2 \u2192 LoO \u2192 Support 3 \u2192 l\u1EB7p." })
+              /* @__PURE__ */ jsxs25("div", { className: "tactical-focus-row", children: [
+                /* @__PURE__ */ jsx27(Repeat23, { size: 18 }),
+                /* @__PURE__ */ jsxs25("div", { children: [
+                  /* @__PURE__ */ jsx27("strong", { children: "Tactical Sequence" }),
+                  /* @__PURE__ */ jsx27("p", { children: tauntMethod === "docs" ? "Taunter 1 \u2192 Focus g\u1EA7n h\u1EBFt \u2192 Taunter 2 \u2192 l\u1EB7p; LoO d\u1EF1 b\u1ECB theo \u0111\u1ED9i h\xECnh." : "LoO \u2192 Support 2 \u2192 LoO \u2192 Support 3 \u2192 l\u1EB7p." })
                 ] })
               ] }),
-              /* @__PURE__ */ jsxs15("div", { className: "tactical-focus-row is-threat", children: [
-                /* @__PURE__ */ jsx16(AlertTriangle, { size: 18 }),
-                /* @__PURE__ */ jsxs15("div", { children: [
-                  /* @__PURE__ */ jsxs15("strong", { children: [
+              /* @__PURE__ */ jsxs25("div", { className: "tactical-focus-row is-threat", children: [
+                /* @__PURE__ */ jsx27(AlertTriangle2, { size: 18 }),
+                /* @__PURE__ */ jsxs25("div", { children: [
+                  /* @__PURE__ */ jsxs25("strong", { children: [
                     "Nguy c\u01A1 \xB7 ",
                     risk
                   ] }),
-                  /* @__PURE__ */ jsx16("p", { children: "Kh\xF4ng \u0111\u1EC3 kho\u1EA3ng tr\u1ED1ng Focus; thay ng\u01B0\u1EDDi d\u1EF1 b\u1ECB theo ph\xE2n c\xF4ng khi ng\u01B0\u1EDDi ch\xEDnh ch\u1EBFt." })
+                  /* @__PURE__ */ jsx27("p", { children: "Kh\xF4ng \u0111\u1EC3 kho\u1EA3ng tr\u1ED1ng Focus; thay ng\u01B0\u1EDDi d\u1EF1 b\u1ECB theo ph\xE2n c\xF4ng khi ng\u01B0\u1EDDi ch\xEDnh ch\u1EBFt." })
                 ] })
               ] })
             ] }),
-            /* @__PURE__ */ jsxs15("div", { className: "tactical-mechanics", children: [
-              /* @__PURE__ */ jsx16("h5", { children: "Important Mechanics / Phase Response" }),
-              /* @__PURE__ */ jsx16("ul", { children: phase.combatNotes.map((n) => /* @__PURE__ */ jsx16("li", { children: n }, n)) }),
-              /* @__PURE__ */ jsx16("p", { className: "tactical-warning", children: "Khuy\u1EBFn c\xE1o: Tr\xE1nh Vainglory n\u1EBFu g\xE2y b\u1EA5t l\u1EE3i cho h\u1ED3i m\xE1u trong Aria. M\u1ED9t s\u1ED1 loadout v\u1EABn li\u1EC7t k\xEA Vainglory; \u01B0u ti\xEAn kh\u1EA3 n\u0103ng s\u1ED1ng s\xF3t c\u1EE7a \u0111\u1ED9i." })
+            /* @__PURE__ */ jsxs25("div", { className: "tactical-mechanics", children: [
+              /* @__PURE__ */ jsx27("h5", { children: "Important Mechanics / Phase Response" }),
+              /* @__PURE__ */ jsx27("ul", { children: phase.combatNotes.map((n) => /* @__PURE__ */ jsx27("li", { children: n }, n)) }),
+              /* @__PURE__ */ jsx27("p", { className: "tactical-warning", children: "Khuy\u1EBFn c\xE1o: Tr\xE1nh Vainglory n\u1EBFu g\xE2y b\u1EA5t l\u1EE3i cho h\u1ED3i m\xE1u trong Aria. M\u1ED9t s\u1ED1 loadout v\u1EABn li\u1EC7t k\xEA Vainglory; \u01B0u ti\xEAn kh\u1EA3 n\u0103ng s\u1ED1ng s\xF3t c\u1EE7a \u0111\u1ED9i." })
             ] })
           ] }),
-          /* @__PURE__ */ jsxs15("section", { className: "tactical-formation", "aria-label": "Team Formation", children: [
-            /* @__PURE__ */ jsxs15("h4", { children: [
-              /* @__PURE__ */ jsx16(Swords2, { size: 18 }),
-              "Team Formation"
+          /* @__PURE__ */ jsxs25("section", { className: "tactical-formation", "aria-label": "\u0110\u1ED9i h\xECnh ki\u1EBFn ngh\u1ECB", children: [
+            /* @__PURE__ */ jsxs25("h4", { children: [
+              /* @__PURE__ */ jsx27(Swords5, { size: 18 }),
+              "\u0110\u1ED9i h\xECnh ki\u1EBFn ngh\u1ECB"
             ] }),
-            /* @__PURE__ */ jsx16(
+            /* @__PURE__ */ jsx27(
               "div",
               {
                 className: "tactical-team-selector",
                 role: "group",
                 "aria-label": "Ch\u1ECDn \u0111\u1ED9i h\xECnh Darkon",
-                children: boss2.recommendedTeams.map((t, i) => /* @__PURE__ */ jsxs15(
+                children: boss2.recommendedTeams.map((t, i) => /* @__PURE__ */ jsxs25(
                   "button",
                   {
                     "aria-pressed": t.id === team.id,
                     onClick: () => {
+                      if (t.id === team.id) return;
+                      const next = assignmentsFor(boss2.slug, t.id);
+                      const compatible = next.flatMap((assignment, index) => {
+                        const previous = assignments[index];
+                        const id = previous && alternatives[previous.id];
+                        return id && !alternatives[assignment.id] && [assignment.primaryClass, ...assignment.alternativeClasses].some((choice) => choice.classId === id) ? [[assignment.id, id]] : [];
+                      });
+                      setAlternatives((previous) => ({ ...previous, ...Object.fromEntries(compatible) }));
                       setTeamId(t.id);
-                      setSlot(0);
+                      if (!next[slot2]) setSlot(0);
                     },
                     children: [
                       "Team ",
@@ -88462,73 +99439,37 @@ function DarkonTacticalInspection({ phase }) {
                 ))
               }
             ),
-            /* @__PURE__ */ jsx16("p", { className: "tactical-team-summary", children: team.description }),
-            /* @__PURE__ */ jsx16("div", { className: "tactical-formation-slots", children: assignments.map((a, i) => {
-              const c = selected(a);
-              const { Icon, label } = roleFor(c);
-              return /* @__PURE__ */ jsxs15(
-                "div",
+            /* @__PURE__ */ jsx27("p", { className: "tactical-team-summary", children: team.description }),
+            /* @__PURE__ */ jsx27("div", { className: "tactical-formation-slots", children: assignments.map((assignment, index) => {
+              const choice = selected(assignment);
+              return /* @__PURE__ */ jsx27(
+                FormationCard,
                 {
-                  className: "formation-slot " + (i === slot ? "is-selected" : ""),
-                  children: [
-                    /* @__PURE__ */ jsxs15(
-                      "button",
-                      {
-                        className: "formation-primary",
-                        "aria-pressed": i === slot,
-                        onClick: () => setSlot(i),
-                        children: [
-                          /* @__PURE__ */ jsx16(Icon, { size: 18 }),
-                          /* @__PURE__ */ jsxs15("span", { children: [
-                            /* @__PURE__ */ jsxs15("small", { children: [
-                              "V\u1ECB tr\xED ",
-                              i + 1
-                            ] }),
-                            /* @__PURE__ */ jsx16("strong", { children: c.name }),
-                            /* @__PURE__ */ jsx16("small", { children: label })
-                          ] })
-                        ]
-                      }
-                    ),
-                    a.alternativeClasses.length > 0 && /* @__PURE__ */ jsxs15(
-                      "div",
-                      {
-                        className: "formation-alternatives",
-                        role: "group",
-                        "aria-label": `Class thay th\u1EBF v\u1ECB tr\xED ${i + 1}`,
-                        children: [
-                          /* @__PURE__ */ jsx16("span", { className: "formation-alternatives-label", children: "Thay th\u1EBF:" }),
-                          [a.primaryClass, ...a.alternativeClasses].map(
-                            (option) => /* @__PURE__ */ jsxs15(
-                              "button",
-                              {
-                                title: option.name,
-                                "aria-label": option.name,
-                                "aria-pressed": c.classId === option.classId,
-                                onClick: () => {
-                                  setAlternatives((prev) => ({
-                                    ...prev,
-                                    [a.id]: option.classId
-                                  }));
-                                  setSlot(i);
-                                },
-                                children: [
-                                  option.abbreviation || option.name,
-                                  option.classId === a.primaryClass.classId ? " \xB7 ch\xEDnh" : ""
-                                ]
-                              },
-                              option.classId
-                            )
-                          )
-                        ]
-                      }
-                    )
-                  ]
+                  position: index + 1,
+                  current: choice,
+                  primary: assignment.primaryClass.classId,
+                  choices: [assignment.primaryClass, ...assignment.alternativeClasses],
+                  role: darkonRole(choice, tauntMethod === "docs" ? tauntNames : []),
+                  selected: slot2 === index,
+                  onSelect: () => setSlot(index),
+                  onReplace: (id) => {
+                    setAlternatives((previous) => ({ ...previous, [assignment.id]: id }));
+                    setSlot(index);
+                  }
                 },
-                a.id
+                assignment.id
               );
             }) }),
-            active && /* @__PURE__ */ jsx16(Rotation, { choice: active, phase, teamId: team.id })
+            active && /* @__PURE__ */ jsx27(
+              Rotation,
+              {
+                choice: active,
+                phase,
+                teamId: team.id,
+                role: darkonRole(active, tauntMethod === "docs" ? tauntNames : [])
+              },
+              `${team.id}:${slot2}:${active.classId}:${phase.id}`
+            )
           ] })
         ] })
       ]
@@ -88537,14 +99478,14 @@ function DarkonTacticalInspection({ phase }) {
 }
 
 // src/features/ultra/BossPhaseInspection.tsx
-import { Clock3 as Clock32, Repeat2 as Repeat23, Flame as Flame4, Skull as Skull2 } from "lucide-react";
+import { Clock3 as Clock33, Repeat2 as Repeat24, Flame as Flame4, Skull as Skull2 } from "lucide-react";
 import {
   createContext,
   useContext,
-  useState as useState13,
-  useId as useId4
+  useState as useState18,
+  useId as useId6
 } from "react";
-import { jsx as jsx17, jsxs as jsxs16 } from "react/jsx-runtime";
+import { jsx as jsx28, jsxs as jsxs26 } from "react/jsx-runtime";
 var PhaseContext = createContext({
   phaseId: "overture",
   selectPhase: (_id) => {
@@ -88556,9 +99497,9 @@ function BossPhaseSelector({
   phase,
   onChange
 }) {
-  const id = useId4();
-  return /* @__PURE__ */ jsxs16("section", { className: "boss-phase-control", "aria-label": "Boss Phase Selection", children: [
-    /* @__PURE__ */ jsx17(
+  const id = useId6();
+  return /* @__PURE__ */ jsxs26("section", { className: "boss-phase-control", "aria-label": "Boss Phase Selection", children: [
+    /* @__PURE__ */ jsx28(
       "div",
       {
         className: "boss-phase-selector",
@@ -88573,7 +99514,7 @@ function BossPhaseSelector({
           onChange(phases[index].id);
           e.currentTarget.querySelectorAll("button")[index]?.focus();
         },
-        children: phases.map((p) => /* @__PURE__ */ jsxs16(
+        children: phases.map((p) => /* @__PURE__ */ jsxs26(
           "button",
           {
             type: "button",
@@ -88581,7 +99522,7 @@ function BossPhaseSelector({
             "aria-describedby": id,
             onClick: () => onChange(p.id),
             children: [
-              /* @__PURE__ */ jsx17("span", { children: p.phaseOrder }),
+              /* @__PURE__ */ jsx28("span", { children: p.phaseOrder }),
               p.name.toUpperCase()
             ]
           },
@@ -88589,38 +99530,38 @@ function BossPhaseSelector({
         ))
       }
     ),
-    /* @__PURE__ */ jsx17(PhaseTransitionIndicator, { phase, id })
+    /* @__PURE__ */ jsx28(PhaseTransitionIndicator, { phase, id })
   ] });
 }
 function PhaseStrategy({
   phase
 }) {
-  return /* @__PURE__ */ jsx17(DarkonTacticalInspection, { phase });
+  return /* @__PURE__ */ jsx28(DarkonTacticalInspection, { phase });
 }
 function BossGlobalTimeline({ slug }) {
   const system = phaseSystemFor(slug);
   if (!system) return null;
-  return /* @__PURE__ */ jsxs16(
+  return /* @__PURE__ */ jsxs26(
     "aside",
     {
       className: "boss-global-timeline tactical-encounter-timeline",
       "aria-label": "Encounter Timeline",
       children: [
-        /* @__PURE__ */ jsxs16("h3", { children: [
-          /* @__PURE__ */ jsx17(Clock32, { size: 17 }),
+        /* @__PURE__ */ jsxs26("h3", { children: [
+          /* @__PURE__ */ jsx28(Clock33, { size: 17 }),
           "Encounter Timeline"
         ] }),
-        /* @__PURE__ */ jsx17("ol", { children: system.timeline.map((event, i) => {
-          const Icon = [Repeat23, Flame4, Skull2][i];
+        /* @__PURE__ */ jsx28("ol", { children: system.timeline.map((event, i) => {
+          const Icon = [Repeat24, Flame4, Skull2][i];
           const name = system.attacks.find((a) => a.id === event.id)?.officialName || event.id;
-          return /* @__PURE__ */ jsxs16("li", { children: [
-            /* @__PURE__ */ jsx17(Icon, { size: 18 }),
-            /* @__PURE__ */ jsxs16("strong", { children: [
+          return /* @__PURE__ */ jsxs26("li", { children: [
+            /* @__PURE__ */ jsx28(Icon, { size: 18 }),
+            /* @__PURE__ */ jsxs26("strong", { children: [
               event.triggerValue,
               "s"
             ] }),
-            /* @__PURE__ */ jsx17("span", { children: name }),
-            /* @__PURE__ */ jsxs16(
+            /* @__PURE__ */ jsx28("span", { children: name }),
+            /* @__PURE__ */ jsxs26(
               "button",
               {
                 type: "button",
@@ -88628,2011 +99569,35 @@ function BossGlobalTimeline({ slug }) {
                 "aria-label": `Chi ti\u1EBFt ${name}`,
                 "aria-describedby": `timeline-${event.id}`,
                 children: [
-                  /* @__PURE__ */ jsx17("span", { "aria-hidden": "true", children: "i" }),
-                  /* @__PURE__ */ jsx17("span", { role: "tooltip", id: `timeline-${event.id}`, children: event.description })
+                  /* @__PURE__ */ jsx28("span", { "aria-hidden": "true", children: "i" }),
+                  /* @__PURE__ */ jsx28("span", { role: "tooltip", id: `timeline-${event.id}`, children: event.description })
                 ]
               }
             )
           ] }, event.id);
         }) }),
-        /* @__PURE__ */ jsx17("p", { children: "M\u1ED1c t\xEDnh t\u1EEB \u0111\u1EA7u tr\u1EADn \xB7 Tham kh\u1EA3o th\u1EE7 c\xF4ng, kh\xF4ng \u0111\u1ED3ng b\u1ED9 v\u1EDBi game." })
+        /* @__PURE__ */ jsx28("p", { children: "M\u1ED1c t\xEDnh t\u1EEB \u0111\u1EA7u tr\u1EADn \xB7 Tham kh\u1EA3o th\u1EE7 c\xF4ng, kh\xF4ng \u0111\u1ED3ng b\u1ED9 v\u1EDBi game." })
       ]
     }
   );
-}
-
-// src/features/ultra/Teams.tsx
-import { useState as useState14, useId as useId5 } from "react";
-import { ChevronDown as ChevronDown2, Crosshair as Crosshair3 } from "lucide-react";
-import { Fragment as Fragment8, jsx as jsx18, jsxs as jsxs17 } from "react/jsx-runtime";
-
-// src/features/ultra/TacticalBoard.tsx
-import { jsx as jsx19, jsxs as jsxs18 } from "react/jsx-runtime";
-
-// src/features/ultra/SpeakerTutorial.tsx
-import { Crosshair as Crosshair5, TriangleAlert as TriangleAlert2, Shield as Shield4, Repeat, ArrowDown } from "lucide-react";
-import { jsx as jsx20, jsxs as jsxs19 } from "react/jsx-runtime";
-
-// src/features/ultra/thaluneth-equipment.tsx
-import { Package } from "lucide-react";
-import { jsx as jsx21, jsxs as jsxs20 } from "react/jsx-runtime";
-var THALUNETH_EQUIPMENT_SOURCE = "aqwvnc-editor-thaluneth-progression";
-var material = (itemId, name, quantity) => ({ itemId, name, quantity, source: THALUNETH_EQUIPMENT_SOURCE });
-var definitions = [
-  {
-    routeId: "ish-v7-greatsword",
-    name: "Greatsword of Aegir Nameless Hunter",
-    category: "Weapons",
-    level: 95,
-    boost: { value: 51, targetType: "All Damage" },
-    stable: true,
-    baseDamage: "30-30",
-    // User-selected H01 Candidate A; editorial illustration, not verified AQW game art.
-    artwork: {
-      id: "thaluneth-greatsword-h01-a",
-      imagePath: "/images/aqw/thaluneth/unnamed-aegirs-hunter-greatsword-h01-a.png",
-      width: 2172,
-      height: 724,
-      fileHash: "9d453e12904e9fde1bc05e58dfc78293d196cdf643ae5a4893ac08ea14ae6d5e",
-      source: "user-provided:H01_Candidate_A.png",
-      originalFilename: "H01_Candidate_A.png"
-    },
-    materials: [material("seaborn-insignia", "Deep Insignia", 5), material("nameless-sword-bag", "Nameless Sword Bag", 1)]
-  },
-  {
-    artwork: aegir_portrait_default,
-    routeId: "ish-v7-armor",
-    name: "Aegir Nameless Hunter",
-    category: "Armors",
-    level: 80,
-    boost: { value: 50, targetType: "Chaos, Dragon, Elemental, Human, and Undead monsters" },
-    stable: false,
-    materials: [
-      material("endless-dream", "Endless Dream", 1),
-      material("hopeless-life", "Hopeless Life", 1),
-      material("loneliness-soul", "Loneliness Soul", 1),
-      material("pure-love", "Pure Love", 1)
-    ]
-  }
-];
-var normalize2 = (name) => name.normalize("NFKC").replace(/[’‘]/g, "'").replace(/\s+/g, " ").trim().toLowerCase();
-function thalunethEquipmentFor(bossSlug, name) {
-  if (bossSlug !== "ultra-thaluneth" || !name) return void 0;
-  return definitions.find((d) => normalize2(d.name) === normalize2(name));
-}
-function thalunethMaterialsFor(bossSlug, name) {
-  return thalunethEquipmentFor(bossSlug, name)?.materials.map((m) => ({ ...m })) ?? null;
-}
-function thalunethRouteWithProgression(bossSlug, route) {
-  const definition = thalunethEquipmentFor(bossSlug, route.itemName);
-  if (!definition) return route;
-  const quests = definition.materials.map((m) => ({
-    // Keep V10.6 keys, independently scoped by boss and route in progressKey.
-    id: `collect-${m.itemId}`,
-    name: `${m.name} \xD7${m.quantity}`,
-    repeatability: "once",
-    dependencies: [],
-    requirements: [`Thu th\u1EADp ${m.name} \xD7${m.quantity} cho ${definition.name}.`],
-    items: [`${m.name} \xD7${m.quantity}`],
-    reward: `\u0110\xE3 ho\xE0n t\u1EA5t m\u1ED1c ${m.name} \xD7${m.quantity}`,
-    source: THALUNETH_EQUIPMENT_SOURCE
-  }));
-  return { ...route, source: THALUNETH_EQUIPMENT_SOURCE, quests };
-}
-var THALUNETH_EQUIPMENT_ROUTES = definitions.map((d) => thalunethRouteWithProgression("ultra-thaluneth", {
-  id: d.routeId,
-  itemName: d.name,
-  category: d.category,
-  image: d.artwork?.id,
-  note: d.stable ? "Stable weapon" : "Armor",
-  prerequisites: [],
-  quests: [],
-  rewards: [d.name],
-  source: THALUNETH_EQUIPMENT_SOURCE
-}));
-function ThalunethMaterialRequirements({ bossSlug, name }) {
-  const materials = thalunethMaterialsFor(bossSlug, name);
-  if (!materials) return null;
-  return /* @__PURE__ */ jsxs20("details", { className: "material-requirements", children: [
-    /* @__PURE__ */ jsxs20("summary", { children: [
-      "Nguy\xEAn li\u1EC7u c\u1EA7n thi\u1EBFt",
-      /* @__PURE__ */ jsx21("span", { "aria-hidden": "true", children: "\u2304" })
-    ] }),
-    /* @__PURE__ */ jsx21("ul", { className: "equipment-materials", children: materials.map((m) => /* @__PURE__ */ jsxs20("li", { children: [
-      /* @__PURE__ */ jsx21(Package, { size: 15, "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx21("span", { children: m.name }),
-      /* @__PURE__ */ jsxs20("strong", { children: [
-        "\xD7",
-        m.quantity.toLocaleString("vi-VN")
-      ] })
-    ] }, m.itemId)) })
-  ] });
-}
-
-// src/content/challenges/equipment.json
-var equipment_default = {
-  entities: {
-    "greatblade-of-the-solstice-moon": {
-      id: "greatblade-of-the-solstice-moon",
-      name: "Greatblade of the Solstice Moon",
-      image: "equipment-greatblade-of-the-solstice-moon",
-      equipmentType: "weapon",
-      category: "weapon",
-      levelRequirement: 70,
-      damageBoost: {
-        value: 25,
-        targetType: "All Monsters",
-        source: "https://aqwwiki.wikidot.com/greatblade-of-the-solstice-moon"
-      },
-      weaponStability: "stable",
-      baseDamage: "30-30",
-      weaponDamageRange: {
-        minimum: 30,
-        maximum: 30,
-        classification: "stable",
-        officialRangeCategory: null,
-        source: "https://aqwwiki.wikidot.com/greatblade-of-the-solstice-moon",
-        verifiedAt: "2026-11-10"
-      },
-      materialRequirements: [
-        {
-          kind: "item",
-          itemId: "blade-of-the-glowing-moon",
-          name: "Blade of the Glowing Moon",
-          quantity: 1,
-          source: "https://aqwwiki.wikidot.com/blade-of-the-glowing-moon"
-        },
-        {
-          kind: "item",
-          itemId: "sliver-of-moonlight",
-          name: "Sliver of Moonlight",
-          quantity: 100,
-          source: "https://aqwwiki.wikidot.com/sliver-of-moonlight"
-        }
-      ],
-      materialTree: {
-        kind: "allOf",
-        requirements: [
-          {
-            kind: "item",
-            itemId: "blade-of-the-glowing-moon",
-            name: "Blade of the Glowing Moon",
-            quantity: 1,
-            source: "https://aqwwiki.wikidot.com/blade-of-the-glowing-moon"
-          },
-          {
-            kind: "item",
-            itemId: "sliver-of-moonlight",
-            name: "Sliver of Moonlight",
-            quantity: 100,
-            source: "https://aqwwiki.wikidot.com/sliver-of-moonlight"
-          }
-        ]
-      },
-      source: "https://aqwwiki.wikidot.com/greatblade-of-the-solstice-moon",
-      lastVerified: "2026-11-10"
-    },
-    "greatblade-of-the-midnight-sun": {
-      id: "greatblade-of-the-midnight-sun",
-      name: "Greatblade of the Midnight Sun",
-      image: "equipment-greatblade-of-the-midnight-sun",
-      equipmentType: "weapon",
-      category: "weapon",
-      levelRequirement: 70,
-      damageBoost: {
-        value: 25,
-        targetType: "All Monsters",
-        source: "https://aqwwiki.wikidot.com/greatblade-of-the-midnight-sun"
-      },
-      weaponStability: "stable",
-      baseDamage: "30-30",
-      weaponDamageRange: {
-        minimum: 30,
-        maximum: 30,
-        classification: "stable",
-        officialRangeCategory: null,
-        source: "https://aqwwiki.wikidot.com/greatblade-of-the-midnight-sun",
-        verifiedAt: "2026-11-10"
-      },
-      materialRequirements: [
-        {
-          kind: "item",
-          itemId: "blade-of-the-burning-sun",
-          name: "Blade of the Burning Sun",
-          quantity: 1,
-          source: "https://aqwwiki.wikidot.com/blade-of-the-burning-sun"
-        },
-        {
-          kind: "item",
-          itemId: "sliver-of-sunlight",
-          name: "Sliver of Sunlight",
-          quantity: 100,
-          source: "https://aqwwiki.wikidot.com/sliver-of-sunlight"
-        }
-      ],
-      materialTree: {
-        kind: "allOf",
-        requirements: [
-          {
-            kind: "item",
-            itemId: "blade-of-the-burning-sun",
-            name: "Blade of the Burning Sun",
-            quantity: 1,
-            source: "https://aqwwiki.wikidot.com/blade-of-the-burning-sun"
-          },
-          {
-            kind: "item",
-            itemId: "sliver-of-sunlight",
-            name: "Sliver of Sunlight",
-            quantity: 100,
-            source: "https://aqwwiki.wikidot.com/sliver-of-sunlight"
-          }
-        ]
-      },
-      source: "https://aqwwiki.wikidot.com/greatblade-of-the-midnight-sun",
-      lastVerified: "2026-11-10"
-    },
-    "greatblade-of-the-entwined-eclipse": {
-      id: "greatblade-of-the-entwined-eclipse",
-      name: "Greatblade of the Entwined Eclipse",
-      image: "equipment-greatblade-of-the-entwined-eclipse",
-      equipmentType: "weapon",
-      category: "weapon",
-      levelRequirement: 95,
-      damageBoost: {
-        value: 51,
-        targetType: "All Monsters",
-        source: "https://aqwwiki.wikidot.com/greatblade-of-the-entwined-eclipse"
-      },
-      weaponStability: "stable",
-      baseDamage: "30-30",
-      weaponDamageRange: {
-        minimum: 30,
-        maximum: 30,
-        classification: "stable",
-        officialRangeCategory: null,
-        source: "https://aqwwiki.wikidot.com/greatblade-of-the-entwined-eclipse",
-        verifiedAt: "2026-11-10"
-      },
-      materialRequirements: [
-        {
-          kind: "item",
-          itemId: "blade-of-the-bound-eclipse",
-          name: "Blade of the Bound Eclipse",
-          quantity: 1,
-          source: "https://aqwwiki.wikidot.com/blade-of-the-bound-eclipse"
-        },
-        {
-          kind: "item",
-          itemId: "greatblade-of-the-solstice-moon",
-          name: "Greatblade of the Solstice Moon",
-          quantity: 1,
-          source: "https://aqwwiki.wikidot.com/greatblade-of-the-solstice-moon"
-        },
-        {
-          kind: "item",
-          itemId: "greatblade-of-the-midnight-sun",
-          name: "Greatblade of the Midnight Sun",
-          quantity: 1,
-          source: "https://aqwwiki.wikidot.com/greatblade-of-the-midnight-sun"
-        },
-        {
-          kind: "item",
-          itemId: "ecliptic-offering",
-          name: "Ecliptic Offering",
-          quantity: 100,
-          source: "https://aqwwiki.wikidot.com/ecliptic-offering"
-        }
-      ],
-      materialTree: {
-        kind: "allOf",
-        requirements: [
-          {
-            kind: "item",
-            itemId: "blade-of-the-bound-eclipse",
-            name: "Blade of the Bound Eclipse",
-            quantity: 1,
-            source: "https://aqwwiki.wikidot.com/blade-of-the-bound-eclipse"
-          },
-          {
-            kind: "item",
-            itemId: "greatblade-of-the-solstice-moon",
-            name: "Greatblade of the Solstice Moon",
-            quantity: 1,
-            source: "https://aqwwiki.wikidot.com/greatblade-of-the-solstice-moon"
-          },
-          {
-            kind: "item",
-            itemId: "greatblade-of-the-midnight-sun",
-            name: "Greatblade of the Midnight Sun",
-            quantity: 1,
-            source: "https://aqwwiki.wikidot.com/greatblade-of-the-midnight-sun"
-          },
-          {
-            kind: "item",
-            itemId: "ecliptic-offering",
-            name: "Ecliptic Offering",
-            quantity: 100,
-            source: "https://aqwwiki.wikidot.com/ecliptic-offering"
-          }
-        ]
-      },
-      source: "https://aqwwiki.wikidot.com/greatblade-of-the-entwined-eclipse",
-      lastVerified: "2026-11-10"
-    }
-  },
-  routes: [
-    {
-      id: "greatblade-of-the-solstice-moon",
-      canonicalId: "greatblade-of-the-solstice-moon",
-      itemName: "Greatblade of the Solstice Moon",
-      image: "equipment-greatblade-of-the-solstice-moon",
-      category: "weapon",
-      note: "Celestial Temple Forge \xB7 Eclipse Ascent",
-      prerequisites: [],
-      quests: [],
-      rewards: [],
-      source: "https://aqwwiki.wikidot.com/greatblade-of-the-solstice-moon"
-    },
-    {
-      id: "greatblade-of-the-midnight-sun",
-      canonicalId: "greatblade-of-the-midnight-sun",
-      itemName: "Greatblade of the Midnight Sun",
-      image: "equipment-greatblade-of-the-midnight-sun",
-      category: "weapon",
-      note: "Celestial Temple Forge \xB7 Eclipse Ascent",
-      prerequisites: [],
-      quests: [],
-      rewards: [],
-      source: "https://aqwwiki.wikidot.com/greatblade-of-the-midnight-sun"
-    },
-    {
-      id: "greatblade-of-the-entwined-eclipse",
-      canonicalId: "greatblade-of-the-entwined-eclipse",
-      itemName: "Greatblade of the Entwined Eclipse",
-      image: "equipment-greatblade-of-the-entwined-eclipse",
-      category: "weapon",
-      note: "Celestial Temple Forge \xB7 Eclipse Ascent",
-      prerequisites: [],
-      quests: [],
-      rewards: [],
-      source: "https://aqwwiki.wikidot.com/greatblade-of-the-entwined-eclipse"
-    }
-  ],
-  assets: [
-    {
-      imagePath: "/images/aqw/challenges/afa443aae08044cce16048fc.png",
-      width: 691,
-      height: 279,
-      sha256: "afa443aae08044cce16048fc066b0a1085608674ea8dff51fb67c6d178b082c0",
-      sourceUrl: "https://aqwwiki.wikidot.com/greatblade-of-the-solstice-moon",
-      verificationStatus: "verified",
-      usageStatus: "approved",
-      policyUrl: "https://www.artix.com/community/brand-and-assets-usage/",
-      id: "equipment-greatblade-of-the-solstice-moon",
-      name: "Greatblade of the Solstice Moon",
-      entity: "greatblade-of-the-solstice-moon",
-      originalImageUrl: "https://imgur.com/BxsuY0C.png",
-      credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
-      usageNote: "Exact item artwork from canonical Wiki item page",
-      localPath: "/images/aqw/challenges/afa443aae08044cce16048fc.png"
-    },
-    {
-      imagePath: "/images/aqw/challenges/e508ae0b91cfbdb99875233f.png",
-      width: 691,
-      height: 279,
-      sha256: "e508ae0b91cfbdb99875233f657ed0e239390d940877efb2fd8c2e4b50b059c1",
-      sourceUrl: "https://aqwwiki.wikidot.com/greatblade-of-the-midnight-sun",
-      verificationStatus: "verified",
-      usageStatus: "approved",
-      policyUrl: "https://www.artix.com/community/brand-and-assets-usage/",
-      id: "equipment-greatblade-of-the-midnight-sun",
-      name: "Greatblade of the Midnight Sun",
-      entity: "greatblade-of-the-midnight-sun",
-      originalImageUrl: "https://imgur.com/CGg35ub.png",
-      credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
-      usageNote: "Exact item artwork from canonical Wiki item page",
-      localPath: "/images/aqw/challenges/e508ae0b91cfbdb99875233f.png"
-    },
-    {
-      imagePath: "/images/aqw/challenges/ea9e9977b56437b88c2f32d3.png",
-      width: 734,
-      height: 312,
-      sha256: "ea9e9977b56437b88c2f32d31c8bf201b52a79608bc19d70573810332b1e1195",
-      sourceUrl: "https://aqwwiki.wikidot.com/greatblade-of-the-entwined-eclipse",
-      verificationStatus: "verified",
-      usageStatus: "approved",
-      policyUrl: "https://www.artix.com/community/brand-and-assets-usage/",
-      id: "equipment-greatblade-of-the-entwined-eclipse",
-      name: "Greatblade of the Entwined Eclipse",
-      entity: "greatblade-of-the-entwined-eclipse",
-      originalImageUrl: "https://imgur.com/ZvvA30n.png",
-      credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
-      usageNote: "Exact item artwork from canonical Wiki item page",
-      localPath: "/images/aqw/challenges/ea9e9977b56437b88c2f32d3.png"
-    }
-  ]
-};
-
-// src/features/ultra/EquipmentMetadata.tsx
-import { ArrowRight as ArrowRight3, Package as Package3, Shield as Shield5, Swords as Swords3 } from "lucide-react";
-
-// src/content/ultra/equipment.json
-var equipment_default2 = {
-  aliases: {
-    "Sin of the Abyss (SoA)": "Sin of the Abyss"
-  },
-  entities: {
-    "exalted-apotheosis": {
-      id: "exalted-apotheosis",
-      name: "Exalted Apotheosis",
-      image: "item-apotheosis",
-      levelRequirement: 95,
-      damageBoost: {
-        value: 51,
-        targetType: "All Damage",
-        source: "https://aqwwiki.wikidot.com/exalted-apotheosis"
-      },
-      weaponStability: "stable",
-      baseDamage: "30-30",
-      materialTree: {
-        kind: "allOf",
-        requirements: [
-          {
-            kind: "item",
-            itemId: "exalted-penultima",
-            name: "Exalted Penultima",
-            quantity: 1,
-            source: "https://aqwwiki.wikidot.com/exalted-apotheosis"
-          },
-          {
-            kind: "item",
-            itemId: "ezrajal-insignia",
-            name: "Ezrajal Insignia",
-            quantity: 4,
-            source: "https://aqwwiki.wikidot.com/exalted-apotheosis"
-          },
-          {
-            kind: "item",
-            itemId: "warden-insignia",
-            name: "Warden Insignia",
-            quantity: 4,
-            source: "https://aqwwiki.wikidot.com/exalted-apotheosis"
-          },
-          {
-            kind: "item",
-            itemId: "engineer-insignia",
-            name: "Engineer Insignia",
-            quantity: 8,
-            source: "https://aqwwiki.wikidot.com/exalted-apotheosis"
-          }
-        ]
-      },
-      materialConfidenceStatus: "verified",
-      materialRequirements: [
-        {
-          kind: "item",
-          itemId: "exalted-penultima",
-          name: "Exalted Penultima",
-          quantity: 1,
-          source: "https://aqwwiki.wikidot.com/exalted-apotheosis"
-        },
-        {
-          kind: "item",
-          itemId: "ezrajal-insignia",
-          name: "Ezrajal Insignia",
-          quantity: 4,
-          source: "https://aqwwiki.wikidot.com/exalted-apotheosis"
-        },
-        {
-          kind: "item",
-          itemId: "warden-insignia",
-          name: "Warden Insignia",
-          quantity: 4,
-          source: "https://aqwwiki.wikidot.com/exalted-apotheosis"
-        },
-        {
-          kind: "item",
-          itemId: "engineer-insignia",
-          name: "Engineer Insignia",
-          quantity: 8,
-          source: "https://aqwwiki.wikidot.com/exalted-apotheosis"
-        }
-      ],
-      source: "https://aqwwiki.wikidot.com/exalted-apotheosis",
-      lastVerified: "2026-11-08",
-      category: "weapon",
-      sourceStatus: "verified",
-      equipmentType: "weapon",
-      boostStatus: "verified",
-      weaponDamageRange: {
-        minimum: 30,
-        maximum: 30,
-        classification: "stable",
-        officialRangeCategory: null,
-        source: "https://aqwwiki.wikidot.com/exalted-apotheosis",
-        verifiedAt: "2026-11-08"
-      },
-      questProgression: [
-        {
-          bossId: "ultra-ezrajal",
-          routeId: "apotheosis"
-        },
-        {
-          bossId: "ultra-warden",
-          routeId: "apotheosis"
-        },
-        {
-          bossId: "ultra-engineer",
-          routeId: "apotheosis"
-        }
-      ]
-    },
-    "dual-exalted-apotheosis": {
-      id: "dual-exalted-apotheosis",
-      name: "Dual Exalted Apotheosis",
-      image: "equipment-dual-exalted-apotheosis",
-      levelRequirement: 95,
-      damageBoost: {
-        value: 51,
-        targetType: "All Damage",
-        source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis"
-      },
-      weaponStability: "stable",
-      baseDamage: "30-30",
-      materialTree: {
-        kind: "allOf",
-        requirements: [
-          {
-            kind: "item",
-            itemId: "exalted-apotheosis",
-            name: "Exalted Apotheosis",
-            quantity: 1,
-            source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis"
-          },
-          {
-            kind: "item",
-            itemId: "ezrajal-insignia",
-            name: "Ezrajal Insignia",
-            quantity: 14,
-            source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis"
-          },
-          {
-            kind: "item",
-            itemId: "warden-insignia",
-            name: "Warden Insignia",
-            quantity: 14,
-            source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis"
-          },
-          {
-            kind: "item",
-            itemId: "engineer-insignia",
-            name: "Engineer Insignia",
-            quantity: 14,
-            source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis"
-          }
-        ]
-      },
-      materialConfidenceStatus: "verified",
-      materialRequirements: [
-        {
-          kind: "item",
-          itemId: "exalted-apotheosis",
-          name: "Exalted Apotheosis",
-          quantity: 1,
-          source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis"
-        },
-        {
-          kind: "item",
-          itemId: "ezrajal-insignia",
-          name: "Ezrajal Insignia",
-          quantity: 14,
-          source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis"
-        },
-        {
-          kind: "item",
-          itemId: "warden-insignia",
-          name: "Warden Insignia",
-          quantity: 14,
-          source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis"
-        },
-        {
-          kind: "item",
-          itemId: "engineer-insignia",
-          name: "Engineer Insignia",
-          quantity: 14,
-          source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis"
-        }
-      ],
-      source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis",
-      lastVerified: "2026-11-08",
-      category: "weapon",
-      sourceStatus: "verified",
-      equipmentType: "weapon",
-      boostStatus: "verified",
-      weaponDamageRange: {
-        minimum: 30,
-        maximum: 30,
-        classification: "stable",
-        officialRangeCategory: null,
-        source: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis",
-        verifiedAt: "2026-11-08"
-      }
-    },
-    "exalted-duality": {
-      id: "exalted-duality",
-      name: "Exalted Duality",
-      image: "equipment-exalted-duality",
-      levelRequirement: 95,
-      damageBoost: {
-        value: 40,
-        targetType: "All Damage",
-        source: "https://aqwwiki.wikidot.com/exalted-duality"
-      },
-      weaponStability: "unknown",
-      baseDamage: "27-33",
-      materialTree: {
-        kind: "allOf",
-        requirements: [
-          {
-            kind: "item",
-            itemId: "thaumaturgus-ultima",
-            name: "Thaumaturgus Ultima",
-            quantity: 1,
-            source: "https://aqwwiki.wikidot.com/exalted-duality"
-          },
-          {
-            kind: "item",
-            itemId: "apostate-ultima",
-            name: "Apostate Ultima",
-            quantity: 1,
-            source: "https://aqwwiki.wikidot.com/exalted-duality"
-          },
-          {
-            kind: "item",
-            itemId: "ezrajal-insignia",
-            name: "Ezrajal Insignia",
-            quantity: 4,
-            source: "https://aqwwiki.wikidot.com/exalted-duality"
-          },
-          {
-            kind: "item",
-            itemId: "warden-insignia",
-            name: "Warden Insignia",
-            quantity: 4,
-            source: "https://aqwwiki.wikidot.com/exalted-duality"
-          },
-          {
-            kind: "item",
-            itemId: "engineer-insignia",
-            name: "Engineer Insignia",
-            quantity: 4,
-            source: "https://aqwwiki.wikidot.com/exalted-duality"
-          }
-        ]
-      },
-      materialConfidenceStatus: "verified",
-      materialRequirements: [
-        {
-          kind: "item",
-          itemId: "thaumaturgus-ultima",
-          name: "Thaumaturgus Ultima",
-          quantity: 1,
-          source: "https://aqwwiki.wikidot.com/exalted-duality"
-        },
-        {
-          kind: "item",
-          itemId: "apostate-ultima",
-          name: "Apostate Ultima",
-          quantity: 1,
-          source: "https://aqwwiki.wikidot.com/exalted-duality"
-        },
-        {
-          kind: "item",
-          itemId: "ezrajal-insignia",
-          name: "Ezrajal Insignia",
-          quantity: 4,
-          source: "https://aqwwiki.wikidot.com/exalted-duality"
-        },
-        {
-          kind: "item",
-          itemId: "warden-insignia",
-          name: "Warden Insignia",
-          quantity: 4,
-          source: "https://aqwwiki.wikidot.com/exalted-duality"
-        },
-        {
-          kind: "item",
-          itemId: "engineer-insignia",
-          name: "Engineer Insignia",
-          quantity: 4,
-          source: "https://aqwwiki.wikidot.com/exalted-duality"
-        }
-      ],
-      source: "https://aqwwiki.wikidot.com/exalted-duality",
-      lastVerified: "2026-11-08",
-      category: "weapon",
-      sourceStatus: "verified",
-      equipmentType: "weapon",
-      boostStatus: "verified",
-      weaponDamageRange: {
-        minimum: 27,
-        maximum: 33,
-        classification: "unknown",
-        officialRangeCategory: null,
-        source: "https://aqwwiki.wikidot.com/exalted-duality",
-        verifiedAt: "2026-11-08"
-      }
-    },
-    "infernal-flame-khopesh": {
-      id: "infernal-flame-khopesh",
-      name: "Infernal Flame Khopesh",
-      image: "equipment-infernal-flame-khopesh",
-      levelRequirement: null,
-      damageBoost: {
-        value: 75,
-        targetType: "Elementals",
-        source: "https://aqwwiki.wikidot.com/infernal-flame-khopesh"
-      },
-      weaponStability: "stable",
-      baseDamage: "30-30",
-      materialTree: {
-        kind: "allOf",
-        requirements: [
-          {
-            kind: "item",
-            itemId: "avatar-tyndarius-insignia",
-            name: "Avatar Tyndarius Insignia",
-            quantity: 14,
-            source: "https://aqwwiki.wikidot.com/infernal-flame-khopesh"
-          },
-          {
-            kind: "item",
-            itemId: "fire-avatar-s-favor",
-            name: "Fire Avatar's Favor",
-            quantity: 40,
-            source: "https://aqwwiki.wikidot.com/infernal-flame-khopesh"
-          }
-        ]
-      },
-      materialConfidenceStatus: "verified",
-      materialRequirements: [
-        {
-          kind: "item",
-          itemId: "avatar-tyndarius-insignia",
-          name: "Avatar Tyndarius Insignia",
-          quantity: 14,
-          source: "https://aqwwiki.wikidot.com/infernal-flame-khopesh"
-        },
-        {
-          kind: "item",
-          itemId: "fire-avatar-s-favor",
-          name: "Fire Avatar's Favor",
-          quantity: 40,
-          source: "https://aqwwiki.wikidot.com/infernal-flame-khopesh"
-        }
-      ],
-      source: "https://aqwwiki.wikidot.com/infernal-flame-khopesh",
-      lastVerified: "2026-11-08",
-      category: "weapon",
-      sourceStatus: "verified",
-      equipmentType: "weapon",
-      boostStatus: "verified",
-      weaponDamageRange: {
-        minimum: 30,
-        maximum: 30,
-        classification: "stable",
-        officialRangeCategory: null,
-        source: "https://aqwwiki.wikidot.com/infernal-flame-khopesh",
-        verifiedAt: "2026-11-08"
-      },
-      questProgression: [
-        {
-          bossId: "ultra-tyndarius",
-          routeId: "infernal-khopesh"
-        }
-      ]
-    },
-    "infernal-flame-pyromancer": {
-      id: "infernal-flame-pyromancer",
-      name: "Infernal Flame Pyromancer",
-      image: "equipment-infernal-flame-pyromancer",
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "infernal-flame-horns": {
-      id: "infernal-flame-horns",
-      name: "Infernal Flame Horns",
-      image: "equipment-infernal-flame-horns",
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "infernal-claws-runes": {
-      id: "infernal-claws-runes",
-      name: "Infernal Claws + Runes",
-      image: "equipment-infernal-claws-runes",
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "necrotic-blade-of-the-underworld": {
-      id: "necrotic-blade-of-the-underworld",
-      name: "Necrotic Blade of the Underworld",
-      image: "item-nbou",
-      levelRequirement: null,
-      damageBoost: {
-        value: 51,
-        targetType: "All Damage",
-        source: "https://aqwwiki.wikidot.com/necrotic-blade-of-the-underworld"
-      },
-      weaponStability: "stable",
-      baseDamage: "30-30",
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: "https://aqwwiki.wikidot.com/necrotic-blade-of-the-underworld",
-      lastVerified: "2026-11-08",
-      category: "weapon",
-      sourceStatus: "verified",
-      equipmentType: "weapon",
-      boostStatus: "verified",
-      weaponDamageRange: {
-        minimum: 30,
-        maximum: 30,
-        classification: "stable",
-        officialRangeCategory: null,
-        source: "https://aqwwiki.wikidot.com/necrotic-blade-of-the-underworld",
-        verifiedAt: "2026-11-08"
-      },
-      questProgression: [
-        {
-          bossId: "ultra-dage",
-          routeId: "nbou"
-        }
-      ]
-    },
-    "empowered-undead-champion": {
-      id: "empowered-undead-champion",
-      name: "Empowered Undead Champion",
-      image: "item-euc",
-      levelRequirement: null,
-      damageBoost: {
-        value: 50,
-        targetType: "Undead",
-        source: "https://aqwwiki.wikidot.com/empowered-undead-champion"
-      },
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: "https://aqwwiki.wikidot.com/empowered-undead-champion",
-      lastVerified: "2026-11-08",
-      category: "armor",
-      sourceStatus: "verified",
-      equipmentType: "armor",
-      boostStatus: "verified",
-      questProgression: [
-        {
-          bossId: "ultra-dage",
-          routeId: "euc"
-        }
-      ]
-    },
-    "sin-of-the-abyss": {
-      id: "sin-of-the-abyss",
-      name: "Sin of the Abyss",
-      image: "equipment-sin-of-the-abyss",
-      levelRequirement: 95,
-      damageBoost: {
-        value: 51,
-        targetType: "All Damage",
-        source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
-      },
-      weaponStability: "stable",
-      baseDamage: "30-30",
-      materialTree: {
-        kind: "allOf",
-        requirements: [
-          {
-            kind: "item",
-            itemId: "blood-gem-of-the-archfiend",
-            name: "Blood Gem of the Archfiend",
-            quantity: 50,
-            source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
-          },
-          {
-            kind: "item",
-            itemId: "dark-crystal-shard",
-            name: "Dark Crystal Shard",
-            quantity: 200,
-            source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
-          },
-          {
-            kind: "item",
-            itemId: "diamond-of-nulgath",
-            name: "Diamond of Nulgath",
-            quantity: 500,
-            source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
-          },
-          {
-            kind: "item",
-            itemId: "gem-of-nulgath",
-            name: "Gem of Nulgath",
-            quantity: 150,
-            source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
-          },
-          {
-            kind: "item",
-            itemId: "nulgath-insignia",
-            name: "Nulgath Insignia",
-            quantity: 20,
-            source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
-          },
-          {
-            kind: "item",
-            itemId: "sin-of-revontheus-sword",
-            name: "Sin of Revontheus (Sword)",
-            quantity: 1,
-            source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
-          },
-          {
-            kind: "item",
-            itemId: "tainted-gem",
-            name: "Tainted Gem",
-            quantity: 300,
-            source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
-          },
-          {
-            kind: "item",
-            itemId: "totem-of-nulgath",
-            name: "Totem of Nulgath",
-            quantity: 50,
-            source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
-          }
-        ]
-      },
-      materialConfidenceStatus: "verified",
-      materialRequirements: [
-        {
-          kind: "item",
-          itemId: "blood-gem-of-the-archfiend",
-          name: "Blood Gem of the Archfiend",
-          quantity: 50,
-          source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
-        },
-        {
-          kind: "item",
-          itemId: "dark-crystal-shard",
-          name: "Dark Crystal Shard",
-          quantity: 200,
-          source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
-        },
-        {
-          kind: "item",
-          itemId: "diamond-of-nulgath",
-          name: "Diamond of Nulgath",
-          quantity: 500,
-          source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
-        },
-        {
-          kind: "item",
-          itemId: "gem-of-nulgath",
-          name: "Gem of Nulgath",
-          quantity: 150,
-          source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
-        },
-        {
-          kind: "item",
-          itemId: "nulgath-insignia",
-          name: "Nulgath Insignia",
-          quantity: 20,
-          source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
-        },
-        {
-          kind: "item",
-          itemId: "sin-of-revontheus-sword",
-          name: "Sin of Revontheus (Sword)",
-          quantity: 1,
-          source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
-        },
-        {
-          kind: "item",
-          itemId: "tainted-gem",
-          name: "Tainted Gem",
-          quantity: 300,
-          source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
-        },
-        {
-          kind: "item",
-          itemId: "totem-of-nulgath",
-          name: "Totem of Nulgath",
-          quantity: 50,
-          source: "https://aqwwiki.wikidot.com/sin-of-the-abyss"
-        }
-      ],
-      source: "https://aqwwiki.wikidot.com/sin-of-the-abyss",
-      lastVerified: "2026-11-08",
-      category: "weapon",
-      sourceStatus: "verified",
-      equipmentType: "weapon",
-      boostStatus: "verified",
-      weaponDamageRange: {
-        minimum: 30,
-        maximum: 30,
-        classification: "stable",
-        officialRangeCategory: null,
-        source: "https://aqwwiki.wikidot.com/sin-of-the-abyss",
-        verifiedAt: "2026-11-08"
-      },
-      questProgression: [
-        {
-          bossId: "ultra-nulgath",
-          routeId: "sin-abyss"
-        }
-      ]
-    },
-    "empowered-overfiend-blade": {
-      id: "empowered-overfiend-blade",
-      name: "Empowered Overfiend Blade",
-      image: "equipment-empowered-overfiend-blade",
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "empowered-ungodly-reavers": {
-      id: "empowered-ungodly-reavers",
-      name: "Empowered Ungodly Reavers",
-      image: "equipment-empowered-ungodly-reavers",
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "empowered-prismatic-manslayer-v\xE0-empowered-prismatic-manslayers": {
-      id: "empowered-prismatic-manslayer-v\xE0-empowered-prismatic-manslayers",
-      name: "Empowered Prismatic Manslayer v\xE0 Empowered Prismatic Manslayers",
-      image: null,
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "empowered-evolved-fiend-eef-v\xE0-empowered-evolved-void": {
-      id: "empowered-evolved-fiend-eef-v\xE0-empowered-evolved-void",
-      name: "Empowered Evolved Fiend (EEF) v\xE0 Empowered Evolved Void",
-      image: null,
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "empowered-evolved-blood-eeb-empowered-evolved-hex-eeh-v\xE0-empowered-evolved-shadow": {
-      id: "empowered-evolved-blood-eeb-empowered-evolved-hex-eeh-v\xE0-empowered-evolved-shadow",
-      name: "Empowered Evolved Blood (EEB), Empowered Evolved Hex (EEH) v\xE0 Empowered Evolved Shadow",
-      image: null,
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "empowered-shadow-spear": {
-      id: "empowered-shadow-spear",
-      name: "Empowered Shadow Spear",
-      image: "equipment-empowered-shadow-spear",
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "empowered-bloodletter": {
-      id: "empowered-bloodletter",
-      name: "Empowered Bloodletter",
-      image: "equipment-empowered-bloodletter",
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "empowered-sole-bloodletter": {
-      id: "empowered-sole-bloodletter",
-      name: "Empowered Sole Bloodletter",
-      image: "equipment-empowered-sole-bloodletter",
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "empowered-oblivion-blade": {
-      id: "empowered-oblivion-blade",
-      name: "Empowered Oblivion Blade",
-      image: "equipment-empowered-oblivion-blade",
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "empowered-charged-oblivion-blade": {
-      id: "empowered-charged-oblivion-blade",
-      name: "Empowered Charged Oblivion Blade",
-      image: "equipment-empowered-charged-oblivion-blade",
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "empowered-legacy-of-nulgath-elon": {
-      id: "empowered-legacy-of-nulgath-elon",
-      name: "Empowered Legacy of Nulgath (ELoN)",
-      image: null,
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "empowered-worshipper-of-nulgath-ewon": {
-      id: "empowered-worshipper-of-nulgath-ewon",
-      name: "Empowered Worshipper of Nulgath (EWoN)",
-      image: null,
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "drago-s-royal-guard": {
-      id: "drago-s-royal-guard",
-      name: "Drago's Royal Guard",
-      image: "equipment-drago-s-royal-guard",
-      levelRequirement: 80,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialTree: {
-        kind: "allOf",
-        requirements: [
-          {
-            kind: "item",
-            itemId: "king-drago-insignia",
-            name: "King Drago Insignia",
-            quantity: 5,
-            source: "https://aqwwiki.wikidot.com/drago-s-royal-guard"
-          }
-        ]
-      },
-      materialConfidenceStatus: "verified",
-      materialRequirements: [
-        {
-          kind: "item",
-          itemId: "king-drago-insignia",
-          name: "King Drago Insignia",
-          quantity: 5,
-          source: "https://aqwwiki.wikidot.com/drago-s-royal-guard"
-        }
-      ],
-      source: "https://aqwwiki.wikidot.com/drago-s-royal-guard",
-      lastVerified: "2026-11-08",
-      category: "armor",
-      sourceStatus: "verified",
-      equipmentType: "armor",
-      boostStatus: "none",
-      questProgression: [
-        {
-          bossId: "ultra-drago",
-          routeId: "royal-guard"
-        }
-      ]
-    },
-    "algie-s-bow": {
-      id: "algie-s-bow",
-      name: "Algie's Bow",
-      image: "equipment-algie-s-bow",
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "dene-s-axe": {
-      id: "dene-s-axe",
-      name: "Dene's Axe",
-      image: "equipment-dene-s-axe",
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "prince-darkon-s-poleaxe": {
-      id: "prince-darkon-s-poleaxe",
-      name: "Prince Darkon's Poleaxe",
-      image: "equipment-prince-darkon-s-poleaxe",
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "c\xE1c-items-c\xF2n-l\u1EA1i-c\u1EE7a-drago-s-royal-guard-set": {
-      id: "c\xE1c-items-c\xF2n-l\u1EA1i-c\u1EE7a-drago-s-royal-guard-set",
-      name: "C\xE1c items c\xF2n l\u1EA1i c\u1EE7a Drago's Royal Guard Set",
-      image: null,
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "malgor-s-shadowflame-blade": {
-      id: "malgor-s-shadowflame-blade",
-      name: "Malgor's ShadowFlame Blade",
-      image: "equipment-malgor-s-shadowflame-blade",
-      levelRequirement: 95,
-      damageBoost: {
-        value: 51,
-        targetType: "All Damage",
-        source: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade"
-      },
-      weaponStability: "stable",
-      baseDamage: "30-30",
-      materialTree: {
-        kind: "allOf",
-        requirements: [
-          {
-            kind: "item",
-            itemId: "malgor-insignia",
-            name: "Malgor Insignia",
-            quantity: 20,
-            source: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade"
-          },
-          {
-            kind: "item",
-            itemId: "shadowflame-dragon-blade",
-            name: "ShadowFlame Dragon Blade",
-            quantity: 1,
-            source: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade"
-          },
-          {
-            kind: "item",
-            itemId: "elemental-core",
-            name: "Elemental Core",
-            quantity: 20,
-            source: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade"
-          }
-        ]
-      },
-      materialConfidenceStatus: "verified",
-      materialRequirements: [
-        {
-          kind: "item",
-          itemId: "malgor-insignia",
-          name: "Malgor Insignia",
-          quantity: 20,
-          source: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade"
-        },
-        {
-          kind: "item",
-          itemId: "shadowflame-dragon-blade",
-          name: "ShadowFlame Dragon Blade",
-          quantity: 1,
-          source: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade"
-        },
-        {
-          kind: "item",
-          itemId: "elemental-core",
-          name: "Elemental Core",
-          quantity: 20,
-          source: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade"
-        }
-      ],
-      source: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade",
-      lastVerified: "2026-11-08",
-      category: "weapon",
-      sourceStatus: "verified",
-      equipmentType: "weapon",
-      boostStatus: "verified",
-      weaponDamageRange: {
-        minimum: 30,
-        maximum: 30,
-        classification: "stable",
-        officialRangeCategory: null,
-        source: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade",
-        verifiedAt: "2026-11-08"
-      },
-      questProgression: [
-        {
-          bossId: "ultra-speaker",
-          routeId: "shadowflame-blade"
-        }
-      ]
-    },
-    "war-blade-of-courage-wboc": {
-      id: "war-blade-of-courage-wboc",
-      name: "War Blade of Courage (WBoC)",
-      image: null,
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "war-blade-of-power-wbop": {
-      id: "war-blade-of-power-wbop",
-      name: "War Blade of Power (WBoP)",
-      image: null,
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "war-blade-of-speed-wbosp": {
-      id: "war-blade-of-speed-wbosp",
-      name: "War Blade of Speed (WBoSp)",
-      image: null,
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "war-blade-of-strength-wbost": {
-      id: "war-blade-of-strength-wbost",
-      name: "War Blade of Strength (WBoSt)",
-      image: null,
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "war-blade-of-wisdom-wbow": {
-      id: "war-blade-of-wisdom-wbow",
-      name: "War Blade of Wisdom (WBoW)",
-      image: null,
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "goddess-of-war-blades-gowb": {
-      id: "goddess-of-war-blades-gowb",
-      name: "Goddess Of War Blades (GoWB)",
-      image: null,
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "goddess-of-war-cloak-gowc": {
-      id: "goddess-of-war-cloak-gowc",
-      name: "Goddess of War Cloak (GoWC)",
-      image: null,
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "goddess-of-war-prestige-cloak-gowpc": {
-      id: "goddess-of-war-prestige-cloak-gowpc",
-      name: "Goddess Of War Prestige Cloak (GoWPC)",
-      image: null,
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "goddess-of-war-gow": {
-      id: "goddess-of-war-gow",
-      name: "Goddess Of War (GoW)",
-      image: null,
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    },
-    "radiant-goddess-of-war-rgow": {
-      id: "radiant-goddess-of-war-rgow",
-      name: "Radiant Goddess Of War (RGoW)",
-      image: null,
-      levelRequirement: null,
-      damageBoost: null,
-      weaponStability: "unknown",
-      baseDamage: null,
-      materialConfidenceStatus: "needs_verification",
-      materialRequirements: [],
-      source: null,
-      lastVerified: null,
-      category: "unknown",
-      sourceStatus: "needs_review",
-      equipmentType: "unknown",
-      boostStatus: "unknown"
-    }
-  },
-  progressionPaths: [
-    {
-      id: "time-inn",
-      bosses: [
-        "ultra-ezrajal",
-        "ultra-warden",
-        "ultra-engineer"
-      ],
-      steps: [
-        "Apostate + Thaumaturgus",
-        "Exalted Unity",
-        "Exalted Penultima",
-        "Exalted Apotheosis"
-      ],
-      source: "https://aqwwiki.wikidot.com/exaltia-merge"
-    }
-  ]
-};
-
-// src/features/ultra/MaterialTree.tsx
-import { useEffect as useEffect6, useId as useId6, useState as useState16 } from "react";
-import { Package as Package2 } from "lucide-react";
-
-// src/lib/material-requirements.mjs
-function selectedMaterials(tree, selections = {}, path = "root") {
-  if (!tree) return [];
-  if (tree.kind === "item") return [{ ...tree, path }];
-  const raw = selections[path], selected = tree.kind === "anyOf" ? Array.isArray(raw) ? [...new Set(raw.filter((i) => Number.isInteger(i) && i >= 0 && i < tree.requirements.length))].slice(0, tree.requiredChoices) : [...Array(tree.requiredChoices).keys()] : tree.requirements.map((_, i) => i);
-  return selected.flatMap((i) => tree.requirements[i] ? selectedMaterials(tree.requirements[i], selections, path + "." + i) : []);
-}
-function materialProgress(tree, selections = {}, done = []) {
-  const leaves = selectedMaterials(tree, selections);
-  return { total: leaves.length, done: leaves.filter((n) => done.includes(n.path + ":" + n.itemId)).length };
-}
-
-// src/features/ultra/MaterialTree.tsx
-import { jsx as jsx22, jsxs as jsxs21 } from "react/jsx-runtime";
-function isState(value) {
-  if (!value || typeof value !== "object") return false;
-  const s = value;
-  return !!s.selections && typeof s.selections === "object" && !Array.isArray(s.selections) && Object.values(s.selections).every((v) => Array.isArray(v) && v.every((n) => Number.isInteger(n) && n >= 0)) && Array.isArray(s.done) && s.done.every((v) => typeof v === "string");
-}
-function MaterialTree({ tree, scope, renderItem }) {
-  const key2 = "aqw:materials:v2:" + scope, id = useId6();
-  const [state, setState] = useState16({ selections: {}, done: [] });
-  const [error, setError] = useState16("");
-  useEffect6(() => {
-    const load = () => setState(readStoredValue(key2, { selections: {}, done: [] }, isState));
-    load();
-    window.addEventListener("aqw-material-change", load);
-    window.addEventListener("storage", load);
-    return () => {
-      window.removeEventListener("aqw-material-change", load);
-      window.removeEventListener("storage", load);
-    };
-  }, [key2]);
-  function update(next) {
-    setState(next);
-    const ok = writeStored(key2, next);
-    setError(ok ? "" : "B\u1ED9 nh\u1EDB b\u1ECB ch\u1EB7n; ti\u1EBFn \u0111\u1ED9 ch\u1EC9 gi\u1EEF trong phi\xEAn n\xE0y.");
-    if (ok) window.dispatchEvent(new Event("aqw-material-change"));
-  }
-  function render(node, path = "root") {
-    if (node.kind === "item") {
-      const token = path + ":" + node.itemId;
-      const asset = aqw_assets_default.find((a) => a.entityType === "item" && a.entityName === node.name && a.verificationStatus === "verified" && a.usageStatus === "approved" && a.imagePath);
-      const checkbox = /* @__PURE__ */ jsx22("input", { type: "checkbox", checked: state.done.includes(token), onChange: () => update({ ...state, done: state.done.includes(token) ? state.done.filter((k) => k !== token) : [...state.done, token] }) });
-      const image = asset ? /* @__PURE__ */ jsx22("img", { src: asset.imagePath, alt: "", width: 24, height: 24, loading: "lazy", style: { objectFit: "contain" } }) : /* @__PURE__ */ jsx22(Package2, { size: 15, "aria-hidden": "true" });
-      return /* @__PURE__ */ jsx22("li", { className: "material-tree-item", children: renderItem ? renderItem(node, checkbox, image) : /* @__PURE__ */ jsxs21("label", { children: [
-        checkbox,
-        image,
-        /* @__PURE__ */ jsx22("span", { children: node.name }),
-        /* @__PURE__ */ jsxs21("strong", { children: [
-          "\xD7",
-          node.quantity.toLocaleString("vi-VN")
-        ] })
-      ] }) }, path);
-    }
-    const stored = state.selections[path];
-    const choices = Array.isArray(stored) ? stored : Array.from({ length: node.requiredChoices || 1 }, (_, i) => i);
-    return /* @__PURE__ */ jsx22("li", { className: "material-tree-group " + node.kind, children: node.kind === "anyOf" ? /* @__PURE__ */ jsxs21("fieldset", { children: [
-      /* @__PURE__ */ jsxs21("legend", { children: [
-        "Ch\u1ECDn ",
-        node.requiredChoices || 1,
-        " trong c\xE1c ph\u01B0\u01A1ng \xE1n"
-      ] }),
-      node.requirements.map((child, i) => /* @__PURE__ */ jsxs21("div", { children: [
-        /* @__PURE__ */ jsxs21("label", { className: "material-option", children: [
-          /* @__PURE__ */ jsx22("input", { type: (node.requiredChoices || 1) === 1 ? "radio" : "checkbox", name: id + path, checked: choices.includes(i), onChange: () => {
-            let selected = (node.requiredChoices || 1) === 1 ? [i] : choices.includes(i) ? choices.filter((c) => c !== i) : [...choices, i].slice(-(node.requiredChoices || 1));
-            update({ ...state, selections: { ...state.selections, [path]: selected } });
-          } }),
-          child.kind === "item" ? `${child.name} \xD7${child.quantity}` : `Ph\u01B0\u01A1ng \xE1n ${i + 1}`
-        ] }),
-        choices.includes(i) && /* @__PURE__ */ jsx22("ul", { children: render(child, path + "." + i) })
-      ] }, i))
-    ] }) : /* @__PURE__ */ jsx22("ul", { children: node.requirements.map((n, i) => render(n, path + "." + i)) }) }, path);
-  }
-  const progress = materialProgress(tree, state.selections, state.done);
-  const count = selectedMaterials(tree, state.selections).length;
-  return /* @__PURE__ */ jsxs21("div", { className: "material-tree", children: [
-    /* @__PURE__ */ jsxs21("p", { className: "material-progress", children: [
-      "Nguy\xEAn li\u1EC7u \u0111\xE3 \u0111\xE1nh d\u1EA5u: ",
-      progress.done,
-      " / ",
-      count,
-      " lo\u1EA1i theo ph\u01B0\u01A1ng \xE1n \u0111ang ch\u1ECDn"
-    ] }),
-    /* @__PURE__ */ jsx22("ul", { children: render(tree) }),
-    error && /* @__PURE__ */ jsx22("p", { role: "status", children: error })
-  ] });
-}
-
-// src/features/ultra/EquipmentMetadata.tsx
-import { jsx as jsx23, jsxs as jsxs22 } from "react/jsx-runtime";
-var equipmentId = (name) => name.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
-var isRecord = (v) => !!v && typeof v === "object" && !Array.isArray(v);
-var nullableString = (v) => v === null || typeof v === "string";
-function isEquipment(v) {
-  if (!isRecord(v)) return false;
-  const boost = v.damageBoost;
-  return typeof v.id === "string" && typeof v.name === "string" && nullableString(v.image) && (v.levelRequirement === null || typeof v.levelRequirement === "number") && (boost === null || isRecord(boost) && typeof boost.value === "number" && typeof boost.targetType === "string" && typeof boost.source === "string") && ["stable", "normal", "unstable", "unknown"].some((s) => s === v.weaponStability) && nullableString(v.baseDamage) && nullableString(v.source) && nullableString(v.lastVerified) && Array.isArray(v.materialRequirements) && v.materialRequirements.every((m) => isRecord(m) && typeof m.itemId === "string" && typeof m.name === "string" && typeof m.quantity === "number" && typeof m.source === "string");
-}
-function equipmentFor(name, bossSlug) {
-  const custom = thalunethEquipmentFor(bossSlug, name);
-  if (custom) return {
-    id: equipmentId(custom.name),
-    name: custom.name,
-    image: custom.artwork?.id ?? null,
-    category: custom.category,
-    equipmentType: custom.stable ? "weapon" : "armor",
-    levelRequirement: custom.level,
-    damageBoost: { value: custom.boost.value, targetType: custom.boost.targetType, source: THALUNETH_EQUIPMENT_SOURCE },
-    weaponStability: custom.stable ? "stable" : "unknown",
-    baseDamage: custom.baseDamage ?? null,
-    materialRequirements: custom.materials.map((m) => ({ ...m, source: THALUNETH_EQUIPMENT_SOURCE })),
-    source: THALUNETH_EQUIPMENT_SOURCE,
-    lastVerified: null
-  };
-  const aliases2 = { ...equipment_default2.aliases, ...recovery_default.equipmentAliases };
-  const entities = { ...equipment_default2.entities, ...recovery_default.equipment, ...equipment_default.entities };
-  const result = entities[equipmentId(aliases2[name] || name)];
-  return isEquipment(result) ? result : void 0;
-}
-function EquipmentStatStrip({ name, bossSlug }) {
-  const item = equipmentFor(name, bossSlug), range = item?.weaponDamageRange;
-  const custom = thalunethEquipmentFor(bossSlug, name);
-  const stability = range ? `${range.minimum}\u2013${range.maximum} \xB7 ${range.classification === "unknown" ? "Ch\u01B0a x\xE1c minh" : range.classification.toUpperCase()}` : custom?.stable ? `${item?.baseDamage ? `${item.baseDamage} \u2022 ` : ""}STABLE` : "Ch\u01B0a x\xE1c minh";
-  return /* @__PURE__ */ jsxs22("dl", { className: "weapon-stat-strip", children: [
-    /* @__PURE__ */ jsxs22("div", { children: [
-      /* @__PURE__ */ jsxs22("dt", { children: [
-        /* @__PURE__ */ jsx23(Shield5, { size: 12 }),
-        "Level lock"
-      ] }),
-      /* @__PURE__ */ jsx23("dd", { children: item?.levelRequirement == null ? "Ch\u01B0a x\xE1c minh" : `LV. ${item.levelRequirement}` })
-    ] }),
-    /* @__PURE__ */ jsxs22("div", { children: [
-      /* @__PURE__ */ jsxs22("dt", { children: [
-        /* @__PURE__ */ jsx23(Swords3, { size: 12 }),
-        "Damage boost"
-      ] }),
-      /* @__PURE__ */ jsx23("dd", { children: item?.damageBoost ? `+${item.damageBoost.value}% ${item.damageBoost.targetType}` : item?.boostStatus === "none" ? "Kh\xF4ng" : "Ch\u01B0a x\xE1c minh" })
-    ] }),
-    item?.equipmentType === "weapon" && /* @__PURE__ */ jsxs22("div", { children: [
-      /* @__PURE__ */ jsx23("dt", { children: "Weapon range / stability" }),
-      /* @__PURE__ */ jsx23("dd", { children: stability })
-    ] })
-  ] });
-}
-function MaterialRequirements({ name, bossSlug }) {
-  if (thalunethEquipmentFor(bossSlug, name)) return /* @__PURE__ */ jsx23(ThalunethMaterialRequirements, { bossSlug, name });
-  const e = equipmentFor(name), materials = e?.materialRequirements ?? [], tree = e?.materialTree;
-  return /* @__PURE__ */ jsxs22("details", { className: "material-requirements", children: [
-    /* @__PURE__ */ jsxs22("summary", { children: [
-      "Nguy\xEAn li\u1EC7u c\u1EA7n thi\u1EBFt",
-      /* @__PURE__ */ jsx23("span", { "aria-hidden": "true", children: "\u2304" })
-    ] }),
-    tree ? /* @__PURE__ */ jsx23(MaterialTree, { tree, scope: e.id }) : materials.length ? /* @__PURE__ */ jsx23("ul", { className: "equipment-materials", children: materials.map((m) => /* @__PURE__ */ jsxs22("li", { children: [
-      /* @__PURE__ */ jsx23(Package3, { size: 15, "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx23("span", { children: m.name }),
-      /* @__PURE__ */ jsxs22("strong", { children: [
-        "\xD7",
-        m.quantity.toLocaleString("vi-VN")
-      ] })
-    ] }, m.itemId)) }) : /* @__PURE__ */ jsx23("p", { className: "material-pending", children: "\u0110ang x\xE1c minh nguy\xEAn li\u1EC7u." })
-  ] });
-}
-
-// src/lib/combat-inspection.ts
-function attackDamageFor(skills, monsterId) {
-  const scalar = /^[\d.,]+(?:[–−-][\d.,]+)?$/;
-  return skills.map(
-    (s) => s.damage ? { ...s, damage: s.damage.replace(/\s*([–−-])\s*/g, "$1") } : s
-  ).filter(
-    (s) => s.monsterId === monsterId && s.damage && (s.damageFormat === "conditional" || scalar.test(s.damage) || /HP (?:hiện tại|tối đa)/.test(s.damage) || /^\d+ \((?:before Crit Damage modifiers|trước hệ số sát thương chí mạng)\)$/.test(
-      s.damage
-    ) || /^(Instant Death|Death)$/.test(s.damage))
-  ).flatMap((s) => {
-    const displayDamage = s.damage;
-    const numbers = scalar.test(displayDamage) ? displayDamage.split(/[–−-]/).map((v) => Number(v.replace(/[.,]/g, ""))) : [];
-    return s.name.split(" / ").map((name) => ({
-      phase: s.phase,
-      skillId: s.id,
-      officialSkillName: name.split(" \u2192 ").at(-1),
-      damageType: s.damageType || null,
-      minDamage: numbers[0] ?? null,
-      maxDamage: numbers.at(-1) ?? null,
-      damageFormula: numbers.length ? null : displayDamage,
-      displayDamage,
-      source: s.source
-    }));
-  });
-}
-function combatNoteText(text2) {
-  return text2.replace(
-    /^(?:Wiki ghi|Theo Wiki|Wiki cho biết|Nguồn ghi rằng|Theo dữ liệu|Đối chiếu Wiki)[,:\s]*/i,
-    ""
-  ).replace(/^Guide cộng đồng ưu tiên /, "\u01AFu ti\xEAn ").replace(
-    /^đòn này bỏ qua Focus; ưu tiên giữ nhịp hồi phục\.$/i,
-    "B\u1ECF qua Focus; duy tr\xEC h\u1ED3i m\xE1u."
-  );
-}
-function combatNotesFor(notes) {
-  return notes.map((n) => ({
-    id: n.id,
-    icon: n.icon,
-    shortText: combatNoteText(n.text),
-    severity: n.severity,
-    source: n.source
-  })).filter(
-    (n, i, all) => n.shortText.trim() && all.findIndex((o) => o.shortText === n.shortText) === i
-  );
-}
-
-// src/features/ultra/BossTactics.tsx
-import { jsx as jsx24, jsxs as jsxs23 } from "react/jsx-runtime";
-var detailFor = (slug) => normalizeThalunethDisplay(slug === "ultra-thaluneth" ? thaluneth_encounter_default.detail : { ...details_default, ...recovery_default.details }[slug], slug);
-var icons = {
-  heal: Heart2,
-  taunt: Crosshair6,
-  target: Crosshair6,
-  shield: Shield6,
-  timer: Clock4,
-  zone: MapPin2
-};
-function QuickNotes({ detail }) {
-  const notes = combatNotesFor(detail.notes);
-  if (!notes.length) return null;
-  return /* @__PURE__ */ jsx24("div", { className: "boss-quick-notes", children: notes.map((n) => {
-    const Icon = icons[n.icon] || AlertTriangle2;
-    return /* @__PURE__ */ jsxs23("article", { children: [
-      /* @__PURE__ */ jsx24(Icon, { size: 20, "aria-hidden": "true" }),
-      /* @__PURE__ */ jsx24("p", { children: n.shortText })
-    ] }, n.id);
-  }) });
-}
-
-// src/features/ultra/PassivePanel.tsx
-import { Shield as Shield7, ShieldCheck, ShieldPlus, Footprints, Swords as Swords4, Activity, Crosshair as Crosshair7, ArrowUp, ArrowDown as ArrowDown2, Info as Info2 } from "lucide-react";
-import { jsx as jsx25, jsxs as jsxs24 } from "react/jsx-runtime";
-function iconFor(text2) {
-  if (/stun/i.test(text2)) return ShieldCheck;
-  if (/dodge/i.test(text2)) return Footprints;
-  if (/DoT/i.test(text2)) return Activity;
-  if (/hit chance/i.test(text2)) return Crosshair7;
-  if (/defense|phòng thủ/i.test(text2)) return ShieldPlus;
-  if (/damage|sát thương/i.test(text2)) return Swords4;
-  if (/tăng|\+/i.test(text2)) return ArrowUp;
-  if (/giảm|−/i.test(text2)) return ArrowDown2;
-  return Shield7;
-}
-function PassivePanel({ entries }) {
-  return /* @__PURE__ */ jsx25("div", { className: "passive-compact-grid", children: entries.map((p) => {
-    const stun = /miễn nhiễm Stun/i.test(p.effect);
-    const title = p.name || (stun ? "Mi\u1EC5n nhi\u1EC5m Stun" : p.label);
-    const values = p.values?.length ? p.values : [p.effect];
-    const Icon = iconFor(stun ? "stun" : p.name === "Boss Shield" ? "shield" : p.effect);
-    return /* @__PURE__ */ jsxs24("article", { className: "passive-compact", children: [
-      /* @__PURE__ */ jsxs24("h4", { children: [
-        /* @__PURE__ */ jsx25(Icon, { size: 17, "aria-hidden": "true" }),
-        title
-      ] }),
-      /* @__PURE__ */ jsx25("div", { className: "passive-chips", children: values.map((v) => {
-        const ValueIcon = iconFor(p.name === "Boss Shield" ? "shield" : v);
-        return /* @__PURE__ */ jsxs24("span", { children: [
-          /* @__PURE__ */ jsx25(ValueIcon, { size: 14, "aria-hidden": "true" }),
-          v
-        ] }, v);
-      }) }),
-      /* @__PURE__ */ jsxs24("details", { children: [
-        /* @__PURE__ */ jsxs24("summary", { "aria-label": `Gi\u1EA3i th\xEDch ${title}`, children: [
-          /* @__PURE__ */ jsx25(Info2, { size: 14 }),
-          " Chi ti\u1EBFt"
-        ] }),
-        /* @__PURE__ */ jsxs24("div", { children: [
-          /* @__PURE__ */ jsx25("p", { children: p.condition }),
-          p.values?.length && p.label !== "Ch\u1EC9 s\u1ED1 n\u1EC1n" && /* @__PURE__ */ jsx25("p", { children: p.effect }),
-          p.name === "Boss Shield" && /* @__PURE__ */ jsx25("p", { children: "Ng\u01B0\u1EE1ng v\xE0 h\u1EC7 s\u1ED1 \u1EDF tr\xEAn thu\u1ED9c ri\xEAng Monster n\xE0y. Quy t\u1EAFc gi\u1EA3m ch\u1EC9 \xE1p d\u1EE5ng khi s\xE1t th\u01B0\u01A1ng v\u01B0\u1EE3t ng\u01B0\u1EE1ng; k\u1EBFt qu\u1EA3 kh\xF4ng b\u1ECB h\u1EA1 th\u1EA5p h\u01A1n ng\u01B0\u1EE1ng. Kh\xF4ng \xE1p d\u1EE5ng h\u1EC7 s\u1ED1 c\u1EE7a encounter kh\xE1c." })
-        ] })
-      ] })
-    ] }, p.id);
-  }) });
-}
-
-// src/features/ultra/MonsterPortrait.tsx
-import { jsx as jsx26 } from "react/jsx-runtime";
-function MonsterPortrait({ assetId, source: source2, name, compact = false }) {
-  if (assetId) return /* @__PURE__ */ jsx26(Asset, { id: assetId, label: name, compact });
-  const verified = aqw_assets_default.find((asset) => asset.entityType === "monster" && asset.sourcePage === source2 && asset.verificationStatus === "verified" && asset.usageStatus === "approved");
-  const extra = assets_default.find((asset) => asset.sourceUrl === source2 && asset.usageStatus === "approved");
-  return /* @__PURE__ */ jsx26(
-    Asset,
-    {
-      asset: extra,
-      id: verified?.assetId || extra?.id || "pending-monster",
-      label: name,
-      compact
-    }
-  );
-}
-
-// src/features/ultra/AttackDamageTable.tsx
-import { Swords as Swords5 } from "lucide-react";
-import { jsx as jsx27, jsxs as jsxs25 } from "react/jsx-runtime";
-function AttackDamageTable({ encounter, monster }) {
-  const rows = attackDamageFor(encounter.activeSkills, monster.id);
-  return /* @__PURE__ */ jsxs25("section", { className: "attack-damage-section", children: [
-    /* @__PURE__ */ jsx27("h4", { className: "attack-damage-heading", children: "S\xE1t th\u01B0\u01A1ng k\u1EF9 n\u0103ng" }),
-    !rows.length ? /* @__PURE__ */ jsx27("p", { className: "material-pending", children: "Ch\u01B0a x\xE1c minh s\xE1t th\u01B0\u01A1ng \u0111\u1ECBnh l\u01B0\u1EE3ng." }) : /* @__PURE__ */ jsxs25("div", { className: "attack-damage-table", role: "table", "aria-label": `S\xE1t th\u01B0\u01A1ng ${monster.canonicalName}`, children: [
-      /* @__PURE__ */ jsxs25("div", { role: "row", className: "attack-damage-row", children: [
-        /* @__PURE__ */ jsx27("span", { role: "columnheader", children: "Skill" }),
-        /* @__PURE__ */ jsx27("span", { role: "columnheader", children: "Damage Type" }),
-        /* @__PURE__ */ jsx27("span", { role: "columnheader", children: "Damage" })
-      ] }),
-      rows.map((row) => /* @__PURE__ */ jsxs25("div", { role: "row", className: "attack-damage-row", children: [
-        /* @__PURE__ */ jsxs25("span", { role: "cell", children: [
-          /* @__PURE__ */ jsx27(Swords5, { size: 14, "aria-hidden": "true" }),
-          /* @__PURE__ */ jsxs25("span", { children: [
-            row.officialSkillName,
-            row.phase && /* @__PURE__ */ jsx27("small", { className: "attack-phase-label", children: row.phase })
-          ] })
-        ] }),
-        /* @__PURE__ */ jsx27("span", { role: "cell", children: row.damageType || "Ch\u01B0a x\xE1c minh" }),
-        /* @__PURE__ */ jsx27("strong", { role: "cell", children: row.displayDamage })
-      ] }, row.skillId + row.officialSkillName))
-    ] })
-  ] });
 }
 
 // src/features/ultra/EnemyInspection.tsx
-import { Fragment as Fragment9, jsx as jsx28, jsxs as jsxs26 } from "react/jsx-runtime";
+import { Fragment as Fragment10, jsx as jsx29, jsxs as jsxs27 } from "react/jsx-runtime";
 var inspectionFor = (slug) => slug === "ultra-thaluneth" ? inspectionForThalunethV10(0) : { ...inspection_default, ...recovery_default.inspection }[slug];
 function MonsterStatuses({
   encounter,
   phase,
   phaseStatus
 }) {
-  return /* @__PURE__ */ jsxs26("section", { className: "enemy-status", "aria-labelledby": "enemy-status-title", children: [
-    /* @__PURE__ */ jsx28("header", { className: "enemy-section-heading", children: /* @__PURE__ */ jsx28("div", { children: /* @__PURE__ */ jsx28("h3", { id: "enemy-status-title", children: "Th\xF4ng s\u1ED1 Monster" }) }) }),
-    /* @__PURE__ */ jsx28("div", { className: "enemy-status-grid", children: encounter.monsters.map((monster) => /* @__PURE__ */ jsxs26(
+  return /* @__PURE__ */ jsxs27("section", { className: "enemy-status", "aria-labelledby": "enemy-status-title", children: [
+    /* @__PURE__ */ jsx29("header", { className: "enemy-section-heading", children: /* @__PURE__ */ jsx29("div", { children: /* @__PURE__ */ jsx29("h3", { id: "enemy-status-title", children: "Th\xF4ng s\u1ED1 Monster" }) }) }),
+    /* @__PURE__ */ jsx29("div", { className: "enemy-status-grid", children: encounter.monsters.map((monster) => /* @__PURE__ */ jsxs27(
       "article",
       {
         className: `enemy-status-card ${monster.id === "boss" ? "is-primary" : ""}`,
         children: [
-          /* @__PURE__ */ jsx28("div", { className: "monster-status-portrait", children: /* @__PURE__ */ jsx28(
+          /* @__PURE__ */ jsx29("div", { className: "monster-status-portrait", children: /* @__PURE__ */ jsx29(
             MonsterPortrait,
             {
               assetId: monster.imageAssetId,
@@ -90640,77 +99605,81 @@ function MonsterStatuses({
               name: monsterDisplayName(monster)
             }
           ) }),
-          /* @__PURE__ */ jsxs26("div", { className: "enemy-status-card-heading", children: [
-            /* @__PURE__ */ jsxs26("div", { children: [
-              /* @__PURE__ */ jsx28("small", { children: monster.role.split(" \xB7 ")[0] }),
-              /* @__PURE__ */ jsx28("h4", { children: monsterDisplayName(monster) })
+          /* @__PURE__ */ jsxs27("div", { className: "enemy-status-card-heading", children: [
+            /* @__PURE__ */ jsxs27("div", { children: [
+              /* @__PURE__ */ jsx29("small", { children: monster.role.split(" \xB7 ")[0] }),
+              /* @__PURE__ */ jsx29("h4", { children: monsterDisplayName(monster) })
             ] }),
-            monster.count > 1 && /* @__PURE__ */ jsxs26("span", { className: "enemy-count", children: [
+            monster.count > 1 && /* @__PURE__ */ jsxs27("span", { className: "enemy-count", children: [
               "\xD7",
               monster.count
             ] })
           ] }),
-          /* @__PURE__ */ jsxs26("dl", { children: [
-            /* @__PURE__ */ jsxs26("div", { children: [
-              /* @__PURE__ */ jsx28("dt", { children: "Level" }),
-              /* @__PURE__ */ jsx28("dd", { children: monster.level ?? "\u2014" })
+          /* @__PURE__ */ jsxs27("dl", { children: [
+            /* @__PURE__ */ jsxs27("div", { children: [
+              /* @__PURE__ */ jsx29("dt", { children: "Level" }),
+              /* @__PURE__ */ jsx29("dd", { children: monster.level ?? "\u2014" })
             ] }),
-            /* @__PURE__ */ jsxs26("div", { children: [
-              /* @__PURE__ */ jsx28("dt", { children: "T\u1ED5ng HP" }),
-              /* @__PURE__ */ jsx28("dd", { children: monster.maxHp == null ? "\u0110ang \u0111\u1ED1i chi\u1EBFu" : monster.maxHp.toLocaleString("vi-VN") })
+            /* @__PURE__ */ jsxs27("div", { children: [
+              /* @__PURE__ */ jsx29("dt", { children: "T\u1ED5ng HP" }),
+              /* @__PURE__ */ jsx29("dd", { children: monster.maxHp == null ? "\u0110ang \u0111\u1ED1i chi\u1EBFu" : monster.maxHp.toLocaleString("vi-VN") })
             ] })
           ] }),
-          monster.damageType && /* @__PURE__ */ jsxs26("dl", { children: [
-            /* @__PURE__ */ jsxs26("div", { children: [
-              /* @__PURE__ */ jsx28("dt", { children: "Damage Type" }),
-              /* @__PURE__ */ jsx28("dd", { children: monster.damageType })
+          monster.damageType && /* @__PURE__ */ jsxs27("dl", { children: [
+            /* @__PURE__ */ jsxs27("div", { children: [
+              /* @__PURE__ */ jsx29("dt", { children: "Damage Type" }),
+              /* @__PURE__ */ jsx29("dd", { children: monster.damageType })
             ] }),
-            monster.specialDamageType && /* @__PURE__ */ jsxs26("div", { children: [
-              /* @__PURE__ */ jsx28("dt", { children: "S\xE1t th\u01B0\u01A1ng \u0111\u1EB7c bi\u1EC7t" }),
-              /* @__PURE__ */ jsx28("dd", { children: monster.specialDamageType })
+            monster.specialDamageType && /* @__PURE__ */ jsxs27("div", { children: [
+              /* @__PURE__ */ jsx29("dt", { children: "S\xE1t th\u01B0\u01A1ng \u0111\u1EB7c bi\u1EC7t" }),
+              /* @__PURE__ */ jsx29("dd", { children: monster.specialDamageType })
             ] }),
-            monster.baseDamageResistancePercent != null && /* @__PURE__ */ jsxs26("div", { children: [
-              /* @__PURE__ */ jsx28("dt", { children: "Damage Resistance c\u01A1 b\u1EA3n" }),
-              /* @__PURE__ */ jsxs26("dd", { children: [
+            monster.baseDamageResistancePercent != null && /* @__PURE__ */ jsxs27("div", { children: [
+              /* @__PURE__ */ jsx29("dt", { children: "Damage Resistance c\u01A1 b\u1EA3n" }),
+              /* @__PURE__ */ jsxs27("dd", { children: [
                 monster.baseDamageResistancePercent,
                 "%"
               ] })
-            ] })
-          ] }),
-          phaseStatus && monster.id === "boss" && /* @__PURE__ */ jsxs26("dl", { children: [
-            /* @__PURE__ */ jsxs26("div", { children: [
-              /* @__PURE__ */ jsx28("dt", { children: "Current Phase" }),
-              /* @__PURE__ */ jsx28("dd", { children: phaseStatus.name })
             ] }),
-            /* @__PURE__ */ jsxs26("div", { children: [
-              /* @__PURE__ */ jsx28("dt", { children: "Damage Type" }),
-              /* @__PURE__ */ jsx28("dd", { children: phaseStatus.damageType })
+            monster.stackLimit === "unlimited" && /* @__PURE__ */ jsxs27("div", { children: [
+              /* @__PURE__ */ jsx29("dt", { children: "Stack Limit" }),
+              /* @__PURE__ */ jsx29("dd", { children: "Kh\xF4ng gi\u1EDBi h\u1EA1n stack." })
             ] })
           ] }),
-          phase && /* @__PURE__ */ jsxs26(Fragment9, { children: [
-            /* @__PURE__ */ jsxs26("dl", { children: [
-              /* @__PURE__ */ jsxs26("div", { children: [
-                /* @__PURE__ */ jsx28("dt", { children: "Current Phase" }),
-                /* @__PURE__ */ jsx28("dd", { children: phase.name === phase.officialState ? phase.name : `${phase.name} \xB7 ${phase.officialState}` })
+          phaseStatus && monster.id === "boss" && /* @__PURE__ */ jsxs27("dl", { children: [
+            /* @__PURE__ */ jsxs27("div", { children: [
+              /* @__PURE__ */ jsx29("dt", { children: "Current Phase" }),
+              /* @__PURE__ */ jsx29("dd", { children: phaseStatus.name })
+            ] }),
+            /* @__PURE__ */ jsxs27("div", { children: [
+              /* @__PURE__ */ jsx29("dt", { children: "Damage Type" }),
+              /* @__PURE__ */ jsx29("dd", { children: phaseStatus.damageType })
+            ] })
+          ] }),
+          phase && /* @__PURE__ */ jsxs27(Fragment10, { children: [
+            /* @__PURE__ */ jsxs27("dl", { children: [
+              /* @__PURE__ */ jsxs27("div", { children: [
+                /* @__PURE__ */ jsx29("dt", { children: "Current Phase" }),
+                /* @__PURE__ */ jsx29("dd", { children: phase.name === phase.officialState ? phase.name : `${phase.name} \xB7 ${phase.officialState}` })
               ] }),
-              /* @__PURE__ */ jsxs26("div", { children: [
-                /* @__PURE__ */ jsx28("dt", { children: "Damage Type" }),
-                /* @__PURE__ */ jsx28("dd", { children: [
+              /* @__PURE__ */ jsxs27("div", { children: [
+                /* @__PURE__ */ jsx29("dt", { children: "Damage Type" }),
+                /* @__PURE__ */ jsx29("dd", { children: [
                   ...new Set(
                     encounter.activeSkills.map((s) => s.damageType).filter(Boolean)
                   )
                 ].join(" \xB7 ") })
               ] })
             ] }),
-            /* @__PURE__ */ jsx28("div", { className: "phase-stat-modifiers", children: phase.phaseModifiers.map((m) => /* @__PURE__ */ jsxs26("p", { children: [
-              /* @__PURE__ */ jsx28("strong", { children: m.name }),
+            /* @__PURE__ */ jsx29("div", { className: "phase-stat-modifiers", children: phase.phaseModifiers.map((m) => /* @__PURE__ */ jsxs27("p", { children: [
+              /* @__PURE__ */ jsx29("strong", { children: m.name }),
               " \xB7 ",
               m.effect,
               " ",
-              /* @__PURE__ */ jsx28("small", { children: m.condition })
+              /* @__PURE__ */ jsx29("small", { children: m.condition })
             ] }, m.id)) })
           ] }),
-          /* @__PURE__ */ jsx28(AttackDamageTable, { encounter, monster })
+          /* @__PURE__ */ jsx29(AttackDamageTable, { encounter, monster })
         ]
       },
       monster.id
@@ -90728,26 +99697,26 @@ function InspectionSkill({
   const summaryBits = passive ? [p.condition] : [s.type, s.cooldown, s.damage].filter(Boolean);
   const playerEffects = passive ? [] : s.playerEffects || [];
   const bossEffects = passive ? [] : s.bossEffects || [];
-  return /* @__PURE__ */ jsxs26(
+  return /* @__PURE__ */ jsxs27(
     "details",
     {
       className: `enemy-skill-entry ${passive ? "is-passive" : "is-active"}`,
       children: [
-        /* @__PURE__ */ jsxs26("summary", { children: [
-          /* @__PURE__ */ jsx28("span", { className: "enemy-skill-mark", "aria-hidden": "true", children: passive ? /* @__PURE__ */ jsx28(Shield8, { size: 18 }) : /* @__PURE__ */ jsx28(Swords6, { size: 18 }) }),
-          /* @__PURE__ */ jsxs26("span", { className: "enemy-skill-heading", children: [
-            /* @__PURE__ */ jsxs26("small", { children: [
+        /* @__PURE__ */ jsxs27("summary", { children: [
+          /* @__PURE__ */ jsx29("span", { className: "enemy-skill-mark", "aria-hidden": "true", children: passive ? /* @__PURE__ */ jsx29(Shield8, { size: 18 }) : /* @__PURE__ */ jsx29(Swords6, { size: 18 }) }),
+          /* @__PURE__ */ jsxs27("span", { className: "enemy-skill-heading", children: [
+            /* @__PURE__ */ jsxs27("small", { children: [
               monsterName,
               !passive && s.phase ? ` \xB7 ${s.phase}` : "",
               " \xB7",
               " ",
               passive ? p.label : s.type || "Active Skill"
             ] }),
-            /* @__PURE__ */ jsx28("strong", { children: title }),
-            /* @__PURE__ */ jsx28("span", { children: summaryBits.join(" \xB7 ") })
+            /* @__PURE__ */ jsx29("strong", { children: title }),
+            /* @__PURE__ */ jsx29("span", { children: summaryBits.join(" \xB7 ") })
           ] }),
-          /* @__PURE__ */ jsx28(
-            ChevronDown3,
+          /* @__PURE__ */ jsx29(
+            ChevronDown2,
             {
               className: "enemy-skill-chevron",
               size: 18,
@@ -90755,56 +99724,56 @@ function InspectionSkill({
             }
           )
         ] }),
-        /* @__PURE__ */ jsx28("div", { className: "enemy-skill-detail", children: passive ? /* @__PURE__ */ jsxs26("dl", { className: "enemy-skill-fields", children: [
-          /* @__PURE__ */ jsxs26("div", { children: [
-            /* @__PURE__ */ jsx28("dt", { children: "\u0110i\u1EC1u ki\u1EC7n" }),
-            /* @__PURE__ */ jsx28("dd", { children: p.condition })
+        /* @__PURE__ */ jsx29("div", { className: "enemy-skill-detail", children: passive ? /* @__PURE__ */ jsxs27("dl", { className: "enemy-skill-fields", children: [
+          /* @__PURE__ */ jsxs27("div", { children: [
+            /* @__PURE__ */ jsx29("dt", { children: "\u0110i\u1EC1u ki\u1EC7n" }),
+            /* @__PURE__ */ jsx29("dd", { children: p.condition })
           ] }),
-          /* @__PURE__ */ jsxs26("div", { children: [
-            /* @__PURE__ */ jsx28("dt", { children: "T\xE1c d\u1EE5ng" }),
-            /* @__PURE__ */ jsx28("dd", { children: p.effect })
+          /* @__PURE__ */ jsxs27("div", { children: [
+            /* @__PURE__ */ jsx29("dt", { children: "T\xE1c d\u1EE5ng" }),
+            /* @__PURE__ */ jsx29("dd", { children: p.effect })
           ] }),
-          !!p.values?.length && /* @__PURE__ */ jsxs26("div", { className: "is-wide", children: [
-            /* @__PURE__ */ jsx28("dt", { children: "Gi\xE1 tr\u1ECB" }),
-            /* @__PURE__ */ jsx28("dd", { children: p.values.map((v) => /* @__PURE__ */ jsx28("span", { className: "enemy-value", children: v }, v)) })
+          !!p.values?.length && /* @__PURE__ */ jsxs27("div", { className: "is-wide", children: [
+            /* @__PURE__ */ jsx29("dt", { children: "Gi\xE1 tr\u1ECB" }),
+            /* @__PURE__ */ jsx29("dd", { children: p.values.map((v) => /* @__PURE__ */ jsx29("span", { className: "enemy-value", children: v }, v)) })
           ] })
-        ] }) : /* @__PURE__ */ jsxs26("dl", { className: "enemy-skill-fields", children: [
-          !!s.activation && /* @__PURE__ */ jsxs26("div", { children: [
-            /* @__PURE__ */ jsx28("dt", { children: "K\xEDch ho\u1EA1t" }),
-            /* @__PURE__ */ jsx28("dd", { children: s.activation })
+        ] }) : /* @__PURE__ */ jsxs27("dl", { className: "enemy-skill-fields", children: [
+          !!s.activation && /* @__PURE__ */ jsxs27("div", { children: [
+            /* @__PURE__ */ jsx29("dt", { children: "K\xEDch ho\u1EA1t" }),
+            /* @__PURE__ */ jsx29("dd", { children: s.activation })
           ] }),
-          /* @__PURE__ */ jsxs26("div", { children: [
-            /* @__PURE__ */ jsx28("dt", { children: "Cooldown" }),
-            /* @__PURE__ */ jsx28("dd", { children: s.cooldown || "Theo \u0111i\u1EC1u ki\u1EC7n k\xEDch ho\u1EA1t; ch\u01B0a c\xF4ng b\u1ED1 cooldown ri\xEAng" })
+          /* @__PURE__ */ jsxs27("div", { children: [
+            /* @__PURE__ */ jsx29("dt", { children: "Cooldown" }),
+            /* @__PURE__ */ jsx29("dd", { children: s.cooldown || "Theo \u0111i\u1EC1u ki\u1EC7n k\xEDch ho\u1EA1t; ch\u01B0a c\xF4ng b\u1ED1 cooldown ri\xEAng" })
           ] }),
-          !!s.damageType && /* @__PURE__ */ jsxs26("div", { children: [
-            /* @__PURE__ */ jsx28("dt", { children: "S\xE1t th\u01B0\u01A1ng" }),
-            /* @__PURE__ */ jsxs26("dd", { children: [
+          !!s.damageType && /* @__PURE__ */ jsxs27("div", { children: [
+            /* @__PURE__ */ jsx29("dt", { children: "S\xE1t th\u01B0\u01A1ng" }),
+            /* @__PURE__ */ jsxs27("dd", { children: [
               s.damage || "Ch\u01B0a c\xF4ng b\u1ED1 l\u01B0\u1EE3ng s\xE1t th\u01B0\u01A1ng",
               s.damageType ? ` \xB7 ${s.damageType}` : ""
             ] })
           ] }),
-          !!s.targets && /* @__PURE__ */ jsxs26("div", { children: [
-            /* @__PURE__ */ jsx28("dt", { children: "M\u1EE5c ti\xEAu" }),
-            /* @__PURE__ */ jsx28("dd", { children: s.targets })
+          !!s.targets && /* @__PURE__ */ jsxs27("div", { children: [
+            /* @__PURE__ */ jsx29("dt", { children: "M\u1EE5c ti\xEAu" }),
+            /* @__PURE__ */ jsx29("dd", { children: s.targets })
           ] }),
-          s.focusBehavior && /* @__PURE__ */ jsxs26("div", { children: [
-            /* @__PURE__ */ jsx28("dt", { children: "Focus" }),
-            /* @__PURE__ */ jsx28("dd", { children: s.focusBehavior === "respected" ? "Ch\u1ECBu t\xE1c d\u1EE5ng c\u1EE7a Focus / Taunt" : "B\u1ECF qua Focus / Taunt" })
+          s.focusBehavior && /* @__PURE__ */ jsxs27("div", { children: [
+            /* @__PURE__ */ jsx29("dt", { children: "Focus" }),
+            /* @__PURE__ */ jsx29("dd", { children: s.focusBehavior === "respected" ? "Ch\u1ECBu t\xE1c d\u1EE5ng c\u1EE7a Focus / Taunt" : "B\u1ECF qua Focus / Taunt" })
           ] }),
-          !!playerEffects.length && /* @__PURE__ */ jsxs26("div", { className: "is-wide", children: [
-            /* @__PURE__ */ jsx28("dt", { children: "\u1EA2nh h\u01B0\u1EDFng l\xEAn ng\u01B0\u1EDDi ch\u01A1i" }),
-            /* @__PURE__ */ jsx28("dd", { children: playerEffects.map((effect) => /* @__PURE__ */ jsx28("span", { className: "enemy-effect", children: effect }, effect)) })
+          !!playerEffects.length && /* @__PURE__ */ jsxs27("div", { className: "is-wide", children: [
+            /* @__PURE__ */ jsx29("dt", { children: "\u1EA2nh h\u01B0\u1EDFng l\xEAn ng\u01B0\u1EDDi ch\u01A1i" }),
+            /* @__PURE__ */ jsx29("dd", { children: playerEffects.map((effect) => /* @__PURE__ */ jsx29("span", { className: "enemy-effect", children: effect }, effect)) })
           ] }),
-          !!bossEffects.length && /* @__PURE__ */ jsxs26("div", { className: "is-wide", children: [
-            /* @__PURE__ */ jsx28("dt", { children: "\u1EA2nh h\u01B0\u1EDFng l\xEAn Monster" }),
-            /* @__PURE__ */ jsx28("dd", { children: bossEffects.map((effect) => /* @__PURE__ */ jsx28("span", { className: "enemy-effect", children: effect }, effect)) })
+          !!bossEffects.length && /* @__PURE__ */ jsxs27("div", { className: "is-wide", children: [
+            /* @__PURE__ */ jsx29("dt", { children: "\u1EA2nh h\u01B0\u1EDFng l\xEAn Monster" }),
+            /* @__PURE__ */ jsx29("dd", { children: bossEffects.map((effect) => /* @__PURE__ */ jsx29("span", { className: "enemy-effect", children: effect }, effect)) })
           ] }),
-          !!s.phaseEffects?.length && /* @__PURE__ */ jsxs26("div", { className: "is-wide", children: [
-            /* @__PURE__ */ jsx28("dt", { children: "Hi\u1EC7u \u1EE9ng theo phase" }),
-            /* @__PURE__ */ jsx28("dd", { children: s.phaseEffects.map((effect) => /* @__PURE__ */ jsxs26("div", { className: "enemy-phase-effect", children: [
-              /* @__PURE__ */ jsx28("strong", { children: effect.phase }),
-              effect.playerEffects.map((text2) => /* @__PURE__ */ jsx28("span", { className: "enemy-effect", children: text2 }, text2))
+          !!s.phaseEffects?.length && /* @__PURE__ */ jsxs27("div", { className: "is-wide", children: [
+            /* @__PURE__ */ jsx29("dt", { children: "Hi\u1EC7u \u1EE9ng theo phase" }),
+            /* @__PURE__ */ jsx29("dd", { children: s.phaseEffects.map((effect) => /* @__PURE__ */ jsxs27("div", { className: "enemy-phase-effect", children: [
+              /* @__PURE__ */ jsx29("strong", { children: effect.phase }),
+              effect.playerEffects.map((text2) => /* @__PURE__ */ jsx29("span", { className: "enemy-effect", children: text2 }, text2))
             ] }, effect.phase)) })
           ] })
         ] }) })
@@ -90813,20 +99782,17 @@ function InspectionSkill({
   );
 }
 function EnemyInspection({ slug, encounter: supplied, phaseStatus }) {
-  const rawEncounter = supplied || inspectionFor(slug);
-  const baseEncounter = rawEncounter && slug === "ultra-thaluneth" ? { ...rawEncounter, monsters: rawEncounter.monsters.map(
-    (monster) => monster.id === "boss" ? { ...monster, level: 100 } : monster
-  ) } : rawEncounter;
+  const baseEncounter = supplied || inspectionFor(slug);
   const { phaseId, selectPhase } = useBossPhase();
   const system = supplied ? void 0 : phaseSystemFor(slug);
   const phase = system?.phases.find((p) => p.id === phaseId) || system?.phases[0];
   const encounter = baseEncounter && phase && system ? encounterForPhase(baseEncounter, phase, system.attacks) : baseEncounter;
-  const [tab, setTab] = useState17("active");
-  const [mainTab, setMainTab] = useState17("stats");
-  const [monsterId, setMonsterId] = useState17("");
+  const [tab, setTab] = useState19("active");
+  const [mainTab, setMainTab] = useState19("stats");
+  const [monsterId, setMonsterId] = useState19("");
   const id = useId7();
   if (!encounter)
-    return /* @__PURE__ */ jsx28("p", { className: "ultra-empty", children: "D\u1EEF li\u1EC7u ki\u1EC3m tra Monster \u0111ang \u0111\u01B0\u1EE3c c\u1EADp nh\u1EADt." });
+    return /* @__PURE__ */ jsx29("p", { className: "ultra-empty", children: "D\u1EEF li\u1EC7u ki\u1EC3m tra Monster \u0111ang \u0111\u01B0\u1EE3c c\u1EADp nh\u1EADt." });
   const selectedMonster = encounter.monsters.find((m) => m.id === monsterId) || encounter.monsters.find((m) => m.id === "boss") || encounter.monsters[0];
   const selectedEncounter = { ...encounter, monsters: [selectedMonster] };
   const monsterNames = new Map(
@@ -90841,8 +99807,8 @@ function EnemyInspection({ slug, encounter: supplied, phaseStatus }) {
     setTab(next);
     event.currentTarget.querySelector(`#${id}-${next}-tab`)?.focus();
   };
-  return /* @__PURE__ */ jsxs26("div", { className: "enemy-inspection", children: [
-    phase && system && /* @__PURE__ */ jsx28(
+  return /* @__PURE__ */ jsxs27("div", { className: "enemy-inspection", children: [
+    phase && system && /* @__PURE__ */ jsx29(
       BossPhaseSelector,
       {
         phases: system.phases,
@@ -90850,14 +99816,14 @@ function EnemyInspection({ slug, encounter: supplied, phaseStatus }) {
         onChange: selectPhase
       }
     ),
-    /* @__PURE__ */ jsxs26("div", { className: "phase-content", children: [
-      encounter.monsters.length > 1 && /* @__PURE__ */ jsx28("div", { className: "monster-selector", "aria-label": "Ch\u1ECDn Monster", children: encounter.monsters.map((m) => /* @__PURE__ */ jsxs26(
+    /* @__PURE__ */ jsxs27("div", { className: "phase-content", children: [
+      encounter.monsters.length > 1 && /* @__PURE__ */ jsx29("div", { className: "monster-selector", "aria-label": "Ch\u1ECDn Monster", children: encounter.monsters.map((m) => /* @__PURE__ */ jsxs27(
         "button",
         {
           "aria-pressed": m.id === selectedMonster.id,
           onClick: () => setMonsterId(m.id),
           children: [
-            /* @__PURE__ */ jsx28(
+            /* @__PURE__ */ jsx29(
               MonsterPortrait,
               {
                 assetId: m.imageAssetId,
@@ -90866,12 +99832,12 @@ function EnemyInspection({ slug, encounter: supplied, phaseStatus }) {
                 compact: true
               }
             ),
-            /* @__PURE__ */ jsx28("span", { children: monsterDisplayName(m) })
+            /* @__PURE__ */ jsx29("span", { children: monsterDisplayName(m) })
           ]
         },
         m.id
       )) }),
-      /* @__PURE__ */ jsxs26(
+      /* @__PURE__ */ jsxs27(
         "div",
         {
           className: "enemy-skill-tabs inspection-main-tabs",
@@ -90886,7 +99852,7 @@ function EnemyInspection({ slug, encounter: supplied, phaseStatus }) {
             }
           },
           children: [
-            /* @__PURE__ */ jsx28(
+            /* @__PURE__ */ jsx29(
               "button",
               {
                 role: "tab",
@@ -90899,7 +99865,7 @@ function EnemyInspection({ slug, encounter: supplied, phaseStatus }) {
                 children: "TH\xD4NG S\u1ED0"
               }
             ),
-            /* @__PURE__ */ jsx28(
+            /* @__PURE__ */ jsx29(
               "button",
               {
                 role: "tab",
@@ -90918,16 +99884,16 @@ function EnemyInspection({ slug, encounter: supplied, phaseStatus }) {
           ]
         }
       ),
-      mainTab === "stats" ? /* @__PURE__ */ jsx28(
+      mainTab === "stats" ? /* @__PURE__ */ jsx29(
         "div",
         {
           role: "tabpanel",
           id: `${id}-stats`,
           "aria-labelledby": `${id}-stats-tab`,
           className: "enemy-skill-list",
-          children: /* @__PURE__ */ jsx28(MonsterStatuses, { encounter: selectedEncounter, phase, phaseStatus })
+          children: /* @__PURE__ */ jsx29(MonsterStatuses, { encounter: selectedEncounter, phase, phaseStatus })
         }
-      ) : /* @__PURE__ */ jsxs26(
+      ) : /* @__PURE__ */ jsxs27(
         "section",
         {
           role: "tabpanel",
@@ -90935,8 +99901,8 @@ function EnemyInspection({ slug, encounter: supplied, phaseStatus }) {
           className: `enemy-skill-section ${tab === "active" ? "active-mode" : "passive-mode"}`,
           "aria-labelledby": `${id}-skills-tab`,
           children: [
-            /* @__PURE__ */ jsx28("h3", { id: "enemy-skills-title", className: "sr-only", children: "K\u1EF9 n\u0103ng Monster" }),
-            /* @__PURE__ */ jsxs26(
+            /* @__PURE__ */ jsx29("h3", { id: "enemy-skills-title", className: "sr-only", children: "K\u1EF9 n\u0103ng Monster" }),
+            /* @__PURE__ */ jsxs27(
               "div",
               {
                 className: "enemy-skill-tabs",
@@ -90944,7 +99910,7 @@ function EnemyInspection({ slug, encounter: supplied, phaseStatus }) {
                 "aria-label": "Nh\xF3m k\u1EF9 n\u0103ng Monster",
                 onKeyDown: handleTabKeyDown,
                 children: [
-                  /* @__PURE__ */ jsxs26(
+                  /* @__PURE__ */ jsxs27(
                     "button",
                     {
                       role: "tab",
@@ -90954,12 +99920,12 @@ function EnemyInspection({ slug, encounter: supplied, phaseStatus }) {
                       tabIndex: tab === "active" ? 0 : -1,
                       onClick: () => setTab("active"),
                       children: [
-                        /* @__PURE__ */ jsx28(Zap2, { size: 16 }),
+                        /* @__PURE__ */ jsx29(Zap2, { size: 16 }),
                         "ACTIVE SKILL"
                       ]
                     }
                   ),
-                  /* @__PURE__ */ jsxs26(
+                  /* @__PURE__ */ jsxs27(
                     "button",
                     {
                       role: "tab",
@@ -90969,7 +99935,7 @@ function EnemyInspection({ slug, encounter: supplied, phaseStatus }) {
                       tabIndex: tab === "passive" ? 0 : -1,
                       onClick: () => setTab("passive"),
                       children: [
-                        /* @__PURE__ */ jsx28(Shield8, { size: 16 }),
+                        /* @__PURE__ */ jsx29(Shield8, { size: 16 }),
                         "PASSIVE SKILL"
                       ]
                     }
@@ -90977,7 +99943,7 @@ function EnemyInspection({ slug, encounter: supplied, phaseStatus }) {
                 ]
               }
             ),
-            /* @__PURE__ */ jsxs26(
+            /* @__PURE__ */ jsxs27(
               "div",
               {
                 role: "tabpanel",
@@ -90990,22 +99956,22 @@ function EnemyInspection({ slug, encounter: supplied, phaseStatus }) {
                       (skill) => skill.monsterId === monster.id
                     );
                     if (!entries.length) return null;
-                    return /* @__PURE__ */ jsxs26("section", { className: "enemy-skill-group", children: [
-                      encounter.monsters.length > 1 && /* @__PURE__ */ jsxs26("h4", { children: [
+                    return /* @__PURE__ */ jsxs27("section", { className: "enemy-skill-group", children: [
+                      encounter.monsters.length > 1 && /* @__PURE__ */ jsxs27("h4", { children: [
                         monsterDisplayName(monster),
                         monster.count > 1 ? ` \xD7${monster.count}` : ""
                       ] }),
-                      tab === "passive" ? /* @__PURE__ */ jsxs26(Fragment9, { children: [
-                        /* @__PURE__ */ jsx28("h4", { children: phase ? "Global Passive" : "Passive Skill" }),
-                        /* @__PURE__ */ jsx28(PassivePanel, { entries }),
-                        phase && /* @__PURE__ */ jsxs26(Fragment9, { children: [
-                          /* @__PURE__ */ jsxs26("h4", { children: [
+                      tab === "passive" ? /* @__PURE__ */ jsxs27(Fragment10, { children: [
+                        /* @__PURE__ */ jsx29("h4", { children: phase ? "Global Passive" : "Passive Skill" }),
+                        /* @__PURE__ */ jsx29(PassivePanel, { entries }),
+                        phase && /* @__PURE__ */ jsxs27(Fragment10, { children: [
+                          /* @__PURE__ */ jsxs27("h4", { children: [
                             "Phase Effects \xB7 ",
                             phase.name
                           ] }),
-                          /* @__PURE__ */ jsx28(PassivePanel, { entries: phase.phaseModifiers })
+                          /* @__PURE__ */ jsx29(PassivePanel, { entries: phase.phaseModifiers })
                         ] })
-                      ] }) : entries.map((skill) => /* @__PURE__ */ jsx28(
+                      ] }) : entries.map((skill) => /* @__PURE__ */ jsx29(
                         InspectionSkill,
                         {
                           skill,
@@ -91015,7 +99981,7 @@ function EnemyInspection({ slug, encounter: supplied, phaseStatus }) {
                       ))
                     ] }, monster.id);
                   }),
-                  !skills.length && /* @__PURE__ */ jsx28("p", { className: "ultra-empty", children: "Ch\u01B0a c\xF3 k\u1EF9 n\u0103ng \u0111\u01B0\u1EE3c x\xE1c minh cho Monster n\xE0y." })
+                  !skills.length && /* @__PURE__ */ jsx29("p", { className: "ultra-empty", children: "Ch\u01B0a c\xF3 k\u1EF9 n\u0103ng \u0111\u01B0\u1EE3c x\xE1c minh cho Monster n\xE0y." })
                 ]
               },
               tab
@@ -91023,22 +99989,22 @@ function EnemyInspection({ slug, encounter: supplied, phaseStatus }) {
           ]
         }
       ),
-      !phase && detailFor(slug)?.notes.some((n) => n.text.trim()) && /* @__PURE__ */ jsxs26("section", { className: "enemy-notes", "aria-labelledby": "enemy-notes-title", children: [
-        /* @__PURE__ */ jsxs26("header", { children: [
-          /* @__PURE__ */ jsx28(HeartPulse2, { size: 18 }),
-          /* @__PURE__ */ jsx28("h3", { id: "enemy-notes-title", children: "L\u01B0u \xFD trong tr\u1EADn" }),
-          /* @__PURE__ */ jsx28(Clock33, { size: 15 })
+      !phase && detailFor(slug)?.notes.some((n) => n.text.trim()) && /* @__PURE__ */ jsxs27("section", { className: "enemy-notes", "aria-labelledby": "enemy-notes-title", children: [
+        /* @__PURE__ */ jsxs27("header", { children: [
+          /* @__PURE__ */ jsx29(HeartPulse2, { size: 18 }),
+          /* @__PURE__ */ jsx29("h3", { id: "enemy-notes-title", children: "L\u01B0u \xFD trong tr\u1EADn" }),
+          /* @__PURE__ */ jsx29(Clock34, { size: 15 })
         ] }),
-        /* @__PURE__ */ jsx28(QuickNotes, { detail: detailFor(slug) })
+        /* @__PURE__ */ jsx29(QuickNotes, { detail: detailFor(slug) })
       ] })
     ] }, phase?.id || slug),
-    phase && slug !== "darkon-the-conductor" && /* @__PURE__ */ jsx28(PhaseStrategy, { phase }),
-    /* @__PURE__ */ jsx28(BossGlobalTimeline, { slug })
+    phase && slug !== "darkon-the-conductor" && /* @__PURE__ */ jsx29(PhaseStrategy, { phase }),
+    /* @__PURE__ */ jsx29(BossGlobalTimeline, { slug })
   ] });
 }
 
 // src/features/ultra/EquipmentTitle.tsx
-import { Fragment as Fragment10, jsx as jsx29, jsxs as jsxs27 } from "react/jsx-runtime";
+import { Fragment as Fragment11, jsx as jsx30, jsxs as jsxs28 } from "react/jsx-runtime";
 var lineBreaks = {
   "Greatsword of Aegir Nameless Hunter": ["Greatsword of Aegir", "Nameless Hunter"],
   "Necrotic Blade of the Underworld": ["Necrotic Blade of the", "Underworld"],
@@ -91047,17 +100013,17 @@ var lineBreaks = {
 };
 function EquipmentTitle({ name }) {
   const lines = lineBreaks[name];
-  return lines ? /* @__PURE__ */ jsxs27(Fragment10, { children: [
+  return lines ? /* @__PURE__ */ jsxs28(Fragment11, { children: [
     lines[0],
-    /* @__PURE__ */ jsx29("br", {}),
+    /* @__PURE__ */ jsx30("br", {}),
     " ",
     lines[1]
   ] }) : name;
 }
 
 // src/features/ultra/RPGEquipmentSelector.tsx
-import { useEffect as useEffect7, useRef as useRef3, useState as useState18 } from "react";
-import { ChevronLeft, ChevronRight as ChevronRight3, Swords as Swords7, Shield as Shield9, Shirt, Package as Package4 } from "lucide-react";
+import { useEffect as useEffect7, useRef as useRef3, useState as useState20 } from "react";
+import { ChevronLeft, ChevronRight as ChevronRight2, Swords as Swords7, Shield as Shield9, Shirt, Package as Package4 } from "lucide-react";
 
 // src/lib/equipment-category.mjs
 var aliases = { weapon: "weapon", weapons: "weapon", "v\u0169 kh\xED": "weapon", armor: "armor", armors: "armor", "gi\xE1p": "armor", helm: "helm", helms: "helm", helmet: "helm", helmets: "helm", "m\u0169": "helm", cape: "cape", capes: "cape", "\xE1o cho\xE0ng": "cape" };
@@ -91076,19 +100042,19 @@ function selectEquipment(routes, filter, selectedId) {
 }
 
 // src/features/ultra/RPGEquipmentSelector.tsx
-import { Fragment as Fragment11, jsx as jsx30, jsxs as jsxs28 } from "react/jsx-runtime";
+import { Fragment as Fragment12, jsx as jsx31, jsxs as jsxs29 } from "react/jsx-runtime";
 function EquipmentArtwork({ route, thumbnail = false, bossSlug }) {
-  const [failed, setFailed] = useState18(false);
+  const [failed, setFailed] = useState20(false);
   const editorialArtwork = thalunethEquipmentFor(bossSlug, route.itemName)?.artwork;
   const asset = aqw_assets_default.find((a) => a.assetId === route.image && a.verificationStatus === "verified" && a.usageStatus === "approved" && a.imagePath) || equipment_default.assets.find((a) => a.id === route.image && a.verificationStatus === "verified" && a.usageStatus === "approved") || (editorialArtwork?.id === route.image ? editorialArtwork : void 0);
   const category = equipmentCategory(route.category), Icon = category === "weapon" ? Swords7 : category === "armor" ? Shirt : category === "helm" || category === "cape" ? Shield9 : Package4;
-  return asset && !failed ? /* @__PURE__ */ jsx30("img", { src: asset.imagePath, alt: thumbnail ? "" : route.itemName, width: asset.width || 320, height: asset.height || 320, loading: thumbnail ? "lazy" : "eager", decoding: "async", onError: () => setFailed(true) }) : /* @__PURE__ */ jsx30("span", { className: "equipment-type-fallback", role: thumbnail ? void 0 : "img", "aria-label": thumbnail ? void 0 : route.itemName, children: /* @__PURE__ */ jsx30(Icon, { size: thumbnail ? 28 : 80, "aria-hidden": "true" }) });
+  return asset && !failed ? /* @__PURE__ */ jsx31("img", { src: asset.imagePath, alt: thumbnail ? "" : route.itemName, width: asset.width || 320, height: asset.height || 320, loading: thumbnail ? "lazy" : "eager", decoding: "async", onError: () => setFailed(true) }) : /* @__PURE__ */ jsx31("span", { className: "equipment-type-fallback", role: thumbnail ? void 0 : "img", "aria-label": thumbnail ? void 0 : route.itemName, children: /* @__PURE__ */ jsx31(Icon, { size: thumbnail ? 28 : 80, "aria-hidden": "true" }) });
 }
 function RPGEquipmentSelector({ routes, renderDetails, bossSlug }) {
-  const [filter, setFilter] = useState18("all"), [selectedId, setSelectedId] = useState18(routes[0]?.id);
+  const [filter, setFilter] = useState20("all"), [selectedId, setSelectedId] = useState20(routes[0]?.id);
   const strip = useRef3(null);
   const { choices, selected } = selectEquipment(routes, filter, selectedId);
-  const [edges, setEdges] = useState18({ start: true, end: false });
+  const [edges, setEdges] = useState20({ start: true, end: false });
   useEffect7(() => {
     setSelectedId(selected?.id);
   }, [selected?.id]);
@@ -91115,65 +100081,65 @@ function RPGEquipmentSelector({ routes, renderDetails, bossSlug }) {
   };
   const item = selected && equipmentFor(selected.itemName, bossSlug);
   const selectedTitle = selected && selected.itemName;
-  return /* @__PURE__ */ jsxs28("div", { className: "rpg-equipment-selector", children: [
-    /* @__PURE__ */ jsx30("div", { className: "challenge-filters equipment-type-filters", role: "group", "aria-label": "Lo\u1EA1i trang b\u1ECB", children: equipmentFilters.map((f) => /* @__PURE__ */ jsx30("button", { "aria-pressed": filter === f.id, onClick: () => setFilter(f.id), children: f.label }, f.id)) }),
-    selected ? /* @__PURE__ */ jsxs28(Fragment11, { children: [
-      /* @__PURE__ */ jsxs28("div", { className: "equipment-strip-navigation", children: [
-        /* @__PURE__ */ jsx30("button", { className: "equipment-strip-arrow", "aria-label": "Trang b\u1ECB tr\u01B0\u1EDBc", disabled: edges.start, onClick: () => move(-1), children: /* @__PURE__ */ jsx30(ChevronLeft, { size: 18 }) }),
-        /* @__PURE__ */ jsx30("div", { className: "equipment-selection-strip ultra-equipment-gallery", ref: strip, role: "group", "aria-label": "Ch\u1ECDn trang b\u1ECB", children: choices.map((route) => /* @__PURE__ */ jsx30("button", { className: `equipment-thumbnail ultra-equipment-choice ${selected.id === route.id ? "selected" : ""}`, title: route.itemName, "aria-label": route.itemName, "aria-pressed": selected.id === route.id, onClick: () => setSelectedId(route.id), children: /* @__PURE__ */ jsx30(EquipmentArtwork, { route, bossSlug, thumbnail: true }, route.image) }, route.id)) }, filter),
-        /* @__PURE__ */ jsx30("button", { className: "equipment-strip-arrow", "aria-label": "Trang b\u1ECB ti\u1EBFp theo", disabled: edges.end, onClick: () => move(1), children: /* @__PURE__ */ jsx30(ChevronRight3, { size: 18 }) })
+  return /* @__PURE__ */ jsxs29("div", { className: "rpg-equipment-selector", children: [
+    /* @__PURE__ */ jsx31("div", { className: "challenge-filters equipment-type-filters", role: "group", "aria-label": "Lo\u1EA1i trang b\u1ECB", children: equipmentFilters.map((f) => /* @__PURE__ */ jsx31("button", { "aria-pressed": filter === f.id, onClick: () => setFilter(f.id), children: f.label }, f.id)) }),
+    selected ? /* @__PURE__ */ jsxs29(Fragment12, { children: [
+      /* @__PURE__ */ jsxs29("div", { className: "equipment-strip-navigation", children: [
+        /* @__PURE__ */ jsx31("button", { className: "equipment-strip-arrow", "aria-label": "Trang b\u1ECB tr\u01B0\u1EDBc", disabled: edges.start, onClick: () => move(-1), children: /* @__PURE__ */ jsx31(ChevronLeft, { size: 18 }) }),
+        /* @__PURE__ */ jsx31("div", { className: "equipment-selection-strip ultra-equipment-gallery", ref: strip, role: "group", "aria-label": "Ch\u1ECDn trang b\u1ECB", children: choices.map((route) => /* @__PURE__ */ jsx31("button", { className: `equipment-thumbnail ultra-equipment-choice ${selected.id === route.id ? "selected" : ""}`, title: route.itemName, "aria-label": route.itemName, "aria-pressed": selected.id === route.id, onClick: () => setSelectedId(route.id), children: /* @__PURE__ */ jsx31(EquipmentArtwork, { route, bossSlug, thumbnail: true }, route.image) }, route.id)) }, filter),
+        /* @__PURE__ */ jsx31("button", { className: "equipment-strip-arrow", "aria-label": "Trang b\u1ECB ti\u1EBFp theo", disabled: edges.end, onClick: () => move(1), children: /* @__PURE__ */ jsx31(ChevronRight2, { size: 18 }) })
       ] }),
-      /* @__PURE__ */ jsxs28("div", { className: "equipment-selection-meta", children: [
-        /* @__PURE__ */ jsx30("span", { children: "SELECTED EQUIPMENT" }),
-        /* @__PURE__ */ jsxs28("span", { children: [
+      /* @__PURE__ */ jsxs29("div", { className: "equipment-selection-meta", children: [
+        /* @__PURE__ */ jsx31("span", { children: "SELECTED EQUIPMENT" }),
+        /* @__PURE__ */ jsxs29("span", { children: [
           choices.findIndex((r) => r.id === selected.id) + 1,
           " / ",
           choices.length
         ] })
       ] }),
-      /* @__PURE__ */ jsxs28("div", { className: "rpg-equipment-preview", "data-equipment-id": selected.canonicalId || selected.id, children: [
-        /* @__PURE__ */ jsx30("div", { className: "equipment-large-art", children: /* @__PURE__ */ jsx30(EquipmentArtwork, { route: selected, bossSlug }, selected.image) }),
-        /* @__PURE__ */ jsxs28("div", { className: "equipment-selected-content", children: [
-          /* @__PURE__ */ jsxs28("p", { className: "equipment-selected-type", children: [
+      /* @__PURE__ */ jsxs29("div", { className: "rpg-equipment-preview", "data-equipment-id": selected.canonicalId || selected.id, children: [
+        /* @__PURE__ */ jsx31("div", { className: "equipment-large-art", children: /* @__PURE__ */ jsx31(EquipmentArtwork, { route: selected, bossSlug }, selected.image) }),
+        /* @__PURE__ */ jsxs29("div", { className: "equipment-selected-content", children: [
+          /* @__PURE__ */ jsxs29("p", { className: "equipment-selected-type", children: [
             equipmentCategoryLabel(item?.equipmentType || selected.category),
             selected.group === "empowered" ? " \xB7 EMPOWERED" : ""
           ] }),
-          /* @__PURE__ */ jsx30("h3", { className: "equipment-selected-title", title: selectedTitle, children: /* @__PURE__ */ jsx30(EquipmentTitle, { name: selectedTitle ?? selected.itemName }) }),
-          /* @__PURE__ */ jsx30(EquipmentStatStrip, { name: selected.itemName, bossSlug }),
-          /* @__PURE__ */ jsx30(MaterialRequirements, { name: selected.itemName, bossSlug }),
+          /* @__PURE__ */ jsx31("h3", { className: "equipment-selected-title", title: selectedTitle, children: /* @__PURE__ */ jsx31(EquipmentTitle, { name: selectedTitle ?? selected.itemName }) }),
+          /* @__PURE__ */ jsx31(EquipmentStatStrip, { name: selected.itemName, bossSlug }),
+          /* @__PURE__ */ jsx31(MaterialRequirements, { name: selected.itemName, bossSlug }),
           renderDetails(selected)
         ] })
       ] }, selected.id)
-    ] }) : /* @__PURE__ */ jsx30("p", { className: "ultra-empty", role: "status", children: "Kh\xF4ng c\xF3 trang b\u1ECB thu\u1ED9c lo\u1EA1i n\xE0y." })
+    ] }) : /* @__PURE__ */ jsx31("p", { className: "ultra-empty", role: "status", children: "Kh\xF4ng c\xF3 trang b\u1ECB thu\u1ED9c lo\u1EA1i n\xE0y." })
   ] });
 }
 
 // src/features/challenges/ChallengeCodex.tsx
-import { Fragment as Fragment12, jsx as jsx31, jsxs as jsxs29 } from "react/jsx-runtime";
+import { Fragment as Fragment13, jsx as jsx32, jsxs as jsxs30 } from "react/jsx-runtime";
 var challenges = catalog_default2;
 function ChallengeTeams({ teams }) {
-  const [selected, setSelected] = useState19(0);
+  const [selected, setSelected] = useState21(0);
   const team = teams[selected] || teams[0];
   if (!team) return null;
-  return /* @__PURE__ */ jsxs29("section", { className: "ultra-section", children: [
-    /* @__PURE__ */ jsx31("h2", { children: "Recommended Teams" }),
-    /* @__PURE__ */ jsx31("div", { className: "challenge-stage-selector", children: teams.map((t, i) => /* @__PURE__ */ jsxs29("button", { "aria-pressed": selected === i, onClick: () => setSelected(i), title: t.name, children: [
+  return /* @__PURE__ */ jsxs30("section", { className: "ultra-section", children: [
+    /* @__PURE__ */ jsx32("h2", { children: "Recommended Teams" }),
+    /* @__PURE__ */ jsx32("div", { className: "challenge-stage-selector", children: teams.map((t, i) => /* @__PURE__ */ jsxs30("button", { "aria-pressed": selected === i, onClick: () => setSelected(i), title: t.name, children: [
       "TEAM ",
       i + 1
     ] }, t.id)) }),
-    /* @__PURE__ */ jsx31("p", { children: team.name }),
-    /* @__PURE__ */ jsx31("div", { className: "team-assignment-list", children: team.assignments.map((a) => /* @__PURE__ */ jsx31(AssignmentCard, { assignment: a }, team.id + a.id)) })
+    /* @__PURE__ */ jsx32("p", { children: team.name }),
+    /* @__PURE__ */ jsx32("div", { className: "team-assignment-list", children: team.assignments.map((a) => /* @__PURE__ */ jsx32(AssignmentCard, { assignment: a }, team.id + a.id)) })
   ] });
 }
 function routeGroup(type) {
   return type === "dungeon" ? "/challenge-dungeon" : "/other-challenges";
 }
 function ChallengeDetail({ summary }) {
-  const [data, setData] = useState19();
-  const [error, setError] = useState19("");
-  const [index, setIndex] = useState19(0);
-  const [done, setDone] = useState19([]);
-  const [saveError, setSaveError] = useState19("");
+  const [data, setData] = useState21();
+  const [error, setError] = useState21("");
+  const [index, setIndex] = useState21(0);
+  const [done, setDone] = useState21([]);
+  const [saveError, setSaveError] = useState21("");
   const key2 = "aqw:challenge:v12-6:" + summary.id;
   useEffect8(() => {
     const controller = new AbortController();
@@ -91190,77 +100156,77 @@ function ChallengeDetail({ summary }) {
     return () => controller.abort();
   }, [summary.id, summary.bodyUrl, key2]);
   const stage = data?.stages[index];
-  return /* @__PURE__ */ jsxs29("main", { id: "main", className: "ultra-codex challenge-codex", children: [
-    /* @__PURE__ */ jsx31("div", { className: "ultra-back-row", children: /* @__PURE__ */ jsxs29("a", { className: "ultra-back", href: routeGroup(summary.type), children: [
-      /* @__PURE__ */ jsx31(ArrowLeft, { size: 17 }),
+  return /* @__PURE__ */ jsxs30("main", { id: "main", className: "ultra-codex challenge-codex", children: [
+    /* @__PURE__ */ jsx32("div", { className: "ultra-back-row", children: /* @__PURE__ */ jsxs30("a", { className: "ultra-back", href: routeGroup(summary.type), children: [
+      /* @__PURE__ */ jsx32(ArrowLeft, { size: 17 }),
       "Quay l\u1EA1i danh s\xE1ch"
     ] }) }),
-    /* @__PURE__ */ jsxs29("section", { className: "ultra-hero " + (!summary.image ? "challenge-no-art" : ""), children: [
-      /* @__PURE__ */ jsx31(BossOfficialTitle, { name: summary.name, eyebrow: summary.type.replaceAll("_", " ") }),
-      /* @__PURE__ */ jsxs29("div", { className: "ultra-hero-copy", children: [
-        /* @__PURE__ */ jsx31("p", { className: "ultra-description", children: summary.description }),
-        /* @__PURE__ */ jsxs29("dl", { className: "ultra-hero-meta", children: [
-          /* @__PURE__ */ jsxs29("div", { children: [
-            /* @__PURE__ */ jsx31("dt", { children: "Map / Access Hub" }),
-            /* @__PURE__ */ jsx31("dd", { children: summary.map && "/join " + summary.map })
+    /* @__PURE__ */ jsxs30("section", { className: "ultra-hero " + (!summary.image ? "challenge-no-art" : ""), children: [
+      /* @__PURE__ */ jsx32(BossOfficialTitle, { name: summary.name, eyebrow: summary.type.replaceAll("_", " ") }),
+      /* @__PURE__ */ jsxs30("div", { className: "ultra-hero-copy", children: [
+        /* @__PURE__ */ jsx32("p", { className: "ultra-description", children: summary.description }),
+        /* @__PURE__ */ jsxs30("dl", { className: "ultra-hero-meta", children: [
+          /* @__PURE__ */ jsxs30("div", { children: [
+            /* @__PURE__ */ jsx32("dt", { children: "Map / Access Hub" }),
+            /* @__PURE__ */ jsx32("dd", { children: summary.map && "/join " + summary.map })
           ] }),
-          summary.levelRequirement != null && /* @__PURE__ */ jsxs29("div", { children: [
-            /* @__PURE__ */ jsx31("dt", { children: "Level y\xEAu c\u1EA7u" }),
-            /* @__PURE__ */ jsx31("dd", { children: summary.levelRequirement })
+          summary.levelRequirement != null && /* @__PURE__ */ jsxs30("div", { children: [
+            /* @__PURE__ */ jsx32("dt", { children: "Level y\xEAu c\u1EA7u" }),
+            /* @__PURE__ */ jsx32("dd", { children: summary.levelRequirement })
           ] }),
-          summary.partySize != null && /* @__PURE__ */ jsxs29("div", { children: [
-            /* @__PURE__ */ jsx31("dt", { children: "Party / Room limit" }),
-            /* @__PURE__ */ jsx31("dd", { children: summary.partySize })
+          summary.partySize != null && /* @__PURE__ */ jsxs30("div", { children: [
+            /* @__PURE__ */ jsx32("dt", { children: "Party / Room limit" }),
+            /* @__PURE__ */ jsx32("dd", { children: summary.partySize })
           ] })
         ] }),
-        data && /* @__PURE__ */ jsxs29("details", { className: "challenge-unlock", children: [
-          /* @__PURE__ */ jsxs29("summary", { children: [
-            /* @__PURE__ */ jsx31(ScrollText, { size: 16 }),
+        data && /* @__PURE__ */ jsxs30("details", { className: "challenge-unlock", children: [
+          /* @__PURE__ */ jsxs30("summary", { children: [
+            /* @__PURE__ */ jsx32(ScrollText2, { size: 16 }),
             "\u0110i\u1EC1u ki\u1EC7n m\u1EDF kh\xF3a"
           ] }),
-          /* @__PURE__ */ jsx31("ul", { children: data.unlockRequirements.map((s, i) => /* @__PURE__ */ jsx31("li", { children: s }, i)) })
+          /* @__PURE__ */ jsx32("ul", { children: data.unlockRequirements.map((s, i) => /* @__PURE__ */ jsx32("li", { children: s }, i)) })
         ] })
       ] }),
-      summary.image && /* @__PURE__ */ jsx31("div", { className: "ultra-hero-art", children: /* @__PURE__ */ jsx31(Asset, { id: summary.image, eager: true }) })
+      summary.image && /* @__PURE__ */ jsx32("div", { className: "ultra-hero-art", children: /* @__PURE__ */ jsx32(Asset, { id: summary.image, eager: true }) })
     ] }),
-    !data ? /* @__PURE__ */ jsx31("p", { role: "status", children: error || "\u0110ang t\u1EA3i c\xE1c Stage\u2026" }) : /* @__PURE__ */ jsxs29(Fragment12, { children: [
-      data.progressionRelation && /* @__PURE__ */ jsxs29("nav", { className: "celestial-path", "aria-label": "Celestial Progression", children: [
-        /* @__PURE__ */ jsx31("div", { children: data.progressionRelation.branches.map((id) => {
+    !data ? /* @__PURE__ */ jsx32("p", { role: "status", children: error || "\u0110ang t\u1EA3i c\xE1c Stage\u2026" }) : /* @__PURE__ */ jsxs30(Fragment13, { children: [
+      data.progressionRelation && /* @__PURE__ */ jsxs30("nav", { className: "celestial-path", "aria-label": "Celestial Progression", children: [
+        /* @__PURE__ */ jsx32("div", { children: data.progressionRelation.branches.map((id) => {
           const c = challenges.find((c2) => c2.id === id);
-          return /* @__PURE__ */ jsx31("a", { href: c.href, children: c.name }, id);
+          return /* @__PURE__ */ jsx32("a", { href: c.href, children: c.name }, id);
         }) }),
-        /* @__PURE__ */ jsx31(ChevronRight4, {}),
-        /* @__PURE__ */ jsxs29("a", { href: "/challenge-dungeon/ascension-of-the-eclipse", children: [
+        /* @__PURE__ */ jsx32(ChevronRight3, {}),
+        /* @__PURE__ */ jsxs30("a", { href: "/challenge-dungeon/ascension-of-the-eclipse", children: [
           "Ascension of the Eclipse ",
-          /* @__PURE__ */ jsx31("small", { children: "Rite of Ascension \xB7 Festival of Victors" })
+          /* @__PURE__ */ jsx32("small", { children: "Rite of Ascension \xB7 Festival of Victors" })
         ] })
       ] }),
-      /* @__PURE__ */ jsxs29("section", { className: "challenge-stage-inspection", children: [
-        /* @__PURE__ */ jsxs29("header", { className: "challenge-progress", children: [
-          /* @__PURE__ */ jsxs29("h2", { children: [
-            /* @__PURE__ */ jsx31(Swords8, { size: 20 }),
+      /* @__PURE__ */ jsxs30("section", { className: "challenge-stage-inspection", children: [
+        /* @__PURE__ */ jsxs30("header", { className: "challenge-progress", children: [
+          /* @__PURE__ */ jsxs30("h2", { children: [
+            /* @__PURE__ */ jsx32(Swords8, { size: 20 }),
             "Dungeon / Encounter Stages"
           ] }),
-          /* @__PURE__ */ jsxs29("span", { children: [
+          /* @__PURE__ */ jsxs30("span", { children: [
             done.length,
             "/",
             data.stages.length,
             " \u0111\xE3 \u0111\xE1nh d\u1EA5u"
           ] }),
-          /* @__PURE__ */ jsx31("progress", { value: done.length, max: data.stages.length })
+          /* @__PURE__ */ jsx32("progress", { value: done.length, max: data.stages.length })
         ] }),
-        /* @__PURE__ */ jsx31("div", { className: "challenge-stage-selector", role: "group", "aria-label": "Ch\u1ECDn Stage", children: data.stages.map((s, i) => /* @__PURE__ */ jsxs29("button", { type: "button", title: s.name, "aria-pressed": index === i, onClick: () => setIndex(i), children: [
+        /* @__PURE__ */ jsx32("div", { className: "challenge-stage-selector", role: "group", "aria-label": "Ch\u1ECDn Stage", children: data.stages.map((s, i) => /* @__PURE__ */ jsxs30("button", { type: "button", title: s.name, "aria-pressed": index === i, onClick: () => setIndex(i), children: [
           String(i + 1).padStart(2, "0"),
-          done.includes(s.id) && /* @__PURE__ */ jsx31(Check2, { size: 12 })
+          done.includes(s.id) && /* @__PURE__ */ jsx32(Check2, { size: 12 })
         ] }, s.id)) }),
-        stage && /* @__PURE__ */ jsxs29("div", { className: "challenge-stage-content", "data-stage-id": stage.id, children: [
-          /* @__PURE__ */ jsxs29("header", { children: [
-            /* @__PURE__ */ jsxs29("div", { children: [
-              /* @__PURE__ */ jsx31("small", { children: stage.stageType.replaceAll("_", " ") }),
-              /* @__PURE__ */ jsx31("h3", { children: stage.name })
+        stage && /* @__PURE__ */ jsxs30("div", { className: "challenge-stage-content", "data-stage-id": stage.id, children: [
+          /* @__PURE__ */ jsxs30("header", { children: [
+            /* @__PURE__ */ jsxs30("div", { children: [
+              /* @__PURE__ */ jsx32("small", { children: stage.stageType.replaceAll("_", " ") }),
+              /* @__PURE__ */ jsx32("h3", { children: stage.name })
             ] }),
-            /* @__PURE__ */ jsxs29("label", { children: [
-              /* @__PURE__ */ jsx31("input", { type: "checkbox", checked: done.includes(stage.id), onChange: () => {
+            /* @__PURE__ */ jsxs30("label", { children: [
+              /* @__PURE__ */ jsx32("input", { type: "checkbox", checked: done.includes(stage.id), onChange: () => {
                 const next = done.includes(stage.id) ? done.filter((id) => id !== stage.id) : [...done, stage.id];
                 setDone(next);
                 setSaveError(writeStored(key2, next) ? "" : "Kh\xF4ng l\u01B0u \u0111\u01B0\u1EE3c ti\u1EBFn \u0111\u1ED9; ch\u1EC9 gi\u1EEF trong phi\xEAn n\xE0y.");
@@ -91268,41 +100234,41 @@ function ChallengeDetail({ summary }) {
               "Ho\xE0n th\xE0nh Stage"
             ] })
           ] }),
-          saveError && /* @__PURE__ */ jsx31("p", { role: "status", children: saveError }),
-          /* @__PURE__ */ jsx31("p", { className: "challenge-tracker-note", children: "Checklist th\u1EE7 c\xF4ng, kh\xF4ng \u0111\u1ED3ng b\u1ED9 t\xE0i kho\u1EA3n AQW." }),
-          stage.mechanics.length > 0 && /* @__PURE__ */ jsxs29("div", { className: "stage-mechanic-summary", children: [
-            /* @__PURE__ */ jsx31("h4", { children: "\u0110i\u1EC1u ki\u1EC7n \u0111\u1EB7c bi\u1EC7t" }),
-            /* @__PURE__ */ jsx31("ul", { children: stage.mechanics.slice(0, 8).map((s, i) => /* @__PURE__ */ jsx31("li", { children: s }, i)) })
+          saveError && /* @__PURE__ */ jsx32("p", { role: "status", children: saveError }),
+          /* @__PURE__ */ jsx32("p", { className: "challenge-tracker-note", children: "Checklist th\u1EE7 c\xF4ng, kh\xF4ng \u0111\u1ED3ng b\u1ED9 t\xE0i kho\u1EA3n AQW." }),
+          stage.mechanics.length > 0 && /* @__PURE__ */ jsxs30("div", { className: "stage-mechanic-summary", children: [
+            /* @__PURE__ */ jsx32("h4", { children: "\u0110i\u1EC1u ki\u1EC7n \u0111\u1EB7c bi\u1EC7t" }),
+            /* @__PURE__ */ jsx32("ul", { children: stage.mechanics.slice(0, 8).map((s, i) => /* @__PURE__ */ jsx32("li", { children: s }, i)) })
           ] }),
-          /* @__PURE__ */ jsx31("ul", { className: "stage-objectives", children: stage.objectives.map((s) => /* @__PURE__ */ jsx31("li", { children: s }, s)) }),
-          stage.encounter && /* @__PURE__ */ jsx31(EnemyInspection, { slug: stage.id, encounter: stage.encounter }, stage.id),
-          /* @__PURE__ */ jsxs29("div", { className: "challenge-tactical-notes", children: [
-            /* @__PURE__ */ jsx31("h4", { children: "M\u1EE5c ti\xEAu & chi\u1EBFn thu\u1EADt" }),
-            stage.strategy.length ? /* @__PURE__ */ jsx31("ul", { children: stage.strategy.map((s, i) => /* @__PURE__ */ jsx31("li", { children: s }, i)) }) : /* @__PURE__ */ jsx31("ul", { children: stage.mechanics.map((s, i) => /* @__PURE__ */ jsx31("li", { children: s }, i)) })
+          /* @__PURE__ */ jsx32("ul", { className: "stage-objectives", children: stage.objectives.map((s) => /* @__PURE__ */ jsx32("li", { children: s }, s)) }),
+          stage.encounter && /* @__PURE__ */ jsx32(EnemyInspection, { slug: stage.id, encounter: stage.encounter }, stage.id),
+          /* @__PURE__ */ jsxs30("div", { className: "challenge-tactical-notes", children: [
+            /* @__PURE__ */ jsx32("h4", { children: "M\u1EE5c ti\xEAu & chi\u1EBFn thu\u1EADt" }),
+            stage.strategy.length ? /* @__PURE__ */ jsx32("ul", { children: stage.strategy.map((s, i) => /* @__PURE__ */ jsx32("li", { children: s }, i)) }) : /* @__PURE__ */ jsx32("ul", { children: stage.mechanics.map((s, i) => /* @__PURE__ */ jsx32("li", { children: s }, i)) })
           ] }),
-          /* @__PURE__ */ jsxs29("details", { children: [
-            /* @__PURE__ */ jsx31("summary", { children: "C\u01A1 ch\u1EBF v\xE0 h\u01B0\u1EDBng d\u1EABn chi ti\u1EBFt c\u1EE7a Stage" }),
-            /* @__PURE__ */ jsx31(RichContent, { blocks: stage.sourceBlocks })
+          /* @__PURE__ */ jsxs30("details", { children: [
+            /* @__PURE__ */ jsx32("summary", { children: "C\u01A1 ch\u1EBF v\xE0 h\u01B0\u1EDBng d\u1EABn chi ti\u1EBFt c\u1EE7a Stage" }),
+            /* @__PURE__ */ jsx32(RichContent, { blocks: stage.sourceBlocks })
           ] })
         ] }, stage.id)
       ] }),
-      data.recommendedTeams && /* @__PURE__ */ jsx31(ChallengeTeams, { teams: data.recommendedTeams }),
-      data.teams.length > 0 && /* @__PURE__ */ jsxs29("details", { className: "challenge-team-guide", children: [
-        /* @__PURE__ */ jsx31("summary", { children: "Recommended Teams & Class Loadout" }),
-        /* @__PURE__ */ jsx31(RichContent, { blocks: data.teams })
+      data.recommendedTeams && /* @__PURE__ */ jsx32(ChallengeTeams, { teams: data.recommendedTeams }),
+      data.teams.length > 0 && /* @__PURE__ */ jsxs30("details", { className: "challenge-team-guide", children: [
+        /* @__PURE__ */ jsx32("summary", { children: "Recommended Teams & Class Loadout" }),
+        /* @__PURE__ */ jsx32(RichContent, { blocks: data.teams })
       ] }),
-      data.equipmentRoutes.length > 0 && /* @__PURE__ */ jsxs29("section", { className: "ultra-section", children: [
-        /* @__PURE__ */ jsx31("h2", { children: "Equipment & Rewards" }),
-        /* @__PURE__ */ jsx31(RPGEquipmentSelector, { routes: data.equipmentRoutes, renderDetails: (r) => /* @__PURE__ */ jsxs29(Fragment12, { children: [
-          /* @__PURE__ */ jsx31("p", { children: r.note }),
-          /* @__PURE__ */ jsx31("a", { href: r.source, target: "_blank", rel: "noreferrer", children: "Wiki v\u1EADt ph\u1EA9m" })
+      data.equipmentRoutes.length > 0 && /* @__PURE__ */ jsxs30("section", { className: "ultra-section", children: [
+        /* @__PURE__ */ jsx32("h2", { children: "Equipment & Rewards" }),
+        /* @__PURE__ */ jsx32(RPGEquipmentSelector, { routes: data.equipmentRoutes, renderDetails: (r) => /* @__PURE__ */ jsxs30(Fragment13, { children: [
+          /* @__PURE__ */ jsx32("p", { children: r.note }),
+          /* @__PURE__ */ jsx32("a", { href: r.source, target: "_blank", rel: "noreferrer", children: "Wiki v\u1EADt ph\u1EA9m" })
         ] }) })
       ] }),
-      data.progression.length > 0 && /* @__PURE__ */ jsxs29("details", { className: "challenge-progression", children: [
-        /* @__PURE__ */ jsx31("summary", { children: "Quest / Materials / Rewards" }),
-        data.progression.map((s) => /* @__PURE__ */ jsxs29("section", { children: [
-          /* @__PURE__ */ jsx31("h3", { children: s.title }),
-          s.blocks && /* @__PURE__ */ jsx31(RichContent, { blocks: s.blocks })
+      data.progression.length > 0 && /* @__PURE__ */ jsxs30("details", { className: "challenge-progression", children: [
+        /* @__PURE__ */ jsx32("summary", { children: "Quest / Materials / Rewards" }),
+        data.progression.map((s) => /* @__PURE__ */ jsxs30("section", { children: [
+          /* @__PURE__ */ jsx32("h3", { children: s.title }),
+          s.blocks && /* @__PURE__ */ jsx32(RichContent, { blocks: s.blocks })
         ] }, s.id))
       ] })
     ] })

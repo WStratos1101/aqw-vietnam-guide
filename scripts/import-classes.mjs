@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import { format } from "prettier";
+import { addPhase03aClasses } from "./lib/class-phase-03a.mjs";
 const catalog = JSON.parse(
   fs.readFileSync("src/content/imported/catalog.json", "utf8"),
 );
@@ -341,6 +342,7 @@ for (const o of Object.values(overrides))
   if (!rows.some((r) => r.name === o.name))
     throw Error(`Curated profile missing: ${o.name}`);
 fs.mkdirSync("src/content/classes", { recursive: true });
+addPhase03aClasses(rows, assets);
 fs.writeFileSync(
   "src/content/classes/catalog.json",
   await format(JSON.stringify(rows), { parser: "json" }),

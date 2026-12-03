@@ -1,0 +1,299 @@
+{
+  "reviewedAt": "2026-12-02",
+  "evidenceFormat": "Curated AQWorlds Wiki reader facts and checked local equipment snapshots. Recipe fields record item quantities only.",
+  "items": [
+    {
+      "id": "empowered-blade-of-chaos",
+      "name": "Empowered Blade of Chaos",
+      "category": "Weapons",
+      "subtype": "Sword",
+      "rarity": "Champion Rarity",
+      "snapshotSha256": "1436cfc7968f3c4723c5d483244656cd21346f11463ef3cfbead6889bd09875e",
+      "materialSlugs": [
+        "blade-of-chaos",
+        "champion-drakath-insignia"
+      ],
+      "routes": [
+        [
+          "champion-drakath-merge",
+          "Champion Drakath Merge",
+          "champion-drakath-location",
+          "championdrakath",
+          "Hero (NPC)",
+          [
+            "Level 80 trở lên để vào map.",
+            "Hoàn thành The Final Showdown! để vào map."
+          ]
+        ]
+      ],
+      "access": [
+        [
+          "Đạt Rank 10 Chaos Militia.",
+          "champion-drakath-merge"
+        ]
+      ]
+    },
+    {
+      "id": "empowered-drakath-armor",
+      "name": "Empowered Drakath Armor",
+      "category": "Armors",
+      "subtype": null,
+      "rarity": "Champion Rarity",
+      "snapshotSha256": "b7bece93465e9bd9fb00dd581499cae80ef8d0fd5560d2d4e2e0fd75c158f3a9",
+      "materialSlugs": [
+        "drakath-armor-permanent",
+        "champion-drakath-insignia"
+      ],
+      "routes": [
+        [
+          "champion-drakath-merge",
+          "Champion Drakath Merge",
+          "champion-drakath-location",
+          "championdrakath",
+          "Hero (NPC)",
+          [
+            "Level 80 trở lên để vào map.",
+            "Hoàn thành The Final Showdown! để vào map."
+          ]
+        ]
+      ],
+      "access": [
+        [
+          "Đạt Rank 10 Chaos Militia.",
+          "champion-drakath-merge"
+        ]
+      ]
+    },
+    {
+      "id": "empowered-original-drakath-armor",
+      "name": "Empowered Original Drakath Armor",
+      "category": "Armors",
+      "subtype": null,
+      "rarity": "Champion Rarity",
+      "snapshotSha256": "d0ca27e2549bd29d1ee74be04fca116eb450d5aaf1aa016cec82ed17b976d241",
+      "materialSlugs": [
+        "original-drakath-armor",
+        "champion-drakath-insignia"
+      ],
+      "routes": [
+        [
+          "champion-drakath-merge",
+          "Champion Drakath Merge",
+          "champion-drakath-location",
+          "championdrakath",
+          "Hero (NPC)",
+          [
+            "Level 80 trở lên để vào map.",
+            "Hoàn thành The Final Showdown! để vào map."
+          ]
+        ]
+      ],
+      "access": [
+        [
+          "Đạt Rank 10 Chaos Militia.",
+          "champion-drakath-merge"
+        ]
+      ]
+    },
+    {
+      "id": "empowered-grandmaster-gramiel",
+      "name": "Empowered Grandmaster Gramiel",
+      "category": "Armors",
+      "subtype": null,
+      "rarity": "Champion Rarity",
+      "level": 80,
+      "snapshotSha256": "a3516ea9df85229529a1330c9fd9525bede8c0eb099104cd8192ab72d2e98a6b",
+      "materialSlugs": [
+        "gramiel-the-graceful-s-insignia",
+        "grandmaster-gramiel-armor",
+        "gramiel-s-emblem"
+      ],
+      "routes": [
+        [
+          "gramiel-s-merge",
+          "Gramiel’s Merge",
+          "ultra-gramiel",
+          "ultragramiel",
+          "Lae",
+          [
+            "Level 80 trở lên để vào map."
+          ]
+        ],
+        [
+          "gramiel-s-merge-hub",
+          "Gramiel’s Merge",
+          "ultra-gramiel-hub",
+          "ultragramielhub",
+          "Mysterious Figure (NPC)"
+        ]
+      ],
+      "recipeSource": "gramiel-s-merge"
+    },
+    {
+      "id": "dual-necrotic-swords-of-doom",
+      "name": "Dual Necrotic Swords of Doom",
+      "category": "Weapons",
+      "subtype": "Dagger",
+      "rarity": "Champion Rarity",
+      "membership": "non-member",
+      "materials": [
+        [
+          "necrotic-sword-of-doom",
+          "Necrotic Sword of Doom (Sword)",
+          "necrotic-sword-of-doom-sword",
+          1
+        ],
+        [
+          "weapon-reflection",
+          "Weapon Reflection",
+          "weapon-reflection",
+          1
+        ]
+      ],
+      "routes": [
+        [
+          "yulgar-s-dual-wield-shop",
+          "Yulgar’s Dual Wield Shop",
+          "nostalgia-quest",
+          "nostalgiaquest",
+          "Yulgar"
+        ]
+      ],
+      "access": [
+        [
+          "Giữ Golden 8th Birthday Candle trong túi để vào Nostalgia Quest.",
+          "nostalgia-quest"
+        ]
+      ]
+    },
+    {
+      "id": "ultimate-blinding-light-of-destiny",
+      "name": "Ultimate Blinding Light of Destiny",
+      "category": "Weapons",
+      "subtype": "Axe",
+      "rarity": "Awesome Rarity",
+      "membership": "non-member",
+      "materials": [
+        [
+          "overwhelmed-axe",
+          "Overwhelmed Axe",
+          "overwhelmed-axe",
+          1
+        ],
+        [
+          "shard-of-an-orb",
+          "Shard of An Orb",
+          "shard-of-an-orb",
+          5
+        ],
+        [
+          "purified-undead-dragon-essence",
+          "Purified Undead Dragon Essence",
+          "purified-undead-dragon-essence",
+          1
+        ]
+      ],
+      "routes": [
+        [
+          "techfortress-war-merge",
+          "Techfortress War Merge",
+          "tech-fortress",
+          "techfortress",
+          "Stellaria"
+        ]
+      ]
+    },
+    {
+      "id": "polished-blinding-light-of-destiny",
+      "name": "Polished Blinding Light of Destiny",
+      "category": "Weapons",
+      "subtype": "Axe",
+      "rarity": "Awesome Rarity",
+      "materials": [
+        [
+          "undead-energy",
+          "Undead Energy",
+          "undead-energy",
+          3000
+        ],
+        [
+          "bright-tonic",
+          "Bright Tonic",
+          "bright-tonic",
+          10
+        ],
+        [
+          "purification-orb",
+          "Purification Orb",
+          "purification-orb",
+          10
+        ],
+        [
+          "shoelace-of-a-fallen-paladin",
+          "Shoelace of a Fallen Paladin",
+          "shoelace-of-a-fallen-paladin",
+          3
+        ],
+        [
+          "slimed-sigil",
+          "Slimed Sigil",
+          "slimed-sigil",
+          75
+        ],
+        [
+          "medal-of-justice",
+          "Medal of Justice",
+          "medal-of-justice",
+          150
+        ]
+      ],
+      "routes": [
+        [
+          "cysero-s-quests",
+          "Battleon Town",
+          "battleon-town",
+          "battleontown",
+          "Cysero (NPC)"
+        ]
+      ],
+      "quest": {
+        "name": "Upgrade the Blinding Light of Destiny",
+        "panel": "Battleon Town / Upgrade the Blinding Light of Destiny",
+        "owned": [
+          [
+            "Blinding Light of Destiny (Axe)",
+            "blinding-light-of-destiny-axe"
+          ]
+        ]
+      }
+    }
+  ],
+  "reverse": {
+    "id": "necrotic-sword-of-doom",
+    "wikiSlug": "necrotic-sword-of-doom-sword",
+    "materials": [
+      [
+        "dual-necrotic-swords-of-doom",
+        "Dual Necrotic Swords of Doom",
+        "dual-necrotic-swords-of-doom",
+        1
+      ]
+    ],
+    "routes": [
+      [
+        "reverse-dual-exchange",
+        "Yulgar’s Dual Wield Drop Off",
+        "nostalgia-quest",
+        "nostalgiaquest",
+        "Yulgar"
+      ]
+    ],
+    "recipeSource": "yulgar-s-dual-wield-drop-off",
+    "access": [
+      [
+        "Giữ Golden 8th Birthday Candle trong túi để vào Nostalgia Quest.",
+        "nostalgia-quest"
+      ]
+    ]
+  }
+}

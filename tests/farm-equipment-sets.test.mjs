@@ -4,6 +4,7 @@ import fs from "node:fs";
 import {createHash} from "node:crypto";
 import {equipmentSets,pendingSets,resolveEquipmentSets} from "../content-sources/farm/aqw-equipment-sets.mjs";
 import {equipmentSetMembers,farmSetItemHref,validateEquipmentSets} from "../src/lib/farm-equipment-sets.mjs";
+import {validateFarmV2} from "../src/lib/farm-v2.mjs";
 import {parseFarmReviewPage} from "../scripts/lib/farm-review-parser.mjs";
 const read=path=>JSON.parse(fs.readFileSync(path,"utf8")),catalog=read("src/content/farm/catalog-v2.generated.json"),sets=read("src/content/farm/equipment-sets.generated.json").sets;
 const records=read("content-sources/farm/equipment-sets/canonical-records.json"),assets=read("content-sources/farm/equipment-sets/assets.json"),audit=read("content-sources/farm/equipment-sets/audit.json");
@@ -71,8 +72,15 @@ test("every membership pins real guide and exact-item Wiki evidence",()=>{
 test("new equipment is distinct, source backed and has a working acquisition workflow",()=>{
  const scopedOut=[...read("content-sources/farm/refinement/v3-3-class-scope.json").decisions,...read("content-sources/farm/refinement/v3-4-class-scope.json").decisions].filter(row=>row.decision==="RemovedFromFarm").length;
  const coverageCount=read("src/content/farm/guide-coverage-v4.json").length;
- assert.equal(catalog.items.length,279+records.length-scopedOut+coverageCount);assert.equal(new Set(catalog.items.map(item=>item.id)).size,catalog.items.length);
- assert.equal(new Set(catalog.items.map(item=>item.wikiUrl)).size,catalog.items.length);
+ const expansionIds=read("content-sources/farm/source-recovery/phase-02b2-equipment.json").items.map(item=>item.id);
+ const enhancementIds=read("content-sources/farm/enhancements/enhancement-catalog.json").entries.map(item=>item.id);
+ const ownerIds=read("src/content/ultra/thaluneth-equipment.json").items.map(item=>item.farmId);
+ const laterIds=new Set([...expansionIds,...enhancementIds,...ownerIds]);
+ const legacy=catalog.items.filter(item=>!laterIds.has(item.id));
+ assert.deepEqual(catalog.items.filter(item=>laterIds.has(item.id)).map(item=>item.id).sort(), [...laterIds].sort());
+ assert.equal(legacy.length,279+records.length-scopedOut+coverageCount);
+ assert.equal(new Set(legacy.map(item=>item.wikiUrl)).size,legacy.length);
+ assert.deepEqual(validateFarmV2(catalog),[]);
  for(const record of records){const item=catalog.items.find(item=>item.id===record.id);assert.ok(item,record.id);assert.equal(item.wikiUrl,record.wikiUrl);
   assert.ok(item.acquisitionRoutes.some(route=>route.questWorkflowIds?.length||route.materialTree?.requirements?.length||route.purchase||route.dropSource),record.id);
   assert.ok(item.image,record.id);

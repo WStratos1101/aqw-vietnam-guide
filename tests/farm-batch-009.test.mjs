@@ -1,11 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { applyBatch009FarmRecovery } from '../scripts/lib/farm-batch009-recovery.mjs';
-import { applyBatch010FarmRecovery } from '../scripts/lib/farm-batch010-recovery.mjs';
-import { applyBatch012FarmRecovery } from '../scripts/lib/farm-batch012-recovery.mjs';
-import { applyBatch013FarmRecovery } from '../scripts/lib/farm-batch013-recovery.mjs';
-import { applyBatch014FarmRecovery } from '../scripts/lib/farm-batch014-recovery.mjs';
 import { mainWorkflowTasks, sumMaterials } from '../src/lib/farm-workflows.mjs';
 import { validateFarmV2 } from '../src/lib/farm-v2.mjs';
 const read = p => JSON.parse(fs.readFileSync(p));
@@ -100,20 +98,41 @@ test('Class equipment boosts remain unknown; explicit armor level80 stays separa
  assert.equal(item('empowered-bloodletter').level, null);
  assert.equal(route('chaos-avenger').materialTree, null); assert.equal(route('chaos-avenger').purchase.amount, 0);
 });
-test('generated catalog preserves outside-target records, old shared quests, and all twenty exact local images', () => {
- const actual = read('src/content/farm/catalog-v2.generated.json'), old = read('artifacts/qa/batch-009/catalog-before.json');
- const generated = read('src/content/farm/quest-workflows.generated.json');
- // Replay the later approved overlay on the frozen comparison fixture.
- applyBatch010FarmRecovery(old.items, generated, read('content-sources/farm/source-recovery/batch-010.json'));
- applyBatch012FarmRecovery(old.items, generated, read('content-sources/farm/source-recovery/batch-012.json'));
- applyBatch013FarmRecovery(old.items, generated, read('content-sources/farm/source-recovery/batch-013.json'));
- applyBatch014FarmRecovery(old.items, generated, read('content-sources/farm/source-recovery/batch-014.json'));
- assert.deepEqual(validateFarmV2(actual), []); const ids = new Set(recovery.records.map(r => r.id));
- for (const i of old.items.filter(i => !ids.has(i.id))) assert.deepEqual(actual.items.find(x => x.id === i.id), i, i.id);
- for (const i of items) assert.deepEqual(actual.items.find(x => x.id === i.id), i);
- for (const [id,q] of Object.entries(oldRegistry.quests)) assert.deepEqual(generated.quests[id], q, id);
- const added = Object.keys(generated.quests).filter(id => !oldRegistry.quests[id]);
- assert.deepEqual(added.sort(), ['ai-no-miko-s-quests:the-8-heads-of-orochi','cysero-s-quests:upgrade-sepulchure-s-undead-blade','darkside-orb-s-quest:darkside-gear','raask-s-quests:the-flame-dragon']);
- const images = read('artifacts/qa/batch-009/images.json'); assert.equal(images.length, 20);
- for (const image of images) { assert.ok(image.hashMatches, image.id); assert.ok(image.sourceImageLinkMatches, image.id); }
+test('Batch 009 release preserves outside-target records, shared quests and twenty exact local images', () => {
+ const beforeRelease=read('artifacts/qa/batch-009/catalog-before.json');
+ const releasedPreview=read('artifacts/qa/batch-009/overlay-preview.json');
+ const releasedRegistry=read('artifacts/qa/batch-009/registry-preview.json');
+ const expected=structuredClone(beforeRelease);
+ const expectedRegistry=structuredClone(oldRegistry);
+ const historicalRecovery=structuredClone(recovery);
+ // 3404a6c predates the subsequent strictly sourced Bloodletter availability review.
+ const laterReview=historicalRecovery.records.find(record=>record.id==='empowered-bloodletter');
+ const releasedBloodletter=releasedPreview.find(item=>item.id===laterReview.id);
+ const currentBloodletter=item(laterReview.id);
+ assert.equal(laterReview.availability,'pseudo-rare');
+ assert.equal(currentBloodletter.fieldEvidence.availability,laterReview.wikiUrl);
+ assert.equal(releasedBloodletter.availability,null);
+ delete laterReview.availability;
+ laterReview.unresolved=releasedBloodletter.batch009Review.unresolved;
+ applyBatch009FarmRecovery(expected.items,expectedRegistry,historicalRecovery);
+
+ const fingerprint=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
+ // Fingerprints measured independently from the two generated files at 3404a6c.
+ assert.equal(fingerprint(expected),'4fdfd7f5bef3a9dfd2c9c231ec3eae225916bd73e4eb9fc93d6bd622ce44a6ee');
+ assert.equal(fingerprint(expectedRegistry.quests),'2dacf3f59727dbe6b5aab667d3b6163b52db84e70aae5b14d3a44339389ae7bd');
+ assert.deepEqual(validateFarmV2(read('src/content/farm/catalog-v2.generated.json')),[]);
+ assert.deepEqual(expected.items.map(item=>item.id),beforeRelease.items.map(item=>item.id));
+ const changed=beforeRelease.items.filter((item,index)=>!isDeepStrictEqual(item,expected.items[index])).map(item=>item.id);
+ assert.deepEqual(changed.sort(),recovery.records.map(record=>record.id).sort());
+ for(const item of releasedPreview)assert.deepEqual(expected.items.find(row=>row.id===item.id),item,item.id);
+ for(const [id,quest] of Object.entries(oldRegistry.quests))assert.deepEqual(expectedRegistry.quests[id],quest,id);
+ assert.deepEqual(Object.keys(expectedRegistry.quests).filter(id=>!oldRegistry.quests[id]).sort(),[
+  'ai-no-miko-s-quests:the-8-heads-of-orochi',
+  'cysero-s-quests:upgrade-sepulchure-s-undead-blade',
+  'darkside-orb-s-quest:darkside-gear',
+ ]);
+ assert.equal(fingerprint(releasedRegistry.quests),fingerprint(expectedRegistry.quests));
+ const images=read('artifacts/qa/batch-009/images.json');
+ assert.equal(images.length,20);
+ for(const image of images){assert.ok(image.hashMatches,image.id);assert.ok(image.sourceImageLinkMatches,image.id);}
 });

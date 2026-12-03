@@ -9,3 +9,15 @@
 - No Git push/deploy, D1 changes, destructive filesystem commands or cross-project edits without a task-specific explicit request.
 - Browser QA is unverified unless actually run. Summarize changed files, checks, and remaining issues briefly.
 - `Update/_codex-focus/STATE.md` is optional and may be empty; only read it if current task explicitly depends on unfinished work. Do not preserve full prompt history in STATE.
+
+
+<!-- AQW-GUIDE-AGENT-SUITE:BEGIN -->
+## AQW Guide Agent Suite (project-scoped)
+For tasks explicitly requesting this suite or AQW full-project completion, read
+`.aqw-agent-suite/PROJECT_RULES.md` and the relevant workflow only. Delegate
+bounded work to the named `aqw-*` agents in `.codex/agents/` when available;
+use at most two simultaneous workers initially and serialize shared generators.
+Follow existing project rules; preserve verified and fan-made content; stage
+source evidence before production edits; report actual QA and blockers.
+No automatic installation of third-party code, git push or deployment.
+<!-- AQW-GUIDE-AGENT-SUITE:END -->

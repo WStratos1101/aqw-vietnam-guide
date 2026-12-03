@@ -381,6 +381,14 @@ export function ClassAcquisitionPanel({
           >
             {methods.map((m) => {
               const Icon = icons[m.type as ClassAcquisitionMethod["type"]];
+              const label = acquisitionTabLabel(m);
+              const repeats = methods.some(other => other.id !== m.id &&
+                other.variantName === m.variantName &&
+                acquisitionTabLabel(other) === label);
+              const context = repeats && (
+                m.shop?.shopName || m.merge?.mergeShop || m.quest?.questName ||
+                m.shop?.map || m.merge?.map || m.quest?.map
+              );
               return (
                 <button
                   type="button"
@@ -394,9 +402,10 @@ export function ClassAcquisitionPanel({
                 >
                   <Icon size={16} />
                   <span>
-                    {acquisitionTabLabel(m)}
+                    {label}
                     <small>
                       {m.variantName}
+                      {context && <> · {context}</>}
                       {m.isAvailable === false && profile.id !== aegir.id ? " · Legacy" : ""}
                     </small>
                   </span>

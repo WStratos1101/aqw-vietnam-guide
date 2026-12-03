@@ -689,8 +689,7 @@ html[data-theme="dark"] .fv2-item {
 }
 
 html[data-theme="dark"] .fv2-item.active {
-  border-color: var(--archive-line);
-  border-left-color: var(--archive-brass);
+  border-color: var(--archive-brass);
   background: #25272a;
 }
 

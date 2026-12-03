@@ -1,4 +1,4 @@
-/* AQWVN targeted refinement V2: one-line quotes and safe headline metrics. */
+/* AQWVN targeted refinement V2: quotes and safe headline metrics. */
 :root { --aqwvn-refinement-gold: #946315; --aqwvn-refinement-chaos: #a65bfa; }
 /* The three Codex quotes share the same pattern, including Ultra's intro quote. */
 .aqwvn-page-quip,
@@ -7,19 +7,15 @@
   display: block;
   max-width: 100% !important;
   width: 100%;
-  padding: 11px 0 11px 20px;
+  padding: 12px 0 12px 20px;
   margin: 12px 0 24px;
   border-left: 4px solid var(--aqwvn-headline-color, var(--aqwvn-refinement-gold));
   font-family: var(--aqwvn-body-font, 'Montserrat', sans-serif);
   font-size: clamp(12px, 1.05vw, 17px) !important;
   line-height: 1.4 !important;
   font-weight: 500;
-  white-space: nowrap;
-  text-wrap: nowrap;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scrollbar-width: thin;
-  text-overflow: clip;
+  white-space: normal;
+  text-wrap: pretty;
 }
 :root[data-theme='dark'] .aqwvn-page-quip,
 :root[data-theme='dark'] .ultra-directory-intro > p:not(.ultra-eyebrow) {

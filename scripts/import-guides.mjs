@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { isComingSoon } from "../src/lib/site-feature-access.mjs";
 import path from "node:path";
 import { createHash } from "node:crypto";
+import { phase03aLoreSections } from "./lib/lore-phase-03a.mjs";
 const input = "content-sources";
 const sources = fs
   .readdirSync(input)
@@ -413,6 +414,31 @@ function convert(nodes, current) {
 }
 const catalog = [],
   search = {};
+const guideRoutes = new Set(pages.map(page => `/${page.category}/${page.slug}`));
+const canonSections = phase03aLoreSections(guideRoutes);
+const literaryPilot = JSON.parse(
+  fs.readFileSync("content-sources/lore/phase-04b-literary.json", "utf8"),
+);
+const pilotFacts = JSON.parse(
+  fs.readFileSync("content-sources/lore/phase-04b-facts.json", "utf8"),
+);
+const factsByChapter = new Map(pilotFacts.map(section => [section.chapterId, section]));
+const factIds = new Set();
+for (const section of pilotFacts) {
+  if (!guideRoutes.has(literaryPilot.route) ||
+      !literaryPilot.chapters.some(chapter => chapter.id === section.chapterId) ||
+      !section.facts?.length) throw Error("Invalid Phase 04B canon section: " + section.referenceId);
+  for (const fact of section.facts) {
+    if (factIds.has(fact.id) || !fact.sources?.length ||
+        fact.sources.some(source => new URL(source.url).protocol !== "https:"))
+      throw Error("Invalid Phase 04B canon fact: " + fact.id);
+    factIds.add(fact.id);
+  }
+}
+const pilotReference = canonSections.get(literaryPilot.route);
+if (pilotReference?.id !== literaryPilot.referenceSectionId) {
+  throw Error("The literary pilot must link to the existing canon section on its route");
+}
 fs.rmSync("public/content/guides", { recursive: true, force: true });
 fs.mkdirSync("public/content/guides", { recursive: true });
 for (const p of pages) {
@@ -490,6 +516,52 @@ for (const p of pages) {
   const si = siblings.indexOf(p);
   const pathTo = (s) =>
     s ? { title: s.title, url: "/" + s.category + "/" + s.slug } : undefined;
+  const route = `/${p.category}/${p.slug}`;
+  const canonSection = canonSections.get(route);
+  if (canonSection) sections.push(canonSection);
+  if (route === literaryPilot.route) {
+    const paragraphBlocks = ({ paragraphs }) => paragraphs.flatMap(({ id, text, aliases = [] }) => [
+      ...aliases.map(alias => ({ id: alias, type: "paragraph", runs: [] })),
+      { id, type: "paragraph", runs: [{ text }] },
+    ]);
+    const heading = (chapter, level) => ({
+      id: chapter.id, type: "heading", level, runs: [{ text: chapter.title }],
+    });
+    canonSection.links = [...(canonSection.links ?? []), ...literaryPilot.readingSources];
+    canonSection.blocks.push(...pilotFacts.flatMap(section => [
+      { type: "heading", id: section.referenceId, level: 3, runs: [{ text: section.referenceTitle }] },
+      ...section.facts.map(fact => ({
+        id: "canon-04b-fact-" + fact.id.toLowerCase(),
+        type: "paragraph",
+        runs: [{ text: fact.text }, ...fact.sources.map(source => ({
+          text: " [" + source.title + "]", href: source.url,
+        }))],
+      })),
+      { type: "paragraph", id: section.referenceId + "-atlas", runs: [
+        { text: "Xem vùng đất trên Atlas", href: section.atlasRoute },
+      ] },
+    ]));
+    sections.unshift({
+      id: "canon-literary-pilot",
+      title: literaryPilot.title,
+      paragraphs: [],
+      blocks: [
+        { id: "pilot-about", type: "paragraph", runs: [{ text: literaryPilot.introduction }] },
+        ...literaryPilot.chapters.flatMap(chapter => [
+          heading(chapter, 3),
+          ...(factsByChapter.has(chapter.id) ? [{
+            id: chapter.id + "-links", type: "paragraph", runs: [
+              { text: "Đối chiếu chính sử", href: "#" + factsByChapter.get(chapter.id).referenceId },
+              { text: " · " },
+              { text: "Atlas", href: factsByChapter.get(chapter.id).atlasRoute },
+            ],
+          }] : []),
+          ...paragraphBlocks(chapter),
+          ...(chapter.interlude ? [heading(chapter.interlude, 4), ...paragraphBlocks(chapter.interlude)] : []),
+        ]),
+      ],
+    });
+  }
   const body = {
     sections,
     previous: pathTo(siblings[si - 1]),

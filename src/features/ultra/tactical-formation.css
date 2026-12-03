@@ -1,0 +1,203 @@
+.ultra-codex .tactical-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.ultra-codex .tactical-pair > :is(.tactical-taunt, .tactical-shared-team) {
+  min-width: 0;
+  margin: 0;
+}
+.ultra-codex .tactical-pair > :is(.tactical-shared-team, .tactical-taunt) {
+  padding-block-start: 20px;
+}
+.tactical-pair > .tactical-shared-team > h2 {
+  margin-block-start: 0;
+}
+.ultra-codex .tactical-taunt > :is(.tactical-team-selector, .boss-taunt-entries) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 16px;
+}
+.tactical-taunt .boss-taunt-entries > article {
+  inline-size: 100%;
+  padding: 20px;
+}
+.tactical-taunt .tactical-team-selector button {
+  white-space: normal;
+}
+
+.tactical-card { min-width: 0; }
+.tactical-card .formation-primary { min-width: 0; }
+.tactical-card .formation-primary > span:last-child {
+  min-width: 0;
+}
+.tactical-card .formation-primary :is(strong, small) {
+  overflow-wrap: anywhere;
+}
+.tactical-card .tactical-portrait {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  inline-size: 36px;
+  block-size: 48px;
+  color: var(--u-muted);
+}
+.tactical-card .tactical-portrait .class-art {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  min-height: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+.tactical-card .tactical-portrait img {
+  display: block;
+  inline-size: 100%;
+  block-size: 48px;
+  object-fit: contain;
+  object-position: center;
+}
+.tactical-card .tactical-portrait .class-portrait-pending {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 0;
+}
+.tactical-card .tactical-portrait .class-portrait-pending small { display: none; }
+.tactical-card .formation-alternatives {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  padding: 0 8px 8px;
+}
+.tactical-card .formation-alternatives button {
+  position: relative;
+  flex: 0 0 auto;
+  min-height: 36px;
+}
+.tactical-card .formation-alternatives button[data-primary] {
+  text-decoration: underline;
+  text-decoration-color: var(--u-muted);
+  text-underline-offset: 3px;
+}
+.tactical-card .tactical-choice-label {
+  position: absolute;
+  z-index: 2;
+  inset: 100% 0 auto auto;
+  width: max-content;
+  max-width: 10rem;
+  padding: 4px 8px;
+  background: var(--u-panel);
+  color: var(--u-text);
+  border: 1px solid var(--ultra-border);
+  text-align: start;
+  pointer-events: none;
+  display: none;
+}
+.tactical-card .formation-alternatives button:is(:hover, :focus-visible) .tactical-choice-label {
+  display: block;
+}
+.tactical-class-abbreviation {
+  display: block;
+  padding: 0 12px 8px;
+  text-align: end;
+  color: var(--u-muted);
+  font-size: 12px;
+}
+.tactical-rotation-fold {
+  border-top: 1px solid var(--ultra-border);
+  margin-block-start: 12px;
+}
+.tactical-rotation-fold summary {
+  padding-block: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+}
+.tactical-rotation-parts :is(button, summary):focus-visible {
+  outline: 2px solid var(--th-accent, var(--u-gold));
+  outline-offset: 2px;
+}
+.tactical-rotation-parts .tactical-action-line,
+.tactical-rotation-parts .tactical-cooldown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block-start: 6px;
+}
+.tactical-item-token {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--ultra-border);
+  padding: 4px 6px;
+  white-space: nowrap;
+}
+.tactical-taunt-cycle { margin: 0; min-width: 0; }
+.tactical-rotation-warning { font-weight: 600; }
+
+.tactical-rotation-header .tactical-role-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 8px;
+}
+.tactical-rotation-header .tactical-role-heading > span { font-size: 13px; }
+.tactical-class-inspection > h5 { margin: 0 0 12px; }
+.tactical-rotation-parts > section + section { margin-block-start: 16px; }
+.tactical-rotation-parts h5 { margin: 0 0 6px; }
+.tactical-rotation-parts .tactical-rotation-sequence { margin: 0; }
+.tactical-combo > div { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.tactical-combo + .tactical-combo { margin-block-start: 8px; }
+.tactical-rotation-parts .tactical-slot-pending { font-size: 11px; }
+.tactical-rotation-parts .tactical-rotation-sequence button > .tactical-slot-pending {
+  position: static;
+  padding: 0;
+}
+.tactical-rotation-parts .tactical-skill-notes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.tactical-skill-notes > li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-block: 6px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.tactical-skill-notes > li > .tactical-rotation-sequence { flex: 0 0 auto; }
+.tactical-skill-notes > li > span:last-child { min-width: 0; }
+.tactical-rotation-parts { margin-block: 12px; }
+
+@media (min-width: 1001px) {
+  .ultra-codex .tactical-pair:has(> :is(.tactical-taunt, .th-board)) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  }
+}
+
+.tactical-repeat-group, .tactical-repeat-group > span, .tactical-optional-step,
+.tactical-inline-run, .tactical-inline-run > span {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+}
+.tactical-rotation-parts .tactical-inline-run { display: inline-flex; vertical-align: middle; }
+.tactical-repeat-group {
+  padding: 2px;
+  border: 1px solid var(--ultra-border);
+}
+
+@media (max-width: 480px) {
+  .tactical-card .formation-primary { gap: 4px; padding-inline: 4px; }
+  .tactical-card .tactical-portrait { flex-basis: 22px; inline-size: 22px; block-size: 40px; }
+  .tactical-card .tactical-portrait img { block-size: 40px; }
+  .tactical-card .formation-alternatives { padding-inline: 4px; }
+  .tactical-card .formation-alternatives button { padding-inline: 6px; }
+}

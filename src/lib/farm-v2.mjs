@@ -28,6 +28,7 @@ export function validateFarmV2(catalog) {
   const errors = [],
     ids = new Set(),
     wiki = new Map(),
+    projectEquipmentIds = new Set(),
     regions = new Set(catalog.regions.map((r) => r.id));
   const url = (s) => {
     try {
@@ -50,6 +51,18 @@ export function validateFarmV2(catalog) {
     else errors.push(id + ": invalid material tree");
   };
   for (const i of catalog.items) {
+    const project = i.projectIdentity;
+    const projectEquipment = project?.bossId === "ultra-thaluneth" &&
+      project.sourceFile === "src/content/ultra/thaluneth-equipment.json" &&
+      project.guideHref === "/ultra-boss/ultra-thaluneth" &&
+      /^[a-f0-9]{64}$/.test(project.sourceHash || "") &&
+      i.acquisitionRoutes.some(route => route.id === project.routeId) &&
+      i.primaryGroupId === "aegir" && (i.category === "Weapons" || i.category === "Armors");
+    if (project) {
+      const identity = `${project.bossId}:${project.routeId}:${i.category}`;
+      if (!projectEquipment || projectEquipmentIds.has(identity)) errors.push("Invalid project equipment identity " + i.id);
+      projectEquipmentIds.add(identity);
+    }
     if (ids.has(i.id)) errors.push("Duplicate ID " + i.id);
     ids.add(i.id);
     if (catalog.groups) {
@@ -99,6 +112,10 @@ export function validateFarmV2(catalog) {
               (e.sourceDocument === "aqwwiki-ultra-exchange" && url(e.sourceUrl) && url(e.recipeUrl) &&
                 /^[a-f0-9]{64}$/.test(e.sourceHash || "") && e.sourceBossId && e.insigniaName &&
                 e.matchKind === "verified-direct-ultra-exchange" && Number.isInteger(e.insigniaQuantity) && e.insigniaQuantity > 0) ||
+              (projectEquipment && e.groupId === "aegir" &&
+                e.sourceDocument === "aqwvnc-editor-thaluneth-progression" &&
+                e.matchKind === "project-equipment-identity" && e.goalName === i.originalName &&
+                e.sourceFile === project.sourceFile && e.sourceHash === project.sourceHash && url(e.sourceUrl)) ||
               (i.entityType === "enhancement" && e.sourceDocument === "user-guide-enhancement-chapter" &&
                 e.authority === "batch051-source-data" && e.matchKind === "verified-enhancement-chapter" &&
                 e.sourceFile?.startsWith("content-sources/farm/enhancements/source/") &&
@@ -137,7 +154,7 @@ export function validateFarmV2(catalog) {
       )
     )
       errors.push("Duplicate canonical URL " + i.wikiUrl);
-    if (!previousWikiOwner) wiki.set(i.wikiUrl, i);
+    if (i.wikiUrl && !previousWikiOwner) wiki.set(i.wikiUrl, i);
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(i.id))
       errors.push("Invalid ID " + i.id);
     if (!categories.includes(i.category))
@@ -158,7 +175,7 @@ export function validateFarmV2(catalog) {
       )
         errors.push("Invalid enhancement identity/group " + i.id);
     }
-    if (!url(i.wikiUrl) || !i.originalName)
+    if ((!url(i.wikiUrl) && !(projectEquipment && i.wikiUrl === null)) || !i.originalName)
       errors.push("Missing identity " + i.id);
     if (
       i.image &&

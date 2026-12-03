@@ -39,7 +39,13 @@ test('fragment-linked CAV shop unlock resolves exactly once with six inputs and 
  assert.deepEqual(empowered.boosts.map(b=>[b.percent,b.targets]),[[50,['Chaos']]]);
 });
 test('farm class variants link to Codex while combat percentages never become equipped boosts',()=>{
- for(const id of ['frostval-barbarian-0-ac','stonecrusher-merge','archpaladin-0-ac']){assert.ok(get(id).classHref,id);assert.equal(farmBoostState(get(id)),'none');assert.ok(get(id).recoveredMetadataEvidence.absenceEvidence.combatPercentagesExcluded);}
+ for(const id of ['frostval-barbarian-0-ac','stonecrusher-merge','archpaladin-0-ac']){
+  const item=get(id);
+  assert.ok(item.classHref,id);
+  assert.equal(farmBoostState(item),'unverified',id);
+  assert.equal(item.boosts.length,0,id);
+  assert.ok(item.recoveredMetadataEvidence.absenceEvidence.combatPercentagesExcluded,id);
+ }
  const frost=get('frostval-barbarian-0-ac');assert.ok(frost.acquisitionRoutes.some(r=>r.questWorkflowIds?.some(id=>quests[id].quest==='Unleash the Frostvale Barbarian')));
 });
 test('reviewed Farm exclusions fail closed and preserve non-Class records',()=>{

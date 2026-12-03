@@ -1,0 +1,1816 @@
+{
+  "reviewedAt": "2026-12-02",
+  "format": "reviewed-web-facts",
+  "profiles": [
+    {
+      "id": "swordmaster",
+      "name": "SwordMaster",
+      "family": "blademaster",
+      "skillSource": "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+      "patch": {
+        "source": "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+        "date": "2026-03-06"
+      },
+      "lineageSource": "https://www.aq.com/gamedesignnotes/date/2020/03",
+      "aliases": [
+        "blademaster"
+      ],
+      "variantNames": [
+        "SwordMaster (Class) (AC)",
+        "SwordMaster (Class) (Merge)",
+        "BladeMaster (Class) (0 AC)",
+        "BladeMaster (Class) (AC)"
+      ],
+      "role": [
+        "Farming",
+        "DPS"
+      ],
+      "playstyle": "Cận chiến né đòn, xen kỹ năng tầm xa và tận dụng Technique.",
+      "summary": "Bộ kỹ năng vật lý dùng né đòn để hồi HP và Mana. Technique bổ sung sát thương theo thời gian và ổn định hiệu ứng xác suất của đòn kế tiếp.",
+      "strengths": [
+        "Bladefury đánh tối đa bốn địch.",
+        "Uke Negashi làm mới Technique."
+      ],
+      "weaknesses": [
+        "Hiệu ứng của Nukiuchi có xác suất ngoài cửa sổ Technique."
+      ],
+      "normalEnhancement": "Thief",
+      "skills": [
+        {
+          "id": "skill-1",
+          "name": "Nukitsuke",
+          "rank": 0,
+          "manaCost": 0,
+          "cooldown": 1.75,
+          "skillType": "Physical",
+          "target": "Short range, 1 hostile target",
+          "description": "Đòn rút kiếm vật lý vào một địch.",
+          "effects": []
+        },
+        {
+          "id": "skill-2",
+          "name": "Bladefury",
+          "rank": 1,
+          "manaCost": 0,
+          "cooldown": 5,
+          "skillType": "Physical",
+          "target": "Long range, 4 hostile targets",
+          "description": "Đánh tối đa bốn địch. Mỗi địch trúng đòn cho một lần thử kích hoạt Bladefury.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Xác suất 25% mỗi địch trúng đòn. Tăng Crit Chance 15% và Crit Damage 50% trong 5 giây.",
+              "name": "Bladefury"
+            }
+          ],
+          "damageDisplay": "60%"
+        },
+        {
+          "id": "skill-3",
+          "name": "Uke Negashi",
+          "rank": 2,
+          "manaCost": 10,
+          "cooldown": 25,
+          "skillType": "Physical",
+          "target": "Short range, applies to yourself",
+          "description": "Bật Evasion và đặt lại hồi chiêu Technique.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Dodge +25% và Crit Chance +15% trong 25 giây.",
+              "name": "Evasion"
+            },
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Đặt lại hồi chiêu Technique."
+            }
+          ]
+        },
+        {
+          "id": "skill-4",
+          "name": "Sever",
+          "rank": 3,
+          "manaCost": 15,
+          "cooldown": 9,
+          "skillType": "Physical",
+          "target": "Short range, 1 hostile target",
+          "description": "Gây sát thương và giảm sát thương địch gây ra.",
+          "effects": [
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "Giảm Outgoing Damage 70% trong 5 giây."
+            },
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "35% cơ hội giảm Damage Resistance 30% trong 5 giây.",
+              "name": "Precise Cut"
+            }
+          ],
+          "damageDisplay": "240%"
+        },
+        {
+          "id": "skill-5",
+          "name": "Nukiuchi",
+          "rank": 5,
+          "manaCost": 20,
+          "cooldown": 10,
+          "skillType": "Physical",
+          "target": "Long range, 1 hostile target",
+          "description": "Đòn đánh tầm xa vào một địch, có hai hiệu ứng xác suất.",
+          "effects": [
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "50% khả năng Stun trong 2 giây."
+            },
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "50% khả năng khiến đòn kế tiếp của mục tiêu gây 0 sát thương.",
+              "name": "Spinning Dragon"
+            }
+          ],
+          "damageDisplay": "500%"
+        },
+        {
+          "id": "passive-keen-reflexes",
+          "name": "Keen Reflexes",
+          "rank": 4,
+          "manaCost": null,
+          "cooldown": null,
+          "skillType": "Passive Ability",
+          "target": null,
+          "description": "Tăng Crit Damage và Dodge.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Crit Damage +20%, Dodge +25%."
+            }
+          ]
+        },
+        {
+          "id": "passive-technique",
+          "name": "Technique",
+          "rank": 4,
+          "manaCost": null,
+          "cooldown": null,
+          "skillType": "Passive Ability",
+          "target": null,
+          "description": "Hiệu lực tấn công có từ rank 1, thưởng chỉ số từ rank 4.",
+          "effects": [
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "Từ rank 1, áp DoT dựa trên sát thương của kỹ năng và bảo đảm hiệu ứng xác suất. Hồi nội bộ 5 giây.",
+              "name": "Vitals"
+            },
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Từ rank 4, Dexterity +20%."
+            }
+          ]
+        },
+        {
+          "id": "passive-tanden",
+          "name": "Tanden",
+          "rank": 10,
+          "manaCost": null,
+          "cooldown": null,
+          "skillType": "Passive Ability",
+          "target": null,
+          "description": "Tăng sát thương gây ra.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Outgoing Damage +20%."
+            }
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "id": "swordmaster-class-ac-class-shop",
+          "type": "shop",
+          "variantName": "SwordMaster (Class) (AC)",
+          "itemUrl": "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+          "source": "https://aqwwiki.wikidot.com/class-shop",
+          "label": "Class Shop",
+          "map": "Game Menu / Class Shop",
+          "npc": null,
+          "availability": "unknown",
+          "prerequisites": [],
+          "price": 2000,
+          "materials": [],
+          "notes": [
+            "Trang item và Artix 03/2020 ghi Class Shop. Danh sách shop hiện đọc được chưa xác nhận hàng giao dịch hiện tại."
+          ],
+          "detailsStatus": "partial"
+        },
+        {
+          "id": "swordmaster-class-ac-undead-legion-shop",
+          "type": "shop",
+          "variantName": "SwordMaster (Class) (AC)",
+          "itemUrl": "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+          "source": "https://aqwwiki.wikidot.com/undead-legion-shop",
+          "label": "Undead Legion Shop",
+          "map": "Underworld",
+          "npc": "Dage the Evil (NPC)",
+          "availability": "available",
+          "prerequisites": [
+            "Hoàn thành Fail to the King."
+          ],
+          "price": 2000,
+          "materials": [],
+          "notes": []
+        },
+        {
+          "id": "swordmaster-class-merge-undead-legion",
+          "type": "merge",
+          "variantName": "SwordMaster (Class) (Merge)",
+          "itemUrl": "https://aqwwiki.wikidot.com/swordmaster-class-merge",
+          "source": "https://aqwwiki.wikidot.com/undead-legion-merge",
+          "label": "Undead Legion Merge",
+          "map": "Underworld",
+          "npc": "Dage the Evil (NPC)",
+          "availability": "available",
+          "prerequisites": [],
+          "price": null,
+          "materials": [
+            [
+              "Legion Token",
+              2000,
+              "legion-token"
+            ]
+          ],
+          "notes": []
+        },
+        {
+          "id": "swordmaster-class-legacy-ac",
+          "type": "quest",
+          "variantName": "SwordMaster (Class) (Merge)",
+          "itemUrl": "https://aqwwiki.wikidot.com/swordmaster-class-merge",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-s-quests",
+          "label": "SwordMaster Class",
+          "map": "Curiosities",
+          "npc": "Catalogue of Oddities",
+          "availability": "limited",
+          "prerequisites": [
+            "Giữ BladeMaster (Class) (AC) với ít nhất 1 Class Point."
+          ],
+          "price": null,
+          "materials": [],
+          "notes": [
+            "Panel dành riêng cho người đã sở hữu bản BladeMaster tương ứng. Không có nguyên liệu nộp."
+          ]
+        },
+        {
+          "id": "swordmaster-class-legacy-0-ac",
+          "type": "quest",
+          "variantName": "SwordMaster (Class) (Merge)",
+          "itemUrl": "https://aqwwiki.wikidot.com/swordmaster-class-merge",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-s-quests",
+          "label": "SwordMaster Class",
+          "map": "Curiosities",
+          "npc": "Catalogue of Oddities",
+          "availability": "limited",
+          "prerequisites": [
+            "Giữ BladeMaster (Class) (0 AC) với ít nhất 1 Class Point."
+          ],
+          "price": null,
+          "materials": [],
+          "notes": [
+            "Panel dành riêng cho người đã sở hữu bản BladeMaster tương ứng. Không có nguyên liệu nộp."
+          ]
+        }
+      ],
+      "variantUrls": [
+        "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+        "https://aqwwiki.wikidot.com/swordmaster-class-merge",
+        "https://aqwwiki.wikidot.com/blademaster-class-0-ac",
+        "https://aqwwiki.wikidot.com/blademaster-class-ac"
+      ]
+    },
+    {
+      "id": "infinite-dark-caster",
+      "name": "Infinite Dark Caster",
+      "family": "evolved-dark-caster",
+      "skillSource": "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+      "snapshot": {
+        "path": "content-sources/class-wiki/infinite-legion-dark-caster.html",
+        "sha256": "f2a133b99a79a4598a2bc78732d047269dcd7180045afa6e55a42da5332dec6e"
+      },
+      "patch": {
+        "source": "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+        "date": "2026-03-13"
+      },
+      "lineageSource": "https://www.aq.com/gamedesignnotes/date/2019/03",
+      "aliases": [
+        "infinite-legion-dark-caster",
+        "evolved-dark-caster",
+        "legion-evolved-dark-caster"
+      ],
+      "variantNames": [
+        "Infinite Legion Dark Caster",
+        "Infinite Dark Caster (AC)",
+        "Infinite Dark Caster (0 AC)",
+        "Evolved Dark Caster",
+        "Legion Evolved Dark Caster (Class)"
+      ],
+      "role": [
+        "Farming",
+        "Healer"
+      ],
+      "playstyle": "Dùng kỹ năng tầm xa đánh nhiều địch, gom Souls rồi chọn lúc hồi máu.",
+      "summary": "Kế thừa bộ Evolved Dark Caster. Thu Souls từ kỹ năng gây sát thương để tăng hiệu quả Stygian Pact. Mana hồi khi đánh trúng, tùy sát thương so với tổng HP của mình.",
+      "strengths": [
+        "Ba kỹ năng tầm xa đánh tối đa ba địch.",
+        "Stygian Pact hồi máu cho nhiều đồng minh."
+      ],
+      "weaknesses": [
+        "Stygian Pact tiêu toàn bộ Souls."
+      ],
+      "normalEnhancement": "Wizard",
+      "skills": [
+        {
+          "id": "skill-1",
+          "name": "Dark Pulse",
+          "rank": 0,
+          "manaCost": 0,
+          "cooldown": 1.5,
+          "skillType": "Physical",
+          "target": "Long range, 1 hostile target",
+          "description": "Đòn đánh xa. Wiki phân loại Physical; chưa chốt dạng scale của đòn từ ghi chú lịch sử.",
+          "effects": [
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "20% khả năng Stun trong 1 giây.",
+              "name": "Flinch"
+            }
+          ]
+        },
+        {
+          "id": "skill-2",
+          "name": "Overshadowed",
+          "rank": 1,
+          "manaCost": 15,
+          "cooldown": 3,
+          "skillType": "Magical",
+          "target": "Long range, 3 hostile targets",
+          "description": "Đánh tối đa ba địch và áp Blighted Sight.",
+          "effects": [
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "Hit Chance và Haste giảm 7% mỗi stack, tối đa 3 stack, mỗi stack 8 giây.",
+              "name": "Blighted Sight"
+            }
+          ],
+          "damageDisplay": "55%"
+        },
+        {
+          "id": "skill-3",
+          "name": "Onyx Combustion",
+          "rank": 2,
+          "manaCost": 20,
+          "cooldown": 4,
+          "skillType": "Magical",
+          "target": "Long range, 3 hostile targets",
+          "description": "Đánh tối đa ba địch và áp Smouldering.",
+          "effects": [
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "Damage Resistance giảm 15%, kéo dài 8 giây, tối đa 3 stack.",
+              "name": "Smouldering"
+            }
+          ],
+          "damageDisplay": "40%"
+        },
+        {
+          "id": "skill-4",
+          "name": "Stygian Pact",
+          "rank": 3,
+          "manaCost": 24,
+          "cooldown": 12,
+          "skillType": "Magical",
+          "target": "Infinite range, 7 friendly targets",
+          "description": "Hồi cho mình và đồng minh, đặt HoT dựa trên Souls rồi tiêu toàn bộ Souls.",
+          "effects": [
+            {
+              "targets": [
+                "SELF",
+                "ALLY"
+              ],
+              "text": "Hồi máu trực tiếp luôn crit. Mức hồi cho đồng minh thấp hơn mức hồi cho bản thân."
+            },
+            {
+              "targets": [
+                "SELF",
+                "ALLY"
+              ],
+              "text": "Hồi máu theo thời gian dựa trên Souls trong 10 giây.",
+              "name": "Styx Water"
+            },
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Tăng Outgoing Damage 5% mỗi Soul đã tiêu trong 10 giây.",
+              "name": "Stygian Pact"
+            }
+          ]
+        },
+        {
+          "id": "skill-5",
+          "name": "Soul Scourge",
+          "rank": 5,
+          "manaCost": 35,
+          "cooldown": 22,
+          "skillType": "Magical",
+          "target": "Long range, 3 hostile targets",
+          "description": "Đòn tầm xa dùng Spell Power, đánh tối đa ba địch và chắc chắn crit.",
+          "effects": [
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "Chặn hồi máu ngoài lifesteal trong 10 giây.",
+              "name": "Decay"
+            }
+          ]
+        },
+        {
+          "id": "passive-dark-vision",
+          "name": "Dark Vision",
+          "rank": 4,
+          "manaCost": null,
+          "cooldown": null,
+          "skillType": "Passive Ability",
+          "target": null,
+          "description": "Tăng Crit Chance.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Crit Chance +12%."
+            }
+          ]
+        },
+        {
+          "id": "passive-umbral-cloak",
+          "name": "Umbral Cloak",
+          "rank": 4,
+          "manaCost": null,
+          "cooldown": null,
+          "skillType": "Passive Ability",
+          "target": null,
+          "description": "Tăng sát thương và Dodge.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Outgoing Damage +10%, Dodge +15%."
+            }
+          ]
+        },
+        {
+          "id": "passive-souls-for-the-legion",
+          "name": "Souls for the Legion",
+          "rank": 10,
+          "manaCost": null,
+          "cooldown": null,
+          "skillType": "Passive Ability",
+          "target": null,
+          "description": "Thu Souls bắt đầu từ rank 1; áp dụng sức kháng vật lý ở rank 10.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Kỹ năng gây sát thương ngoài Dark Pulse có 35% cơ hội mỗi địch trúng để thu Soul. Tối đa 10 stack, 20 giây.",
+              "name": "Souls"
+            },
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Từ rank 10, Physical Resistance +12%."
+            }
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "id": "infinite-legion-dark-caster-undead-legion",
+          "type": "merge",
+          "variantName": "Infinite Legion Dark Caster",
+          "itemUrl": "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+          "source": "https://aqwwiki.wikidot.com/undead-legion-merge",
+          "label": "Undead Legion Merge",
+          "map": "Underworld",
+          "npc": "Dage the Evil (NPC)",
+          "availability": "available",
+          "prerequisites": [],
+          "price": null,
+          "materials": [
+            [
+              "Legion Token",
+              2000,
+              "legion-token"
+            ]
+          ],
+          "notes": []
+        },
+        {
+          "id": "infinite-legion-dark-caster-birthday-token",
+          "type": "merge",
+          "variantName": "Infinite Legion Dark Caster",
+          "itemUrl": "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+          "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+          "label": "Dark Birthday Token Merge",
+          "map": "Dark Birthday",
+          "npc": null,
+          "availability": "seasonal",
+          "prerequisites": [],
+          "price": null,
+          "materials": [
+            [
+              "Legion Token",
+              2000,
+              "legion-token"
+            ]
+          ],
+          "notes": []
+        },
+        {
+          "id": "infinite-dark-caster-ac-birthday",
+          "type": "shop",
+          "variantName": "Infinite Dark Caster (AC)",
+          "itemUrl": "https://aqwwiki.wikidot.com/infinite-dark-caster-ac",
+          "source": "https://aqwwiki.wikidot.com/dage-s-dark-birthday-shop",
+          "label": "Dage’s Dark Birthday Shop",
+          "map": "Dark Birthday / Game Menu",
+          "npc": null,
+          "availability": "seasonal",
+          "prerequisites": [],
+          "price": 2000,
+          "materials": [],
+          "notes": []
+        },
+        {
+          "id": "infinite-dark-caster-0-ac-collection",
+          "type": "shop",
+          "variantName": "Infinite Dark Caster (0 AC)",
+          "itemUrl": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac",
+          "source": "https://aqwwiki.wikidot.com/dark-caster-collection-chest",
+          "label": "Dark Caster Collection Chest",
+          "map": "Dark Rider Chest Pet 2019",
+          "npc": null,
+          "availability": "limited",
+          "prerequisites": [
+            "Có quyền truy cập Dark Rider Chest Pet 2019."
+          ],
+          "price": 0,
+          "materials": [],
+          "notes": []
+        },
+        {
+          "id": "infinite-dark-caster-0-ac-quest-evolved",
+          "type": "quest",
+          "variantName": "Infinite Dark Caster (0 AC)",
+          "itemUrl": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac",
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+          "label": "Unlock the Infinite Dark Caster (Evolved)",
+          "map": "Underworld",
+          "npc": "Dage the Evil (NPC)",
+          "availability": "limited",
+          "prerequisites": [
+            "Giữ Evolved Dark Caster với ít nhất 1 Class Point."
+          ],
+          "price": null,
+          "materials": [
+            [
+              "Bone Sigil",
+              1,
+              "bone-sigil"
+            ]
+          ],
+          "notes": []
+        },
+        {
+          "id": "infinite-dark-caster-0-ac-quest-legion",
+          "type": "quest",
+          "variantName": "Infinite Dark Caster (0 AC)",
+          "itemUrl": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac",
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+          "label": "Unlock the Infinite Dark Caster (Legion)",
+          "map": "Underworld",
+          "npc": "Dage the Evil (NPC)",
+          "availability": "limited",
+          "prerequisites": [
+            "Giữ Legion Evolved Dark Caster (Class) với ít nhất 1 Class Point."
+          ],
+          "price": null,
+          "materials": [
+            [
+              "Bone Sigil",
+              1,
+              "bone-sigil"
+            ]
+          ],
+          "notes": []
+        }
+      ],
+      "variantUrls": [
+        "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+        "https://aqwwiki.wikidot.com/infinite-dark-caster-ac",
+        "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac",
+        "https://aqwwiki.wikidot.com/evolved-dark-caster",
+        "https://aqwwiki.wikidot.com/legion-evolved-dark-caster-class"
+      ]
+    },
+    {
+      "id": "immortal-dark-caster",
+      "name": "Immortal Dark Caster",
+      "family": "dark-caster",
+      "skillSource": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac",
+      "patch": {
+        "source": "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+        "date": "2026-03-06"
+      },
+      "lineageSource": "https://www.aq.com/gamedesignnotes/date/2019/03",
+      "aliases": [
+        "dark-caster",
+        "dark-caster-class"
+      ],
+      "variantNames": [
+        "Immortal Dark Caster (Class) (AC)",
+        "Immortal Dark Caster (Class) (0 AC)",
+        "Dark Caster (Class)"
+      ],
+      "role": [
+        "DPS",
+        "Support"
+      ],
+      "playstyle": "Nhánh Soul Charge kết hợp hồi máu đồng minh với sát thương đơn mục tiêu.",
+      "summary": "Hai ấn hồn chuyển thành Soul Charge để cường hóa hồi máu hoặc Legion Strike.",
+      "strengths": [
+        "Forbidden Rite hồi máu nhiều đồng minh.",
+        "Có thể giảm kháng phép của một mục tiêu."
+      ],
+      "weaknesses": [
+        "Forbidden Rite và Legion Strike cùng tiêu Soul Charge."
+      ],
+      "normalEnhancement": "Wizard",
+      "skills": [
+        {
+          "id": "skill-1",
+          "name": "Dark Pulse",
+          "rank": 0,
+          "manaCost": 0,
+          "cooldown": 1.5,
+          "skillType": "Physical",
+          "target": "Long range, 1 hostile target",
+          "description": "Bắn một luồng năng lượng vào địch.",
+          "effects": [
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "Có 20% khả năng làm choáng trong 1 giây.",
+              "name": "Flinch"
+            }
+          ]
+        },
+        {
+          "id": "skill-2",
+          "name": "Soul Grasp",
+          "rank": 1,
+          "manaCost": 15,
+          "cooldown": 2,
+          "skillType": "Magical",
+          "target": "Long range, 1 hostile target",
+          "description": "Gây sát thương phép và đặt hai hiệu ứng trong 10 giây.",
+          "effects": [
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "Giảm Outgoing Damage và Dodge 10%, tối đa 3 stack.",
+              "name": "Soul Crush"
+            },
+            {
+              "targets": [],
+              "text": "Tối đa 3 stack. Khi cùng tồn tại với Branded Soul, cả hai chuyển thành Soul Charge. Phạm vi mục tiêu chưa xác minh.",
+              "name": "Bound Soul"
+            }
+          ],
+          "damageDisplay": "40%"
+        },
+        {
+          "id": "skill-3",
+          "name": "Shadow Bolt",
+          "rank": 2,
+          "manaCost": 15,
+          "cooldown": 2,
+          "skillType": "Magical",
+          "target": "Long range, 1 hostile target",
+          "description": "Gây sát thương phép và đặt hai hiệu ứng trong 10 giây.",
+          "effects": [
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "Giảm Damage Resistance 15% mỗi stack, tối đa 3 stack.",
+              "name": "Soul Burn"
+            },
+            {
+              "targets": [],
+              "text": "Tối đa 3 stack. Khi cùng tồn tại với Bound Soul, cả hai chuyển thành Soul Charge. Phạm vi mục tiêu chưa xác minh.",
+              "name": "Branded Soul"
+            }
+          ],
+          "damageDisplay": "35%"
+        },
+        {
+          "id": "skill-4",
+          "name": "Forbidden Rite",
+          "rank": 3,
+          "manaCost": 15,
+          "cooldown": 8,
+          "skillType": "Magical",
+          "target": "Infinite range, 7 friendly targets",
+          "description": "Tiêu Soul Charge để tăng lượng hồi máu. Có thể chuyển ấn đang có thành hiệu ứng hỗ trợ trong 15 giây.",
+          "effects": [
+            {
+              "targets": [
+                "SELF",
+                "ALLY"
+              ],
+              "text": "Thay Bound Soul và tăng Damage Resistance 30%.",
+              "name": "Soul Barrier"
+            },
+            {
+              "targets": [
+                "SELF",
+                "ALLY"
+              ],
+              "text": "Thay Branded Soul và tăng Crit Chance 30%.",
+              "name": "Soul Conflate"
+            }
+          ]
+        },
+        {
+          "id": "passive-speed-of-darkness",
+          "name": "Speed of Darkness",
+          "rank": 4,
+          "manaCost": null,
+          "cooldown": null,
+          "skillType": "Passive Ability",
+          "target": null,
+          "description": "Haste và Hit Chance tăng 15%.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Haste và Hit Chance tăng 15%."
+            }
+          ]
+        },
+        {
+          "id": "passive-dark-pact",
+          "name": "Dark Pact",
+          "rank": 4,
+          "manaCost": null,
+          "cooldown": null,
+          "skillType": "Passive Ability",
+          "target": null,
+          "description": "Outgoing Damage và Damage Resistance tăng 15%.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Outgoing Damage và Damage Resistance tăng 15%."
+            }
+          ]
+        },
+        {
+          "id": "skill-5",
+          "name": "Legion Strike",
+          "rank": 5,
+          "manaCost": 35,
+          "cooldown": 8,
+          "skillType": "Magical",
+          "target": "Long range, 1 hostile target",
+          "description": "Không trượt. Tiêu Soul Charge để cường hóa sát thương.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Thay Bound Soul và tăng Physical Resistance 30% trong 15 giây.",
+              "name": "Bathed in the Styx"
+            },
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "Thay Branded Soul và giảm Magical Resistance 30% trong 15 giây.",
+              "name": "Curse of the Styx"
+            }
+          ],
+          "damageDisplay": "70%–280% theo Soul Charge"
+        },
+        {
+          "id": "passive-stygian-blessing",
+          "name": "Stygian Blessing",
+          "rank": 10,
+          "manaCost": null,
+          "cooldown": null,
+          "skillType": "Passive Ability",
+          "target": null,
+          "description": "Tăng Crit Chance 20%. Lần đầu đánh một mục tiêu bằng Dark Pulse, tăng Damage Resistance 80% trong 6 giây.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Tăng Crit Chance 20%. Lần đầu đánh một mục tiêu bằng Dark Pulse, tăng Damage Resistance 80% trong 6 giây."
+            }
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "id": "immortal-dark-caster-ac-birthday",
+          "type": "shop",
+          "variantName": "Immortal Dark Caster (Class) (AC)",
+          "itemUrl": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac",
+          "source": "https://aqwwiki.wikidot.com/dage-s-dark-birthday-shop",
+          "label": "Dage’s Dark Birthday Shop",
+          "map": "Dark Birthday / Game Menu",
+          "npc": null,
+          "availability": "seasonal",
+          "prerequisites": [],
+          "price": 2000,
+          "materials": [],
+          "notes": []
+        },
+        {
+          "id": "immortal-dark-caster-0-ac-chest",
+          "type": "shop",
+          "variantName": "Immortal Dark Caster (Class) (0 AC)",
+          "itemUrl": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac",
+          "source": "https://aqwwiki.wikidot.com/dark-caster-collection-chest",
+          "label": "Dark Caster Collection Chest",
+          "map": "Dark Rider Chest Pet 2019",
+          "npc": null,
+          "availability": "limited",
+          "prerequisites": [
+            "Có quyền truy cập Dark Rider Chest Pet 2019."
+          ],
+          "price": 0,
+          "materials": [],
+          "notes": []
+        },
+        {
+          "id": "immortal-dark-caster-0-ac-quest",
+          "type": "quest",
+          "variantName": "Immortal Dark Caster (Class) (0 AC)",
+          "itemUrl": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac",
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+          "label": "Unlock the Immortal Dark Caster",
+          "map": "Dark Birthday / Underworld",
+          "npc": "Dage the Evil (NPC)",
+          "availability": "limited",
+          "prerequisites": [
+            "Giữ Dark Caster (Class) với ít nhất 1 Class Point."
+          ],
+          "price": null,
+          "materials": [
+            [
+              "Bone Sigil",
+              1,
+              "bone-sigil"
+            ]
+          ],
+          "notes": [
+            "Mở panel Dark Caster Classes của Dage."
+          ]
+        },
+        {
+          "id": "original-dark-caster-quest",
+          "type": "quest",
+          "variantName": "Dark Caster (Class)",
+          "itemUrl": "https://aqwwiki.wikidot.com/dark-caster-class",
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+          "label": "Obtain the Dark Caster Class",
+          "map": "Underworld",
+          "npc": "Dage the Evil (NPC)",
+          "availability": "limited",
+          "prerequisites": [
+            "Giữ Classic Dark Caster (armor) trong kho."
+          ],
+          "price": null,
+          "materials": [
+            [
+              "Legion Token",
+              200,
+              "legion-token"
+            ],
+            [
+              "Tasty Cookie",
+              1,
+              "tasty-cookie"
+            ]
+          ],
+          "notes": []
+        }
+      ],
+      "variantUrls": [
+        "https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac",
+        "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac",
+        "https://aqwwiki.wikidot.com/dark-caster-class"
+      ]
+    },
+    {
+      "id": "timeless-dark-caster",
+      "name": "Timeless Dark Caster",
+      "family": "dark-caster",
+      "skillSource": "https://aqwwiki.wikidot.com/timeless-dark-caster-ac",
+      "patch": {
+        "source": "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+        "date": "2026-03-20"
+      },
+      "lineageSource": "https://www.aq.com/gamedesignnotes/date/2019/03",
+      "aliases": [
+        "arcane-dark-caster",
+        "mystical-dark-caster"
+      ],
+      "variantNames": [
+        "Timeless Dark Caster (AC)",
+        "Timeless Dark Caster (0 AC)",
+        "Timeless Dark Caster (Quest)",
+        "Arcane Dark Caster",
+        "Mystical Dark Caster"
+      ],
+      "role": [
+        "DPS",
+        "Solo"
+      ],
+      "playstyle": "Duy trì DoT và Pact trước cửa sổ Arcane Overwhelming.",
+      "summary": "Bộ Arcane/Timeless dùng Consumed by Shadows để cường hóa Dark Pulse trong Arcane Overwhelming. Dark Leech cung cấp hồi phục từ sát thương.",
+      "strengths": [
+        "Có hồi phục đơn mục tiêu từ Dark Leech.",
+        "Tăng sát thương và phòng thủ bằng Pact."
+      ],
+      "weaknesses": [
+        "Trong Arcane Overwhelming không dùng được kỹ năng tốn Mana."
+      ],
+      "normalEnhancement": "Wizard",
+      "skills": [
+        {
+          "id": "skill-1",
+          "name": "Dark Pulse",
+          "rank": 0,
+          "manaCost": 0,
+          "cooldown": 1.5,
+          "skillType": "Physical",
+          "target": "Long range, 1 hostile target",
+          "description": "Sát thương dựa trên Spell Power và thay đổi khi Arcane Overwhelming có hiệu lực.",
+          "effects": [
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "Xác suất 20% làm choáng 1 giây.",
+              "name": "Flinch"
+            }
+          ]
+        },
+        {
+          "id": "skill-2",
+          "name": "Envelop in Darkness",
+          "rank": 1,
+          "manaCost": 15,
+          "cooldown": 2,
+          "skillType": "Magical",
+          "target": "Infinite range, 1 hostile target",
+          "description": "Tạo một hiệu ứng sát thương theo thời gian.",
+          "effects": [
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "DoT trong 15 giây, tối đa 20 stack.",
+              "name": "Consumed by Shadows"
+            }
+          ]
+        },
+        {
+          "id": "skill-3",
+          "name": "Dark Leech",
+          "rank": 2,
+          "manaCost": 20,
+          "cooldown": 3,
+          "skillType": "Magical",
+          "target": "Long range, 1 hostile target",
+          "description": "Gây sát thương, hút máu và không trượt.",
+          "effects": [
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "Gây DoT, giảm Hit Chance, Crit Chance và Dodge 15% trong 15 giây. Làm mới, không cộng dồn.",
+              "name": "Dark Leech"
+            }
+          ],
+          "damageDisplay": "100%"
+        },
+        {
+          "id": "skill-4",
+          "name": "Summon Arcane Shadow Minion",
+          "rank": 3,
+          "manaCost": 20,
+          "cooldown": 2,
+          "skillType": "Magical",
+          "target": "Short range, self",
+          "description": "Ký giao ước với Arcane Shadow Minion. Hình ảnh pet chỉ hiện nếu triệu hồi ngoài giao tranh.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Tăng Outgoing Damage và Damage Resistance 10% mỗi stack trong 15 giây, tối đa 5 stack; làm mới khi dùng lại.",
+              "name": "Pact"
+            }
+          ]
+        },
+        {
+          "id": "passive-shadow-skin",
+          "name": "Shadow Skin",
+          "rank": 4,
+          "manaCost": null,
+          "cooldown": null,
+          "skillType": "Passive Ability",
+          "target": null,
+          "description": "Dodge tăng 20%.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Dodge tăng 20%."
+            }
+          ]
+        },
+        {
+          "id": "passive-arcane-focus",
+          "name": "Arcane Focus",
+          "rank": 4,
+          "manaCost": null,
+          "cooldown": null,
+          "skillType": "Passive Ability",
+          "target": null,
+          "description": "Outgoing Magic Damage và Hit Chance tăng 20%.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Outgoing Magic Damage và Hit Chance tăng 20%."
+            }
+          ]
+        },
+        {
+          "id": "skill-5",
+          "name": "Arcane Overwhelming",
+          "rank": 5,
+          "manaCost": 0,
+          "cooldown": 30,
+          "skillType": "Magical",
+          "target": "Short range, 1 hostile target",
+          "description": "Hồi đầy Mana và mở cửa sổ Dark Pulse lấy sức mạnh từ Consumed by Shadows của mục tiêu.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Trong 5 giây, Haste và Dodge tăng 30%, Crit Chance tăng 100%. Silence khóa kỹ năng tốn Mana.",
+              "name": "Arcane Overwhelming"
+            }
+          ]
+        },
+        {
+          "id": "passive-arcane-reserves",
+          "name": "Arcane Reserves",
+          "rank": 10,
+          "manaCost": null,
+          "cooldown": null,
+          "skillType": "Passive Ability",
+          "target": null,
+          "description": "Haste tăng 15%. Khi minion không hoạt động, giảm chi phí Mana 100%. Mỗi Pact tăng chi phí Mana 20% trong 15 giây, tối đa 5 lần.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Haste tăng 15%. Khi minion không hoạt động, giảm chi phí Mana 100%. Mỗi Pact tăng chi phí Mana 20% trong 15 giây, tối đa 5 lần."
+            }
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "id": "timeless-dark-caster-ac-birthday",
+          "type": "shop",
+          "variantName": "Timeless Dark Caster (AC)",
+          "itemUrl": "https://aqwwiki.wikidot.com/timeless-dark-caster-ac",
+          "source": "https://aqwwiki.wikidot.com/dage-s-dark-birthday-shop",
+          "label": "Dage’s Dark Birthday Shop",
+          "map": "Dark Birthday / Game Menu",
+          "npc": null,
+          "availability": "seasonal",
+          "prerequisites": [],
+          "price": 2000,
+          "materials": [],
+          "notes": []
+        },
+        {
+          "id": "timeless-dark-caster-0-ac-chest",
+          "type": "shop",
+          "variantName": "Timeless Dark Caster (0 AC)",
+          "itemUrl": "https://aqwwiki.wikidot.com/timeless-dark-caster-0-ac",
+          "source": "https://aqwwiki.wikidot.com/dark-caster-collection-chest",
+          "label": "Dark Caster Collection Chest",
+          "map": "Dark Rider Chest Pet 2019",
+          "npc": null,
+          "availability": "limited",
+          "prerequisites": [
+            "Có quyền truy cập Dark Rider Chest Pet 2019."
+          ],
+          "price": 0,
+          "materials": [],
+          "notes": []
+        },
+        {
+          "id": "timeless-dark-caster-arcane-quest",
+          "type": "quest",
+          "variantName": "Timeless Dark Caster (Quest)",
+          "itemUrl": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest",
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+          "label": "Unlock the Timeless Dark Caster (Arcane)",
+          "map": "Dark Birthday / Underworld",
+          "npc": "Dage the Evil (NPC)",
+          "availability": "limited",
+          "prerequisites": [
+            "Giữ Arcane Dark Caster với ít nhất 1 Class Point."
+          ],
+          "price": null,
+          "materials": [
+            [
+              "Bone Sigil",
+              1,
+              "bone-sigil"
+            ]
+          ],
+          "notes": [
+            "Mở panel Dark Caster Classes của Dage."
+          ]
+        },
+        {
+          "id": "timeless-dark-caster-mystical-quest",
+          "type": "quest",
+          "variantName": "Timeless Dark Caster (Quest)",
+          "itemUrl": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest",
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+          "label": "Unlock the Timeless Dark Caster (Mystical)",
+          "map": "Dark Birthday / Underworld",
+          "npc": "Dage the Evil (NPC)",
+          "availability": "limited",
+          "prerequisites": [
+            "Giữ Mystical Dark Caster với ít nhất 1 Class Point."
+          ],
+          "price": null,
+          "materials": [
+            [
+              "Bone Sigil",
+              1,
+              "bone-sigil"
+            ]
+          ],
+          "notes": [
+            "Mở panel Dark Caster Classes của Dage."
+          ]
+        },
+        {
+          "id": "arcane-dark-caster-march-2016",
+          "type": "shop",
+          "variantName": "Arcane Dark Caster",
+          "itemUrl": "https://aqwwiki.wikidot.com/arcane-dark-caster",
+          "source": "https://aqwwiki.wikidot.com/march-rares-2016",
+          "label": "March Rares 2016",
+          "map": "Game Menu",
+          "npc": null,
+          "availability": "legacy",
+          "prerequisites": [],
+          "price": 2000,
+          "materials": [],
+          "notes": [
+            "Nguồn lịch sử của biến thể Rare. Shop này không được xác nhận còn bán vật phẩm."
+          ],
+          "detailsStatus": "partial"
+        },
+        {
+          "id": "mystical-dark-caster-arcane-merge",
+          "type": "merge",
+          "variantName": "Mystical Dark Caster",
+          "itemUrl": "https://aqwwiki.wikidot.com/mystical-dark-caster",
+          "source": "https://aqwwiki.wikidot.com/arcane-caster-merge",
+          "label": "Arcane Caster Merge",
+          "map": "Underworld",
+          "npc": "Arcane Paragon Pet (NPC)",
+          "availability": "limited",
+          "prerequisites": [],
+          "price": null,
+          "materials": [
+            [
+              "Arcane Class Token",
+              1,
+              "arcane-class-token"
+            ]
+          ],
+          "notes": [
+            "Arcane Paragon Pet cấp Arcane Class Token qua một trong bốn quest sở hữu armor: Arcane Dark Caster Armor (AC), Shadowed Dark Gunner (AC), Shadowcraft Dark Gunner hoặc Shadowy Dark Gunner.",
+            "Quest tương ứng nộp 1 Gilded Bone. Nhánh Shadowy Dark Gunner còn nộp 1 1K AC Token. Đây là chi phí quest lấy token, không phải chi phí merge."
+          ]
+        }
+      ],
+      "variantUrls": [
+        "https://aqwwiki.wikidot.com/timeless-dark-caster-ac",
+        "https://aqwwiki.wikidot.com/timeless-dark-caster-0-ac",
+        "https://aqwwiki.wikidot.com/timeless-dark-caster-quest",
+        "https://aqwwiki.wikidot.com/arcane-dark-caster",
+        "https://aqwwiki.wikidot.com/mystical-dark-caster"
+      ]
+    },
+    {
+      "id": "swordmaster-assassin",
+      "name": "SwordMaster Assassin",
+      "family": "blademaster",
+      "skillSource": "https://aqwwiki.wikidot.com/swordmaster-assassin-ac",
+      "patch": {
+        "source": "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+        "date": "2026-03-13"
+      },
+      "lineageSource": "https://www.aq.com/gamedesignnotes/date/2020/03",
+      "aliases": [
+        "blademaster-assassin"
+      ],
+      "variantNames": [
+        "SwordMaster Assassin (AC)",
+        "SwordMaster Assassin (0 AC)",
+        "BladeMaster Assassin"
+      ],
+      "role": [
+        "DPS",
+        "Farming"
+      ],
+      "playstyle": "Tích Prepared Strike trong Sheathe, sau đó chọn cách rút kiếm phù hợp tình huống.",
+      "summary": "Iaijutsu tạo thế tra kiếm. Trong lúc chờ, Death’s Dance chuẩn bị nhát đầu. Simple Solution và Umbral Shuriken cho hai hiệu ứng riêng khi rút kiếm.",
+      "strengths": [
+        "Có đòn rút kiếm trúng tối đa sáu địch.",
+        "Có thể chọn tăng chí mạng hoặc giảm kháng của mục tiêu."
+      ],
+      "weaknesses": [
+        "Sheathe khóa kỹ năng gây sát thương trong hai giây."
+      ],
+      "normalEnhancement": "Thief",
+      "skills": [
+        {
+          "id": "skill-1",
+          "name": "Nukitsuke",
+          "rank": 0,
+          "manaCost": 0,
+          "cooldown": 1.75,
+          "skillType": "Physical",
+          "target": "Infinite range, 1 hostile target",
+          "description": "Đòn thường đánh một địch. Dùng thủ công trong Sheathe để rút kiếm và đánh tối đa sáu địch.",
+          "effects": [
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "Khi tự rút kiếm bằng Nukitsuke, đòn tiếp theo của địch gây 0 sát thương.",
+              "name": "Spinning Dragon"
+            }
+          ]
+        },
+        {
+          "id": "skill-2",
+          "name": "Simple Solution",
+          "rank": 3,
+          "manaCost": 15,
+          "cooldown": 6,
+          "skillType": "Physical",
+          "target": "Infinite range, 6 hostile targets",
+          "description": "Đánh thường gây sát thương; trong Sheathe dùng Killing Edge rồi tự động tung Nukitsuke.",
+          "effects": [
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "Giảm Crit Chance 25% trong 10 giây khi đánh ở trạng thái thường.",
+              "name": "Slicing Winds"
+            },
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Khi đang Sheathe, tăng Crit Chance và Crit Damage 100% trong 10 giây.",
+              "name": "Killing Edge"
+            }
+          ],
+          "damageDisplay": "100% khi không Sheathe"
+        },
+        {
+          "id": "skill-3",
+          "name": "Umbral Shuriken",
+          "rank": 5,
+          "manaCost": 15,
+          "cooldown": 6,
+          "skillType": "Physical",
+          "target": "Infinite range, 6 hostile targets",
+          "description": "Ném phi tiêu. Trong Sheathe, áp Precision Cut và Decay rồi tự động tung Nukitsuke.",
+          "effects": [
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "Gây DoT trong 5 giây.",
+              "name": "Hemorrhage"
+            },
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "Giảm Damage Resistance 40% trong 10 giây khi rút kiếm qua kỹ năng này.",
+              "name": "Precision Cut"
+            },
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "Ngăn hồi máu ngoài lifesteal trong 3 giây khi rút kiếm qua kỹ năng này.",
+              "name": "Decay"
+            }
+          ],
+          "damageDisplay": "125% khi không Sheathe"
+        },
+        {
+          "id": "skill-4",
+          "name": "Death's Dance",
+          "rank": 2,
+          "manaCost": 0,
+          "cooldown": 2,
+          "skillType": "Physical",
+          "target": "Short range, self",
+          "description": "Chọn hiệu ứng theo trạng thái Sheathe.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Ngoài Sheathe: Dodge tăng 40%, Damage Resistance giảm 20% trong 10 giây.",
+              "name": "Death's Dance"
+            },
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Trong Sheathe: Nukitsuke kế tiếp luôn chí mạng và không trượt. Thêm tối đa 4 stack; sát thương tăng chỉ tính cho mục tiêu đầu tiên.",
+              "name": "Prepared Strike"
+            }
+          ]
+        },
+        {
+          "id": "passive-kyushojutsu",
+          "name": "Kyushojutsu",
+          "rank": 4,
+          "manaCost": null,
+          "cooldown": null,
+          "skillType": "Passive Ability",
+          "target": null,
+          "description": "Crit Chance tăng 12%.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Crit Chance tăng 12%."
+            }
+          ]
+        },
+        {
+          "id": "passive-zanshin",
+          "name": "Zanshin",
+          "rank": 4,
+          "manaCost": null,
+          "cooldown": null,
+          "skillType": "Passive Ability",
+          "target": null,
+          "description": "Hit Chance tăng 10%.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Hit Chance tăng 10%."
+            }
+          ]
+        },
+        {
+          "id": "skill-5",
+          "name": "Iaijutsu",
+          "rank": 1,
+          "manaCost": 5,
+          "cooldown": 10,
+          "skillType": "Physical",
+          "target": "Infinite range, self",
+          "description": "Tra kiếm và gỡ Death’s Dance.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Khóa kỹ năng gây sát thương trong 2 giây. Trong thế tra kiếm, Damage Resistance tăng 50% và hồi máu theo thời gian.",
+              "name": "Sheathe"
+            }
+          ]
+        },
+        {
+          "id": "passive-taihenjutsu",
+          "name": "Taihenjutsu",
+          "rank": 10,
+          "manaCost": null,
+          "cooldown": null,
+          "skillType": "Passive Ability",
+          "target": null,
+          "description": "Haste và Dexterity tăng 12%.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Haste và Dexterity tăng 12%."
+            }
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "id": "swordmaster-assassin-ac-birthday",
+          "type": "shop",
+          "variantName": "SwordMaster Assassin (AC)",
+          "itemUrl": "https://aqwwiki.wikidot.com/swordmaster-assassin-ac",
+          "source": "https://aqwwiki.wikidot.com/dage-s-dark-birthday-shop",
+          "label": "Dage’s Dark Birthday Shop",
+          "map": "Dark Birthday / Game Menu",
+          "npc": null,
+          "availability": "seasonal",
+          "prerequisites": [],
+          "price": 2000,
+          "materials": [],
+          "notes": []
+        },
+        {
+          "id": "swordmaster-assassin-0-ac-curiosities",
+          "type": "quest",
+          "variantName": "SwordMaster Assassin (0 AC)",
+          "itemUrl": "https://aqwwiki.wikidot.com/swordmaster-assassin-0-ac",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-s-quests",
+          "label": "SwordMaster Assassin Class",
+          "map": "Curiosities",
+          "npc": "Catalogue of Oddities",
+          "availability": "limited",
+          "prerequisites": [
+            "Giữ BladeMaster Assassin với ít nhất 1 Class Point."
+          ],
+          "price": null,
+          "materials": [],
+          "notes": [
+            "Quest kiểm vật phẩm sở hữu và Class Point. Không yêu cầu nộp vật phẩm."
+          ]
+        },
+        {
+          "id": "blademaster-assassin-black-friday",
+          "type": "shop",
+          "variantName": "BladeMaster Assassin",
+          "itemUrl": "https://aqwwiki.wikidot.com/blademaster-assassin",
+          "source": "https://aqwwiki.wikidot.com/black-friday-shop",
+          "label": "Black Friday Shop",
+          "map": "Game Menu",
+          "npc": null,
+          "availability": "legacy",
+          "prerequisites": [],
+          "price": 2000,
+          "materials": [],
+          "notes": [
+            "Nguồn lịch sử của biến thể Rare. Shop này không được xác nhận còn bán vật phẩm."
+          ],
+          "detailsStatus": "partial"
+        }
+      ],
+      "variantUrls": [
+        "https://aqwwiki.wikidot.com/swordmaster-assassin-ac",
+        "https://aqwwiki.wikidot.com/swordmaster-assassin-0-ac",
+        "https://aqwwiki.wikidot.com/blademaster-assassin"
+      ]
+    },
+    {
+      "id": "legion-swordmaster-assassin",
+      "name": "Legion SwordMaster Assassin",
+      "family": "blademaster",
+      "skillSource": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+      "patch": {
+        "source": "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+        "date": "2026-03-20"
+      },
+      "lineageSource": "https://www.aq.com/gamedesignnotes/date/2020/03",
+      "aliases": [
+        "legion-blademaster-assassin"
+      ],
+      "variantNames": [
+        "Legion SwordMaster Assassin",
+        "Legion BladeMaster Assassin"
+      ],
+      "role": [
+        "DPS",
+        "Farming"
+      ],
+      "playstyle": "Dùng Blood Arts cho nhiều mục tiêu hoặc đổi sang Burning Sensation để tập trung chí mạng.",
+      "summary": "Hai trạng thái của River of Blood thay đổi phạm vi đòn đánh, hồi phục và độ sống sót. Diminished Steel có thể kết thúc Blood Arts.",
+      "strengths": [
+        "Kỹ năng đánh tối đa ba địch ở chế độ nhiều mục tiêu.",
+        "Consuming Blades hồi HP theo số mục tiêu trúng đòn."
+      ],
+      "weaknesses": [
+        "Blood Arts đánh đổi HP và chặn hồi máu ngoài lifesteal.",
+        "Burning Sensation bỏ AoE và hạ Dodge."
+      ],
+      "normalEnhancement": "Thief",
+      "skills": [
+        {
+          "id": "skill-1",
+          "name": "Nukitsuke",
+          "rank": 0,
+          "manaCost": 0,
+          "cooldown": 1.75,
+          "skillType": "Physical",
+          "target": "Infinite range, 1 hostile target",
+          "description": "Đánh một địch. Khi dùng Blood Arts, mất 10% HP tối đa; hao HP kiểu này không thể tự giết người chơi.",
+          "effects": []
+        },
+        {
+          "id": "skill-2",
+          "name": "Consuming Blades",
+          "rank": 3,
+          "manaCost": 8,
+          "cooldown": 5,
+          "skillType": "Physical",
+          "target": "Infinite range, 3 hostile targets",
+          "description": "Hồi 15% HP tối đa mỗi mục tiêu trúng. Không hồi HP với Burning Sensation.",
+          "effects": [],
+          "damageDisplay": "55%"
+        },
+        {
+          "id": "skill-3",
+          "name": "Dark Mantle",
+          "rank": 5,
+          "manaCost": 8,
+          "cooldown": 5,
+          "skillType": "Physical",
+          "target": "Infinite range, 3 hostile targets",
+          "description": "Gây sát thương theo thời gian. Khi dùng Blood Arts, mất 10% HP tối đa.",
+          "effects": [
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "Giảm Crit Chance 20% trong 5 giây.",
+              "name": "Dark Mantle"
+            }
+          ],
+          "damageDisplay": "75%"
+        },
+        {
+          "id": "skill-4",
+          "name": "River of Blood",
+          "rank": 2,
+          "manaCost": 0,
+          "cooldown": 1.5,
+          "skillType": "Physical",
+          "target": "Short range, self",
+          "description": "Dùng lần đầu để vào Blood Arts. Dùng lại trong Blood Arts để áp Burning Sensation.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Trong 20 giây, Dodge, Outgoing Damage và Crit Chance tăng 30%; chặn hồi máu ngoài lifesteal.",
+              "name": "Blood Arts"
+            },
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Trong 20 giây, bỏ AoE, tăng Crit Damage 300% và Damage Resistance 50%, giảm Dodge 50% và bỏ chi phí HP của kỹ năng.",
+              "name": "Burning Sensation"
+            }
+          ]
+        },
+        {
+          "id": "passive-legions-boon",
+          "name": "Legion's Boon",
+          "rank": 4,
+          "manaCost": null,
+          "cooldown": null,
+          "skillType": "Passive Ability",
+          "target": null,
+          "description": "Outgoing Damage và Haste tăng 10%.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Outgoing Damage và Haste tăng 10%."
+            }
+          ]
+        },
+        {
+          "id": "passive-requiem",
+          "name": "Requiem",
+          "rank": 4,
+          "manaCost": null,
+          "cooldown": null,
+          "skillType": "Passive Ability",
+          "target": null,
+          "description": "Endurance tăng 50%.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Endurance tăng 50%."
+            }
+          ]
+        },
+        {
+          "id": "skill-5",
+          "name": "Diminished Steel",
+          "rank": 5,
+          "manaCost": 12,
+          "cooldown": 10,
+          "skillType": "Physical",
+          "target": "Infinite range, 3 hostile targets",
+          "description": "Luôn chí mạng và không trượt. Sát thương tăng khi HP thấp.",
+          "effects": [
+            {
+              "targets": [
+                "ENEMY"
+              ],
+              "text": "Nếu Blood Arts đang hoạt động, đòn tiếp theo của địch gây 0 sát thương; kết thúc các hiệu ứng Blood Arts.",
+              "name": "Spinning Dragon"
+            }
+          ],
+          "damageDisplay": "150% cơ sở"
+        },
+        {
+          "id": "passive-assassins-discretion",
+          "name": "Assassin's Discretion",
+          "rank": 10,
+          "manaCost": null,
+          "cooldown": null,
+          "skillType": "Passive Ability",
+          "target": null,
+          "description": "Hit Chance và Crit Chance tăng 12%, Dodge tăng 18%.",
+          "effects": [
+            {
+              "targets": [
+                "SELF"
+              ],
+              "text": "Hit Chance và Crit Chance tăng 12%, Dodge tăng 18%."
+            }
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "id": "legion-swordmaster-assassin-birthday-merge",
+          "type": "merge",
+          "variantName": "Legion SwordMaster Assassin",
+          "itemUrl": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+          "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+          "label": "Dark Birthday Token Merge",
+          "map": "Dark Birthday",
+          "npc": null,
+          "availability": "seasonal",
+          "prerequisites": [],
+          "price": null,
+          "materials": [
+            [
+              "Legion Token",
+              5000,
+              "legion-token"
+            ],
+            [
+              "Obsidian Rock",
+              300,
+              "obsidian-rock"
+            ]
+          ],
+          "notes": []
+        },
+        {
+          "id": "legion-swordmaster-assassin-curiosities",
+          "type": "quest",
+          "variantName": "Legion SwordMaster Assassin",
+          "itemUrl": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-s-quests",
+          "label": "Legion SwordMaster Assassin Class",
+          "map": "Curiosities",
+          "npc": "Catalogue of Oddities",
+          "availability": "limited",
+          "prerequisites": [
+            "Giữ Legion BladeMaster Assassin với ít nhất 1 Class Point."
+          ],
+          "price": null,
+          "materials": [],
+          "notes": [
+            "Quest kiểm vật phẩm sở hữu và Class Point. Không yêu cầu nộp vật phẩm."
+          ]
+        },
+        {
+          "id": "legion-blademaster-assassin-historical-merge",
+          "type": "merge",
+          "variantName": "Legion BladeMaster Assassin",
+          "itemUrl": "https://aqwwiki.wikidot.com/legion-blademaster-assassin",
+          "source": "https://aqwwiki.wikidot.com/undead-legion-merge",
+          "label": "Undead Legion Merge",
+          "map": "Underworld",
+          "npc": "Dage the Evil (NPC)",
+          "availability": "legacy",
+          "prerequisites": [],
+          "price": null,
+          "materials": [
+            [
+              "Legion Token",
+              5000,
+              "legion-token"
+            ],
+            [
+              "Obsidian Rock",
+              300,
+              "obsidian-rock"
+            ]
+          ],
+          "notes": [
+            "Nguồn lịch sử của biến thể Rare. Chưa xác nhận còn hàng trong shop."
+          ],
+          "detailsStatus": "partial"
+        }
+      ],
+      "variantUrls": [
+        "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+        "https://aqwwiki.wikidot.com/legion-blademaster-assassin"
+      ]
+    }
+  ]
+}

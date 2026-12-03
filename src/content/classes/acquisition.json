@@ -9149,7 +9149,7 @@
           "prerequisites": [],
           "notes": [],
           "membershipRequirement": null,
-          "levelRequirement": null,
+          "levelRequirement": 50,
           "baseLevel": null,
           "evidence": {
             "classPage": "https://aqwwiki.wikidot.com/deathknight-lord-merge",
@@ -9162,7 +9162,14 @@
             "availabilityTags": [],
             "issues": [
               "Material quantity not explicit: DeathKnight Lord Armor"
-            ]
+            ],
+            "phase02aFields": {
+              "levelRequirement": {
+                "value": 50,
+                "source": "https://www.aq.com/gamedesignnotes/AQW-ClassBalance-PatchNotes-9515"
+              },
+              "verifiedAt": "2026-12-01"
+            }
           },
           "merge": {
             "mergeShop": "Bonecastle Merge",
@@ -9207,7 +9214,7 @@
           "prerequisites": [],
           "notes": [],
           "membershipRequirement": null,
-          "levelRequirement": null,
+          "levelRequirement": 50,
           "baseLevel": null,
           "evidence": {
             "classPage": "https://aqwwiki.wikidot.com/deathknight-lord-merge",
@@ -9220,12 +9227,23 @@
             "availabilityTags": [],
             "issues": [
               "Material quantity not explicit: DeathKnight Lord Armor"
-            ]
+            ],
+            "phase02aFields": {
+              "levelRequirement": {
+                "value": 50,
+                "source": "https://www.aq.com/gamedesignnotes/AQW-ClassBalance-PatchNotes-9515"
+              },
+              "npc": {
+                "value": "Chef Ramskull",
+                "source": "https://www.aq.com/gamedesignnotes/AQW-ClassBalance-PatchNotes-9515"
+              },
+              "verifiedAt": "2026-12-01"
+            }
           },
           "merge": {
             "mergeShop": "Bonecastle Tower Merge",
             "source": "https://aqwwiki.wikidot.com/bonecastle-tower-merge",
-            "npc": null,
+            "npc": "Chef Ramskull",
             "map": "Castle of Bone / Castle of Bone B / Castle of Bone C / Skull Tower of Gold / The Towers",
             "materials": null,
             "rawMaterials": [
@@ -9239,7 +9257,7 @@
           "purchaseKind": null,
           "verifiedFields": {
             "shopName": "Bonecastle Tower Merge",
-            "npc": null,
+            "npc": "Chef Ramskull",
             "map": "Castle of Bone / Castle of Bone B / Castle of Bone C / Skull Tower of Gold / The Towers",
             "currency": null,
             "price": null,
@@ -10033,7 +10051,7 @@
           "prerequisites": [],
           "notes": [],
           "membershipRequirement": null,
-          "levelRequirement": null,
+          "levelRequirement": 75,
           "baseLevel": 75,
           "evidence": {
             "classPage": "https://aqwwiki.wikidot.com/dragon-of-time-class",
@@ -10046,7 +10064,14 @@
             "availabilityTags": [],
             "issues": [
               "Material quantity not explicit: Mysterious Egg (Pet)"
-            ]
+            ],
+            "phase02aFields": {
+              "levelRequirement": {
+                "value": 75,
+                "source": "https://aqwwiki.wikidot.com/kro-nar-s-quests"
+              },
+              "verifiedAt": "2026-12-01"
+            }
           },
           "quest": {
             "questId": "https://aqwwiki.wikidot.com/kro-nar-s-quests",
@@ -26785,13 +26810,15 @@
           "classId": "sentinel",
           "type": "shop",
           "variantName": "Sentinel",
-          "isAvailable": true,
-          "availability": "available",
+          "isAvailable": null,
+          "availability": "limited",
           "verificationStatus": "verified",
-          "detailsStatus": "partial",
+          "detailsStatus": "complete",
           "source": "https://aqwwiki.wikidot.com/sentinel",
           "sourceHash": "da70ba6fa0f033d2ed3b24990f10bce26fc3df83bc4f5a4727c65c2bf51cc11f",
-          "prerequisites": [],
+          "prerequisites": [
+            "Must have purchased membership between October 1 and October 31, 2011."
+          ],
           "notes": [],
           "membershipRequirement": null,
           "levelRequirement": null,
@@ -26804,16 +26831,26 @@
               "3rd Upholder - Book of Lore"
             ],
             "availabilityTags": [],
-            "issues": [
-              "curl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 261 ms: Couldn't connect to server\ncurl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 277 ms: Couldn't connect to server",
-              "Shop identity is not yet verified"
-            ]
+            "issues": [],
+            "recovery": {
+              "source": "https://aqwwiki.wikidot.com/3rd-upholder",
+              "verifiedAt": "2026-12-01",
+              "reason": "Exact 0 AC Class row and access requirement on the linked shop page.",
+              "method": "Exact named page/row review; original class source retained"
+            },
+            "purchasePrice": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC",
+              "source": "https://aqwwiki.wikidot.com/3rd-upholder",
+              "method": "Exact Class item row in reviewed Shop page"
+            }
           },
           "shop": {
-            "shopName": "Tên shop chưa xác minh",
-            "source": null,
+            "shopName": "3rd Upholder",
+            "source": "https://aqwwiki.wikidot.com/3rd-upholder",
             "npc": null,
-            "map": "3rd Upholder / Book of Lore",
+            "map": "Book of Lore",
             "price": {
               "amount": 0,
               "currency": "AC",
@@ -26823,15 +26860,17 @@
           "acquisitionKind": "ac_purchase",
           "purchaseKind": "ac_purchase",
           "verifiedFields": {
-            "shopName": null,
+            "shopName": "3rd Upholder",
             "npc": null,
-            "map": "3rd Upholder / Book of Lore",
+            "map": "Book of Lore",
             "currency": "AC",
             "price": 0,
             "requiredQuest": null,
             "materials": null,
-            "prerequisites": [],
-            "availability": "available",
+            "prerequisites": [
+              "Must have purchased membership between October 1 and October 31, 2011."
+            ],
+            "availability": "limited",
             "sourceUrl": "https://aqwwiki.wikidot.com/sentinel",
             "verificationStatus": "verified"
           }
@@ -27313,13 +27352,15 @@
           "classId": "sentinel",
           "type": "shop",
           "variantName": "Sentinel",
-          "isAvailable": true,
-          "availability": "available",
+          "isAvailable": null,
+          "availability": "limited",
           "verificationStatus": "verified",
-          "detailsStatus": "partial",
+          "detailsStatus": "complete",
           "source": "https://aqwwiki.wikidot.com/sentinel",
           "sourceHash": "da70ba6fa0f033d2ed3b24990f10bce26fc3df83bc4f5a4727c65c2bf51cc11f",
-          "prerequisites": [],
+          "prerequisites": [
+            "Must have had active membership expiring on or after November 2, 2020."
+          ],
           "notes": [],
           "membershipRequirement": null,
           "levelRequirement": null,
@@ -27332,16 +27373,26 @@
               "12th Upholder - Book of Lore"
             ],
             "availabilityTags": [],
-            "issues": [
-              "curl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 246 ms: Couldn't connect to server\ncurl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 263 ms: Couldn't connect to server",
-              "Shop identity is not yet verified"
-            ]
+            "issues": [],
+            "recovery": {
+              "source": "https://aqwwiki.wikidot.com/12th-upholder",
+              "verifiedAt": "2026-12-01",
+              "reason": "Exact 0 AC Class row and access requirement on the linked shop page.",
+              "method": "Exact named page/row review; original class source retained"
+            },
+            "purchasePrice": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC",
+              "source": "https://aqwwiki.wikidot.com/12th-upholder",
+              "method": "Exact Class item row in reviewed Shop page"
+            }
           },
           "shop": {
-            "shopName": "Tên shop chưa xác minh",
-            "source": null,
+            "shopName": "12th Upholder",
+            "source": "https://aqwwiki.wikidot.com/12th-upholder",
             "npc": null,
-            "map": "12th Upholder / Book of Lore",
+            "map": "Book of Lore",
             "price": {
               "amount": 0,
               "currency": "AC",
@@ -27351,15 +27402,17 @@
           "acquisitionKind": "ac_purchase",
           "purchaseKind": "ac_purchase",
           "verifiedFields": {
-            "shopName": null,
+            "shopName": "12th Upholder",
             "npc": null,
-            "map": "12th Upholder / Book of Lore",
+            "map": "Book of Lore",
             "currency": "AC",
             "price": 0,
             "requiredQuest": null,
             "materials": null,
-            "prerequisites": [],
-            "availability": "available",
+            "prerequisites": [
+              "Must have had active membership expiring on or after November 2, 2020."
+            ],
+            "availability": "limited",
             "sourceUrl": "https://aqwwiki.wikidot.com/sentinel",
             "verificationStatus": "verified"
           }
@@ -27709,7 +27762,7 @@
           }
         }
       ],
-      "reviewStatus": "partial",
+      "reviewStatus": "reviewed",
       "reviewedPages": [
         "https://aqwwiki.wikidot.com/sentinel"
       ],
@@ -31995,13 +32048,15 @@
           "classId": "yami-no-ronin-ynr",
           "type": "quest",
           "variantName": "Yami no Ronin (Class)",
-          "isAvailable": false,
-          "availability": "legacy",
+          "isAvailable": true,
+          "availability": "available",
           "verificationStatus": "verified",
-          "detailsStatus": "partial",
+          "detailsStatus": "complete",
           "source": "https://aqwwiki.wikidot.com/yami-no-ronin-class",
           "sourceHash": "3edabd23ec43213e41feec693b1e92de5ef81e14444e407d1de7040934b4768c",
-          "prerequisites": [],
+          "prerequisites": [
+            "Complete Defeat the Underfiend to access the Yami no Ronin quest chain."
+          ],
           "notes": [],
           "membershipRequirement": null,
           "levelRequirement": null,
@@ -32015,9 +32070,13 @@
             ],
             "linkedSourceHash": "6038cca01d387013f9f35d0c512604b72579446b5c6d4ad6de72abb850f43596",
             "availabilityTags": [],
-            "issues": [
-              "Material quantity not explicit: Yokai Sword Scroll"
-            ]
+            "issues": [],
+            "recovery": {
+              "source": "https://www.aq.com/gamedesignnotes/yaminoroninclass-7858",
+              "verifiedAt": "2026-12-01",
+              "reason": "Artix specifies both quantities and permanent availability. The linked Wiki quest documents the chain gate.",
+              "method": "Exact named page/row review; original class source retained"
+            }
           },
           "quest": {
             "questId": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests#Yami",
@@ -32025,22 +32084,58 @@
             "npc": "Dage the Evil (NPC)",
             "map": "Dark Ally",
             "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests#Yami",
-            "prerequisites": [],
-            "materials": null,
+            "prerequisites": [
+              "Complete Defeat the Underfiend to access the Yami no Ronin quest chain."
+            ],
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "yokai-sword-scroll",
+                  "name": "Yokai Sword Scroll",
+                  "quantity": 1,
+                  "source": "https://www.aq.com/gamedesignnotes/yaminoroninclass-7858"
+                },
+                {
+                  "kind": "item",
+                  "itemId": "blademaster-sword-scroll",
+                  "name": "Blademaster Sword Scroll",
+                  "quantity": 1,
+                  "source": "https://www.aq.com/gamedesignnotes/yaminoroninclass-7858"
+                }
+              ]
+            },
             "reward": "Yami no Ronin (Class)",
             "verifiedQuestSteps": [
               {
                 "name": "Yami no Ronin",
                 "index": 5,
                 "prerequisites": [],
-                "materials": null,
+                "materials": {
+                  "kind": "allOf",
+                  "requirements": [
+                    {
+                      "kind": "item",
+                      "itemId": "yokai-sword-scroll",
+                      "name": "Yokai Sword Scroll",
+                      "quantity": 1,
+                      "source": "https://www.aq.com/gamedesignnotes/yaminoroninclass-7858"
+                    },
+                    {
+                      "kind": "item",
+                      "itemId": "blademaster-sword-scroll",
+                      "name": "Blademaster Sword Scroll",
+                      "quantity": 1,
+                      "source": "https://www.aq.com/gamedesignnotes/yaminoroninclass-7858"
+                    }
+                  ]
+                },
                 "rawMaterials": [
                   "Yokai Sword Scroll",
                   "Blademaster Sword Scroll"
                 ],
-                "issues": [
-                  "Material quantity not explicit: Yokai Sword Scroll"
-                ],
+                "issues": [],
                 "reward": "Yami no Ronin (Class)",
                 "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests#Yami"
               }
@@ -32055,15 +32150,35 @@
             "currency": null,
             "price": null,
             "requiredQuest": "Yami no Ronin",
-            "materials": null,
-            "prerequisites": [],
-            "availability": "legacy",
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "yokai-sword-scroll",
+                  "name": "Yokai Sword Scroll",
+                  "quantity": 1,
+                  "source": "https://www.aq.com/gamedesignnotes/yaminoroninclass-7858"
+                },
+                {
+                  "kind": "item",
+                  "itemId": "blademaster-sword-scroll",
+                  "name": "Blademaster Sword Scroll",
+                  "quantity": 1,
+                  "source": "https://www.aq.com/gamedesignnotes/yaminoroninclass-7858"
+                }
+              ]
+            },
+            "prerequisites": [
+              "Complete Defeat the Underfiend to access the Yami no Ronin quest chain."
+            ],
+            "availability": "available",
             "sourceUrl": "https://aqwwiki.wikidot.com/yami-no-ronin-class",
             "verificationStatus": "verified"
           }
         }
       ],
-      "reviewStatus": "partial",
+      "reviewStatus": "reviewed",
       "reviewedPages": [
         "https://aqwwiki.wikidot.com/yami-no-ronin-class"
       ],
@@ -39904,15 +40019,17 @@
         {
           "id": "chrono-shadowhunter-merge-2",
           "classId": "calendar-chrono-shadowhunter",
-          "type": "merge",
+          "type": "shop",
           "variantName": "Chrono ShadowHunter",
-          "isAvailable": true,
-          "availability": "available",
+          "isAvailable": null,
+          "availability": "limited",
           "verificationStatus": "verified",
-          "detailsStatus": "partial",
+          "detailsStatus": "complete",
           "source": "https://aqwwiki.wikidot.com/chrono-shadowhunter",
           "sourceHash": "4f7107662a18181776c237c84e28ea77fad5cb27f333a59fcc5c391b6d3302f4",
-          "prerequisites": [],
+          "prerequisites": [
+            "Must have the 2024 Timelock Key (Misc) in your inventory."
+          ],
           "notes": [],
           "membershipRequirement": null,
           "levelRequirement": null,
@@ -39925,59 +40042,48 @@
               "2024 Timelock Key (Shop) - HeroMart"
             ],
             "availabilityTags": [],
-            "issues": [
-              "curl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 279 ms: Couldn't connect to server\ncurl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 258 ms: Couldn't connect to server",
-              "Shop identity is not yet verified"
-            ]
-          },
-          "merge": {
-            "mergeShop": "Tên Merge Shop chưa xác minh",
-            "source": null,
-            "npc": null,
-            "map": "2024 Timelock Key (Shop) / HeroMart",
-            "materials": {
-              "kind": "allOf",
-              "requirements": [
-                {
-                  "kind": "item",
-                  "itemId": "heropoint",
-                  "name": "HeroPoint",
-                  "quantity": 5,
-                  "source": "https://aqwwiki.wikidot.com/heropoint"
-                }
-              ]
+            "issues": [],
+            "recovery": {
+              "source": "https://aqwwiki.wikidot.com/2024-timelock-key-shop",
+              "verifiedAt": "2026-12-01",
+              "reason": "Exact 0 AC Class row and access requirement on the linked shop page.",
+              "method": "Exact named page/row review; original class source retained"
             },
-            "rawMaterials": [
-              "HeroPoint x5"
-            ],
-            "prerequisiteItems": [],
-            "requiredQuests": []
+            "purchasePrice": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC",
+              "source": "https://aqwwiki.wikidot.com/2024-timelock-key-shop",
+              "method": "Exact Class item row in reviewed Shop page"
+            }
           },
-          "acquisitionKind": "heropoints",
-          "purchaseKind": null,
+          "acquisitionKind": "heromart",
+          "purchaseKind": "ac_purchase",
           "verifiedFields": {
-            "shopName": null,
-            "npc": null,
-            "map": "2024 Timelock Key (Shop) / HeroMart",
-            "currency": null,
-            "price": null,
+            "shopName": "2024 Timelock Key (Shop)",
+            "npc": "Stryche",
+            "map": "HeroMart",
+            "currency": "AC",
+            "price": 0,
             "requiredQuest": null,
-            "materials": {
-              "kind": "allOf",
-              "requirements": [
-                {
-                  "kind": "item",
-                  "itemId": "heropoint",
-                  "name": "HeroPoint",
-                  "quantity": 5,
-                  "source": "https://aqwwiki.wikidot.com/heropoint"
-                }
-              ]
-            },
-            "prerequisites": [],
-            "availability": "available",
+            "materials": null,
+            "prerequisites": [
+              "Must have the 2024 Timelock Key (Misc) in your inventory."
+            ],
+            "availability": "limited",
             "sourceUrl": "https://aqwwiki.wikidot.com/chrono-shadowhunter",
             "verificationStatus": "verified"
+          },
+          "shop": {
+            "shopName": "2024 Timelock Key (Shop)",
+            "source": "https://aqwwiki.wikidot.com/2024-timelock-key-shop",
+            "npc": "Stryche",
+            "map": "HeroMart",
+            "price": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC"
+            }
           }
         },
         {
@@ -40058,7 +40164,7 @@
           }
         }
       ],
-      "reviewStatus": "partial",
+      "reviewStatus": "reviewed",
       "reviewedPages": [
         "https://aqwwiki.wikidot.com/chrono-shadowhunter"
       ],
@@ -40200,13 +40306,15 @@
           "classId": "calendar-paladin-chronomancer",
           "type": "shop",
           "variantName": "Paladin Chronomancer (Class)",
-          "isAvailable": true,
-          "availability": "available",
+          "isAvailable": null,
+          "availability": "limited",
           "verificationStatus": "verified",
-          "detailsStatus": "partial",
+          "detailsStatus": "complete",
           "source": "https://aqwwiki.wikidot.com/paladin-chronomancer-class",
           "sourceHash": "8b41eb2a182327902d7bcc3658ed289ea2f8157aee876c640e957d6a1a91a916",
-          "prerequisites": [],
+          "prerequisites": [
+            "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart."
+          ],
           "notes": [],
           "membershipRequirement": null,
           "levelRequirement": null,
@@ -40219,16 +40327,26 @@
               "2023 Collector's Calendar - Book of Lore"
             ],
             "availabilityTags": [],
-            "issues": [
-              "curl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 262 ms: Couldn't connect to server\ncurl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 256 ms: Couldn't connect to server",
-              "Shop identity is not yet verified"
-            ]
+            "issues": [],
+            "recovery": {
+              "source": "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+              "verifiedAt": "2026-12-01",
+              "reason": "Exact 0 AC Class row and access requirement on the linked shop page.",
+              "method": "Exact named page/row review; original class source retained"
+            },
+            "purchasePrice": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC",
+              "source": "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+              "method": "Exact Class item row in reviewed Shop page"
+            }
           },
           "shop": {
-            "shopName": "Tên shop chưa xác minh",
-            "source": null,
+            "shopName": "2023 Collector's Calendar",
+            "source": "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
             "npc": null,
-            "map": "2023 Collector's Calendar / Book of Lore",
+            "map": "Book of Lore",
             "price": {
               "amount": 0,
               "currency": "AC",
@@ -40238,21 +40356,23 @@
           "acquisitionKind": "calendar_code",
           "purchaseKind": "ac_purchase",
           "verifiedFields": {
-            "shopName": null,
+            "shopName": "2023 Collector's Calendar",
             "npc": null,
-            "map": "2023 Collector's Calendar / Book of Lore",
+            "map": "Book of Lore",
             "currency": "AC",
             "price": 0,
             "requiredQuest": null,
             "materials": null,
-            "prerequisites": [],
-            "availability": "available",
+            "prerequisites": [
+              "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart."
+            ],
+            "availability": "limited",
             "sourceUrl": "https://aqwwiki.wikidot.com/paladin-chronomancer-class",
             "verificationStatus": "verified"
           }
         }
       ],
-      "reviewStatus": "partial",
+      "reviewStatus": "reviewed",
       "reviewedPages": [
         "https://aqwwiki.wikidot.com/paladin-chronomancer-class"
       ],
@@ -40346,15 +40466,17 @@
         {
           "id": "obsidian-paladin-chronomancer-class-merge-1",
           "classId": "calendar-obsidian-paladin-chronomancer",
-          "type": "merge",
+          "type": "shop",
           "variantName": "Obsidian Paladin Chronomancer (Class)",
-          "isAvailable": true,
-          "availability": "available",
+          "isAvailable": null,
+          "availability": "limited",
           "verificationStatus": "verified",
-          "detailsStatus": "partial",
+          "detailsStatus": "complete",
           "source": "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
           "sourceHash": "6b7340f64c1b3966ea87ed6e961e4a8bc6176f6d94abc53276dce36e1f942326",
-          "prerequisites": [],
+          "prerequisites": [
+            "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart."
+          ],
           "notes": [],
           "membershipRequirement": null,
           "levelRequirement": null,
@@ -40367,73 +40489,64 @@
               "2023 Collector's Calendar - Book of Lore"
             ],
             "availabilityTags": [],
-            "issues": [
-              "curl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 262 ms: Couldn't connect to server\ncurl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 256 ms: Couldn't connect to server",
-              "Shop identity is not yet verified"
-            ]
-          },
-          "merge": {
-            "mergeShop": "Tên Merge Shop chưa xác minh",
-            "source": null,
-            "npc": null,
-            "map": "2023 Collector's Calendar / Book of Lore",
-            "materials": {
-              "kind": "allOf",
-              "requirements": [
-                {
-                  "kind": "item",
-                  "itemId": "heropoint",
-                  "name": "HeroPoint",
-                  "quantity": 5,
-                  "source": "https://aqwwiki.wikidot.com/heropoint"
-                }
-              ]
+            "issues": [],
+            "recovery": {
+              "source": "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+              "verifiedAt": "2026-12-01",
+              "reason": "Exact 0 AC Class row and access requirement on the linked shop page.",
+              "method": "Exact named page/row review; original class source retained"
             },
-            "rawMaterials": [
-              "HeroPoint x5"
-            ],
-            "prerequisiteItems": [],
-            "requiredQuests": []
+            "purchasePrice": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC",
+              "source": "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+              "method": "Exact Class item row in reviewed Shop page"
+            }
           },
-          "acquisitionKind": "heropoints",
-          "purchaseKind": null,
+          "acquisitionKind": "calendar_code",
+          "purchaseKind": "ac_purchase",
           "verifiedFields": {
-            "shopName": null,
+            "shopName": "2023 Collector's Calendar",
             "npc": null,
-            "map": "2023 Collector's Calendar / Book of Lore",
-            "currency": null,
-            "price": null,
+            "map": "Book of Lore",
+            "currency": "AC",
+            "price": 0,
             "requiredQuest": null,
-            "materials": {
-              "kind": "allOf",
-              "requirements": [
-                {
-                  "kind": "item",
-                  "itemId": "heropoint",
-                  "name": "HeroPoint",
-                  "quantity": 5,
-                  "source": "https://aqwwiki.wikidot.com/heropoint"
-                }
-              ]
-            },
-            "prerequisites": [],
-            "availability": "available",
+            "materials": null,
+            "prerequisites": [
+              "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart."
+            ],
+            "availability": "limited",
             "sourceUrl": "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
             "verificationStatus": "verified"
+          },
+          "shop": {
+            "shopName": "2023 Collector's Calendar",
+            "source": "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+            "npc": null,
+            "map": "Book of Lore",
+            "price": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC"
+            }
           }
         },
         {
           "id": "obsidian-paladin-chronomancer-class-merge-2",
           "classId": "calendar-obsidian-paladin-chronomancer",
-          "type": "merge",
+          "type": "shop",
           "variantName": "Obsidian Paladin Chronomancer (Class)",
-          "isAvailable": true,
-          "availability": "available",
+          "isAvailable": null,
+          "availability": "limited",
           "verificationStatus": "verified",
-          "detailsStatus": "partial",
+          "detailsStatus": "complete",
           "source": "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
           "sourceHash": "6b7340f64c1b3966ea87ed6e961e4a8bc6176f6d94abc53276dce36e1f942326",
-          "prerequisites": [],
+          "prerequisites": [
+            "Must have the 2023 Timelock Key (Misc) in your inventory."
+          ],
           "notes": [],
           "membershipRequirement": null,
           "levelRequirement": null,
@@ -40446,59 +40559,48 @@
               "2023 Timelock Key (Shop) - HeroMart"
             ],
             "availabilityTags": [],
-            "issues": [
-              "curl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 262 ms: Couldn't connect to server\ncurl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 268 ms: Couldn't connect to server",
-              "Shop identity is not yet verified"
-            ]
-          },
-          "merge": {
-            "mergeShop": "Tên Merge Shop chưa xác minh",
-            "source": null,
-            "npc": null,
-            "map": "2023 Timelock Key (Shop) / HeroMart",
-            "materials": {
-              "kind": "allOf",
-              "requirements": [
-                {
-                  "kind": "item",
-                  "itemId": "heropoint",
-                  "name": "HeroPoint",
-                  "quantity": 5,
-                  "source": "https://aqwwiki.wikidot.com/heropoint"
-                }
-              ]
+            "issues": [],
+            "recovery": {
+              "source": "https://aqwwiki.wikidot.com/2023-timelock-key-shop",
+              "verifiedAt": "2026-12-01",
+              "reason": "Exact 0 AC Class row and access requirement on the linked shop page.",
+              "method": "Exact named page/row review; original class source retained"
             },
-            "rawMaterials": [
-              "HeroPoint x5"
-            ],
-            "prerequisiteItems": [],
-            "requiredQuests": []
+            "purchasePrice": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC",
+              "source": "https://aqwwiki.wikidot.com/2023-timelock-key-shop",
+              "method": "Exact Class item row in reviewed Shop page"
+            }
           },
-          "acquisitionKind": "heropoints",
-          "purchaseKind": null,
+          "acquisitionKind": "heromart",
+          "purchaseKind": "ac_purchase",
           "verifiedFields": {
-            "shopName": null,
-            "npc": null,
-            "map": "2023 Timelock Key (Shop) / HeroMart",
-            "currency": null,
-            "price": null,
+            "shopName": "2023 Timelock Key (Shop)",
+            "npc": "Stryche",
+            "map": "HeroMart",
+            "currency": "AC",
+            "price": 0,
             "requiredQuest": null,
-            "materials": {
-              "kind": "allOf",
-              "requirements": [
-                {
-                  "kind": "item",
-                  "itemId": "heropoint",
-                  "name": "HeroPoint",
-                  "quantity": 5,
-                  "source": "https://aqwwiki.wikidot.com/heropoint"
-                }
-              ]
-            },
-            "prerequisites": [],
-            "availability": "available",
+            "materials": null,
+            "prerequisites": [
+              "Must have the 2023 Timelock Key (Misc) in your inventory."
+            ],
+            "availability": "limited",
             "sourceUrl": "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
             "verificationStatus": "verified"
+          },
+          "shop": {
+            "shopName": "2023 Timelock Key (Shop)",
+            "source": "https://aqwwiki.wikidot.com/2023-timelock-key-shop",
+            "npc": "Stryche",
+            "map": "HeroMart",
+            "price": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC"
+            }
           }
         },
         {
@@ -40579,11 +40681,2021 @@
           }
         }
       ],
-      "reviewStatus": "partial",
+      "reviewStatus": "reviewed",
       "reviewedPages": [
         "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class"
       ],
       "excludedSources": [],
+      "issues": []
+    },
+    "swordmaster": {
+      "classId": "swordmaster",
+      "methods": [
+        {
+          "id": "swordmaster-class-ac-class-shop",
+          "classId": "swordmaster",
+          "type": "shop",
+          "variantName": "SwordMaster (Class) (AC)",
+          "isAvailable": null,
+          "availability": "unknown",
+          "verificationStatus": "verified",
+          "detailsStatus": "partial",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [],
+          "notes": [
+            "Trang item và Artix 03/2020 ghi Class Shop. Danh sách shop hiện đọc được chưa xác nhận hàng giao dịch hiện tại."
+          ],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+            "linkedSource": "https://aqwwiki.wikidot.com/class-shop",
+            "priceText": "2,000 AC",
+            "locationText": [
+              "Game Menu / Class Shop"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "shop": {
+            "shopName": "Class Shop",
+            "source": "https://aqwwiki.wikidot.com/class-shop",
+            "npc": null,
+            "map": "Game Menu / Class Shop",
+            "price": {
+              "amount": 2000,
+              "currency": "AC",
+              "sourceText": "2,000 AC"
+            }
+          },
+          "acquisitionKind": "ac_purchase",
+          "purchaseKind": "ac_purchase",
+          "verifiedFields": {
+            "shopName": "Class Shop",
+            "npc": null,
+            "map": "Game Menu / Class Shop",
+            "currency": "AC",
+            "price": 2000,
+            "requiredQuest": null,
+            "materials": null,
+            "prerequisites": [],
+            "availability": "unknown",
+            "sourceUrl": "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "swordmaster-class-ac-undead-legion-shop",
+          "classId": "swordmaster",
+          "type": "shop",
+          "variantName": "SwordMaster (Class) (AC)",
+          "isAvailable": true,
+          "availability": "available",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [
+            "Hoàn thành Fail to the King."
+          ],
+          "notes": [],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+            "linkedSource": "https://aqwwiki.wikidot.com/undead-legion-shop",
+            "priceText": "2,000 AC",
+            "locationText": [
+              "Underworld"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "shop": {
+            "shopName": "Undead Legion Shop",
+            "source": "https://aqwwiki.wikidot.com/undead-legion-shop",
+            "npc": "Dage the Evil (NPC)",
+            "map": "Underworld",
+            "price": {
+              "amount": 2000,
+              "currency": "AC",
+              "sourceText": "2,000 AC"
+            }
+          },
+          "acquisitionKind": "shop_unlock",
+          "purchaseKind": "ac_purchase",
+          "verifiedFields": {
+            "shopName": "Undead Legion Shop",
+            "npc": "Dage the Evil (NPC)",
+            "map": "Underworld",
+            "currency": "AC",
+            "price": 2000,
+            "requiredQuest": null,
+            "materials": null,
+            "prerequisites": [
+              "Hoàn thành Fail to the King."
+            ],
+            "availability": "available",
+            "sourceUrl": "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "swordmaster-class-merge-undead-legion",
+          "classId": "swordmaster",
+          "type": "merge",
+          "variantName": "SwordMaster (Class) (Merge)",
+          "isAvailable": true,
+          "availability": "available",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-class-merge",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [],
+          "notes": [],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/swordmaster-class-merge",
+            "linkedSource": "https://aqwwiki.wikidot.com/undead-legion-merge",
+            "priceText": null,
+            "locationText": [
+              "Underworld"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "merge": {
+            "mergeShop": "Undead Legion Merge",
+            "source": "https://aqwwiki.wikidot.com/undead-legion-merge",
+            "npc": "Dage the Evil (NPC)",
+            "map": "Underworld",
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "legion-token",
+                  "name": "Legion Token",
+                  "quantity": 2000,
+                  "source": "https://aqwwiki.wikidot.com/undead-legion-merge",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/legion-token"
+                }
+              ]
+            },
+            "rawMaterials": [],
+            "prerequisiteItems": [],
+            "requiredQuests": []
+          },
+          "acquisitionKind": "merge",
+          "purchaseKind": null,
+          "verifiedFields": {
+            "shopName": "Undead Legion Merge",
+            "npc": "Dage the Evil (NPC)",
+            "map": "Underworld",
+            "currency": null,
+            "price": null,
+            "requiredQuest": null,
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "legion-token",
+                  "name": "Legion Token",
+                  "quantity": 2000,
+                  "source": "https://aqwwiki.wikidot.com/undead-legion-merge",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/legion-token"
+                }
+              ]
+            },
+            "prerequisites": [],
+            "availability": "available",
+            "sourceUrl": "https://aqwwiki.wikidot.com/swordmaster-class-merge",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "swordmaster-class-legacy-ac",
+          "classId": "swordmaster",
+          "type": "quest",
+          "variantName": "SwordMaster (Class) (Merge)",
+          "isAvailable": null,
+          "availability": "limited",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-class-merge",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [
+            "Giữ BladeMaster (Class) (AC) với ít nhất 1 Class Point."
+          ],
+          "notes": [
+            "Panel dành riêng cho người đã sở hữu bản BladeMaster tương ứng. Không có nguyên liệu nộp."
+          ],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/swordmaster-class-merge",
+            "linkedSource": "https://aqwwiki.wikidot.com/swordmaster-s-quests",
+            "priceText": null,
+            "locationText": [
+              "Curiosities"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "quest": {
+            "questId": "swordmaster-class-legacy-ac",
+            "questName": "SwordMaster Class",
+            "source": "https://aqwwiki.wikidot.com/swordmaster-s-quests",
+            "npc": "Catalogue of Oddities",
+            "map": "Curiosities",
+            "prerequisites": [
+              "Giữ BladeMaster (Class) (AC) với ít nhất 1 Class Point."
+            ],
+            "materials": null,
+            "reward": "SwordMaster (Class) (Merge)"
+          },
+          "acquisitionKind": "quest_reward",
+          "purchaseKind": null,
+          "verifiedFields": {
+            "shopName": null,
+            "npc": "Catalogue of Oddities",
+            "map": "Curiosities",
+            "currency": null,
+            "price": null,
+            "requiredQuest": "SwordMaster Class",
+            "materials": null,
+            "prerequisites": [
+              "Giữ BladeMaster (Class) (AC) với ít nhất 1 Class Point."
+            ],
+            "availability": "limited",
+            "sourceUrl": "https://aqwwiki.wikidot.com/swordmaster-class-merge",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "swordmaster-class-legacy-0-ac",
+          "classId": "swordmaster",
+          "type": "quest",
+          "variantName": "SwordMaster (Class) (Merge)",
+          "isAvailable": null,
+          "availability": "limited",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-class-merge",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [
+            "Giữ BladeMaster (Class) (0 AC) với ít nhất 1 Class Point."
+          ],
+          "notes": [
+            "Panel dành riêng cho người đã sở hữu bản BladeMaster tương ứng. Không có nguyên liệu nộp."
+          ],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/swordmaster-class-merge",
+            "linkedSource": "https://aqwwiki.wikidot.com/swordmaster-s-quests",
+            "priceText": null,
+            "locationText": [
+              "Curiosities"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "quest": {
+            "questId": "swordmaster-class-legacy-0-ac",
+            "questName": "SwordMaster Class",
+            "source": "https://aqwwiki.wikidot.com/swordmaster-s-quests",
+            "npc": "Catalogue of Oddities",
+            "map": "Curiosities",
+            "prerequisites": [
+              "Giữ BladeMaster (Class) (0 AC) với ít nhất 1 Class Point."
+            ],
+            "materials": null,
+            "reward": "SwordMaster (Class) (Merge)"
+          },
+          "acquisitionKind": "quest_reward",
+          "purchaseKind": null,
+          "verifiedFields": {
+            "shopName": null,
+            "npc": "Catalogue of Oddities",
+            "map": "Curiosities",
+            "currency": null,
+            "price": null,
+            "requiredQuest": "SwordMaster Class",
+            "materials": null,
+            "prerequisites": [
+              "Giữ BladeMaster (Class) (0 AC) với ít nhất 1 Class Point."
+            ],
+            "availability": "limited",
+            "sourceUrl": "https://aqwwiki.wikidot.com/swordmaster-class-merge",
+            "verificationStatus": "verified"
+          }
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedPages": [
+        "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+        "https://aqwwiki.wikidot.com/class-shop",
+        "https://aqwwiki.wikidot.com/undead-legion-shop",
+        "https://aqwwiki.wikidot.com/swordmaster-class-merge",
+        "https://aqwwiki.wikidot.com/undead-legion-merge",
+        "https://aqwwiki.wikidot.com/swordmaster-s-quests"
+      ],
+      "issues": []
+    },
+    "infinite-dark-caster": {
+      "classId": "infinite-dark-caster",
+      "methods": [
+        {
+          "id": "infinite-legion-dark-caster-undead-legion",
+          "classId": "infinite-dark-caster",
+          "type": "merge",
+          "variantName": "Infinite Legion Dark Caster",
+          "isAvailable": true,
+          "availability": "available",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [],
+          "notes": [],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+            "linkedSource": "https://aqwwiki.wikidot.com/undead-legion-merge",
+            "priceText": null,
+            "locationText": [
+              "Underworld"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "merge": {
+            "mergeShop": "Undead Legion Merge",
+            "source": "https://aqwwiki.wikidot.com/undead-legion-merge",
+            "npc": "Dage the Evil (NPC)",
+            "map": "Underworld",
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "legion-token",
+                  "name": "Legion Token",
+                  "quantity": 2000,
+                  "source": "https://aqwwiki.wikidot.com/undead-legion-merge",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/legion-token"
+                }
+              ]
+            },
+            "rawMaterials": [],
+            "prerequisiteItems": [],
+            "requiredQuests": []
+          },
+          "acquisitionKind": "merge",
+          "purchaseKind": null,
+          "verifiedFields": {
+            "shopName": "Undead Legion Merge",
+            "npc": "Dage the Evil (NPC)",
+            "map": "Underworld",
+            "currency": null,
+            "price": null,
+            "requiredQuest": null,
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "legion-token",
+                  "name": "Legion Token",
+                  "quantity": 2000,
+                  "source": "https://aqwwiki.wikidot.com/undead-legion-merge",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/legion-token"
+                }
+              ]
+            },
+            "prerequisites": [],
+            "availability": "available",
+            "sourceUrl": "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "infinite-legion-dark-caster-birthday-token",
+          "classId": "infinite-dark-caster",
+          "type": "merge",
+          "variantName": "Infinite Legion Dark Caster",
+          "isAvailable": null,
+          "availability": "seasonal",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [],
+          "notes": [],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+            "linkedSource": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+            "priceText": null,
+            "locationText": [
+              "Dark Birthday"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "merge": {
+            "mergeShop": "Dark Birthday Token Merge",
+            "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+            "npc": null,
+            "map": "Dark Birthday",
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "legion-token",
+                  "name": "Legion Token",
+                  "quantity": 2000,
+                  "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/legion-token"
+                }
+              ]
+            },
+            "rawMaterials": [],
+            "prerequisiteItems": [],
+            "requiredQuests": []
+          },
+          "acquisitionKind": "merge",
+          "purchaseKind": null,
+          "verifiedFields": {
+            "shopName": "Dark Birthday Token Merge",
+            "npc": null,
+            "map": "Dark Birthday",
+            "currency": null,
+            "price": null,
+            "requiredQuest": null,
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "legion-token",
+                  "name": "Legion Token",
+                  "quantity": 2000,
+                  "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/legion-token"
+                }
+              ]
+            },
+            "prerequisites": [],
+            "availability": "seasonal",
+            "sourceUrl": "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "infinite-dark-caster-ac-birthday",
+          "classId": "infinite-dark-caster",
+          "type": "shop",
+          "variantName": "Infinite Dark Caster (AC)",
+          "isAvailable": null,
+          "availability": "seasonal",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-ac",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [],
+          "notes": [],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/infinite-dark-caster-ac",
+            "linkedSource": "https://aqwwiki.wikidot.com/dage-s-dark-birthday-shop",
+            "priceText": "2,000 AC",
+            "locationText": [
+              "Dark Birthday / Game Menu"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "shop": {
+            "shopName": "Dage’s Dark Birthday Shop",
+            "source": "https://aqwwiki.wikidot.com/dage-s-dark-birthday-shop",
+            "npc": null,
+            "map": "Dark Birthday / Game Menu",
+            "price": {
+              "amount": 2000,
+              "currency": "AC",
+              "sourceText": "2,000 AC"
+            }
+          },
+          "acquisitionKind": "ac_purchase",
+          "purchaseKind": "ac_purchase",
+          "verifiedFields": {
+            "shopName": "Dage’s Dark Birthday Shop",
+            "npc": null,
+            "map": "Dark Birthday / Game Menu",
+            "currency": "AC",
+            "price": 2000,
+            "requiredQuest": null,
+            "materials": null,
+            "prerequisites": [],
+            "availability": "seasonal",
+            "sourceUrl": "https://aqwwiki.wikidot.com/infinite-dark-caster-ac",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "infinite-dark-caster-0-ac-collection",
+          "classId": "infinite-dark-caster",
+          "type": "shop",
+          "variantName": "Infinite Dark Caster (0 AC)",
+          "isAvailable": null,
+          "availability": "limited",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [
+            "Có quyền truy cập Dark Rider Chest Pet 2019."
+          ],
+          "notes": [],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac",
+            "linkedSource": "https://aqwwiki.wikidot.com/dark-caster-collection-chest",
+            "priceText": "0 AC",
+            "locationText": [
+              "Dark Rider Chest Pet 2019"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "shop": {
+            "shopName": "Dark Caster Collection Chest",
+            "source": "https://aqwwiki.wikidot.com/dark-caster-collection-chest",
+            "npc": null,
+            "map": "Dark Rider Chest Pet 2019",
+            "price": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC"
+            }
+          },
+          "acquisitionKind": "ac_purchase",
+          "purchaseKind": "ac_purchase",
+          "verifiedFields": {
+            "shopName": "Dark Caster Collection Chest",
+            "npc": null,
+            "map": "Dark Rider Chest Pet 2019",
+            "currency": "AC",
+            "price": 0,
+            "requiredQuest": null,
+            "materials": null,
+            "prerequisites": [
+              "Có quyền truy cập Dark Rider Chest Pet 2019."
+            ],
+            "availability": "limited",
+            "sourceUrl": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "infinite-dark-caster-0-ac-quest-evolved",
+          "classId": "infinite-dark-caster",
+          "type": "quest",
+          "variantName": "Infinite Dark Caster (0 AC)",
+          "isAvailable": null,
+          "availability": "limited",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [
+            "Giữ Evolved Dark Caster với ít nhất 1 Class Point."
+          ],
+          "notes": [
+            "Nộp Bone Sigil ×1."
+          ],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac",
+            "linkedSource": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+            "priceText": null,
+            "locationText": [
+              "Underworld"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "quest": {
+            "questId": "infinite-dark-caster-0-ac-quest-evolved",
+            "questName": "Unlock the Infinite Dark Caster (Evolved)",
+            "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+            "npc": "Dage the Evil (NPC)",
+            "map": "Underworld",
+            "prerequisites": [
+              "Giữ Evolved Dark Caster với ít nhất 1 Class Point."
+            ],
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "bone-sigil",
+                  "name": "Bone Sigil",
+                  "quantity": 1,
+                  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/bone-sigil"
+                }
+              ]
+            },
+            "reward": "Infinite Dark Caster (0 AC)"
+          },
+          "acquisitionKind": "quest_reward",
+          "purchaseKind": null,
+          "verifiedFields": {
+            "shopName": null,
+            "npc": "Dage the Evil (NPC)",
+            "map": "Underworld",
+            "currency": null,
+            "price": null,
+            "requiredQuest": "Unlock the Infinite Dark Caster (Evolved)",
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "bone-sigil",
+                  "name": "Bone Sigil",
+                  "quantity": 1,
+                  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/bone-sigil"
+                }
+              ]
+            },
+            "prerequisites": [
+              "Giữ Evolved Dark Caster với ít nhất 1 Class Point."
+            ],
+            "availability": "limited",
+            "sourceUrl": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "infinite-dark-caster-0-ac-quest-legion",
+          "classId": "infinite-dark-caster",
+          "type": "quest",
+          "variantName": "Infinite Dark Caster (0 AC)",
+          "isAvailable": null,
+          "availability": "limited",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [
+            "Giữ Legion Evolved Dark Caster (Class) với ít nhất 1 Class Point."
+          ],
+          "notes": [
+            "Nộp Bone Sigil ×1."
+          ],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac",
+            "linkedSource": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+            "priceText": null,
+            "locationText": [
+              "Underworld"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "quest": {
+            "questId": "infinite-dark-caster-0-ac-quest-legion",
+            "questName": "Unlock the Infinite Dark Caster (Legion)",
+            "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+            "npc": "Dage the Evil (NPC)",
+            "map": "Underworld",
+            "prerequisites": [
+              "Giữ Legion Evolved Dark Caster (Class) với ít nhất 1 Class Point."
+            ],
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "bone-sigil",
+                  "name": "Bone Sigil",
+                  "quantity": 1,
+                  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/bone-sigil"
+                }
+              ]
+            },
+            "reward": "Infinite Dark Caster (0 AC)"
+          },
+          "acquisitionKind": "quest_reward",
+          "purchaseKind": null,
+          "verifiedFields": {
+            "shopName": null,
+            "npc": "Dage the Evil (NPC)",
+            "map": "Underworld",
+            "currency": null,
+            "price": null,
+            "requiredQuest": "Unlock the Infinite Dark Caster (Legion)",
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "bone-sigil",
+                  "name": "Bone Sigil",
+                  "quantity": 1,
+                  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/bone-sigil"
+                }
+              ]
+            },
+            "prerequisites": [
+              "Giữ Legion Evolved Dark Caster (Class) với ít nhất 1 Class Point."
+            ],
+            "availability": "limited",
+            "sourceUrl": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac",
+            "verificationStatus": "verified"
+          }
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedPages": [
+        "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+        "https://aqwwiki.wikidot.com/undead-legion-merge",
+        "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+        "https://aqwwiki.wikidot.com/infinite-dark-caster-ac",
+        "https://aqwwiki.wikidot.com/dage-s-dark-birthday-shop",
+        "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac",
+        "https://aqwwiki.wikidot.com/dark-caster-collection-chest",
+        "https://aqwwiki.wikidot.com/dage-the-evil-s-quests"
+      ],
+      "issues": []
+    },
+    "immortal-dark-caster": {
+      "classId": "immortal-dark-caster",
+      "methods": [
+        {
+          "id": "immortal-dark-caster-ac-birthday",
+          "classId": "immortal-dark-caster",
+          "type": "shop",
+          "variantName": "Immortal Dark Caster (Class) (AC)",
+          "isAvailable": null,
+          "availability": "seasonal",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [],
+          "notes": [],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac",
+            "linkedSource": "https://aqwwiki.wikidot.com/dage-s-dark-birthday-shop",
+            "priceText": "2,000 AC",
+            "locationText": [
+              "Dark Birthday / Game Menu"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "shop": {
+            "shopName": "Dage’s Dark Birthday Shop",
+            "source": "https://aqwwiki.wikidot.com/dage-s-dark-birthday-shop",
+            "npc": null,
+            "map": "Dark Birthday / Game Menu",
+            "price": {
+              "amount": 2000,
+              "currency": "AC",
+              "sourceText": "2,000 AC"
+            }
+          },
+          "acquisitionKind": "ac_purchase",
+          "purchaseKind": "ac_purchase",
+          "verifiedFields": {
+            "shopName": "Dage’s Dark Birthday Shop",
+            "npc": null,
+            "map": "Dark Birthday / Game Menu",
+            "currency": "AC",
+            "price": 2000,
+            "requiredQuest": null,
+            "materials": null,
+            "prerequisites": [],
+            "availability": "seasonal",
+            "sourceUrl": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "immortal-dark-caster-0-ac-chest",
+          "classId": "immortal-dark-caster",
+          "type": "shop",
+          "variantName": "Immortal Dark Caster (Class) (0 AC)",
+          "isAvailable": null,
+          "availability": "limited",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [
+            "Có quyền truy cập Dark Rider Chest Pet 2019."
+          ],
+          "notes": [],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac",
+            "linkedSource": "https://aqwwiki.wikidot.com/dark-caster-collection-chest",
+            "priceText": "0 AC",
+            "locationText": [
+              "Dark Rider Chest Pet 2019"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "shop": {
+            "shopName": "Dark Caster Collection Chest",
+            "source": "https://aqwwiki.wikidot.com/dark-caster-collection-chest",
+            "npc": null,
+            "map": "Dark Rider Chest Pet 2019",
+            "price": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC"
+            }
+          },
+          "acquisitionKind": "ac_purchase",
+          "purchaseKind": "ac_purchase",
+          "verifiedFields": {
+            "shopName": "Dark Caster Collection Chest",
+            "npc": null,
+            "map": "Dark Rider Chest Pet 2019",
+            "currency": "AC",
+            "price": 0,
+            "requiredQuest": null,
+            "materials": null,
+            "prerequisites": [
+              "Có quyền truy cập Dark Rider Chest Pet 2019."
+            ],
+            "availability": "limited",
+            "sourceUrl": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "immortal-dark-caster-0-ac-quest",
+          "classId": "immortal-dark-caster",
+          "type": "quest",
+          "variantName": "Immortal Dark Caster (Class) (0 AC)",
+          "isAvailable": null,
+          "availability": "limited",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [
+            "Giữ Dark Caster (Class) với ít nhất 1 Class Point."
+          ],
+          "notes": [
+            "Mở panel Dark Caster Classes của Dage.",
+            "Nộp Bone Sigil ×1."
+          ],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac",
+            "linkedSource": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+            "priceText": null,
+            "locationText": [
+              "Dark Birthday / Underworld"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "quest": {
+            "questId": "immortal-dark-caster-0-ac-quest",
+            "questName": "Unlock the Immortal Dark Caster",
+            "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+            "npc": "Dage the Evil (NPC)",
+            "map": "Dark Birthday / Underworld",
+            "prerequisites": [
+              "Giữ Dark Caster (Class) với ít nhất 1 Class Point."
+            ],
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "bone-sigil",
+                  "name": "Bone Sigil",
+                  "quantity": 1,
+                  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/bone-sigil"
+                }
+              ]
+            },
+            "reward": "Immortal Dark Caster (Class) (0 AC)"
+          },
+          "acquisitionKind": "quest_reward",
+          "purchaseKind": null,
+          "verifiedFields": {
+            "shopName": null,
+            "npc": "Dage the Evil (NPC)",
+            "map": "Dark Birthday / Underworld",
+            "currency": null,
+            "price": null,
+            "requiredQuest": "Unlock the Immortal Dark Caster",
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "bone-sigil",
+                  "name": "Bone Sigil",
+                  "quantity": 1,
+                  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/bone-sigil"
+                }
+              ]
+            },
+            "prerequisites": [
+              "Giữ Dark Caster (Class) với ít nhất 1 Class Point."
+            ],
+            "availability": "limited",
+            "sourceUrl": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "original-dark-caster-quest",
+          "classId": "immortal-dark-caster",
+          "type": "quest",
+          "variantName": "Dark Caster (Class)",
+          "isAvailable": null,
+          "availability": "limited",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/dark-caster-class",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [
+            "Giữ Classic Dark Caster (armor) trong kho."
+          ],
+          "notes": [
+            "Nộp Legion Token ×200, Tasty Cookie ×1."
+          ],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/dark-caster-class",
+            "linkedSource": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+            "priceText": null,
+            "locationText": [
+              "Underworld"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "quest": {
+            "questId": "original-dark-caster-quest",
+            "questName": "Obtain the Dark Caster Class",
+            "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+            "npc": "Dage the Evil (NPC)",
+            "map": "Underworld",
+            "prerequisites": [
+              "Giữ Classic Dark Caster (armor) trong kho."
+            ],
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "legion-token",
+                  "name": "Legion Token",
+                  "quantity": 200,
+                  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/legion-token"
+                },
+                {
+                  "kind": "item",
+                  "itemId": "tasty-cookie",
+                  "name": "Tasty Cookie",
+                  "quantity": 1,
+                  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/tasty-cookie"
+                }
+              ]
+            },
+            "reward": "Dark Caster (Class)"
+          },
+          "acquisitionKind": "quest_reward",
+          "purchaseKind": null,
+          "verifiedFields": {
+            "shopName": null,
+            "npc": "Dage the Evil (NPC)",
+            "map": "Underworld",
+            "currency": null,
+            "price": null,
+            "requiredQuest": "Obtain the Dark Caster Class",
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "legion-token",
+                  "name": "Legion Token",
+                  "quantity": 200,
+                  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/legion-token"
+                },
+                {
+                  "kind": "item",
+                  "itemId": "tasty-cookie",
+                  "name": "Tasty Cookie",
+                  "quantity": 1,
+                  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/tasty-cookie"
+                }
+              ]
+            },
+            "prerequisites": [
+              "Giữ Classic Dark Caster (armor) trong kho."
+            ],
+            "availability": "limited",
+            "sourceUrl": "https://aqwwiki.wikidot.com/dark-caster-class",
+            "verificationStatus": "verified"
+          }
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedPages": [
+        "https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac",
+        "https://aqwwiki.wikidot.com/dage-s-dark-birthday-shop",
+        "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac",
+        "https://aqwwiki.wikidot.com/dark-caster-collection-chest",
+        "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+        "https://aqwwiki.wikidot.com/dark-caster-class"
+      ],
+      "issues": []
+    },
+    "timeless-dark-caster": {
+      "classId": "timeless-dark-caster",
+      "methods": [
+        {
+          "id": "timeless-dark-caster-ac-birthday",
+          "classId": "timeless-dark-caster",
+          "type": "shop",
+          "variantName": "Timeless Dark Caster (AC)",
+          "isAvailable": null,
+          "availability": "seasonal",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-ac",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [],
+          "notes": [],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/timeless-dark-caster-ac",
+            "linkedSource": "https://aqwwiki.wikidot.com/dage-s-dark-birthday-shop",
+            "priceText": "2,000 AC",
+            "locationText": [
+              "Dark Birthday / Game Menu"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "shop": {
+            "shopName": "Dage’s Dark Birthday Shop",
+            "source": "https://aqwwiki.wikidot.com/dage-s-dark-birthday-shop",
+            "npc": null,
+            "map": "Dark Birthday / Game Menu",
+            "price": {
+              "amount": 2000,
+              "currency": "AC",
+              "sourceText": "2,000 AC"
+            }
+          },
+          "acquisitionKind": "ac_purchase",
+          "purchaseKind": "ac_purchase",
+          "verifiedFields": {
+            "shopName": "Dage’s Dark Birthday Shop",
+            "npc": null,
+            "map": "Dark Birthday / Game Menu",
+            "currency": "AC",
+            "price": 2000,
+            "requiredQuest": null,
+            "materials": null,
+            "prerequisites": [],
+            "availability": "seasonal",
+            "sourceUrl": "https://aqwwiki.wikidot.com/timeless-dark-caster-ac",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "timeless-dark-caster-0-ac-chest",
+          "classId": "timeless-dark-caster",
+          "type": "shop",
+          "variantName": "Timeless Dark Caster (0 AC)",
+          "isAvailable": null,
+          "availability": "limited",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-0-ac",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [
+            "Có quyền truy cập Dark Rider Chest Pet 2019."
+          ],
+          "notes": [],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/timeless-dark-caster-0-ac",
+            "linkedSource": "https://aqwwiki.wikidot.com/dark-caster-collection-chest",
+            "priceText": "0 AC",
+            "locationText": [
+              "Dark Rider Chest Pet 2019"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "shop": {
+            "shopName": "Dark Caster Collection Chest",
+            "source": "https://aqwwiki.wikidot.com/dark-caster-collection-chest",
+            "npc": null,
+            "map": "Dark Rider Chest Pet 2019",
+            "price": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC"
+            }
+          },
+          "acquisitionKind": "ac_purchase",
+          "purchaseKind": "ac_purchase",
+          "verifiedFields": {
+            "shopName": "Dark Caster Collection Chest",
+            "npc": null,
+            "map": "Dark Rider Chest Pet 2019",
+            "currency": "AC",
+            "price": 0,
+            "requiredQuest": null,
+            "materials": null,
+            "prerequisites": [
+              "Có quyền truy cập Dark Rider Chest Pet 2019."
+            ],
+            "availability": "limited",
+            "sourceUrl": "https://aqwwiki.wikidot.com/timeless-dark-caster-0-ac",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "timeless-dark-caster-arcane-quest",
+          "classId": "timeless-dark-caster",
+          "type": "quest",
+          "variantName": "Timeless Dark Caster (Quest)",
+          "isAvailable": null,
+          "availability": "limited",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [
+            "Giữ Arcane Dark Caster với ít nhất 1 Class Point."
+          ],
+          "notes": [
+            "Mở panel Dark Caster Classes của Dage.",
+            "Nộp Bone Sigil ×1."
+          ],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest",
+            "linkedSource": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+            "priceText": null,
+            "locationText": [
+              "Dark Birthday / Underworld"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "quest": {
+            "questId": "timeless-dark-caster-arcane-quest",
+            "questName": "Unlock the Timeless Dark Caster (Arcane)",
+            "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+            "npc": "Dage the Evil (NPC)",
+            "map": "Dark Birthday / Underworld",
+            "prerequisites": [
+              "Giữ Arcane Dark Caster với ít nhất 1 Class Point."
+            ],
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "bone-sigil",
+                  "name": "Bone Sigil",
+                  "quantity": 1,
+                  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/bone-sigil"
+                }
+              ]
+            },
+            "reward": "Timeless Dark Caster (Quest)"
+          },
+          "acquisitionKind": "quest_reward",
+          "purchaseKind": null,
+          "verifiedFields": {
+            "shopName": null,
+            "npc": "Dage the Evil (NPC)",
+            "map": "Dark Birthday / Underworld",
+            "currency": null,
+            "price": null,
+            "requiredQuest": "Unlock the Timeless Dark Caster (Arcane)",
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "bone-sigil",
+                  "name": "Bone Sigil",
+                  "quantity": 1,
+                  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/bone-sigil"
+                }
+              ]
+            },
+            "prerequisites": [
+              "Giữ Arcane Dark Caster với ít nhất 1 Class Point."
+            ],
+            "availability": "limited",
+            "sourceUrl": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "timeless-dark-caster-mystical-quest",
+          "classId": "timeless-dark-caster",
+          "type": "quest",
+          "variantName": "Timeless Dark Caster (Quest)",
+          "isAvailable": null,
+          "availability": "limited",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [
+            "Giữ Mystical Dark Caster với ít nhất 1 Class Point."
+          ],
+          "notes": [
+            "Mở panel Dark Caster Classes của Dage.",
+            "Nộp Bone Sigil ×1."
+          ],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest",
+            "linkedSource": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+            "priceText": null,
+            "locationText": [
+              "Dark Birthday / Underworld"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "quest": {
+            "questId": "timeless-dark-caster-mystical-quest",
+            "questName": "Unlock the Timeless Dark Caster (Mystical)",
+            "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+            "npc": "Dage the Evil (NPC)",
+            "map": "Dark Birthday / Underworld",
+            "prerequisites": [
+              "Giữ Mystical Dark Caster với ít nhất 1 Class Point."
+            ],
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "bone-sigil",
+                  "name": "Bone Sigil",
+                  "quantity": 1,
+                  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/bone-sigil"
+                }
+              ]
+            },
+            "reward": "Timeless Dark Caster (Quest)"
+          },
+          "acquisitionKind": "quest_reward",
+          "purchaseKind": null,
+          "verifiedFields": {
+            "shopName": null,
+            "npc": "Dage the Evil (NPC)",
+            "map": "Dark Birthday / Underworld",
+            "currency": null,
+            "price": null,
+            "requiredQuest": "Unlock the Timeless Dark Caster (Mystical)",
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "bone-sigil",
+                  "name": "Bone Sigil",
+                  "quantity": 1,
+                  "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/bone-sigil"
+                }
+              ]
+            },
+            "prerequisites": [
+              "Giữ Mystical Dark Caster với ít nhất 1 Class Point."
+            ],
+            "availability": "limited",
+            "sourceUrl": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "arcane-dark-caster-march-2016",
+          "classId": "timeless-dark-caster",
+          "type": "shop",
+          "variantName": "Arcane Dark Caster",
+          "isAvailable": false,
+          "availability": "legacy",
+          "verificationStatus": "verified",
+          "detailsStatus": "partial",
+          "source": "https://aqwwiki.wikidot.com/arcane-dark-caster",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [],
+          "notes": [
+            "Nguồn lịch sử của biến thể Rare. Shop này không được xác nhận còn bán vật phẩm."
+          ],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/arcane-dark-caster",
+            "linkedSource": "https://aqwwiki.wikidot.com/march-rares-2016",
+            "priceText": "2,000 AC",
+            "locationText": [
+              "Game Menu"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "shop": {
+            "shopName": "March Rares 2016",
+            "source": "https://aqwwiki.wikidot.com/march-rares-2016",
+            "npc": null,
+            "map": "Game Menu",
+            "price": {
+              "amount": 2000,
+              "currency": "AC",
+              "sourceText": "2,000 AC"
+            }
+          },
+          "acquisitionKind": "ac_purchase",
+          "purchaseKind": "ac_purchase",
+          "verifiedFields": {
+            "shopName": "March Rares 2016",
+            "npc": null,
+            "map": "Game Menu",
+            "currency": "AC",
+            "price": 2000,
+            "requiredQuest": null,
+            "materials": null,
+            "prerequisites": [],
+            "availability": "legacy",
+            "sourceUrl": "https://aqwwiki.wikidot.com/arcane-dark-caster",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "mystical-dark-caster-arcane-merge",
+          "classId": "timeless-dark-caster",
+          "type": "merge",
+          "variantName": "Mystical Dark Caster",
+          "isAvailable": null,
+          "availability": "limited",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/mystical-dark-caster",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [],
+          "notes": [
+            "Arcane Paragon Pet cấp Arcane Class Token qua một trong bốn quest sở hữu armor: Arcane Dark Caster Armor (AC), Shadowed Dark Gunner (AC), Shadowcraft Dark Gunner hoặc Shadowy Dark Gunner.",
+            "Quest tương ứng nộp 1 Gilded Bone. Nhánh Shadowy Dark Gunner còn nộp 1 1K AC Token. Đây là chi phí quest lấy token, không phải chi phí merge."
+          ],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/mystical-dark-caster",
+            "linkedSource": "https://aqwwiki.wikidot.com/arcane-caster-merge",
+            "priceText": null,
+            "locationText": [
+              "Underworld"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "merge": {
+            "mergeShop": "Arcane Caster Merge",
+            "source": "https://aqwwiki.wikidot.com/arcane-caster-merge",
+            "npc": "Arcane Paragon Pet (NPC)",
+            "map": "Underworld",
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "arcane-class-token",
+                  "name": "Arcane Class Token",
+                  "quantity": 1,
+                  "source": "https://aqwwiki.wikidot.com/arcane-caster-merge",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/arcane-class-token"
+                }
+              ]
+            },
+            "rawMaterials": [],
+            "prerequisiteItems": [],
+            "requiredQuests": []
+          },
+          "acquisitionKind": "merge",
+          "purchaseKind": null,
+          "verifiedFields": {
+            "shopName": "Arcane Caster Merge",
+            "npc": "Arcane Paragon Pet (NPC)",
+            "map": "Underworld",
+            "currency": null,
+            "price": null,
+            "requiredQuest": null,
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "arcane-class-token",
+                  "name": "Arcane Class Token",
+                  "quantity": 1,
+                  "source": "https://aqwwiki.wikidot.com/arcane-caster-merge",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/arcane-class-token"
+                }
+              ]
+            },
+            "prerequisites": [],
+            "availability": "limited",
+            "sourceUrl": "https://aqwwiki.wikidot.com/mystical-dark-caster",
+            "verificationStatus": "verified"
+          }
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedPages": [
+        "https://aqwwiki.wikidot.com/timeless-dark-caster-ac",
+        "https://aqwwiki.wikidot.com/dage-s-dark-birthday-shop",
+        "https://aqwwiki.wikidot.com/timeless-dark-caster-0-ac",
+        "https://aqwwiki.wikidot.com/dark-caster-collection-chest",
+        "https://aqwwiki.wikidot.com/timeless-dark-caster-quest",
+        "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+        "https://aqwwiki.wikidot.com/arcane-dark-caster",
+        "https://aqwwiki.wikidot.com/march-rares-2016",
+        "https://aqwwiki.wikidot.com/mystical-dark-caster",
+        "https://aqwwiki.wikidot.com/arcane-caster-merge"
+      ],
+      "issues": []
+    },
+    "swordmaster-assassin": {
+      "classId": "swordmaster-assassin",
+      "methods": [
+        {
+          "id": "swordmaster-assassin-ac-birthday",
+          "classId": "swordmaster-assassin",
+          "type": "shop",
+          "variantName": "SwordMaster Assassin (AC)",
+          "isAvailable": null,
+          "availability": "seasonal",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-assassin-ac",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [],
+          "notes": [],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/swordmaster-assassin-ac",
+            "linkedSource": "https://aqwwiki.wikidot.com/dage-s-dark-birthday-shop",
+            "priceText": "2,000 AC",
+            "locationText": [
+              "Dark Birthday / Game Menu"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "shop": {
+            "shopName": "Dage’s Dark Birthday Shop",
+            "source": "https://aqwwiki.wikidot.com/dage-s-dark-birthday-shop",
+            "npc": null,
+            "map": "Dark Birthday / Game Menu",
+            "price": {
+              "amount": 2000,
+              "currency": "AC",
+              "sourceText": "2,000 AC"
+            }
+          },
+          "acquisitionKind": "ac_purchase",
+          "purchaseKind": "ac_purchase",
+          "verifiedFields": {
+            "shopName": "Dage’s Dark Birthday Shop",
+            "npc": null,
+            "map": "Dark Birthday / Game Menu",
+            "currency": "AC",
+            "price": 2000,
+            "requiredQuest": null,
+            "materials": null,
+            "prerequisites": [],
+            "availability": "seasonal",
+            "sourceUrl": "https://aqwwiki.wikidot.com/swordmaster-assassin-ac",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "swordmaster-assassin-0-ac-curiosities",
+          "classId": "swordmaster-assassin",
+          "type": "quest",
+          "variantName": "SwordMaster Assassin (0 AC)",
+          "isAvailable": null,
+          "availability": "limited",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-assassin-0-ac",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [
+            "Giữ BladeMaster Assassin với ít nhất 1 Class Point."
+          ],
+          "notes": [
+            "Quest kiểm vật phẩm sở hữu và Class Point. Không yêu cầu nộp vật phẩm."
+          ],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/swordmaster-assassin-0-ac",
+            "linkedSource": "https://aqwwiki.wikidot.com/swordmaster-s-quests",
+            "priceText": null,
+            "locationText": [
+              "Curiosities"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "quest": {
+            "questId": "swordmaster-assassin-0-ac-curiosities",
+            "questName": "SwordMaster Assassin Class",
+            "source": "https://aqwwiki.wikidot.com/swordmaster-s-quests",
+            "npc": "Catalogue of Oddities",
+            "map": "Curiosities",
+            "prerequisites": [
+              "Giữ BladeMaster Assassin với ít nhất 1 Class Point."
+            ],
+            "materials": null,
+            "reward": "SwordMaster Assassin (0 AC)"
+          },
+          "acquisitionKind": "quest_reward",
+          "purchaseKind": null,
+          "verifiedFields": {
+            "shopName": null,
+            "npc": "Catalogue of Oddities",
+            "map": "Curiosities",
+            "currency": null,
+            "price": null,
+            "requiredQuest": "SwordMaster Assassin Class",
+            "materials": null,
+            "prerequisites": [
+              "Giữ BladeMaster Assassin với ít nhất 1 Class Point."
+            ],
+            "availability": "limited",
+            "sourceUrl": "https://aqwwiki.wikidot.com/swordmaster-assassin-0-ac",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "blademaster-assassin-black-friday",
+          "classId": "swordmaster-assassin",
+          "type": "shop",
+          "variantName": "BladeMaster Assassin",
+          "isAvailable": false,
+          "availability": "legacy",
+          "verificationStatus": "verified",
+          "detailsStatus": "partial",
+          "source": "https://aqwwiki.wikidot.com/blademaster-assassin",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [],
+          "notes": [
+            "Nguồn lịch sử của biến thể Rare. Shop này không được xác nhận còn bán vật phẩm."
+          ],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/blademaster-assassin",
+            "linkedSource": "https://aqwwiki.wikidot.com/black-friday-shop",
+            "priceText": "2,000 AC",
+            "locationText": [
+              "Game Menu"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "shop": {
+            "shopName": "Black Friday Shop",
+            "source": "https://aqwwiki.wikidot.com/black-friday-shop",
+            "npc": null,
+            "map": "Game Menu",
+            "price": {
+              "amount": 2000,
+              "currency": "AC",
+              "sourceText": "2,000 AC"
+            }
+          },
+          "acquisitionKind": "ac_purchase",
+          "purchaseKind": "ac_purchase",
+          "verifiedFields": {
+            "shopName": "Black Friday Shop",
+            "npc": null,
+            "map": "Game Menu",
+            "currency": "AC",
+            "price": 2000,
+            "requiredQuest": null,
+            "materials": null,
+            "prerequisites": [],
+            "availability": "legacy",
+            "sourceUrl": "https://aqwwiki.wikidot.com/blademaster-assassin",
+            "verificationStatus": "verified"
+          }
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedPages": [
+        "https://aqwwiki.wikidot.com/swordmaster-assassin-ac",
+        "https://aqwwiki.wikidot.com/dage-s-dark-birthday-shop",
+        "https://aqwwiki.wikidot.com/swordmaster-assassin-0-ac",
+        "https://aqwwiki.wikidot.com/swordmaster-s-quests",
+        "https://aqwwiki.wikidot.com/blademaster-assassin",
+        "https://aqwwiki.wikidot.com/black-friday-shop"
+      ],
+      "issues": []
+    },
+    "legion-swordmaster-assassin": {
+      "classId": "legion-swordmaster-assassin",
+      "methods": [
+        {
+          "id": "legion-swordmaster-assassin-birthday-merge",
+          "classId": "legion-swordmaster-assassin",
+          "type": "merge",
+          "variantName": "Legion SwordMaster Assassin",
+          "isAvailable": null,
+          "availability": "seasonal",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [],
+          "notes": [],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+            "linkedSource": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+            "priceText": null,
+            "locationText": [
+              "Dark Birthday"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "merge": {
+            "mergeShop": "Dark Birthday Token Merge",
+            "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+            "npc": null,
+            "map": "Dark Birthday",
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "legion-token",
+                  "name": "Legion Token",
+                  "quantity": 5000,
+                  "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/legion-token"
+                },
+                {
+                  "kind": "item",
+                  "itemId": "obsidian-rock",
+                  "name": "Obsidian Rock",
+                  "quantity": 300,
+                  "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/obsidian-rock"
+                }
+              ]
+            },
+            "rawMaterials": [],
+            "prerequisiteItems": [],
+            "requiredQuests": []
+          },
+          "acquisitionKind": "merge",
+          "purchaseKind": null,
+          "verifiedFields": {
+            "shopName": "Dark Birthday Token Merge",
+            "npc": null,
+            "map": "Dark Birthday",
+            "currency": null,
+            "price": null,
+            "requiredQuest": null,
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "legion-token",
+                  "name": "Legion Token",
+                  "quantity": 5000,
+                  "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/legion-token"
+                },
+                {
+                  "kind": "item",
+                  "itemId": "obsidian-rock",
+                  "name": "Obsidian Rock",
+                  "quantity": 300,
+                  "source": "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/obsidian-rock"
+                }
+              ]
+            },
+            "prerequisites": [],
+            "availability": "seasonal",
+            "sourceUrl": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "legion-swordmaster-assassin-curiosities",
+          "classId": "legion-swordmaster-assassin",
+          "type": "quest",
+          "variantName": "Legion SwordMaster Assassin",
+          "isAvailable": null,
+          "availability": "limited",
+          "verificationStatus": "verified",
+          "detailsStatus": "complete",
+          "source": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [
+            "Giữ Legion BladeMaster Assassin với ít nhất 1 Class Point."
+          ],
+          "notes": [
+            "Quest kiểm vật phẩm sở hữu và Class Point. Không yêu cầu nộp vật phẩm."
+          ],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+            "linkedSource": "https://aqwwiki.wikidot.com/swordmaster-s-quests",
+            "priceText": null,
+            "locationText": [
+              "Curiosities"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "quest": {
+            "questId": "legion-swordmaster-assassin-curiosities",
+            "questName": "Legion SwordMaster Assassin Class",
+            "source": "https://aqwwiki.wikidot.com/swordmaster-s-quests",
+            "npc": "Catalogue of Oddities",
+            "map": "Curiosities",
+            "prerequisites": [
+              "Giữ Legion BladeMaster Assassin với ít nhất 1 Class Point."
+            ],
+            "materials": null,
+            "reward": "Legion SwordMaster Assassin"
+          },
+          "acquisitionKind": "quest_reward",
+          "purchaseKind": null,
+          "verifiedFields": {
+            "shopName": null,
+            "npc": "Catalogue of Oddities",
+            "map": "Curiosities",
+            "currency": null,
+            "price": null,
+            "requiredQuest": "Legion SwordMaster Assassin Class",
+            "materials": null,
+            "prerequisites": [
+              "Giữ Legion BladeMaster Assassin với ít nhất 1 Class Point."
+            ],
+            "availability": "limited",
+            "sourceUrl": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "legion-blademaster-assassin-historical-merge",
+          "classId": "legion-swordmaster-assassin",
+          "type": "merge",
+          "variantName": "Legion BladeMaster Assassin",
+          "isAvailable": false,
+          "availability": "legacy",
+          "verificationStatus": "verified",
+          "detailsStatus": "partial",
+          "source": "https://aqwwiki.wikidot.com/legion-blademaster-assassin",
+          "sourceHash": "80295f2a3ed0827444b39f5457d800306956443e7c64f318cf91a9bd55ac6541",
+          "sourceSnapshotPath": "content-sources/class-recovery/phase-03a.json",
+          "prerequisites": [],
+          "notes": [
+            "Nguồn lịch sử của biến thể Rare. Chưa xác nhận còn hàng trong shop."
+          ],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "classPage": "https://aqwwiki.wikidot.com/legion-blademaster-assassin",
+            "linkedSource": "https://aqwwiki.wikidot.com/undead-legion-merge",
+            "priceText": null,
+            "locationText": [
+              "Underworld"
+            ],
+            "issues": [],
+            "format": "reviewed-web-facts",
+            "reviewedAt": "2026-12-02"
+          },
+          "merge": {
+            "mergeShop": "Undead Legion Merge",
+            "source": "https://aqwwiki.wikidot.com/undead-legion-merge",
+            "npc": "Dage the Evil (NPC)",
+            "map": "Underworld",
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "legion-token",
+                  "name": "Legion Token",
+                  "quantity": 5000,
+                  "source": "https://aqwwiki.wikidot.com/undead-legion-merge",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/legion-token"
+                },
+                {
+                  "kind": "item",
+                  "itemId": "obsidian-rock",
+                  "name": "Obsidian Rock",
+                  "quantity": 300,
+                  "source": "https://aqwwiki.wikidot.com/undead-legion-merge",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/obsidian-rock"
+                }
+              ]
+            },
+            "rawMaterials": [],
+            "prerequisiteItems": [],
+            "requiredQuests": []
+          },
+          "acquisitionKind": "merge",
+          "purchaseKind": null,
+          "verifiedFields": {
+            "shopName": "Undead Legion Merge",
+            "npc": "Dage the Evil (NPC)",
+            "map": "Underworld",
+            "currency": null,
+            "price": null,
+            "requiredQuest": null,
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "legion-token",
+                  "name": "Legion Token",
+                  "quantity": 5000,
+                  "source": "https://aqwwiki.wikidot.com/undead-legion-merge",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/legion-token"
+                },
+                {
+                  "kind": "item",
+                  "itemId": "obsidian-rock",
+                  "name": "Obsidian Rock",
+                  "quantity": 300,
+                  "source": "https://aqwwiki.wikidot.com/undead-legion-merge",
+                  "wikiUrl": "https://aqwwiki.wikidot.com/obsidian-rock"
+                }
+              ]
+            },
+            "prerequisites": [],
+            "availability": "legacy",
+            "sourceUrl": "https://aqwwiki.wikidot.com/legion-blademaster-assassin",
+            "verificationStatus": "verified"
+          }
+        }
+      ],
+      "reviewStatus": "reviewed",
+      "reviewedPages": [
+        "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+        "https://aqwwiki.wikidot.com/dark-birthday-token-merge",
+        "https://aqwwiki.wikidot.com/swordmaster-s-quests",
+        "https://aqwwiki.wikidot.com/legion-blademaster-assassin",
+        "https://aqwwiki.wikidot.com/undead-legion-merge"
+      ],
       "issues": []
     }
   }

@@ -1,5 +1,6 @@
 import { ComboContext } from "./ComboContext";
 import aegir from "../../content/classes/aegir-concept.json";
+import guidanceByClass from "../../content/classes/conditional-guidance.json";
 import { selectedComboContent } from "../../lib/class-ui-v12-8.mjs";
 import { comboFlow } from "../../lib/class-presentation.mjs";
 import { TargetEffects } from "./TargetEffects";
@@ -31,6 +32,8 @@ export function ClassCombos({
       .replace(/^[^:\n]{1,42}:\s*/, "")
       .replace(/\s+/g, " ")
       .trim();
+  const guidance = classId && Object.hasOwn(guidanceByClass, classId)
+    ? guidanceByClass[classId as keyof typeof guidanceByClass] : undefined;
   const flows = active ? comboFlow(active) : [];
   const flowText = new Set(flows.map((flow) => canonical(flow.sourceText)));
   const extraNotes = (active?.notes || []).filter((note, index, all) => {
@@ -49,7 +52,15 @@ export function ClassCombos({
           {classId === aegir.id && combos.length === 1 ? active?.title : "Hướng dẫn combo"}
         </h2>
       </div>
-      {active ? (
+      {guidance && (
+        <section className="class-practice-notes" aria-label="Tương tác kỹ năng">
+          <h3>Tương tác kỹ năng đã đối chiếu</h3>
+          <ul>{guidance.notes.map(note => <li key={note}>{note}</li>)}</ul>
+          <p>Chuỗi hoàn chỉnh: chưa xác minh.</p>
+          <a href={guidance.source}>Ghi chú cân bằng Artix · {guidance.date}</a>
+        </section>
+      )}
+      {active && (!guidance || active.verificationStatus !== "needs_review") ? (
         <div className="class-combo-book" data-ui="class-codex">
           {combos.length > 1 && (
             <div
@@ -216,7 +227,7 @@ export function ClassCombos({
             </div>
           </div>
         </div>
-      ) : (
+      ) : !guidance && (
         <div className="class-empty">
           <p>Combo: Chưa xác minh.</p>
         </div>

@@ -35,10 +35,13 @@ test('V11 Boss SSR has one selected preview, three valid recommendations and no 
  }
 });
 test("all published routes ship readable HTML, one h1 and metadata", () => {
+  const recovered = JSON.parse(fs.readFileSync("content-sources/class-recovery/phase-03a.json", "utf8")).profiles;
+  const recoveredPaths = recovered.flatMap(profile => [profile.id, ...profile.aliases].map(id => "/class/" + id));
+  for (const route of recoveredPaths) assert.ok(routes.includes(route), route);
   assert.equal(
     routes.length,
     JSON.parse(fs.readFileSync("src/content/imported/catalog.json", "utf8"))
-      .length + 41 + 1 /* Aegir concept route */ + overlayBosses.length + JSON.parse(fs.readFileSync('src/content/ultra/recovery.json')).bosses.length + JSON.parse(fs.readFileSync('src/content/classes/calendar-extension.json')).profiles.length + JSON.parse(fs.readFileSync('src/content/challenges/catalog.json')).length + 2 + JSON.parse(fs.readFileSync('src/content/farm/index.json')).length + loreRegionSlugs.length,
+      .length + 41 + 1 /* Aegir concept route */ + overlayBosses.length + JSON.parse(fs.readFileSync('src/content/ultra/recovery.json')).bosses.length + JSON.parse(fs.readFileSync('src/content/classes/calendar-extension.json')).profiles.length + JSON.parse(fs.readFileSync('src/content/challenges/catalog.json')).length + 2 + JSON.parse(fs.readFileSync('src/content/farm/index.json')).length + loreRegionSlugs.length + recoveredPaths.length,
   );
   assert.equal(new Set(routes).size, routes.length);
   for (const route of routes) {
@@ -74,6 +77,42 @@ test("unknown route artifact carries 404, recovery and noindex", () => {
   assert.match(html, /Lạc khỏi bản đồ/);
   assert.match(html, /name="robots" content="noindex"/);
   assert.match(html, /href="\/huong-dan"/);
+});
+
+test("the literary pilot and its canon reference both ship on the existing Saga route", () => {
+  const pilot = JSON.parse(fs.readFileSync("content-sources/lore/phase-04b-literary.json", "utf8"));
+  const html = htmlFor(pilot.route);
+  const storyStart = html.indexOf('id="canon-literary-pilot"');
+  const referenceStart = html.indexOf(`id="${pilot.referenceSectionId}"`);
+  assert.ok(storyStart >= 0 && referenceStart > storyStart);
+  const story = html.slice(storyStart, referenceStart);
+  const reader = html.slice(html.indexOf('class="article-page chaos-reader"'), referenceStart);
+  assert.ok(reader.includes(`href="#${pilot.referenceSectionId}"`));
+  assert.ok(reader.includes(pilot.introduction));
+  const escape = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll("'", "&#x27;").replaceAll('"', "&quot;");
+  let previous = -1;
+  for (const chapter of pilot.chapters) {
+    const heading = `<h2 id="${chapter.id}">`;
+    const headingAt = story.indexOf(heading);
+    assert.ok(headingAt > previous, chapter.id);
+    assert.ok(reader.includes(`href="#${chapter.id}"`), chapter.id);
+    assert.ok(story.includes(escape(chapter.title)), chapter.title);
+    previous = headingAt;
+    for (const paragraph of [...chapter.paragraphs, ...(chapter.interlude?.paragraphs ?? [])]) {
+      const mark = `<p id="${paragraph.id}"><span>${escape(paragraph.text)}</span></p>`;
+      const at = story.indexOf(mark);
+      assert.ok(at > previous, paragraph.id);
+      previous = at;
+    }
+  }
+  assert.ok(story.includes('id="pilot-hau-canh-chaos-gate"'));
+  assert.ok(story.includes('id="pilot-qua-rung-va-phe-tich"'));
+  assert.ok(!story.includes('<h4 id="pilot-'));
+  assert.ok(pilot.readingSources.every(source => html.slice(referenceStart).includes(`href="${source.url}"`)));
+  assert.ok(html.slice(referenceStart).includes('id="canon-chiral-mobius"'));
+  assert.ok(html.slice(referenceStart).includes('id="canon-chiral-hydra"'));
+  assert.ok(html.slice(referenceStart).includes('id="canon-chiral-escherion"'));
+  assert.ok(html.slice(referenceStart).includes('href="https://www.aq.com/lore/guides/firstchaoslord"'));
 });
 
 test("migrated reader ships valid initial content and cross-page anchors resolve", () => {
@@ -120,13 +159,26 @@ test("migrated reader ships valid initial content and cross-page anchors resolve
 });
 
 test("reader removes citation panels and obsolete topic return controls", () => {
+  const atlas = JSON.parse(fs.readFileSync("src/content/lore-atlas-canon.json", "utf8"));
   for (const route of routes.filter((r) => r.split("/").length === 3)) {
     const html = htmlFor(route).split('<script id="aqw-page-data"')[0];
     assert(!html.includes('id="nguon"'), route);
     assert(!html.includes('class="source-context"'), route);
     const count = (html.match(/class="guide-topic"/g) || []).length;
     if (count) {
-      assert(html.includes('id="muc-chinh"'), route);
+      if (html.includes('data-lore-region-page=')) {
+        assert.equal(count, 1, route);
+        assert.match(html, /id="lore-region-canon"/, route);
+        const region = atlas[route.split("/").at(-1)];
+        if (region?.related) {
+          for (const reference of [...region.related, ...region.sources])
+            assert.ok(html.includes(`href="${reference.url}"`), `${route} → ${reference.url}`);
+        } else {
+          assert.match(html, /href="\/cot-truyen\/the-13-lords-of-chaos-saga#canon-breakstone-chiral-valley"/, route);
+        }
+      } else {
+        assert(html.includes('id="muc-chinh"'), route);
+      }
       assert.equal(
         (html.match(/class="topic-return" href="#muc-chinh"/g) || []).length,
         0,
@@ -162,7 +214,9 @@ test("Ultra routes render inspection tabs, scoped quest inputs and truthful asse
   assert.match(html, /THÔNG SỐ/);
   assert.match(html, /KỸ NĂNG/);
   assert.match(html, /Thông số Monster/);
-  assert.equal((html.match(/class="ultra-team-toggle"/g) || []).length, 2);
+  assert.equal((html.match(/aria-label="Chọn đội hình"/g) || []).length, 1);
+  const renderedText = html.replaceAll("<!-- -->", "");
+  assert.deepEqual([...renderedText.matchAll(/>Team (\d+)<\/button>/g)].map((match) => match[1]), ["1", "2"]);
   assert.match(html, /Nhật ký tuần/);
   assert(!html.includes('Quest lặp không tính vào mốc vĩnh viễn'));
   assert.match(html, /aria-label="Cuộn lên đầu trang"/);
@@ -200,15 +254,20 @@ test("Lore atlas hotspot, mobile links and regional prerender", () => {
     assert.ok(routes.includes(route), route);
     const offMap = ["battleon", "swordhaven", "shadowfall"];
     assert.equal(home.includes('data-lore-pin="' + slug + '"'), !offMap.includes(slug), route);
-    assert.equal(
-      home.includes('data-lore-region="' + slug + '"'),
-      !offMap.includes(slug),
-      route,
-    );
+    assert.ok(home.includes('data-lore-region="' + slug + '"'), route);
     const page = htmlFor(route);
     assert.ok(page.includes('data-lore-region-page="' + slug + '"'), route);
     assert.ok(page.includes('href="/#ban-do-lore"'), route);
     assert.doesNotMatch(page, /Lạc khỏi bản đồ/);
+    const atlas = JSON.parse(fs.readFileSync("src/content/lore-atlas-canon.json", "utf8"))[slug];
+    if (atlas) {
+      assert.match(page, /id="lore-region-canon"/);
+      for (const source of atlas.sources) assert.ok(page.includes(source.url), route);
+      if (atlas.artwork) {
+        assert.ok(page.includes(atlas.artwork.path), route);
+        assert.ok(fs.existsSync("dist" + atlas.artwork.path), route);
+      }
+    }
   }
 });
 

@@ -1,0 +1,671 @@
+{
+  "checkedAt": "2026-12-02",
+  "policy": "https://www.artix.com/community/brand-and-assets-usage/",
+  "profiles": {
+    "swordmaster": {
+      "source": "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+      "name": "SwordMaster",
+      "portraitCandidates": [
+        "https://i.imgur.com/G2YkurI.png",
+        "https://i.imgur.com/dj59Vkn.png"
+      ],
+      "skills": {
+        "skill-1": {
+          "name": "Nukitsuke",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Auto_Attack.png",
+          "iconAssetId": "skill-icon-afaf85956c69ad1e5e64"
+        },
+        "skill-2": {
+          "name": "Bladefury",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill125.png",
+          "iconAssetId": "skill-icon-3b55427146566b08dec2"
+        },
+        "skill-3": {
+          "name": "Uke Negashi",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill126.png",
+          "iconAssetId": "skill-icon-e98c959aaada1e5adea5"
+        },
+        "skill-4": {
+          "name": "Sever",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill127.png",
+          "iconAssetId": "skill-icon-a55c8e12d07e942cc10d"
+        },
+        "skill-5": {
+          "name": "Nukiuchi",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill128.png",
+          "iconAssetId": "skill-icon-5742c7c6a61f586e89d7"
+        },
+        "passive-keen-reflexes": {
+          "name": "Keen Reflexes",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+          "iconAssetId": "skill-icon-889384c7ed136fa4f7a6"
+        },
+        "passive-technique": {
+          "name": "Technique",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+          "iconAssetId": "skill-icon-889384c7ed136fa4f7a6"
+        },
+        "passive-tanden": {
+          "name": "Tanden",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+          "iconAssetId": "skill-icon-889384c7ed136fa4f7a6"
+        }
+      },
+      "sourceHash": "8563b302ca3f0ae9bd7e1868e0bcb118ec39344274021f3d6b1c304fec39c299"
+    },
+    "infinite-dark-caster": {
+      "source": "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+      "name": "Infinite Dark Caster",
+      "portraitCandidates": [
+        "https://i.imgur.com/NPZUz6Y.png",
+        "https://i.imgur.com/lJync34.png"
+      ],
+      "skills": {
+        "skill-1": {
+          "name": "Dark Pulse",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Auto_Attack.png",
+          "iconAssetId": "skill-icon-afaf85956c69ad1e5e64"
+        },
+        "skill-2": {
+          "name": "Overshadowed",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill01.png",
+          "iconAssetId": "skill-icon-e48be9da4b719557f55a"
+        },
+        "skill-3": {
+          "name": "Onyx Combustion",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill30.png",
+          "iconAssetId": "skill-icon-ee6289e5f400312ffecc"
+        },
+        "skill-4": {
+          "name": "Stygian Pact",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill85.png",
+          "iconAssetId": "skill-icon-0c57d2fc963dc6d7f34f"
+        },
+        "skill-5": {
+          "name": "Soul Scourge",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill03.png",
+          "iconAssetId": "skill-icon-2f2430e32dee271298a1"
+        },
+        "passive-dark-vision": {
+          "name": "Dark Vision",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+          "iconAssetId": "skill-icon-889384c7ed136fa4f7a6"
+        },
+        "passive-umbral-cloak": {
+          "name": "Umbral Cloak",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+          "iconAssetId": "skill-icon-889384c7ed136fa4f7a6"
+        },
+        "passive-souls-for-the-legion": {
+          "name": "Souls for the Legion",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+          "iconAssetId": "skill-icon-889384c7ed136fa4f7a6"
+        }
+      },
+      "sourceHash": "4f30381bd6dbe5a57ceed5b608650ac61707e2f84258666a39dea19cfddade19"
+    },
+    "immortal-dark-caster": {
+      "source": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac",
+      "name": "Immortal Dark Caster",
+      "portraitCandidates": [
+        "https://i.imgur.com/DeERdRC.png",
+        "https://i.imgur.com/dbguO0a.png"
+      ],
+      "skills": {
+        "skill-1": {
+          "name": "Dark Pulse",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Auto_Attack.png",
+          "iconAssetId": "skill-icon-afaf85956c69ad1e5e64"
+        },
+        "skill-2": {
+          "name": "Soul Grasp",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill18.png",
+          "iconAssetId": "skill-icon-2bcb09d08d0de9a11292"
+        },
+        "skill-3": {
+          "name": "Shadow Bolt",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill28.png",
+          "iconAssetId": "skill-icon-1f4f13a65fa4defbef30"
+        },
+        "skill-4": {
+          "name": "Forbidden Rite",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill23.png",
+          "iconAssetId": "skill-icon-ee09b1eb4c0f801516e5"
+        },
+        "passive-speed-of-darkness": {
+          "name": "Speed of Darkness",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+          "iconAssetId": "skill-icon-889384c7ed136fa4f7a6"
+        },
+        "passive-dark-pact": {
+          "name": "Dark Pact",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+          "iconAssetId": "skill-icon-889384c7ed136fa4f7a6"
+        },
+        "skill-5": {
+          "name": "Legion Strike",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill90.png",
+          "iconAssetId": "skill-icon-a2984089b2467ebc94b2"
+        },
+        "passive-stygian-blessing": {
+          "name": "Stygian Blessing",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+          "iconAssetId": "skill-icon-889384c7ed136fa4f7a6"
+        }
+      },
+      "sourceHash": "7aee1312c2d53f0c0cdc5850a2477297c07a224c1a2c465cc88a2b0b7798eb36"
+    },
+    "timeless-dark-caster": {
+      "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-ac",
+      "name": "Timeless Dark Caster",
+      "portraitCandidates": [
+        "https://i.imgur.com/cg1j9f8.png",
+        "https://i.imgur.com/fTzFIGo.png"
+      ],
+      "skills": {
+        "skill-1": {
+          "name": "Dark Pulse",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Auto_Attack.png",
+          "iconAssetId": "skill-icon-afaf85956c69ad1e5e64"
+        },
+        "skill-2": {
+          "name": "Envelop in Darkness",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill178.png",
+          "iconAssetId": "skill-icon-26518a6e6e76477421d2"
+        },
+        "skill-3": {
+          "name": "Dark Leech",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill179.png",
+          "iconAssetId": "skill-icon-7414b2cad7106f8c17ec"
+        },
+        "skill-4": {
+          "name": "Summon Arcane Shadow Minion",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill180.png",
+          "iconAssetId": "skill-icon-a3f3d975324c688fe657"
+        },
+        "passive-shadow-skin": {
+          "name": "Shadow Skin",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+          "iconAssetId": "skill-icon-889384c7ed136fa4f7a6"
+        },
+        "passive-arcane-focus": {
+          "name": "Arcane Focus",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+          "iconAssetId": "skill-icon-889384c7ed136fa4f7a6"
+        },
+        "skill-5": {
+          "name": "Arcane Overwhelming",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill181.png",
+          "iconAssetId": "skill-icon-0fed2143ab3efa29ccb7"
+        },
+        "passive-arcane-reserves": {
+          "name": "Arcane Reserves",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+          "iconAssetId": "skill-icon-889384c7ed136fa4f7a6"
+        }
+      },
+      "sourceHash": "bfdde9e54e03d224298f5c71877c64d19658da85c718e9a392d74788b7fbd957"
+    },
+    "swordmaster-assassin": {
+      "source": "https://aqwwiki.wikidot.com/swordmaster-assassin-ac",
+      "name": "SwordMaster Assassin",
+      "portraitCandidates": [
+        "https://i.imgur.com/G2YkurI.png",
+        "https://i.imgur.com/dj59Vkn.png"
+      ],
+      "skills": {
+        "skill-1": {
+          "name": "Nukitsuke",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Auto_Attack.png",
+          "iconAssetId": "skill-icon-afaf85956c69ad1e5e64"
+        },
+        "skill-2": {
+          "name": "Simple Solution",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill170.png",
+          "iconAssetId": "skill-icon-7d847a4b1cfcad3a4c79"
+        },
+        "skill-3": {
+          "name": "Umbral Shuriken",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill115.png",
+          "iconAssetId": "skill-icon-9225dd7a1561a2e12a73"
+        },
+        "skill-4": {
+          "name": "Death's Dance",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill169.png",
+          "iconAssetId": "skill-icon-8b2ae1a40a412c2ebdff"
+        },
+        "passive-kyushojutsu": {
+          "name": "Kyushojutsu",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+          "iconAssetId": "skill-icon-889384c7ed136fa4f7a6"
+        },
+        "passive-zanshin": {
+          "name": "Zanshin",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+          "iconAssetId": "skill-icon-889384c7ed136fa4f7a6"
+        },
+        "skill-5": {
+          "name": "Iaijutsu",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill128.png",
+          "iconAssetId": "skill-icon-5742c7c6a61f586e89d7"
+        },
+        "passive-taihenjutsu": {
+          "name": "Taihenjutsu",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+          "iconAssetId": "skill-icon-889384c7ed136fa4f7a6"
+        }
+      },
+      "sourceHash": "d16f9b0ce1006a48a32a4295bf55e647625d58b4ec7c564f40a8c8129dd33631"
+    },
+    "legion-swordmaster-assassin": {
+      "source": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+      "name": "Legion SwordMaster Assassin",
+      "portraitCandidates": [
+        "https://i.imgur.com/G2YkurI.png",
+        "https://i.imgur.com/dj59Vkn.png"
+      ],
+      "skills": {
+        "skill-1": {
+          "name": "Nukitsuke",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Auto_Attack.png",
+          "iconAssetId": "skill-icon-afaf85956c69ad1e5e64"
+        },
+        "skill-2": {
+          "name": "Consuming Blades",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill176.png",
+          "iconAssetId": "skill-icon-ec51c06611a02362564f"
+        },
+        "skill-3": {
+          "name": "Dark Mantle",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill177.png",
+          "iconAssetId": "skill-icon-f6dc0c37a38695cb7fa2"
+        },
+        "skill-4": {
+          "name": "River of Blood",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill175.png",
+          "iconAssetId": "skill-icon-b03ae83a1a423a0cef89"
+        },
+        "passive-legions-boon": {
+          "name": "Legion's Boon",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+          "iconAssetId": "skill-icon-889384c7ed136fa4f7a6"
+        },
+        "passive-requiem": {
+          "name": "Requiem",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+          "iconAssetId": "skill-icon-889384c7ed136fa4f7a6"
+        },
+        "skill-5": {
+          "name": "Diminished Steel",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill128.png",
+          "iconAssetId": "skill-icon-5742c7c6a61f586e89d7"
+        },
+        "passive-assassins-discretion": {
+          "name": "Assassin's Discretion",
+          "originalImageUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+          "iconAssetId": "skill-icon-889384c7ed136fa4f7a6"
+        }
+      },
+      "sourceHash": "058f8cc3ad9fc84484a7b9274b0e0b4c37d29439106701d8a01d1f8bcdfd6080"
+    }
+  },
+  "assets": [
+    {
+      "id": "skill-icon-afaf85956c69ad1e5e64",
+      "imagePath": "/images/aqw/class-skills/afaf85956c69ad1e5e64e006.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Auto_Attack.png",
+      "sha256": "afaf85956c69ad1e5e64e006c0adecd3c384f8d69af6d2d4100434b47b52f801",
+      "width": 83,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC"
+    },
+    {
+      "imagePath": "/images/aqw/class-skills/3b55427146566b08dec2a9.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill125.png",
+      "sha256": "3b55427146566b08dec2a9b6addcae841e33cdfdd37372bef24ed10e60dff000",
+      "width": 83,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC",
+      "id": "skill-icon-3b55427146566b08dec2"
+    },
+    {
+      "imagePath": "/images/aqw/class-skills/e98c959aaada1e5adea578.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill126.png",
+      "sha256": "e98c959aaada1e5adea5782606821b4304a9d6a27a16701ad0e5467c99cd2d0d",
+      "width": 83,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC",
+      "id": "skill-icon-e98c959aaada1e5adea5"
+    },
+    {
+      "imagePath": "/images/aqw/class-skills/a55c8e12d07e942cc10d97.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill127.png",
+      "sha256": "a55c8e12d07e942cc10d9701e4af05312e9a1db7e72b605fdd418de6dc2d1294",
+      "width": 83,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC",
+      "id": "skill-icon-a55c8e12d07e942cc10d"
+    },
+    {
+      "imagePath": "/images/aqw/class-skills/5742c7c6a61f586e89d707.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill128.png",
+      "sha256": "5742c7c6a61f586e89d707f91e5bea7c3906443cca61a3ab750705fe6eda0239",
+      "width": 83,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC",
+      "id": "skill-icon-5742c7c6a61f586e89d7"
+    },
+    {
+      "id": "skill-icon-889384c7ed136fa4f7a6",
+      "imagePath": "/images/aqw/class-skills/889384c7ed136fa4f7a6be87.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
+      "sha256": "889384c7ed136fa4f7a6be87cfa0a3526dcebdbbe8f601d33d5ba674a69bd995",
+      "width": 83,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC"
+    },
+    {
+      "id": "skill-icon-e48be9da4b719557f55a",
+      "imagePath": "/images/aqw/class-skills/e48be9da4b719557f55ac72f.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill01.png",
+      "sha256": "e48be9da4b719557f55ac72fc0ce545cbd7754725e127a15ae8c453fed09b37f",
+      "width": 84,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC"
+    },
+    {
+      "id": "skill-icon-ee6289e5f400312ffecc",
+      "imagePath": "/images/aqw/class-skills/ee6289e5f400312ffecc763a.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill30.png",
+      "sha256": "ee6289e5f400312ffecc763aa7cac01147813b9181c9abbc9898eeb07d6bbc9c",
+      "width": 83,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC"
+    },
+    {
+      "id": "skill-icon-0c57d2fc963dc6d7f34f",
+      "imagePath": "/images/aqw/class-skills/0c57d2fc963dc6d7f34f2086.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill85.png",
+      "sha256": "0c57d2fc963dc6d7f34f2086a73febe996fe92b61c79378d2b96839a152e561c",
+      "width": 88,
+      "height": 82,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC"
+    },
+    {
+      "id": "skill-icon-2f2430e32dee271298a1",
+      "imagePath": "/images/aqw/class-skills/2f2430e32dee271298a1d0de.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill03.png",
+      "sha256": "2f2430e32dee271298a1d0de9e1b28c7304b0ac61150ebec7baec77b64d93f54",
+      "width": 83,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC"
+    },
+    {
+      "id": "skill-icon-2bcb09d08d0de9a11292",
+      "imagePath": "/images/aqw/class-skills/2bcb09d08d0de9a11292e83b.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill18.png",
+      "sha256": "2bcb09d08d0de9a11292e83bf855f8c32ac8175f9162756e06c480d692d72d61",
+      "width": 84,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC"
+    },
+    {
+      "id": "skill-icon-1f4f13a65fa4defbef30",
+      "imagePath": "/images/aqw/class-skills/1f4f13a65fa4defbef301d80.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill28.png",
+      "sha256": "1f4f13a65fa4defbef301d80fa62f196ac59017c9e75e09c2fdecf9fdbcaad00",
+      "width": 83,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC"
+    },
+    {
+      "id": "skill-icon-ee09b1eb4c0f801516e5",
+      "imagePath": "/images/aqw/class-skills/ee09b1eb4c0f801516e537af.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill23.png",
+      "sha256": "ee09b1eb4c0f801516e537afa37c7f5a6c7967612bf58f6cee734d83c7c7bbe8",
+      "width": 83,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC"
+    },
+    {
+      "id": "skill-icon-a2984089b2467ebc94b2",
+      "imagePath": "/images/aqw/class-skills/a2984089b2467ebc94b285bf.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill90.png",
+      "sha256": "a2984089b2467ebc94b285bf905f602920bdc91ad05ce4d1ee2285a03a8e25f5",
+      "width": 83,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC"
+    },
+    {
+      "imagePath": "/images/aqw/class-skills/26518a6e6e76477421d285.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill178.png",
+      "sha256": "26518a6e6e76477421d28573dc79dd8df9da716eac0be5eb0ee0dea832e8c5e1",
+      "width": 83,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC",
+      "id": "skill-icon-26518a6e6e76477421d2"
+    },
+    {
+      "imagePath": "/images/aqw/class-skills/7414b2cad7106f8c17ecd6.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill179.png",
+      "sha256": "7414b2cad7106f8c17ecd620d6a91cbdc9f576686b9461553ad6b5047028d4d8",
+      "width": 83,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC",
+      "id": "skill-icon-7414b2cad7106f8c17ec"
+    },
+    {
+      "imagePath": "/images/aqw/class-skills/a3f3d975324c688fe657c5.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill180.png",
+      "sha256": "a3f3d975324c688fe657c5c4f5f6b1d595e261654cad9dd7287a710390bd3f45",
+      "width": 83,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC",
+      "id": "skill-icon-a3f3d975324c688fe657"
+    },
+    {
+      "imagePath": "/images/aqw/class-skills/0fed2143ab3efa29ccb7b9.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill181.png",
+      "sha256": "0fed2143ab3efa29ccb7b95a911603036440a59796f791feb1f79b3670f2eeae",
+      "width": 83,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC",
+      "id": "skill-icon-0fed2143ab3efa29ccb7"
+    },
+    {
+      "id": "skill-icon-9225dd7a1561a2e12a73",
+      "imagePath": "/images/aqw/class-skills/9225dd7a1561a2e12a735c25.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill115.png",
+      "sha256": "9225dd7a1561a2e12a735c252cd593836f296fb9584eb0e4eb40582162b8b047",
+      "width": 83,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC"
+    },
+    {
+      "imagePath": "/images/aqw/class-skills/ec51c06611a02362564fa7.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill176.png",
+      "sha256": "ec51c06611a02362564fa7e8a5705b91502e9d33cf643a2f2274ca31a8496d68",
+      "width": 83,
+      "height": 77,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC",
+      "id": "skill-icon-ec51c06611a02362564f"
+    },
+    {
+      "imagePath": "/images/aqw/class-skills/f6dc0c37a38695cb7fa2ab.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill177.png",
+      "sha256": "f6dc0c37a38695cb7fa2ab993b224614db74d59a3cce0b7549d4872be74ee96f",
+      "width": 83,
+      "height": 77,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC",
+      "id": "skill-icon-f6dc0c37a38695cb7fa2"
+    },
+    {
+      "imagePath": "/images/aqw/class-skills/b03ae83a1a423a0cef8931.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill175.png",
+      "sha256": "b03ae83a1a423a0cef8931d485e4a0502dbec9697d6b86d6dfa56cc38fc7274b",
+      "width": 83,
+      "height": 77,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC",
+      "id": "skill-icon-b03ae83a1a423a0cef89"
+    },
+    {
+      "id": "skill-icon-7d847a4b1cfcad3a4c79",
+      "imagePath": "/images/aqw/class-skills/7d847a4b1cfcad3a4c7925.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill170.png",
+      "sha256": "7d847a4b1cfcad3a4c79256fea000042759d8518f52e1abbd3d8822e126b07f3",
+      "width": 83,
+      "height": 77,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC"
+    },
+    {
+      "id": "skill-icon-8b2ae1a40a412c2ebdff",
+      "imagePath": "/images/aqw/class-skills/8b2ae1a40a412c2ebdffdb.png",
+      "sourceUrl": "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill169.png",
+      "sha256": "8b2ae1a40a412c2ebdffdbc24c878e7b2736e17b9929d8077d1aa5225eb91ede",
+      "width": 83,
+      "height": 78,
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/",
+      "credit": "AdventureQuest Worlds artwork © Artix Entertainment LLC"
+    }
+  ],
+  "portraits": {
+    "swordmaster": {
+      "id": "class-swordmaster",
+      "classId": "swordmaster",
+      "name": "SwordMaster",
+      "imagePath": "/images/aqw/classes/7ee19a48dde0427168888c.png",
+      "width": 377,
+      "height": 614,
+      "sha256": "7ee19a48dde0427168888c3b2b9f78c02f8ae57f690f6139fbf6454cce512a50",
+      "sourceUrl": "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+      "originalImageUrl": "https://i.imgur.com/G2YkurI.png",
+      "verificationStatus": "verified",
+      "verificationMethod": "Exact Wiki Class appearance panel; PNG decoded with sips. SwordMaster family shares artwork where each page links the same image.",
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/"
+    },
+    "infinite-dark-caster": {
+      "id": "class-infinite-dark-caster",
+      "classId": "infinite-dark-caster",
+      "name": "Infinite Dark Caster",
+      "imagePath": "/images/aqw/classes/add0ac53207d2094f15889.png",
+      "width": 398,
+      "height": 569,
+      "sha256": "add0ac53207d2094f15889407eac339d588d41e6c27e349f26091fe47f071b0f",
+      "sourceUrl": "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+      "originalImageUrl": "https://i.imgur.com/NPZUz6Y.png",
+      "verificationStatus": "verified",
+      "verificationMethod": "Exact Wiki Class appearance panel; PNG decoded with sips. SwordMaster family shares artwork where each page links the same image.",
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/"
+    },
+    "immortal-dark-caster": {
+      "id": "class-immortal-dark-caster",
+      "classId": "immortal-dark-caster",
+      "name": "Immortal Dark Caster",
+      "imagePath": "/images/aqw/classes/de88c2b7dc7423a3be39fd.png",
+      "width": 380,
+      "height": 577,
+      "sha256": "de88c2b7dc7423a3be39fd580baa1500b81ac85ca5d0342f223a841c8504cc32",
+      "sourceUrl": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac",
+      "originalImageUrl": "https://i.imgur.com/DeERdRC.png",
+      "verificationStatus": "verified",
+      "verificationMethod": "Exact Wiki Class appearance panel; PNG decoded with sips. SwordMaster family shares artwork where each page links the same image.",
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/"
+    },
+    "timeless-dark-caster": {
+      "id": "class-timeless-dark-caster",
+      "classId": "timeless-dark-caster",
+      "name": "Timeless Dark Caster",
+      "imagePath": "/images/aqw/classes/d6807957538b8cdcdf21f8.png",
+      "width": 370,
+      "height": 576,
+      "sha256": "d6807957538b8cdcdf21f8d035d33e1f68b7724910e3cc6e636a40949be2b042",
+      "sourceUrl": "https://aqwwiki.wikidot.com/timeless-dark-caster-ac",
+      "originalImageUrl": "https://i.imgur.com/cg1j9f8.png",
+      "verificationStatus": "verified",
+      "verificationMethod": "Exact Wiki Class appearance panel; PNG decoded with sips. SwordMaster family shares artwork where each page links the same image.",
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/"
+    },
+    "swordmaster-assassin": {
+      "id": "class-swordmaster-assassin",
+      "classId": "swordmaster-assassin",
+      "name": "SwordMaster Assassin",
+      "imagePath": "/images/aqw/classes/7ee19a48dde0427168888c.png",
+      "width": 377,
+      "height": 614,
+      "sha256": "7ee19a48dde0427168888c3b2b9f78c02f8ae57f690f6139fbf6454cce512a50",
+      "sourceUrl": "https://aqwwiki.wikidot.com/swordmaster-assassin-ac",
+      "originalImageUrl": "https://i.imgur.com/G2YkurI.png",
+      "verificationStatus": "verified",
+      "verificationMethod": "Exact Wiki Class appearance panel; PNG decoded with sips. SwordMaster family shares artwork where each page links the same image.",
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/"
+    },
+    "legion-swordmaster-assassin": {
+      "id": "class-legion-swordmaster-assassin",
+      "classId": "legion-swordmaster-assassin",
+      "name": "Legion SwordMaster Assassin",
+      "imagePath": "/images/aqw/classes/7ee19a48dde0427168888c.png",
+      "width": 377,
+      "height": 614,
+      "sha256": "7ee19a48dde0427168888c3b2b9f78c02f8ae57f690f6139fbf6454cce512a50",
+      "sourceUrl": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+      "originalImageUrl": "https://i.imgur.com/G2YkurI.png",
+      "verificationStatus": "verified",
+      "verificationMethod": "Exact Wiki Class appearance panel; PNG decoded with sips. SwordMaster family shares artwork where each page links the same image.",
+      "usageStatus": "approved_noncommercial",
+      "policyUrl": "https://www.artix.com/community/brand-and-assets-usage/"
+    }
+  },
+  "missing": {}
+}

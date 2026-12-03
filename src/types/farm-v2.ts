@@ -240,7 +240,9 @@ export type FarmV2Item = {
     originalImageUrl?: string | null;
     fileHash?: string;
   } | null;
-  wikiUrl: string;
+  wikiUrl: string | null;
+  equipmentDamage?: string | null;
+  projectIdentity?: { bossId: string; routeId: string; guideHref: string; sourceFile: string; sourceHash: string };
   level: number | null;
   membership: string | null;
   rarity: string | null;

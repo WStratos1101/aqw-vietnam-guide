@@ -27,6 +27,7 @@ import "./styles/aqwvn-codex-ui-v10.css";
 import "./styles/aqwvn-codex-layout-v5.css"; // AQWVN-CODEX-LAYOUT-V5
 import "./styles/aqwvn-scoped-ui-v8.css"; // AQWVN-SCOPED-UI-V8
 import "./styles/aqwvn-enhancement-ui-v9.css"; // AQWVN-ENHANCEMENT-V9
+import "./styles/guide-readability.css";
 import {loadRouteViews} from './features/route-views';
 // Keep prerendered Hero visible while its route code loads. All route CSS is
 // in the initial stylesheet; server HTML and metadata never depend on Suspense.

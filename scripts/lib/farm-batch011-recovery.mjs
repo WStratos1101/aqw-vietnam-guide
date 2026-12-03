@@ -129,6 +129,17 @@ function bindQuest(route, record, registry, pages, recovery) {
   let quest;
   if (questId === recovery.lynariaQuest.id) {
     quest = structuredClone(recovery.lynariaQuest);
+    const page = pages.get(quest.source);
+    const panel = page?.quests.find(candidate => candidate.sectionIdentity === quest.sectionIdentity);
+    if (panel?.name !== quest.quest || panel.npc !== quest.npc || panel.location !== quest.location ||
+        !panel.requirements.some(requirement => requirement.includes('Destroy the Beast')) ||
+        recipeKey(panel.required) !== recipeKey(quest.rows) ||
+        recipeKey(panel.randomRewards) !== recipeKey(quest.randomRewards))
+      throw new Error(`Batch 011 quest panel differs from source: ${questId}`);
+    quest.sourceHash = page.sourceHash;
+    quest.evidence = quest.evidence.map(evidence => evidence.url === quest.source
+      ? { ...evidence, sourceFile: page.sourceFile, sourceHash: page.sourceHash }
+      : evidence);
     registry.quests[questId] = quest;
   } else if (questId === coldHeartedId + '-frost-spiritreaver-rewards') {
     quest = coldHearted(registry, pages, questId);

@@ -218,7 +218,7 @@
         "Support"
       ],
       "playstyle": "Dùng Morph để phối hợp Focus và khống chế",
-      "shortDescription": "PaladinSlayer dùng Morph để ép địch tấn công mình và cường hóa Decay, Shadow Grip.",
+      "shortDescription": "PaladinSlayer dùng Morph để ép địch tấn công mình và phối hợp hiệu ứng của Fear the Light, Shadow Grasp.",
       "longDescription": "Voiduminance giảm kháng sát thương của địch và áp Morph ngắn. Shadow Grasp có choáng cùng debuff, còn More Skulls tạo lá chắn và buff sát thương/chí mạng."
     },
     "combos": [
@@ -230,7 +230,7 @@
           5,
           2
         ],
-        "explanation": "Voiduminance (5) mở Morph. Dùng Fear the Light (2) trong cửa sổ này nếu cần kéo dài Decay.",
+        "explanation": "Voiduminance (5) mở Morph. Dùng Fear the Light (2) khi Morph còn hiệu lực để áp thêm DoT.",
         "notes": [
           "Dùng Shadow Grasp (3) trong Morph nếu cần debuff cường hóa."
         ],
@@ -241,7 +241,7 @@
           10328
         ],
         "verificationStatus": "needs_review",
-        "verificationNote": "Voiduminance (5) mở Morph. Dùng Fear the Light (2) trong cửa sổ này nếu cần kéo dài Decay. Guide gốc chưa có vòng combo đầy đủ."
+        "verificationNote": "Voiduminance (5) mở Morph. Dùng Fear the Light (2) khi Morph còn hiệu lực để áp thêm DoT. Guide gốc chưa có vòng combo đầy đủ."
       }
     ],
     "acquisition": [
@@ -666,7 +666,7 @@
         "methodId": "yami-no-ronin-class-quest-0",
         "expectedSource": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests#Yami",
         "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests#Yami",
-        "availability": "unknown",
+        "availability": "available",
         "isAvailable": true,
         "notes": [
           "Tại Dark Ally, mở qua Defeat the Underfiend. Blademaster Sword Scroll từ The Path to Power HOẶC Legion Sword Training. Yokai Sword Scroll từ The Edge of an Era."

@@ -24,10 +24,11 @@ function html(url) {
   assert.ok(path, "Snapshot for " + url);
   return fs.readFileSync(path, "utf8");
 }
-test("All 113 Class acquisition records retain source evidence, scoped identities and explicit availability", () => {
+test("All Class acquisition records retain source evidence, scoped identities and explicit availability", () => {
   assert.equal(
     catalog.length,
-    113 + read("src/content/classes/calendar-extension.json").profiles.length,
+    113 + read("src/content/classes/calendar-extension.json").profiles.length +
+      read("content-sources/class-recovery/phase-03a.json").profiles.length,
   );
   assert.equal(Object.keys(data.classes).length, catalog.length);
   for (const c of catalog) {

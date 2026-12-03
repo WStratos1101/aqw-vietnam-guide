@@ -107,8 +107,11 @@ test("unknown-Region route remains discoverable for mapped canonical item and fi
     "blade-of-awe",
   );
   await click(tab("Nguyên liệu"));
-  assert.match(host.querySelector("[role=tabpanel]").textContent,/Legendary Stonewrit/);
-  assert.doesNotMatch(host.querySelector("[role=tabpanel]").textContent,/Nostalgia|Dual Blades of Awe/);
+  assert.match(host.querySelector("[role=tabpanel]").textContent, /Dual Blades of Awe/);
+  assert.doesNotMatch(host.querySelector("[role=tabpanel]").textContent, /Legendary Stonewrit/);
+  assert.equal(host.querySelector(".fv2-route-chips"), null);
+  await click(tab("Cách nhận"));
+  assert.match(host.querySelector("[role=tabpanel]").textContent, /Nostalgia Quest/);
   await navigate("/farm?item=blade-of-awe&region=greenguard-forest");
   await click(tab("Nguyên liệu"));
   assert.match(
@@ -149,8 +152,14 @@ test("active item change resets tabs; tab keyboard controls focus and ARIA relat
   assert.equal(tab("Thông tin").getAttribute("aria-selected"), "true");
   await click(tab("Cách nhận"));
   const routes = host.querySelectorAll(".fv2-route-chips button");
-  assert.equal(routes.length, 0,"one ordinary route needs no route picker");
-  assert.doesNotMatch(host.querySelector("[role=tabpanel]").textContent,/Nostalgia Quest/);
+  assert.equal(routes.length, 3, "each verified Blade of Awe route has its own choice");
+  assert.match(routes[0].textContent, /Merge.*Museum/);
+  assert.equal(routes[0].getAttribute("aria-pressed"), "true");
+  assert.match(routes[1].textContent, /Shop.*Gear of Awe/);
+  assert.match(routes[2].textContent, /Merge.*Nostalgia Quest/);
+  await navigate("/farm?item=cape-of-awe");
+  await click(tab("Cách nhận"));
+  assert.equal(host.querySelector(".fv2-route-chips"), null, "one ordinary route needs no route picker");
 });
 test("deep-link slug, approved image error fallback, empty search and popstate filters", async () => {
   await act(async () =>
@@ -301,7 +310,7 @@ test("V3.1 Wiki info is localized, Sources cards removed, and Role filters share
     host.querySelector(".fv31-wiki-info").textContent,
     /Hiệu ứng đặc biệt|Điều kiện/,
   );
-  assert.equal(host.querySelector(".fv2-boost").textContent.trim(), "Không");
+  assert.equal(host.querySelector(".fv2-boost").textContent.trim(), "Chưa xác minh");
   assert.doesNotMatch(
     host.querySelector(".fv31-wiki-info").textContent,
     /Tên và loại khớp Wiki/,
@@ -312,6 +321,8 @@ test("V3.1 Wiki info is localized, Sources cards removed, and Role filters share
     host.querySelector('.fv2-heading a').getAttribute('href'),
     'https://aqwwiki.wikidot.com/legion-revenant-class',
   );
+  await navigate("/farm?item=beetle-warlord-pet");
+  assert.equal(host.querySelector(".fv2-boost").textContent.trim(), "Không");
   const catalog = JSON.parse(
     await fs.readFile("src/content/farm/catalog-v2.generated.json", "utf8"),
   );
@@ -371,6 +382,16 @@ test("Farming Codex icons, Boost and exclusive material lookup preserve source a
   );
   await navigate("/farm?item=blade-of-awe&region=greenguard-forest");
   await click(tab("Nguyên liệu"));
+  const stonewrit = button("[data-aqw-material-guide] button", "Legendary Stonewrit");
+  await click(stonewrit);
+  assert.equal(stonewrit.getAttribute("aria-pressed"), "true");
+  const selectedMaterial = host.querySelector('[aria-label="Nguyên liệu đang chọn"]');
+  assert.equal(document.activeElement, selectedMaterial);
+  assert.match(selectedMaterial.textContent, /Legendary Stonewrit/);
+  assert.match(window.location.search, /farm-material=legendary-stonewrit/);
+
+  await navigate("/farm?item=armor-of-awe&region=greenguard-forest");
+  await click(tab("Nguyên liệu"));
   const summaries = host.querySelectorAll(".fv2-material-source summary");
   assert.ok(summaries.length >= 2);
   await click(summaries[0]);
@@ -383,6 +404,34 @@ test("Farming Codex icons, Boost and exclusive material lookup preserve source a
 });
 test.after(async () => {
   await act(async () => root.unmount());
+});
+
+test("changing acquisition route persists its selection and clears the prior material focus", async () => {
+  await navigate("/farm?item=blade-of-awe&farm-tab=materials");
+  const material = button("[data-aqw-material-guide] button", "Legendary Stonewrit");
+  await click(material);
+  const museumUrl = window.location.pathname + window.location.search;
+  assert.match(museumUrl, /farm-material=legendary-stonewrit/);
+
+  await click(button(".fv2-route-chips button", "Nostalgia Quest"));
+  const nostalgiaUrl = window.location.pathname + window.location.search;
+  assert.match(nostalgiaUrl, /farm-route=reverse-dual-exchange/);
+  assert.doesNotMatch(nostalgiaUrl, /farm-material=/);
+  assert.equal(tab("Nguyên liệu").getAttribute("aria-selected"), "true");
+  assert.equal(button(".fv2-route-chips button", "Nostalgia Quest").getAttribute("aria-pressed"), "true");
+  assert.match(host.querySelector("[role=tabpanel]").textContent, /Dual Blades of Awe/);
+
+  await navigate(museumUrl);
+  assert.equal(tab("Nguyên liệu").getAttribute("aria-selected"), "true");
+  assert.equal(button("[data-aqw-material-guide] button", "Legendary Stonewrit").getAttribute("aria-pressed"), "true");
+  await navigate(nostalgiaUrl);
+  assert.equal(button(".fv2-route-chips button", "Nostalgia Quest").getAttribute("aria-pressed"), "true");
+
+  await navigate("/farm?item=crag-bamboozle&farm-tab=materials&farm-route=wiki-reviewed-quest");
+  await click(button(".fv2-route-chips button", "Nulgath Shop"));
+  assert.match(window.location.search, /farm-route=wiki-reviewed-shop/);
+  assert.equal(tab("Cách nhận").getAttribute("aria-selected"), "true");
+  assert.equal(tab("Nguyên liệu"), undefined);
 });
 
 test("multiple acquisition routes show the selected shop price or Quest reward without fabricating a stepper", async () => {

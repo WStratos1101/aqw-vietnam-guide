@@ -2217,13 +2217,24 @@
     "codexVersion": "12.1",
     "roleBasis": "Phân loại biên tập theo tác dụng và mục tiêu của bộ kỹ năng. https://aqwwiki.wikidot.com/deathknight-lord-merge",
     "difficulty": "Midgame",
-    "difficultyBasis": "Phân tầng tạm thời; hồ sơ chưa đủ căn cứ để đánh giá toàn bộ độ phức tạp rotation.",
+    "difficultyBasis": "Phân tầng tạm theo Level yêu cầu đã xác minh (50); cần tiếp tục rà độ phức tạp rotation.",
     "difficultyStatus": "editorial",
     "progressionTier": "Midgame",
     "progressionTierVerification": {
       "status": "unverified",
       "confidence": "low",
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "level_requirement",
+          "value": 50,
+          "source": "https://aqwwiki.wikidot.com/deathknight-lord-merge"
+        },
+        {
+          "kind": "level_requirement",
+          "value": 50,
+          "source": "https://aqwwiki.wikidot.com/deathknight-lord-merge"
+        }
+      ]
     },
     "displayCategory": "Midgame"
   },
@@ -2527,9 +2538,14 @@
     "difficultyStatus": "editorial",
     "progressionTier": "Endgame",
     "progressionTierVerification": {
-      "status": "unverified",
-      "confidence": "low",
+      "status": "editorial_inferred",
+      "confidence": "medium",
       "evidence": [
+        {
+          "kind": "level_requirement",
+          "value": 75,
+          "source": "https://aqwwiki.wikidot.com/dragon-of-time-class"
+        },
         {
           "kind": "quest_reward",
           "value": "Hero's Heartbeat",
@@ -6303,6 +6319,11 @@
         },
         {
           "kind": "prerequisite",
+          "value": "Must have purchased membership between October 1 and October 31, 2011.",
+          "source": "https://aqwwiki.wikidot.com/sentinel"
+        },
+        {
+          "kind": "prerequisite",
           "value": "Must have purchased a membership any time from October 1st to October 31st, 2012.",
           "source": "https://aqwwiki.wikidot.com/sentinel"
         },
@@ -6334,6 +6355,11 @@
         {
           "kind": "prerequisite",
           "value": "Must have had active membership expiring on or after November 4, 2019.",
+          "source": "https://aqwwiki.wikidot.com/sentinel"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Must have had active membership expiring on or after November 2, 2020.",
           "source": "https://aqwwiki.wikidot.com/sentinel"
         },
         {
@@ -7582,7 +7608,7 @@
     ],
     "playstyle": "Giữ né bằng cách xóa Flash và Revealed",
     "acquisitionType": [],
-    "acquisitionSummary": "Legacy · Hoàn thành Quest: Yami no Ronin",
+    "acquisitionSummary": "Hoàn thành Quest: Yami no Ronin",
     "strengths": [],
     "weaknesses": [],
     "skills": [],
@@ -7621,12 +7647,27 @@
     "difficultyStatus": "editorial",
     "progressionTier": "Lategame",
     "progressionTierVerification": {
-      "status": "unverified",
-      "confidence": "low",
+      "status": "editorial_inferred",
+      "confidence": "medium",
       "evidence": [
         {
           "kind": "quest_reward",
           "value": "Yami no Ronin",
+          "source": "https://aqwwiki.wikidot.com/yami-no-ronin-class"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Complete Defeat the Underfiend to access the Yami no Ronin quest chain.",
+          "source": "https://aqwwiki.wikidot.com/yami-no-ronin-class"
+        },
+        {
+          "kind": "material",
+          "value": "Yokai Sword Scroll ×1",
+          "source": "https://aqwwiki.wikidot.com/yami-no-ronin-class"
+        },
+        {
+          "kind": "material",
+          "value": "Blademaster Sword Scroll ×1",
           "source": "https://aqwwiki.wikidot.com/yami-no-ronin-class"
         }
       ]
@@ -8451,7 +8492,7 @@
     "slug": "paladinslayer-ps",
     "aliases": [],
     "name": "PaladinSlayer (PS)",
-    "shortDescription": "PaladinSlayer dùng Morph để ép địch tấn công mình và cường hóa Decay, Shadow Grip.",
+    "shortDescription": "PaladinSlayer dùng Morph để ép địch tấn công mình và phối hợp hiệu ứng của Fear the Light, Shadow Grasp.",
     "longDescription": "Voiduminance giảm kháng sát thương của địch và áp Morph ngắn. Shadow Grasp có choáng cùng debuff, còn More Skulls tạo lá chắn và buff sát thương/chí mạng.",
     "image": "class-paladinslayer-ps",
     "role": [
@@ -8545,6 +8586,720 @@
       ]
     },
     "displayCategory": "HeroMart"
+  },
+  {
+    "id": "swordmaster",
+    "name": "SwordMaster",
+    "slug": "swordmaster",
+    "aliases": [
+      "blademaster"
+    ],
+    "role": [
+      "Farming",
+      "DPS"
+    ],
+    "playstyle": "Cận chiến né đòn, xen kỹ năng tầm xa và tận dụng Technique.",
+    "strengths": [
+      "Bladefury đánh tối đa bốn địch.",
+      "Uke Negashi làm mới Technique."
+    ],
+    "weaknesses": [
+      "Hiệu ứng của Nukiuchi có xác suất ngoài cửa sổ Technique."
+    ],
+    "shortDescription": "Bộ kỹ năng vật lý dùng né đòn để hồi HP và Mana. Technique bổ sung sát thương theo thời gian và ổn định hiệu ứng xác suất của đòn kế tiếp.",
+    "longDescription": "Bộ kỹ năng vật lý dùng né đòn để hồi HP và Mana. Technique bổ sung sát thương theo thời gian và ổn định hiệu ứng xác suất của đòn kế tiếp.",
+    "roleBasis": "Phân loại biên tập theo tác dụng và mục tiêu của bộ kỹ năng. https://aqwwiki.wikidot.com/swordmaster-class-ac",
+    "normalEnhancement": "Thief",
+    "image": "class-swordmaster",
+    "bodyUrl": "/content/classes/swordmaster.json",
+    "acquisitionType": [
+      "ac-shop",
+      "token",
+      "questline"
+    ],
+    "acquisitionSummary": "2,000 ACs · Class Shop · Game Menu / Class Shop · +3 phương án",
+    "skills": [],
+    "obtainSteps": [],
+    "combos": [],
+    "relatedClasses": [],
+    "sources": [
+      {
+        "id": "phase03a-wiki",
+        "title": "SwordMaster — AQWorlds Wiki",
+        "url": "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+        "type": "wiki",
+        "verification": "checked",
+        "verifiedAt": "2026-12-02"
+      },
+      {
+        "id": "phase03a-patch",
+        "title": "Artix Class Balance · 2026-03-06",
+        "url": "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+        "type": "official",
+        "verification": "checked",
+        "verifiedAt": "2026-12-02"
+      },
+      {
+        "id": "phase03a-lineage",
+        "title": "Artix Class lineage",
+        "url": "https://www.aq.com/gamedesignnotes/date/2020/03",
+        "type": "official",
+        "verification": "checked",
+        "verifiedAt": "2026-12-02"
+      },
+      {
+        "id": "phase03b-community",
+        "title": "CLASS GUIDE · AQW Vietnam",
+        "url": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit?tab=t.0",
+        "type": "community-guide",
+        "verification": "community",
+        "verifiedAt": "2026-12-02"
+      }
+    ],
+    "lastVerified": "2026-12-02",
+    "status": "Đang cập nhật",
+    "accent": "#b7c8c3",
+    "featured": false,
+    "skillCount": 8,
+    "codexVersion": "12.1",
+    "difficulty": "Midgame",
+    "difficultyBasis": "Phân tầng tạm thời; hồ sơ chưa đủ căn cứ để đánh giá toàn bộ độ phức tạp rotation.",
+    "difficultyStatus": "editorial",
+    "progressionTier": "Midgame",
+    "progressionTierVerification": {
+      "status": "editorial_inferred",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "prerequisite",
+          "value": "Hoàn thành Fail to the King.",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-class-ac"
+        },
+        {
+          "kind": "material",
+          "value": "Legion Token ×2000",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-class-merge"
+        },
+        {
+          "kind": "quest_reward",
+          "value": "SwordMaster Class",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-class-merge"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Giữ BladeMaster (Class) (AC) với ít nhất 1 Class Point.",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-class-merge"
+        },
+        {
+          "kind": "quest_reward",
+          "value": "SwordMaster Class",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-class-merge"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Giữ BladeMaster (Class) (0 AC) với ít nhất 1 Class Point.",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-class-merge"
+        }
+      ]
+    },
+    "displayCategory": "Midgame"
+  },
+  {
+    "id": "infinite-dark-caster",
+    "name": "Infinite Dark Caster",
+    "slug": "infinite-dark-caster",
+    "aliases": [
+      "infinite-legion-dark-caster",
+      "evolved-dark-caster",
+      "legion-evolved-dark-caster"
+    ],
+    "role": [
+      "Farming",
+      "Healer"
+    ],
+    "playstyle": "Dùng kỹ năng tầm xa đánh nhiều địch, gom Souls rồi chọn lúc hồi máu.",
+    "strengths": [
+      "Ba kỹ năng tầm xa đánh tối đa ba địch.",
+      "Stygian Pact hồi máu cho nhiều đồng minh."
+    ],
+    "weaknesses": [
+      "Stygian Pact tiêu toàn bộ Souls."
+    ],
+    "shortDescription": "Kế thừa bộ Evolved Dark Caster. Thu Souls từ kỹ năng gây sát thương để tăng hiệu quả Stygian Pact. Mana hồi khi đánh trúng, tùy sát thương so với tổng HP của mình.",
+    "longDescription": "Kế thừa bộ Evolved Dark Caster. Thu Souls từ kỹ năng gây sát thương để tăng hiệu quả Stygian Pact. Mana hồi khi đánh trúng, tùy sát thương so với tổng HP của mình.",
+    "roleBasis": "Phân loại biên tập theo tác dụng và mục tiêu của bộ kỹ năng. https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+    "normalEnhancement": "Wizard",
+    "image": "class-infinite-dark-caster",
+    "bodyUrl": "/content/classes/infinite-dark-caster.json",
+    "acquisitionType": [
+      "ac-shop",
+      "token",
+      "questline"
+    ],
+    "acquisitionSummary": "Merge tại: Undead Legion Merge · +5 phương án",
+    "skills": [],
+    "obtainSteps": [],
+    "combos": [],
+    "relatedClasses": [],
+    "sources": [
+      {
+        "id": "phase03a-wiki",
+        "title": "Infinite Dark Caster — AQWorlds Wiki",
+        "url": "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+        "type": "wiki",
+        "verification": "checked",
+        "verifiedAt": "2026-12-02"
+      },
+      {
+        "id": "phase03a-patch",
+        "title": "Artix Class Balance · 2026-03-13",
+        "url": "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+        "type": "official",
+        "verification": "checked",
+        "verifiedAt": "2026-12-02"
+      },
+      {
+        "id": "phase03a-lineage",
+        "title": "Artix Class lineage",
+        "url": "https://www.aq.com/gamedesignnotes/date/2019/03",
+        "type": "official",
+        "verification": "checked",
+        "verifiedAt": "2026-12-02"
+      },
+      {
+        "id": "phase03b-community",
+        "title": "CLASS GUIDE · AQW Vietnam",
+        "url": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit?tab=t.0",
+        "type": "community-guide",
+        "verification": "community",
+        "verifiedAt": "2026-12-02"
+      }
+    ],
+    "lastVerified": "2026-12-02",
+    "status": "Đang cập nhật",
+    "accent": "#b7c8c3",
+    "featured": false,
+    "skillCount": 8,
+    "codexVersion": "12.1",
+    "difficulty": "Midgame",
+    "difficultyBasis": "Phân tầng tạm thời; hồ sơ chưa đủ căn cứ để đánh giá toàn bộ độ phức tạp rotation.",
+    "difficultyStatus": "editorial",
+    "progressionTier": "Midgame",
+    "progressionTierVerification": {
+      "status": "editorial_inferred",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "material",
+          "value": "Legion Token ×2000",
+          "source": "https://aqwwiki.wikidot.com/infinite-legion-dark-caster"
+        },
+        {
+          "kind": "material",
+          "value": "Legion Token ×2000",
+          "source": "https://aqwwiki.wikidot.com/infinite-legion-dark-caster"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Có quyền truy cập Dark Rider Chest Pet 2019.",
+          "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+        },
+        {
+          "kind": "quest_reward",
+          "value": "Unlock the Infinite Dark Caster (Evolved)",
+          "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Giữ Evolved Dark Caster với ít nhất 1 Class Point.",
+          "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+        },
+        {
+          "kind": "material",
+          "value": "Bone Sigil ×1",
+          "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+        },
+        {
+          "kind": "quest_reward",
+          "value": "Unlock the Infinite Dark Caster (Legion)",
+          "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Giữ Legion Evolved Dark Caster (Class) với ít nhất 1 Class Point.",
+          "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+        },
+        {
+          "kind": "material",
+          "value": "Bone Sigil ×1",
+          "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+        }
+      ]
+    },
+    "displayCategory": "Midgame"
+  },
+  {
+    "id": "immortal-dark-caster",
+    "name": "Immortal Dark Caster",
+    "slug": "immortal-dark-caster",
+    "aliases": [
+      "dark-caster",
+      "dark-caster-class"
+    ],
+    "role": [
+      "DPS",
+      "Support"
+    ],
+    "playstyle": "Nhánh Soul Charge kết hợp hồi máu đồng minh với sát thương đơn mục tiêu.",
+    "strengths": [
+      "Forbidden Rite hồi máu nhiều đồng minh.",
+      "Có thể giảm kháng phép của một mục tiêu."
+    ],
+    "weaknesses": [
+      "Forbidden Rite và Legion Strike cùng tiêu Soul Charge."
+    ],
+    "shortDescription": "Hai ấn hồn chuyển thành Soul Charge để cường hóa hồi máu hoặc Legion Strike.",
+    "longDescription": "Hai ấn hồn chuyển thành Soul Charge để cường hóa hồi máu hoặc Legion Strike.",
+    "roleBasis": "Phân loại biên tập theo tác dụng và mục tiêu của bộ kỹ năng. https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac",
+    "normalEnhancement": "Wizard",
+    "image": "class-immortal-dark-caster",
+    "bodyUrl": "/content/classes/immortal-dark-caster.json",
+    "acquisitionType": [
+      "ac-shop",
+      "token",
+      "questline"
+    ],
+    "acquisitionSummary": "2,000 ACs · Dage’s Dark Birthday Shop · Dark Birthday / Game Menu · +3 phương án",
+    "skills": [],
+    "obtainSteps": [],
+    "combos": [],
+    "relatedClasses": [],
+    "sources": [
+      {
+        "id": "phase03a-wiki",
+        "title": "Immortal Dark Caster — AQWorlds Wiki",
+        "url": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac",
+        "type": "wiki",
+        "verification": "checked",
+        "verifiedAt": "2026-12-02"
+      },
+      {
+        "id": "phase03a-patch",
+        "title": "Artix Class Balance · 2026-03-06",
+        "url": "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+        "type": "official",
+        "verification": "checked",
+        "verifiedAt": "2026-12-02"
+      },
+      {
+        "id": "phase03a-lineage",
+        "title": "Artix Class lineage",
+        "url": "https://www.aq.com/gamedesignnotes/date/2019/03",
+        "type": "official",
+        "verification": "checked",
+        "verifiedAt": "2026-12-02"
+      },
+      {
+        "id": "phase03b-community",
+        "title": "CLASS GUIDE · AQW Vietnam",
+        "url": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit?tab=t.0",
+        "type": "community-guide",
+        "verification": "community",
+        "verifiedAt": "2026-12-02"
+      }
+    ],
+    "lastVerified": "2026-12-02",
+    "status": "Đang cập nhật",
+    "accent": "#b7c8c3",
+    "featured": false,
+    "skillCount": 8,
+    "codexVersion": "12.1",
+    "difficulty": "Midgame",
+    "difficultyBasis": "Phân tầng tạm thời; hồ sơ chưa đủ căn cứ để đánh giá toàn bộ độ phức tạp rotation.",
+    "difficultyStatus": "editorial",
+    "progressionTier": "Midgame",
+    "progressionTierVerification": {
+      "status": "editorial_inferred",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "prerequisite",
+          "value": "Có quyền truy cập Dark Rider Chest Pet 2019.",
+          "source": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac"
+        },
+        {
+          "kind": "quest_reward",
+          "value": "Unlock the Immortal Dark Caster",
+          "source": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Giữ Dark Caster (Class) với ít nhất 1 Class Point.",
+          "source": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac"
+        },
+        {
+          "kind": "material",
+          "value": "Bone Sigil ×1",
+          "source": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac"
+        },
+        {
+          "kind": "quest_reward",
+          "value": "Obtain the Dark Caster Class",
+          "source": "https://aqwwiki.wikidot.com/dark-caster-class"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Giữ Classic Dark Caster (armor) trong kho.",
+          "source": "https://aqwwiki.wikidot.com/dark-caster-class"
+        },
+        {
+          "kind": "material",
+          "value": "Legion Token ×200",
+          "source": "https://aqwwiki.wikidot.com/dark-caster-class"
+        },
+        {
+          "kind": "material",
+          "value": "Tasty Cookie ×1",
+          "source": "https://aqwwiki.wikidot.com/dark-caster-class"
+        }
+      ]
+    },
+    "displayCategory": "Midgame"
+  },
+  {
+    "id": "timeless-dark-caster",
+    "name": "Timeless Dark Caster",
+    "slug": "timeless-dark-caster",
+    "aliases": [
+      "arcane-dark-caster",
+      "mystical-dark-caster"
+    ],
+    "role": [
+      "DPS",
+      "Solo"
+    ],
+    "playstyle": "Duy trì DoT và Pact trước cửa sổ Arcane Overwhelming.",
+    "strengths": [
+      "Có hồi phục đơn mục tiêu từ Dark Leech.",
+      "Tăng sát thương và phòng thủ bằng Pact."
+    ],
+    "weaknesses": [
+      "Trong Arcane Overwhelming không dùng được kỹ năng tốn Mana."
+    ],
+    "shortDescription": "Bộ Arcane/Timeless dùng Consumed by Shadows để cường hóa Dark Pulse trong Arcane Overwhelming. Dark Leech cung cấp hồi phục từ sát thương.",
+    "longDescription": "Bộ Arcane/Timeless dùng Consumed by Shadows để cường hóa Dark Pulse trong Arcane Overwhelming. Dark Leech cung cấp hồi phục từ sát thương.",
+    "roleBasis": "Phân loại biên tập theo tác dụng và mục tiêu của bộ kỹ năng. https://aqwwiki.wikidot.com/timeless-dark-caster-ac",
+    "normalEnhancement": "Wizard",
+    "image": "class-timeless-dark-caster",
+    "bodyUrl": "/content/classes/timeless-dark-caster.json",
+    "acquisitionType": [
+      "ac-shop",
+      "token",
+      "questline"
+    ],
+    "acquisitionSummary": "2,000 ACs · Dage’s Dark Birthday Shop · Dark Birthday / Game Menu · +4 phương án",
+    "skills": [],
+    "obtainSteps": [],
+    "combos": [],
+    "relatedClasses": [],
+    "sources": [
+      {
+        "id": "phase03a-wiki",
+        "title": "Timeless Dark Caster — AQWorlds Wiki",
+        "url": "https://aqwwiki.wikidot.com/timeless-dark-caster-ac",
+        "type": "wiki",
+        "verification": "checked",
+        "verifiedAt": "2026-12-02"
+      },
+      {
+        "id": "phase03a-patch",
+        "title": "Artix Class Balance · 2026-03-20",
+        "url": "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+        "type": "official",
+        "verification": "checked",
+        "verifiedAt": "2026-12-02"
+      },
+      {
+        "id": "phase03a-lineage",
+        "title": "Artix Class lineage",
+        "url": "https://www.aq.com/gamedesignnotes/date/2019/03",
+        "type": "official",
+        "verification": "checked",
+        "verifiedAt": "2026-12-02"
+      },
+      {
+        "id": "phase03b-community",
+        "title": "CLASS GUIDE · AQW Vietnam",
+        "url": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit?tab=t.0",
+        "type": "community-guide",
+        "verification": "community",
+        "verifiedAt": "2026-12-02"
+      }
+    ],
+    "lastVerified": "2026-12-02",
+    "status": "Đang cập nhật",
+    "accent": "#b7c8c3",
+    "featured": false,
+    "skillCount": 8,
+    "codexVersion": "12.1",
+    "difficulty": "Midgame",
+    "difficultyBasis": "Phân tầng tạm thời; hồ sơ chưa đủ căn cứ để đánh giá toàn bộ độ phức tạp rotation.",
+    "difficultyStatus": "editorial",
+    "progressionTier": "Midgame",
+    "progressionTierVerification": {
+      "status": "editorial_inferred",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "prerequisite",
+          "value": "Có quyền truy cập Dark Rider Chest Pet 2019.",
+          "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-0-ac"
+        },
+        {
+          "kind": "quest_reward",
+          "value": "Unlock the Timeless Dark Caster (Arcane)",
+          "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Giữ Arcane Dark Caster với ít nhất 1 Class Point.",
+          "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+        },
+        {
+          "kind": "material",
+          "value": "Bone Sigil ×1",
+          "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+        },
+        {
+          "kind": "quest_reward",
+          "value": "Unlock the Timeless Dark Caster (Mystical)",
+          "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Giữ Mystical Dark Caster với ít nhất 1 Class Point.",
+          "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+        },
+        {
+          "kind": "material",
+          "value": "Bone Sigil ×1",
+          "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+        },
+        {
+          "kind": "material",
+          "value": "Arcane Class Token ×1",
+          "source": "https://aqwwiki.wikidot.com/mystical-dark-caster"
+        }
+      ]
+    },
+    "displayCategory": "Midgame"
+  },
+  {
+    "id": "swordmaster-assassin",
+    "name": "SwordMaster Assassin",
+    "slug": "swordmaster-assassin",
+    "aliases": [
+      "blademaster-assassin"
+    ],
+    "role": [
+      "DPS",
+      "Farming"
+    ],
+    "playstyle": "Tích Prepared Strike trong Sheathe, sau đó chọn cách rút kiếm phù hợp tình huống.",
+    "strengths": [
+      "Có đòn rút kiếm trúng tối đa sáu địch.",
+      "Có thể chọn tăng chí mạng hoặc giảm kháng của mục tiêu."
+    ],
+    "weaknesses": [
+      "Sheathe khóa kỹ năng gây sát thương trong hai giây."
+    ],
+    "shortDescription": "Iaijutsu tạo thế tra kiếm. Trong lúc chờ, Death’s Dance chuẩn bị nhát đầu. Simple Solution và Umbral Shuriken cho hai hiệu ứng riêng khi rút kiếm.",
+    "longDescription": "Iaijutsu tạo thế tra kiếm. Trong lúc chờ, Death’s Dance chuẩn bị nhát đầu. Simple Solution và Umbral Shuriken cho hai hiệu ứng riêng khi rút kiếm.",
+    "roleBasis": "Phân loại biên tập theo tác dụng và mục tiêu của bộ kỹ năng. https://aqwwiki.wikidot.com/swordmaster-assassin-ac",
+    "normalEnhancement": "Thief",
+    "image": "class-swordmaster-assassin",
+    "bodyUrl": "/content/classes/swordmaster-assassin.json",
+    "acquisitionType": [
+      "ac-shop",
+      "token",
+      "questline"
+    ],
+    "acquisitionSummary": "2,000 ACs · Dage’s Dark Birthday Shop · Dark Birthday / Game Menu · +1 phương án",
+    "skills": [],
+    "obtainSteps": [],
+    "combos": [],
+    "relatedClasses": [],
+    "sources": [
+      {
+        "id": "phase03a-wiki",
+        "title": "SwordMaster Assassin — AQWorlds Wiki",
+        "url": "https://aqwwiki.wikidot.com/swordmaster-assassin-ac",
+        "type": "wiki",
+        "verification": "checked",
+        "verifiedAt": "2026-12-02"
+      },
+      {
+        "id": "phase03a-patch",
+        "title": "Artix Class Balance · 2026-03-13",
+        "url": "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+        "type": "official",
+        "verification": "checked",
+        "verifiedAt": "2026-12-02"
+      },
+      {
+        "id": "phase03a-lineage",
+        "title": "Artix Class lineage",
+        "url": "https://www.aq.com/gamedesignnotes/date/2020/03",
+        "type": "official",
+        "verification": "checked",
+        "verifiedAt": "2026-12-02"
+      },
+      {
+        "id": "phase03b-community",
+        "title": "CLASS GUIDE · AQW Vietnam",
+        "url": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit?tab=t.0",
+        "type": "community-guide",
+        "verification": "community",
+        "verifiedAt": "2026-12-02"
+      }
+    ],
+    "lastVerified": "2026-12-02",
+    "status": "Đang cập nhật",
+    "accent": "#b7c8c3",
+    "featured": false,
+    "skillCount": 8,
+    "codexVersion": "12.1",
+    "difficulty": "Midgame",
+    "difficultyBasis": "Phân tầng tạm thời; hồ sơ chưa đủ căn cứ để đánh giá toàn bộ độ phức tạp rotation.",
+    "difficultyStatus": "editorial",
+    "progressionTier": "Midgame",
+    "progressionTierVerification": {
+      "status": "editorial_inferred",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "quest_reward",
+          "value": "SwordMaster Assassin Class",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-assassin-0-ac"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Giữ BladeMaster Assassin với ít nhất 1 Class Point.",
+          "source": "https://aqwwiki.wikidot.com/swordmaster-assassin-0-ac"
+        }
+      ]
+    },
+    "displayCategory": "Midgame"
+  },
+  {
+    "id": "legion-swordmaster-assassin",
+    "name": "Legion SwordMaster Assassin",
+    "slug": "legion-swordmaster-assassin",
+    "aliases": [
+      "legion-blademaster-assassin"
+    ],
+    "role": [
+      "DPS",
+      "Farming"
+    ],
+    "playstyle": "Dùng Blood Arts cho nhiều mục tiêu hoặc đổi sang Burning Sensation để tập trung chí mạng.",
+    "strengths": [
+      "Kỹ năng đánh tối đa ba địch ở chế độ nhiều mục tiêu.",
+      "Consuming Blades hồi HP theo số mục tiêu trúng đòn."
+    ],
+    "weaknesses": [
+      "Blood Arts đánh đổi HP và chặn hồi máu ngoài lifesteal.",
+      "Burning Sensation bỏ AoE và hạ Dodge."
+    ],
+    "shortDescription": "Hai trạng thái của River of Blood thay đổi phạm vi đòn đánh, hồi phục và độ sống sót. Diminished Steel có thể kết thúc Blood Arts.",
+    "longDescription": "Hai trạng thái của River of Blood thay đổi phạm vi đòn đánh, hồi phục và độ sống sót. Diminished Steel có thể kết thúc Blood Arts.",
+    "roleBasis": "Phân loại biên tập theo tác dụng và mục tiêu của bộ kỹ năng. https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+    "normalEnhancement": "Thief",
+    "image": "class-legion-swordmaster-assassin",
+    "bodyUrl": "/content/classes/legion-swordmaster-assassin.json",
+    "acquisitionType": [
+      "ac-shop",
+      "token",
+      "questline"
+    ],
+    "acquisitionSummary": "Merge tại: Dark Birthday Token Merge · +1 phương án",
+    "skills": [],
+    "obtainSteps": [],
+    "combos": [],
+    "relatedClasses": [],
+    "sources": [
+      {
+        "id": "phase03a-wiki",
+        "title": "Legion SwordMaster Assassin — AQWorlds Wiki",
+        "url": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+        "type": "wiki",
+        "verification": "checked",
+        "verifiedAt": "2026-12-02"
+      },
+      {
+        "id": "phase03a-patch",
+        "title": "Artix Class Balance · 2026-03-20",
+        "url": "https://www.aq.com/gamedesignnotes/AQW-Balance-PatchNotes-9515",
+        "type": "official",
+        "verification": "checked",
+        "verifiedAt": "2026-12-02"
+      },
+      {
+        "id": "phase03a-lineage",
+        "title": "Artix Class lineage",
+        "url": "https://www.aq.com/gamedesignnotes/date/2020/03",
+        "type": "official",
+        "verification": "checked",
+        "verifiedAt": "2026-12-02"
+      }
+    ],
+    "lastVerified": "2026-12-02",
+    "status": "Đang cập nhật",
+    "accent": "#b7c8c3",
+    "featured": false,
+    "skillCount": 8,
+    "codexVersion": "12.1",
+    "difficulty": "Midgame",
+    "difficultyBasis": "Phân tầng tạm thời; hồ sơ chưa đủ căn cứ để đánh giá toàn bộ độ phức tạp rotation.",
+    "difficultyStatus": "editorial",
+    "progressionTier": "Midgame",
+    "progressionTierVerification": {
+      "status": "editorial_inferred",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "kind": "material",
+          "value": "Legion Token ×5000",
+          "source": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin"
+        },
+        {
+          "kind": "material",
+          "value": "Obsidian Rock ×300",
+          "source": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin"
+        },
+        {
+          "kind": "quest_reward",
+          "value": "Legion SwordMaster Assassin Class",
+          "source": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Giữ Legion BladeMaster Assassin với ít nhất 1 Class Point.",
+          "source": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin"
+        },
+        {
+          "kind": "material",
+          "value": "Legion Token ×5000",
+          "source": "https://aqwwiki.wikidot.com/legion-blademaster-assassin"
+        },
+        {
+          "kind": "material",
+          "value": "Obsidian Rock ×300",
+          "source": "https://aqwwiki.wikidot.com/legion-blademaster-assassin"
+        }
+      ]
+    },
+    "displayCategory": "Midgame"
   },
   {
     "id": "calendar-chrono-commandant",
@@ -9802,8 +10557,8 @@
           "source": "https://aqwwiki.wikidot.com/chrono-shadowhunter"
         },
         {
-          "kind": "material",
-          "value": "HeroPoint ×5",
+          "kind": "prerequisite",
+          "value": "Must have the 2024 Timelock Key (Misc) in your inventory.",
           "source": "https://aqwwiki.wikidot.com/chrono-shadowhunter"
         },
         {
@@ -9940,13 +10695,13 @@
           "source": "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class"
         },
         {
-          "kind": "material",
-          "value": "HeroPoint ×5",
+          "kind": "prerequisite",
+          "value": "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart.",
           "source": "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class"
         },
         {
-          "kind": "material",
-          "value": "HeroPoint ×5",
+          "kind": "prerequisite",
+          "value": "Must have the 2023 Timelock Key (Misc) in your inventory.",
           "source": "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class"
         },
         {
@@ -10014,6 +10769,11 @@
         {
           "kind": "prerequisite",
           "value": "Must have purchased the 2023 Artix Calendar \"BattleOn Forever\" Poster - Regular Edition from Heromart.",
+          "source": "https://aqwwiki.wikidot.com/paladin-chronomancer-class"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart.",
           "source": "https://aqwwiki.wikidot.com/paladin-chronomancer-class"
         }
       ]

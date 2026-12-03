@@ -1,3 +1,5 @@
+import { LoreRegionCanon, hasLoreRegionCanon } from "./LoreAtlas";
+import { ChaosReader } from "./ChaosReader";
 import { EntityShowcase } from "./EntityShowcase";
 import { mediaFor } from "../content/media/entities";
 import { RichContent, WeaponRanges } from "./RichContent";
@@ -13,6 +15,14 @@ import {
 } from "./Interactions";
 import { EntryRow } from "./Library";
 export function Article({ entry }: { entry: Entry }) {
+  const literary = entry.sections.find(section => section.id === "canon-literary-pilot");
+  const reference = entry.sections.find(section => section.id === "canon-breakstone-chiral-valley");
+  if (entry.category === "cot-truyen" && literary && reference) {
+    const archive = entry.sections.filter(section => section !== literary && section !== reference);
+    return <ChaosReader literary={literary} reference={reference} archive={archive}>
+      {archive.map(section => <GuideSection key={section.id} section={section} entry={entry}/>)}
+    </ChaosReader>;
+  }
   const c = entry as GameClass;
   const boss = mediaFor(entry)?.kind === "boss";
   const related = guides
@@ -106,68 +116,11 @@ export function Article({ entry }: { entry: Entry }) {
             </div>
           )}
           {entry.imported?.slug === "general-boosted" && <WeaponRanges />}
-          {entry.sections.map((s) => (
-            <section className="guide-topic" id={s.id} key={s.id}>
-              <h2>{s.title}</h2>
-              {s.paragraphs.map((p) => (
-                <p key={p}>{p}</p>
-              ))}
-              {s.steps && (
-                <ol>
-                  {s.steps.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ol>
-              )}
-              {s.terms && (
-                <dl className="glossary">
-                  {s.terms.map((term) => (
-                    <div key={term.term}>
-                      <dt>{term.term}</dt>
-                      <dd>{term.definition}</dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-              {s.links && (
-                <ul className="resource-links">
-                  {s.links
-                    .filter(
-                      (link) =>
-                        link.url.startsWith("/") || link.url.startsWith("#"),
-                    )
-                    .map((link) => (
-                      <li key={link.url}>
-                        <a
-                          href={link.url}
-                          {...(link.url.startsWith("https://")
-                            ? { target: "_blank", rel: "noreferrer" }
-                            : {})}
-                        >
-                          {link.title}
-                        </a>
-                      </li>
-                    ))}
-                </ul>
-              )}
-              {s.blocks && <RichContent blocks={s.blocks} parentId={s.id} />}
-              {s.command && <CopyCommand command={s.command} />}{" "}
-              {entry.imported &&
-                entry.category === "farm" &&
-                /^(Step|Bước)\b/i.test(s.title) && (
-                  <SectionProgress
-                    pageId={entry.imported.id}
-                    sectionId={s.id}
-                  />
-                )}
-              {s.note && (
-                <aside className="note">
-                  <strong>Lưu ý</strong>
-                  <p>{s.note}</p>
-                </aside>
-              )}
-            </section>
-          ))}
+          {entry.category === "cot-truyen" && (
+            hasLoreRegionCanon(entry.slug) ? <LoreRegionCanon slug={entry.slug} /> :
+              entry.sections.length === 0 && <p>Nội dung đang được cập nhật.</p>
+          )}
+          {entry.sections.map((s) => <GuideSection key={s.id} section={s} entry={entry}/>)}
           {entry.category === "farm" && "checklist" in entry && (
             <>
               <section>
@@ -195,5 +148,77 @@ export function Article({ entry }: { entry: Entry }) {
         </section>
       )}
     </main>
+  );
+}
+
+function GuideSection({ section: s, entry }: { section: Entry["sections"][number]; entry: Entry }) {
+  return (
+    <section className="guide-topic" id={s.id} key={s.id}>
+      <h2>{s.title}</h2>
+      {s.paragraphs.map((p) => (
+        <p key={p}>{p}</p>
+      ))}
+      {s.steps && (
+        <ol>
+          {s.steps.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ol>
+      )}
+      {s.terms && (
+        <dl className="glossary">
+          {s.terms.map((term) => (
+            <div key={term.term}>
+              <dt>{term.term}</dt>
+              <dd>{term.definition}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {s.links && (
+        <ul className="resource-links">
+          {s.links
+            .filter(
+              (link) =>
+                link.url.startsWith("/") || link.url.startsWith("#"),
+            )
+            .map((link) => (
+              <li key={link.url}>
+                <a
+                  href={link.url}
+                  {...(link.url.startsWith("https://")
+                    ? { target: "_blank", rel: "noreferrer" }
+                    : {})}
+                >
+                  {link.title}
+                </a>
+              </li>
+            ))}
+        </ul>
+      )}
+      {s.blocks && (
+        <RichContent
+          blocks={s.blocks}
+          parentId={s.id}
+          sceneHeadings={s.id === "canon-literary-pilot"}
+          canonSources={s.id === "canon-breakstone-chiral-valley"}
+        />
+      )}
+      {s.command && <CopyCommand command={s.command} />}{" "}
+      {entry.imported &&
+        entry.category === "farm" &&
+        /^(Step|Bước)\b/i.test(s.title) && (
+          <SectionProgress
+            pageId={entry.imported.id}
+            sectionId={s.id}
+          />
+        )}
+      {s.note && (
+        <aside className="note">
+          <strong>Lưu ý</strong>
+          <p>{s.note}</p>
+        </aside>
+      )}
+    </section>
   );
 }

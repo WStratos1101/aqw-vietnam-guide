@@ -122,6 +122,7 @@ export interface AqwClass {
   image: string;
   role: ClassRole[];
   roleBasis?: string;
+  normalEnhancement?: string;
   playstyle: string;
   difficulty?: "Newbie" | "Midgame" | "Lategame" | "Endgame";
   difficultyStatus?: string;

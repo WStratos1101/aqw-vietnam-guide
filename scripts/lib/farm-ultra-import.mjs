@@ -209,3 +209,104 @@ export function importUltraFarm(items) {
   }
   return { added, pending, records };
 }
+
+const thalunethSourceFile = "src/content/ultra/thaluneth-equipment.json";
+const thalunethEncounterFile = "src/content/ultra/thaluneth-encounter.json";
+const projectUrl = "https://github.com/WStratos1101/aqw-vietnam-guide";
+const sourceUrl = (file) => `${projectUrl}/blob/main/${file}`;
+
+// Import the same equipment definitions the boss viewer uses. Keep the
+// project's evidence independent from the Wiki importer and its audit.
+export function importThalunethEquipment(items) {
+  const bytes = fs.readFileSync(thalunethSourceFile);
+  const sourceHash = createHash("sha256").update(bytes).digest("hex");
+  const progression = JSON.parse(bytes);
+  const { boss } = read(thalunethEncounterFile);
+  const portrait = read("src/content/classes/aegir-portrait.json");
+  const reference = sourceUrl(thalunethSourceFile);
+  const encounterReference = sourceUrl(thalunethEncounterFile);
+  const guideHref = `/ultra-boss/${boss.slug}`;
+  const sources = [{ url: reference, label: "Tiến trình trang bị Thalu’neth", sourceType: "project" }];
+  const lookup = (value) => value.normalize("NFKC").trim().toLowerCase();
+
+  for (const definition of progression.items) {
+    const id = definition.farmId;
+    const matching = items.filter(item => item.id === id ||
+      (item.category === definition.category && lookup(item.originalName) === lookup(definition.name)));
+    if (matching.length > 1 || matching.some(item => item.category !== definition.category ||
+      lookup(item.originalName) !== lookup(definition.name))) throw Error(`Conflicting Aegir item identity: ${id}`);
+    const existing = matching[0];
+    const artwork = definition.artwork.id === portrait.id ? portrait : definition.artwork;
+    const imageHash = createHash("sha256").update(fs.readFileSync("public" + artwork.imagePath)).digest("hex");
+    if (artwork.fileHash !== imageHash) throw Error(`Aegir artwork hash mismatch: ${id}`);
+
+    const materials = definition.materials.map(({ itemId, name, quantity }) => ({
+      kind: "item", itemId: progression.materialAliases[itemId] ?? itemId, name, quantity, source: reference,
+    }));
+    const insignia = materials.find(material => material.itemId === progression.materialAliases["seaborn-insignia"]);
+    const weekly = insignia && boss.equipmentRoutes.find(route => route.canonicalId === insignia.itemId);
+    if (insignia && (!weekly || !weekly.quests.some(quest => quest.repeatability === "weekly")))
+      throw Error("Missing Deep Insignia weekly source");
+    const weeklySteps = weekly ? [
+      { id: "boss-drop", title: "Nhận The peace before", text: weekly.prerequisites[0], sources: [encounterReference] },
+      ...weekly.quests.map(quest => ({
+        id: quest.id, title: `Weekly · ${quest.name}`,
+        text: `Nộp ${quest.requirements.join(", ")} → nhận ${quest.reward}. ${weekly.note}`,
+        sources: [encounterReference],
+      })),
+    ] : [];
+    const steps = [...weeklySteps, ...materials.filter(material => material !== insignia).map(material => ({
+      id: `collect-${material.itemId}`, title: `Chuẩn bị ${material.name}`,
+      text: `Thu thập ${material.name} ×${material.quantity} cho ${definition.name}.`, sources: [reference],
+    }))];
+    const description = `Chuẩn bị ${materials.map(material => `${material.name} ×${material.quantity}`).join(", ")}.`;
+    const route = {
+      id: definition.routeId,
+      regionId: null,
+      method: "Nguyên liệu trang bị",
+      description,
+      mapCommand: weekly ? boss.joinCommand : null,
+      steps: steps.map(step => step.text),
+      sources: weekly ? [...sources, { url: encounterReference, label: "Quest Weekly Thalu’neth", sourceType: "project" }] : sources,
+      guidePaths: [{ id: "thaluneth-progression", label: definition.name, coverage: "source_notes", verificationStatus: "verified", steps }],
+      materialTree: { kind: "allOf", requirements: materials },
+    };
+    const item = {
+      ...existing,
+      id: existing?.id ?? id,
+      projectIdentity: { bossId: progression.bossId, routeId: definition.routeId, guideHref, sourceFile: thalunethSourceFile, sourceHash },
+      name: definition.name,
+      originalName: definition.name,
+      category: definition.category,
+      subtype: definition.subtype ?? null,
+      wikiUrl: existing?.wikiUrl ?? null,
+      level: definition.level,
+      membership: existing?.membership ?? null,
+      rarity: existing?.rarity ?? null,
+      availability: existing?.availability ?? null,
+      effects: [`+${definition.boost.value}% Damage ${definition.boost.targetType === "All Damage" ? "to All Monsters" : `to ${definition.boost.targetType}`}`],
+      equipmentDamage: definition.baseDamage ? `Stable ${definition.baseDamage.replace("-", "–")}` : null,
+      image: artwork.imagePath,
+      previewImage: artwork.imagePath,
+      imageEvidence: { path: artwork.imagePath, source: artwork.source, credit: artwork.originalFilename, verificationStatus: "verified", usageStatus: "approved", fileHash: imageHash },
+      verificationStatus: "project-source",
+      lastChecked: existing?.lastChecked ?? null,
+      classRoles: [],
+      acquisitionBrief: { status: "verified", kind: route.method, text: description, source: reference },
+      acquisitionRoutes: [route, ...(existing?.acquisitionRoutes ?? []).filter(other => other.id !== route.id)],
+      regions: existing?.regions ?? [],
+      primaryGroupId: "aegir",
+      groupIds: ["aegir"],
+      groupStatus: "verified",
+      groupEvidence: [{
+        groupId: "aegir", sourceDocument: progression.source, sourceFile: thalunethSourceFile, sourceUrl: reference,
+        sourceHash, goalName: definition.name, sourceLine: null, sourceChapter: "Aegir", recordKind: "equipment",
+        matchKind: "project-equipment-identity", status: "verified",
+      }],
+      sources: [...route.sources, ...(existing?.sources ?? []).filter(entry => !route.sources.some(source => source.url === entry.url))],
+      provenance: existing?.provenance ?? [],
+    };
+    if (existing) Object.assign(existing, item);
+    else items.push(item);
+  }
+}

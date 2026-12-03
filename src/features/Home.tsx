@@ -2,6 +2,7 @@ import { LoreShowcase as AQWOriginalLoreShowcase } from "./LoreShowcase"; // AQW
 import { LoreShowcase } from "./JourneyShowcase";
 import classes from "../content/home-starters.json";
 import poster from "../content/home-poster.json";
+import { isComingSoon } from "../lib/site-feature-access.mjs";
 import { useState } from "react";
 import { LoreAtlas } from "./LoreAtlas";
 import { ArrowRight, ArrowUpRight, ChevronDown, Search } from "lucide-react";
@@ -15,6 +16,7 @@ const aqwvnStarterPlaystyle: Record<string, string> = { // AQWVN-TYPOGRAPHY-V1
 export function Home() {
   const [active, setActive] = useState(0);
   const selected = classes[active];
+  const libraryAvailable = !isComingSoon("/huong-dan");
   return (
     <main id="main">
       <section className="hero">
@@ -27,17 +29,17 @@ export function Home() {
             Tra cứu Class, nhiệm vụ, đường farm và cơ chế của AdventureQuest Worlds bằng tiếng Việt.
           </p>
           <div className="hero-actions">
-            <a href="/huong-dan" className="button">
-              Khám phá cẩm nang <ArrowUpRight size={20} />
+            <a href={libraryAvailable ? "/huong-dan" : "/farm"} className="button">
+              {libraryAvailable ? "Tra cứu hướng dẫn" : "Tra cứu đường farm"} <ArrowUpRight size={20} aria-hidden="true" />
             </a>
             <a href="/class" className="plain-link">
-              Tìm Class phù hợp <ArrowRight size={20} />
+              Tìm Class phù hợp <ArrowRight size={20} aria-hidden="true" />
             </a>
           </div>
           <div className="hero-bottom">
             <span>Khởi hành từ Battleon.</span>
-            <a href="#bat-dau" aria-label="Cuộn tới Ngày anh hùng gọi tên">
-              <ChevronDown size={24} />
+            <a href="#bat-dau" aria-label="Cuộn tới Class khởi đầu">
+              <ChevronDown size={24} aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -57,13 +59,9 @@ export function Home() {
       <AQWOriginalLoreShowcase />
       <section className="class-chapter chapter" id="bat-dau">
         <div className="section-heading" id="class-khoi-dau">
-          <h2>
-            Chọn con đường.
-            <br />
-            Khắc tên vào Lore.
-          </h2>
+          <h2>Bốn Class khởi đầu</h2>
           <a href="/class" className="plain-link">
-            Mở Class database <ArrowUpRight />
+            Xem danh sách Class <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
         <div className="class-showcase">
@@ -102,12 +100,12 @@ export function Home() {
                   }}
                 >
                   {c.name}
-                  <ArrowUpRight size={24} />
+                  <ArrowUpRight size={24} aria-hidden="true" />
                 </button>
               ))}
             </div>
             <p>
-              Bốn nẻo đường từ Battleon mở ra trước mắt, nhưng chỉ một lối mang dấu chân của bạn. Chọn Class, cầm vũ khí lên và viết chương đầu của chính mình giữa những trận chiến của Lore.
+              So sánh lối chơi, vai trò và Enhancement của bốn Class khởi đầu.
             </p>
           </div>
           <div className="starter-class-art">
@@ -145,7 +143,7 @@ export function Home() {
               </div>
             </dl>
             <a className="button" href={"/class/" + selected.slug}>
-              Xem hồ sơ Class <ArrowUpRight size={20} />
+              Xem hồ sơ Class <ArrowUpRight size={20} aria-hidden="true" />
             </a>
           </div>
         </div>
@@ -155,21 +153,29 @@ export function Home() {
       
       <section className="search-chapter chapter">
         <h2>Tra cứu AQW</h2>
-        <form action="/huong-dan" className="home-search">
-          <label className="sr-only" htmlFor="home-q">
-            Tìm kiếm toàn bộ thư viện
-          </label>
-          <Search size={28} />
-          <input
-            id="home-q"
-            name="q"
-            placeholder="Tên Class, Item hoặc Quest"
-            required
-          />
-          <button aria-label="Tìm trong thư viện">
-            <ArrowRight size={28} />
-          </button>
-        </form>
+        {libraryAvailable ? (
+          <form action="/huong-dan" className="home-search">
+            <label className="sr-only" htmlFor="home-q">
+              Tìm kiếm toàn bộ thư viện
+            </label>
+            <Search size={18} strokeWidth={1.5} aria-hidden="true" />
+            <input
+              id="home-q"
+              name="q"
+              placeholder="Tên Class, Item hoặc Quest"
+              required
+            />
+            <button aria-label="Tìm trong thư viện">
+              <ArrowRight size={28} aria-hidden="true" />
+            </button>
+          </form>
+        ) : (
+          <nav className="home-lookup-links" aria-label="Tra cứu AQW">
+            <a href="/class#class-search">Class <ArrowRight size={16} aria-hidden="true" /></a>
+            <a href="/farm">Trang bị và nguyên liệu <ArrowRight size={16} aria-hidden="true" /></a>
+            <a href="/ultra-boss">Ultra Boss <ArrowRight size={16} aria-hidden="true" /></a>
+          </nav>
+        )}
         <p>Giữ tên Class, Quest và Item bằng tiếng Anh để tra cứu dễ hơn.</p>
       </section>
     </main>

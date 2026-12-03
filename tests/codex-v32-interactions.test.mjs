@@ -20,7 +20,7 @@ const { createRoot } = await import("react-dom/client");
 const bundle = await build({
   stdin: {
     contents:
-      "export {ComboContext} from './src/features/classes/ComboContext';export {CalendarConsumables} from './src/features/classes/CalendarConsumables';export {FarmRouteFacts} from './src/features/farm/FarmRouteFacts';export {FarmMaterials} from './src/features/farm/FarmMaterials';export {ClassQuestWorkflow} from './src/features/classes/ClassQuestWorkflow';",
+      "export {ComboContext} from './src/features/classes/ComboContext';export {ClassItems} from './src/features/classes/CalendarConsumables';export {FarmRouteFacts} from './src/features/farm/FarmRouteFacts';export {FarmMaterials} from './src/features/farm/FarmMaterials';export {ClassQuestWorkflow} from './src/features/classes/ClassQuestWorkflow';",
     resolveDir: process.cwd(),
     loader: "tsx",
   },
@@ -36,7 +36,7 @@ await fs.writeFile(
   "artifacts/qa/v3-2/ui-interactions.mjs",
   bundle.outputFiles[0].text,
 );
-const { ComboContext, CalendarConsumables, FarmRouteFacts, FarmMaterials, ClassQuestWorkflow } = await import(
+const { ComboContext, ClassItems, FarmRouteFacts, FarmMaterials, ClassQuestWorkflow } = await import(
   "../artifacts/qa/v3-2/ui-interactions.mjs"
 );
 const host = document.createElement("div");
@@ -102,7 +102,7 @@ test("material details retain farm facts and internal provenance without repeate
 test("Calendar items open by name and remain grouped independently for the correct year", async () => {
   await act(async () =>
     root.render(
-      createElement(CalendarConsumables, {
+      createElement(ClassItems, {
         classId: "calendar-timeless-chronomancer",
       }),
     ),
@@ -117,7 +117,7 @@ test("Calendar items open by name and remain grouped independently for the corre
   assert.match(host.textContent, /Change the Future/);
   await act(async () =>
     root.render(
-      createElement(CalendarConsumables, {
+      createElement(ClassItems, {
         classId: "calendar-underworld-chronomancer",
       }),
     ),

@@ -882,8 +882,21 @@
     "classificationType": "Editorial Inferred Tier",
     "verificationStatus": "unverified",
     "confidence": "low",
-    "evidence": [],
-    "sources": [],
+    "evidence": [
+      {
+        "kind": "level_requirement",
+        "value": 50,
+        "source": "https://aqwwiki.wikidot.com/deathknight-lord-merge"
+      },
+      {
+        "kind": "level_requirement",
+        "value": 50,
+        "source": "https://aqwwiki.wikidot.com/deathknight-lord-merge"
+      }
+    ],
+    "sources": [
+      "https://aqwwiki.wikidot.com/deathknight-lord-merge"
+    ],
     "reason": "Giữ tier hiển thị hiện tại để bảo toàn UI; chưa đủ bằng chứng progression, không xem fallback là đã xác minh.",
     "displayCategory": "Midgame"
   },
@@ -1032,9 +1045,14 @@
     "currentTier": "Endgame",
     "proposedTier": "Endgame",
     "classificationType": "Editorial Inferred Tier",
-    "verificationStatus": "unverified",
-    "confidence": "low",
+    "verificationStatus": "editorial_inferred",
+    "confidence": "medium",
     "evidence": [
+      {
+        "kind": "level_requirement",
+        "value": 75,
+        "source": "https://aqwwiki.wikidot.com/dragon-of-time-class"
+      },
       {
         "kind": "quest_reward",
         "value": "Hero's Heartbeat",
@@ -1044,7 +1062,7 @@
     "sources": [
       "https://aqwwiki.wikidot.com/dragon-of-time-class"
     ],
-    "reason": "Giữ tier hiển thị hiện tại để bảo toàn UI; chưa đủ bằng chứng progression, không xem fallback là đã xác minh.",
+    "reason": "Giữ phân tầng biên tập; có nhiều loại điều kiện sở hữu kiểm chứng được, không suy từ độ phức tạp combo.",
     "displayCategory": "Endgame"
   },
   {
@@ -2636,6 +2654,11 @@
       },
       {
         "kind": "prerequisite",
+        "value": "Must have purchased membership between October 1 and October 31, 2011.",
+        "source": "https://aqwwiki.wikidot.com/sentinel"
+      },
+      {
+        "kind": "prerequisite",
         "value": "Must have purchased a membership any time from October 1st to October 31st, 2012.",
         "source": "https://aqwwiki.wikidot.com/sentinel"
       },
@@ -2667,6 +2690,11 @@
       {
         "kind": "prerequisite",
         "value": "Must have had active membership expiring on or after November 4, 2019.",
+        "source": "https://aqwwiki.wikidot.com/sentinel"
+      },
+      {
+        "kind": "prerequisite",
+        "value": "Must have had active membership expiring on or after November 2, 2020.",
         "source": "https://aqwwiki.wikidot.com/sentinel"
       },
       {
@@ -3183,19 +3211,34 @@
     "currentTier": "Lategame",
     "proposedTier": "Lategame",
     "classificationType": "Editorial Inferred Tier",
-    "verificationStatus": "unverified",
-    "confidence": "low",
+    "verificationStatus": "editorial_inferred",
+    "confidence": "medium",
     "evidence": [
       {
         "kind": "quest_reward",
         "value": "Yami no Ronin",
+        "source": "https://aqwwiki.wikidot.com/yami-no-ronin-class"
+      },
+      {
+        "kind": "prerequisite",
+        "value": "Complete Defeat the Underfiend to access the Yami no Ronin quest chain.",
+        "source": "https://aqwwiki.wikidot.com/yami-no-ronin-class"
+      },
+      {
+        "kind": "material",
+        "value": "Yokai Sword Scroll ×1",
+        "source": "https://aqwwiki.wikidot.com/yami-no-ronin-class"
+      },
+      {
+        "kind": "material",
+        "value": "Blademaster Sword Scroll ×1",
         "source": "https://aqwwiki.wikidot.com/yami-no-ronin-class"
       }
     ],
     "sources": [
       "https://aqwwiki.wikidot.com/yami-no-ronin-class"
     ],
-    "reason": "Giữ tier hiển thị hiện tại để bảo toàn UI; chưa đủ bằng chứng progression, không xem fallback là đã xác minh. Phân tầng biên tập AQWVN: Legion — Yami no Ronin (có tuyến nhiệm vụ của Dage).",
+    "reason": "Giữ phân tầng biên tập; có nhiều loại điều kiện sở hữu kiểm chứng được, không suy từ độ phức tạp combo. Phân tầng biên tập AQWVN: Legion — Yami no Ronin (có tuyến nhiệm vụ của Dage).",
     "displayCategory": "Lategame"
   },
   {
@@ -3590,6 +3633,303 @@
     ],
     "reason": "Giữ phân tầng biên tập; có nhiều loại điều kiện sở hữu kiểm chứng được, không suy từ độ phức tạp combo. Phân nhóm biên tập AQWVN: HeroMart — Class merch/đổi mã, tách khỏi các giai đoạn progression.",
     "displayCategory": "HeroMart"
+  },
+  {
+    "classId": "swordmaster",
+    "name": "SwordMaster",
+    "currentTier": "Midgame",
+    "proposedTier": "Midgame",
+    "classificationType": "Editorial Inferred Tier",
+    "verificationStatus": "editorial_inferred",
+    "confidence": "medium",
+    "evidence": [
+      {
+        "kind": "prerequisite",
+        "value": "Hoàn thành Fail to the King.",
+        "source": "https://aqwwiki.wikidot.com/swordmaster-class-ac"
+      },
+      {
+        "kind": "material",
+        "value": "Legion Token ×2000",
+        "source": "https://aqwwiki.wikidot.com/swordmaster-class-merge"
+      },
+      {
+        "kind": "quest_reward",
+        "value": "SwordMaster Class",
+        "source": "https://aqwwiki.wikidot.com/swordmaster-class-merge"
+      },
+      {
+        "kind": "prerequisite",
+        "value": "Giữ BladeMaster (Class) (AC) với ít nhất 1 Class Point.",
+        "source": "https://aqwwiki.wikidot.com/swordmaster-class-merge"
+      },
+      {
+        "kind": "quest_reward",
+        "value": "SwordMaster Class",
+        "source": "https://aqwwiki.wikidot.com/swordmaster-class-merge"
+      },
+      {
+        "kind": "prerequisite",
+        "value": "Giữ BladeMaster (Class) (0 AC) với ít nhất 1 Class Point.",
+        "source": "https://aqwwiki.wikidot.com/swordmaster-class-merge"
+      }
+    ],
+    "sources": [
+      "https://aqwwiki.wikidot.com/swordmaster-class-ac",
+      "https://aqwwiki.wikidot.com/swordmaster-class-merge"
+    ],
+    "reason": "Giữ phân tầng biên tập; có nhiều loại điều kiện sở hữu kiểm chứng được, không suy từ độ phức tạp combo.",
+    "displayCategory": "Midgame"
+  },
+  {
+    "classId": "infinite-dark-caster",
+    "name": "Infinite Dark Caster",
+    "currentTier": "Midgame",
+    "proposedTier": "Midgame",
+    "classificationType": "Editorial Inferred Tier",
+    "verificationStatus": "editorial_inferred",
+    "confidence": "medium",
+    "evidence": [
+      {
+        "kind": "material",
+        "value": "Legion Token ×2000",
+        "source": "https://aqwwiki.wikidot.com/infinite-legion-dark-caster"
+      },
+      {
+        "kind": "material",
+        "value": "Legion Token ×2000",
+        "source": "https://aqwwiki.wikidot.com/infinite-legion-dark-caster"
+      },
+      {
+        "kind": "prerequisite",
+        "value": "Có quyền truy cập Dark Rider Chest Pet 2019.",
+        "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+      },
+      {
+        "kind": "quest_reward",
+        "value": "Unlock the Infinite Dark Caster (Evolved)",
+        "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+      },
+      {
+        "kind": "prerequisite",
+        "value": "Giữ Evolved Dark Caster với ít nhất 1 Class Point.",
+        "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+      },
+      {
+        "kind": "material",
+        "value": "Bone Sigil ×1",
+        "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+      },
+      {
+        "kind": "quest_reward",
+        "value": "Unlock the Infinite Dark Caster (Legion)",
+        "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+      },
+      {
+        "kind": "prerequisite",
+        "value": "Giữ Legion Evolved Dark Caster (Class) với ít nhất 1 Class Point.",
+        "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+      },
+      {
+        "kind": "material",
+        "value": "Bone Sigil ×1",
+        "source": "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+      }
+    ],
+    "sources": [
+      "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
+      "https://aqwwiki.wikidot.com/infinite-dark-caster-0-ac"
+    ],
+    "reason": "Giữ phân tầng biên tập; có nhiều loại điều kiện sở hữu kiểm chứng được, không suy từ độ phức tạp combo.",
+    "displayCategory": "Midgame"
+  },
+  {
+    "classId": "immortal-dark-caster",
+    "name": "Immortal Dark Caster",
+    "currentTier": "Midgame",
+    "proposedTier": "Midgame",
+    "classificationType": "Editorial Inferred Tier",
+    "verificationStatus": "editorial_inferred",
+    "confidence": "medium",
+    "evidence": [
+      {
+        "kind": "prerequisite",
+        "value": "Có quyền truy cập Dark Rider Chest Pet 2019.",
+        "source": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac"
+      },
+      {
+        "kind": "quest_reward",
+        "value": "Unlock the Immortal Dark Caster",
+        "source": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac"
+      },
+      {
+        "kind": "prerequisite",
+        "value": "Giữ Dark Caster (Class) với ít nhất 1 Class Point.",
+        "source": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac"
+      },
+      {
+        "kind": "material",
+        "value": "Bone Sigil ×1",
+        "source": "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac"
+      },
+      {
+        "kind": "quest_reward",
+        "value": "Obtain the Dark Caster Class",
+        "source": "https://aqwwiki.wikidot.com/dark-caster-class"
+      },
+      {
+        "kind": "prerequisite",
+        "value": "Giữ Classic Dark Caster (armor) trong kho.",
+        "source": "https://aqwwiki.wikidot.com/dark-caster-class"
+      },
+      {
+        "kind": "material",
+        "value": "Legion Token ×200",
+        "source": "https://aqwwiki.wikidot.com/dark-caster-class"
+      },
+      {
+        "kind": "material",
+        "value": "Tasty Cookie ×1",
+        "source": "https://aqwwiki.wikidot.com/dark-caster-class"
+      }
+    ],
+    "sources": [
+      "https://aqwwiki.wikidot.com/immortal-dark-caster-class-0-ac",
+      "https://aqwwiki.wikidot.com/dark-caster-class"
+    ],
+    "reason": "Giữ phân tầng biên tập; có nhiều loại điều kiện sở hữu kiểm chứng được, không suy từ độ phức tạp combo.",
+    "displayCategory": "Midgame"
+  },
+  {
+    "classId": "timeless-dark-caster",
+    "name": "Timeless Dark Caster",
+    "currentTier": "Midgame",
+    "proposedTier": "Midgame",
+    "classificationType": "Editorial Inferred Tier",
+    "verificationStatus": "editorial_inferred",
+    "confidence": "medium",
+    "evidence": [
+      {
+        "kind": "prerequisite",
+        "value": "Có quyền truy cập Dark Rider Chest Pet 2019.",
+        "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-0-ac"
+      },
+      {
+        "kind": "quest_reward",
+        "value": "Unlock the Timeless Dark Caster (Arcane)",
+        "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+      },
+      {
+        "kind": "prerequisite",
+        "value": "Giữ Arcane Dark Caster với ít nhất 1 Class Point.",
+        "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+      },
+      {
+        "kind": "material",
+        "value": "Bone Sigil ×1",
+        "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+      },
+      {
+        "kind": "quest_reward",
+        "value": "Unlock the Timeless Dark Caster (Mystical)",
+        "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+      },
+      {
+        "kind": "prerequisite",
+        "value": "Giữ Mystical Dark Caster với ít nhất 1 Class Point.",
+        "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+      },
+      {
+        "kind": "material",
+        "value": "Bone Sigil ×1",
+        "source": "https://aqwwiki.wikidot.com/timeless-dark-caster-quest"
+      },
+      {
+        "kind": "material",
+        "value": "Arcane Class Token ×1",
+        "source": "https://aqwwiki.wikidot.com/mystical-dark-caster"
+      }
+    ],
+    "sources": [
+      "https://aqwwiki.wikidot.com/timeless-dark-caster-0-ac",
+      "https://aqwwiki.wikidot.com/timeless-dark-caster-quest",
+      "https://aqwwiki.wikidot.com/mystical-dark-caster"
+    ],
+    "reason": "Giữ phân tầng biên tập; có nhiều loại điều kiện sở hữu kiểm chứng được, không suy từ độ phức tạp combo.",
+    "displayCategory": "Midgame"
+  },
+  {
+    "classId": "swordmaster-assassin",
+    "name": "SwordMaster Assassin",
+    "currentTier": "Midgame",
+    "proposedTier": "Midgame",
+    "classificationType": "Editorial Inferred Tier",
+    "verificationStatus": "editorial_inferred",
+    "confidence": "medium",
+    "evidence": [
+      {
+        "kind": "quest_reward",
+        "value": "SwordMaster Assassin Class",
+        "source": "https://aqwwiki.wikidot.com/swordmaster-assassin-0-ac"
+      },
+      {
+        "kind": "prerequisite",
+        "value": "Giữ BladeMaster Assassin với ít nhất 1 Class Point.",
+        "source": "https://aqwwiki.wikidot.com/swordmaster-assassin-0-ac"
+      }
+    ],
+    "sources": [
+      "https://aqwwiki.wikidot.com/swordmaster-assassin-0-ac"
+    ],
+    "reason": "Giữ phân tầng biên tập; có nhiều loại điều kiện sở hữu kiểm chứng được, không suy từ độ phức tạp combo.",
+    "displayCategory": "Midgame"
+  },
+  {
+    "classId": "legion-swordmaster-assassin",
+    "name": "Legion SwordMaster Assassin",
+    "currentTier": "Midgame",
+    "proposedTier": "Midgame",
+    "classificationType": "Editorial Inferred Tier",
+    "verificationStatus": "editorial_inferred",
+    "confidence": "medium",
+    "evidence": [
+      {
+        "kind": "material",
+        "value": "Legion Token ×5000",
+        "source": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin"
+      },
+      {
+        "kind": "material",
+        "value": "Obsidian Rock ×300",
+        "source": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin"
+      },
+      {
+        "kind": "quest_reward",
+        "value": "Legion SwordMaster Assassin Class",
+        "source": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin"
+      },
+      {
+        "kind": "prerequisite",
+        "value": "Giữ Legion BladeMaster Assassin với ít nhất 1 Class Point.",
+        "source": "https://aqwwiki.wikidot.com/legion-swordmaster-assassin"
+      },
+      {
+        "kind": "material",
+        "value": "Legion Token ×5000",
+        "source": "https://aqwwiki.wikidot.com/legion-blademaster-assassin"
+      },
+      {
+        "kind": "material",
+        "value": "Obsidian Rock ×300",
+        "source": "https://aqwwiki.wikidot.com/legion-blademaster-assassin"
+      }
+    ],
+    "sources": [
+      "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
+      "https://aqwwiki.wikidot.com/legion-blademaster-assassin"
+    ],
+    "reason": "Giữ phân tầng biên tập; có nhiều loại điều kiện sở hữu kiểm chứng được, không suy từ độ phức tạp combo.",
+    "displayCategory": "Midgame"
   },
   {
     "classId": "calendar-chrono-commandant",
@@ -4174,8 +4514,8 @@
         "source": "https://aqwwiki.wikidot.com/chrono-shadowhunter"
       },
       {
-        "kind": "material",
-        "value": "HeroPoint ×5",
+        "kind": "prerequisite",
+        "value": "Must have the 2024 Timelock Key (Misc) in your inventory.",
         "source": "https://aqwwiki.wikidot.com/chrono-shadowhunter"
       },
       {
@@ -4231,13 +4571,13 @@
         "source": "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class"
       },
       {
-        "kind": "material",
-        "value": "HeroPoint ×5",
+        "kind": "prerequisite",
+        "value": "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart.",
         "source": "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class"
       },
       {
-        "kind": "material",
-        "value": "HeroPoint ×5",
+        "kind": "prerequisite",
+        "value": "Must have the 2023 Timelock Key (Misc) in your inventory.",
         "source": "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class"
       },
       {
@@ -4264,6 +4604,11 @@
       {
         "kind": "prerequisite",
         "value": "Must have purchased the 2023 Artix Calendar \"BattleOn Forever\" Poster - Regular Edition from Heromart.",
+        "source": "https://aqwwiki.wikidot.com/paladin-chronomancer-class"
+      },
+      {
+        "kind": "prerequisite",
+        "value": "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart.",
         "source": "https://aqwwiki.wikidot.com/paladin-chronomancer-class"
       }
     ],

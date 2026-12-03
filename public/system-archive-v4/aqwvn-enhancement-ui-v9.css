@@ -6,3 +6,36 @@ html body .catalog .section__toggle .plus,html body .enh-item__mark{display:none
 html body .enh-detail__unlock a{color:inherit;text-decoration:underline;text-underline-offset:3px;}
 html body .enh-detail__unlock a:hover{color:var(--aqw-enh-color,var(--accent));}
 @media(max-width:520px){html body main .hero h1.aqw-general-heading-v9{font-size:clamp(36px,9.4vw,62px)!important;line-height:1.13!important;}}
+
+/* Secondary card metadata and long reference text remain readable in both themes. */
+html[data-theme] body .catalog .section__toggle[aria-expanded="false"] .section__no {
+  color: var(--muted);
+}
+html body :is(.combat-info,.stat-card,.enh-left,.enh-right) p {
+  text-align: start;
+}
+
+html body .catalog .section__toggle.featured[aria-expanded="false"] {
+  background: var(--surface) !important;
+  color: var(--ink) !important;
+  border-color: var(--line) !important;
+  border-top: 3px solid var(--aqwvn-selected-bg) !important;
+}
+html body .catalog .section__toggle.featured[aria-expanded="false"] .section__desc {
+  color: var(--muted) !important;
+}
+html body .catalog .section__toggle.featured[aria-expanded="false"] .section__title {
+  color: inherit !important;
+}
+html body .hero .hero__right > p {
+  white-space: normal;
+  text-wrap: pretty;
+  overflow: visible;
+}
+@media (max-width: 610px) {
+  html body .catalog .section__toggle {
+    align-self: stretch;
+    height: auto;
+    min-height: 172px;
+  }
+}

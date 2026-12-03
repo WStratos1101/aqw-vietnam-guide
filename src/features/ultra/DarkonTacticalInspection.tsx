@@ -6,157 +6,54 @@ import {
   AlertTriangle,
   Repeat2,
   Swords,
-  ChevronRight,
-  ArrowUpRight,
 } from "lucide-react";
 import type { BossPhase } from "../../lib/boss-phases";
 import { findBoss } from "../../content/ultra";
-import { classProfiles } from "../../content/classes";
-import type { AqwClass, ClassSkill } from "../../types/classes";
 import type { ClassLoadout } from "../../types/team-assignments";
 import { assignmentsFor, roleFor } from "./TeamAssignments";
-import { useClassBody } from "../classes/useClassBody";
-import { SkillIcon } from "../classes/SkillIcon";
+import { FormationCard, RotationHeader, TacticalRotation, tacticalClassKey, tacticalProfile } from "./TacticalFormation";
+import { presentPhaseRotation } from "./tactical-rotation";
 import "../../styles/ultra/tactical-v12-4.css";
-const normalized = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/\([^)]*\)/g, "")
-    .replace(/[^a-z0-9]/g, "");
-export function profileForTacticalClass(name: string) {
-  return classProfiles.find((c) =>
-    [...c.name.split(" - "), ...c.aliases].some(
-      (n) => normalized(n) === normalized(name),
-    ),
-  );
+
+function darkonRole(choice: ClassLoadout, tauntNames: string[]) {
+  const role = roleFor(choice).label;
+  return tauntNames.includes(choice.name) && !/taunt/i.test(role)
+    ? `${role} / Taunt`
+    : role;
 }
-function ResolvedRotation({
-  profile,
-  sequence,
-}: {
-  profile: AqwClass;
-  sequence: string[];
-}) {
-  const { body } = useClassBody(profile);
-  const [selected, setSelected] = useState<ClassSkill>();
-  return (
-    <>
-      <ol
-        className="tactical-rotation-sequence"
-        aria-label="Rotation theo phase"
-      >
-        {sequence.map((n, i) => {
-          const matches =
-            body?.skills.filter(
-              (s) =>
-                !s.passive && !s.quarantined && s.skillNumber === Number(n),
-            ) || [];
-          const skill = matches.length === 1 ? matches[0] : null;
-          return (
-            <li key={i}>
-              {i > 0 && <ChevronRight size={14} aria-hidden="true" />}
-              <button
-                type="button"
-                disabled={!skill}
-                aria-label={
-                  skill ? `Xem ${skill.name}` : `Slot ${n}: chưa đối chiếu icon`
-                }
-                onClick={() => skill && setSelected(skill)}
-              >
-                {skill ? (
-                  <SkillIcon key={skill.id} skill={skill} />
-                ) : (
-                  <span className="tactical-slot-pending">{n}</span>
-                )}
-                <span>{n}</span>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
-      {selected && (
-        <div className="tactical-skill-preview">
-          <strong>{selected.name}</strong>
-          <p>{selected.description}</p>
-        </div>
-      )}
-      <a href={"/class/" + profile.slug} className="tactical-source">
-        Mở Class Codex <ArrowUpRight size={13} />
-      </a>
-    </>
-  );
-}
-function Rotation({
-  choice,
-  phase,
-  teamId,
-}: {
+
+function Rotation({ choice, phase, teamId, role }: {
   choice: ClassLoadout;
   phase: BossPhase;
   teamId: string;
+  role: string;
 }) {
-  const rotation = phase.recommendedRotations.find(
-    (r) =>
-      r.teamIds.includes(teamId) &&
-      r.className
-        .split(" / ")
-        .some((n) => normalized(n) === normalized(choice.name)),
+  const rotation = phase.recommendedRotations.find((entry) =>
+    entry.teamIds.includes(teamId) &&
+    entry.className.split(" / ").some((name) => tacticalClassKey(name) === tacticalClassKey(choice.name)),
   );
-  const profile = profileForTacticalClass(choice.name);
+  const profile = tacticalProfile(choice.classId, choice.name);
   return (
-    <section
-      className="tactical-class-inspection"
-      aria-label="Class Rotation theo phase"
-    >
-      <header>
-        <div>
-          <span>Nhiệm vụ · {phase.name}</span>
-          <h4>{choice.name}</h4>
-        </div>
-        <Swords size={20} />
-      </header>
+    <section className="tactical-class-inspection" aria-label="Class Rotation theo phase">
+      <h5>Class Rotation</h5>
+      <RotationHeader name={choice.name} role={role} context={`Nhiệm vụ · ${phase.name}`} />
       {rotation ? (
-        <>
-          <p className="tactical-assignment">{rotation.notes}</p>
-          {rotation.sequence.length ? (
-            profile ? (
-              <ResolvedRotation
-                key={choice.classId + phase.id}
-                profile={profile}
-                sequence={rotation.sequence}
-              />
-            ) : (
-              <>
-                <div className="tactical-rotation-fallback">
-                  {rotation.sequence.join(" → ")}
-                </div>
-                <p className="tactical-muted">
-                  Chưa có hồ sơ Class tương ứng để lấy icon; giữ slot theo hướng
-                  dẫn.
-                </p>
-              </>
-            )
-          ) : (
-            <p className="tactical-muted">
-              Canh thời điểm theo nhiệm vụ; chưa có chuỗi phím riêng cho phase
-              này.
-            </p>
-          )}
-        </>
-      ) : (
+        <TacticalRotation profile={profile} className={choice.name}
+          presentation={() => presentPhaseRotation(rotation.sequence, rotation.notes, phase.id === "overture", choice.classId)} />
+      ) : <>
         <p>Chưa có rotation riêng cho lựa chọn này trong phase hiện tại.</p>
-      )}
+        {profile && <a href={`/class/${profile.slug}`} className="tactical-source">Mở Class Codex</a>}
+      </>}
       {choice.enhancement.length > 0 && (
         <div className="tactical-enhancement">
           <strong>Enhancement</strong>
-          {choice.enhancement.map((e) => (
-            <p key={e}>{e}</p>
-          ))}
+          {choice.enhancement.map((entry) => <p key={entry}>{entry}</p>)}
         </div>
       )}
     </section>
   );
 }
+
 export function DarkonTacticalInspection({ phase }: { phase: BossPhase }) {
   const boss = findBoss("darkon-the-conductor")!;
   const [teamId, setTeamId] = useState(boss.recommendedTeams[0].id);
@@ -302,10 +199,10 @@ export function DarkonTacticalInspection({ phase }: { phase: BossPhase }) {
             </p>
           </div>
         </div>
-        <section className="tactical-formation" aria-label="Team Formation">
+        <section className="tactical-formation" aria-label="Đội hình kiến nghị">
           <h4>
             <Swords size={18} />
-            Team Formation
+            Đội hình kiến nghị
           </h4>
           <div
             className="tactical-team-selector"
@@ -317,8 +214,18 @@ export function DarkonTacticalInspection({ phase }: { phase: BossPhase }) {
                 key={t.id}
                 aria-pressed={t.id === team.id}
                 onClick={() => {
+                  if (t.id === team.id) return;
+                  const next = assignmentsFor(boss.slug, t.id);
+                  const compatible = next.flatMap((assignment, index) => {
+                    const previous = assignments[index];
+                    const id = previous && alternatives[previous.id];
+                    return id && !alternatives[assignment.id] &&
+                      [assignment.primaryClass, ...assignment.alternativeClasses].some((choice) => choice.classId === id)
+                      ? [[assignment.id, id]] : [];
+                  });
+                  setAlternatives((previous) => ({ ...previous, ...Object.fromEntries(compatible) }));
                   setTeamId(t.id);
-                  setSlot(0);
+                  if (!next[slot]) setSlot(0);
                 }}
               >
                 Team {i + 1}
@@ -327,68 +234,26 @@ export function DarkonTacticalInspection({ phase }: { phase: BossPhase }) {
           </div>
           <p className="tactical-team-summary">{team.description}</p>
           <div className="tactical-formation-slots">
-            {assignments.map((a, i) => {
-              const c = selected(a);
-              const { Icon, label } = roleFor(c);
-              return (
-                <div
-                  className={
-                    "formation-slot " + (i === slot ? "is-selected" : "")
-                  }
-                  key={a.id}
-                >
-                  <button
-                    className="formation-primary"
-                    aria-pressed={i === slot}
-                    onClick={() => setSlot(i)}
-                  >
-                    <Icon size={18} />
-                    <span>
-                      <small>Vị trí {i + 1}</small>
-                      <strong>{c.name}</strong>
-                      <small>{label}</small>
-                    </span>
-                  </button>
-                  {a.alternativeClasses.length > 0 && (
-                    <div
-                      className="formation-alternatives"
-                      role="group"
-                      aria-label={`Class thay thế vị trí ${i + 1}`}
-                    >
-                      <span className="formation-alternatives-label">
-                        Thay thế:
-                      </span>
-                      {[a.primaryClass, ...a.alternativeClasses].map(
-                        (option) => (
-                          <button
-                            key={option.classId}
-                            title={option.name}
-                            aria-label={option.name}
-                            aria-pressed={c.classId === option.classId}
-                            onClick={() => {
-                              setAlternatives((prev) => ({
-                                ...prev,
-                                [a.id]: option.classId,
-                              }));
-                              setSlot(i);
-                            }}
-                          >
-                            {option.abbreviation || option.name}
-                            {option.classId === a.primaryClass.classId
-                              ? " · chính"
-                              : ""}
-                          </button>
-                        ),
-                      )}
-                    </div>
-                  )}
-                </div>
-              );
+            {assignments.map((assignment, index) => {
+              const choice = selected(assignment);
+              return <FormationCard
+                key={assignment.id}
+                position={index + 1}
+                current={choice}
+                primary={assignment.primaryClass.classId}
+                choices={[assignment.primaryClass, ...assignment.alternativeClasses]}
+                role={darkonRole(choice, tauntMethod === "docs" ? tauntNames : [])}
+                selected={slot === index}
+                onSelect={() => setSlot(index)}
+                onReplace={(id) => {
+                  setAlternatives((previous) => ({ ...previous, [assignment.id]: id }));
+                  setSlot(index);
+                }}
+              />;
             })}
           </div>
-          {active && (
-            <Rotation choice={active} phase={phase} teamId={team.id} />
-          )}
+          {active && <Rotation key={`${team.id}:${slot}:${active.classId}:${phase.id}`}
+            choice={active} phase={phase} teamId={team.id} role={darkonRole(active, tauntMethod === "docs" ? tauntNames : [])} />}
         </section>
       </div>
     </section>

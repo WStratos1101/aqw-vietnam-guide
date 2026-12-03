@@ -1,4 +1,5 @@
 import { applyCalendarItemScope } from "./lib/calendar-item-scope.mjs";
+import { readPhase03aClassReviews } from "./lib/class-phase-03a.mjs";
 import fs from "node:fs";
 import { applySkillRecovery } from "./lib/verification-v12-11.mjs";
 import { Window } from "happy-dom";
@@ -50,6 +51,8 @@ const specialReviews = new Map(
     row,
   ]),
 );
+const phase03a = new Map(readPhase03aClassReviews().flatMap(profile =>
+  profile.skills.map(skill => [profile.id + "/" + skill.id, { ...skill, source: profile.skillSource }])));
 const activeReviews = new Map(
   read("src/content/classes/reviewed-active-effects.json").map((row) => [
     JSON.stringify([row.name, row.description, row.notes]),
@@ -143,7 +146,11 @@ for (const c of catalog) {
       specialReview?.source === r?.sourceUrl
         ? specialReview
         : null;
-    if (exactReview) {
+    const reviewedCanon = phase03a.get(c.id + "/" + s.id);
+    if (reviewedCanon && reviewedCanon.source === r?.sourceUrl && reviewedCanon.name === s.name) {
+      effects = reviewedCanon.effects;
+      status = effects.length ? "verified" : "unverified";
+    } else if (exactReview) {
       effects = exactReview.effects;
       status = "verified";
     } else if (reviewed) {

@@ -206,20 +206,35 @@ test("membership and availability require explicit page evidence; AC tag and abs
 });
 
 test("completion snapshots are exact canonical bodies; incomplete indexed evidence is never counted complete", () => {
-  const added = read(
-    "content-sources/farm/import/ultra-import-audit.json",
-  ).added.concat(collectionRecords.map(record=>record.id));
-  const coverageIds = new Set(read("src/content/farm/guide-coverage-v4.json").map(item => item.id));
-  const snapshotItems = c.items.filter((i) => !added.includes(i.id) && !coverageIds.has(i.id));
-  assert.equal(snapshotItems.length, 220);
-  assert.equal(
-    snapshotItems
-      .reduce((n, i) => n + i.acquisitionRoutes.length, 0),
-    221,
-  );
   const audit = read("content-sources/farm/import/detail-audit.json");
-  assert.equal(audit.filter((i) => i.completeWikiSnapshot).length, 220 + collectionRecords.length);
-  const partial = c.items.find((i) => i.id === "aureate-shield-aegis");
+  const collectionIds = new Set(collectionRecords.map(record => record.id));
+  const complete = audit.filter(record => record.completeWikiSnapshot);
+  const snapshots = complete.filter(record => !collectionIds.has(record.id));
+  const catalogIds = new Map(c.items.map(item => [item.id, item]));
+  const excluded = read("content-sources/farm/review/enrichment-audit.json").excluded;
+  const reviewedPages = read("content-sources/farm/review/pages.json");
+  assert.equal(snapshots.length, 220);
+  assert.deepEqual(complete.filter(record => collectionIds.has(record.id)).map(record => record.id).sort(), [...collectionIds].sort());
+  for (const record of complete) {
+    const availableItem = catalogIds.get(record.id);
+    if (availableItem) {
+      assert.equal(availableItem.wikiUrl, record.wikiUrl, record.id);
+      assert.ok(availableItem.acquisitionRoutes.length, record.id);
+      const snapshot = records.find(row => row.wikiUrl === record.wikiUrl);
+      assert.ok(snapshot?.text, record.id);
+      assert.notEqual(snapshot.snapshotStatus, "partial", record.id);
+      assert.equal(availableItem.wikiDetails.evidence.snapshotStatus, snapshot.snapshotStatus || "cached", record.id);
+      continue;
+    }
+    const removal = excluded.find(row => row.itemId === record.id);
+    assert.equal(removal?.sourcePage, record.wikiUrl, record.id);
+    assert.ok(removal.breadcrumbs.some(row => row.path === "/housing"), record.id);
+    const proof = reviewedPages.find(row => row.url === removal.sourcePage);
+    assert.equal(createHash("sha256").update(fs.readFileSync(proof.sourceFile)).digest("hex"), removal.sourceHash, record.id);
+  }
+  const snapshotItems = snapshots.flatMap(record => catalogIds.has(record.id) ? [catalogIds.get(record.id)] : []);
+  const partial = catalogIds.get("aureate-shield-aegis");
+  assert.equal(audit.find(record => record.id === partial.id).completeWikiSnapshot, false);
   assert.equal(partial.wikiDetails.evidence.snapshotStatus, "partial");
   const translations = read(
     "content-sources/farm/import/detail-translations.json",
@@ -279,8 +294,16 @@ test("reviewed multi-step walkthroughs retain hashes, AND/OR and per-item reward
     for (const route of item.acquisitionRoutes) {
       for (const path of route.guidePaths || []) {
         if (path.coverage === "acquisition_only") {
-          assert.equal(path.steps.length, 1);
-          continue;
+          const label = [item.id, route.id, path.id].join("/");
+          assert.ok(path.steps.length, label);
+          assert.equal(new Set(path.steps.map(step => step.id)).size, path.steps.length, label);
+          if (path.steps.length > 1) {
+            assert.equal(path.verificationStatus, "verified", label);
+            for (const step of path.steps) {
+              assert.ok(step.text.trim(), label + "/" + step.id);
+              assert.ok(step.sources?.length && step.sources.every(url => new URL(url).protocol === "https:"), label + "/" + step.id);
+            }
+          }
         }
         for (const step of path.steps) {
           for (const e of step.evidence || []) {
@@ -343,10 +366,44 @@ test("recovered role relationships cite exact class evidence; Blood Sorceress is
 });
 
 test("every canonical item has acquisition facts; multi-Quest rewards are alternatives and price never comes from Sellback", () => {
+  const phasePath = "content-sources/farm/source-recovery/phase-02b2-equipment.json";
+  const phaseBytes = fs.readFileSync(phasePath);
+  const phaseHash = createHash("sha256").update(phaseBytes).digest("hex");
+  const phaseItems = new Map(JSON.parse(phaseBytes).items.map(record => [record.id, record]));
+  const enhancementProfiles = new Map(read("content-sources/farm/enhancements/enhancement-catalog.json").entries.map(record => [record.id, record]));
+  const coverageItems = new Map(read("src/content/farm/guide-coverage-v4.json").map(entry => [entry.id, entry]));
   for (const item of c.items) {
-    const b = item.acquisitionBrief,
-      record = records.find((r) => r.wikiUrl === item.wikiUrl);
-    const coverage = read("src/content/farm/guide-coverage-v4.json").find(entry => entry.id === item.id);
+    const b = item.acquisitionBrief;
+    if (item.projectIdentity) {
+      const { sourceFile, sourceHash } = item.projectIdentity;
+      assert.equal(createHash("sha256").update(fs.readFileSync(sourceFile)).digest("hex"), sourceHash);
+      assert.ok(b.text?.length && b.source.endsWith(sourceFile));
+      continue;
+    }
+    const phase = phaseItems.get(item.id);
+    if (phase) {
+      const wiki = "https://aqwwiki.wikidot.com/";
+      assert.equal(item.wikiUrl, wiki + phase.id);
+      const provenance = item.provenance.find(entry => entry.sourceDocument === "aqwwiki-phase-02b2");
+      assert.equal(provenance.sourceHash, phaseHash, item.id);
+      assert.deepEqual(item.acquisitionRoutes.map(route => [route.id, route.location, route.mapCommand]),
+        phase.routes.map(([id, location, , map]) => [id, location, "/join " + map]), item.id);
+      assert.equal(b.source, wiki + (phase.recipeSource || phase.routes[0][0]), item.id);
+      assert.ok(b.text.trim(), item.id);
+      continue;
+    }
+    const enhancement = enhancementProfiles.get(item.id);
+    if (enhancement) {
+      assert.equal(item.entityType, "enhancement", item.id);
+      assert.equal(item.wikiUrl, enhancement.wikiShopUrl, item.id);
+      assert.equal(b.source, enhancement.wikiQuestUrl, item.id);
+      assert.equal(b.text, enhancement.acquisition.steps.join(" "), item.id);
+      assert.equal(createHash("sha256").update(fs.readFileSync(enhancement.guideExcerptPath)).digest("hex"),
+        enhancement.guideExcerptSha256, item.id);
+      continue;
+    }
+    const record = records.find((r) => r.wikiUrl === item.wikiUrl);
+    const coverage = coverageItems.get(item.id);
     if (coverage) {
       assert.equal(b.source, item.wikiUrl, item.id);
       assert.ok(b.text?.length, item.id);
@@ -392,14 +449,23 @@ test("Boost keeps damage targets and percentages, distinguishes absent and expli
     "Không",
   ]);
   assert.deepEqual(farmBoost({ effects: ["Hồi 10% HP"] }), ["Chưa xác minh"]);
+  const hood = c.items.find((i) => i.id === "adept-of-awe-hood");
   assert.deepEqual(
-    farmBoost(c.items.find((i) => i.id === "adept-of-awe-hood")),
-    ["Khi trang bị, tăng 10% sát thương lên Chaos, Dragon, Elemental, Human và Undead."],
+    hood.boosts.map(({ kind, percent, targets, scope }) => [kind, percent, targets, scope]),
+    [["damageToTagged", 10, ["Chaos", "Dragon", "Elemental", "Human", "Undead"], "equipped"]],
   );
+  assert.deepEqual(farmBoost(hood), [
+    "Tăng 10% sát thương lên Chaos, Dragon, Elemental, Human, Undead.",
+  ]);
+  const abyss = c.items.find((i) => i.id === "sin-of-the-abyss");
   assert.deepEqual(
-    farmBoost(c.items.find((i) => i.id === "sin-of-the-abyss")),
-    ["Tăng 51% sát thương lên All Monsters và 25% Gold khi trang bị."],
+    abyss.boosts.map(({ kind, percent, scope }) => [kind, percent, scope]),
+    [["damageToAll", 51, "equipped"], ["gold", 25, "equipped"]],
   );
+  assert.deepEqual(farmBoost(abyss), [
+    "Tăng 51% sát thương lên All Monsters khi trang bị.",
+    "Tăng 25% Gold.",
+  ]);
   assert.deepEqual(
     farmBoost({ boosts: [
       { kind: "damageToAll", percent: 10 },

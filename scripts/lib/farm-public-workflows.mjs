@@ -7,6 +7,7 @@ import { sumMaterials, voidHighlordMix } from "../../src/lib/farm-workflows.mjs"
 const read = path => JSON.parse(fs.readFileSync(path, "utf8"));
 const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const base = "content-sources/farm/external-guide-evidence";
+const beyondPortal = "death-s-head-s-quest:beyond-the-portal";
 const nostalgia = /nostalgia|yulgar.s dual wield (?:drop off|shop)/i;
 const bossGroups = { "champion-drakath": "chaos", "darkon-the-conductor": "debris-astravian",
   "ultra-drago": "debris-astravian", "gramiel-the-graceful": "hollowborn", "ultra-speaker": "alternative-hero",
@@ -68,6 +69,7 @@ export function applyFarmPublicWorkflows(items, cachedPages, materialSources, bo
   }
   const audit = { removedRoutes: [], cleanedRoutes: [], factionChanges: [], conflicts: [], batches: [] };
   const quests = {}, registrations = new Map();
+  const portalShopRoutes = new WeakSet();
   const mapFor = page => {
     const name = page?.text.match(/^Map Name:\s*([a-z0-9_-]+)$/im)?.[1];
     return name && page.joinCommands.includes("/join " + name) ? "/join " + name : null;
@@ -135,7 +137,12 @@ export function applyFarmPublicWorkflows(items, cachedPages, materialSources, bo
     for (const id of ids) {
       if (result.includes(id)) continue;
       if(visiting.has(id))throw Error("Cyclic Wiki Quest dependency: "+id);
-      visiting.add(id); ordered(quests[id]?.dependencies || [], visiting, result); visiting.delete(id); result.push(id);
+      visiting.add(id);
+      ordered(quests[id]?.dependencies || [], visiting, result);
+      visiting.delete(id);
+      // A one-time map unlock is recorded on the dependency and shown as a
+      // condition below. It is outside the selected repeatable farm steps.
+      if (id !== beyondPortal) result.push(id);
     }
     return result;
   };
@@ -271,7 +278,9 @@ export function applyFarmPublicWorkflows(items, cachedPages, materialSources, bo
           }
         }
       }
-      const terminal = [...finish, ...alternatives,...shopUnlocks].map(register);
+      const registered = [...finish, ...alternatives, ...shopUnlocks].map(register);
+      if (registered.includes(beyondPortal)) portalShopRoutes.add(route);
+      const terminal = registered.filter(id => id !== beyondPortal);
       route.questWorkflowIds = ordered(reviewed.length ? reviewed : terminal);
       route.questFinishIds = terminal;
       if (alternatives.length > 1) route.questOptions = alternatives.map(row => ({ name: row.q.name, questId: register(row), workflowIds: ordered([register(row)]) }));
@@ -399,5 +408,31 @@ export function applyFarmPublicWorkflows(items, cachedPages, materialSources, bo
         missing: route.questWorkflowIds.flatMap(id => quests[id].unresolvedDependencies || []) })) })) });
     offset+=count;
   }
-  return { registry: { schemaVersion: 1, quests, materials, materialLinks, operationGroups }, audit, pages, ordered, quests, useReviewedTask };
+  return { registry: { schemaVersion: 1, quests, materials, materialLinks, operationGroups }, audit, pages, ordered, quests, useReviewedTask, portalShopRoutes };
+}
+
+
+export function attachTercessMapAccess(items, { registry, portalShopRoutes }) {
+  const portal = registry.quests[beyondPortal];
+  if (!portal) return;
+  const checked = new Map();
+  function dependsOnPortal(id) {
+    if (id === beyondPortal) return true;
+    if (checked.has(id)) return checked.get(id);
+    checked.set(id, false); // Fail closed while traversing a cyclic dependency.
+    const found = (registry.quests[id]?.dependencies || []).some(dependsOnPortal);
+    checked.set(id, found);
+    return found;
+  }
+  for (const item of items) for (const route of item.acquisitionRoutes) {
+    const taskIds = [
+      ...(route.questWorkflowIds || []),
+      ...(route.farmModes || []).flatMap(mode => mode.questIds),
+    ];
+    if (!portalShopRoutes.has(route) && !taskIds.some(dependsOnPortal)) continue;
+    route.questGraph = [...(route.questGraph || []).filter(step => step.questId !== portal.id),
+      { questId: portal.id, role: "unlockCondition", display: "condition", source: portal.source }];
+    route.storyPrerequisites = [...(route.storyPrerequisites || []).filter(step => step.questId !== portal.id),
+      { questId: portal.id, name: portal.quest, npc: portal.npc, location: portal.location, source: portal.source }];
+  }
 }

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
+import { isDeepStrictEqual } from "node:util";
 import { applyDirectUltraGroups } from "../scripts/lib/farm-public-workflows.mjs";
 import { assignFarmGroups } from "../scripts/lib/farm-groups.mjs";
 import { validateFarmV2 } from "../src/lib/farm-v2.mjs";
@@ -24,10 +25,11 @@ const empoweredUltraEvidence = read(
 );
 const legacyGroups = read("content-sources/farm/import/group-reconciliation-before.json").items;
 
-test("manual guide chapters and aliases define the only selectable groups", () => {
+test("manual guide chapters, aliases and Aegir define the selectable groups", () => {
   assert.deepEqual(
     manifest.groups.map((group) => group.id),
     [
+      "aegir",
       "good",
       "evil",
       "chaos",
@@ -42,6 +44,7 @@ test("manual guide chapters and aliases define the only selectable groups", () =
       "alternative-hero",
     ],
   );
+  assert.equal(resolveGroup("Aegir", manifest), "aegir");
   assert.equal(resolveGroup("museum", manifest), "awe");
   assert.equal(resolveGroup("forge", manifest), "blacksmithing");
   assert.equal(resolveGroup("Debris & Astravian", manifest), "debris-astravian");
@@ -49,12 +52,34 @@ test("manual guide chapters and aliases define the only selectable groups", () =
 });
 
 const collectionRecords=read("content-sources/farm/equipment-sets/canonical-records.json");
+// These manifests enter the production generator after the original grouping pass.
+const expansion=read("content-sources/farm/source-recovery/phase-02b2-equipment.json").items;
+const enhancements=read("content-sources/farm/enhancements/enhancement-catalog.json").entries;
+const ownerEquipment=read("src/content/ultra/thaluneth-equipment.json");
+const expansionGroups=new Map([
+  ["champion-drakath-insignia","chaos"],
+  ["gramiel-the-graceful-s-insignia","hollowborn"],
+]);
+const laterGroups=new Map([
+  ...expansion.map(entry=>[entry.id,entry.materialSlugs?.map(slug=>expansionGroups.get(slug)).find(Boolean) || null]),
+  ...enhancements.map(entry=>[entry.id,entry.primaryGroupId]),
+  ...ownerEquipment.items.map(entry=>[entry.farmId,"aegir"]),
+]);
+const productionLegacyItems=catalog.items.filter(item=>!laterGroups.has(item.id));
+function replayLegacyGroups() {
+  const checked=structuredClone(productionLegacyItems);
+  assignFarmGroups(checked,goals,manifest,aliases,itemMappings,legacyGroups,empoweredUltraEvidence,collectionRecords);
+  applyDirectUltraGroups(checked,new Map([
+    ...read("content-sources/farm/review/pages.json"),
+    ...read("content-sources/farm/quest-workflow-review.json").sources,
+    ...read("content-sources/farm/equipment-sets/sources.json").sources,
+  ].map(page=>[page.url,page])));
+  return checked;
+}
 
 test("catalog primary groups match exact canonical names and retain guide line evidence", () => {
-  const checked = structuredClone(catalog.items);
-  assignFarmGroups(checked, goals, manifest, aliases, itemMappings, legacyGroups, empoweredUltraEvidence, collectionRecords);
-  applyDirectUltraGroups(checked,new Map([...read("content-sources/farm/review/pages.json"),...read("content-sources/farm/quest-workflow-review.json").sources,...read("content-sources/farm/equipment-sets/sources.json").sources].map(p=>[p.url,p])));
-  assert.deepEqual(checked, catalog.items);
+  const checked = replayLegacyGroups();
+  assert.deepEqual(checked.filter((item,index)=>!isDeepStrictEqual(item,productionLegacyItems[index])).map(item=>item.id), []);
   for (const item of checked) {
     assert.equal(item.groupIds.length, item.primaryGroupId ? 1 : 0, item.id);
     assert.equal(item.groupIds[0] ?? null, item.primaryGroupId, item.id);
@@ -99,6 +124,35 @@ test("catalog primary groups match exact canonical names and retain guide line e
         } else assert.equal(goalEvidence, true, item.id);
       }
     }
+  }
+  const byId=new Map(catalog.items.map(item=>[item.id,item]));
+  for(const [id,group] of laterGroups){
+    const item=byId.get(id);
+    assert.equal(item?.primaryGroupId,group,id);
+    assert.deepEqual(item.groupIds,group ? [group] : [],id);
+    assert.equal(Object.hasOwn(item,"legacyGroupId"),false,id);
+  }
+  for(const record of expansion.filter(record=>record.snapshotSha256)){
+    const item=byId.get(record.id);
+    for(const evidence of item.groupEvidence){
+      assert.equal(evidence.sourceDocument,"aqwwiki-ultra-exchange",record.id);
+      assert.equal(evidence.sourceHash,record.snapshotSha256,record.id);
+      assert.equal(evidence.sourceUrl,item.wikiUrl,record.id);
+      assert.equal(createHash("sha256").update(fs.readFileSync(evidence.sourceFile)).digest("hex"),record.snapshotSha256,record.id);
+      assert.ok(item.acquisitionRoutes.some(route=>route.insigniaSources.some(source=>source.bossId===evidence.sourceBossId && source.name===evidence.insigniaName && source.quantity===evidence.insigniaQuantity)),record.id);
+    }
+  }
+  for(const record of enhancements){
+    const evidence=byId.get(record.id).groupEvidence[0];
+    assert.equal(evidence.sourceDocument,"user-guide-enhancement-chapter",record.id);
+    assert.equal(evidence.sourceHash,record.guideExcerptSha256,record.id);
+    assert.equal(createHash("sha256").update(fs.readFileSync(evidence.sourceFile)).digest("hex"),record.guideExcerptSha256,record.id);
+  }
+  for(const record of ownerEquipment.items){
+    const projectIdentity=byId.get(record.farmId).projectIdentity;
+    assert.equal(projectIdentity.bossId,ownerEquipment.bossId,record.farmId);
+    assert.equal(projectIdentity.routeId,record.routeId,record.farmId);
+    assert.equal(createHash("sha256").update(fs.readFileSync(projectIdentity.sourceFile)).digest("hex"),projectIdentity.sourceHash,record.farmId);
   }
 });
 
@@ -178,25 +232,15 @@ test("all-inventory and faction counts count unique canonical identities exactly
       item.id,
     );
   }
-  const expected = {
-    good: 17,
-    evil: 17,
-    chaos: 2,
-    awe: 6,
-    blacksmithing: 1,
-    nation: 97,
-    legion: 32,
-    dragonkin: 4,
-    elemental: 11,
-    hollowborn: 7,
-    "debris-astravian": 3,
-    "alternative-hero": 13,
-    unknown: 58, // ten reviewed non-target Classes removed from Farm
-  };
-  const coverageIds = new Set(read("src/content/farm/guide-coverage-v4.json").map(item => item.id));
-  const coverageItems = catalog.items.filter(item => coverageIds.has(item.id));
-  for (const [id, count] of Object.entries(expected))
-    assert.equal(counts.find((entry) => entry.id === id)?.count, count + collectionRecords.filter(record=>({Nation:"nation",Hollowborn:"hollowborn",Evil:"evil",Legion:"legion",Museum:"awe",Good:"good",Chaos:"chaos",Dragonkin:"dragonkin",Elemental:"elemental","Debris & Astravian":"debris-astravian","Other Items":"unknown","Alternative Hero":"alternative-hero"})[record.collectionEvidence.sourceChapter]===id).length + coverageItems.filter(item => (item.primaryGroupId || "unknown") === id).length, id);
+  const sources=[
+    ...replayLegacyGroups().map(item=>[item.id,item.primaryGroupId]),
+    ...laterGroups,
+  ];
+  assert.deepEqual(sources.map(([id])=>id).sort(),catalog.items.map(item=>item.id).sort());
+  const expected=new Map();
+  for(const [,id] of sources)expected.set(id || "unknown",(expected.get(id || "unknown") || 0)+1);
+  for(const {id,count} of counts.filter(entry=>entry.id!=="all"))
+    assert.equal(count,expected.get(id) || 0,id);
 });
 
 test("all filtered aggregate goals have an explicit expansion or a blocker", () => {
@@ -245,10 +289,8 @@ test("every catalog group assignment validates against manual guide provenance",
 });
 
 test("canonical reward mappings survive goal fallback and generation is idempotent", () => {
-  const checked = structuredClone(catalog.items);
-  assignFarmGroups(checked, goals, manifest, aliases, itemMappings, legacyGroups, empoweredUltraEvidence, collectionRecords);
-  applyDirectUltraGroups(checked,new Map([...read("content-sources/farm/review/pages.json"),...read("content-sources/farm/quest-workflow-review.json").sources,...read("content-sources/farm/equipment-sets/sources.json").sources].map(p=>[p.url,p])));
-  assert.deepEqual(checked, catalog.items);
+  const checked = replayLegacyGroups();
+  assert.deepEqual(checked.filter((item,index)=>!isDeepStrictEqual(item,productionLegacyItems[index])).map(item=>item.id), []);
   for (const mapping of itemMappings) {
     const item = checked.find((entry) => entry.id === mapping.itemId);
     if (!item) {
@@ -316,7 +358,10 @@ test("direct Ultra Empower rewards map by verified boss quest, never by Empowere
   const empoweredCatalogItems = catalog.items.filter((item) =>
     item.id.startsWith("empowered-"),
   );
-  assert.equal(empoweredCatalogItems.length, 35);
+  const priorEmpoweredIds=read("artifacts/qa/batch-009/catalog-before.json").items
+    .filter(item=>item.id.startsWith("empowered-")).map(item=>item.id);
+  const expansionEmpoweredIds=expansion.filter(item=>item.id.startsWith("empowered-")).map(item=>item.id);
+  assert.deepEqual(empoweredCatalogItems.map(item=>item.id).sort(),[...priorEmpoweredIds,...expansionEmpoweredIds].sort());
   assert.equal(
     new Set(empoweredCatalogItems.map((item) => item.id)).size,
     empoweredCatalogItems.length,

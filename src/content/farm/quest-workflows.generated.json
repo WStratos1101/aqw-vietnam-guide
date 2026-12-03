@@ -840,14 +840,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Elite It to Beat It",
-          "requirement": "Must have completed the 'Elite It to Beat It' quest."
-        }
+      "dependencies": [
+        "varga-s-quests:elite-it-to-beat-it"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/war-training",
@@ -1551,15 +1548,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "tara-s-quests:cold-bedrock"
+        "tara-s-quests:cold-bedrock",
+        "drakath-s-quests:nigh-invincible"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Nigh Invincible",
-          "requirement": "Must have completed the 'Nigh Invincible' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/world-s-core",
@@ -1612,15 +1605,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "tara-s-quests:innocent-crafts"
+        "tara-s-quests:innocent-crafts",
+        "drakath-s-quests:nigh-invincible"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Nigh Invincible",
-          "requirement": "Must have completed the 'Nigh Invincible' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/world-s-core",
@@ -1673,15 +1662,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "tara-s-quests:dreams-unborn"
+        "tara-s-quests:dreams-unborn",
+        "drakath-s-quests:nigh-invincible"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Nigh Invincible",
-          "requirement": "Must have completed the 'Nigh Invincible' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/world-s-core",
@@ -1726,15 +1711,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "tara-s-quests:nameless-remnants"
+        "tara-s-quests:nameless-remnants",
+        "drakath-s-quests:nigh-invincible"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Nigh Invincible",
-          "requirement": "Must have completed the 'Nigh Invincible' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/world-s-core",
@@ -1778,15 +1759,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "tara-s-quests:in-circles"
+        "tara-s-quests:in-circles",
+        "drakath-s-quests:nigh-invincible"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Nigh Invincible",
-          "requirement": "Must have completed the 'Nigh Invincible' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/world-s-core",
@@ -1839,15 +1816,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "tara-s-quests:making-waves"
+        "tara-s-quests:making-waves",
+        "drakath-s-quests:nigh-invincible"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Nigh Invincible",
-          "requirement": "Must have completed the 'Nigh Invincible' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/world-s-core",
@@ -1900,15 +1873,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "tara-s-quests:scared-straight"
+        "tara-s-quests:scared-straight",
+        "drakath-s-quests:nigh-invincible"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Nigh Invincible",
-          "requirement": "Must have completed the 'Nigh Invincible' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/world-s-core",
@@ -1961,15 +1930,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "tara-s-quests:there-was-an-attempt"
+        "tara-s-quests:there-was-an-attempt",
+        "drakath-s-quests:nigh-invincible"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Nigh Invincible",
-          "requirement": "Must have completed the 'Nigh Invincible' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/world-s-core",
@@ -2022,15 +1987,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "tara-s-quests:lies-in-peace"
+        "tara-s-quests:lies-in-peace",
+        "drakath-s-quests:nigh-invincible"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Nigh Invincible",
-          "requirement": "Must have completed the 'Nigh Invincible' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/world-s-core",
@@ -2081,14 +2042,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Nigh Invincible",
-          "requirement": "Must have completed the 'Nigh Invincible' quest."
-        }
+      "dependencies": [
+        "drakath-s-quests:nigh-invincible"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/world-s-core",
@@ -2662,15 +2620,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "re-s-quests:judgement"
+        "re-s-quests:judgement",
+        "do-dusk-s-quests:temptation-reversed"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Temptation, Reversed",
-          "requirement": "Must have completed the 'Temptation, Reversed' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/the-world",
@@ -2715,15 +2669,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "re-s-quests:the-sun-reversed"
+        "re-s-quests:the-sun-reversed",
+        "do-dusk-s-quests:temptation-reversed"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Temptation, Reversed",
-          "requirement": "Must have completed the 'Temptation, Reversed' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/the-world",
@@ -2768,15 +2718,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "re-s-quests:the-moon-reversed"
+        "re-s-quests:the-moon-reversed",
+        "do-dusk-s-quests:temptation-reversed"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Temptation, Reversed",
-          "requirement": "Must have completed the 'Temptation, Reversed' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/the-world",
@@ -2821,15 +2767,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "re-s-quests:the-star"
+        "re-s-quests:the-star",
+        "do-dusk-s-quests:temptation-reversed"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Temptation, Reversed",
-          "requirement": "Must have completed the 'Temptation, Reversed' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/the-world",
@@ -2874,15 +2816,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "re-s-quests:the-tower"
+        "re-s-quests:the-tower",
+        "do-dusk-s-quests:temptation-reversed"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Temptation, Reversed",
-          "requirement": "Must have completed the 'Temptation, Reversed' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/the-world",
@@ -2925,14 +2863,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Temptation, Reversed",
-          "requirement": "Must have completed the 'Temptation, Reversed' quest."
-        }
+      "dependencies": [
+        "do-dusk-s-quests:temptation-reversed"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/the-world",
@@ -5326,7 +5261,7 @@
     "dage-the-evil-s-champion-quests:daily-exercise-1-ultra-aeacus": {
       "id": "dage-the-evil-s-champion-quests:daily-exercise-1-ultra-aeacus",
       "quest": "Daily Exercise 1: Ultra Aeacus",
-      "npc": null,
+      "npc": "Dage the Evil",
       "location": "8-Bit Battleon Town · Dage's House · Dark Birthday · Legion Castle · Underworld",
       "acceptanceMaps": [
         "/join underworld"
@@ -5353,8 +5288,9 @@
           "quantity": 1,
           "monster": "Ultra Aeacus",
           "monsterWikiUrl": "https://aqwwiki.wikidot.com/ultra-aeacus",
-          "map": null,
-          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-champion-quests"
+          "map": "/join judgement hoặc /join revenant",
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-champion-quests",
+          "itemId": "sparred-with-ultra-aeacus"
         }
       ],
       "reward": "Legion Token ×100",
@@ -5389,7 +5325,7 @@
     "dage-the-evil-s-champion-quests:daily-exercise-2-legion-lich-lord": {
       "id": "dage-the-evil-s-champion-quests:daily-exercise-2-legion-lich-lord",
       "quest": "Daily Exercise 2: Legion Lich Lord",
-      "npc": null,
+      "npc": "Dage the Evil",
       "location": "8-Bit Battleon Town · Dage's House · Dark Birthday · Legion Castle · Underworld",
       "acceptanceMaps": [
         "/join underworld"
@@ -5416,8 +5352,9 @@
           "quantity": 1,
           "monster": "Legion Lich Lord (Monster)",
           "monsterWikiUrl": "https://aqwwiki.wikidot.com/legion-lich-lord-monster",
-          "map": null,
-          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-champion-quests"
+          "map": "/join frozenlair",
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-champion-quests",
+          "itemId": "sparred-with-the-legion-lich-lord"
         }
       ],
       "reward": "Legion Token ×150",
@@ -5452,7 +5389,7 @@
     "dage-the-evil-s-champion-quests:daily-exercise-3-the-beast": {
       "id": "dage-the-evil-s-champion-quests:daily-exercise-3-the-beast",
       "quest": "Daily Exercise 3: The Beast",
-      "npc": null,
+      "npc": "Dage the Evil",
       "location": "8-Bit Battleon Town · Dage's House · Dark Birthday · Legion Castle · Underworld",
       "acceptanceMaps": [
         "/join underworld"
@@ -5479,8 +5416,9 @@
           "quantity": 1,
           "monster": "The Beast (Monster)",
           "monsterWikiUrl": "https://aqwwiki.wikidot.com/the-beast-monster",
-          "map": null,
-          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-champion-quests"
+          "map": "/join sevencircleswar",
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-champion-quests",
+          "itemId": "the-beast-subdued"
         }
       ],
       "reward": "Legion Token ×150",
@@ -5515,7 +5453,7 @@
     "dage-the-evil-s-champion-quests:daily-exercise-4-devastator-deimos": {
       "id": "dage-the-evil-s-champion-quests:daily-exercise-4-devastator-deimos",
       "quest": "Daily Exercise 4: Devastator Deimos",
-      "npc": null,
+      "npc": "Dage the Evil",
       "location": "8-Bit Battleon Town · Dage's House · Dark Birthday · Legion Castle · Underworld",
       "acceptanceMaps": [
         "/join underworld"
@@ -5542,8 +5480,9 @@
           "quantity": 1,
           "monster": "Devastator Deimos",
           "monsterWikiUrl": "https://aqwwiki.wikidot.com/devastator-deimos",
-          "map": null,
-          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-champion-quests"
+          "map": "/join deimos",
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-champion-quests",
+          "itemId": "sparred-with-devastator-deimos"
         }
       ],
       "reward": "Legion Token ×150",
@@ -5578,7 +5517,7 @@
     "dage-the-evil-s-champion-quests:daily-exercise-5-god-of-the-depths": {
       "id": "dage-the-evil-s-champion-quests:daily-exercise-5-god-of-the-depths",
       "quest": "Daily Exercise 5: God of the Depths",
-      "npc": null,
+      "npc": "Dage the Evil",
       "location": "8-Bit Battleon Town · Dage's House · Dark Birthday · Legion Castle · Underworld",
       "acceptanceMaps": [
         "/join underworld"
@@ -5608,7 +5547,8 @@
           "monster": "God of the Depths",
           "monsterWikiUrl": "https://aqwwiki.wikidot.com/god-of-the-depths",
           "map": null,
-          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-champion-quests"
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-champion-quests",
+          "itemId": "god-of-the-depths-subdued"
         }
       ],
       "reward": "Legion Token ×250; Soul Sand ×1",
@@ -5648,7 +5588,7 @@
     "dage-the-evil-s-champion-quests:daily-exercise-6-dage-the-dark-lord": {
       "id": "dage-the-evil-s-champion-quests:daily-exercise-6-dage-the-dark-lord",
       "quest": "Daily Exercise 6: Dage the Dark Lord",
-      "npc": null,
+      "npc": "Dage the Evil",
       "location": "8-Bit Battleon Town · Dage's House · Dark Birthday · Legion Castle · Underworld",
       "acceptanceMaps": [
         "/join underworld"
@@ -5675,8 +5615,9 @@
           "quantity": 1,
           "monster": "Dage the Dark Lord",
           "monsterWikiUrl": "https://aqwwiki.wikidot.com/dage-the-dark-lord",
-          "map": null,
-          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-champion-quests"
+          "map": "/join ultradage",
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-champion-quests",
+          "itemId": "sparred-with-dage-the-dark-lord"
         }
       ],
       "reward": "Legion Token ×250; Soul Sand ×2",
@@ -6410,15 +6351,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -6457,19 +6394,59 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
           "sourceFile": "content-sources/farm/external-guide-evidence/wiki/tercessuinotlim.html",
           "sourceHash": "2178ac5be87c36fbaa3a5005573de9f1c9006a23a4c21f48c35f1dc131074fee"
+        }
+      ]
+    },
+    "death-s-head-s-quest:beyond-the-portal": {
+      "id": "death-s-head-s-quest:beyond-the-portal",
+      "quest": "Beyond the Portal",
+      "npc": "Death's Head (NPC)",
+      "location": "Citadel",
+      "acceptanceMaps": [
+        "/join citadel"
+      ],
+      "map": "/join citadel",
+      "source": "https://aqwwiki.wikidot.com/death-s-head-s-quest",
+      "sourceHash": "31a5d0e9dd62627d907f7c0b3f8bffcb9337ce4666b8c7b4f2ad6439396d14a3",
+      "sectionIdentity": "nav-0/panel-0",
+      "preconditions": [],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Death's Head Bested",
+          "itemId": "death-s-head-bested",
+          "quantity": 1,
+          "monster": "Death's Head (Monster)",
+          "monsterWikiUrl": "https://aqwwiki.wikidot.com/death-s-head-monster",
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/death-s-head-s-quest"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
+      "mapEvidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/citadel",
+          "sourceFile": "content-sources/farm/external-guide-evidence/wiki/citadel.html",
+          "sourceHash": "20f04b1f55a9e4d1758bb2081b3c6f5023173bb3a1070d99e5d0b244e93bdfce"
         }
       ]
     },
@@ -6932,16 +6909,14 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
+      ],
       "dependencyChoices": [],
       "unresolvedDependencies": [
         {
           "name": "Contract with the Abyss",
           "requirement": "Must have completed the 'Contract with the Abyss' quest."
-        },
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
         }
       ],
       "mapEvidence": [
@@ -7623,15 +7598,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -8692,15 +8663,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -8760,15 +8727,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -8830,14 +8793,11 @@
       ],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -8987,14 +8947,11 @@
       ],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -9142,15 +9099,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -9338,14 +9291,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -13651,15 +13601,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -15395,15 +15341,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -15496,14 +15438,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -15714,14 +15653,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": "daily (theo guide; Wiki snapshot không ghi nhịp lặp)",
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -16551,7 +16487,8 @@
       "sourceHash": "d11bb577d4a972be6330a3c5a0bd7f115a620791b52c86f6f186c5f247ebf10b",
       "sectionIdentity": "nav-1/panel-3",
       "preconditions": [
-        "Must have Soulforge Hammer in your inventory."
+        "Must have Soulforge Hammer in your inventory.",
+        "Legend membership required."
       ],
       "requirements": [
         "Must have Soulforge Hammer in your inventory."
@@ -16569,7 +16506,8 @@
           "monster": "Burning Souleater (Monster)\nCrystallized Living Fire\nFireStorm Hatchling\nFire Dragon Warrior\nFire Imp (Monster) (1)\nFire Spirit (1)\nFlamethrower Dwakel\nLava Goblin\nLava Golem\nLava Mage (Version 1)\nLiving Fire (Level 31)\nMafic Dragon\nObsidian Golem\nOnyx Lava Dragon\nRed Bird\nRed Dragon (Monster)\nScoria Serpent\nShurpu Ring Guardian\nSkeletal Fire Mage\nSoultaker\nSsikari (Level 39)\nSulfur Imp\nTainted Phoenix\nVolcanic Ash Imp\nVolcanic Maggot\nXan (1)\nZellare",
           "monsterWikiUrl": "https://aqwwiki.wikidot.com/burning-souleater-monster",
           "map": null,
-          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests"
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+          "itemId": "obsidian-deposit"
         },
         {
           "name": "Shard of a Soul",
@@ -16577,7 +16515,8 @@
           "monster": "Ghost Monsters\nUndead and Zombie Monsters",
           "monsterWikiUrl": "https://aqwwiki.wikidot.com/list-of-all-ghost-monsters",
           "map": null,
-          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests"
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+          "itemId": "shard-of-a-soul"
         }
       ],
       "reward": "Obsidian Rock ×5; Solidified Soul ×5",
@@ -19411,15 +19350,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -22841,7 +22776,7 @@
     "gravelyn-s-quests:sepulchure-s-helm": {
       "id": "gravelyn-s-quests:sepulchure-s-helm",
       "quest": "Sepulchure's Helm",
-      "npc": null,
+      "npc": "Gravelyn",
       "location": "Shadowfall",
       "acceptanceMaps": [
         "/join shadowfall"
@@ -23423,15 +23358,11 @@
       "repeatability": null,
       "dependencies": [
         "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal",
         "oblivion-s-quests:nulgath-demands-work"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -23564,15 +23495,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -27006,15 +26933,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -27206,14 +27129,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -27369,6 +27289,7 @@
       "repeatability": null,
       "dependencies": [
         "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal",
         "oblivion-s-quests:deeper-and-deeper-into-darkness",
         "oblivion-s-quests:a-dark-temptation",
         "chaorrupted-time-travel-fairy-s-quest:ascended-drakath-gear",
@@ -27376,12 +27297,7 @@
         "oblivion-s-quests:sacrifice-blod-version"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -27489,15 +27405,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -27622,15 +27534,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -28663,15 +28571,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -28771,15 +28675,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -28951,15 +28851,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "casparilla-s-quests:a-new-pet"
+        "casparilla-s-quests:a-new-pet",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -29004,15 +28900,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "casparilla-s-quests:heebie-jeebies"
+        "casparilla-s-quests:heebie-jeebies",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -29057,15 +28949,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "casparilla-s-quests:sun-and-fun"
+        "casparilla-s-quests:sun-and-fun",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -29110,15 +28998,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "casparilla-s-quests:she-needs-a-hero"
+        "casparilla-s-quests:she-needs-a-hero",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -29163,15 +29047,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "casparilla-s-quests:can-t-play-games-without-a-lunch-break"
+        "casparilla-s-quests:can-t-play-games-without-a-lunch-break",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -29216,15 +29096,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "casparilla-s-quests:dress-for-the-occasion"
+        "casparilla-s-quests:dress-for-the-occasion",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -29269,15 +29145,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "casparilla-s-quests:icky-and-smelly"
+        "casparilla-s-quests:icky-and-smelly",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -29322,15 +29194,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "casparilla-s-quests:disguises-and-a-ruse"
+        "casparilla-s-quests:disguises-and-a-ruse",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -29375,15 +29243,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "casparilla-s-quests:easy-and-breezy"
+        "casparilla-s-quests:easy-and-breezy",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -29426,14 +29290,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -31472,14 +31333,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -31584,14 +31442,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -31696,14 +31551,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -32824,15 +32676,11 @@
       "repeatability": null,
       "dependencies": [
         "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal",
         "chaorrupted-time-travel-fairy-s-quest:ascended-drakath-gear"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -32944,6 +32792,7 @@
       "repeatability": null,
       "dependencies": [
         "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal",
         "artix-s-quests:reforging-the-blinding-light",
         "artix-s-quests:secret-order-of-undead-slayers",
         "artix-s-quests:essential-essences",
@@ -32963,12 +32812,7 @@
         "artix-s-quests:the-blinding-light-of-destiny"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -33101,14 +32945,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -36388,15 +36229,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "aranx-s-quests:building-doubts"
+        "aranx-s-quests:building-doubts",
+        "arthelyn-s-quests:azalith-faced"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Azalith Faced",
-          "requirement": "Must have completed the 'Azalith Faced' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/infernal-paradise",
@@ -36441,15 +36278,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "aranx-s-quests:losing-the-cause"
+        "aranx-s-quests:losing-the-cause",
+        "arthelyn-s-quests:azalith-faced"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Azalith Faced",
-          "requirement": "Must have completed the 'Azalith Faced' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/infernal-paradise",
@@ -36494,15 +36327,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "aranx-s-quests:giver-and-redeemer"
+        "aranx-s-quests:giver-and-redeemer",
+        "arthelyn-s-quests:azalith-faced"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Azalith Faced",
-          "requirement": "Must have completed the 'Azalith Faced' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/infernal-paradise",
@@ -36546,15 +36375,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "aranx-s-quests:eudaimonia"
+        "aranx-s-quests:eudaimonia",
+        "arthelyn-s-quests:azalith-faced"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Azalith Faced",
-          "requirement": "Must have completed the 'Azalith Faced' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/infernal-paradise",
@@ -36608,15 +36433,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "aranx-s-quests:terrified-terrors"
+        "aranx-s-quests:terrified-terrors",
+        "arthelyn-s-quests:azalith-faced"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Azalith Faced",
-          "requirement": "Must have completed the 'Azalith Faced' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/infernal-paradise",
@@ -36660,15 +36481,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "aranx-s-quests:knight-erratic"
+        "aranx-s-quests:knight-erratic",
+        "arthelyn-s-quests:azalith-faced"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Azalith Faced",
-          "requirement": "Must have completed the 'Azalith Faced' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/infernal-paradise",
@@ -36713,15 +36530,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "aranx-s-quests:incidental-fall"
+        "aranx-s-quests:incidental-fall",
+        "arthelyn-s-quests:azalith-faced"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Azalith Faced",
-          "requirement": "Must have completed the 'Azalith Faced' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/infernal-paradise",
@@ -36766,15 +36579,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "aranx-s-quests:reverence-is-fear"
+        "aranx-s-quests:reverence-is-fear",
+        "arthelyn-s-quests:azalith-faced"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Azalith Faced",
-          "requirement": "Must have completed the 'Azalith Faced' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/infernal-paradise",
@@ -36818,15 +36627,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "aranx-s-quests:revoked-devotion"
+        "aranx-s-quests:revoked-devotion",
+        "arthelyn-s-quests:azalith-faced"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Azalith Faced",
-          "requirement": "Must have completed the 'Azalith Faced' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/infernal-paradise",
@@ -36869,14 +36674,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Azalith Faced",
-          "requirement": "Must have completed the 'Azalith Faced' quest."
-        }
+      "dependencies": [
+        "arthelyn-s-quests:azalith-faced"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/infernal-paradise",
@@ -37240,15 +37042,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "casparilla-s-quests:spoiled-dragon"
+        "casparilla-s-quests:spoiled-dragon",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -37300,15 +37098,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "casparilla-s-quests:the-unpredictable-element"
+        "casparilla-s-quests:the-unpredictable-element",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -37360,15 +37154,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "casparilla-s-quests:there-but-not-there"
+        "casparilla-s-quests:there-but-not-there",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -38467,16 +38257,14 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
+      ],
       "dependencyChoices": [],
       "unresolvedDependencies": [
         {
           "name": "Contract with the Abyss",
           "requirement": "Must have completed the 'Contract with the Abyss' quest."
-        },
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
         }
       ],
       "mapEvidence": [
@@ -38759,15 +38547,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -39656,16 +39440,12 @@
       "repeatability": null,
       "dependencies": [
         "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal",
         "nulgath-s-quests:juggernaut-items-of-nulgath",
         "nulgath-s-quests:sparkling-deception"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -40908,8 +40688,8 @@
     "dage-the-evil-s-quests:image-of-dage": {
       "id": "dage-the-evil-s-quests:image-of-dage",
       "quest": "Image of Dage",
-      "npc": null,
-      "location": "Dage's House · Dark Birthday · Legion Castle · Underworld",
+      "npc": "Dage the Evil",
+      "location": "Underworld",
       "acceptanceMaps": [
         "/join underworld"
       ],
@@ -40946,41 +40726,46 @@
           "name": "Thanatos' Soul",
           "quantity": 1,
           "wikiUrl": "https://aqwwiki.wikidot.com/thanatos-soul",
-          "monster": null,
-          "map": null,
-          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests"
+          "itemId": "thanatos-soul",
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+          "monster": "Thanatos",
+          "map": "/join shadowblast"
         },
         {
           "name": "Laken's Soul",
           "quantity": 1,
           "wikiUrl": "https://aqwwiki.wikidot.com/laken-s-soul",
-          "monster": null,
-          "map": null,
-          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests"
+          "itemId": "laken-s-soul",
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+          "monster": "Laken",
+          "map": "/join underworld hoặc /join evilwarnul"
         },
         {
           "name": "Envy's Soul",
           "quantity": 1,
           "wikiUrl": "https://aqwwiki.wikidot.com/envy-s-soul",
-          "monster": null,
-          "map": null,
-          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests"
+          "itemId": "envy-s-soul",
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+          "monster": "Envy",
+          "map": "/join envy"
         },
         {
           "name": "Wilhelm's Soul",
           "quantity": 1,
           "wikiUrl": "https://aqwwiki.wikidot.com/wilhelm-s-soul",
-          "monster": null,
-          "map": null,
-          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests"
+          "itemId": "wilhelm-s-soul",
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+          "monster": "Wilhelm",
+          "map": "/join darkfortress"
         },
         {
           "name": "Underfiend's Soul",
           "quantity": 1,
           "wikiUrl": "https://aqwwiki.wikidot.com/underfiend-s-soul",
-          "monster": null,
-          "map": null,
-          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests"
+          "itemId": "underfiend-s-soul",
+          "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+          "monster": "Underfiend",
+          "map": "/join darkally"
         }
       ],
       "reward": "Hateful Goliath ×1; Hateful Goliaths ×1",
@@ -41000,9 +40785,7 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [
-        "dage-the-evil-s-quests:stained-glass"
-      ],
+      "dependencies": [],
       "dependencyChoices": [],
       "unresolvedDependencies": [],
       "mapEvidence": [
@@ -41110,15 +40893,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "dage-the-evil-s-quests:the-condemner"
+        "dage-the-evil-s-quests:the-condemner",
+        "shakaz-s-quests:evil-of-humanity"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Evil of Humanity",
-          "requirement": "Must have completed the 'Evil of Humanity' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": []
     },
     "dage-the-evil-s-quests:the-condemner": {
@@ -41164,15 +40943,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "dage-the-evil-s-quests:lonely-supremacy"
+        "dage-the-evil-s-quests:lonely-supremacy",
+        "shakaz-s-quests:evil-of-humanity"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Evil of Humanity",
-          "requirement": "Must have completed the 'Evil of Humanity' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": []
     },
     "dage-the-evil-s-quests:lonely-supremacy": {
@@ -41217,15 +40992,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "dage-the-evil-s-quests:pierces-the-deepest-shadows"
+        "dage-the-evil-s-quests:pierces-the-deepest-shadows",
+        "shakaz-s-quests:evil-of-humanity"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Evil of Humanity",
-          "requirement": "Must have completed the 'Evil of Humanity' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": []
     },
     "dage-the-evil-s-quests:pierces-the-deepest-shadows": {
@@ -41270,15 +41041,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "dage-the-evil-s-quests:the-glare-of-the-light"
+        "dage-the-evil-s-quests:the-glare-of-the-light",
+        "shakaz-s-quests:evil-of-humanity"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Evil of Humanity",
-          "requirement": "Must have completed the 'Evil of Humanity' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": []
     },
     "dage-the-evil-s-quests:the-glare-of-the-light": {
@@ -41323,15 +41090,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "dage-the-evil-s-quests:a-man-cave-and-a-box-of-scraps"
+        "dage-the-evil-s-quests:a-man-cave-and-a-box-of-scraps",
+        "shakaz-s-quests:evil-of-humanity"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Evil of Humanity",
-          "requirement": "Must have completed the 'Evil of Humanity' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": []
     },
     "dage-the-evil-s-quests:a-man-cave-and-a-box-of-scraps": {
@@ -41376,15 +41139,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "dage-the-evil-s-quests:scion-s-privilege"
+        "dage-the-evil-s-quests:scion-s-privilege",
+        "shakaz-s-quests:evil-of-humanity"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Evil of Humanity",
-          "requirement": "Must have completed the 'Evil of Humanity' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": []
     },
     "dage-the-evil-s-quests:scion-s-privilege": {
@@ -41429,15 +41188,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "dage-the-evil-s-quests:humans-dni"
+        "dage-the-evil-s-quests:humans-dni",
+        "shakaz-s-quests:evil-of-humanity"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Evil of Humanity",
-          "requirement": "Must have completed the 'Evil of Humanity' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": []
     },
     "dage-the-evil-s-quests:humans-dni": {
@@ -41482,15 +41237,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "dage-the-evil-s-quests:scuffling-shadows"
+        "dage-the-evil-s-quests:scuffling-shadows",
+        "shakaz-s-quests:evil-of-humanity"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Evil of Humanity",
-          "requirement": "Must have completed the 'Evil of Humanity' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": []
     },
     "dage-the-evil-s-quests:scuffling-shadows": {
@@ -41542,15 +41293,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "dage-the-evil-s-quests:budding-scolex"
+        "dage-the-evil-s-quests:budding-scolex",
+        "shakaz-s-quests:evil-of-humanity"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Evil of Humanity",
-          "requirement": "Must have completed the 'Evil of Humanity' quest."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": []
     },
     "dage-the-evil-s-quests:budding-scolex": {
@@ -41585,14 +41332,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Evil of Humanity",
-          "requirement": "Must have completed the 'Evil of Humanity' quest."
-        }
+      "dependencies": [
+        "shakaz-s-quests:evil-of-humanity"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": []
     },
     "legion-castle-s-quests:the-castle-s-crown": {
@@ -43514,7 +43258,7 @@
       "sectionIdentity": "nav-0/panel-2",
       "preconditions": [
         "Must be Level 80.",
-        "Must have completed either of the previous quests."
+        "Hoàn thành Bottom Feeder hoặc Top of the Food Chain."
       ],
       "requirements": [
         "Must be Level 80.",
@@ -43543,10 +43287,16 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [
-        "the-depths-of-your-madness-quests:top-of-the-food-chain"
+      "dependencies": [],
+      "dependencyChoices": [
+        {
+          "requirement": "Must have completed either of the previous quests.",
+          "questNames": [
+            "Bottom Feeder",
+            "Top of the Food Chain"
+          ]
+        }
       ],
-      "dependencyChoices": [],
       "unresolvedDependencies": [],
       "mapEvidence": [
         {
@@ -45309,14 +45059,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -45793,15 +45540,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal",
         "tercessuinotlim-s-quests:sole-blood-blade"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -45858,14 +45601,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -46554,14 +46294,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -46960,15 +46697,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -47088,14 +46821,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -47167,14 +46897,11 @@
         }
       ],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -47262,14 +46989,11 @@
       ],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -47391,14 +47115,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -48276,14 +47997,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -48355,14 +48073,11 @@
         }
       ],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -48450,14 +48165,11 @@
       ],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -48579,14 +48291,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -48844,15 +48553,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -49108,14 +48813,11 @@
       ],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -49380,14 +49082,11 @@
       ],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -51197,14 +50896,11 @@
       ],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -51469,14 +51165,11 @@
       ],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -52011,15 +51704,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -53162,16 +52851,14 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
+      ],
       "dependencyChoices": [],
       "unresolvedDependencies": [
         {
           "name": "Contract with the Abyss",
           "requirement": "Must have completed the 'Contract with the Abyss' quest."
-        },
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
         }
       ],
       "mapEvidence": [
@@ -54692,15 +54379,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -55125,15 +54808,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -56509,15 +56188,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -56586,16 +56261,14 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
+      ],
       "dependencyChoices": [],
       "unresolvedDependencies": [
         {
           "name": "Contract with the Abyss",
           "requirement": "Must have completed the 'Contract with the Abyss' quest."
-        },
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
         }
       ],
       "mapEvidence": [
@@ -57973,15 +57646,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -58120,15 +57789,11 @@
       ],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -58445,14 +58110,11 @@
       "randomRewards": [],
       "randomChoiceRewards": [],
       "repeatability": null,
-      "dependencies": [],
-      "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
+      "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal"
       ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -58544,15 +58206,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal",
         "carnage-s-quests:survival-of-the-deadliest"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -58640,15 +58298,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -58704,15 +58358,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal",
         "carnage-s-quests:what-s-a-knife-without-knowledge"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -58808,15 +58458,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
-        "nulgath-s-quests:contract-with-the-abyss"
+        "nulgath-s-quests:contract-with-the-abyss",
+        "death-s-head-s-quest:beyond-the-portal"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -60688,15 +60334,11 @@
       "randomChoiceRewards": [],
       "repeatability": null,
       "dependencies": [
+        "death-s-head-s-quest:beyond-the-portal",
         "carnage-s-quests:search-for-the-scrolls"
       ],
       "dependencyChoices": [],
-      "unresolvedDependencies": [
-        {
-          "name": "Beyond the Portal",
-          "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-        }
-      ],
+      "unresolvedDependencies": [],
       "mapEvidence": [
         {
           "url": "https://aqwwiki.wikidot.com/tercessuinotlim",
@@ -62918,6 +62560,7 @@
       "location": "Darkplane",
       "map": "/join darkplane",
       "source": "https://aqwwiki.wikidot.com/queen-lynaria-s-quests",
+      "sectionIdentity": "nav-1/panel-0",
       "preconditions": [
         "Hoàn thành Destroy the Beast."
       ],
@@ -62996,12 +62639,15 @@
       "reward": "Fiend of Light là phần thưởng ngẫu nhiên.",
       "evidence": [
         {
-          "url": "https://aqwwiki.wikidot.com/queen-lynaria-s-quests"
+          "url": "https://aqwwiki.wikidot.com/queen-lynaria-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/wiki/queen-lynaria-s-quests.html",
+          "sourceHash": "4e7e115813864d28058812c096c3b2a75820bbc53c8e75700410ad9ca25535f2"
         },
         {
           "url": "https://aqwwiki.wikidot.com/darkplane"
         }
-      ]
+      ],
+      "sourceHash": "4e7e115813864d28058812c096c3b2a75820bbc53c8e75700410ad9ca25535f2"
     },
     "abel-s-quests:cold-hearted-frost-spiritreaver-rewards": {
       "id": "abel-s-quests:cold-hearted-frost-spiritreaver-rewards",
@@ -63687,6 +63333,224 @@
       "repeatability": "Mỗi phiên đăng nhập",
       "dependencies": [
         "mysterious-stranger-s-quests:doom-or-redemption"
+      ]
+    },
+    "drakath-s-quests:nigh-invincible": {
+      "id": "drakath-s-quests:nigh-invincible",
+      "quest": "Nigh Invincible",
+      "npc": "Drakath (NPC)",
+      "location": "Deadlines",
+      "source": "https://aqwwiki.wikidot.com/drakath-s-quests",
+      "sourceHash": "41a317bcc195ef351b02163e0d86925c301ccd403940fc0116bb0230ca79dc80",
+      "sectionIdentity": "nav-8/panel-9",
+      "requirements": [
+        "Must have completed the 'Middle Child' quest.",
+        "Must have completed the previous quest."
+      ],
+      "preconditions": [
+        "Must have completed the 'Middle Child' quest.",
+        "Must have completed the previous quest."
+      ],
+      "rows": [],
+      "reward": "",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/drakath-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/wiki/drakath-s-quests.html",
+          "sourceHash": "41a317bcc195ef351b02163e0d86925c301ccd403940fc0116bb0230ca79dc80"
+        }
+      ]
+    },
+    "varga-s-quests:elite-it-to-beat-it": {
+      "id": "varga-s-quests:elite-it-to-beat-it",
+      "quest": "Elite It to Beat It",
+      "npc": "Varga (NPC)",
+      "location": "War Training",
+      "source": "https://aqwwiki.wikidot.com/varga-s-quests",
+      "sourceHash": "9cd7d05d856f6d5b0e603e51cc43f321d27b8e4780e77e7868565589c102c780",
+      "sectionIdentity": "nav-3/panel-9",
+      "requirements": [
+        "Must have completed the 'A Fallen Friend' quest.",
+        "Must have completed the previous quest."
+      ],
+      "preconditions": [
+        "Must have completed the 'A Fallen Friend' quest.",
+        "Must have completed the previous quest."
+      ],
+      "rows": [],
+      "reward": "",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/varga-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/wiki/varga-s-quests.html",
+          "sourceHash": "9cd7d05d856f6d5b0e603e51cc43f321d27b8e4780e77e7868565589c102c780"
+        }
+      ]
+    },
+    "shakaz-s-quests:evil-of-humanity": {
+      "id": "shakaz-s-quests:evil-of-humanity",
+      "quest": "Evil of Humanity",
+      "npc": "Shakaz",
+      "location": "Siege Fortress",
+      "source": "https://aqwwiki.wikidot.com/shakaz-s-quests",
+      "sourceHash": "9cdbb630c195f2cb61142992d62d36300f0bf2b0faf4399f3ce6c36c838edeff",
+      "sectionIdentity": "nav-1/panel-9",
+      "requirements": [
+        "Must have completed the 'Feeding Time' quest.",
+        "Must have completed the previous quest."
+      ],
+      "preconditions": [
+        "Must have completed the 'Feeding Time' quest.",
+        "Must have completed the previous quest."
+      ],
+      "rows": [],
+      "reward": "",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/shakaz-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/wiki/shakaz-s-quests.html",
+          "sourceHash": "9cdbb630c195f2cb61142992d62d36300f0bf2b0faf4399f3ce6c36c838edeff"
+        }
+      ]
+    },
+    "do-dusk-s-quests:temptation-reversed": {
+      "id": "do-dusk-s-quests:temptation-reversed",
+      "quest": "Temptation, Reversed",
+      "npc": "Do Dusk",
+      "location": "The World",
+      "source": "https://aqwwiki.wikidot.com/do-dusk-s-quests",
+      "sourceHash": "b25f8e3933b21a3b67c6285a51b1d770ab94c45c18b87d06d7cc6b2f27843991",
+      "sectionIdentity": "nav-1/panel-4",
+      "requirements": [
+        "Must have completed the 'The Hermit' quest.",
+        "Must have completed the previous quest."
+      ],
+      "preconditions": [
+        "Must have completed the 'The Hermit' quest.",
+        "Must have completed the previous quest."
+      ],
+      "rows": [],
+      "reward": "",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/do-dusk-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/wiki/do-dusk-s-quests.html",
+          "sourceHash": "b25f8e3933b21a3b67c6285a51b1d770ab94c45c18b87d06d7cc6b2f27843991"
+        }
+      ]
+    },
+    "arthelyn-s-quests:azalith-faced": {
+      "id": "arthelyn-s-quests:azalith-faced",
+      "quest": "Azalith Faced",
+      "npc": "Arthelyn (NPC)",
+      "location": "Celestial Past",
+      "source": "https://aqwwiki.wikidot.com/arthelyn-s-quests",
+      "sourceHash": "98a2134ad0bb66f7aef525fd45d25d1de5bd48ab9d363af4c2714842cc9ba4a7",
+      "sectionIdentity": "Celestial Past/Azalith Faced",
+      "requirements": [
+        "Hoàn thành The Path Revealed.",
+        "Hoàn thành quest trước trong cùng panel chain, Forward Unto Azalith."
+      ],
+      "preconditions": [
+        "Hoàn thành The Path Revealed.",
+        "Hoàn thành quest trước trong cùng panel chain, Forward Unto Azalith."
+      ],
+      "rows": [],
+      "reward": "",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/arthelyn-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/phase-02b2-prerequisite-facts.json",
+          "sourceHash": "98a2134ad0bb66f7aef525fd45d25d1de5bd48ab9d363af4c2714842cc9ba4a7",
+          "format": "reviewed-web-facts"
+        }
+      ]
+    },
+    "cysero-s-quests:upgrade-the-blinding-light-of-destiny": {
+      "id": "cysero-s-quests:upgrade-the-blinding-light-of-destiny",
+      "title": "Hoàn thành Upgrade the Blinding Light of Destiny.",
+      "quest": "Upgrade the Blinding Light of Destiny",
+      "npc": "Cysero (NPC)",
+      "location": "Battleon Town",
+      "map": "/join battleontown",
+      "source": "https://aqwwiki.wikidot.com/cysero-s-quests",
+      "requirements": [],
+      "preconditions": [
+        "Giữ Blinding Light of Destiny (Axe) trong túi."
+      ],
+      "rows": [
+        {
+          "kind": "item",
+          "itemId": "undead-energy",
+          "name": "Undead Energy",
+          "wikiUrl": "https://aqwwiki.wikidot.com/undead-energy",
+          "quantity": 3000,
+          "source": "https://aqwwiki.wikidot.com/cysero-s-quests"
+        },
+        {
+          "kind": "item",
+          "itemId": "bright-tonic",
+          "name": "Bright Tonic",
+          "wikiUrl": "https://aqwwiki.wikidot.com/bright-tonic",
+          "quantity": 10,
+          "source": "https://aqwwiki.wikidot.com/cysero-s-quests"
+        },
+        {
+          "kind": "item",
+          "itemId": "purification-orb",
+          "name": "Purification Orb",
+          "wikiUrl": "https://aqwwiki.wikidot.com/purification-orb",
+          "quantity": 10,
+          "source": "https://aqwwiki.wikidot.com/cysero-s-quests"
+        },
+        {
+          "kind": "item",
+          "itemId": "shoelace-of-a-fallen-paladin",
+          "name": "Shoelace of a Fallen Paladin",
+          "wikiUrl": "https://aqwwiki.wikidot.com/shoelace-of-a-fallen-paladin",
+          "quantity": 3,
+          "source": "https://aqwwiki.wikidot.com/cysero-s-quests"
+        },
+        {
+          "kind": "item",
+          "itemId": "slimed-sigil",
+          "name": "Slimed Sigil",
+          "wikiUrl": "https://aqwwiki.wikidot.com/slimed-sigil",
+          "quantity": 75,
+          "source": "https://aqwwiki.wikidot.com/cysero-s-quests"
+        },
+        {
+          "kind": "item",
+          "itemId": "medal-of-justice",
+          "name": "Medal of Justice",
+          "wikiUrl": "https://aqwwiki.wikidot.com/medal-of-justice",
+          "quantity": 150,
+          "source": "https://aqwwiki.wikidot.com/cysero-s-quests"
+        }
+      ],
+      "reward": "Polished Blinding Light of Destiny",
+      "rewardQuantity": 1,
+      "ownedItems": [
+        {
+          "name": "Blinding Light of Destiny (Axe)",
+          "wikiUrl": "https://aqwwiki.wikidot.com/blinding-light-of-destiny-axe"
+        }
+      ],
+      "fixedRewards": [
+        {
+          "name": "Polished Blinding Light of Destiny",
+          "wikiUrl": "https://aqwwiki.wikidot.com/polished-blinding-light-of-destiny",
+          "quantity": 1
+        }
+      ],
+      "sectionIdentity": "Battleon Town / Upgrade the Blinding Light of Destiny",
+      "sourceHash": "562809e46fd9437e2cf98c458cddd547613037ac9068ee6d126557f9aa979673",
+      "evidence": [
+        {
+          "url": "https://aqwwiki.wikidot.com/cysero-s-quests",
+          "sourceFile": "content-sources/farm/source-recovery/phase-02b2-equipment.json",
+          "sourceHash": "562809e46fd9437e2cf98c458cddd547613037ac9068ee6d126557f9aa979673"
+        }
       ]
     }
   },

@@ -46,7 +46,7 @@ export function roleFor(choice: Choice) {
   };
   return { ...role, label: resolvedRoles.join(" · ") || role.label };
 }
-function Enhancement({ value }: { value: string }) {
+export function Enhancement({ value }: { value: string }) {
   const parts = value.split(/\s*\+\s*/);
   let slots: string[] = [];
   if (parts.length === 4) slots = parts;

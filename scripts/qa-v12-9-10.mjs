@@ -30,7 +30,7 @@ const bossPaths = [
   "ultra-nulgath",
   "ultra-speaker",
   "ultra-dage",
-  "ultra-darkon",
+  "darkon-the-conductor",
 ].map((id) => "/ultra-boss/" + id);
 export const routes = [
   "/",
@@ -287,7 +287,7 @@ export async function runSuite() {
                   );
                 expect(heroAccent).toBe(accent);
               }
-              if (route === "/ultra-boss/ultra-darkon") {
+              if (route === "/ultra-boss/darkon-the-conductor") {
                 for (const label of [
                   "1 OVERTURE",
                   "2 RECITATIVE",

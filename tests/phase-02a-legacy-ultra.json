@@ -1,0 +1,33 @@
+{
+  "inspection": [
+    {
+      "boss": "ultra-ezrajal",
+      "id": "counter",
+      "values": {
+        "activation": "Counter Cast niệm trước khi Counter Attack được tung ra.",
+        "bossEffects": [
+          "Counter Attack khiến boss chặn và phản sát thương trong thời gian hiệu lực."
+        ]
+      }
+    },
+    {
+      "boss": "ultra-engineer",
+      "id": "drone-counter",
+      "values": {
+        "activation": "Defense Drone niệm rồi tự áp dụng Counter Attack.",
+        "bossEffects": [
+          "Defense Drone phản sát thương trong thời gian Counter Attack."
+        ]
+      }
+    },
+    {
+      "boss": "ultra-nulgath",
+      "id": "contracts",
+      "values": {
+        "activation": "Lặp theo chu kỳ.",
+        "damage": "Không có số liệu đáng tin cậy trên Wiki.",
+        "damageConfidenceStatus": "verified"
+      }
+    }
+  ]
+}

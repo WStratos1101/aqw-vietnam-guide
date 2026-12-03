@@ -56,11 +56,11 @@
         "monsterId": "boss",
         "name": "Counter Cast → Counter Attack",
         "type": "Charge / Reflect",
-        "activation": "Counter Cast niệm trước khi Counter Attack được tung ra.",
+        "activation": "Counter Cast niệm 2 giây trước khi Ezrajal dùng Counter Attack.",
         "cooldown": "40 giây",
         "playerEffects": [],
         "bossEffects": [
-          "Counter Attack khiến boss chặn và phản sát thương trong thời gian hiệu lực."
+          "Counter Attack vô hiệu hóa sát thương nhận vào và phản lại người tấn công trong 6 giây."
         ],
         "source": "https://aqwwiki.wikidot.com/ultra-ezrajal-monster",
         "confidenceStatus": "needs_verification",
@@ -313,11 +313,11 @@
         "monsterId": "defense-drone",
         "name": "Counter Attack",
         "type": "Reflect",
-        "activation": "Defense Drone niệm rồi tự áp dụng Counter Attack.",
+        "activation": "Mỗi 20 giây, Defense Drone niệm 2 giây rồi tự áp dụng Counter Attack.",
         "cooldown": "20 giây",
         "playerEffects": [],
         "bossEffects": [
-          "Defense Drone phản sát thương trong thời gian Counter Attack."
+          "Counter Attack phản sát thương lại người tấn công trong 6 giây."
         ],
         "source": "https://aqwwiki.wikidot.com/defense-drone",
         "confidenceStatus": "needs_verification",
@@ -729,9 +729,9 @@
         "id": "contracts",
         "monsterId": "boss",
         "name": "Contracts of the Abyss",
-        "activation": "Lặp theo chu kỳ.",
+        "activation": "Hồi chiêu 7 giây.",
         "cooldown": "7 giây",
-        "damage": "Không có số liệu đáng tin cậy trên Wiki.",
+        "damage": "Chưa xác minh giá trị sát thương.",
         "targets": "4 mục tiêu",
         "playerEffects": [
           "Contract of Frailty: giảm Defense 50% trong 10 giây.",
@@ -741,7 +741,7 @@
         "source": "https://aqwwiki.wikidot.com/nulgath-the-archfiend",
         "confidenceStatus": "needs_verification",
         "bossEffects": [],
-        "damageConfidenceStatus": "verified"
+        "damageConfidenceStatus": "needs_verification"
       },
       {
         "id": "wrath",

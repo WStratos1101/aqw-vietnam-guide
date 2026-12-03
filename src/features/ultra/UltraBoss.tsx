@@ -1,3 +1,4 @@
+import canonNarratives from "../../content/ultra/canon-narratives.json";
 import { useMemo as aqwvncUseMemoV1095 } from 'react';
 import { normalizeThalunethDisplay as aqwvncNormalizeDisplayV1095 } from '../../lib/thaluneth-display';
 import { normalizeThalunethDisplay } from '../../lib/thaluneth-display';
@@ -119,10 +120,12 @@ export function UltraDirectory() {
         </p>
         <div className="ultra-directory-tools">
           <label>
-            <Search size={18} />
+            <Search size={18} aria-hidden="true" />
             <span className="sr-only">Tìm Ultra Boss</span>
             <input
               type="search"
+              name="q"
+              autoComplete="off"
               placeholder="Tên boss hoặc map…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -298,7 +301,10 @@ function StandardUltraDetail({ boss }: { boss: UltraBoss }) {
           <BossOfficialTitle name={heroName}/>
           <div className="ultra-hero-copy">
             <p className="ultra-subtitle">{presentation?.ultraName||boss.name}</p>
-            <p className="ultra-description">{detail.storyDescription}</p>
+            <div className="ultra-boss-narrative">
+              {((canonNarratives as Record<string, readonly string[]>)[boss.slug] ?? [detail.storyDescription])
+                .map((paragraph) => <p className="ultra-description" data-no-justify key={paragraph}>{paragraph}</p>)}
+            </div>
             <dl className="ultra-hero-meta">
               <div>
                 <dt>Map</dt>
@@ -349,11 +355,14 @@ function StandardUltraDetail({ boss }: { boss: UltraBoss }) {
         <BossPanel boss={boss} />
         {boss.slug === "darkon-the-conductor" && <DarkonTauntSection />}
         {boss.slug === "ultra-thaluneth" && <ThalunethPhases />}
-        {boss.slug !== "darkon-the-conductor" && <TauntPanel detail={detail} />}
+        {boss.slug === "ultra-speaker" && <TauntPanel detail={detail} />}
         {boss.slug !== "darkon-the-conductor" &&
           boss.slug !== "ultra-speaker" &&
           boss.slug !== "ultra-thaluneth" && (
-            <Teams boss={boss} guide={content} />
+            <section className="ultra-section tactical-pair" aria-label="Phân công chiến thuật" key={`tactics-${boss.slug}`}>
+              {detail.tauntGuide.length > 0 && <TauntPanel detail={detail} />}
+              <Teams boss={boss} guide={content} />
+            </section>
           )}
         <Equipment key={boss.slug} boss={boss} guide={content} />
         <BossRecommendations

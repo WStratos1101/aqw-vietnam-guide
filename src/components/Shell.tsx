@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { isComingSoon } from "../lib/site-feature-access.mjs";
 import { ThemeToggle } from './ThemeToggle';
 import { version as APP_VERSION } from '../../package.json';
 import { Menu, X, Search, ArrowUp, ArrowUpRight } from "lucide-react";
@@ -16,15 +17,18 @@ export function Header({ path }: { path: string }) {
   const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => setOpen(false), [path]);
   useEffect(() => {
+    if (!open) return;
     const fn = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
+      if (e.key === "Escape" && !e.defaultPrevented) {
         setOpen(false);
         toggle.current?.focus();
       }
     };
     window.addEventListener("keydown", fn);
     return () => window.removeEventListener("keydown", fn);
-  }, []);
+  }, [open]);
+  const libraryAvailable = !isComingSoon("/huong-dan");
+  const isCurrent = (url: string) => path === url || path.startsWith(url + "/");
   return (
     <>
       <a className="skip" href="#main">
@@ -43,7 +47,7 @@ export function Header({ path }: { path: string }) {
             <a
               key={url}
               href={url}
-              aria-current={path.startsWith(url) ? "page" : undefined}
+              aria-current={isCurrent(url) ? "page" : undefined}
             >
               {title}
             </a>
@@ -51,22 +55,23 @@ export function Header({ path }: { path: string }) {
         </nav>
         <a
           className="search-link"
-          href="/huong-dan?search=1"
-          aria-label="Tìm kiếm thư viện"
+          href={libraryAvailable ? "/huong-dan?search=1" : "/class#class-search"}
+          aria-label={libraryAvailable ? "Tìm kiếm thư viện" : "Tìm Class"}
         >
-          <Search size={21} />
-          <span>Tìm kiếm</span>
+          <Search size={18} strokeWidth={1.5} aria-hidden="true" />
+          <span>{libraryAvailable ? "Tìm kiếm" : "Tìm Class"}</span>
         </a>
         <ThemeToggle />
         <button
+          type="button"
           ref={toggle}
           className="menu-button"
-          onClick={() => setOpen(!open)}
+          onClick={() => setOpen((value) => !value)}
           aria-label={open ? "Đóng menu" : "Mở menu"}
           aria-expanded={open}
-          aria-controls="mobile-nav"
+          aria-controls={open ? "mobile-nav" : undefined}
         >
-          {open ? <X /> : <Menu />}
+          {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
         </button>
         {open && (
           <nav
@@ -75,13 +80,14 @@ export function Header({ path }: { path: string }) {
             aria-label="Điều hướng di động"
           >
             {nav.map(([url, title]) => (
-              <a key={url} href={url}>
+              <a key={url} href={url} aria-current={isCurrent(url) ? "page" : undefined}>
                 {title}
-                <ArrowUpRight size={20} />
               </a>
             ))}
             
-            <a href="/gioi-thieu">Giới thiệu</a>
+            <a href="/gioi-thieu" aria-current={isCurrent("/gioi-thieu") ? "page" : undefined}>
+              Giới thiệu
+            </a>
           </nav>
         )}
       </header>

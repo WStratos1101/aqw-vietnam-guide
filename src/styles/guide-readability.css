@@ -1,0 +1,182 @@
+/* Editorial controls share the archive's existing paper, ink and hairline tokens. */
+html[data-theme] .mobile-nav {
+  max-height: calc(100dvh - 76px);
+  overflow-y: auto;
+  padding: 8px var(--gutter) 16px;
+  background: var(--theme-panel);
+  color: var(--theme-text);
+  border-block: 1px solid var(--theme-line);
+}
+html[data-theme] .mobile-nav a {
+  min-height: 44px;
+  padding: 8px 4px;
+  font-size: 16px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--theme-line);
+}
+html[data-theme] .mobile-nav a:last-child { border-bottom: 0; }
+html[data-theme] .mobile-nav a[aria-current="page"] {
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.mobile-nav a:focus-visible { outline-offset: -3px; }
+
+html[data-theme] .header :is(.theme-toggle, .menu-button, .search-link) {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+}
+.header .desktop-nav a::after { height: 3px; }
+
+.footer .footer-top > .footer-wordmark {
+  font-size: clamp(44px, 7vw, 104px);
+  line-height: 1;
+  white-space: normal;
+  text-wrap: balance;
+}
+.footer .footer-top > div:last-child { gap: 4px; }
+.footer .footer-bottom { gap: 20px; margin-top: 24px; padding-top: 24px; }
+
+.home-lookup-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-block: 16px;
+}
+.home-lookup-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+main .hero .hero-copy > p,
+main.article-page .article-body :is(p, li):not(table *),
+main.fv2-root .aqwvn-page-quip {
+  text-align: start !important;
+}
+main.article-page .article-body :is(p, li):not(table *) {
+  max-inline-size: 72ch;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+main .hero-copy > :is(h1, p, .hero-actions).reveal.is-visible { animation: none; }
+
+html[data-theme] main.message-page {
+  min-height: min(52svh, 480px);
+  padding-block: clamp(40px, 8vw, 96px);
+}
+html[data-theme] main.message-page h1 {
+  font-size: clamp(28px, 4vw, 48px);
+  line-height: 1.18;
+  letter-spacing: -.02em;
+}
+html[data-theme] main.message-page .button {
+  background: var(--theme-panel);
+  border: 1px solid var(--theme-line);
+  color: var(--theme-text);
+}
+html[data-theme] main.message-page .button:hover {
+  background: var(--theme-raised, var(--ultra-raised));
+}
+
+main.fv2-root .aqwvn-page-quip {
+  white-space: normal !important;
+  text-wrap: pretty;
+}
+main.fv2-root .fv2-groups :is(button, small) {
+  font-variant-numeric: tabular-nums;
+}
+main.class-directory .class-role-filters button {
+  text-transform: none;
+  letter-spacing: normal;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding-inline: 8px;
+}
+html[data-theme] main.class-directory .class-role-filters button[aria-pressed="true"] {
+  background: transparent;
+  color: var(--class-accent);
+  border-bottom-color: currentColor;
+  font-weight: 800;
+}
+main.class-directory .class-role-filters button:focus-visible {
+  outline-offset: -2px;
+}
+main:is(.class-directory, .ultra-directory, .challenge-directory) input[type="search"] {
+  min-height: 44px;
+}
+main:is(.class-directory, .ultra-directory, .challenge-directory) input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+main:is(.class-directory, .ultra-directory, .challenge-directory) :is(.class-empty, .ultra-empty) {
+  padding-block: 24px;
+}
+
+.footer { padding-block-start: 48px; }
+html body .class-codex.class-directory { padding-top: 28px; }
+html body .class-codex.class-directory > header.class-intro { padding-top: 14px !important; }
+html body .class-codex.class-directory .class-intro h1.codex-heading {
+  margin-bottom: 18px !important;
+}
+html body .class-codex.class-directory > p.aqwvn-page-quip { margin-bottom: 24px !important; }
+html[data-theme] main.class-directory .class-filter-panel {
+  border: 0;
+  border-block: 1px solid var(--class-line);
+  background: transparent;
+  padding: 12px 0 16px;
+}
+main.class-directory .class-role-filters { gap: 4px 8px; }
+main.class-directory .class-filters {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 720px;
+  gap: 12px;
+  margin-top: 12px;
+}
+main.class-directory .class-filter-explanation summary { min-height: 44px; padding-block: 12px; }
+main.ultra-directory .ultra-directory-intro { padding-bottom: 26px; }
+main.ultra-directory .ultra-directory-tools { margin-top: 22px; }
+main.ultra-directory .challenge-filters button { min-height: 44px; }
+main.class-directory .class-results,
+main.ultra-directory .ultra-directory-tools { font-variant-numeric: tabular-nums; }
+
+main.class-directory .class-card,
+main.ultra-directory .ultra-boss-card {
+  transition: border-color 160ms ease-out;
+}
+main.class-directory .class-card:is(:hover, :active),
+main.ultra-directory .ultra-boss-card:is(:hover, :active) { transform: none; }
+main.class-directory .class-card:is(:hover, :focus-visible) h2,
+main.ultra-directory .ultra-boss-card:is(:hover, :focus-visible) h2 {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+main.fv2-root :is(.fv2-categories, .fv2-subtypes) button:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (max-width: 760px) {
+  html body .class-codex.class-directory { padding-top: 20px; }
+  html body .class-codex.class-directory > header.class-intro { padding-top: 0 !important; }
+  html body .class-codex.class-directory > p.aqwvn-page-quip { margin-bottom: 18px !important; }
+  main.class-directory .class-filters select { padding-inline: 8px; }
+  main.ultra-directory .ultra-directory-intro { padding-bottom: 18px; }
+  .footer { padding-block-start: 32px; }
+}
+@media (max-width: 360px) {
+  main.class-directory .class-filters { grid-template-columns: 1fr; }
+}
+
+main.article-page .article-summary {
+  text-align: start !important;
+  max-inline-size: 64ch;
+}
+main.article-page .entity-art .ultra-asset-placeholder {
+  color: var(--theme-text);
+  background: var(--theme-panel);
+}

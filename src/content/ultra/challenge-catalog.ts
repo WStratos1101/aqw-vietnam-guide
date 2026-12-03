@@ -17,6 +17,7 @@ const baseStats:Record<string,[number,number,string]>={
  'darkon-the-conductor':[22,22222222,'darkon-the-conductor'],
  'gramiel-the-graceful':[95,7500000,'gramiel-the-graceful'],
  kasuko:[90,5000000,'kasuko'],'batara-kala':[90,2000000,'batara-kala'],
+ 'ultra-iara':[70,1500000,'ultra-iara-monster'],
 };
 for(const guide of challengeGuides){const stats=baseStats[guide.id];if(stats){[guide.level,guide.maxHp]=stats;guide.wikiUrl=`https://aqwwiki.wikidot.com/${stats[2]}`;}guide.image=`challenge-${guide.id}`;}
 export const findChallenge=(id:string)=>challengeGuides.find(g=>g.id===id);

@@ -1,0 +1,296 @@
+{
+  "reviewedAt": "2026-11-30",
+  "items": {
+    "hollowborn-omega-blades": {
+      "url": "https://aqwwiki.wikidot.com/hollowborn-omega-blades",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/hollowborn-omega-blades.html",
+      "sourceHash": "db425b2f2b639387360e8323ee8ec3a393fe0a968053f1f4dcdfa2bf54a0a4f1",
+      "boostText": "When equipped, this item does 50% more damage to Chaos Monsters.",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 50,
+          "targets": [
+            "Chaos"
+          ]
+        }
+      ]
+    },
+    "hollowborn-omega-sword": {
+      "url": "https://aqwwiki.wikidot.com/hollowborn-omega-sword",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/hollowborn-omega-sword.html",
+      "sourceHash": "de24244813ca79deccb66398b65d397251c7f4210d1372dc3c069315c10a1110",
+      "boostText": "When equipped, this item does 50% more damage to Chaos Monsters.",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 50,
+          "targets": [
+            "Chaos"
+          ]
+        }
+      ]
+    },
+    "hollowborn-omega-swords": {
+      "url": "https://aqwwiki.wikidot.com/hollowborn-omega-swords",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/hollowborn-omega-swords.html",
+      "sourceHash": "404b99efee68bae5a3e92106e0d0cbda1accbffc791fdc98c0a0b0c2cb788574",
+      "boostText": "When equipped, this item does 50% more damage to Chaos Monsters.",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 50,
+          "targets": [
+            "Chaos"
+          ]
+        }
+      ]
+    },
+    "hollowborn-paladin": {
+      "url": "https://aqwwiki.wikidot.com/hollowborn-paladin",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/hollowborn-paladin.html",
+      "sourceHash": "1aa1d592143fe71800fad15ee6377a7f777d835eb929e27c24ececddd3b49cc5",
+      "boostText": "When equipped, this item does 25% more damage to Human Monsters.",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 25,
+          "targets": [
+            "Human"
+          ]
+        }
+      ]
+    },
+    "hollowborn-shadow-of-fate": {
+      "url": "https://aqwwiki.wikidot.com/hollowborn-shadow-of-fate",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/hollowborn-shadow-of-fate.html",
+      "sourceHash": "cde8b61d9216e04b507a16f5a939b47eb4526c8024530488526bd46f0a68b8e8",
+      "boostText": "When equipped, this item provides a 25% bonus to Gold when battling monsters or turning in quests and does 75% more damage to Undead Monsters.",
+      "boosts": [
+        {
+          "kind": "gold",
+          "percent": 25
+        },
+        {
+          "kind": "damageToTagged",
+          "percent": 75,
+          "targets": [
+            "Undead"
+          ]
+        }
+      ]
+    },
+    "hollowborn-shadow-of-the-legion": {
+      "url": "https://aqwwiki.wikidot.com/hollowborn-shadow-of-the-legion",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/hollowborn-shadow-of-the-legion.html",
+      "sourceHash": "ff16d20f1e6f3295acd5c4bc40084af82dc13b8e362b63e2654569a1fd4555c5",
+      "boostText": "When equipped, this item does 40% more damage to Undead Monsters, provides a 50% bonus to Reputation gained from quests, and gives 25% bonus to Gold.",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 40,
+          "targets": [
+            "Undead"
+          ]
+        },
+        {
+          "kind": "reputation",
+          "percent": 50
+        },
+        {
+          "kind": "gold",
+          "percent": 25
+        }
+      ]
+    },
+    "hollowborn-shadows-of-the-oversoul": {
+      "url": "https://aqwwiki.wikidot.com/hollowborn-shadows-of-the-oversoul",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/hollowborn-shadows-of-the-oversoul.html",
+      "sourceHash": "529220b6102607285640c096db5ef42646759cff1fc0eb5565f60091640f945a",
+      "boostText": "When equipped, this item provides a 25% bonus to Gold when battling monsters or turning in quests, provides a 50% bonus to Class Points, and does 40% more damage to Dragon Monsters.",
+      "boosts": [
+        {
+          "kind": "gold",
+          "percent": 25
+        },
+        {
+          "kind": "classPoints",
+          "percent": 50
+        },
+        {
+          "kind": "damageToTagged",
+          "percent": 40,
+          "targets": [
+            "Dragon"
+          ]
+        }
+      ]
+    },
+    "hollowborn-wings-of-chaos": {
+      "url": "https://aqwwiki.wikidot.com/hollowborn-wings-of-chaos",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/hollowborn-wings-of-chaos.html",
+      "sourceHash": "e742877f75ea2a580269ac435546a315589d89b4b3c0e02da9f25d843805c5e2",
+      "boostText": "When equipped, this item provides a 25% bonus to Gold when battling monsters or turning in quests.",
+      "boosts": [
+        {
+          "kind": "gold",
+          "percent": 25
+        }
+      ]
+    },
+    "idle-hollowborn-envoy-of-chaos": {
+      "url": "https://aqwwiki.wikidot.com/idle-hollowborn-envoy-of-chaos",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/idle-hollowborn-envoy-of-chaos.html",
+      "sourceHash": "0fba2fbb6c401b61a5c1b84ef1090c1f4ebe259b0df94f1d5f0ebbd7ef0c76e3",
+      "boostText": "When equipped, this item does 50% more damage to Chaos Monsters and provides a 25% bonus to Gold when battling monsters or turning in quests.",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 50,
+          "targets": [
+            "Chaos"
+          ]
+        },
+        {
+          "kind": "gold",
+          "percent": 25
+        }
+      ]
+    },
+    "infernal-flame-claws": {
+      "url": "https://aqwwiki.wikidot.com/infernal-flame-claws",
+      "sourceFile": "content-sources/farm/review/wiki/infernal-flame-claws.html",
+      "sourceHash": "b123d9934038bc35f57b1a21378c1da8f764f24121e4c3a62df0d71303af9095"
+    },
+    "infernal-flame-hood": {
+      "url": "https://aqwwiki.wikidot.com/infernal-flame-hood",
+      "sourceFile": "content-sources/farm/review/wiki/infernal-flame-hood.html",
+      "sourceHash": "4b2cd5f3f7a4c4236683b13940d35e14598fb823d8864334da87e3185e75e0ff"
+    },
+    "infernal-flame-khopesh": {
+      "url": "https://aqwwiki.wikidot.com/infernal-flame-khopesh",
+      "sourceFile": "content-sources/farm/review/wiki/infernal-flame-khopesh.html",
+      "sourceHash": "08f32f97355cb9adf3ce58e9468221a42020e1b036255cc6d943e510c0c21258",
+      "boostText": "Description: The fire raging inside you has made you unstoppable… channel it and sear your way to victory! (75% damage boost against Elementals)",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 75,
+          "targets": [
+            "Elemental"
+          ]
+        }
+      ]
+    },
+    "infernal-flame-pyromancer": {
+      "url": "https://aqwwiki.wikidot.com/infernal-flame-pyromancer",
+      "sourceFile": "content-sources/farm/review/wiki/infernal-flame-pyromancer.html",
+      "sourceHash": "cadfa583b085a9657fc75d39a237305f66cd5131a886be656fdd3dca60304059",
+      "boostText": "Description: The fire raging inside you has made you unstoppable… channel it and sear your way to victory! (35% damage boost, 25% boost to gold, exp, rep and class points)",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 35
+        },
+        {
+          "kind": "gold",
+          "percent": 25
+        },
+        {
+          "kind": "experience",
+          "percent": 25
+        },
+        {
+          "kind": "reputation",
+          "percent": 25
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25
+        }
+      ]
+    },
+    "infernal-flame-runes": {
+      "url": "https://aqwwiki.wikidot.com/infernal-flame-runes",
+      "sourceFile": "content-sources/recovery/infernal-flame-runes.json",
+      "sourceHash": "56a6777b2128b52b0d4a50e1335b10ae60d6c24dc50efe8a561fe5144eddb0dc"
+    },
+    "infinity-titan-class": {
+      "url": "https://aqwwiki.wikidot.com/infinity-titan-class",
+      "sourceFile": "content-sources/farm/review/wiki/infinity-titan-class.html",
+      "sourceHash": "0cfc90f8887e82ab90d17889ed900c7b10c51183248ce25ee283b1b7ec61417b"
+    },
+    "kathool-adept": {
+      "url": "https://aqwwiki.wikidot.com/kathool-adept",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/kathool-adept.html",
+      "sourceHash": "71d90e93e5cdadf43ab5b82e2534a384ceaffaf9ed46bf3c64f1216d1b4aaec1"
+    },
+    "king-s-echo": {
+      "url": "https://aqwwiki.wikidot.com/king-s-echo",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/king-s-echo.html",
+      "sourceHash": "a307b11ac7f4bd7b496a097824ab4f88d5a937d8d1077ccb4255fae479824624"
+    },
+    "legendary-naval-commander": {
+      "url": "https://aqwwiki.wikidot.com/legendary-naval-commander",
+      "sourceFile": "content-sources/farm/review/wiki/legendary-naval-commander.html",
+      "sourceHash": "55395cbd9e36c8be076ef5169952b209220bdda208584b8917688dd983ccdaa0"
+    },
+    "legion-dragonblade-of-nulgath": {
+      "url": "https://aqwwiki.wikidot.com/legion-dragonblade-of-nulgath",
+      "sourceFile": "content-sources/farm/review/wiki/legion-dragonblade-of-nulgath.html",
+      "sourceHash": "9b861ed2145770bc7131c317f07e3ca811cad9ef2f6a121ad25af38ca4f6a555",
+      "boostText": "Description: When a DragonBlade of Nulgath is reforged in Dage the Evil's Soul Forge, the result is a weapon of unparalleled power and intimidation. (Equip this item to do 75% more damage to dragons.)",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 75,
+          "targets": [
+            "Dragon"
+          ]
+        }
+      ]
+    },
+    "legion-forge-visor": {
+      "url": "https://aqwwiki.wikidot.com/legion-forge-visor",
+      "sourceFile": "content-sources/farm/review/wiki/legion-forge-visor.html",
+      "sourceHash": "39483759049fae1d03f0a2d1b4fa7bb023c1ccc78269c591c66200f509ad105e"
+    }
+  },
+  "fireAvatarShop": {
+    "url": "https://aqwwiki.wikidot.com/fireavatar-merge",
+    "costs": {
+      "infernal-flame-claws": [
+        2,
+        10
+      ],
+      "infernal-flame-hood": [
+        2,
+        15
+      ],
+      "infernal-flame-khopesh": [
+        14,
+        40
+      ],
+      "infernal-flame-pyromancer": [
+        20,
+        75
+      ],
+      "infernal-flame-runes": [
+        2,
+        10
+      ]
+    }
+  },
+  "questPages": [
+    {
+      "url": "https://aqwwiki.wikidot.com/lae-s-quests",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/lae-s-quests.html",
+      "sourceHash": "5b56a5e4ae2293bc427a8bb435750d1e5bf2b4752ccc5445b571d27e650ee69d"
+    },
+    {
+      "url": "https://aqwwiki.wikidot.com/the-depths-of-your-madness-quests",
+      "sourceFile": "content-sources/class-acquisition/the-depths-of-your-madness-quests.html",
+      "sourceHash": "23fb306ae66ad04c10af09baa49bad7ef6d9bdeb490d06a05a90671258f5b89e"
+    }
+  ]
+}

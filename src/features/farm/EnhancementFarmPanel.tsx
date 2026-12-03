@@ -16,8 +16,14 @@ export function getEnhancementFarmV9(item:FarmV2Item,route?:FarmV2RouteData):Pro
   if(!/enhancement/i.test([item.category,item.subtype,item.id].join(' ')) && !/^(?:enhancement|enh)[-_:]/i.test(item.id) && !/\/(?:forge-(?:weapon|helmet|cape)-enhancements|awe-enhancements)(?:[#?]|$)/i.test(item.wikiUrl||''))return undefined;
   const tasks=[...(route?.farmTasks||[]),...(route?.questFinishIds||[]).map(id=>registry.quests?.[id]).filter((q):q is FarmTask=>!!q),...(route?.questWorkflowIds||[]).map(id=>registry.quests?.[id]).filter((q):q is FarmTask=>!!q)];
   const task=tasks.find(t=>!!route?.questReward&&!!t.quest&&norm(t.quest)===norm(route.questReward)) || (tasks.filter(t=>t.quest).length===1?tasks.find(t=>t.quest):undefined);
+  const unlock = route?.enhancementUnlock;
+  const unlockRequirements = [
+    ...(unlock?.level != null ? [`Level ${unlock.level}`] : []),
+    ...(unlock?.rank ? [unlock.rank] : []),
+    ...(unlock?.prerequisites || []),
+  ];
   const rows=(task?.rows||route?.directMaterials||[]).filter(r=>r.usage!=="owned");
-  return {name:item.name,slot:item.subtype||"",quest:route?.questReward||task?.quest||null,npc:task?.npc||route?.npc||null,map:task?.map||route?.mapCommand||null,requirements:uniq([...(item.prerequisites||[]).map(p=>p.value),...(route?.prerequisites||[]).map(p=>p.value),...(task?.requirements||[]),...(task?.preconditions||[])]),owned:uniq([...(task?.ownedItems||[]).map(i=>i.name),...(task?.rows||[]).filter(r=>r.usage==="owned").map(r=>r.name)]),rows:rows.map(r=>({name:r.name,quantity:r.quantity,source:r.requiredQuest||r.sourceName||r.sourceDetails?.map(d=>d.requiredQuest||d.kind).filter(Boolean).join('; ')||null,map:r.map||r.sourceDetails?.map(d=>d.mapJoin).filter(Boolean).join('; ')||null,monster:r.monster||r.sourceDetails?.map(d=>d.monster).filter(Boolean).join('; ')||null})),notes:[],source:task?.source||null};
+  return {name:item.name,slot:item.subtype||"",quest:route?.questReward||task?.quest||null,npc:task?.npc||route?.npc||null,map:task?.map||route?.mapCommand||null,requirements:uniq([...unlockRequirements,...(item.prerequisites||[]).map(p=>p.value),...(route?.prerequisites||[]).map(p=>p.value),...(task?.requirements||[]),...(task?.preconditions||[])]),owned:uniq([...(task?.ownedItems||[]).map(i=>i.name),...(task?.rows||[]).filter(r=>r.usage==="owned").map(r=>r.name)]),rows:rows.map(r=>({name:r.name,quantity:r.quantity,source:r.requiredQuest||r.sourceName||r.sourceDetails?.map(d=>d.requiredQuest||d.kind).filter(Boolean).join('; ')||null,map:r.map||r.sourceDetails?.map(d=>d.mapJoin).filter(Boolean).join('; ')||null,monster:r.monster||r.sourceDetails?.map(d=>d.monster).filter(Boolean).join('; ')||null})),notes:[],source:task?.source||unlock?.source||null};
 }
 function itemHref(id:string){return `/farm?item=${encodeURIComponent(id)}&farm-tab=guide`;}
 function ItemLink({name,items}:{name:string;items:FarmV2Item[]}) {

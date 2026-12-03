@@ -53,6 +53,7 @@ export function ClassDetail({ profile }: { profile: AqwClass }) {
     : body?.acquisition;
   const selectedName=variant?.name ?? selectedArt.name;
   const selectedIdentity=classIdentity(variant?.classId||profile.id,selectedName);
+  const introduction = (classIntroductions as Record<string, string>)[selectedProfile.id] ?? selectedProfile.shortDescription;
   const acquisition = !family && selectedArt.source && familyAcquisition
     ? {...familyAcquisition,methods:familyAcquisition.methods.filter(m=>m.source===selectedArt.source || m.variantName.replace(/\s*\([^)]*\)/g,'').toLowerCase()===selectedName.toLowerCase())}
     : familyAcquisition;
@@ -102,9 +103,13 @@ export function ClassDetail({ profile }: { profile: AqwClass }) {
           <p className="class-role">
             <ClassRoles roles={profile.role} />
           </p>
-          <p className="class-hero-description class-lore-intro" data-class-intro={selectedProfile.id}>
-            {(classIntroductions as Record<string, string>)[selectedProfile.id] ?? selectedProfile.shortDescription}
-          </p>
+          {isAegir ? (
+            <div className="class-hero-description class-lore-intro" data-class-intro={selectedProfile.id}>
+              {introduction.split(/\r?\n\s*\r?\n/).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+          ) : (
+            <p className="class-hero-description class-lore-intro" data-class-intro={selectedProfile.id}>{introduction}</p>
+          )}
           <dl>
             <div>
               <dt>Phong cách</dt>
@@ -190,6 +195,11 @@ export function ClassDetail({ profile }: { profile: AqwClass }) {
         </section>
       ) : (
         <>
+          {selectedProfile.normalEnhancement && (
+            <p className="class-guide-links">
+              <a href="/he-thong/enhancement">Enhancement cơ bản</a>: {selectedProfile.normalEnhancement}
+            </p>
+          )}
           <ClassInspectionTabs profile={selectedProfile} body={inspectedBody} variantName={selectedName} />
           {!isAegir && profile.concept?.lore?.length ? (
             <details className="class-practice-notes aqw-cp-panel">

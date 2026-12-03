@@ -10,6 +10,10 @@ const hash = bytes => createHash("sha256").update(bytes).digest("hex");
 const catalog = read("src/content/farm/catalog-v2.generated.json");
 const review = read("content-sources/farm/review/enrichment-audit.json");
 const get = id => catalog.items.find(i => i.id === id);
+const enhancementEntries = new Map(
+  read("content-sources/farm/enhancements/enhancement-catalog.json").entries.map(entry => [entry.id, entry]),
+);
+const ownerEquipment = read("src/content/ultra/thaluneth-equipment.json").items;
 
 test("inline Quest prerequisites survive a following Notes list", () => {
   const html = '<div id="page-content"><div class="yui-navset"><ul class="yui-nav"><li>Mine Crafting</li></ul><div class="yui-content"><div><p><strong>Requirements:</strong> Must have completed the \'A Loyal Follower\' quest.</p><p><strong>Notes:</strong></p><ul><li>This quest can only be completed once per day.</li></ul><p><strong>Items Required:</strong></p><ul><li>Raw Ore x30</li></ul></div></div></div></div>';
@@ -62,7 +66,7 @@ test("recovered merge recipes separate Gold, implicit quantity and prerequisites
   assert.deepEqual(get("crag-bamboozle").acquisitionRoutes.map(r=>r.method),["Shop","Quest"]);
 });
 
-test("Insignias preserve direct recipe quantities and resolve exact source quests, NPCs, maps and Boss Codex identities", () => {
+test("Insignia recipes retain the provenance of canon Ultra, Enhancement and owner equipment workflows", () => {
   const sources=read("src/content/farm/material-sources.generated.json");
   assert.equal(Object.values(sources).filter(s=>s.bossId).length,10);
   const expected = { "nulgath-insignia":["Nulgath, the Archfiend","Nulgath (NPC)",5],"dage-the-evil-insignia":["Dage, Lord of the Undead Legion","Calamitus",5],"avatar-tyndarius-insignia":["Ultra Avatar Tyndarius","Galanoth (NPC)",2],"malgor-insignia":["Malgor, The First Speaker","Vohu",5] };
@@ -72,13 +76,51 @@ test("Insignias preserve direct recipe quantities and resolve exact source quest
     assert.equal(sources[id].tasks[0].rewardQuantity,quantity);
   }
   let linked=0;
+  for (const equipment of ownerEquipment) {
+    const item = get(equipment.farmId);
+    assert.equal(item.wikiUrl, null, item.id);
+    assert.equal(item.verificationStatus, "project-source", item.id);
+    assert.ok(item.sources.length && item.sources.every(source => source.sourceType === "project"), item.id);
+    const route = item.acquisitionRoutes.find(route => route.id === equipment.routeId);
+    assert.deepEqual(
+      materialLeaves(route.materialTree).map(({ name, quantity }) => [name, quantity]),
+      equipment.materials.map(({ name, quantity }) => [name, quantity]),
+      item.id,
+    );
+  }
   for(const item of catalog.items) for(const route of item.acquisitionRoutes) for(const leaf of materialLeaves(route.materialTree).filter(n=>/Insignia/.test(n.name))) {
+    if (item.verificationStatus === "project-source") {
+      assert.ok(ownerEquipment.some(equipment => equipment.farmId === item.id), item.id);
+      continue;
+    }
+    if (item.entityType === "enhancement") {
+      const entry = enhancementEntries.get(item.id);
+      const unlock = route.enhancementUnlock;
+      const material = entry.acquisition.material.find(([name]) => name === leaf.name);
+      assert.ok(material, item.id + ": " + leaf.name);
+      const [, quantity, mapJoin, monster] = material;
+      assert.equal(unlock.source, entry.wikiQuestUrl);
+      assert.equal(hash(fs.readFileSync(unlock.guideExcerpt)), unlock.guideExcerptSha256);
+      assert.equal(leaf.quantity, quantity);
+      assert.equal(leaf.source, unlock.source);
+      assert.ok(leaf.sourceDetails.some(detail =>
+        detail.mapJoin === mapJoin && detail.monster === monster &&
+        detail.evidence.some(evidence => evidence.url === unlock.guideSource),
+      ), item.id + ": " + leaf.name);
+      continue;
+    }
     const source=route.insigniaSources.find(s=>s.materialId===leaf.itemId&&s.scope==="direct");
     assert.ok(source,item.id+": "+leaf.name);
     assert.equal(source.quantity,leaf.quantity,item.id);
     assert.equal(source.status,"verified-snapshot");
     assert.ok(source.quest&&source.npc&&source.map&&source.bossId,item.id);
-    const page=[...read("content-sources/farm/review/pages.json"),...read("content-sources/farm/equipment-sets/sources.json").sources].find(p=>p.url===source.sourcePage);
+    const reviewedPages = [
+      ...read("content-sources/farm/review/pages.json"),
+      ...read("content-sources/farm/equipment-sets/sources.json").sources,
+      ...(sources[leaf.itemId]?.tasks || []).flatMap(task => task.evidence || []),
+    ];
+    const page = reviewedPages.find(p => p.url === source.sourcePage && p.sourceHash === source.sourceHash);
+    assert.ok(page?.sourceFile, `${item.id}: no source snapshot matching ${source.sourcePage}`);
     assert.equal(hash(fs.readFileSync(page.sourceFile)),source.sourceHash);
     linked++;
   }
@@ -100,7 +142,15 @@ test("each new Wiki image has exact canonical provenance, inspected contact shee
     assert.ok(fs.existsSync(approval.visualEvidence));
     assert.match(item.image,/\.(png|gif|jpg)$/);
   }
-  assert.equal(new Set(catalog.items.map(i=>i.wikiUrl)).size,catalog.items.length);
+  for (const [url, items] of Map.groupBy(catalog.items, item => item.wikiUrl)) {
+    if (url === null) {
+      assert.deepEqual(items.map(item => item.id).sort(), ownerEquipment.map(item => item.farmId).sort());
+    } else if (items.length > 1) {
+      assert.ok(items.every(item => item.entityType === "enhancement"), url);
+      assert.equal(new Set(items.map(item => item.enhancement.family + ":" + item.enhancement.slot)).size, 1, url);
+      assert.equal(new Set(items.map(item => item.enhancementIdentity.identityKey)).size, items.length, url);
+    }
+  }
   for(const item of catalog.items) assert.ok(item.groupIds.length<=1,item.id);
 });
 
@@ -170,7 +220,8 @@ test("CPC and Polly require one selected reward, eight verified farm sources and
   for (const [id, reward] of [["celestial-pirate-commander","Celestial Pirate Commander"],["polly-roger","Polly Roger"]]) {
     const route = get(id).acquisitionRoutes[0], task = route.farmTasks[0];
     assert.equal(task.numberOfRuns, 1);
-    assert.equal(task.reward, reward + " ×1");
+    assert.equal(task.reward.replace(/ ×1$/, ""), reward);
+    assert.equal(task.rewardQuantity, 1);
     assert.equal(task.rewardChoices.length, 12);
     assert.equal(task.rows.length, 8);
     assert.equal(task.map, "/join pirates");

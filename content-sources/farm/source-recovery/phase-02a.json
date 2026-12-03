@@ -1,0 +1,43 @@
+{
+  "merges": [
+    {
+      "id": "dual-blinding-light-of-destiny",
+      "wikiUrl": "https://aqwwiki.wikidot.com/dual-blinding-light-of-destiny",
+      "source": "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop",
+      "shop": "Yulgar's Dual Wield Shop",
+      "npc": "Yulgar",
+      "map": "/join nostalgiaquest",
+      "prerequisite": {
+        "value": "Giữ Golden 8th Birthday Candle trong túi để vào Nostalgia Quest.",
+        "source": "https://aqwwiki.wikidot.com/nostalgia-quest"
+      },
+      "materials": [
+        ["blinding-light-of-destiny", "Blinding Light of Destiny (Axe)", "blinding-light-of-destiny-axe", 1],
+        ["weapon-reflection", "Weapon Reflection", "weapon-reflection", 1]
+      ],
+      "ingredientQuest": {
+        "source": "https://aqwwiki.wikidot.com/yulgar-s-quests",
+        "instruction": "Nếu chưa có Weapon Reflection, làm Dual Wield Forge của Yulgar. Nộp Reflected Glory ×5 từ Skeletal Viking (Version 2) và Divided Light ×5 từ Skeletal Warrior (Level 3, Version 2) để nhận Weapon Reflection ×1."
+      }
+    },
+    {
+      "id": "titan-drakath-s-blades",
+      "wikiUrl": "https://aqwwiki.wikidot.com/titan-drakath-s-blades",
+      "source": "https://aqwwiki.wikidot.com/titan-strike-gear",
+      "shop": "Titan Strike Gear",
+      "npc": "Alteon",
+      "map": "/join titanstrike",
+      "prerequisite": {
+        "value": "Hoàn thành quest The BIG Finish để mở shop.",
+        "source": "https://aqwwiki.wikidot.com/titan-strike-gear"
+      },
+      "materials": [
+        ["vindicator-titan-s-axes", "Vindicator Titan's Axes", "vindicator-titan-s-axes", 1],
+        ["titan-paladin-s-blades", "Titan Paladin's Blades", "titan-paladin-s-blades", 1],
+        ["titanic-destroyer-blades", "Titanic Destroyer Blades", "titanic-destroyer-blades", 1],
+        ["heroic-titan-s-greatswords", "Heroic Titan's Greatswords", "heroic-titan-s-greatswords", 1],
+        ["titan-drakath-s-blade", "Titan Drakath's Blade", "titan-drakath-s-blade", 1]
+      ]
+    }
+  ]
+}

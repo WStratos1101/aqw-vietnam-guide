@@ -4,7 +4,7 @@ export const siteFeatureAccess = Object.freeze({
   farming: { prefix: "/farm", status: "enabled" },
   equipmentLanding: { prefix: "/trang-bi", status: "comingSoon" },
   systems: { prefix: "/he-thong", status: "comingSoon" },
-  lore: { prefix: "/cot-truyen", status: "comingSoon" },
+  lore: { prefix: "/cot-truyen", status: "enabled" },
   about: { prefix: "/gioi-thieu", status: "comingSoon" },
   classOverviewGuide: { prefix: "/class/general-class", status: "comingSoon" },
   classMechanicGuide: { prefix: "/class/class-mechanic", status: "comingSoon" },

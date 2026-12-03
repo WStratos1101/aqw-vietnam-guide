@@ -1,0 +1,817 @@
+{
+  "schemaVersion": 1,
+  "sourceReviewDate": "2026-12-02",
+  "scope": "Hai cặp map theo Phase 02B.2, thêm một mốc nối ở Infernal Dianoia",
+  "chronologyScope": "Các mốc phát hành ngoài đời và thứ tự nhận quest theo từng saga. Không suy năm của các biến cố trong Lore.",
+  "sources": [
+    {
+      "id": "artix-siege",
+      "url": "https://www.aq.com/gamedesignnotes/aqw-10mar23-dage2023bday1-9119",
+      "kind": "artix-release",
+      "readerScope": "2023-03-10, Part 1 and Progression note"
+    },
+    {
+      "id": "artix-delve",
+      "url": "https://www.aq.com/gamedesignnotes/aqw-17mar23-dage2023bday2-9126",
+      "kind": "artix-release",
+      "readerScope": "2023-03-17, Part 2 and Progression note"
+    },
+    {
+      "id": "artix-celestial-past",
+      "url": "https://www.aq.com/gamedesignnotes/aranxbirthday2020-8033",
+      "kind": "artix-release",
+      "readerScope": "2020-08-28, Return to the Celestial Realm"
+    },
+    {
+      "id": "artix-infernal-paradise",
+      "url": "https://www.aq.com/gamedesignnotes/aqw-21feb25-celestialrealmfinale1-9883",
+      "kind": "artix-release",
+      "readerScope": "2025-02-21, Finale Part 1 and Saga Overview"
+    },
+    {
+      "id": "artix-infernal-dianoia",
+      "url": "https://www.aq.com/gamedesignnotes/aqw-28feb25-celestialrealmfinale2-9892",
+      "kind": "artix-release",
+      "readerScope": "2025-02-28, Finale Part 2"
+    },
+    {
+      "id": "artix-shadows-rising-start",
+      "url": "https://www.aq.com/gamedesignnotes/date/2026/06",
+      "kind": "artix-release",
+      "readerScope": "Shadows Rising Saga Summary, 2023-10-13 opening date"
+    },
+    {
+      "id": "wiki-release-2023",
+      "url": "https://aqwwiki.wikidot.com/releases-2023",
+      "kind": "wiki-release",
+      "readerScope": "March 10 Siege Fortress and March 17 Fortress Delve"
+    },
+    {
+      "id": "wiki-siege-map",
+      "url": "https://aqwwiki.wikidot.com/siege-fortress",
+      "kind": "wiki-map",
+      "readerScope": "250–269"
+    },
+    {
+      "id": "wiki-delve-map",
+      "url": "https://aqwwiki.wikidot.com/fortress-delve",
+      "kind": "wiki-map",
+      "readerScope": "NPCs, quests and access"
+    },
+    {
+      "id": "wiki-shakaz",
+      "url": "https://aqwwiki.wikidot.com/shakaz-s-quests#Siege",
+      "kind": "wiki-quest",
+      "readerScope": "315–328 and 494–511",
+      "path": "content-sources/farm/source-recovery/wiki/shakaz-s-quests.html",
+      "sha256": "9cdbb630c195f2cb61142992d62d36300f0bf2b0faf4399f3ce6c36c838edeff"
+    },
+    {
+      "id": "wiki-dage",
+      "url": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests#Delve",
+      "kind": "wiki-quest",
+      "readerScope": "3491–3504 and 3676–3706",
+      "path": "content-sources/farm/equipment-sets/seed-research/dage-the-evil-s-quests.html",
+      "sha256": "d11bb577d4a972be6330a3c5a0bd7f115a620791b52c86f6f186c5f247ebf10b"
+    },
+    {
+      "id": "wiki-past-map",
+      "url": "https://aqwwiki.wikidot.com/celestial-past",
+      "kind": "wiki-map",
+      "readerScope": "241–280"
+    },
+    {
+      "id": "wiki-aranx-past",
+      "url": "https://aqwwiki.wikidot.com/aranx-past-self-s-quests",
+      "kind": "wiki-quest",
+      "readerScope": "241–246 and 271–290"
+    },
+    {
+      "id": "wiki-arthelyn",
+      "url": "https://aqwwiki.wikidot.com/arthelyn-s-quests#Past",
+      "kind": "wiki-quest-reader",
+      "readerScope": "243–252 and 347–385",
+      "path": "content-sources/farm/source-recovery/phase-02b2-prerequisite-facts.json",
+      "sha256": "98a2134ad0bb66f7aef525fd45d25d1de5bd48ab9d363af4c2714842cc9ba4a7"
+    },
+    {
+      "id": "wiki-paradise-map",
+      "url": "https://aqwwiki.wikidot.com/infernal-paradise",
+      "kind": "wiki-map",
+      "readerScope": "section Access Points and notes on door progression",
+      "path": "content-sources/farm/equipment-sets/wiki/infernal-paradise.html",
+      "sha256": "b469201637600ef961714f1db173b1d92194d1d31501f323105270777acec589"
+    },
+    {
+      "id": "wiki-aranx",
+      "url": "https://aqwwiki.wikidot.com/aranx-s-quests#Paradise",
+      "kind": "wiki-quest",
+      "readerScope": "2641–2662 and 2823–2835",
+      "path": "content-sources/class-acquisition/aranx-s-quests.html",
+      "sha256": "424b2db1ec91336d80bc47c3f873307ef8e14113dd1451d02adf83c78743123b"
+    },
+    {
+      "id": "wiki-azalith",
+      "url": "https://aqwwiki.wikidot.com/azalith-s-quests",
+      "kind": "wiki-quest",
+      "readerScope": "241–246"
+    },
+    {
+      "id": "artix-chaos-prologue",
+      "url": "https://www.aq.com/lore/guides/Chaoslordintro",
+      "kind": "artix-guide",
+      "readerScope": "Prologue: Breakstone, Shadowfall, Swordhaven Castle, Marsh"
+    },
+    {
+      "id": "artix-chiral-valley",
+      "url": "https://www.aq.com/lore/guides/firstchaoslord",
+      "kind": "artix-guide",
+      "readerScope": "Mobius through Escherion’s Tower; after-fight transition"
+    },
+    {
+      "id": "wiki-azalith-dianoia",
+      "url": "https://aqwwiki.wikidot.com/azalith-s-quests",
+      "kind": "wiki-quest",
+      "readerScope": "Infernal Dianoia: Fallen Arthelyn, Avatars, assigned Aranx Nightstar objective and completion"
+    },
+    {
+      "id": "wiki-dage-delve-glass",
+      "url": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests#Delve",
+      "kind": "wiki-quest",
+      "readerScope": "Fortress Delve panel: Stained Glass, objective and reward"
+    },
+    {
+      "id": "artix-chaos-vath",
+      "url": "https://www.aq.com/lore/guides/thirdchaoslord",
+      "kind": "artix-guide",
+      "readerScope": "Progression, NPCs, finale"
+    },
+    {
+      "id": "artix-chaos-kitsune",
+      "url": "https://www.aq.com/lore/guides/fourthchaoslord",
+      "kind": "artix-guide",
+      "readerScope": "Progression, NPCs, finale"
+    },
+    {
+      "id": "artix-chaos-wolfwing",
+      "url": "https://www.aq.com/lore/guides/fifthchaoslord",
+      "kind": "artix-guide",
+      "readerScope": "Progression, NPCs, finale"
+    },
+    {
+      "id": "artix-chaos-mirror",
+      "url": "https://www.aq.com/lore/guides/secondchaoslord",
+      "kind": "artix-guide",
+      "readerScope": "Progression, NPCs, finale"
+    },
+    {
+      "id": "wiki-dage-delve-npc",
+      "url": "https://aqwwiki.wikidot.com/dage-the-evil-npc",
+      "kind": "wiki-game-dialogue",
+      "readerScope": "Fortress Delve: after Evil of Humanity and Lost Light, Astero"
+    },
+    {
+      "id": "wiki-shakaz-delve-npc",
+      "url": "https://aqwwiki.wikidot.com/shakaz",
+      "kind": "wiki-game-dialogue",
+      "readerScope": "Siege Fortress and Fortress Delve dialogue after the quest"
+    },
+    {
+      "id": "wiki-aranx-dianoia-npc",
+      "url": "https://aqwwiki.wikidot.com/aranx-npc",
+      "kind": "wiki-game-dialogue",
+      "readerScope": "Infernal Dianoia: Anethyx’o, Brethren and Family after Filial Impiety"
+    },
+    {
+      "id": "wiki-aranx-dianoia-quest",
+      "url": "https://aqwwiki.wikidot.com/aranx-s-quests",
+      "kind": "wiki-quest",
+      "readerScope": "Celestial Dianoia conclusion after Filial Impiety"
+    },
+    {
+      "id": "artix-chaos-index",
+      "url": "https://www.aq.com/lore/guides/Chaoslordintro",
+      "kind": "artix-lore",
+      "readerScope": "Official Chaos guide chapter index"
+    },
+    {
+      "id": "artix-chaos-twins-progression",
+      "url": "https://www.aq.com/lore/guides/2ndlocguide",
+      "kind": "artix-lore",
+      "readerScope": "Early recurring appearances of Xing and Xang"
+    }
+  ],
+  "facts": [
+    {
+      "id": "siege-release",
+      "saga": "the-curse-and-the-blessing",
+      "kind": "release",
+      "location": "Siege Fortress",
+      "text": "Siege Fortress (/join siegefortress) phát hành ngày 10/03/2023, mở đầu The Curse & The Blessing sau tuyến /templedelve.",
+      "sourceIds": [
+        "artix-siege",
+        "wiki-release-2023",
+        "wiki-siege-map"
+      ],
+      "status": "VERIFIED",
+      "releaseDate": "2023-03-10",
+      "join": "siegefortress"
+    },
+    {
+      "id": "siege-gravelyn",
+      "saga": "the-curse-and-the-blessing",
+      "kind": "event",
+      "location": "Siege Fortress",
+      "text": "Người chơi vào vai Gravelyn thời trẻ và chống đợt tấn công của Undead Legion trong lúc Sepulchure hồi phục.",
+      "sourceIds": [
+        "artix-siege"
+      ],
+      "status": "VERIFIED",
+      "actors": [
+        "Gravelyn",
+        "Sepulchure",
+        "Undead Legion"
+      ],
+      "inWorldDate": null
+    },
+    {
+      "id": "feeding-time-gate",
+      "saga": "the-curse-and-the-blessing",
+      "kind": "quest-gate",
+      "location": "Siege Fortress",
+      "text": "Hoàn thành Feeding Time để nhận tuyến quest Siege Fortress của Shakaz, từ Vile Vanguard đến Evil of Humanity.",
+      "sourceIds": [
+        "wiki-shakaz"
+      ],
+      "status": "VERIFIED",
+      "before": "Feeding Time",
+      "after": "Vile Vanguard",
+      "npc": "Shakaz",
+      "panel": "nav-1/panel-0"
+    },
+    {
+      "id": "evil-of-humanity-gate",
+      "saga": "the-curse-and-the-blessing",
+      "kind": "quest-gate",
+      "location": "Fortress Delve",
+      "text": "Hoàn thành Evil of Humanity của Shakaz tại Siege Fortress để nhận chuỗi quest Fortress Delve của Dage the Evil, mở đầu với Budding Scolex.",
+      "sourceIds": [
+        "wiki-shakaz",
+        "wiki-dage"
+      ],
+      "status": "VERIFIED",
+      "before": "Evil of Humanity",
+      "after": "Budding Scolex",
+      "npc": "Dage the Evil (NPC)",
+      "panel": "nav-21/panel-0"
+    },
+    {
+      "id": "delve-release",
+      "saga": "the-curse-and-the-blessing",
+      "kind": "release",
+      "location": "Fortress Delve",
+      "text": "Fortress Delve (/join fortressdelve) phát hành ngày 17/03/2023, tiếp nối Siege Fortress trong Part 2.",
+      "sourceIds": [
+        "artix-delve",
+        "wiki-release-2023",
+        "wiki-delve-map"
+      ],
+      "status": "VERIFIED",
+      "releaseDate": "2023-03-17",
+      "join": "fortressdelve"
+    },
+    {
+      "id": "delve-alliance",
+      "saga": "the-curse-and-the-blessing",
+      "kind": "event",
+      "location": "Fortress Delve",
+      "text": "Sự can thiệp của một thực thể ban đầu được gọi là Light Elemental khiến Gravelyn và Dage tạm liên minh. Chuỗi quest dẫn đến trận đối đầu Astero trong Lost Light, Astero.",
+      "sourceIds": [
+        "artix-delve",
+        "wiki-dage"
+      ],
+      "status": "VERIFIED",
+      "actors": [
+        "Gravelyn",
+        "Dage the Evil",
+        "Astero"
+      ],
+      "inWorldDate": null
+    },
+    {
+      "id": "stained-glass-gate",
+      "saga": "the-curse-and-the-blessing",
+      "kind": "quest-gate",
+      "location": "Fortress Delve",
+      "text": "Stained Glass có panel riêng của Dage the Evil và yêu cầu hoàn tất Lost Light, Astero.",
+      "sourceIds": [
+        "wiki-dage"
+      ],
+      "status": "VERIFIED",
+      "before": "Lost Light, Astero",
+      "after": "Stained Glass",
+      "npc": "Dage the Evil (NPC)",
+      "panel": "nav-22/panel-0"
+    },
+    {
+      "id": "celestial-past-release",
+      "saga": "celestial-realm-saga",
+      "kind": "release",
+      "location": "Celestial Past",
+      "text": "Celestial Past (/join celestialpast) phát hành ngày 28/08/2020 và được Artix xếp ở Chương 5. Người chơi tìm hiểu quá khứ của Celestial Realm cùng Aranx.",
+      "sourceIds": [
+        "artix-celestial-past",
+        "artix-infernal-paradise",
+        "wiki-past-map"
+      ],
+      "status": "VERIFIED",
+      "releaseDate": "2020-08-28",
+      "join": "celestialpast"
+    },
+    {
+      "id": "path-revealed-gate",
+      "saga": "celestial-realm-saga",
+      "kind": "quest-gate",
+      "location": "Celestial Past",
+      "text": "Aranx (Past Self) giao Wayfarer Potion rồi The Path Revealed. Quest The Path Revealed mở chuỗi của Arthelyn tại Celestial Past.",
+      "sourceIds": [
+        "wiki-aranx-past",
+        "wiki-arthelyn"
+      ],
+      "status": "VERIFIED",
+      "before": "The Path Revealed",
+      "after": "Well of Knowledge",
+      "npc": "Arthelyn (NPC)"
+    },
+    {
+      "id": "azalith-faced-event",
+      "saga": "celestial-realm-saga",
+      "kind": "event",
+      "location": "Celestial Past",
+      "text": "Arthelyn giao Azalith Faced sau Forward Unto Azalith. Để hoàn tất Azalith Faced, người chơi phải bị Azalith đánh bại.",
+      "sourceIds": [
+        "wiki-arthelyn"
+      ],
+      "status": "VERIFIED",
+      "actors": [
+        "Arthelyn",
+        "Azalith"
+      ],
+      "inWorldDate": null
+    },
+    {
+      "id": "azalith-faced-gate",
+      "saga": "celestial-realm-saga",
+      "kind": "quest-gate",
+      "location": "Infernal Paradise",
+      "text": "Hoàn tất Azalith Faced của Arthelyn tại Celestial Past để nhận chuỗi của Aranx tại Infernal Paradise, bắt đầu bằng Revoked Devotion.",
+      "sourceIds": [
+        "wiki-arthelyn",
+        "wiki-aranx"
+      ],
+      "status": "VERIFIED",
+      "before": "Azalith Faced",
+      "after": "Revoked Devotion",
+      "npc": "Aranx (NPC)",
+      "panel": "nav-19/panel-0"
+    },
+    {
+      "id": "infernal-paradise-release",
+      "saga": "celestial-realm-saga",
+      "kind": "release",
+      "location": "Infernal Paradise",
+      "text": "Infernal Paradise (/join infernalparadise) phát hành ngày 21/02/2025 với Finale Part 1.",
+      "sourceIds": [
+        "artix-infernal-paradise",
+        "wiki-paradise-map"
+      ],
+      "status": "VERIFIED",
+      "releaseDate": "2025-02-21",
+      "join": "infernalparadise"
+    },
+    {
+      "id": "infernal-paradise-event",
+      "saga": "celestial-realm-saga",
+      "kind": "event",
+      "location": "Infernal Paradise",
+      "text": "Khi các tháp trồi lên báo hiệu Anethyx'o trở lại, Aranx và Arthelyn tìm cách chặn quân Infernal của Azalith. Azalith the Disavowed yêu cầu người chơi đánh bại Azalith.",
+      "sourceIds": [
+        "wiki-aranx"
+      ],
+      "status": "VERIFIED",
+      "actors": [
+        "Aranx",
+        "Arthelyn",
+        "Anethyx'o",
+        "Azalith"
+      ],
+      "inWorldDate": null
+    },
+    {
+      "id": "azalith-disavowed-gate",
+      "saga": "celestial-realm-saga",
+      "kind": "quest-gate",
+      "location": "Infernal Dianoia",
+      "text": "Chuỗi của Azalith tại Infernal Dianoia mở sau Azalith the Disavowed, bắt đầu với Fallen Feathers.",
+      "sourceIds": [
+        "wiki-aranx",
+        "wiki-azalith"
+      ],
+      "status": "VERIFIED",
+      "before": "Azalith the Disavowed",
+      "after": "Fallen Feathers",
+      "npc": "Azalith (NPC)"
+    },
+    {
+      "id": "infernal-dianoia-release",
+      "saga": "celestial-realm-saga",
+      "kind": "release",
+      "location": "Infernal Dianoia",
+      "text": "Infernal Dianoia (/join infernaldianoia) phát hành ngày 28/02/2025 với Finale Part 2.",
+      "sourceIds": [
+        "artix-infernal-dianoia"
+      ],
+      "status": "VERIFIED",
+      "releaseDate": "2025-02-28",
+      "join": "infernaldianoia"
+    },
+    {
+      "id": "delve-stained-glass-objective",
+      "saga": "dage-s-saga",
+      "kind": "event",
+      "location": "Fortress Delve",
+      "text": "Sau Lost Light, Astero, Dage giao Stained Glass. Trong chuỗi chơi, mảnh Glass Wing đến từ Astero và nhiệm vụ thưởng Rune of Radiance. Mục tiêu này chưa xác nhận Astero thật sự là ai.",
+      "sourceIds": [
+        "wiki-dage-delve-glass"
+      ],
+      "status": "VERIFIED",
+      "inWorldDate": null
+    },
+    {
+      "id": "dianoia-arthelyn",
+      "saga": "celestial-realm-saga",
+      "kind": "event",
+      "location": "Infernal Dianoia",
+      "text": "Khi người chơi gặp Fallen Arthelyn, Azalith cho rằng The Bright One đang chi phối cô và yêu cầu đánh bại cô. Lời hoàn thành quest ghi nhận Arthelyn bắt đầu tỉnh lại.",
+      "sourceIds": [
+        "wiki-azalith-dianoia"
+      ],
+      "status": "VERIFIED",
+      "inWorldDate": null
+    },
+    {
+      "id": "dianoia-avatars",
+      "saga": "celestial-realm-saga",
+      "kind": "event",
+      "location": "Infernal Dianoia",
+      "text": "Sau cuộc đối đầu với Fallen Arthelyn, chuỗi quest đưa người chơi qua Eudae, rồi Avatar of Life và Avatar of Spirits. Avatar of Time xuất hiện ở bước sau. Đây là thứ tự mục tiêu trong map.",
+      "sourceIds": [
+        "wiki-azalith-dianoia"
+      ],
+      "status": "VERIFIED",
+      "inWorldDate": null
+    },
+    {
+      "id": "dianoia-nightstar",
+      "saga": "celestial-realm-saga",
+      "kind": "event",
+      "location": "Infernal Dianoia",
+      "text": "Một mục tiêu cuối trong chuỗi của Azalith yêu cầu đánh bại Aranx, Nightstar. Azalith coi The Bright One mới là đối thủ và muốn đưa em trai mình trở về. Quest xác nhận kết quả trận đánh, còn đoạn kết phải đối chiếu qua cutscene.",
+      "sourceIds": [
+        "wiki-azalith-dianoia"
+      ],
+      "status": "VERIFIED",
+      "inWorldDate": null
+    },
+    {
+      "id": "chaos-prologue-allegiance",
+      "saga": "the-13-lords-of-chaos-saga",
+      "kind": "event",
+      "location": "Breakstone",
+      "text": "Hướng dẫn chính thức mở tuyến 13 Lords of Chaos tại Breakstone. Sau các việc Cleric Joy giao, Hero gặp King Alteon và được chọn theo Good hay ShadowScythe.",
+      "sourceIds": [
+        "artix-chaos-prologue"
+      ],
+      "status": "VERIFIED",
+      "inWorldDate": null
+    },
+    {
+      "id": "chaos-prologue-alliance",
+      "saga": "the-13-lords-of-chaos-saga",
+      "kind": "event",
+      "location": "Shadowfall",
+      "text": "Sau khi gặp Alteon, Hero tới Shadowfall thuyết phục Gravelyn hợp tác chống Drakath và Chaos. Chuỗi tiếp tục qua các việc của Gravelyn, Alteon và Wez tại Marsh.",
+      "sourceIds": [
+        "artix-chaos-prologue"
+      ],
+      "status": "VERIFIED",
+      "inWorldDate": null
+    },
+    {
+      "id": "chiral-mobius",
+      "saga": "the-13-lords-of-chaos-saga",
+      "kind": "event",
+      "location": "Mobius",
+      "text": "Tại Mobius, Renn và Zio giao cùng nhóm nhiệm vụ theo hai hướng phe. Sau tuyến này, Anna và Otto giải thích về Escherion và đưa phần đầu của Runix Cube. Các phần tiếp theo dẫn Hero đến Dew Drop và Anise.",
+      "sourceIds": [
+        "artix-chiral-valley"
+      ],
+      "status": "VERIFIED",
+      "inWorldDate": null
+    },
+    {
+      "id": "chiral-hydra",
+      "saga": "the-13-lords-of-chaos-saga",
+      "kind": "event",
+      "location": "Hydra Lake",
+      "text": "Sau khi hoàn tất các cửa trong Tower of Relativity, Hero đi qua cổng đến Hydra Lake. Hero thu răng Hydra và dùng các Rune Shard trong nhiệm vụ ở hồ trước khi tiến tới tháp Escherion.",
+      "sourceIds": [
+        "artix-chiral-valley"
+      ],
+      "status": "VERIFIED",
+      "inWorldDate": null
+    },
+    {
+      "id": "chiral-escherion",
+      "saga": "the-13-lords-of-chaos-saga",
+      "kind": "event",
+      "location": "Escherion’s Tower",
+      "text": "Khi gặp Escherion, Hero phải đánh hạ cây trượng trước khi có thể gây sát thương lên Chaos Lord. Hướng dẫn chính thức xác nhận Hero đánh bại Escherion và đoạn phim sau trận đưa người chơi trở lại Mobius.",
+      "sourceIds": [
+        "artix-chiral-valley"
+      ],
+      "status": "VERIFIED",
+      "inWorldDate": null
+    },
+    {
+      "id": "chaos-after-chiral-vath",
+      "status": "VERIFIED",
+      "sourceIds": [
+        "artix-chaos-vath"
+      ],
+      "text": "Dwarfhold: Vath giữ cứ điểm cùng Stalagbite. Tuyến Ironfist, Geopetal và Jorxlol đưa Hero qua hầm mỏ, khu trên và vào cứ điểm. Sau bẫy nhà tù, Hero trở lại, vượt Rock Roc và đánh bại Vath tại núi lửa Stalagbite."
+    },
+    {
+      "id": "chaos-after-chiral-kitsune",
+      "status": "VERIFIED",
+      "sourceIds": [
+        "artix-chaos-kitsune"
+      ],
+      "text": "Yokai Isle: Đường từ giải Dragon Koi tới hang Kitsune đi qua Hachiko, rừng tre, sông và nghĩa địa. Cuộc chiến đưa Hero đến O-dokuro trước khi đảo được giải nguy bằng trận cuối với Kitsune."
+    },
+    {
+      "id": "chaos-after-chiral-wolfwing",
+      "status": "VERIFIED",
+      "sourceIds": [
+        "artix-chaos-wolfwing"
+      ],
+      "text": "Darkovia: Hero đi qua vùng cai trị của Safiria và phe người sói. Chiến trường dẫn tới Edvard, rồi sang Chaos Cave, nơi Hero đánh bại Dracowerepyre trước khi đối mặt Wolfwing."
+    },
+    {
+      "id": "chaos-after-chiral-mirror",
+      "status": "VERIFIED",
+      "sourceIds": [
+        "artix-chaos-mirror"
+      ],
+      "text": "Xing và Xang xuất hiện qua nhiều chặng. Xiang được đánh số hai, nhưng hồi kết ở Mirror Portal dùng nhiệm vụ tại Earth Storm và Bloodtusk. Ba tuyến Dwarfhold, Yokai Isle và Darkovia ở trên theo thứ tự đọc của tuyến chính sau Chiral Valley; con số của Chaos Lord không tự xác định thời điểm mở toàn bộ tuyến."
+    },
+    {
+      "id": "siege-truce-aftermath",
+      "kind": "aftermath",
+      "status": "VERIFIED",
+      "sourceIds": [
+        "wiki-shakaz",
+        "wiki-dage-delve-npc"
+      ],
+      "text": "Sau Evil of Humanity, Dage kể rằng một Light Elemental đã xé mất một phần linh hồn của hắn. Hắn mất quyền điều khiển các Legionnaire và đề nghị đình chiến với Gravelyn. Trước đó, nhiệm vụ xác nhận Gravelyn đã đối đầu Dage trong pháo đài."
+    },
+    {
+      "id": "delve-astero-aftermath",
+      "kind": "aftermath",
+      "status": "VERIFIED",
+      "sourceIds": [
+        "wiki-dage",
+        "wiki-dage-delve-npc",
+        "wiki-shakaz-delve-npc"
+      ],
+      "text": "Theo Dage, Astero rũ bỏ lớp ngụy trang và giao chiến với Sepulchure. Nhiệm vụ Lost Light, Astero xác nhận sinh vật bị đánh bại. Sau trận, Dage công nhận quyền cai trị của Gravelyn. Hai phe tạm chia tay và để ngỏ việc hợp tác sau lễ đăng quang của nàng."
+    },
+    {
+      "id": "dianoia-family-aftermath",
+      "kind": "aftermath",
+      "status": "VERIFIED",
+      "sourceIds": [
+        "wiki-aranx-dianoia-npc",
+        "wiki-aranx-dianoia-quest"
+      ],
+      "text": "Sau Filial Impiety, Aranx kể rằng hai chị gái Arthelyn và Azalith đã hy sinh để cứu ông và để lại đôi cánh. Bright One rút lui, còn chia rẽ giữa Celestial và Infernal vẫn tồn tại. Aranx nói sẽ cai trị Celestial Realm để tưởng nhớ hai chị. Đây là lời ông kể sau sự kiện."
+    },
+    {
+      "id": "chaos-main-guide-order",
+      "status": "VERIFIED",
+      "text": "Thứ tự đọc tuyến Chaos theo cẩm nang Artix: mở đầu ở Swordhaven, Chiral Valley, Dwarfhold, Yokai Isle, Darkovia, Mythsong, Arcangrove, Sandsea, Bloodtusk, The Span, Thunderforge, tuyến Alteon về sau và Mount DoomSkull. Đây là lộ trình theo chương, không phải niên biểu trong thế giới Lore.",
+      "sourceIds": [
+        "artix-chaos-index"
+      ]
+    },
+    {
+      "id": "chaos-twins-interwoven",
+      "status": "VERIFIED",
+      "text": "Xing và Xang xuất hiện xen kẽ từ Save BattleOn đến các tuyến Nythera, Bloodtusk, The Span và Thunderforge. Phần Mirror Realm còn nối với các mốc nhiệm vụ ở những vùng khác. Số thứ tự Chaos Lord không biểu thị lúc các nhân vật này xuất hiện lần đầu.",
+      "sourceIds": [
+        "artix-chaos-twins-progression",
+        "artix-chaos-mirror"
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "route": "/cot-truyen/dage-s-saga",
+      "sectionId": "canon-siege-fortress-fortress-delve",
+      "title": "The Curse & The Blessing · Mốc canon",
+      "factIds": [
+        "siege-release",
+        "siege-gravelyn",
+        "feeding-time-gate",
+        "evil-of-humanity-gate",
+        "delve-release",
+        "delve-alliance",
+        "stained-glass-gate",
+        "delve-stained-glass-objective",
+        "siege-truce-aftermath",
+        "delve-astero-aftermath"
+      ],
+      "referenceSourceIds": [
+        "artix-siege",
+        "artix-delve",
+        "wiki-shakaz",
+        "wiki-dage",
+        "wiki-dage-delve-npc",
+        "wiki-shakaz-delve-npc"
+      ]
+    },
+    {
+      "route": "/cot-truyen/celestial-realm-saga",
+      "sectionId": "canon-celestial-past-infernal-paradise",
+      "title": "Celestial Past và Infernal Paradise · Mốc canon",
+      "factIds": [
+        "celestial-past-release",
+        "path-revealed-gate",
+        "azalith-faced-event",
+        "azalith-faced-gate",
+        "infernal-paradise-release",
+        "infernal-paradise-event",
+        "azalith-disavowed-gate",
+        "infernal-dianoia-release",
+        "dianoia-arthelyn",
+        "dianoia-avatars",
+        "dianoia-nightstar",
+        "dianoia-family-aftermath"
+      ],
+      "referenceSourceIds": [
+        "artix-celestial-past",
+        "artix-infernal-paradise",
+        "artix-infernal-dianoia",
+        "wiki-arthelyn",
+        "wiki-aranx",
+        "wiki-azalith",
+        "wiki-aranx-dianoia-npc",
+        "wiki-aranx-dianoia-quest"
+      ]
+    },
+    {
+      "route": "/cot-truyen/story-chronology-map",
+      "sectionId": "canon-moc-phat-hanh-03a",
+      "title": "Thứ tự tuyến Chaos và các mốc phát hành",
+      "factIds": [
+        "chaos-main-guide-order",
+        "chaos-twins-interwoven",
+        "celestial-past-release",
+        "siege-release",
+        "delve-release",
+        "infernal-paradise-release",
+        "infernal-dianoia-release"
+      ],
+      "referenceSourceIds": [
+        "artix-celestial-past",
+        "artix-siege",
+        "artix-delve",
+        "artix-infernal-paradise",
+        "artix-infernal-dianoia"
+      ],
+      "links": [
+        {
+          "title": "Tuyến 13 Lords of Chaos",
+          "url": "/cot-truyen/the-13-lords-of-chaos-saga"
+        },
+        {
+          "title": "Mythsong",
+          "url": "/cot-truyen/mythsong"
+        },
+        {
+          "title": "Arcangrove",
+          "url": "/cot-truyen/arcangrove"
+        },
+        {
+          "title": "Sandsea",
+          "url": "/cot-truyen/sandsea"
+        },
+        {
+          "title": "Bloodtusk",
+          "url": "/cot-truyen/bloodtusk"
+        },
+        {
+          "title": "The Span",
+          "url": "/cot-truyen/chronospan"
+        },
+        {
+          "title": "Thunderforge",
+          "url": "/cot-truyen/thunderforge"
+        },
+        {
+          "title": "Mirror Realm",
+          "url": "/cot-truyen/mirror-realm"
+        },
+        {
+          "title": "Mount DoomSkull",
+          "url": "/cot-truyen/chaos"
+        }
+      ]
+    },
+    {
+      "route": "/cot-truyen/the-13-lords-of-chaos-saga",
+      "sectionId": "canon-breakstone-chiral-valley",
+      "title": "Từ Breakstone đến Darkovia · Mốc canon",
+      "factIds": [
+        "chaos-prologue-allegiance",
+        "chaos-prologue-alliance",
+        "chiral-mobius",
+        "chiral-hydra",
+        "chiral-escherion",
+        "chaos-after-chiral-vath",
+        "chaos-after-chiral-kitsune",
+        "chaos-after-chiral-wolfwing",
+        "chaos-after-chiral-mirror"
+      ],
+      "referenceSourceIds": [
+        "artix-chaos-prologue",
+        "artix-chiral-valley",
+        "artix-chaos-vath",
+        "artix-chaos-kitsune",
+        "artix-chaos-wolfwing",
+        "artix-chaos-mirror"
+      ],
+      "links": [
+        {
+          "title": "Battleon",
+          "url": "/cot-truyen/battleon"
+        },
+        {
+          "title": "Swordhaven",
+          "url": "/cot-truyen/swordhaven"
+        },
+        {
+          "title": "Shadowfall",
+          "url": "/cot-truyen/shadowfall"
+        },
+        {
+          "title": "Chiral Valley",
+          "url": "/cot-truyen/chiral-valley"
+        },
+        {
+          "title": "Dwarfhold",
+          "url": "/cot-truyen/dwarfhold"
+        },
+        {
+          "title": "Yokai Isle",
+          "url": "/cot-truyen/yokai-isle"
+        },
+        {
+          "title": "Darkovia",
+          "url": "/cot-truyen/darkovia"
+        },
+        {
+          "title": "Mirror Realm",
+          "url": "/cot-truyen/mirror-realm"
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "independent-cutscene-sources",
+      "status": "SOURCE_BLOCKED",
+      "detail": "Chưa tìm được transcript độc lập cho các map; chỉ mục Cutscene Scripts timeout. Không nhập thoại hay diễn biến tự suy."
+    },
+    {
+      "id": "in-world-absolute-dates",
+      "status": "UNKNOWN",
+      "detail": "Không có mốc năm của biến cố; chỉ giữ flashback và thứ tự theo quest."
+    },
+    {
+      "id": "phase-03a-original-master",
+      "status": "NOT_PROVIDED_IN_SCOPE",
+      "detail": "Lát cắt staging lấy từ roadmap đã có."
+    }
+  ]
+}

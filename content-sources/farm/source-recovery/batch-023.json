@@ -1,0 +1,326 @@
+{
+  "reviewedAt": "2026-11-30",
+  "items": {
+    "polly-roger": {
+      "url": "https://aqwwiki.wikidot.com/polly-roger",
+      "sourceFile": "content-sources/farm/review/wiki/polly-roger.html",
+      "sourceHash": "e2905e60c5e01704a7bb6864011d7ad08dcb1f920e4e37cf391ba0970d473b62",
+      "boostExcerpt": "30% more damage to Chaos, Dragon, Elemental, Human, and Undead monsters",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 30,
+          "targets": [
+            "Chaos",
+            "Dragon",
+            "Elemental",
+            "Human",
+            "Undead"
+          ]
+        }
+      ]
+    },
+    "prince-darkon-s-poleaxe": {
+      "url": "https://aqwwiki.wikidot.com/prince-darkon-s-poleaxe",
+      "sourceFile": "content-sources/farm/review/wiki/prince-darkon-s-poleaxe.html",
+      "sourceHash": "3a294a5d2a29fcbd16ad583c2481b459bf9d429335863192c3bb866d91643fcb",
+      "boostExcerpt": "75% more damage to Human Monsters",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 75,
+          "targets": [
+            "Human"
+          ]
+        }
+      ]
+    },
+    "radiant-goddess-of-war": {
+      "url": "https://aqwwiki.wikidot.com/radiant-goddess-of-war",
+      "sourceFile": "content-sources/farm/review/wiki/radiant-goddess-of-war.html",
+      "sourceHash": "9ae4acb3f9d68cedc4c498b9293a3403721964354327a19dba607192dedce1cd",
+      "boostExcerpt": "50% bonus to Class Points and Reputation, 30% bonus to Gold",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 50,
+          "targets": [
+            "Chaos",
+            "Dragon",
+            "Elemental",
+            "Human",
+            "Undead"
+          ]
+        },
+        {
+          "kind": "classPoints",
+          "percent": 50
+        },
+        {
+          "kind": "reputation",
+          "percent": 50
+        },
+        {
+          "kind": "gold",
+          "percent": 30
+        }
+      ]
+    },
+    "radiant-orb-of-clarity": {
+      "url": "https://aqwwiki.wikidot.com/radiant-orb-of-clarity",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/radiant-orb-of-clarity.html",
+      "sourceHash": "ecb7f2ab9512bf21765db644ac49847c9a52cbfe9026d965b6c00a4e3f8b691b",
+      "boostExcerpt": "25% bonus to Class Points, EXP, Gold, and Reputation",
+      "boosts": [
+        {
+          "kind": "classPoints",
+          "percent": 25
+        },
+        {
+          "kind": "experience",
+          "percent": 25
+        },
+        {
+          "kind": "gold",
+          "percent": 25
+        },
+        {
+          "kind": "reputation",
+          "percent": 25
+        }
+      ]
+    },
+    "reaper-s-oath": {
+      "url": "https://aqwwiki.wikidot.com/reaper-s-oath",
+      "sourceFile": "content-sources/farm/equipment-sets/seed-research/reaper-s-oath.html",
+      "sourceHash": "c158e03e779e8967c66f2eee9462e3a695f93a434dfb142c8f7361b7ed2e26d6"
+    },
+    "scarlet-sorceress-0-ac": {
+      "url": "https://aqwwiki.wikidot.com/scarlet-sorceress-0-ac",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/scarlet-sorceress-0-ac.html",
+      "sourceHash": "7c23f516b4b9baa92a6c8d2b650fff4c0a51ac452d178612f9309aa68033adcc"
+    },
+    "scion-of-flames-class": {
+      "url": "https://aqwwiki.wikidot.com/scion-of-flames-class",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/scion-of-flames-class.html",
+      "sourceHash": "ba8420dc9d19c23caf612647abfb668de3cba9901042469e9b5014d4553566b5"
+    },
+    "scythe-of-destiny": {
+      "url": "https://aqwwiki.wikidot.com/scythe-of-destiny",
+      "sourceFile": "content-sources/farm/review/wiki/scythe-of-destiny.html",
+      "sourceHash": "d2f535da0fbe981f1ea87033bbe593250000dc62645cbf3240a44e612f8777b9",
+      "merge": {
+        "shop": "Light Merge",
+        "source": "https://aqwwiki.wikidot.com/light-merge",
+        "npc": "Artix",
+        "map": "/join necropolis",
+        "location": "Necropolis"
+      }
+    },
+    "sepulchure-s-original-helm": {
+      "url": "https://aqwwiki.wikidot.com/sepulchure-s-original-helm",
+      "sourceFile": "content-sources/farm/review/wiki/sepulchure-s-original-helm.html",
+      "sourceHash": "ba30ecbb7126f11cb33aec0d1c0b512418afabd06c638096d88d2dd048097ee8"
+    },
+    "shadow-broadsword-of-bane": {
+      "url": "https://aqwwiki.wikidot.com/shadow-broadsword-of-bane",
+      "sourceFile": "content-sources/farm/review/wiki/shadow-broadsword-of-bane.html",
+      "sourceHash": "7680d51c70c31b5398c6ea0a126b0ab5cbceae47b529b9b38984b567f0ad5aaf",
+      "merge": {
+        "shop": "Doom Merge (1)",
+        "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+        "npc": "Vayle",
+        "map": "/join necropolis",
+        "location": "Necropolis"
+      }
+    },
+    "shadow-daggers-of-destruction": {
+      "url": "https://aqwwiki.wikidot.com/shadow-daggers-of-destruction",
+      "sourceFile": "content-sources/farm/review/wiki/shadow-daggers-of-destruction.html",
+      "sourceHash": "863bc12b96cb83fc9913b4a94167da63e2cedad0e33e86a3c2a7ccf21f1b2e85",
+      "merge": {
+        "shop": "Doom Merge (1)",
+        "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+        "npc": "Vayle",
+        "map": "/join necropolis",
+        "location": "Necropolis"
+      }
+    },
+    "shadowfiend-cloak": {
+      "url": "https://aqwwiki.wikidot.com/shadowfiend-cloak",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/shadowfiend-cloak.html",
+      "sourceHash": "0906459d6be33e7c0b9e8048cd6268aad26a97f547cec465da19d151572877ad",
+      "boostExcerpt": "15% more damage to any monster, and gives 25% more class points, XP, gold, and rep",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 15
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25
+        },
+        {
+          "kind": "experience",
+          "percent": 25
+        },
+        {
+          "kind": "gold",
+          "percent": 25
+        },
+        {
+          "kind": "reputation",
+          "percent": 25
+        }
+      ]
+    },
+    "shadowscythe-of-scourge": {
+      "url": "https://aqwwiki.wikidot.com/shadowscythe-of-scourge",
+      "sourceFile": "content-sources/farm/review/wiki/shadowscythe-of-scourge.html",
+      "sourceHash": "5ee2df5d137d1b00717da8cc80ecac9e238a8a1b86cacbcdfacb0c8a1960d1b0",
+      "merge": {
+        "shop": "Doom Merge (1)",
+        "source": "https://aqwwiki.wikidot.com/doom-merge-1",
+        "npc": "Vayle",
+        "map": "/join necropolis",
+        "location": "Necropolis"
+      }
+    },
+    "sin-of-the-abyss": {
+      "url": "https://aqwwiki.wikidot.com/sin-of-the-abyss",
+      "sourceFile": "content-sources/farm/review/wiki/sin-of-the-abyss.html",
+      "sourceHash": "fdfb4e41ed91726024c7b1bb74ffef5f12c72da258c98c36edb4c103c577261c",
+      "boostExcerpt": "51% more damage to all monsters and gives 25% more gold",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51
+        },
+        {
+          "kind": "gold",
+          "percent": 25
+        }
+      ]
+    },
+    "sin-of-the-warlord-cleaver": {
+      "url": "https://aqwwiki.wikidot.com/sin-of-the-warlord-cleaver",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/sin-of-the-warlord-cleaver.html",
+      "sourceHash": "ce50b7bda5b1ded65afc800c0053d8fb27a72e1c26063933c8ddf6e4eab25ecb",
+      "merge": {
+        "shop": "Nulgath Diamond Shop",
+        "source": "https://aqwwiki.wikidot.com/nulgath-diamond-shop"
+      }
+    },
+    "sin-of-the-warlord-cleavers": {
+      "url": "https://aqwwiki.wikidot.com/sin-of-the-warlord-cleavers",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/sin-of-the-warlord-cleavers.html",
+      "sourceHash": "42cb340ddc989bc920c01b9b197c2d8692a92995e8900a250c45a9e590f914c3",
+      "merge": {
+        "shop": "Nulgath Diamond Shop",
+        "source": "https://aqwwiki.wikidot.com/nulgath-diamond-shop"
+      }
+    },
+    "skullbreaker-knight-armor": {
+      "url": "https://aqwwiki.wikidot.com/skullbreaker-knight-armor",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/skullbreaker-knight-armor.html",
+      "sourceHash": "fbec555536d88b6ec2e4be61ab79ede8d52202a843b892b52497418bba1b06a6",
+      "merge": {
+        "shop": "Skullbreaker Knight (Shop)",
+        "source": "https://aqwwiki.wikidot.com/skullbreaker-knight-shop",
+        "npc": "VORDRED",
+        "map": "/join stonewood",
+        "location": "Stonewood"
+      }
+    },
+    "skullbreaker-knight-s-hood": {
+      "url": "https://aqwwiki.wikidot.com/skullbreaker-knight-s-hood",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/skullbreaker-knight-s-hood.html",
+      "sourceHash": "6053a9596ec5b302379e00b773cf6e9db2e3ce5ec8e9730f043f4f89bf82fb52",
+      "merge": {
+        "shop": "Skullbreaker Knight (Shop)",
+        "source": "https://aqwwiki.wikidot.com/skullbreaker-knight-shop",
+        "npc": "VORDRED",
+        "map": "/join stonewood",
+        "location": "Stonewood"
+      }
+    },
+    "skullbreaker-s-axe": {
+      "url": "https://aqwwiki.wikidot.com/skullbreaker-s-axe",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/skullbreaker-s-axe.html",
+      "sourceHash": "21886efe539e56d5c909c2c94811abdf7a76e1dfae8066014422e60b87b4dece",
+      "merge": {
+        "shop": "Skullbreaker Knight (Shop)",
+        "source": "https://aqwwiki.wikidot.com/skullbreaker-knight-shop",
+        "npc": "VORDRED",
+        "map": "/join stonewood",
+        "location": "Stonewood"
+      }
+    },
+    "skullbreaker-s-blade": {
+      "url": "https://aqwwiki.wikidot.com/skullbreaker-s-blade",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/skullbreaker-s-blade.html",
+      "sourceHash": "f70b3033697d9f64768c89527ed747bd915a8ad6c2fd5f2d7efa0fb93c96e435",
+      "merge": {
+        "shop": "Skullbreaker Knight (Shop)",
+        "source": "https://aqwwiki.wikidot.com/skullbreaker-knight-shop",
+        "npc": "VORDRED",
+        "map": "/join stonewood",
+        "location": "Stonewood"
+      }
+    }
+  },
+  "quests": {
+    "dage-the-evil-s-quests": {
+      "url": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+      "sourceFile": "content-sources/farm/equipment-sets/seed-research/dage-the-evil-s-quests.html",
+      "sourceHash": "d11bb577d4a972be6330a3c5a0bd7f115a620791b52c86f6f186c5f247ebf10b"
+    },
+    "gravelyn-s-quests": {
+      "url": "https://aqwwiki.wikidot.com/gravelyn-s-quests",
+      "sourceFile": "content-sources/farm/equipment-sets/quest-research/gravelyn-s-quests.html",
+      "sourceHash": "02c3ea5e44d69acb32327de7b3b7ef3f06d1f4a9108ecd44373987b067afde40"
+    },
+    "vohu-s-quests": {
+      "url": "https://aqwwiki.wikidot.com/vohu-s-quests",
+      "sourceFile": "content-sources/farm/review/wiki/vohu-s-quests.html",
+      "sourceHash": "39e5dd6ad576e2554ceb5f19c0637f0a25284ef1dd28f59f0b1fe7fb87c97b11"
+    },
+    "barnaby-s-quest": {
+      "url": "https://aqwwiki.wikidot.com/barnaby-s-quest",
+      "sourceFile": "content-sources/farm/external-guide-evidence/wiki/barnaby-s-quest.html",
+      "sourceHash": "99c7d616abf3447d4cb9e34962c26dcbc0f9bc21a261d2992232459039f44b4b"
+    },
+    "oblivion-s-quests": {
+      "url": "https://aqwwiki.wikidot.com/oblivion-s-quests",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/oblivion-s-quests.html",
+      "sourceHash": "6ed4155f67d1929e6eeacec02b6d9d693da7bc08bf4e621566a0438feed062f8"
+    },
+    "aleister-s-quests": {
+      "url": "https://aqwwiki.wikidot.com/aleister-s-quests",
+      "sourceFile": "content-sources/class-acquisition/aleister-s-quests.html",
+      "sourceHash": "b3a429afea4de5e6a739b1ab99bda77fc1bef3e30498c151aa849cb31d5a9bff"
+    },
+    "thief-of-hearts-quests": {
+      "url": "https://aqwwiki.wikidot.com/thief-of-hearts-quests",
+      "sourceFile": "content-sources/class-acquisition/thief-of-hearts-quests.html",
+      "sourceHash": "048808155c65f08ff32b401c1c1079edc8de3a790491d9aaa5240bce593a48db"
+    }
+  },
+  "shops": {
+    "light-merge": {
+      "url": "https://aqwwiki.wikidot.com/light-merge",
+      "sourceFile": "content-sources/farm/external-guide-evidence/wiki/light-merge.html",
+      "sourceHash": "13514aa864b6ee86f052af2686b4aa2e8391317e2c126c56f472d9c07eec9184"
+    },
+    "skullbreaker-knight-shop": {
+      "url": "https://aqwwiki.wikidot.com/skullbreaker-knight-shop",
+      "sourceFile": "content-sources/farm/equipment-sets/shop-research/skullbreaker-knight-shop.html",
+      "sourceHash": "be0e853ca22bbee53fd4bbe05afa0575faa5fe8d205369d38565cc9c2bdf595c"
+    },
+    "nulgath-diamond-shop": {
+      "url": "https://aqwwiki.wikidot.com/nulgath-diamond-shop",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/nulgath-diamond-shop.html",
+      "sourceHash": "9d1623a69978fa1ac2b76f9eccabd487652c12d1b4ee79693634b312955f4e0f"
+    }
+  }
+}

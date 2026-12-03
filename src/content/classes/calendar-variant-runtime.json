@@ -3941,13 +3941,15 @@
           "classId": "calendar-paladin-chronomancer",
           "type": "shop",
           "variantName": "Paladin Chronomancer (Class)",
-          "isAvailable": true,
-          "availability": "available",
+          "isAvailable": null,
+          "availability": "limited",
           "verificationStatus": "verified",
-          "detailsStatus": "partial",
+          "detailsStatus": "complete",
           "source": "https://aqwwiki.wikidot.com/paladin-chronomancer-class",
           "sourceHash": "8b41eb2a182327902d7bcc3658ed289ea2f8157aee876c640e957d6a1a91a916",
-          "prerequisites": [],
+          "prerequisites": [
+            "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart."
+          ],
           "notes": [],
           "membershipRequirement": null,
           "levelRequirement": null,
@@ -3960,16 +3962,26 @@
               "2023 Collector's Calendar - Book of Lore"
             ],
             "availabilityTags": [],
-            "issues": [
-              "curl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 262 ms: Couldn't connect to server\ncurl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 256 ms: Couldn't connect to server",
-              "Shop identity is not yet verified"
-            ]
+            "issues": [],
+            "recovery": {
+              "source": "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+              "verifiedAt": "2026-12-01",
+              "reason": "Exact 0 AC Class row and access requirement on the linked shop page.",
+              "method": "Exact named page/row review; original class source retained"
+            },
+            "purchasePrice": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC",
+              "source": "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+              "method": "Exact Class item row in reviewed Shop page"
+            }
           },
           "shop": {
-            "shopName": "Tên shop chưa xác minh",
-            "source": null,
+            "shopName": "2023 Collector's Calendar",
+            "source": "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
             "npc": null,
-            "map": "2023 Collector's Calendar / Book of Lore",
+            "map": "Book of Lore",
             "price": {
               "amount": 0,
               "currency": "AC",
@@ -3979,21 +3991,23 @@
           "acquisitionKind": "calendar_code",
           "purchaseKind": "ac_purchase",
           "verifiedFields": {
-            "shopName": null,
+            "shopName": "2023 Collector's Calendar",
             "npc": null,
-            "map": "2023 Collector's Calendar / Book of Lore",
+            "map": "Book of Lore",
             "currency": "AC",
             "price": 0,
             "requiredQuest": null,
             "materials": null,
-            "prerequisites": [],
-            "availability": "available",
+            "prerequisites": [
+              "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart."
+            ],
+            "availability": "limited",
             "sourceUrl": "https://aqwwiki.wikidot.com/paladin-chronomancer-class",
             "verificationStatus": "verified"
           }
         }
       ],
-      "reviewStatus": "partial",
+      "reviewStatus": "reviewed",
       "reviewedPages": [
         "https://aqwwiki.wikidot.com/paladin-chronomancer-class"
       ],
@@ -4098,15 +4112,17 @@
         {
           "id": "obsidian-paladin-chronomancer-class-merge-1",
           "classId": "calendar-obsidian-paladin-chronomancer",
-          "type": "merge",
+          "type": "shop",
           "variantName": "Obsidian Paladin Chronomancer (Class)",
-          "isAvailable": true,
-          "availability": "available",
+          "isAvailable": null,
+          "availability": "limited",
           "verificationStatus": "verified",
-          "detailsStatus": "partial",
+          "detailsStatus": "complete",
           "source": "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
           "sourceHash": "6b7340f64c1b3966ea87ed6e961e4a8bc6176f6d94abc53276dce36e1f942326",
-          "prerequisites": [],
+          "prerequisites": [
+            "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart."
+          ],
           "notes": [],
           "membershipRequirement": null,
           "levelRequirement": null,
@@ -4119,73 +4135,64 @@
               "2023 Collector's Calendar - Book of Lore"
             ],
             "availabilityTags": [],
-            "issues": [
-              "curl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 262 ms: Couldn't connect to server\ncurl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 256 ms: Couldn't connect to server",
-              "Shop identity is not yet verified"
-            ]
-          },
-          "merge": {
-            "mergeShop": "Tên Merge Shop chưa xác minh",
-            "source": null,
-            "npc": null,
-            "map": "2023 Collector's Calendar / Book of Lore",
-            "materials": {
-              "kind": "allOf",
-              "requirements": [
-                {
-                  "kind": "item",
-                  "itemId": "heropoint",
-                  "name": "HeroPoint",
-                  "quantity": 5,
-                  "source": "https://aqwwiki.wikidot.com/heropoint"
-                }
-              ]
+            "issues": [],
+            "recovery": {
+              "source": "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+              "verifiedAt": "2026-12-01",
+              "reason": "Exact 0 AC Class row and access requirement on the linked shop page.",
+              "method": "Exact named page/row review; original class source retained"
             },
-            "rawMaterials": [
-              "HeroPoint x5"
-            ],
-            "prerequisiteItems": [],
-            "requiredQuests": []
+            "purchasePrice": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC",
+              "source": "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+              "method": "Exact Class item row in reviewed Shop page"
+            }
           },
-          "acquisitionKind": "heropoints",
-          "purchaseKind": null,
+          "acquisitionKind": "calendar_code",
+          "purchaseKind": "ac_purchase",
           "verifiedFields": {
-            "shopName": null,
+            "shopName": "2023 Collector's Calendar",
             "npc": null,
-            "map": "2023 Collector's Calendar / Book of Lore",
-            "currency": null,
-            "price": null,
+            "map": "Book of Lore",
+            "currency": "AC",
+            "price": 0,
             "requiredQuest": null,
-            "materials": {
-              "kind": "allOf",
-              "requirements": [
-                {
-                  "kind": "item",
-                  "itemId": "heropoint",
-                  "name": "HeroPoint",
-                  "quantity": 5,
-                  "source": "https://aqwwiki.wikidot.com/heropoint"
-                }
-              ]
-            },
-            "prerequisites": [],
-            "availability": "available",
+            "materials": null,
+            "prerequisites": [
+              "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart."
+            ],
+            "availability": "limited",
             "sourceUrl": "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
             "verificationStatus": "verified"
+          },
+          "shop": {
+            "shopName": "2023 Collector's Calendar",
+            "source": "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+            "npc": null,
+            "map": "Book of Lore",
+            "price": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC"
+            }
           }
         },
         {
           "id": "obsidian-paladin-chronomancer-class-merge-2",
           "classId": "calendar-obsidian-paladin-chronomancer",
-          "type": "merge",
+          "type": "shop",
           "variantName": "Obsidian Paladin Chronomancer (Class)",
-          "isAvailable": true,
-          "availability": "available",
+          "isAvailable": null,
+          "availability": "limited",
           "verificationStatus": "verified",
-          "detailsStatus": "partial",
+          "detailsStatus": "complete",
           "source": "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
           "sourceHash": "6b7340f64c1b3966ea87ed6e961e4a8bc6176f6d94abc53276dce36e1f942326",
-          "prerequisites": [],
+          "prerequisites": [
+            "Must have the 2023 Timelock Key (Misc) in your inventory."
+          ],
           "notes": [],
           "membershipRequirement": null,
           "levelRequirement": null,
@@ -4198,59 +4205,48 @@
               "2023 Timelock Key (Shop) - HeroMart"
             ],
             "availabilityTags": [],
-            "issues": [
-              "curl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 262 ms: Couldn't connect to server\ncurl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 268 ms: Couldn't connect to server",
-              "Shop identity is not yet verified"
-            ]
-          },
-          "merge": {
-            "mergeShop": "Tên Merge Shop chưa xác minh",
-            "source": null,
-            "npc": null,
-            "map": "2023 Timelock Key (Shop) / HeroMart",
-            "materials": {
-              "kind": "allOf",
-              "requirements": [
-                {
-                  "kind": "item",
-                  "itemId": "heropoint",
-                  "name": "HeroPoint",
-                  "quantity": 5,
-                  "source": "https://aqwwiki.wikidot.com/heropoint"
-                }
-              ]
+            "issues": [],
+            "recovery": {
+              "source": "https://aqwwiki.wikidot.com/2023-timelock-key-shop",
+              "verifiedAt": "2026-12-01",
+              "reason": "Exact 0 AC Class row and access requirement on the linked shop page.",
+              "method": "Exact named page/row review; original class source retained"
             },
-            "rawMaterials": [
-              "HeroPoint x5"
-            ],
-            "prerequisiteItems": [],
-            "requiredQuests": []
+            "purchasePrice": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC",
+              "source": "https://aqwwiki.wikidot.com/2023-timelock-key-shop",
+              "method": "Exact Class item row in reviewed Shop page"
+            }
           },
-          "acquisitionKind": "heropoints",
-          "purchaseKind": null,
+          "acquisitionKind": "heromart",
+          "purchaseKind": "ac_purchase",
           "verifiedFields": {
-            "shopName": null,
-            "npc": null,
-            "map": "2023 Timelock Key (Shop) / HeroMart",
-            "currency": null,
-            "price": null,
+            "shopName": "2023 Timelock Key (Shop)",
+            "npc": "Stryche",
+            "map": "HeroMart",
+            "currency": "AC",
+            "price": 0,
             "requiredQuest": null,
-            "materials": {
-              "kind": "allOf",
-              "requirements": [
-                {
-                  "kind": "item",
-                  "itemId": "heropoint",
-                  "name": "HeroPoint",
-                  "quantity": 5,
-                  "source": "https://aqwwiki.wikidot.com/heropoint"
-                }
-              ]
-            },
-            "prerequisites": [],
-            "availability": "available",
+            "materials": null,
+            "prerequisites": [
+              "Must have the 2023 Timelock Key (Misc) in your inventory."
+            ],
+            "availability": "limited",
             "sourceUrl": "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
             "verificationStatus": "verified"
+          },
+          "shop": {
+            "shopName": "2023 Timelock Key (Shop)",
+            "source": "https://aqwwiki.wikidot.com/2023-timelock-key-shop",
+            "npc": "Stryche",
+            "map": "HeroMart",
+            "price": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC"
+            }
           }
         },
         {
@@ -4331,7 +4327,7 @@
           }
         }
       ],
-      "reviewStatus": "partial",
+      "reviewStatus": "reviewed",
       "reviewedPages": [
         "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class"
       ],
@@ -4655,15 +4651,17 @@
         {
           "id": "chrono-shadowhunter-merge-2",
           "classId": "calendar-chrono-shadowhunter",
-          "type": "merge",
+          "type": "shop",
           "variantName": "Chrono ShadowHunter",
-          "isAvailable": true,
-          "availability": "available",
+          "isAvailable": null,
+          "availability": "limited",
           "verificationStatus": "verified",
-          "detailsStatus": "partial",
+          "detailsStatus": "complete",
           "source": "https://aqwwiki.wikidot.com/chrono-shadowhunter",
           "sourceHash": "4f7107662a18181776c237c84e28ea77fad5cb27f333a59fcc5c391b6d3302f4",
-          "prerequisites": [],
+          "prerequisites": [
+            "Must have the 2024 Timelock Key (Misc) in your inventory."
+          ],
           "notes": [],
           "membershipRequirement": null,
           "levelRequirement": null,
@@ -4676,59 +4674,48 @@
               "2024 Timelock Key (Shop) - HeroMart"
             ],
             "availabilityTags": [],
-            "issues": [
-              "curl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 279 ms: Couldn't connect to server\ncurl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 258 ms: Couldn't connect to server",
-              "Shop identity is not yet verified"
-            ]
-          },
-          "merge": {
-            "mergeShop": "Tên Merge Shop chưa xác minh",
-            "source": null,
-            "npc": null,
-            "map": "2024 Timelock Key (Shop) / HeroMart",
-            "materials": {
-              "kind": "allOf",
-              "requirements": [
-                {
-                  "kind": "item",
-                  "itemId": "heropoint",
-                  "name": "HeroPoint",
-                  "quantity": 5,
-                  "source": "https://aqwwiki.wikidot.com/heropoint"
-                }
-              ]
+            "issues": [],
+            "recovery": {
+              "source": "https://aqwwiki.wikidot.com/2024-timelock-key-shop",
+              "verifiedAt": "2026-12-01",
+              "reason": "Exact 0 AC Class row and access requirement on the linked shop page.",
+              "method": "Exact named page/row review; original class source retained"
             },
-            "rawMaterials": [
-              "HeroPoint x5"
-            ],
-            "prerequisiteItems": [],
-            "requiredQuests": []
+            "purchasePrice": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC",
+              "source": "https://aqwwiki.wikidot.com/2024-timelock-key-shop",
+              "method": "Exact Class item row in reviewed Shop page"
+            }
           },
-          "acquisitionKind": "heropoints",
-          "purchaseKind": null,
+          "acquisitionKind": "heromart",
+          "purchaseKind": "ac_purchase",
           "verifiedFields": {
-            "shopName": null,
-            "npc": null,
-            "map": "2024 Timelock Key (Shop) / HeroMart",
-            "currency": null,
-            "price": null,
+            "shopName": "2024 Timelock Key (Shop)",
+            "npc": "Stryche",
+            "map": "HeroMart",
+            "currency": "AC",
+            "price": 0,
             "requiredQuest": null,
-            "materials": {
-              "kind": "allOf",
-              "requirements": [
-                {
-                  "kind": "item",
-                  "itemId": "heropoint",
-                  "name": "HeroPoint",
-                  "quantity": 5,
-                  "source": "https://aqwwiki.wikidot.com/heropoint"
-                }
-              ]
-            },
-            "prerequisites": [],
-            "availability": "available",
+            "materials": null,
+            "prerequisites": [
+              "Must have the 2024 Timelock Key (Misc) in your inventory."
+            ],
+            "availability": "limited",
             "sourceUrl": "https://aqwwiki.wikidot.com/chrono-shadowhunter",
             "verificationStatus": "verified"
+          },
+          "shop": {
+            "shopName": "2024 Timelock Key (Shop)",
+            "source": "https://aqwwiki.wikidot.com/2024-timelock-key-shop",
+            "npc": "Stryche",
+            "map": "HeroMart",
+            "price": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC"
+            }
           }
         },
         {
@@ -4809,7 +4796,7 @@
           }
         }
       ],
-      "reviewStatus": "partial",
+      "reviewStatus": "reviewed",
       "reviewedPages": [
         "https://aqwwiki.wikidot.com/chrono-shadowhunter"
       ],

@@ -90,6 +90,7 @@ const questAccess={
  'champion-drakath':['hero-s-quests','Drakath, Champion of Chaos','Level 80 để nhận Quest.'],
  'darkon-the-conductor':['la-s-quests','Darkon, the Conductor','Hoàn thành The World. Level 90 trở lên.'],
  'gramiel-the-graceful':['lae-s-quests','Resuscitated Hope','Hoàn thành Isa, Reversed - Realized.'],
+ 'kasuko':['anina-s-quests','The Molten Heart','Chưa xác minh điều kiện nhận riêng. Quest hằng ngày của Anina cần nộp Molten Heart ×1 do Kasuko thả và thưởng Volcanic Essence ×1.'],
  'batara-kala':['ki-sama-s-quests','Batara Kala','Hoàn thành Kala-mity time.'],
  'ultra-iara':['batista-s-quests','Ultra Iara','Hoàn thành The Test of Will.'],
 };

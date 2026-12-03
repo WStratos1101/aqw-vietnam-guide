@@ -23,7 +23,7 @@ globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const { createRoot } = await import("react-dom/client");
 const compiled = await build({
   stdin: {
-    contents: `export {BossPhaseProvider} from './src/features/ultra/BossPhaseInspection';export {EnemyInspection} from './src/features/ultra/EnemyInspection';export {Teams} from './src/features/ultra/Teams';export {findBoss} from './src/content/ultra';`,
+    contents: `export {BossPhaseProvider} from './src/features/ultra/BossPhaseInspection';export {EnemyInspection} from './src/features/ultra/EnemyInspection';export {DarkonTauntSection} from './src/features/ultra/DarkonTauntSection';`,
     resolveDir: process.cwd(),
     loader: "tsx",
   },
@@ -48,7 +48,7 @@ await fs.writeFile(
   "qa/v12-darkon/interactions.mjs",
   compiled.outputFiles[0].text,
 );
-const { BossPhaseProvider, EnemyInspection, Teams, findBoss } = await import(
+const { BossPhaseProvider, EnemyInspection, DarkonTauntSection } = await import(
   "../qa/v12-darkon/interactions.mjs"
 );
 const host = document.createElement("div");
@@ -76,7 +76,7 @@ test("manual phase selection changes actual rendered stats, effects and passive 
           Fragment,
           null,
           createElement(EnemyInspection, { slug: "darkon-the-conductor" }),
-          createElement(Teams, { boss: findBoss("darkon-the-conductor") }),
+          createElement(DarkonTauntSection),
         ),
       ),
     ),
@@ -190,17 +190,11 @@ test("manual phase selection changes actual rendered stats, effects and passive 
     ),
   );
   const alt = host.querySelector('[aria-label="Class thay thế vị trí 3"]');
-  assert.equal(
-    [...alt.querySelectorAll("button")].find(
-      (b) => b.getAttribute("aria-label") === "Infinity Titan",
-    ).textContent,
-    "IT",
-  );
-  await click(
-    [...alt.querySelectorAll("button")].find(
-      (b) => b.getAttribute("aria-label") === "Infinity Titan",
-    ),
-  );
+  const titan = alt.querySelector('button[aria-label="Infinity Titan · Class thay thế"]');
+  assert.ok(titan);
+  assert.equal(titan.firstChild.textContent.trim(), "IT");
+  await click(titan);
+  assert.equal(titan.getAttribute("aria-pressed"), "true");
   assert.equal(host.querySelectorAll(".formation-slot").length, 4);
   assert.equal(
     host.querySelector(".tactical-class-inspection h4").textContent,

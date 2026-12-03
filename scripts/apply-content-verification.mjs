@@ -18,6 +18,11 @@ for(const routes of Object.values(recovery.routeOverrides))for(const r of routes
 write('src/content/ultra/equipment.json',equipment);
 for(const b of [...bosses,...recovery.bosses]){const q=evidence.questAcceptance[b.slug];if(q){b.questAcceptanceEvidence={...q,verifiedAt:q.confidenceStatus==='verified'?evidence.reviewedAt:null};if(q.confidenceStatus==='verified'){b.questRequirements=q.requirements;if(!b.sources.some(s=>s.url===q.sourceUrl))b.sources.push({id:'reviewed-quest-access',title:'Điều kiện nhận Quest',url:q.sourceUrl,kind:'community',verified:evidence.reviewedAt});}}const t=evidence.tauntVerification[b.slug];if(t){const detail=recovery.details[b.slug];if(detail)detail.tauntVerification={...t,verifiedAt:t.status==='needs_verification'?null:evidence.reviewedAt};}}
 for(const conflict of evidence.attackConflicts){const s=inspection[conflict.boss].activeSkills.find(s=>s.id===conflict.skillId);s.confidenceStatus='conflicting';s.sourceMetadata=conflict;s.type='Physical / True Damage — nguồn mâu thuẫn';delete s.damageType;}
+for (const { boss, skillId, sourceUrl, ...fields } of evidence.activeFieldReviews) {
+ const skill = (inspection[boss] || recovery.inspection[boss])?.activeSkills.find(entry => entry.id === skillId);
+ if (skill?.source !== sourceUrl) throw Error(`Reviewed Ultra skill identity mismatch: ${boss}/${skillId}`);
+ Object.assign(skill, fields);
+}
 for(const enc of [...Object.values(inspection),...Object.values(recovery.inspection)])for(const s of enc.activeSkills){s.confidenceStatus??=s.damageType?'verified':'needs_verification';for(const k of ['activation','damage'])if(s[k])s[k]=translateCombatText(s[k]);for(const k of ['playerEffects','bossEffects'])s[k]=(s[k]||[]).map(translateCombatText);}
 for(const [slug,enc]of Object.entries(recovery.inspection))for(const s of enc.activeSkills){s.confidenceStatus=s.damageType?'verified':!s.damage&&(s.type?.includes('Status')||s.type==='Charge')?'not_applicable':'needs_verification';}
 for(const enc of [...Object.values(inspection),...Object.values(recovery.inspection)])for(const s of enc.activeSkills){s.damageConfidenceStatus=s.damage&&!/Chưa xác minh/.test(s.damage)?'verified':!s.damage&&s.confidenceStatus==='not_applicable'?'not_applicable':'needs_verification';if(s.confidenceStatus==='conflicting')s.damageConfidenceStatus='conflicting';}

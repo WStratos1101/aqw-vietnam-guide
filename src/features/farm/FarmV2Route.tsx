@@ -35,6 +35,8 @@ import {
   groupCounts,
   resolveGroup,
 } from "../../lib/farm-groups.mjs";
+import aegirClass from "../../content/classes/aegir-concept.json";
+import { normalize } from "../../lib/search";
 import farmData from "../../content/farm/catalog-v2.generated.json";
 import {
   categories,
@@ -235,7 +237,7 @@ function RouteChips({
 }) {
   if (routes.length < 2) return null;
   return (
-    <div className="fv2-route-chips" aria-label="Chọn cách nhận">
+    <div className="fv2-route-chips" role="group" aria-label="Chọn cách nhận">
       {routes.map((r, i) => (
         <button
           type="button"
@@ -274,6 +276,8 @@ function Detail({
   const [focus,setFocus] = useState<WorkflowFocus>(readFocus);
   const [selectedRoute, setSelectedRoute] = useState(new URLSearchParams(typeof window === "undefined" ? "" : window.location.search).get("farm-route") || routes[0]?.id || "");
   const route = routes.find((r) => r.id === selectedRoute) || routes[0];
+  const progressionPilot = item.id === "blinding-light-of-destiny";
+  const projectRoute = item.projectIdentity && item.projectIdentity.routeId === route?.id;
   const aqwEnhV9 = getEnhancementFarmV9(item, route);
   const farmTime = route?.farmModes?.find(mode=>mode.id===focus.modeId)?.farmTime || route?.farmModes?.[0]?.farmTime || route?.farmTime;
   const timeLabel=farmTimeLabel(farmTime);
@@ -283,33 +287,61 @@ function Detail({
   );
   const available = aqwEnhV9 ? tabDefs.filter(t => ["overview", "materials", "guide"].includes(t.id)).map(t => ({ ...t, name: t.id === "overview" ? "Chỉ số" : t.name })) : aqwOriginalTabsV9;
   const [tab, setTab] = useState<Tab>(() => (new URLSearchParams(typeof window === "undefined" ? "" : window.location.search).get("farm-tab") as Tab) || "overview");
-  const navigateWorkflow = (next: WorkflowFocus) => {
+  const navigateDetail = (routeId: string, nextTab: Tab, next: WorkflowFocus) => {
     const before = new URL(window.location.href);
-    before.searchParams.set("farm-tab",tab); before.searchParams.set("farm-route",route.id);
-    window.history.replaceState(window.history.state,"",before.pathname+before.search);
+    before.searchParams.set("farm-tab", tab);
+    before.searchParams.set("farm-route", route.id);
+    window.history.replaceState(window.history.state, "", before.pathname + before.search);
+
     const url = new URL(before);
-    const nextTab = next.materialId ? "materials" : next.questId ? "guide" : tab;
-    url.searchParams.set("farm-tab",nextTab);
-    for(const [key,value] of Object.entries({"farm-quest":next.questId,"farm-material":next.materialId,"farm-mode":next.modeId,"farm-option":next.optionId,"farm-daily":next.dailyRuns==null?undefined:String(next.dailyRuns)})) {
-      if(value)url.searchParams.set(key,value); else url.searchParams.delete(key);
+    url.searchParams.set("farm-tab", nextTab);
+    url.searchParams.set("farm-route", routeId);
+    const workflowParams = {
+      "farm-quest": next.questId,
+      "farm-material": next.materialId,
+      "farm-mode": next.modeId,
+      "farm-option": next.optionId,
+      "farm-daily": next.dailyRuns == null ? undefined : String(next.dailyRuns),
+    };
+    for (const [key, value] of Object.entries(workflowParams)) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
     }
-    window.history.pushState(window.history.state,"",url.pathname+url.search);
-    setFocus(next);setTab(nextTab);
+    window.history.pushState(window.history.state, "", url.pathname + url.search);
+    setSelectedRoute(routeId);
+    setFocus(next);
+    setTab(nextTab);
+  };
+  const navigateWorkflow = (next: WorkflowFocus) => {
+    const nextTab = next.materialId ? "materials" : next.questId ? "guide" : tab;
+    navigateDetail(route.id, nextTab, next);
   };
   useEffect(()=>{
     const load = () => { const params=new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);setFocus(readFocus());setTab((params.get("farm-tab") as Tab)||"overview");setSelectedRoute(params.get("farm-route")||routes[0]?.id||""); };
     window.addEventListener("popstate",load);return()=>window.removeEventListener("popstate",load);
   },[item.id]);
   const activeTab = available.some((t) => t.id === tab) ? tab : "overview";
+  const selectTab = (next: Tab) => {
+    if (next === activeTab) return;
+    if (progressionPilot && route) navigateDetail(route.id, next, focus);
+    else setTab(next);
+  };
   const selectRoute = (next: string) => {
-    setSelectedRoute(next);
-    if (tab === "materials" && !hasMaterials(routes.find((r) => r.id === next)))
-      setTab("methods");
+    if (next === route?.id) return;
+    const nextRoute = routes.find((candidate) => candidate.id === next);
+    if (!nextRoute) return;
+    const nextTab = activeTab === "materials" && !hasMaterials(nextRoute)
+      ? "methods"
+      : activeTab;
+    navigateDetail(next, nextTab, {});
   };
   return (
     <section
       className="fv2-detail"
       data-item-id={item.id}
+      data-progression-pilot={progressionPilot ? "true" : undefined}
+      data-project-equipment={item.projectIdentity ? "aegir" : undefined}
+      style={item.projectIdentity ? factionTokens("aegir") : undefined}
       aria-labelledby={id + "-title"}
     >
       <button
@@ -328,10 +360,15 @@ function Detail({
             {item.subtype ? " · " + item.subtype : ""}
           </span>
           <h2 id={id + "-title"}>{item.name}</h2>
-          <a href={item.wikiUrl} target="_blank" rel="noopener noreferrer">{item.entityType === "enhancement" ? "Trang Enhancement trên AQW Wiki" : "Liên kết vật phẩm"}</a>
+          {item.projectIdentity && <a href={item.projectIdentity.guideHref}>Hướng dẫn Thalu’neth the Firstborn</a>}
+          {item.wikiUrl && <a href={item.wikiUrl} target="_blank" rel="noopener noreferrer">{item.entityType === "enhancement" ? "Trang Enhancement trên AQW Wiki" : "Liên kết vật phẩm"}</a>}
         </div>
       </div>
-      <div className={"fv2-specs"+(timeLabel?" fv2-specs-with-time":"")}>
+      {progressionPilot && route && <div className="fv2-pilot-route">
+        <strong>{route.location || route.method}</strong>
+        {routes.length > 1 && <RouteChips routes={routes} selected={route.id} onChange={selectRoute}/>}
+      </div>}
+      {(!progressionPilot || activeTab === "overview") && <div className={"fv2-specs"+(timeLabel?" fv2-specs-with-time":"")}>
         <div>
           <small>{item.entityType === "enhancement" ? "Hiệu ứng Enhancement" : "Boost"}</small>
           <strong className="fv2-boost">
@@ -340,6 +377,8 @@ function Detail({
               : farmBoost(item).join(" · ")}
           </strong>
         </div>
+        {item.projectIdentity && <div><small>Level</small><strong>{item.level}</strong></div>}
+        {item.equipmentDamage && <div><small>Sát thương vũ khí</small><strong>{item.equipmentDamage}</strong></div>}
         {timeLabel && <div title={farmTime?.assumptions.join(" ")}><small>Thời gian farm</small><strong>{timeLabel}</strong></div>}
         <div>
           <small>{aqwEnhV9 ? "Quest" : "Membership"}</small>
@@ -353,7 +392,7 @@ function Detail({
           <small>{aqwEnhV9 ? "Map" : "Rarity"}</small>
           <strong>{aqwEnhV9 ? (aqwEnhV9.map || "Chưa xác minh") : (show(item.rarity || item.wikiDetails?.rarity))}</strong>
         </div>
-      </div>
+      </div>}
       <div
         className="fv2-tabs"
         role="tablist"
@@ -372,7 +411,7 @@ function Detail({
                     (e.key === "ArrowRight" ? 1 : -1) +
                     available.length) %
                   available.length;
-          setTab(available[next].id);
+          selectTab(available[next].id);
           e.currentTarget
             .querySelectorAll<HTMLButtonElement>('[role="tab"]')
             [next]?.focus();
@@ -388,7 +427,7 @@ function Detail({
             tabIndex={activeTab === tabId ? 0 : -1}
             className={activeTab === tabId ? "active" : ""}
             key={tabId}
-            onClick={() => setTab(tabId)}
+            onClick={() => selectTab(tabId)}
           >
             <Icon size={16} aria-hidden="true" />
             {name}
@@ -405,24 +444,29 @@ function Detail({
         {activeTab === "sets" && <FarmEquipmentSets item={item} items={catalog.items} onItemClick={onSetItemClick}/>}
         {activeTab === "overview" && (aqwEnhV9 ? <EnhancementStatsV9 itemId={item.id}><FarmWikiInfo item={item} route={route} /></EnhancementStatsV9> : <FarmWikiInfo item={item} route={route} />)}
         {aqwEnhV9 && (activeTab === "materials" || activeTab === "guide") && <EnhancementFarmPanelV9 profile={aqwEnhV9} items={catalog.items} mode={activeTab} />}
-        {!aqwEnhV9 && ["methods", "materials", "guide"].includes(activeTab) && (
+        {!progressionPilot && !aqwEnhV9 && ["methods", "materials", "guide"].includes(activeTab) && (
           <RouteChips
             routes={routes}
             selected={route?.id || ""}
             onChange={selectRoute}
           />
         )}
-        {activeTab === "methods" && (route ? <FarmWorkflowSummary brief={item.acquisitionBrief} route={route} focus={focus} onNavigate={navigateWorkflow} /> : <p>Chưa có phương án nhận thông thường được xác minh.</p>)}
+        {progressionPilot && activeTab === "overview" && route && <button type="button" className="fv2-pilot-action" onClick={() => {
+          selectTab("methods");
+          document.getElementById(`${id}-panel`)?.focus();
+        }}>Xem cách nhận</button>}
+        {activeTab === "methods" && (route && projectRoute ? <section className="fv2-method"><h3>Cách nhận</h3><p>{route.description}</p>{route.mapCommand && <CopyJoin value={route.mapCommand}/>}</section> : route ? <FarmWorkflowSummary brief={item.acquisitionBrief} route={route} focus={focus} onNavigate={navigateWorkflow} /> : <p>Chưa có phương án nhận thông thường được xác minh.</p>)}
         {!aqwEnhV9 && activeTab === "materials" && route && (route.materialTree && !route.questWorkflowIds?.length && !focus.materialId && !route.farmModes?.length ? (
           <>
             <FarmMaterials
+              key={route.id}
               tree={route.materialTree}
               onItemClick={onItemClick}
               scope={`farm:${item.id}:${route.id}`}
             />
           </>
-        ) : <FarmQuestWorkflow itemId={item.id} materialsOnly route={route} focus={focus} onNavigate={navigateWorkflow} />)}
-        {!aqwEnhV9 && activeTab === "guide" && route && <FarmQuestWorkflow key={item.id+":"+route.id} itemId={item.id} route={route} focus={focus} onNavigate={navigateWorkflow} />}
+        ) : <FarmQuestWorkflow key={route.id} itemId={item.id} materialsOnly route={route} focus={focus} onNavigate={navigateWorkflow} />)}
+        {!aqwEnhV9 && activeTab === "guide" && route && (projectRoute ? <FarmGuide key={item.id + ":" + route.id} itemId={item.id} route={route}/> : <FarmQuestWorkflow key={item.id+":"+route.id} itemId={item.id} route={route} focus={focus} onNavigate={navigateWorkflow} />)}
 
       </div>
     </section>
@@ -514,7 +558,15 @@ export function FarmV2Route({ slug }: { slug?: string }) {
         .sort((a, b) => a.name.localeCompare(b.name, "en")),
     [scoped, group, region, category, subtype],
   );
+  const classQuery = normalize(query).trim();
+  const showAegirClassLink = classQuery.length >= 3 && group === "all" && region === "all" &&
+    (category === "all" || category === "Classes") && view === "reference" &&
+    [aegirClass.name, aegirClass.abbreviation, ...aegirClass.legacySearchNames].some(name =>
+      normalize(name).includes(classQuery),
+    );
   const active = filtered.find((i) => i.id === selected) || catalog.items.find(item=>item.id===selected) || filtered[0] || null;
+  const mobileDetailId = detailMobile ? active?.id : undefined;
+  const previousMobileView = useRef({ detailMobile, mobileDetailId });
   const counts = groupCounts(scoped, groupManifest.groups);
   const subtypes = farmSubtypeOptions(
     catalog.items.filter(
@@ -528,10 +580,17 @@ export function FarmV2Route({ slug }: { slug?: string }) {
     [group, region, category, query, view, subtype],
   );
   useEffect(() => {
+    const previous = previousMobileView.current;
+    previousMobileView.current = { detailMobile, mobileDetailId };
     if (!window.matchMedia("(max-width: 720px)").matches) return;
+    const changedView = previous.detailMobile !== detailMobile;
+    const replacedFocusedDetail =
+      detailMobile && previous.mobileDetailId !== mobileDetailId &&
+      document.activeElement === document.body;
+    if (!changedView && !replacedFocusedDetail) return;
     const selector = detailMobile ? ".fv2-back" : ".fv2-item.active";
     container.current?.querySelector<HTMLButtonElement>(selector)?.focus();
-  }, [detailMobile, active?.id]);
+  }, [detailMobile, mobileDetailId]);
   const chooseItem = (id: string) => {
     update({ selected: id });
     setDetailMobile(true);
@@ -580,9 +639,12 @@ export function FarmV2Route({ slug }: { slug?: string }) {
           <Search size={18} aria-hidden="true" />
           <input
             aria-label="Tìm trang bị"
+            type="search"
+            name="q"
+            autoComplete="off"
             value={query}
             onChange={(e) => update({ query: e.target.value }, true)}
-            placeholder="Tìm trang bị..."
+            placeholder="Tìm trang bị…"
           />
         </label>
       </header>
@@ -689,6 +751,11 @@ export function FarmV2Route({ slug }: { slug?: string }) {
             {counts.find((r) => r.id === group)?.name}
           </p>
           <div className="fv2-rows">
+            {showAegirClassLink && <a className="fv2-item fv2-codex-result" href={`/class/${aegirClass.slug}`}>
+              <span className="fv2-image"><CategoryIcon category="Classes"/></span>
+              <span className="fv2-item-text"><strong>{aegirClass.name}</strong><small>Class · Class Codex</small></span>
+              <span aria-hidden="true">›</span>
+            </a>}
             {filtered.slice(0, visibleCount).map((i) => (
               <button
                 className={"fv2-item " + (i.id === active?.id ? "active" : "")}
@@ -710,7 +777,7 @@ export function FarmV2Route({ slug }: { slug?: string }) {
                 <span aria-hidden="true">›</span>
               </button>
             ))}
-            {!filtered.length && (
+            {!filtered.length && !showAegirClassLink && (
               <p className="fv2-empty" role="status">
                 Không tìm thấy trang bị. Hãy chọn nhóm hoặc loại khác.
               </p>

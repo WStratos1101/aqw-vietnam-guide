@@ -79,7 +79,7 @@ test("Guide Coverage V4 items use canonical Farm catalog records without duplica
   ];
   assert.deepEqual(coverage.map((item) => item.id).sort(), expectedIds.sort());
   assert.equal(new Set(catalog.items.map((item) => item.id)).size, catalog.items.length);
-  const physical = catalog.items.filter((item) => item.entityType !== "enhancement");
+  const physical = catalog.items.filter((item) => item.entityType !== "enhancement" && item.wikiUrl);
   assert.equal(new Set(physical.map((item) => item.wikiUrl)).size, physical.length);
   for (const extra of coverage) {
     const item = catalog.items.find((entry) => entry.id === extra.id);
@@ -96,7 +96,16 @@ test("Hollowborn Oblivion Blade keeps the Wiki recipe and separates Quest reward
   assert.equal(item.category, "Weapons");
   assert.equal(item.subtype, "Sword");
   assert.equal(item.primaryGroupId, "hollowborn");
-  assert.ok(item.acquisitionRoutes.every(route=>!route.materialTree));
+  assert.deepEqual(item.acquisitionRoutes.map(route => route.id), [
+    "guide-verified-quest-rewards", "yulgar-dual-wield-drop-off",
+  ]);
+  const exchange = item.acquisitionRoutes[1];
+  assert.equal(exchange.method, "Merge");
+  assert.equal(exchange.mapCommand, "/join nostalgiaquest");
+  assert.deepEqual(exchange.materialTree.requirements.map(row => [row.itemId, row.quantity]), [
+    ["dual-hollowborn-oblivion-blade", 1],
+  ]);
+  assert.ok(exchange.sources.some(source => source.url === "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-drop-off"));
   const merge = read("content-sources/farm/review/public-workflow-audit.json").removedRoutes.find(entry=>entry.itemId===item.id).previous;
   assert.ok(merge);
   assert.equal(merge.materialTree.requirements[0].itemId, "dual-hollowborn-oblivion-blade");
@@ -106,6 +115,18 @@ test("Hollowborn Oblivion Blade keeps the Wiki recipe and separates Quest reward
   const quests = item.acquisitionRoutes.find((route) => route.id === "guide-verified-quest-rewards");
   assert.ok(quests);
   assert.equal(quests.method, "Quest");
+  assert.equal(quests.materialTree.kind, "anyOf");
+  const registry = read("src/content/farm/quest-workflows.generated.json").quests;
+  const recipe = rows => rows.map(({ name, quantity }) => [name, quantity]);
+  assert.equal(quests.materialTree.requirements.length, quests.questOptions.length);
+  for (const [index, option] of quests.questOptions.entries()) {
+    const panel = registry[option.questId];
+    assert.equal(panel.source, "https://aqwwiki.wikidot.com/lae-s-quests");
+    assert.ok(panel.fixedRewards.some(reward => reward.wikiUrl === item.wikiUrl));
+    const inputs = quests.materialTree.requirements[index].requirements;
+    assert.deepEqual(recipe(inputs), recipe(panel.rows));
+    for (const owned of panel.ownedItems) assert.ok(inputs.every(row => row.wikiUrl !== owned.wikiUrl));
+  }
   assert.deepEqual(quests.questAlternatives.map((entry) => entry.quest), [
     "Summoning and Stuff",
     "Trading and Stuff (Dual)",
@@ -121,14 +142,19 @@ test("Hollowborn Oblivion Blade keeps the Wiki recipe and separates Quest reward
     wikiPageHash: "1df2c66e58c4a889807e83638ef9e6c5524231d528b6ea705f24635b9c771d7d",
   });
 });
-test("a single mapped shop does not lend its map to a different receiving location", () => {
+test("Crag & Bamboozle purchase and quest retain separate location provenance", () => {
   const item = catalog.items.find((entry) => entry.id === "crag-bamboozle");
   const shop = item.acquisitionRoutes.find((route) => route.method === "Shop");
   assert.ok(shop);
   assert.equal(shop.purchase.amount, 5000);
   assert.match(shop.location, /Enchanted Nulgath Nation House/);
   assert.match(shop.location, /Tercessuinotlim/);
-  assert.equal(shop.mapCommand, null);
+  assert.equal(shop.npc, "Nulgath (NPC)");
+  assert.equal(shop.mapCommand, "/join tercessuinotlim");
+  assert.ok(shop.sources.some(source => source.url === "https://aqwwiki.wikidot.com/nulgath-shop"));
+  const quest = item.acquisitionRoutes.find(route => route.method === "Quest");
+  assert.ok(quest.sources.some(source => source.url === "https://aqwwiki.wikidot.com/nulgath-s-minions-quests"));
+  assert.ok(quest.sources.every(source => source.url !== "https://aqwwiki.wikidot.com/nulgath-shop"));
 });
 test("VHL Roentgenium material guide separates daily Quest and weekly Ultra Insignia routes", () => {
   const guide = read("content-sources/farm/material-guides.json")["roentgenium-of-nulgath"];
@@ -151,6 +177,27 @@ test("VHL Roentgenium material guide separates daily Quest and weekly Ultra Insi
 });
 test("curated identities, recipes, unknown routes, classes and approved art survive V2 adapter", () => {
   const legacy = read("src/content/farm/catalog.json");
+  const addedRoutes = {
+    "blade-of-awe": {
+      "gear-of-awe-0-ac": ["Shop", "gear-of-awe"],
+      "reverse-dual-exchange": ["Merge", "nostalgia-quest"],
+    },
+    "blinding-light-of-destiny": { "reverse-dual-exchange": ["Merge", "nostalgia-quest"] },
+    "necrotic-sword-of-doom": { "reverse-dual-exchange": ["Merge", "yulgar-s-dual-wield-drop-off"] },
+    "sepulchure-s-original-helm": {
+      "sdka-gift": ["Shop", "sdka-gift"],
+      "sepulchure-shadowscythe-armor": ["Shop", "sepulchure-shadowscythe-armor"],
+      "toy-sepulchure-shop": ["Shop", "toy-sepulchure-shop"],
+    },
+  };
+  const recoveredRecipes = {
+    "aureate-shield-aegis": ["The Empty Mountains Cold", "gole-den-s-quests"],
+    "sepulchure-s-doomknight-armor": ["Summoning Sepulchure's Armor", "vayle-s-quests"],
+    "sepulchure-s-original-helm": ["Sepulchure's Helm", "gravelyn-s-quests"],
+    "archfiend-doomlord": ["Enough DOOM for an Archfiend", "oblivion-s-quests"],
+  };
+  const wiki = slug => "https://aqwwiki.wikidot.com/" + slug;
+  const recipe = rows => rows.map(row => [row.name, row.quantity]);
   for (const old of legacy.items) {
     const item = catalog.items.find((i) => i.id === old.id);
     const excluded=[...read("content-sources/farm/refinement/v3-3-class-scope.json").decisions,...read("content-sources/farm/refinement/v3-4-class-scope.json").decisions].find(row=>row.id===old.id);
@@ -178,24 +225,47 @@ test("curated identities, recipes, unknown routes, classes and approved art surv
       }
     } else assert.equal(item.image, null);
     const removed = read("content-sources/farm/review/public-workflow-audit.json").removedRoutes.filter(entry=>entry.itemId===item.id);
-    assert.equal(item.acquisitionRoutes.length, old.acquisition.length-removed.filter(entry=>old.acquisition.some(r=>r.id===entry.previous.id)).length);
+    const extras = addedRoutes[item.id] || {};
+    const kept = old.acquisition.filter(route => !removed.some(entry => entry.previous.id === route.id));
+    assert.deepEqual(item.acquisitionRoutes.map(route => route.id).sort(),
+      [...kept.map(route => route.id), ...Object.keys(extras)].sort(), item.id);
+    for (const [routeId, [method, source]] of Object.entries(extras)) {
+      const route = item.acquisitionRoutes.find(candidate => candidate.id === routeId);
+      assert.equal(route.method, method);
+      assert.ok(route.sources.some(proof => proof.url === wiki(source)), routeId);
+    }
     for (const r of old.acquisition) {
       if(removed.some(entry=>entry.previous.id===r.id)) {assert.match(removed.find(entry=>entry.previous.id===r.id).previous.location,/Nostalgia/);continue;}
       const workflow = read("content-sources/farm/external-guide-evidence/FARM_CANONICAL_QUEST_WORKFLOWS.json").records
         .find(record => record.canonicalId === item.id)?.routes.find(route => route.routeId === r.id && route.materialQuest);
       const reviewedTree = workflow ? { kind: "allOf", requirements: workflow.tasks.find(task => task.quest === workflow.materialQuest).rows
         .map(row => ({ kind: "item", itemId: row.itemId, name: row.name, quantity: row.quantity, source: row.source })) } : null;
-      assert.deepEqual(
-        item.acquisitionRoutes.find((v) => v.id === r.id).materialTree,
+      const current = item.acquisitionRoutes.find(v => v.id === r.id);
+      if (recoveredRecipes[item.id] && r.id === "quest") {
+        const [quest, source] = recoveredRecipes[item.id];
+        assert.equal(current.questReward, quest);
+        assert.equal(current.isolationStatus, "VERIFIED_DIRECT");
+        assert.ok(current.sources.some(proof => proof.url === wiki(source)));
+        assert.ok(current.directMaterials.length > 0);
+        assert.deepEqual(recipe(current.materialTree.requirements), recipe(current.directMaterials));
+      } else if (item.id === "infernal-flame-khopesh") {
+        assert.deepEqual(recipe(current.materialTree.requirements), recipe(r.materialTree.requirements));
+        assert.ok(current.materialTree.requirements.every(row => row.source === wiki("fireavatar-merge")));
+      } else assert.deepEqual(
+        current.materialTree,
         reviewedTree || r.materialTree || null,
+        item.id + "/" + r.id,
       );
       if (workflow) assert.equal(workflow.materialQuest, "Sailor of the Celestial Skies");
     }
   }
   const blade = catalog.items.find((i) => i.id === "blade-of-awe");
-  assert.equal(routesFor(blade, "greenguard-forest").length, 1);
-  assert.equal(routesFor(blade, UNKNOWN_REGION).length, 0);
-  assert.equal(matchesRegion(blade, UNKNOWN_REGION), false);
+  assert.deepEqual(routesFor(blade, "greenguard-forest").map(route => route.id),
+    ["merge-1", "gear-of-awe-0-ac"]);
+  const [nostalgia] = routesFor(blade, UNKNOWN_REGION);
+  assert.equal(nostalgia.id, "reverse-dual-exchange");
+  assert.equal(nostalgia.mapCommand, "/join nostalgiaquest");
+  assert.equal(matchesRegion(blade, UNKNOWN_REGION), true);
 });
 test("multi-Region fixtures count once globally and once per matching Region, without leaking materials", () => {
   const item = {

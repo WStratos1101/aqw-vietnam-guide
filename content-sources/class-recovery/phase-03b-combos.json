@@ -1,0 +1,405 @@
+{
+  "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit?tab=t.0",
+  "title": "CLASS GUIDE",
+  "retrievedAt": "2026-12-02",
+  "sourceHash": "8a2ab1a423bc406d570ddbca3351b2f29b9d1252916231c33b682c81bef8a0ab",
+  "profiles": {
+    "swordmaster": {
+      "slots": {
+        "skill-1": "Nukitsuke",
+        "skill-2": "Bladefury",
+        "skill-3": "Uke Negashi",
+        "skill-4": "Sever",
+        "skill-5": "Nukiuchi"
+      },
+      "normalEnhancement": "Thief",
+      "combos": [
+        {
+          "id": "vn-solo",
+          "title": "Solo",
+          "situation": "Solo",
+          "sequence": [
+            3,
+            5,
+            4,
+            2
+          ],
+          "explanation": "",
+          "notes": [],
+          "verificationNote": "Nguồn CLASS GUIDE · BladeMaster / SwordMaster. Giữ chuỗi mở đầu đã đối chiếu tên kỹ năng.",
+          "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit?tab=t.0",
+          "flow": [
+            {
+              "id": "vn-solo-1",
+              "label": "Mở đầu",
+              "kind": "sequence",
+              "sequences": [
+                [
+                  3,
+                  5,
+                  4,
+                  2
+                ]
+              ],
+              "sourceText": "Uke Negashi mở Evasion và làm mới Technique.",
+              "showInstruction": true
+            },
+            {
+              "id": "vn-solo-2",
+              "label": "Sau khi mở đầu",
+              "kind": "cooldown",
+              "sequences": [],
+              "sourceText": "Dùng kỹ năng khi đã hồi chiêu. Lưu ý giữ 2 vì Spinning Dragon đã lỗi thời: Bladefury không còn áp hiệu ứng đó.",
+              "showInstruction": true
+            }
+          ]
+        }
+      ]
+    },
+    "infinite-dark-caster": {
+      "slots": {
+        "skill-1": "Dark Pulse",
+        "skill-2": "Overshadowed",
+        "skill-3": "Onyx Combustion",
+        "skill-4": "Stygian Pact",
+        "skill-5": "Soul Scourge"
+      },
+      "normalEnhancement": "Wizard",
+      "combos": [
+        {
+          "id": "vn-farming",
+          "title": "Farm",
+          "situation": "Farm",
+          "sequence": [
+            2,
+            3,
+            5
+          ],
+          "explanation": "",
+          "notes": [],
+          "verificationNote": "Nguồn CLASS GUIDE · nhóm Evolved / Infinite Dark Caster. Các số trong nhóm tích Souls là kỹ năng ưu tiên, không phải thứ tự bắt buộc.",
+          "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit?tab=t.0",
+          "flow": [
+            {
+              "id": "vn-farming-1",
+              "label": "Tích Souls",
+              "kind": "spam",
+              "sequences": [
+                [
+                  2,
+                  3,
+                  5
+                ]
+              ],
+              "sourceText": "Dùng 2, 3 và 5 khi hồi chiêu để tích Souls.",
+              "showInstruction": true
+            },
+            {
+              "id": "vn-farming-2",
+              "label": "Hồi phục",
+              "kind": "sequence",
+              "sequences": [
+                [
+                  4
+                ]
+              ],
+              "sourceText": "Dùng Stygian Pact khi cần hồi máu hoặc đã có 10 Souls. Kỹ năng tiêu số Souls đang giữ.",
+              "showInstruction": true
+            }
+          ]
+        }
+      ]
+    },
+    "immortal-dark-caster": {
+      "slots": {
+        "skill-1": "Dark Pulse",
+        "skill-2": "Soul Grasp",
+        "skill-3": "Shadow Bolt",
+        "skill-4": "Forbidden Rite",
+        "skill-5": "Legion Strike"
+      },
+      "normalEnhancement": "Wizard",
+      "combos": [
+        {
+          "id": "vn-solo",
+          "title": "Solo",
+          "situation": "Solo",
+          "sequence": [
+            2,
+            4,
+            3,
+            5,
+            2,
+            3,
+            4,
+            2,
+            5
+          ],
+          "explanation": "",
+          "notes": [],
+          "verificationNote": "Nguồn CLASS GUIDE · Dark Caster / Immortal Dark Caster.",
+          "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit?tab=t.0",
+          "flow": [
+            {
+              "id": "vn-solo-1",
+              "label": "Mở đầu",
+              "kind": "sequence",
+              "sequences": [
+                [
+                  2,
+                  4,
+                  3,
+                  5,
+                  2,
+                  3,
+                  4,
+                  2,
+                  5
+                ]
+              ],
+              "sourceText": "",
+              "showInstruction": true
+            },
+            {
+              "id": "vn-solo-2",
+              "label": "Nhịp lặp A",
+              "kind": "loop",
+              "sequences": [
+                [
+                  2,
+                  2,
+                  2,
+                  3,
+                  5,
+                  2,
+                  4
+                ]
+              ],
+              "sourceText": "",
+              "showInstruction": true
+            },
+            {
+              "id": "vn-solo-3",
+              "label": "Nhịp lặp B",
+              "kind": "loop",
+              "sequences": [
+                [
+                  3,
+                  3,
+                  3,
+                  2,
+                  5,
+                  3,
+                  4
+                ]
+              ],
+              "sourceText": "Lặp A rồi B. Forbidden Rite và Legion Strike đều dùng Soul Charge nếu đang có.",
+              "showInstruction": true
+            }
+          ]
+        }
+      ]
+    },
+    "timeless-dark-caster": {
+      "slots": {
+        "skill-1": "Dark Pulse",
+        "skill-2": "Envelop in Darkness",
+        "skill-3": "Dark Leech",
+        "skill-4": "Summon Arcane Shadow Minion",
+        "skill-5": "Arcane Overwhelming"
+      },
+      "normalEnhancement": "Wizard",
+      "combos": [
+        {
+          "id": "vn-solo",
+          "title": "Solo",
+          "situation": "Solo",
+          "sequence": [
+            4,
+            2,
+            3,
+            2,
+            2,
+            2,
+            3,
+            2
+          ],
+          "explanation": "",
+          "notes": [],
+          "verificationNote": "Nguồn CLASS GUIDE · Arcane / Mystical / Timeless Dark Caster.",
+          "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit?tab=t.0",
+          "flow": [
+            {
+              "id": "vn-solo-1",
+              "label": "Chuẩn bị · lặp 4 lần",
+              "kind": "loop",
+              "sequences": [
+                [
+                  4,
+                  2,
+                  3,
+                  2,
+                  2,
+                  2,
+                  3,
+                  2
+                ]
+              ],
+              "sourceText": "Tích Pact và Consumed by Shadows.",
+              "showInstruction": true
+            },
+            {
+              "id": "vn-solo-2",
+              "label": "Mở Arcane Overwhelming",
+              "kind": "sequence",
+              "sequences": [
+                [
+                  4,
+                  5
+                ]
+              ],
+              "sourceText": "",
+              "showInstruction": true
+            },
+            {
+              "id": "vn-solo-3",
+              "label": "Nhịp lặp",
+              "kind": "loop",
+              "sequences": [
+                [
+                  2,
+                  4,
+                  3,
+                  3,
+                  3,
+                  3,
+                  2,
+                  4,
+                  5
+                ]
+              ],
+              "sourceText": "Lặp đến khi hạ mục tiêu. Với mục tiêu mới, bắt đầu lại từ nhịp chuẩn bị.",
+              "showInstruction": true
+            }
+          ]
+        }
+      ]
+    },
+    "swordmaster-assassin": {
+      "slots": {
+        "skill-1": "Nukitsuke",
+        "skill-2": "Simple Solution",
+        "skill-3": "Umbral Shuriken",
+        "skill-4": "Death's Dance",
+        "skill-5": "Iaijutsu"
+      },
+      "normalEnhancement": "Thief",
+      "combos": [
+        {
+          "id": "vn-farming",
+          "title": "Farm",
+          "situation": "Farm",
+          "sequence": [
+            5,
+            4,
+            2,
+            3,
+            2,
+            3,
+            2,
+            3
+          ],
+          "explanation": "",
+          "notes": [],
+          "verificationNote": "Nguồn CLASS GUIDE · BladeMaster Assassin / SwordMaster Assassin. Chờ kỹ năng sẵn sàng.",
+          "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit?tab=t.0",
+          "flow": [
+            {
+              "id": "vn-farming-1",
+              "label": "Chuỗi farm",
+              "kind": "sequence",
+              "sequences": [
+                [
+                  5,
+                  4,
+                  2,
+                  3,
+                  2,
+                  3,
+                  2,
+                  3
+                ]
+              ],
+              "sourceText": "Vào Sheathe bằng Iaijutsu, tích Prepared Strike bằng Death’s Dance rồi dùng Simple Solution để kích hoạt Nukitsuke.",
+              "showInstruction": true
+            }
+          ]
+        },
+        {
+          "id": "vn-solo",
+          "title": "Solo",
+          "situation": "Solo",
+          "sequence": [
+            5,
+            4,
+            4,
+            4,
+            4,
+            3
+          ],
+          "explanation": "",
+          "notes": [],
+          "verificationNote": "Nguồn CLASS GUIDE · BladeMaster Assassin / SwordMaster Assassin. Dùng Death’s Dance theo hồi chiêu.",
+          "source": "https://docs.google.com/document/d/1KgDAxEoTEHvzaNqiPRMZPqnekKVXG6JGwKPyk83Pk78/edit?tab=t.0",
+          "flow": [
+            {
+              "id": "vn-solo-1",
+              "label": "Nhịp A",
+              "kind": "sequence",
+              "sequences": [
+                [
+                  5,
+                  4,
+                  4,
+                  4,
+                  4,
+                  3
+                ]
+              ],
+              "sourceText": "Tích đủ bốn Prepared Strike rồi dùng Umbral Shuriken.",
+              "showInstruction": true
+            },
+            {
+              "id": "vn-solo-2",
+              "label": "Nhịp B",
+              "kind": "sequence",
+              "sequences": [
+                [
+                  5,
+                  4,
+                  4,
+                  4,
+                  4,
+                  2
+                ]
+              ],
+              "sourceText": "Ở nhịp sau, dùng Simple Solution để kết thúc chuỗi.",
+              "showInstruction": true
+            }
+          ]
+        }
+      ]
+    },
+    "legion-swordmaster-assassin": {
+      "slots": {
+        "skill-1": "Nukitsuke",
+        "skill-2": "Consuming Blades",
+        "skill-3": "Dark Mantle",
+        "skill-4": "River of Blood",
+        "skill-5": "Diminished Steel"
+      },
+      "normalEnhancement": "Thief",
+      "combos": []
+    }
+  }
+}

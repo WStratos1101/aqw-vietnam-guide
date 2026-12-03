@@ -6,8 +6,9 @@ import { validateSkillMapping } from "../src/lib/class-skill-validation.mjs";
 const read = (p) => JSON.parse(fs.readFileSync(p, "utf8")),
   catalog = read("src/content/classes/catalog.json"),
   r = read("src/content/classes/skill-registry.json");
-test("all 113 Class routes use Codex 12.1 and every original skill has an explicit registry outcome", () => {
-  assert.equal(catalog.length, 113 + read("src/content/classes/calendar-extension.json").profiles.length);
+test("all Class routes use Codex 12.1 and every skill has an explicit registry outcome", () => {
+  const recovered = read("content-sources/class-recovery/phase-03a.json").profiles;
+  assert.equal(catalog.length, 113 + read("src/content/classes/calendar-extension.json").profiles.length + recovered.length);
   const original = r.skills.filter((s) => !s.supplemental);
   assert.equal(original.length, 604);
   assert.equal(

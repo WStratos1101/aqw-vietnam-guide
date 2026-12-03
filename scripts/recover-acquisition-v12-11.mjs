@@ -42,7 +42,7 @@ function source(slug) {
     url: "https://aqwwiki.wikidot.com/" + slug,
   };
 }
-function reviewed(m, url, reason) {
+function reviewed(m, url, reason, verifiedAt = "2026-11-11") {
   m.detailsStatus = "complete";
   m.verificationStatus = "verified";
   m.evidence = {
@@ -50,7 +50,7 @@ function reviewed(m, url, reason) {
     issues: [],
     recovery: {
       source: url,
-      verifiedAt: "2026-11-11",
+      verifiedAt,
       reason,
       method: "Exact named page/row review; original class source retained",
     },
@@ -147,7 +147,7 @@ for (const [classId, slug, name] of [
 function patchShop(
   classId,
   id,
-  { url, npc, map, shopName, price, prerequisites = [], availability, reason },
+  { url, npc, map, shopName, price, prerequisites = [], availability, reason, verifiedAt },
 ) {
   const m = data.classes[classId].methods.find((m) => m.id === id);
   if (!m || m.detailsStatus === "complete") return;
@@ -172,7 +172,7 @@ function patchShop(
           ? null
           : false;
   }
-  reviewed(m, url, reason);
+  reviewed(m, url, reason, verifiedAt);
   m.evidence.purchasePrice = {
     ...m.shop.price,
     source: url,
@@ -629,6 +629,48 @@ for (const [classId, ids] of [
   put(c, old);
   clearIssue(c, old.source);
 }
+const phase02a = read("content-sources/class-recovery/phase-02a-acquisition.json");
+for (const { classId, methodId, prerequisite, ...evidence } of phase02a.shops) {
+  const method = data.classes[classId]?.methods.find(row => row.id === methodId);
+  if (method?.evidence?.linkedSource !== evidence.url) {
+    throw Error(`Phase 02A shop identity mismatch: ${classId}/${methodId}`);
+  }
+  patchShop(classId, methodId, {
+    ...evidence, availability: "limited",
+    prerequisites: [prerequisite],
+    price: { amount: 0, currency: "AC", sourceText: "0 AC" },
+    reason: "Exact 0 AC Class row and access requirement on the linked shop page.",
+    verifiedAt: phase02a.reviewedAt,
+  });
+}
+{
+  const { classId, methodId, questSource, url, prerequisite, materials } = phase02a.quest;
+  const method = data.classes[classId]?.methods.find(row => row.id === methodId);
+  if (method?.quest?.source !== questSource) throw Error("Phase 02A Yami no Ronin identity mismatch");
+  if (method.detailsStatus === "partial") {
+    const finalStep = method.quest.verifiedQuestSteps.find(step => step.name === method.quest.questName);
+    if (!finalStep) throw Error("Phase 02A Yami no Ronin final quest step missing");
+    const recipe = { kind: "allOf", requirements: materials.map(([name, quantity]) => item(name, quantity, url)) };
+    method.availability = "available";
+    method.isAvailable = true;
+    method.prerequisites = [prerequisite];
+    Object.assign(method.quest, { materials: recipe, prerequisites: [prerequisite] });
+    Object.assign(finalStep, { materials: recipe, issues: [] });
+    reviewed(method, url, "Artix specifies both quantities and permanent availability. The linked Wiki quest documents the chain gate.", phase02a.reviewedAt);
+  }
+}
+for (const { classId, methodId, linkedSource, level, npc, url } of phase02a.partialLevels) {
+  const method = data.classes[classId]?.methods.find(row => row.id === methodId);
+  if (method?.evidence?.linkedSource !== linkedSource || (npc && !method.merge)) {
+    throw Error(`Phase 02A level identity mismatch: ${classId}/${methodId}`);
+  }
+  if (method.detailsStatus === "partial") {
+    method.levelRequirement = level;
+    if (npc) method.merge.npc = npc;
+    method.evidence.phase02aFields = { levelRequirement: { value: level, source: url },
+      ...(npc ? { npc: { value: npc, source: url } } : {}), verifiedAt: phase02a.reviewedAt };
+  }
+}
 for (const e of initial.acquisitions)
   for (const m of data.classes[e.classId].methods)
     if (m.evidence?.recovery) {
@@ -640,8 +682,9 @@ for (const e of initial.acquisitions)
           method: "Exact Class item row in reviewed Shop page",
         };
     }
-for (const e of initial.acquisitions) {
-  const c = data.classes[e.classId];
+const reviewedClasses = [...new Set([...initial.acquisitions.map(e => e.classId), ...phase02a.shops.map(e => e.classId), phase02a.quest.classId])];
+for (const classId of reviewedClasses) {
+  const c = data.classes[classId];
   c.reviewStatus =
     c.issues.length ||
     c.methods.some(
@@ -651,11 +694,11 @@ for (const e of initial.acquisitions) {
       ? "partial"
       : "reviewed";
 }
-const pageReviews = initial.acquisitions.flatMap((e) =>
-  data.classes[e.classId].methods
+const pageReviews = reviewedClasses.flatMap((classId) =>
+  data.classes[classId].methods
     .filter((m) => m.evidence?.recovery)
     .map((m) => ({
-      classId: e.classId,
+      classId,
       methodId: m.id,
       source: m.evidence.recovery.source,
       verifiedAt: m.evidence.recovery.verifiedAt,

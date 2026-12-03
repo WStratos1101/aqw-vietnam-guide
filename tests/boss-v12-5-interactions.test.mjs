@@ -96,15 +96,17 @@ test("Darkon HP status shows 70/20 markers, Aria 20→90 event and no fake Rush 
   await click(phase("RECITATIVE"));
   assert.ok(host.querySelector('[data-hp-marker="20"]'));
   await click(phase("MADNESS"));
-  const event = host.querySelector(".phase-aria-event").textContent;
-  assert.ok(event.includes("20% HP") && event.includes("90% HP"));
+  const madness = host.querySelector('[data-phase-indicator="madness"]');
+  const meters = [...madness.querySelectorAll('[role="meter"]')];
+  assert.deepEqual(meters.map(meter => meter.getAttribute("aria-valuenow")), ["20", "90"]);
+  assert.match(meters[0].getAttribute("aria-label"), /Trước Aria/);
+  assert.match(meters[1].getAttribute("aria-label"), /Sau Aria/);
+  assert.match(madness.querySelector(".phase-aria-event").textContent, /Aria hồi máu/);
   await click(phase("RUSH"));
   assert.equal(host.querySelector("[data-hp-marker]"), null);
-  assert.ok(
-    host
-      .querySelector(".phase-aria-event")
-      .textContent.includes("Aria Buffs Expire"),
-  );
+  const rush = host.querySelector('[data-phase-indicator="rush"]');
+  assert.match(rush.querySelector(".phase-aria-event").textContent, /50 giây từ Aria/);
+  assert.match(rush.querySelector("details").textContent, /B Major và C Major hết hiệu lực/);
   assert.ok(!host.textContent.includes("Overture · Overture"));
   assert.ok(!host.textContent.includes("Nguồn: Challenge Boss Guide"));
 });
@@ -167,34 +169,21 @@ test("Recommended Team preview, abbreviation, role and loadout follow the select
   await act(async () =>
     root.render(createElement(Teams, { boss: findBoss("ultra-ezrajal") })),
   );
-  const team = host.querySelector(".ultra-team");
-  await click(team.querySelector(".ultra-team-toggle"));
-  const card = team.querySelector(".team-role-card");
-  const alternative = [
-    ...card.querySelectorAll(".team-slot-alternatives button"),
-  ].find((b) => b.getAttribute("aria-label") === "Chaos Avenger");
-  assert.equal(alternative.textContent, "CAv");
+  const team = host.querySelector(".tactical-shared-team");
+  const [card] = team.querySelectorAll(".tactical-card");
+  const alternative = [...card.querySelectorAll(".formation-alternatives button")].find(
+    (button) => button.getAttribute("title") === "Chaos Avenger",
+  );
+  assert.equal(alternative.firstChild.textContent, "CAv");
+  assert.equal(alternative.getAttribute("aria-pressed"), "false");
   await click(alternative);
-  assert.equal(
-    card.querySelector("summary strong").textContent,
-    "Chaos Avenger",
-  );
-  assert.equal(
-    card.querySelector(":scope > small").textContent,
-    "CLASS THAY THẾ",
-  );
-  assert.ok(
-    team
-      .querySelector(".ultra-team-icons > span > span")
-      .firstChild.textContent.includes("Chaos Avenger"),
-  );
-  assert.ok(
-    card.querySelector(".team-loadout").textContent.includes("Ravenous"),
-  );
-  assert.ok(
-    !card.querySelector(".team-loadout").textContent.includes("Dauntless"),
-  );
-  assert.equal(team.querySelectorAll(".team-role-card").length, 4);
+  assert.equal(alternative.getAttribute("aria-pressed"), "true");
+  assert.equal(card.querySelector(".formation-primary strong").textContent, "Chaos Avenger");
+  const rotation = team.querySelector(".tactical-class-inspection");
+  assert.equal(rotation.querySelector("h4").textContent, "Chaos Avenger");
+  assert.match(rotation.querySelector(".tactical-enhancement").textContent, /Ravenous/);
+  assert.doesNotMatch(rotation.querySelector(".tactical-enhancement").textContent, /Dauntless/);
+  assert.equal(team.querySelectorAll(".tactical-card").length, 4);
 });
 test("Boss back goes directly to verified directory and retains persisted progress", async () => {
   localStorage.setItem("qa-progress", "keep");

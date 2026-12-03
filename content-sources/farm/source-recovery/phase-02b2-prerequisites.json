@@ -1,0 +1,54 @@
+[
+  {
+    "id": "shakaz-s-quests:evil-of-humanity",
+    "name": "Evil of Humanity",
+    "npc": "Shakaz",
+    "location": "Siege Fortress",
+    "sectionIdentity": "nav-1/panel-9",
+    "anchor": "Siege",
+    "destination": {
+      "url": "https://aqwwiki.wikidot.com/shakaz-s-quests",
+      "sourceFile": "content-sources/farm/source-recovery/wiki/shakaz-s-quests.html",
+      "sourceHash": "9cdbb630c195f2cb61142992d62d36300f0bf2b0faf4399f3ce6c36c838edeff"
+    },
+    "dependent": {
+      "url": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests",
+      "location": "Fortress Delve"
+    }
+  },
+  {
+    "id": "do-dusk-s-quests:temptation-reversed",
+    "name": "Temptation, Reversed",
+    "npc": "Do Dusk",
+    "location": "The World",
+    "sectionIdentity": "nav-1/panel-4",
+    "anchor": "World",
+    "destination": {
+      "url": "https://aqwwiki.wikidot.com/do-dusk-s-quests",
+      "sourceFile": "content-sources/farm/source-recovery/wiki/do-dusk-s-quests.html",
+      "sourceHash": "b25f8e3933b21a3b67c6285a51b1d770ab94c45c18b87d06d7cc6b2f27843991"
+    },
+    "dependent": {
+      "url": "https://aqwwiki.wikidot.com/re-s-quests",
+      "location": "The World"
+    }
+  },
+  {
+    "id": "arthelyn-s-quests:azalith-faced",
+    "name": "Azalith Faced",
+    "npc": "Arthelyn (NPC)",
+    "location": "Celestial Past",
+    "sectionIdentity": "Celestial Past/Azalith Faced",
+    "anchor": "Past",
+    "destination": {
+      "url": "https://aqwwiki.wikidot.com/arthelyn-s-quests",
+      "sourceFile": "content-sources/farm/source-recovery/phase-02b2-prerequisite-facts.json",
+      "sourceHash": "98a2134ad0bb66f7aef525fd45d25d1de5bd48ab9d363af4c2714842cc9ba4a7",
+      "format": "reviewed-web-facts"
+    },
+    "dependent": {
+      "url": "https://aqwwiki.wikidot.com/aranx-s-quests",
+      "location": "Infernal Paradise"
+    }
+  }
+]

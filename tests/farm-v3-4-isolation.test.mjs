@@ -5,6 +5,7 @@ import {parseFarmReviewPage} from '../scripts/lib/farm-review-parser.mjs';
 import {isolateFarmQuests} from '../scripts/lib/farm-quest-isolation.mjs';
 import {planAcquisitions} from '../src/lib/farm-acquisition-plan.mjs';
 import {sumMaterials,mainWorkflowTasks,reachableMaterialRows} from '../src/lib/farm-workflows.mjs';
+import {validateFarmV2} from '../src/lib/farm-v2.mjs';
 const url='https://aqwwiki.wikidot.com/fixture-quests';
 const wiki=id=>'https://aqwwiki.wikidot.com/'+id;
 const panel=(name,input,reward)=>`<div><p><strong>Requirements:</strong> Complete story</p><p><strong>Items Required:</strong></p><ul><li><a href="/${input}">${input}</a> x2</li></ul><p><strong>Items:</strong></p><ul><li><a href="/${reward}">${reward}</a> x1</li></ul></div>`;
@@ -49,17 +50,27 @@ test('identical canonical quest completions are counted once',()=>{
  const t={id:'q',sectionIdentity:'panel',source:url,sourceHash:'sha',rows:[{name:'Voucher',quantity:30}]};
  assert.equal(sumMaterials([t,{...t}])[0].quantity,30);
 });
-test('entire production catalog has an isolation record, Malgor has seven direct materials and shared acquisition',()=>{
+test('V3.4 isolation records cover their generator stage and Malgor retains its production recipe',()=>{
  const c=JSON.parse(fs.readFileSync('src/content/farm/catalog-v2.generated.json')).items;
  const a=JSON.parse(fs.readFileSync('Update/FARM_V3_4_QUEST_ISOLATION_AUDIT.json'));
- assert.equal(a.itemsAudited,c.length);assert.equal(a.routesAudited,c.reduce((n,i)=>n+i.acquisitionRoutes.length,0));
+ assert.equal(a.scope,'pre-overlay-quest-isolation');
+ const canonItems=c.filter(item=>!item.projectIdentity&&item.entityType!=='enhancement'&&
+  !item.provenance.some(proof=>proof.sourceDocument==='aqwwiki-phase-02b2'));
+ assert.deepEqual([...a.itemIds].sort(),canonItems.map(item=>item.id).sort());
+ assert.equal(a.itemsAudited,a.itemIds.length);
+ assert.equal(a.routesAudited,a.records.length);
+ const stageRoutes=new Set(a.records.map(({itemId,routeId})=>`${itemId}:${routeId}`));
+ assert.equal(stageRoutes.size,a.routesAudited);
+ const productionRoutes=new Set(canonItems.flatMap(item=>item.acquisitionRoutes.map(route=>`${item.id}:${route.id}`)));
+ for(const key of stageRoutes)assert.ok(productionRoutes.has(key),key);
  const r=id=>c.find(i=>i.id===id).acquisitionRoutes[0];
  assert.equal(r('malgor-the-shadowlord').directMaterials.length,7);
  assert.deepEqual(r('malgor-the-shadowlord').acquisitionDefinitionIds,r('shadowlord-s-helm').acquisitionDefinitionIds);
  assert.ok(r('malgor-the-shadowlord').storyPrerequisites.some(q=>q.name==='Your Hero'));
  assert.ok(!r('malgor-the-shadowlord').directMaterials.some(m=>m.name==='Find Malgor'));
 });
-const catalog=JSON.parse(fs.readFileSync('src/content/farm/catalog-v2.generated.json')).items;
+const catalogData=JSON.parse(fs.readFileSync('src/content/farm/catalog-v2.generated.json'));
+const catalog=catalogData.items;
 const sets=JSON.parse(fs.readFileSync('src/content/farm/equipment-sets.generated.json')).sets;
 const get=id=>catalog.find(i=>i.id===id);
 const route=id=>get(id).acquisitionRoutes[0];
@@ -136,8 +147,23 @@ test('shared owned prerequisites are not consumed or multiplied by repeat count'
  const result=planAcquisitions([{itemId:'target',quantity:7}],{q:d});assert.deepEqual(result.ownedRequirements,[{itemId:'owned',quantity:1}]);assert.equal(result.totals[0].quantity,21);
 });
 test('every catalog item and production set retains canonical uniqueness',()=>{
- assert.equal(new Set(catalog.map(i=>i.id)).size,catalog.length);assert.equal(new Set(catalog.map(i=>i.wikiUrl)).size,catalog.length);assert.equal(new Set(sets.map(s=>s.id)).size,sets.length);
- for(const s of sets)assert.equal(new Set(s.memberIds).size,s.memberIds.length,s.id);
+ assert.deepEqual(validateFarmV2(catalogData),[]);
+ const canonicalKeys=catalog.map(item=>{
+  if(item.projectIdentity)return `project:${item.projectIdentity.bossId}:${item.projectIdentity.routeId}:${item.category}`;
+  if(item.entityType==='enhancement'){
+   const {family,slot,traitName}=item.enhancementIdentity;
+   return `enhancement:${family}:${slot}:${traitName.trim().toLowerCase()}`;
+  }
+  const source=new URL(item.wikiUrl);
+  return `item:${source.hostname}${source.pathname.replace(/\/$/,'')}`;
+ });
+ assert.equal(new Set(canonicalKeys).size,catalog.length);
+ const catalogIds=new Set(catalog.map(item=>item.id));
+ assert.equal(new Set(sets.map(s=>s.id)).size,sets.length);
+ for(const set of sets){
+  assert.equal(new Set(set.memberIds).size,set.memberIds.length,set.id);
+  for(const id of set.memberIds)assert.ok(catalogIds.has(id),`${set.id}: ${id}`);
+ }
 });
 test('quest Items label without a colon still binds only its exact reward',()=>{
  const p=parseFarmReviewPage(`<div id="page-content">${tabs(['Acquire'],[panel('Acquire','blood-sorceress','scarlet-sorceress-0-ac').replace('<strong>Items:</strong>','<strong>Items</strong>')])}</div>`,url);

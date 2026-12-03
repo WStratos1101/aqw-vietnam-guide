@@ -1,6 +1,6 @@
 import type { RichBlock, RichRun } from "../types/content";
 import { CopyCommand } from "./Interactions";
-function Runs({ runs }: { runs: RichRun[] }) {
+function Runs({ runs, canonSources = false }: { runs: RichRun[]; canonSources?: boolean }) {
   return (
     <>
       {runs.map((run, i) => {
@@ -8,11 +8,12 @@ function Runs({ runs }: { runs: RichRun[] }) {
         if (run.bold) text = <strong>{text}</strong>;
         if (run.italic) text = <em>{text}</em>;
         if (run.sup) text = <sup>{text}</sup>;
-        return run.href && !/^https?:/.test(run.href) ? (
+        const externalLink = run.href?.startsWith("https://");
+        return run.href && (!/^https?:/.test(run.href) || (canonSources && externalLink)) ? (
           <a
             key={i}
             href={run.href}
-            {...(/^https?:/.test(run.href)
+            {...(externalLink
               ? { target: "_blank", rel: "noreferrer" }
               : {})}
           >
@@ -41,11 +42,17 @@ export function RichContent({
   depth = 0,
   parentId,
   grouped = false,
+  sceneHeadings = false,
+  canonSources = false,
+  literaryChapters = false,
 }: {
   blocks: RichBlock[];
   depth?: number;
   parentId?: string;
   grouped?: boolean;
+  sceneHeadings?: boolean;
+  canonSources?: boolean;
+  literaryChapters?: boolean;
 }) {
   if (depth === 0 && !grouped && parentId) {
     const groups: RichBlock[][] = [];
@@ -69,7 +76,8 @@ export function RichContent({
               key={group[0].id}
               aria-label={`Chi tiết ${index + 1}`}
             >
-              <RichContent blocks={group} grouped parentId={parentId} />
+              <RichContent blocks={group} grouped parentId={parentId}
+                sceneHeadings={sceneHeadings} canonSources={canonSources} literaryChapters={literaryChapters} />
             </section>
           ))}
         </div>
@@ -136,16 +144,20 @@ export function RichContent({
       .join("")
       .trim();
     if (block.type === "heading") {
-      const Heading = plain.length > 140 ? "p" : "h3";
+      const Heading = literaryChapters ? (block.level === 3 ? "h2" : "h3") : plain.length > 140 ? "p" : sceneHeadings && block.level === 4 ? "h4" : "h3";
       rendered.push(
         <Heading id={block.id} key={block.id}>
-          <Runs runs={block.runs} />
+          <Runs runs={block.runs} canonSources={canonSources} />
         </Heading>,
       );
     } else {
+      if (literaryChapters && block.runs.length === 0) {
+        rendered.push(<span key={block.id} id={block.id} aria-hidden="true" />);
+        continue;
+      }
       rendered.push(
         <p key={block.id} id={block.id}>
-          <Runs runs={block.runs} />
+          <Runs runs={block.runs} canonSources={canonSources} />
         </p>,
       );
       const command = knownCommands.has(plain) ? plain : plain.split(/\s+/)[0];

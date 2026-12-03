@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
 import { applyBatch007FarmRecovery } from '../scripts/lib/farm-batch007-recovery.mjs';
 import { mainWorkflowTasks } from '../src/lib/farm-workflows.mjs';
 import { validateFarmV2 } from '../src/lib/farm-v2.mjs';
@@ -43,22 +44,36 @@ test('boosts distinguish armor, weapons, helms, and class skills without a fabri
  assert.equal(item('archmaster-of-awe-battle-armblades').boosts[0].kind,'damageToAll');
  assert.equal(item('archmaster-of-awe').boosts[0].kind,'damageToTagged');
 });
-test('generated catalog validates, preserves all outside-target records, and contains the canonical overlay',()=>{
- const catalog=read('src/content/farm/catalog-v2.generated.json');assert.deepEqual(validateFarmV2(catalog),[]);
- const old=read('artifacts/qa/batch-007/catalog-before.json'), ids=new Set(recovery.records.map(r=>r.id));
- assert.deepEqual(catalog.items.filter(i=>!ids.has(i.id)),old.items.filter(i=>!ids.has(i.id)));
- for(const i of preview)assert.deepEqual(catalog.items.find(x=>x.id===i.id),i);
+test('Batch 007 release preserves outside-target records and contains the canonical overlay',()=>{
+ const beforeRelease=read('artifacts/qa/batch-007/catalog-before.json');
+ // The next batch retained the complete released catalog and quest registry.
+ const released=read('artifacts/qa/batch-008/catalog-before.json');
+ assert.deepEqual(validateFarmV2(released),[]);
+ assert.deepEqual(validateFarmV2(read('src/content/farm/catalog-v2.generated.json')),[]);
+ assert.deepEqual(released.items.map(i=>i.id),beforeRelease.items.map(i=>i.id));
+ const changed = beforeRelease.items.filter((item,index)=>!isDeepStrictEqual(item,released.items[index])).map(item=>item.id);
+ assert.deepEqual(changed.sort(),recovery.records.map(record=>record.id).sort());
+ for(const item of preview)assert.deepEqual(released.items.find(row=>row.id===item.id),item);
 });
 
-test('generated shared quest records stay intact; only seven target material purchase gates change',()=>{
- const actual=read('src/content/farm/quest-workflows.generated.json');
- assert.deepEqual(actual.quests,registry.quests);
- const changed=Object.keys(registry.materials).filter(id=>JSON.stringify(actual.materials[id])!==JSON.stringify(registry.materials[id]));
- const expected=recovery.records.filter(r=>r.routes.some(p=>p.shopGate)).map(r=>r.id);
+test('Batch 007 release preserves shared quests and updates only seven material purchase gates',()=>{
+ const releasedRegistry=read('artifacts/qa/batch-008/registry-before.json');
+ const questIds=[...new Set([...Object.keys(releasedRegistry.quests),...Object.keys(registry.quests)])];
+ assert.deepEqual(questIds.filter(id=>!isDeepStrictEqual(releasedRegistry.quests[id],registry.quests[id])),[]);
+ const materialIds=[...new Set([...Object.keys(releasedRegistry.materials),...Object.keys(registry.materials)])];
+ const changed=materialIds.filter(id=>!isDeepStrictEqual(releasedRegistry.materials[id],registry.materials[id]));
+ const expected=recovery.records.filter(record=>record.routes.some(route=>route.shopGate)).map(record=>record.id);
+ assert.equal(expected.length,7);
  assert.deepEqual(changed.sort(),expected.sort());
- const catalog=read('src/content/farm/catalog-v2.generated.json');
+ const released=read('artifacts/qa/batch-008/catalog-before.json');
  for(const id of changed){
-  const tasks=actual.materials[id].tasks, route=catalog.items.find(i=>i.id===id).acquisitionRoutes[0];
-  for(const t of route.completionTasks) assert.ok(tasks.some(q=>q.id===t.id && JSON.stringify(q.preconditions)===JSON.stringify(t.preconditions)));
+  const tasks=releasedRegistry.materials[id].tasks;
+  const record=recovery.records.find(row=>row.id===id);
+  for(const patch of record.routes.filter(route=>route.shopGate)){
+   const route=released.items.find(item=>item.id===id).acquisitionRoutes.find(row=>row.id===patch.id);
+   assert.ok(route.completionTasks.length,id);
+   for(const task of route.completionTasks)
+    assert.ok(tasks.some(row=>row.id===task.id&&isDeepStrictEqual(row.preconditions,task.preconditions)),id);
+  }
  }
 });

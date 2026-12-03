@@ -13,5 +13,32 @@
     "batara-kala":{"status":"needs_verification","sourceUrl":"https://aqwwiki.wikidot.com/batara-kala","notes":"Devour and Vulnerable explicitly ignore Focus; Mace Slam only states AoE 4, no explicit Focus rule."},
     "ultra-iara":{"status":"needs_verification","sourceUrl":"https://aqwwiki.wikidot.com/ultra-iara-monster","notes":"Lullaby ignores Focus; Auto Attack Focus behavior and role assignment not specified. Web source redirects; cached exact page retained."}
   },
+  "activeFieldReviews": [
+    {
+      "boss": "ultra-ezrajal",
+      "skillId": "counter",
+      "sourceUrl": "https://aqwwiki.wikidot.com/ultra-ezrajal-monster",
+      "activation": "Counter Cast niệm 2 giây trước khi Ezrajal dùng Counter Attack.",
+      "bossEffects": [
+        "Counter Attack vô hiệu hóa sát thương nhận vào và phản lại người tấn công trong 6 giây."
+      ]
+    },
+    {
+      "boss": "ultra-engineer",
+      "skillId": "drone-counter",
+      "sourceUrl": "https://aqwwiki.wikidot.com/defense-drone",
+      "activation": "Mỗi 20 giây, Defense Drone niệm 2 giây rồi tự áp dụng Counter Attack.",
+      "bossEffects": [
+        "Counter Attack phản sát thương lại người tấn công trong 6 giây."
+      ]
+    },
+    {
+      "boss": "ultra-nulgath",
+      "skillId": "contracts",
+      "sourceUrl": "https://aqwwiki.wikidot.com/nulgath-the-archfiend",
+      "activation": "Hồi chiêu 7 giây.",
+      "damage": "Chưa xác minh giá trị sát thương."
+    }
+  ],
   "attackConflicts":[{"boss":"ultra-drago","skillId":"judgement","sourceUrl":"https://aqwwiki.wikidot.com/king-drago-monster","confidenceStatus":"conflicting","notes":"Judged Type table says Physical; attack Notes say true damage. No numerical Damage is published. Preserve both claims; never choose a damage value or type silently."}]
 }

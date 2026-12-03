@@ -1,0 +1,402 @@
+{
+  "reviewedAt": "2026-11-30",
+  "items": {
+    "legion-undead-spawn": {
+      "url": "https://aqwwiki.wikidot.com/legion-undead-spawn",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/legion-undead-spawn.html",
+      "sourceHash": "9cf9540a53edfecdfae3d4219c6a2ba80cb23faf0f31124a4e21e3253e9517bb",
+      "boostExcerpt": "15% more damage to all monsters",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 15
+        }
+      ]
+    },
+    "lesser-hollowborn-caladbolg": {
+      "url": "https://aqwwiki.wikidot.com/lesser-hollowborn-caladbolg",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/lesser-hollowborn-caladbolg.html",
+      "sourceHash": "8dccae14846ae5ef1d044c5aa9a8a95f6435b6882338c59de44bcd9c4fe3a110",
+      "boostExcerpt": "45% more damage to all monsters",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 45
+        }
+      ]
+    },
+    "locks-of-the-doomlord": {
+      "url": "https://aqwwiki.wikidot.com/locks-of-the-doomlord",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/locks-of-the-doomlord.html",
+      "sourceHash": "08007f8f0b902d13643cc618eda363124c59ef79e1cd13df2606c66a0e262057",
+      "boostExcerpt": "15% more damage to any monster, and gives 25% more class points, XP, gold, and rep",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 15
+        },
+        {
+          "kind": "classPoints",
+          "percent": 25
+        },
+        {
+          "kind": "experience",
+          "percent": 25
+        },
+        {
+          "kind": "gold",
+          "percent": 25
+        },
+        {
+          "kind": "reputation",
+          "percent": 25
+        }
+      ]
+    },
+    "malgor-s-shadowflame-blade": {
+      "url": "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade",
+      "sourceFile": "content-sources/farm/review/wiki/malgor-s-shadowflame-blade.html",
+      "sourceHash": "3bb6f7a24b3c95bf82516c809679503ded553fe77ad1bfc87c59bfa0bc5e04a7",
+      "boostExcerpt": "51% more damage to all monsters",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51
+        }
+      ]
+    },
+    "miraculous-orb-of-divination": {
+      "url": "https://aqwwiki.wikidot.com/miraculous-orb-of-divination",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/miraculous-orb-of-divination.html",
+      "sourceHash": "d95a1b48a06f5f266523a18ca22b4a601143841d2ab8889fb7f6013717f79684",
+      "boostExcerpt": "25% bonus to Class Points, EXP, Gold, and Reputation",
+      "boosts": [
+        {
+          "kind": "classPoints",
+          "percent": 25
+        },
+        {
+          "kind": "experience",
+          "percent": 25
+        },
+        {
+          "kind": "gold",
+          "percent": 25
+        },
+        {
+          "kind": "reputation",
+          "percent": 25
+        }
+      ]
+    },
+    "mystical-devotee-of-mana": {
+      "url": "https://aqwwiki.wikidot.com/mystical-devotee-of-mana",
+      "sourceFile": "content-sources/farm/review/wiki/mystical-devotee-of-mana.html",
+      "sourceHash": "a5af224697dd0f2da707a825895839210e6f2eab53822882c3f96e0a88015780",
+      "boostExcerpt": "40% more damage to Elemental Monsters",
+      "boosts": [
+        {
+          "kind": "damageToTagged",
+          "percent": 40,
+          "targets": [
+            "Elemental"
+          ]
+        }
+      ]
+    },
+    "necrotic-blade-of-the-underworld": {
+      "url": "https://aqwwiki.wikidot.com/necrotic-blade-of-the-underworld",
+      "sourceFile": "content-sources/farm/review/wiki/necrotic-blade-of-the-underworld.html",
+      "sourceHash": "e7b7c1b49d2df2a78417475eaf6964d2d27f48e015cdf8f7fefcdee915b9c749",
+      "boostExcerpt": "51% more damage to all monsters and gives 25% more gold",
+      "boosts": [
+        {
+          "kind": "damageToAll",
+          "percent": 51
+        },
+        {
+          "kind": "gold",
+          "percent": 25
+        }
+      ]
+    },
+    "legion-revenant-class": {
+      "url": "https://aqwwiki.wikidot.com/legion-revenant-class",
+      "sourceFile": "content-sources/class-wiki/legion-revenant-class.html",
+      "sourceHash": "780eb0711d35cd7b573a2da6fe0f9dcc060daaaa700170c3c553875ca44c5911"
+    },
+    "lightcaster-class": {
+      "url": "https://aqwwiki.wikidot.com/lightcaster-class",
+      "sourceFile": "content-sources/class-wiki/lightcaster-class.html",
+      "sourceHash": "0e1fbc45372371fef1259adc1dbac64da4c6d55af04897aa9e9a19ca6c4eed51"
+    },
+    "lich-class": {
+      "url": "https://aqwwiki.wikidot.com/lich-class",
+      "sourceFile": "content-sources/class-wiki/lich-class.html",
+      "sourceHash": "808a3592d1c1768fd04ef3bc9e6b394a327e71ad33b80e6bdcbf6ab3c1c3b1cf"
+    },
+    "lord-of-order-quest": {
+      "url": "https://aqwwiki.wikidot.com/lord-of-order-quest",
+      "sourceFile": "content-sources/class-wiki/lord-of-order-quest.html",
+      "sourceHash": "7c0acada21102831d659776e6e68345785fd25fcbafa24be442093210d963776"
+    },
+    "martial-artist-class": {
+      "url": "https://aqwwiki.wikidot.com/martial-artist-class",
+      "sourceFile": "content-sources/class-wiki/martial-artist-class.html",
+      "sourceHash": "0f94172625dd9d2c330a6f5ae323b638aa106ad0a2aeda78e87d6bc401367f98"
+    },
+    "naval-commander-class": {
+      "url": "https://aqwwiki.wikidot.com/naval-commander-class",
+      "sourceFile": "content-sources/class-wiki/naval-commander-class.html",
+      "sourceHash": "901ee9f7e6c1671c14b7422c3ad22da0b0e234a97fef1ed6fa06431ad8ad9354"
+    },
+    "mythic-elemental-warrior-class": {
+      "url": "https://aqwwiki.wikidot.com/mythic-elemental-warrior-class",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/mythic-elemental-warrior-class.html",
+      "sourceHash": "7e33f400fed22d33748e72544c25d3671e8ba8f2e8187d12db42824771b965b1"
+    },
+    "necrotic-bow-of-the-shadow": {
+      "url": "https://aqwwiki.wikidot.com/necrotic-bow-of-the-shadow",
+      "sourceFile": "content-sources/farm/review/wiki/necrotic-bow-of-the-shadow.html",
+      "sourceHash": "e01c23fe6ac06b783e85fadd34bae4263e9b0b0f9d70524b11fdf69e9390bf3d"
+    },
+    "necrotic-broadsword-of-bane": {
+      "url": "https://aqwwiki.wikidot.com/necrotic-broadsword-of-bane",
+      "sourceFile": "content-sources/farm/review/wiki/necrotic-broadsword-of-bane.html",
+      "sourceHash": "3c9846b5ca54dc5776c11d4ed9ac4f0af28c28b29032c0fb284e5307801bbb41"
+    },
+    "necrotic-daggers-of-destruction": {
+      "url": "https://aqwwiki.wikidot.com/necrotic-daggers-of-destruction",
+      "sourceFile": "content-sources/farm/review/wiki/necrotic-daggers-of-destruction.html",
+      "sourceHash": "68bc6f696e74f3f9da269d080ee6a9f8eab692bdd85e0806f8498160d994057e"
+    },
+    "necrotic-scythe-of-scourge": {
+      "url": "https://aqwwiki.wikidot.com/necrotic-scythe-of-scourge",
+      "sourceFile": "content-sources/farm/review/wiki/necrotic-scythe-of-scourge.html",
+      "sourceHash": "308c75f137b5edfb88b9fd63aa93f55d95351b1f83d9f59cc117965c88244e60"
+    },
+    "lineage-of-devastation": {
+      "url": "https://aqwwiki.wikidot.com/lineage-of-devastation",
+      "sourceFile": "content-sources/farm/equipment-sets/wiki/lineage-of-devastation.html",
+      "sourceHash": "d881edb7f580723e5e93f30202be621e696b4bbb6e88eeb47ccbf91215f9a0cc"
+    }
+  },
+  "lineageQuests": {
+    "url": "https://aqwwiki.wikidot.com/dage-the-evil-s-champion-quests",
+    "sourceFile": "content-sources/farm/equipment-sets/seed-research/dage-the-evil-s-champion-quests.html",
+    "sourceHash": "180307adf11a111faecac76ba6e13b2803f28c7ea7f1b1d2e663fb432ca4776e"
+  },
+  "lightMerge": {
+    "url": "https://aqwwiki.wikidot.com/light-merge",
+    "sourceFile": "content-sources/farm/external-guide-evidence/wiki/light-merge.html",
+    "sourceHash": "13514aa864b6ee86f052af2686b4aa2e8391317e2c126c56f472d9c07eec9184"
+  },
+  "doomMerge": {
+    "url": "https://aqwwiki.wikidot.com/doom-merge-1",
+    "chains": {
+      "necrotic-bow-of-the-shadow": [
+        {
+          "item": "Bow to the Shadows",
+          "inputs": [
+            [
+              "DoomSquire Weapon Kit",
+              1,
+              "doomsquire-weapon-kit"
+            ],
+            [
+              "Reprehensible Rhodium of Doom",
+              1,
+              "reprehensible-rhodium-of-doom"
+            ],
+            [
+              "Undead Energy",
+              17,
+              "undead-energy"
+            ],
+            [
+              "Dark Spirit Orb",
+              13,
+              "dark-spirit-orb"
+            ],
+            [
+              "Corrupt Spirit Orb",
+              1,
+              "corrupt-spirit-orb"
+            ],
+            [
+              "Diabolical Aura",
+              1,
+              "diabolical-aura"
+            ]
+          ]
+        },
+        {
+          "item": "ShadowBow of the Shadows",
+          "inputs": [
+            [
+              "DoomSoldier Weapon Kit",
+              1,
+              "doomsoldier-weapon-kit"
+            ],
+            [
+              "Dark Energy (Misc)",
+              50,
+              "dark-energy-misc"
+            ],
+            [
+              "Corrupt Spirit Orb",
+              1,
+              "corrupt-spirit-orb"
+            ]
+          ]
+        }
+      ],
+      "necrotic-broadsword-of-bane": [
+        {
+          "item": "Broadsword of Bane",
+          "inputs": [
+            [
+              "DoomSquire Weapon Kit",
+              1,
+              "doomsquire-weapon-kit"
+            ],
+            [
+              "Calamitous Chromium of Doom",
+              1,
+              "calamitous-chromium-of-doom"
+            ],
+            [
+              "Dark Spirit Orb",
+              20,
+              "dark-spirit-orb"
+            ],
+            [
+              "Corrupt Spirit Orb",
+              1,
+              "corrupt-spirit-orb"
+            ],
+            [
+              "Diabolical Aura",
+              1,
+              "diabolical-aura"
+            ]
+          ]
+        },
+        {
+          "item": "Shadow Broadsword of Bane",
+          "inputs": [
+            [
+              "DoomSoldier Weapon Kit",
+              1,
+              "doomsoldier-weapon-kit"
+            ],
+            [
+              "Ominous Aura",
+              1,
+              "ominous-aura"
+            ],
+            [
+              "Corrupt Spirit Orb",
+              1,
+              "corrupt-spirit-orb"
+            ]
+          ]
+        }
+      ],
+      "necrotic-daggers-of-destruction": [
+        {
+          "item": "Daggers of Destruction",
+          "inputs": [
+            [
+              "DoomSquire Weapon Kit",
+              1,
+              "doomsquire-weapon-kit"
+            ],
+            [
+              "Accursed Arsenic of Doom",
+              1,
+              "accursed-arsenic-of-doom"
+            ],
+            [
+              "Dark Spirit Orb",
+              50,
+              "dark-spirit-orb"
+            ]
+          ]
+        },
+        {
+          "item": "Shadow Daggers of Destruction",
+          "inputs": [
+            [
+              "DoomSoldier Weapon Kit",
+              1,
+              "doomsoldier-weapon-kit"
+            ],
+            [
+              "Ominous Aura",
+              1,
+              "ominous-aura"
+            ]
+          ]
+        }
+      ],
+      "necrotic-scythe-of-scourge": [
+        {
+          "item": "Scythe of Scourge",
+          "inputs": [
+            [
+              "DoomSquire Weapon Kit",
+              1,
+              "doomsquire-weapon-kit"
+            ],
+            [
+              "Pernicious Palladium of Doom",
+              1,
+              "pernicious-palladium-of-doom"
+            ],
+            [
+              "Undead Energy",
+              10,
+              "undead-energy"
+            ],
+            [
+              "Dark Spirit Orb",
+              10,
+              "dark-spirit-orb"
+            ],
+            [
+              "Corrupt Spirit Orb",
+              2,
+              "corrupt-spirit-orb"
+            ]
+          ]
+        },
+        {
+          "item": "ShadowScythe of Scourge",
+          "inputs": [
+            [
+              "DoomSoldier Weapon Kit",
+              1,
+              "doomsoldier-weapon-kit"
+            ],
+            [
+              "Dark Spirit Orb",
+              150,
+              "dark-spirit-orb"
+            ],
+            [
+              "Ominous Aura",
+              2,
+              "ominous-aura"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "letItBurn": {
+    "url": "https://aqwwiki.wikidot.com/legion-bonfire-s-quest",
+    "sourceFile": "content-sources/farm/equipment-sets/wiki/legion-bonfire-s-quest.html",
+    "sourceHash": "f36e46a657e8640fce3cf4b2a2f674038d793fa992dfa8d904d6456d47247e01"
+  }
+}

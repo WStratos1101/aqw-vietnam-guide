@@ -1,0 +1,37 @@
+[
+  {
+    "id": "drakath-s-quests:nigh-invincible",
+    "name": "Nigh Invincible",
+    "npc": "Drakath (NPC)",
+    "location": "Deadlines",
+    "sectionIdentity": "nav-8/panel-9",
+    "anchor": "Dead",
+    "destination": {
+      "url": "https://aqwwiki.wikidot.com/drakath-s-quests",
+      "sourceFile": "content-sources/farm/source-recovery/wiki/drakath-s-quests.html",
+      "sourceHash": "41a317bcc195ef351b02163e0d86925c301ccd403940fc0116bb0230ca79dc80"
+    },
+    "dependent": {
+      "url": "https://aqwwiki.wikidot.com/tara-s-quests",
+      "location": "World's Core"
+    }
+  },
+  {
+    "id": "varga-s-quests:elite-it-to-beat-it",
+    "name": "Elite It to Beat It",
+    "npc": "Varga (NPC)",
+    "location": "War Training",
+    "sectionIdentity": "nav-3/panel-9",
+    "anchor": "WarTrain",
+    "destination": {
+      "url": "https://aqwwiki.wikidot.com/varga-s-quests",
+      "sourceFile": "content-sources/farm/source-recovery/wiki/varga-s-quests.html",
+      "sourceHash": "9cd7d05d856f6d5b0e603e51cc43f321d27b8e4780e77e7868565589c102c780"
+    },
+    "dependent": {
+      "url": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+      "location": "War Training",
+      "id": "galanoth-s-quests:the-goddess-of-war"
+    }
+  }
+]

@@ -192,3 +192,21 @@ The repo's `scripts/build-farm-v2.mjs` is the data generator, not a coverage-v1 
 - 20 ID, đủ 327 khóa gốc. Audit sau có 167 complete, 158 in_progress, 2 missing và 0 UNOBSERVED. Hai Boost missing chuyển complete, 16 khóa missing khác chuyển in_progress với nguồn route hoặc shop, và hai khóa Merge có chứng cứ N/A. Thêm 14 khóa complete. [Báo cáo](BATCH-019.md) · [Sổ bằng chứng](BATCH-019-evidence.csv) · [Audit sau](audits/batch-019-after/coverage-all.json)
 - Sáu Boost có nguồn dương tính và 20/20 ảnh local đã kiểm tra. Còn 14 Boost âm tính, Base Level, availability trong client và nguyên liệu một số nhánh, gồm quest coin của Dwobo.
 - Targeted 34/34, TypeScript chạy lại, lint và production build cô lập đạt. Chromium và WebKit không khởi chạy được nên QA tổng FAIL. Checkpoint chính thức PARTIAL / QA FAIL. Batch tiếp theo theo manifest là 020.
+
+## BATCH 020 — PARTIAL (2026-11-30)
+
+- 20 ID, 310 khóa gốc. Audit sau có 153 complete, 129 in_progress, 4 missing, 2 N/A và 22 UNOBSERVED. Xác minh 15 Boost có nguồn dương tính, bổ sung chi phí của hai biến thể Goliath và chứng minh N/A ở ba giao dịch Merge. Scanner vẫn báo ba khóa Merge thiếu quest. 22 khóa UNOBSERVED là liên kết quest trực tiếp đã bỏ khỏi Image of Dage. [Báo cáo](BATCH-020.md) · [Sổ bằng chứng](BATCH-020-evidence.csv) · [Audit sau](audits/batch-020-after/coverage-all.json)
+- Còn Rarity hiện hành của Heroic Naval Commander, 5 Boost thiếu nguồn, 5 Membership, 18 Base Level, availability trong client và các nhánh nguyên liệu hoặc điều kiện sở hữu. Cả 20 ảnh local đã xác nhận theo snapshot, hash và decode. Kiểm tra tĩnh đạt 20/20 trang prerender.
+- Targeted 5/5, TypeScript, lint và production build cô lập đạt. Suite liên quan 83/86, còn ba lỗi baseline. Chromium và WebKit bị chặn khi khởi chạy. Trạng thái PARTIAL / QA FAIL. Mục kế tiếp theo manifest là 021.
+
+## BATCH 021 — PARTIAL (2026-11-30)
+
+- 20 ID, 344 khóa gốc. Audit sau có 216 complete, 116 in_progress, 5 missing, 6 N/A và 1 UNOBSERVED. Có 5 khóa phát sinh của Avatar's Rage. 12 Boost thiếu có chứng cứ dương tính và 3 Availability thiếu đã có tuyến shop. Legion Forge Visor có chứng cứ N/A cho quest nhận trực tiếp và scanner còn báo missing. [Báo cáo](BATCH-021.md) · [Sổ bằng chứng](BATCH-021-evidence.csv) · [Audit sau](audits/batch-021-after/coverage-all.json)
+- Còn Rarity của bốn Class, tám Boost chưa có chứng cứ, Base Level và availability ở các ID trong báo cáo, tổng các cây phụ thuộc, hai nhánh Kathool và khóa audit cũ UNOBSERVED. Đã kiểm tra 20/20 ảnh local và 20/20 trang prerender.
+- Targeted 5/5, TypeScript, lint, build cô lập và kiểm tra Happy DOM sáu trang đạt. Suite liên quan 33/37 với bốn lỗi baseline. Chromium và WebKit không khởi chạy được. QA FAIL. Mục kế tiếp theo manifest là 022.
+
+## BATCH 022 — PARTIAL (2026-11-30)
+
+- 20 ID và đủ 298 khóa. Audit sau ghi 162 complete, 118 in_progress, 12 missing và 6 N/A; không có UNOBSERVED. Bảy Boost và cây OR sáu quest Daily của Lineage of Devastation chuyển complete. Năm khóa Merge có bằng chứng N/A cho quest nhận trực tiếp và scanner còn báo missing. [Báo cáo](BATCH-022.md) · [Sổ bằng chứng](BATCH-022-evidence.csv) · [Audit sau](audits/batch-022-after/coverage-all.json)
+- Còn 7 Rarity Class, 13 Boost thiếu chứng cứ, 18 Base Level, 20 Availability và các nguồn farm/gate của 16 tuyến có nguyên liệu in_progress. Đã kiểm 72 panel quest, 20 ảnh local và 20 ảnh trong prerender. [Sổ ảnh](BATCH-022-image-audit.csv)
+- Targeted 4/4, TypeScript, lint, production build cô lập và Happy DOM 20/20 đạt. Suite liên quan 87/91 với bốn lỗi đã tái hiện ở baseline. Chromium và WebKit dừng khi khởi chạy. QA FAIL. Mục kế tiếp theo manifest là 023.

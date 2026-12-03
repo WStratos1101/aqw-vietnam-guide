@@ -73,3 +73,35 @@
 .lore-extra-regions h3{margin:0 0 .4rem;font-size:1.25rem}
 .lore-extra-regions p{margin-bottom:1rem;color:var(--muted)}
 .lore-atlas,.lore-map-frame{min-width:0;max-width:100%}
+
+#lore-region-canon {
+  max-width: 48rem;
+  margin-block-start: clamp(2rem, 4vw, 3.5rem);
+}
+
+#lore-region-canon h2 {
+  margin-block-end: 1rem;
+  font-size: clamp(1.5rem, 3.25vw, 2.625rem);
+  line-height: 1.18;
+}
+
+#lore-region-canon p {
+  margin-block: 0 0.9rem;
+  text-align: start;
+}
+
+#lore-region-canon figure {
+  margin: 1.4rem 0;
+}
+
+#lore-region-canon img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+#lore-region-canon figcaption {
+  margin-block-start: 0.5rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}

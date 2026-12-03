@@ -87,9 +87,25 @@ test('skill boundary normalizes null and validates enum, effects, phase and Focu
  }
 });
 
-test('generated registries retain the pre-migration non-Thaluneth data',async()=>{
+test('generated registries retain pre-migration data outside the verified Phase 02A Ultra fields',async()=>{
+ const reviewed=JSON.parse(await fs.readFile(new URL('./phase-02a-legacy-ultra.json',import.meta.url),'utf8'));
  for(const [file,expected] of Object.entries(baseline.preMigration.registryHashes)){
-  assert.equal(crypto.createHash('sha256').update(await fs.readFile(file)).digest('hex'),expected,file);
+  let bytes=await fs.readFile(file);
+  if (file.endsWith('/inspection.json')) {
+   const data=JSON.parse(bytes);
+   for (const {boss,id,values} of reviewed.inspection) {
+    Object.assign(data[boss].activeSkills.find(row=>row.id===id),values);
+   }
+   bytes=JSON.stringify(data,null,2)+'\n';
+  }
+  if (file.endsWith('/recovery.json')) {
+   const data=JSON.parse(bytes);
+   const kasuko=data.bosses.find(row=>row.id==='kasuko');
+   kasuko.questRequirements=[];
+   kasuko.sources=kasuko.sources.filter(source=>source.id!=='quest-access');
+   bytes=JSON.stringify(data,null,2)+'\n';
+  }
+  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),expected,file);
  }
  assert.equal(api.ultraBosses.filter(b=>b.slug==='ultra-thaluneth').length,1);
 });

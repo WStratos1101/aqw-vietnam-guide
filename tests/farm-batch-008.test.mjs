@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { isDeepStrictEqual } from 'node:util';
 import { applyBatch008FarmRecovery } from '../scripts/lib/farm-batch008-recovery.mjs';
 import { validateFarmV2, routesFor } from '../src/lib/farm-v2.mjs';
 const read = p => JSON.parse(fs.readFileSync(p));
@@ -67,15 +68,34 @@ test('Champion Ender receives one chosen reward with non-member Voucher and one 
  assert.equal(r.questGraph.filter(n => n.display === 'stepper').length, 1);
  assert.equal(r.directMaterials.find(x => x.name.startsWith('Voucher')).wikiUrl, 'https://aqwwiki.wikidot.com/voucher-of-nulgath-non-mem');
 });
-test('production catalog preserves every outside-target item and original shared quest', () => {
- const actual = read('src/content/farm/catalog-v2.generated.json'), old = read('artifacts/qa/batch-008/catalog-before.json');
- assert.deepEqual(validateFarmV2(actual), []);
- const ids = new Set(recovery.records.map(r => r.id));
- assert.deepEqual(actual.items.filter(i => !ids.has(i.id)), old.items.filter(i => !ids.has(i.id)));
- for (const i of items) assert.deepEqual(actual.items.find(x => x.id === i.id), i);
- const generated = read('src/content/farm/quest-workflows.generated.json');
- for (const [id, q] of Object.entries(oldRegistry.quests)) assert.deepEqual(generated.quests[id], q, id);
- assert.equal(Object.keys(generated.quests).length - Object.keys(oldRegistry.quests).length, 10);
+test('Batch 008 release preserves every outside-target item and original shared quest', () => {
+ const beforeRelease=read('artifacts/qa/batch-008/catalog-before.json');
+ const released=read('artifacts/qa/batch-009/catalog-before.json');
+ const releasedRegistry=read('artifacts/qa/batch-009/registry-before.json');
+ const expected=structuredClone(beforeRelease);
+ const expectedRegistry=structuredClone(oldRegistry);
+ applyBatch008FarmRecovery(expected.items,expectedRegistry,recovery);
+ assert.deepEqual(validateFarmV2(released),[]);
+ assert.deepEqual(validateFarmV2(read('src/content/farm/catalog-v2.generated.json')),[]);
+ assert.deepEqual(released.items.map(item=>item.id),beforeRelease.items.map(item=>item.id));
+ const changed=beforeRelease.items.filter((item,index)=>!isDeepStrictEqual(item,released.items[index])).map(item=>item.id);
+ assert.deepEqual(changed.sort(),recovery.records.map(record=>record.id).sort());
+ assert.deepEqual(released.items.filter((item,index)=>!isDeepStrictEqual(item,expected.items[index])).map(item=>item.id),[]);
+ for(const item of items)assert.deepEqual(released.items.find(row=>row.id===item.id),item);
+ for(const [id,quest] of Object.entries(oldRegistry.quests))assert.deepEqual(releasedRegistry.quests[id],quest,id);
+ assert.deepEqual(Object.keys(releasedRegistry.quests).filter(id=>!oldRegistry.quests[id]).sort(),[
+  'altar-of-caladbolg-s-quest:pay-homage-to-caladbolg',
+  'crulon-s-quests:armor-of-zular',
+  'lady-celestia-s-quests:seal-of-darkness',
+  'lady-celestia-s-quests:seal-of-light',
+  'valencia-s-quests:find-the-blade',
+  'valencia-s-quests:find-the-handle',
+  'valencia-s-quests:find-the-hilt',
+  'valencia-s-quests:find-the-runes',
+  'valencia-s-quests:find-the-stonewrit',
+  'virgil-s-quests:circles-of-fate',
+ ]);
+ for(const [id,quest] of Object.entries(expectedRegistry.quests))assert.deepEqual(releasedRegistry.quests[id],quest,id);
 });
 test('all twenty existing images have exact-page provenance and matching bytes', () => {
  const images = read('artifacts/qa/batch-008/images.json'); assert.equal(images.length, 20);

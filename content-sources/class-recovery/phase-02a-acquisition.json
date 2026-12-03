@@ -1,0 +1,100 @@
+{
+  "reviewedAt": "2026-12-01",
+  "shops": [
+    {
+      "classId": "sentinel",
+      "methodId": "sentinel-shop-2",
+      "url": "https://aqwwiki.wikidot.com/3rd-upholder",
+      "shopName": "3rd Upholder",
+      "map": "Book of Lore",
+      "npc": null,
+      "prerequisite": "Must have purchased membership between October 1 and October 31, 2011."
+    },
+    {
+      "classId": "sentinel",
+      "methodId": "sentinel-shop-11",
+      "url": "https://aqwwiki.wikidot.com/12th-upholder",
+      "shopName": "12th Upholder",
+      "map": "Book of Lore",
+      "npc": null,
+      "prerequisite": "Must have had active membership expiring on or after November 2, 2020."
+    },
+    {
+      "classId": "calendar-paladin-chronomancer",
+      "methodId": "paladin-chronomancer-class-shop-1",
+      "url": "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+      "shopName": "2023 Collector's Calendar",
+      "map": "Book of Lore",
+      "npc": null,
+      "prerequisite": "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart."
+    },
+    {
+      "classId": "calendar-obsidian-paladin-chronomancer",
+      "methodId": "obsidian-paladin-chronomancer-class-merge-1",
+      "url": "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+      "shopName": "2023 Collector's Calendar",
+      "map": "Book of Lore",
+      "npc": null,
+      "prerequisite": "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart."
+    },
+    {
+      "classId": "calendar-obsidian-paladin-chronomancer",
+      "methodId": "obsidian-paladin-chronomancer-class-merge-2",
+      "url": "https://aqwwiki.wikidot.com/2023-timelock-key-shop",
+      "shopName": "2023 Timelock Key (Shop)",
+      "map": "HeroMart",
+      "npc": "Stryche",
+      "prerequisite": "Must have the 2023 Timelock Key (Misc) in your inventory."
+    },
+    {
+      "classId": "calendar-chrono-shadowhunter",
+      "methodId": "chrono-shadowhunter-merge-2",
+      "url": "https://aqwwiki.wikidot.com/2024-timelock-key-shop",
+      "shopName": "2024 Timelock Key (Shop)",
+      "map": "HeroMart",
+      "npc": "Stryche",
+      "prerequisite": "Must have the 2024 Timelock Key (Misc) in your inventory."
+    }
+  ],
+  "quest": {
+    "classId": "yami-no-ronin-ynr",
+    "methodId": "yami-no-ronin-class-quest-0",
+    "url": "https://www.aq.com/gamedesignnotes/yaminoroninclass-7858",
+    "questSource": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests#Yami",
+    "prerequisite": "Complete Defeat the Underfiend to access the Yami no Ronin quest chain.",
+    "materials": [
+      [
+        "Yokai Sword Scroll",
+        1
+      ],
+      [
+        "Blademaster Sword Scroll",
+        1
+      ]
+    ]
+  },
+  "partialLevels": [
+    {
+      "classId": "deathknight-lord-dkl",
+      "methodId": "deathknight-lord-merge-merge-0",
+      "linkedSource": "https://aqwwiki.wikidot.com/bonecastle-merge",
+      "level": 50,
+      "url": "https://www.aq.com/gamedesignnotes/AQW-ClassBalance-PatchNotes-9515"
+    },
+    {
+      "classId": "deathknight-lord-dkl",
+      "methodId": "deathknight-lord-merge-merge-1",
+      "linkedSource": "https://aqwwiki.wikidot.com/bonecastle-tower-merge",
+      "level": 50,
+      "npc": "Chef Ramskull",
+      "url": "https://www.aq.com/gamedesignnotes/AQW-ClassBalance-PatchNotes-9515"
+    },
+    {
+      "classId": "dragon-of-time-dt-edot",
+      "methodId": "dragon-of-time-class-quest-0",
+      "linkedSource": "https://aqwwiki.wikidot.com/kro-nar-s-quests",
+      "level": 75,
+      "url": "https://aqwwiki.wikidot.com/kro-nar-s-quests"
+    }
+  ]
+}

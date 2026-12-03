@@ -1,9 +1,13 @@
 import fs from "node:fs";
+import { readPhase03aClassReviews } from "./lib/class-phase-03a.mjs";
 const comboSlots = JSON.parse(
   fs.readFileSync("content-sources/class-recovery/combo-slot-evidence.json", "utf8"),
 );
 const read = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const batchReviews = { ...read("content-sources/class-recovery/batch-003.json"), ...read("content-sources/class-recovery/batch-004.json") };
+for (const { id, skillSource, role, playstyle, patch } of readPhase03aClassReviews()) {
+  batchReviews[id] = { source: skillSource, profile: { role, playstyle, roleBasis: patch.source } };
+}
 const translations = read(
   "src/content/classes/current-skill-translations.json",
 );
@@ -20,6 +24,7 @@ const approved = read("src/data/aqw-assets.json").filter(
     a.imagePath &&
     fs.existsSync("public" + a.imagePath),
 );
+const reviewedPortraits = read("content-sources/class-recovery/phase-03b-visuals.json").portraits;
 const portraits = approved.map((a) => ({
   id: a.assetId,
   name: a.entityName,
@@ -44,6 +49,10 @@ if (fs.existsSync("src/content/classes/portrait-registry.json"))
         sourceUrl: a.sourceUrl,
         verificationStatus: a.verificationStatus,
       });
+for (const portrait of Object.values(reviewedPortraits)) {
+  if (!portraits.some((asset) => asset.id === portrait.id) && fs.existsSync("public" + portrait.imagePath))
+    portraits.push(portrait);
+}
 fs.writeFileSync(
   "src/content/classes/portraits.json",
   JSON.stringify(portraits, null, 2) + "\n",

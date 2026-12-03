@@ -1,36 +1,25 @@
 import aegirPortrait from '../../content/classes/aegir-portrait.json';
+import equipment from '../../content/ultra/thaluneth-equipment.json';
+import { farmItemHref } from '../../lib/farm-catalog.mjs';
 import { Package } from 'lucide-react';
 import type { EquipmentRoute, QuestStep } from '../../types/ultra';
 
 // Editor-provided encounter progression, not an official AQW Wiki recipe.
-export const THALUNETH_EQUIPMENT_SOURCE = 'aqwvnc-editor-thaluneth-progression';
+export const THALUNETH_EQUIPMENT_SOURCE = equipment.source;
 export type ThalunethMaterialItem = { itemId: string; name: string; quantity: number; source: string };
 type Definition = {
-  routeId: string; name: string; category: string; level: number;
+  routeId: string; farmId: string; name: string; category: string; level: number;
   boost: { value: number; targetType: string }; stable: boolean;
   baseDamage?: `${number}-${number}`;
   artwork?: { id: string; imagePath: string; width: number; height: number; fileHash: string; source: string; originalFilename: string };
   materials: readonly ThalunethMaterialItem[];
 };
-const material = (itemId: string, name: string, quantity: number): ThalunethMaterialItem =>
-  ({ itemId, name, quantity, source: THALUNETH_EQUIPMENT_SOURCE });
-const definitions: readonly Definition[] = [
-  {
-    routeId: 'ish-v7-greatsword', name: "Greatsword of Aegir Nameless Hunter", category: 'Weapons',
-    level: 95, boost: { value: 51, targetType: 'All Damage' }, stable: true, baseDamage: '30-30',
-    // User-selected H01 Candidate A; editorial illustration, not verified AQW game art.
-    artwork: { id: 'thaluneth-greatsword-h01-a', imagePath: '/images/aqw/thaluneth/unnamed-aegirs-hunter-greatsword-h01-a.png',
-      width: 2172, height: 724, fileHash: '9d453e12904e9fde1bc05e58dfc78293d196cdf643ae5a4893ac08ea14ae6d5e', source: 'user-provided:H01_Candidate_A.png', originalFilename: 'H01_Candidate_A.png' },
-    materials: [material('seaborn-insignia', 'Deep Insignia', 5), material('nameless-sword-bag', 'Nameless Sword Bag', 1)],
-  },
-  {
-    artwork: aegirPortrait,
-    routeId: 'ish-v7-armor', name: "Aegir Nameless Hunter", category: 'Armors',
-    level: 80, boost: { value: 50, targetType: 'Chaos, Dragon, Elemental, Human, and Undead monsters' }, stable: false,
-    materials: [material('endless-dream', 'Endless Dream', 1), material('hopeless-life', 'Hopeless Life', 1),
-      material('loneliness-soul', 'Loneliness Soul', 1), material('pure-love', 'Pure Love', 1)],
-  },
-];
+const definitions: readonly Definition[] = equipment.items.map(({ artwork, materials, ...item }) => ({
+  ...item,
+  baseDamage: item.baseDamage as Definition['baseDamage'],
+  artwork: artwork.id === aegirPortrait.id ? aegirPortrait : artwork as Definition['artwork'],
+  materials: materials.map(material => ({ ...material, source: THALUNETH_EQUIPMENT_SOURCE })),
+}));
 const normalize = (name: string) => name.normalize('NFKC').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim().toLowerCase();
 export function thalunethEquipmentFor(bossSlug: string | undefined, name: string | undefined) {
   if (bossSlug !== 'ultra-thaluneth' || !name) return undefined;
@@ -60,12 +49,13 @@ export const THALUNETH_EQUIPMENT_ROUTES: EquipmentRoute[] = definitions.map(d =>
 }));
 
 export function ThalunethMaterialRequirements({ bossSlug, name }: { bossSlug?: string; name: string }) {
-  const materials = thalunethMaterialsFor(bossSlug, name);
-  if (!materials) return null;
+  const definition = thalunethEquipmentFor(bossSlug, name);
+  if (!definition) return null;
   return <details className="material-requirements">
     <summary>Nguyên liệu cần thiết<span aria-hidden="true">⌄</span></summary>
-    <ul className="equipment-materials">{materials.map(m => <li key={m.itemId}>
+    <ul className="equipment-materials">{definition.materials.map(m => <li key={m.itemId}>
       <Package size={15} aria-hidden="true" /><span>{m.name}</span><strong>×{m.quantity.toLocaleString('vi-VN')}</strong>
     </li>)}</ul>
+    <a href={farmItemHref(definition.farmId)}>Xem lộ trình trong Farming</a>
   </details>;
 }

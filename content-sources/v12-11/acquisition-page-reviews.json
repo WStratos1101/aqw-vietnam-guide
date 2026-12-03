@@ -752,6 +752,32 @@
   },
   {
     "classId": "sentinel",
+    "methodId": "sentinel-shop-2",
+    "source": "https://aqwwiki.wikidot.com/3rd-upholder",
+    "verifiedAt": "2026-12-01",
+    "access": "Exact named page/row review; original class source retained",
+    "reason": "Exact 0 AC Class row and access requirement on the linked shop page.",
+    "verifiedFields": {
+      "type": "shop",
+      "shop": {
+        "shopName": "3rd Upholder",
+        "source": "https://aqwwiki.wikidot.com/3rd-upholder",
+        "npc": null,
+        "map": "Book of Lore",
+        "price": {
+          "amount": 0,
+          "currency": "AC",
+          "sourceText": "0 AC"
+        }
+      },
+      "availability": "limited",
+      "prerequisites": [
+        "Must have purchased membership between October 1 and October 31, 2011."
+      ]
+    }
+  },
+  {
+    "classId": "sentinel",
     "methodId": "sentinel-shop-10",
     "source": "https://aqwwiki.wikidot.com/11th-upholder",
     "verifiedAt": "2026-11-11",
@@ -773,6 +799,32 @@
       "availability": "limited",
       "prerequisites": [
         "Must have had active membership expiring on or after November 4, 2019."
+      ]
+    }
+  },
+  {
+    "classId": "sentinel",
+    "methodId": "sentinel-shop-11",
+    "source": "https://aqwwiki.wikidot.com/12th-upholder",
+    "verifiedAt": "2026-12-01",
+    "access": "Exact named page/row review; original class source retained",
+    "reason": "Exact 0 AC Class row and access requirement on the linked shop page.",
+    "verifiedFields": {
+      "type": "shop",
+      "shop": {
+        "shopName": "12th Upholder",
+        "source": "https://aqwwiki.wikidot.com/12th-upholder",
+        "npc": null,
+        "map": "Book of Lore",
+        "price": {
+          "amount": 0,
+          "currency": "AC",
+          "sourceText": "0 AC"
+        }
+      },
+      "availability": "limited",
+      "prerequisites": [
+        "Must have had active membership expiring on or after November 2, 2020."
       ]
     }
   },
@@ -829,6 +881,84 @@
     }
   },
   {
+    "classId": "yami-no-ronin-ynr",
+    "methodId": "yami-no-ronin-class-quest-0",
+    "source": "https://www.aq.com/gamedesignnotes/yaminoroninclass-7858",
+    "verifiedAt": "2026-12-01",
+    "access": "Exact named page/row review; original class source retained",
+    "reason": "Artix specifies both quantities and permanent availability. The linked Wiki quest documents the chain gate.",
+    "verifiedFields": {
+      "type": "quest",
+      "quest": {
+        "questId": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests#Yami",
+        "questName": "Yami no Ronin",
+        "npc": "Dage the Evil (NPC)",
+        "map": "Dark Ally",
+        "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests#Yami",
+        "prerequisites": [
+          "Complete Defeat the Underfiend to access the Yami no Ronin quest chain."
+        ],
+        "materials": {
+          "kind": "allOf",
+          "requirements": [
+            {
+              "kind": "item",
+              "itemId": "yokai-sword-scroll",
+              "name": "Yokai Sword Scroll",
+              "quantity": 1,
+              "source": "https://www.aq.com/gamedesignnotes/yaminoroninclass-7858"
+            },
+            {
+              "kind": "item",
+              "itemId": "blademaster-sword-scroll",
+              "name": "Blademaster Sword Scroll",
+              "quantity": 1,
+              "source": "https://www.aq.com/gamedesignnotes/yaminoroninclass-7858"
+            }
+          ]
+        },
+        "reward": "Yami no Ronin (Class)",
+        "verifiedQuestSteps": [
+          {
+            "name": "Yami no Ronin",
+            "index": 5,
+            "prerequisites": [],
+            "materials": {
+              "kind": "allOf",
+              "requirements": [
+                {
+                  "kind": "item",
+                  "itemId": "yokai-sword-scroll",
+                  "name": "Yokai Sword Scroll",
+                  "quantity": 1,
+                  "source": "https://www.aq.com/gamedesignnotes/yaminoroninclass-7858"
+                },
+                {
+                  "kind": "item",
+                  "itemId": "blademaster-sword-scroll",
+                  "name": "Blademaster Sword Scroll",
+                  "quantity": 1,
+                  "source": "https://www.aq.com/gamedesignnotes/yaminoroninclass-7858"
+                }
+              ]
+            },
+            "rawMaterials": [
+              "Yokai Sword Scroll",
+              "Blademaster Sword Scroll"
+            ],
+            "issues": [],
+            "reward": "Yami no Ronin (Class)",
+            "source": "https://aqwwiki.wikidot.com/dage-the-evil-s-quests#Yami"
+          }
+        ]
+      },
+      "availability": "available",
+      "prerequisites": [
+        "Complete Defeat the Underfiend to access the Yami no Ronin quest chain."
+      ]
+    }
+  },
+  {
     "classId": "warrior-beast-warrior-pumpkin-lord-warlord",
     "methodId": "pumpkin-lord-drop-reviewed",
     "source": "https://aqwwiki.wikidot.com/pumpkin-lord",
@@ -853,6 +983,110 @@
       },
       "availability": "seasonal",
       "prerequisites": []
+    }
+  },
+  {
+    "classId": "calendar-paladin-chronomancer",
+    "methodId": "paladin-chronomancer-class-shop-1",
+    "source": "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+    "verifiedAt": "2026-12-01",
+    "access": "Exact named page/row review; original class source retained",
+    "reason": "Exact 0 AC Class row and access requirement on the linked shop page.",
+    "verifiedFields": {
+      "type": "shop",
+      "shop": {
+        "shopName": "2023 Collector's Calendar",
+        "source": "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+        "npc": null,
+        "map": "Book of Lore",
+        "price": {
+          "amount": 0,
+          "currency": "AC",
+          "sourceText": "0 AC"
+        }
+      },
+      "availability": "limited",
+      "prerequisites": [
+        "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart."
+      ]
+    }
+  },
+  {
+    "classId": "calendar-obsidian-paladin-chronomancer",
+    "methodId": "obsidian-paladin-chronomancer-class-merge-1",
+    "source": "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+    "verifiedAt": "2026-12-01",
+    "access": "Exact named page/row review; original class source retained",
+    "reason": "Exact 0 AC Class row and access requirement on the linked shop page.",
+    "verifiedFields": {
+      "type": "shop",
+      "shop": {
+        "shopName": "2023 Collector's Calendar",
+        "source": "https://aqwwiki.wikidot.com/2023-collector-s-calendar",
+        "npc": null,
+        "map": "Book of Lore",
+        "price": {
+          "amount": 0,
+          "currency": "AC",
+          "sourceText": "0 AC"
+        }
+      },
+      "availability": "limited",
+      "prerequisites": [
+        "Must have purchased the 2023 Artix Calendar Collector's Edition poster or the 20th Anniversary Bundle from HeroMart."
+      ]
+    }
+  },
+  {
+    "classId": "calendar-obsidian-paladin-chronomancer",
+    "methodId": "obsidian-paladin-chronomancer-class-merge-2",
+    "source": "https://aqwwiki.wikidot.com/2023-timelock-key-shop",
+    "verifiedAt": "2026-12-01",
+    "access": "Exact named page/row review; original class source retained",
+    "reason": "Exact 0 AC Class row and access requirement on the linked shop page.",
+    "verifiedFields": {
+      "type": "shop",
+      "shop": {
+        "shopName": "2023 Timelock Key (Shop)",
+        "source": "https://aqwwiki.wikidot.com/2023-timelock-key-shop",
+        "npc": "Stryche",
+        "map": "HeroMart",
+        "price": {
+          "amount": 0,
+          "currency": "AC",
+          "sourceText": "0 AC"
+        }
+      },
+      "availability": "limited",
+      "prerequisites": [
+        "Must have the 2023 Timelock Key (Misc) in your inventory."
+      ]
+    }
+  },
+  {
+    "classId": "calendar-chrono-shadowhunter",
+    "methodId": "chrono-shadowhunter-merge-2",
+    "source": "https://aqwwiki.wikidot.com/2024-timelock-key-shop",
+    "verifiedAt": "2026-12-01",
+    "access": "Exact named page/row review; original class source retained",
+    "reason": "Exact 0 AC Class row and access requirement on the linked shop page.",
+    "verifiedFields": {
+      "type": "shop",
+      "shop": {
+        "shopName": "2024 Timelock Key (Shop)",
+        "source": "https://aqwwiki.wikidot.com/2024-timelock-key-shop",
+        "npc": "Stryche",
+        "map": "HeroMart",
+        "price": {
+          "amount": 0,
+          "currency": "AC",
+          "sourceText": "0 AC"
+        }
+      },
+      "availability": "limited",
+      "prerequisites": [
+        "Must have the 2024 Timelock Key (Misc) in your inventory."
+      ]
     }
   }
 ]

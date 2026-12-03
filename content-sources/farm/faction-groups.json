@@ -8,11 +8,19 @@
     "Exact canonical items can have only one primaryGroupId; material and prerequisite mentions do not transfer groups.",
     "Set/collection names are targets, not canonical items. Do not create synthetic identities; expand actual rewards only from source evidence.",
     "Museum maps to AWE; Forge maps to BLACKSMITHING; XII Debris & Astravian is one combined group.",
-    "Verified direct Ultra outputs follow project mapping; intermediate material bosses never transfer a primary group."
+    "Verified direct Ultra outputs follow project mapping; intermediate material bosses never transfer a primary group.",
+    "Aegir groups only the equipment in the Thalu’neth project progression source."
   ],
   "siteUrl": "https://sites.google.com/view/vncollector/adventure-quest-worlds/farming-guide?authuser=0",
   "docsUrl": "https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit?tab=t.0#heading=h.gnm1ja4pcwph",
   "groups": [
+    {
+      "id": "aegir",
+      "name": "Aegir",
+      "kind": "faction",
+      "aliases": [],
+      "fallback": "A"
+    },
     {
       "id": "good",
       "name": "GOOD",

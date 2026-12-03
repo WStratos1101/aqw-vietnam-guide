@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { UserRound } from "lucide-react";
-import aegirPortrait from "../../content/classes/aegir-portrait.json";
+import aegirPortrait from "../../content/classes/aegir-class-portrait.json";
 import portraits from "../../content/classes/portraits.json";
 import starterPortraits from "../../content/home-starters.json";
 export function ClassAsset({

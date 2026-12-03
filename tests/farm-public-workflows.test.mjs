@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import { applyDirectUltraGroups } from "../scripts/lib/farm-public-workflows.mjs";
+import { parseFarmReviewPage } from "../scripts/lib/farm-review-parser.mjs";
 import { workflowTasks, voidHighlordMix, sumMaterials } from "../src/lib/farm-workflows.mjs";
 import { groupCounts, matchesGroup, resolveGroup } from "../src/lib/farm-groups.mjs";
 
@@ -38,10 +39,14 @@ test("BLoD mining keeps its unlock, daily limit and verified material acquisitio
 
 test("unsupported public Nostalgia routes stay removed while sourced exchanges and every identity survive",()=>{
   const coverageCount=read("src/content/farm/guide-coverage-v4.json").length;
-  assert.equal(catalog.items.length,268+collectionRecords.length+coverageCount);
-  assert.equal(new Set(catalog.items.map(item=>item.id)).size,268+collectionRecords.length+coverageCount);
+  const enhancementCount=read("content-sources/farm/enhancements/enhancement-catalog.json").entries.length;
+  const fanEquipmentCount=read("src/content/ultra/thaluneth-equipment.json").items.length;
+  const expansionCount=read("content-sources/farm/source-recovery/phase-02b2-equipment.json").items.length;
+  assert.equal(catalog.items.length,268+collectionRecords.length+coverageCount+enhancementCount+fanEquipmentCount+expansionCount);
+  assert.equal(new Set(catalog.items.map(item=>item.id)).size,catalog.items.length);
   assert.equal(audit.removedRoutes.length,5);assert.equal(audit.cleanedRoutes.length,1);
-  for(const item of catalog.items)assert.doesNotMatch(JSON.stringify({brief:item.acquisitionBrief,details:item.wikiDetails}),/nostalgia/i);
+  const directNostalgiaItems = new Set(["dual-blinding-light-of-destiny", "dual-necrotic-swords-of-doom"]);
+  for(const item of catalog.items)if(!directNostalgiaItems.has(item.id))assert.doesNotMatch(JSON.stringify({brief:item.acquisitionBrief,details:item.wikiDetails}),/nostalgia/i);
   for(const item of catalog.items) for(const r of item.acquisitionRoutes){
     if(item.id==="burning-blade-of-abezeth"){
       assert.equal(r.materialTree?.kind,"anyOf");
@@ -55,10 +60,35 @@ test("unsupported public Nostalgia routes stay removed while sourced exchanges a
       assert.equal(r.mapCommand,"/join nostalgiaquest");
       assert.ok(r.sources.some(source=>source.url==="https://aqwwiki.wikidot.com/yulgar-s-dual-wield-drop-off"));
       assert.deepEqual(r.directMaterials.map(row=>[row.itemId,row.quantity]),[["dual-eternity-blade",1]]);
+    }else if(item.id==="dual-necrotic-swords-of-doom"&&r.id==="yulgar-s-dual-wield-shop"){
+      assert.equal(r.method,"Merge");
+      assert.equal(r.mapCommand,"/join nostalgiaquest");
+      assert.ok(r.sources.some(source=>source.url==="https://aqwwiki.wikidot.com/yulgar-s-dual-wield-shop"));
+    }else if ([
+      "blade-of-awe/reverse-dual-exchange",
+      "blinding-light-of-destiny/reverse-dual-exchange",
+      "necrotic-sword-of-doom/reverse-dual-exchange",
+      "crystal-phoenix-blade-of-nulgath/wiki-location",
+      "dragonblade-of-nulgath/wiki-location",
+      "golden-blade-of-fate-sword/wiki-location",
+    ].includes(item.id + "/" + r.id)) {
+      assert.equal(r.method, "Merge");
+      assert.equal(r.mapCommand, item.id === "dragonblade-of-nulgath" ? null : "/join nostalgiaquest");
+      assert.ok(r.sources.some(source => source.url === item.wikiUrl ||
+        source.url === "https://aqwwiki.wikidot.com/yulgar-s-dual-wield-drop-off"));
     }else assert.doesNotMatch(r.location||"",/nostalgia|dual wield drop off/i);
-    assert.ok((r.guidePaths||[]).every(path=>path.steps.every(step=>!/nostalgia/i.test(step.text))));
+    const sourcedNostalgiaSteps = {
+      "crystal-phoenix-blade-of-nulgath/wiki-location": "acquisition-fact",
+      "golden-blade-of-fate-sword/wiki-location": "acquisition",
+    };
+    if (item.id !== "dual-blinding-light-of-destiny") {
+      for (const path of r.guidePaths || []) for (const step of path.steps) {
+        if (step.id !== sourcedNostalgiaSteps[item.id + "/" + r.id])
+          assert.doesNotMatch(step.text, /nostalgia/i);
+      }
+    }
   }
-  assert.ok(get("dual-blinding-light-of-destiny"));assert.equal(get("dual-blinding-light-of-destiny").acquisitionRoutes.length,0);
+  assert.deepEqual(get("dual-blinding-light-of-destiny").acquisitionRoutes.map(r=>r.id),["wiki-location"]);
   assert.equal(route("necrotic-sword-of-doom").materialTree.requirements.length,5);
   assert.deepEqual(get("hollowborn-oblivion-blade").acquisitionRoutes.map(r=>r.method),["Quest","Merge"]);
 });
@@ -154,22 +184,89 @@ test("every shared Quest has real Wiki panel evidence and recipe source hashes r
   const valid=new Set(pages.map(page=>page.url));
   const batchSources=[
     ...read("content-sources/farm/source-recovery/batch-006.json").sources,
+    ...read("content-sources/farm/source-recovery/batch-008.json").sources,
+    ...read("content-sources/farm/source-recovery/batch-009.json").sources,
+    ...read("content-sources/farm/source-recovery/batch-011.json").pages.map(
+      ({url,sourceFile,sourceHash})=>({url,path:sourceFile,sha256:sourceHash}),
+    ),
+    ...read("content-sources/farm/source-recovery/batch-013.json").sources,
+    ...["02b1", "02b2"].flatMap(phase => read(`content-sources/farm/source-recovery/phase-${phase}-prerequisites.json`)).map(
+      ({destination:{url,sourceFile,sourceHash}})=>({url,path:sourceFile,sha256:sourceHash}),
+    ),
+    ...["content-sources/farm/source-recovery/phase-02b2-equipment.json"].map(path => ({
+      url: "https://aqwwiki.wikidot.com/cysero-s-quests", path,
+      sha256: createHash("sha256").update(fs.readFileSync(path)).digest("hex"),
+    })),
     read("content-sources/farm/source-recovery/batch-018.json").eternityQuest,
   ];
+  const bladeFactsPath="content-sources/farm/source-recovery/batch-019.json";
+  const bladeFacts=read(bladeFactsPath).reader.goldenBlade;
+  const bladeUrl="https://aqwwiki.wikidot.com/"+bladeFacts.questSource;
+  const bladeHash=createHash("sha256").update(fs.readFileSync(bladeFactsPath)).digest("hex");
+  const parsedPages=new Map();
   for(const task of Object.values(registry.quests)) {
     assert.ok(task.quest);
     if(valid.has(task.source))continue;
+    if(task.source===bladeUrl){
+      const facts=bladeFacts.quests.filter(([name])=>name===task.quest);
+      assert.equal(facts.length,1,task.id);
+      assert.equal(task.sourceHash,bladeHash,task.id);
+      const [,itemName,quantity]=facts[0];
+      assert.deepEqual(quantities(task.rows),{[itemName]:quantity});
+      continue;
+    }
     // The recovery sources also retain explicitly labelled reader facts where no raw
     // HTML was available. Never present these as an archived HTML panel.
-    const proof=batchSources.find(proof=>proof.url===task.source);
+    const proof=batchSources.find(proof=>proof.url===task.source&&proof.sha256===task.sourceHash);
     assert.ok(proof, task.id + ": unregistered source");
     assert.equal(createHash("sha256").update(fs.readFileSync(proof.path)).digest("hex"),proof.sha256);
     assert.equal(task.sourceHash,proof.sha256);
-    assert.ok(task.evidence.some(e=>e.url===task.source&&e.sourceFile===proof.path&&e.sourceHash===proof.sha256));
+    if(proof.path.endsWith(".html")){
+      if(!parsedPages.has(proof.path))parsedPages.set(proof.path,parseFarmReviewPage(fs.readFileSync(proof.path,"utf8"),proof.url));
+      assert.equal(parsedPages.get(proof.path).quests.filter(
+        panel=>panel.name===task.quest&&panel.sectionIdentity===task.sectionIdentity,
+      ).length,1,task.id);
+    }else{
+      assert.ok(task.evidence.some(e=>e.url===task.source&&e.sourceFile===proof.path&&e.sourceHash===proof.sha256));
+    }
   }
+  const zular=registry.quests["crulon-s-quests:armor-of-zular"];
+  const zularSource=batchSources.find(proof=>proof.url===zular.source&&proof.sha256===zular.sourceHash);
+  assert.equal(zular.source,"https://aqwwiki.wikidot.com/crulon-s-quests");
+  assert.equal(zularSource.format,"reviewed-web-facts");
+  assert.equal(zular.sectionIdentity,"Djinn Gate/Armor of Zular");
+  const zularPanels=read(zularSource.path).pages.find(page=>page.url===zular.source).quests.filter(
+    panel=>panel.sectionIdentity===zular.sectionIdentity&&panel.name===zular.quest,
+  );
+  assert.equal(zularPanels.length,1);
+  assert.deepEqual(quantities(zular.rows),quantities(zularPanels[0].required));
+  assert.deepEqual(quantities(zular.fixedRewards),quantities(zularPanels[0].fixedRewards));
   for(const change of audit.factionChanges){
     const evidence=get(change.itemId).groupEvidence[0];
     assert.equal(createHash("sha256").update(fs.readFileSync(evidence.sourceFile)).digest("hex"),evidence.sourceHash);
+  }
+});
+
+test("resolved story prerequisites bind exact NPC panels and never enter repeatable costs",()=>{
+  const quests=registry.quests;
+  const war=quests["galanoth-s-quests:the-goddess-of-war"];
+  const speaker=quests["vohu-s-quests:the-goddess-of-war"];
+  const elite="varga-s-quests:elite-it-to-beat-it";
+  const nigh="drakath-s-quests:nigh-invincible";
+  assert.equal(quests[elite].location,"War Training");
+  assert.equal(quests[nigh].location,"Deadlines");
+  assert.ok(war.dependencies.includes(elite));
+  assert.ok(!speaker.dependencies.includes(elite));
+  const world=Object.values(quests).filter(task=>task.source==="https://aqwwiki.wikidot.com/tara-s-quests"&&task.location==="World's Core"&&task.preconditions?.some(text=>text.includes("Nigh Invincible")));
+  assert.ok(world.length);
+  for(const task of [...world,war]){
+    const expected=task===war?elite:nigh;
+    assert.ok(task.dependencies.includes(expected),task.id);
+    assert.ok(!task.unresolvedDependencies.some(entry=>entry.name===quests[expected].quest),task.id);
+  }
+  for(const item of catalog.items)for(const route of item.acquisitionRoutes){
+    const stepIds=[...(route.questWorkflowIds||[]),...(route.questFinishIds||[]),...(route.farmModes||[]).flatMap(mode=>mode.questIds)];
+    assert.ok(!stepIds.includes(elite)&&!stepIds.includes(nigh),item.id);
   }
 });
 

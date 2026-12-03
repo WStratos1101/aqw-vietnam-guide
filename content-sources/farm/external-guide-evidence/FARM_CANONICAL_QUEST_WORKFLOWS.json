@@ -5459,7 +5459,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/archfiend-doomlord",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Blood Gem of the Archfiend; Unidentified 35: \"Essence of the Almighty Archfiend\"; Archfiend's Favor; Undead Essence; Essence of Nulgath; Essence of Klunk; Chaorruption Essence; Essence Potion; Living Star Essence; Aelita's Emerald",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -5487,20 +5486,7 @@
         "questCount": 3,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Blood Gem of the Archfiend",
           "Unidentified 35: \"Essence of the Almighty Archfiend\"",
@@ -7876,7 +7862,6 @@
       "status": "PARTIAL",
       "blockers": [
         "Quest acceptance /join missing: Feed the Fiend Shard; Grow the Fiend Shard; Evolve the Fiend Shard; The Fiend Shard's Demand; The Fiend Shard's Finale",
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Essence of Nulgath; Iron Dreadsaw; Nation Soulstealer; Void Nation Caster; Abyssal Priest of Nulgath; Envenomed Edge of Nulgath; Wrath of Nulgath; Black Knight Orb; Nulgath Shaped Chocolate; Elders' Blood; Aelita's Emerald; Unidentified 13; Emblem of Nulgath; Nulgath's Approval; Archfiend's Favor",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -7913,12 +7898,7 @@
           "The Fiend Shard's Demand",
           "The Fiend Shard's Finale"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Essence of Nulgath",
           "Iron Dreadsaw",
@@ -8798,7 +8778,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/combat-soulreaper-of-nulgath",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Unidentified 13: \"The Contract of Nulgath\"; Soulreaper of Nulgath; Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Skull Warrior Rune",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -8825,16 +8804,7 @@
         "questCount": 2,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13: \"The Contract of Nulgath\"",
           "Soulreaper of Nulgath",
@@ -8993,7 +8963,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Skull Warrior Rune",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -9024,12 +8993,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Skull Warrior Rune"
         ],
@@ -9087,7 +9051,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Skull Warrior Rune",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -9118,12 +9081,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Skull Warrior Rune"
         ],
@@ -9295,7 +9253,7 @@
       "blockers": [
         "Quest NPC missing: Mine Crafting; Celestial Copper Enchantment; Sanctified Silver Enchantment; Blessed Barium Enchantment; Celestial Copper of Destiny; Basic Weapon Kit Construction; Advanced Weapon Kit Construction; Ultimate Weapon Kit Construction; Finding Fragments with Blinding Mace; Finding Fragments with Blinding Bow; Finding Fragments with Blinding Blade; The Blinding Light of Destiny",
         "Quest acceptance /join missing: Defeat the 13th Lord of Chaos; Arrive in the Underworld; Search for Death's Lair; Find Your Way to Death's Lair; Beat Death!; Mine Crafting; Celestial Copper Enchantment; Sanctified Silver Enchantment; Blessed Barium Enchantment; Celestial Copper of Destiny; Basic Weapon Kit Construction; Advanced Weapon Kit Construction; Ultimate Weapon Kit Construction; Finding Fragments with Blinding Mace; Finding Fragments with Blinding Bow; Finding Fragments with Blinding Blade; The Blinding Light of Destiny",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Defeat the 12 Lords of Chaos!; Battle the Champion of Chaos!; Battle the Champion of Chaos!; Beyond the Portal; Beyond the Portal; Beyond the Portal",
+        "Mandatory Quest dependencies pending: Defeat the 12 Lords of Chaos!; Battle the Champion of Chaos!; Battle the Champion of Chaos!",
         "Shared material sources missing: Unidentified 13: \"The Contract of Nulgath\"; Voucher of Nulgath (non-mem); Void Aura; Nulgath Shaped Chocolate; Scroll of Underworld; 13th Lord of Chaos Defeated; Prince Drakath Defeated; Death's Minion Defeated; Death's Lair Found?; Hunt for Death; You Beat Death?!; Celestial Compass; Paladaffodil; Forge Key; Triple Ply Mummy Wrap; Bronze Brush; Rocky Stone Sharpener; Golden Lacquer Finish; Superior Blade Oil; Leatherwing Hide; Leather Case; No. 1337 Blade Oil; Greenguard Dragon Hide; Non-abrasive Power Powder; Blade of Awe; Dage's Scroll Fragment; Le Chocolat; Treasure Chest (Misc); Face of Chaos; Holy Wasabi; Powerpack",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -9384,18 +9342,6 @@
         ],
         "unresolvedQuestDependencies": [
           {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
             "name": "Defeat the 12 Lords of Chaos!",
             "requirement": "Must have completed the 'Defeat the 12 Lords of Chaos!' quest."
           },
@@ -9406,18 +9352,6 @@
           {
             "name": "Battle the Champion of Chaos!",
             "requirement": "Must have completed the 'Battle the Champion of Chaos!' quest."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
           }
         ],
         "materialsWithoutSharedSources": [
@@ -9469,7 +9403,7 @@
       "blockers": [
         "Quest NPC missing: Mine Crafting; Celestial Copper Enchantment; Sanctified Silver Enchantment; Blessed Barium Enchantment; Celestial Copper of Destiny; Basic Weapon Kit Construction; Advanced Weapon Kit Construction; Ultimate Weapon Kit Construction; Finding Fragments with Blinding Mace; Finding Fragments with Blinding Bow; Finding Fragments with Blinding Blade; The Blinding Light of Destiny",
         "Quest acceptance /join missing: Defeat the 13th Lord of Chaos; Arrive in the Underworld; Search for Death's Lair; Find Your Way to Death's Lair; Beat Death!; Mine Crafting; Celestial Copper Enchantment; Sanctified Silver Enchantment; Blessed Barium Enchantment; Celestial Copper of Destiny; Basic Weapon Kit Construction; Advanced Weapon Kit Construction; Ultimate Weapon Kit Construction; Finding Fragments with Blinding Mace; Finding Fragments with Blinding Bow; Finding Fragments with Blinding Blade; The Blinding Light of Destiny",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Defeat the 12 Lords of Chaos!; Battle the Champion of Chaos!; Battle the Champion of Chaos!; Beyond the Portal; Beyond the Portal; Beyond the Portal",
+        "Mandatory Quest dependencies pending: Defeat the 12 Lords of Chaos!; Battle the Champion of Chaos!; Battle the Champion of Chaos!",
         "Shared material sources missing: Unidentified 13: \"The Contract of Nulgath\"; Voucher of Nulgath (non-mem); Void Aura; Nulgath Shaped Chocolate; Scroll of Underworld; 13th Lord of Chaos Defeated; Prince Drakath Defeated; Death's Minion Defeated; Death's Lair Found?; Hunt for Death; You Beat Death?!; Celestial Compass; Paladaffodil; Forge Key; Triple Ply Mummy Wrap; Bronze Brush; Rocky Stone Sharpener; Golden Lacquer Finish; Superior Blade Oil; Leatherwing Hide; Leather Case; No. 1337 Blade Oil; Greenguard Dragon Hide; Non-abrasive Power Powder; Blade of Awe; Dage's Scroll Fragment; Le Chocolat; Treasure Chest (Misc); Face of Chaos; Holy Wasabi; Powerpack",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -9558,18 +9492,6 @@
         ],
         "unresolvedQuestDependencies": [
           {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
             "name": "Defeat the 12 Lords of Chaos!",
             "requirement": "Must have completed the 'Defeat the 12 Lords of Chaos!' quest."
           },
@@ -9580,18 +9502,6 @@
           {
             "name": "Battle the Champion of Chaos!",
             "requirement": "Must have completed the 'Battle the Champion of Chaos!' quest."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
           }
         ],
         "materialsWithoutSharedSources": [
@@ -9643,7 +9553,7 @@
       "blockers": [
         "Quest NPC missing: Mine Crafting; Celestial Copper Enchantment; Sanctified Silver Enchantment; Blessed Barium Enchantment; Celestial Copper of Destiny; Basic Weapon Kit Construction; Advanced Weapon Kit Construction; Ultimate Weapon Kit Construction; Finding Fragments with Blinding Mace; Finding Fragments with Blinding Bow; Finding Fragments with Blinding Blade; The Blinding Light of Destiny",
         "Quest acceptance /join missing: Defeat the 13th Lord of Chaos; Arrive in the Underworld; Search for Death's Lair; Find Your Way to Death's Lair; Beat Death!; Mine Crafting; Celestial Copper Enchantment; Sanctified Silver Enchantment; Blessed Barium Enchantment; Celestial Copper of Destiny; Basic Weapon Kit Construction; Advanced Weapon Kit Construction; Ultimate Weapon Kit Construction; Finding Fragments with Blinding Mace; Finding Fragments with Blinding Bow; Finding Fragments with Blinding Blade; The Blinding Light of Destiny",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Defeat the 12 Lords of Chaos!; Battle the Champion of Chaos!; Battle the Champion of Chaos!; Beyond the Portal; Beyond the Portal; Beyond the Portal",
+        "Mandatory Quest dependencies pending: Defeat the 12 Lords of Chaos!; Battle the Champion of Chaos!; Battle the Champion of Chaos!",
         "Shared material sources missing: Unidentified 13: \"The Contract of Nulgath\"; Voucher of Nulgath (non-mem); Void Aura; Nulgath Shaped Chocolate; Scroll of Underworld; 13th Lord of Chaos Defeated; Prince Drakath Defeated; Death's Minion Defeated; Death's Lair Found?; Hunt for Death; You Beat Death?!; Celestial Compass; Paladaffodil; Forge Key; Triple Ply Mummy Wrap; Bronze Brush; Rocky Stone Sharpener; Golden Lacquer Finish; Superior Blade Oil; Leatherwing Hide; Leather Case; No. 1337 Blade Oil; Greenguard Dragon Hide; Non-abrasive Power Powder; Blade of Awe; Dage's Scroll Fragment; Le Chocolat; Treasure Chest (Misc); Face of Chaos; Holy Wasabi; Powerpack",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -9732,18 +9642,6 @@
         ],
         "unresolvedQuestDependencies": [
           {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
             "name": "Defeat the 12 Lords of Chaos!",
             "requirement": "Must have completed the 'Defeat the 12 Lords of Chaos!' quest."
           },
@@ -9754,18 +9652,6 @@
           {
             "name": "Battle the Champion of Chaos!",
             "requirement": "Must have completed the 'Battle the Champion of Chaos!' quest."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
           }
         ],
         "materialsWithoutSharedSources": [
@@ -9817,7 +9703,7 @@
       "blockers": [
         "Quest NPC missing: Mine Crafting; Celestial Copper Enchantment; Sanctified Silver Enchantment; Blessed Barium Enchantment; Celestial Copper of Destiny; Basic Weapon Kit Construction; Advanced Weapon Kit Construction; Ultimate Weapon Kit Construction; Finding Fragments with Blinding Mace; Finding Fragments with Blinding Bow; Finding Fragments with Blinding Blade; The Blinding Light of Destiny",
         "Quest acceptance /join missing: Defeat the 13th Lord of Chaos; Arrive in the Underworld; Search for Death's Lair; Find Your Way to Death's Lair; Beat Death!; Mine Crafting; Celestial Copper Enchantment; Sanctified Silver Enchantment; Blessed Barium Enchantment; Celestial Copper of Destiny; Basic Weapon Kit Construction; Advanced Weapon Kit Construction; Ultimate Weapon Kit Construction; Finding Fragments with Blinding Mace; Finding Fragments with Blinding Bow; Finding Fragments with Blinding Blade; The Blinding Light of Destiny",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Defeat the 12 Lords of Chaos!; Battle the Champion of Chaos!; Battle the Champion of Chaos!; Beyond the Portal; Beyond the Portal; Beyond the Portal",
+        "Mandatory Quest dependencies pending: Defeat the 12 Lords of Chaos!; Battle the Champion of Chaos!; Battle the Champion of Chaos!",
         "Shared material sources missing: Unidentified 13: \"The Contract of Nulgath\"; Voucher of Nulgath (non-mem); Void Aura; Nulgath Shaped Chocolate; Scroll of Underworld; 13th Lord of Chaos Defeated; Prince Drakath Defeated; Death's Minion Defeated; Death's Lair Found?; Hunt for Death; You Beat Death?!; Celestial Compass; Paladaffodil; Forge Key; Triple Ply Mummy Wrap; Bronze Brush; Rocky Stone Sharpener; Golden Lacquer Finish; Superior Blade Oil; Leatherwing Hide; Leather Case; No. 1337 Blade Oil; Greenguard Dragon Hide; Non-abrasive Power Powder; Blade of Awe; Dage's Scroll Fragment; Le Chocolat; Treasure Chest (Misc); Face of Chaos; Holy Wasabi; Powerpack",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -9906,18 +9792,6 @@
         ],
         "unresolvedQuestDependencies": [
           {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
             "name": "Defeat the 12 Lords of Chaos!",
             "requirement": "Must have completed the 'Defeat the 12 Lords of Chaos!' quest."
           },
@@ -9928,18 +9802,6 @@
           {
             "name": "Battle the Champion of Chaos!",
             "requirement": "Must have completed the 'Battle the Champion of Chaos!' quest."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
           }
         ],
         "materialsWithoutSharedSources": [
@@ -10751,7 +10613,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Skull Warrior Rune",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -10782,12 +10643,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Skull Warrior Rune"
         ],
@@ -11120,7 +10976,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/dual-champion-blade-of-nulgath",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Unidentified 13: \"The Contract of Nulgath\"; Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Champion Blade of Nulgath; Voucher of Nulgath; Undead Bruiser Sigil",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -11147,16 +11002,7 @@
         "questCount": 2,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13: \"The Contract of Nulgath\"",
           "Tainted Gem",
@@ -11379,7 +11225,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/dual-tainted-claymore-of-nulgath",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Tainted Claymore; Unidentified 13: \"The Contract of Nulgath\"; Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Undead Bruiser Sigil",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -11406,16 +11251,7 @@
         "questCount": 2,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Tainted Claymore",
           "Unidentified 13: \"The Contract of Nulgath\"",
@@ -11482,7 +11318,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/ebony-dragonblade-of-nulgath",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: DragonFire of Nulgath; Crimson Plate of Nulgath; Crimson Face Plate of Nulgath; Totem of Nulgath; Behemoth Blade of Light; Behemoth Blade of Shadow; Legion Fenrir Rune",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -11509,16 +11344,7 @@
         "questCount": 2,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "DragonFire of Nulgath",
           "Crimson Plate of Nulgath",
@@ -11618,7 +11444,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/elite-void",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: One Spiky Boy; New Disguise; Large Piece of Armor; A Fancy, Shmancy New Outfit; Small Bowl-shaped Eating Tool; Your Princess is Not in this Castle; Ready for the Beach; Crawly Leg; Big Fluffy Doggo; Limited Time Drop",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -11653,48 +11478,7 @@
         "questCount": 10,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "One Spiky Boy",
           "New Disguise",
@@ -13053,7 +12837,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/hollowborn-oblivion-blade",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Diabolical Minion's Seed; 4th Dimension Gem; Celestial Seal; Death's Power; Law of Conservation of Energy",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -13081,20 +12864,7 @@
         "questCount": 3,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Diabolical Minion's Seed",
           "4th Dimension Gem",
@@ -16788,12 +16558,7 @@
         "questCount": 2,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Black Knight Orb",
           "Nulgath Shaped Chocolate",
@@ -16824,7 +16589,7 @@
       "blockers": [
         "Quest NPC missing: Mine Crafting; Celestial Copper Enchantment; Sanctified Silver Enchantment; Blessed Barium Enchantment; Celestial Copper of Destiny; Basic Weapon Kit Construction; Advanced Weapon Kit Construction; Ultimate Weapon Kit Construction; Finding Fragments with Blinding Mace; Finding Fragments with Blinding Bow; Finding Fragments with Blinding Blade; The Blinding Light of Destiny",
         "Quest acceptance /join missing: Defeat the 13th Lord of Chaos; Arrive in the Underworld; Search for Death's Lair; Find Your Way to Death's Lair; Beat Death!; Mine Crafting; Celestial Copper Enchantment; Sanctified Silver Enchantment; Blessed Barium Enchantment; Celestial Copper of Destiny; Basic Weapon Kit Construction; Advanced Weapon Kit Construction; Ultimate Weapon Kit Construction; Finding Fragments with Blinding Mace; Finding Fragments with Blinding Bow; Finding Fragments with Blinding Blade; The Blinding Light of Destiny",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Defeat the 12 Lords of Chaos!; Battle the Champion of Chaos!; Battle the Champion of Chaos!; Beyond the Portal; Beyond the Portal",
+        "Mandatory Quest dependencies pending: Defeat the 12 Lords of Chaos!; Battle the Champion of Chaos!; Battle the Champion of Chaos!",
         "Shared material sources missing: 13th Lord of Chaos Defeated; Prince Drakath Defeated; Death's Minion Defeated; Death's Lair Found?; Hunt for Death; You Beat Death?!; Celestial Compass; Paladaffodil; Forge Key; Triple Ply Mummy Wrap; Bronze Brush; Rocky Stone Sharpener; Golden Lacquer Finish; Superior Blade Oil; Leatherwing Hide; Leather Case; No. 1337 Blade Oil; Greenguard Dragon Hide; Non-abrasive Power Powder; Blade of Awe; Dage's Scroll Fragment; Le Chocolat; Treasure Chest (Misc); Face of Chaos; Holy Wasabi; Void Aura",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -16910,10 +16675,6 @@
         ],
         "unresolvedQuestDependencies": [
           {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
             "name": "Defeat the 12 Lords of Chaos!",
             "requirement": "Must have completed the 'Defeat the 12 Lords of Chaos!' quest."
           },
@@ -16924,14 +16685,6 @@
           {
             "name": "Battle the Champion of Chaos!",
             "requirement": "Must have completed the 'Battle the Champion of Chaos!' quest."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
           }
         ],
         "materialsWithoutSharedSources": [
@@ -16976,7 +16729,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-paladin",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Unidentified 13: \"The Contract of Nulgath\"; Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Void Aura; Nulgath Shaped Chocolate",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -17003,16 +16755,7 @@
         "questCount": 2,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13: \"The Contract of Nulgath\"",
           "Tainted Gem",
@@ -17037,7 +16780,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-paladin-cape",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Unidentified 13: \"The Contract of Nulgath\"; Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Totem of Nulgath; Scroll of Underworld; Emblem of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -17064,16 +16806,7 @@
         "questCount": 2,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13: \"The Contract of Nulgath\"",
           "Tainted Gem",
@@ -17097,7 +16830,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-paladin-helm",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Unidentified 13: \"The Contract of Nulgath\"; Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Totem of Nulgath; Scroll of Underworld; Emblem of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -17124,16 +16856,7 @@
         "questCount": 2,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13: \"The Contract of Nulgath\"",
           "Tainted Gem",
@@ -17157,7 +16880,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-paladin-horns",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Unidentified 13: \"The Contract of Nulgath\"; Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Totem of Nulgath; Scroll of Underworld; Emblem of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -17184,16 +16906,7 @@
         "questCount": 2,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13: \"The Contract of Nulgath\"",
           "Tainted Gem",
@@ -17217,7 +16930,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-paladin-katana",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Unidentified 13: \"The Contract of Nulgath\"; Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Totem of Nulgath; Scroll of Underworld; Emblem of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -17244,16 +16956,7 @@
         "questCount": 2,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13: \"The Contract of Nulgath\"",
           "Tainted Gem",
@@ -17277,7 +16980,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-paladin-katanas",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Unidentified 13: \"The Contract of Nulgath\"; Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Totem of Nulgath; Scroll of Underworld; Emblem of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -17304,16 +17006,7 @@
         "questCount": 2,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13: \"The Contract of Nulgath\"",
           "Tainted Gem",
@@ -17666,7 +17359,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-spartan",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Unidentified 13; Blood Gem of the Archfiend; Zee's Red Jasper; Gem of Nulgath; Fiend Cloak of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -17692,12 +17384,7 @@
         "questCount": 1,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13",
           "Blood Gem of the Archfiend",
@@ -17719,7 +17406,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-spartan-blade",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Unidentified 13; Blood Gem of the Archfiend; Zee's Red Jasper; Gem of Nulgath; Fiend Cloak of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -17745,12 +17431,7 @@
         "questCount": 1,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13",
           "Blood Gem of the Archfiend",
@@ -17772,7 +17453,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-spartan-blade-and-shield",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Unidentified 13; Blood Gem of the Archfiend; Zee's Red Jasper; Gem of Nulgath; Fiend Cloak of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -17798,12 +17478,7 @@
         "questCount": 1,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13",
           "Blood Gem of the Archfiend",
@@ -17825,7 +17500,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-spartan-helm",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Unidentified 13; Blood Gem of the Archfiend; Zee's Red Jasper; Gem of Nulgath; Fiend Cloak of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -17851,12 +17525,7 @@
         "questCount": 1,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13",
           "Blood Gem of the Archfiend",
@@ -17878,7 +17547,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-spartan-helm-and-scarf",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Unidentified 13; Blood Gem of the Archfiend; Zee's Red Jasper; Gem of Nulgath; Fiend Cloak of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -17904,12 +17572,7 @@
         "questCount": 1,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13",
           "Blood Gem of the Archfiend",
@@ -17931,7 +17594,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-spartan-shielded-cape",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Unidentified 13; Blood Gem of the Archfiend; Zee's Red Jasper; Gem of Nulgath; Fiend Cloak of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -17957,12 +17619,7 @@
         "questCount": 1,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13",
           "Blood Gem of the Archfiend",
@@ -17984,7 +17641,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-spartan-spear",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Unidentified 13; Blood Gem of the Archfiend; Zee's Red Jasper; Gem of Nulgath; Fiend Cloak of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -18010,12 +17666,7 @@
         "questCount": 1,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13",
           "Blood Gem of the Archfiend",
@@ -18037,7 +17688,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-spartan-spear-and-shield",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Unidentified 13; Blood Gem of the Archfiend; Zee's Red Jasper; Gem of Nulgath; Fiend Cloak of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -18063,12 +17713,7 @@
         "questCount": 1,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13",
           "Blood Gem of the Archfiend",
@@ -22091,7 +21736,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -22127,20 +21771,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -22171,7 +21802,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -22207,20 +21837,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -22251,7 +21868,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -22287,20 +21903,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -22331,7 +21934,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -22367,20 +21969,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -22411,7 +22000,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -22447,20 +22035,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -22491,7 +22066,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -22527,20 +22101,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -22571,7 +22132,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir; Diabolical Minion's Seed; 4th Dimension Gem; Celestial Seal; Death's Power; Law of Conservation of Energy; Void Soul; Fiend Cloak of Nulgath; Shadow Legacy of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -22611,32 +22171,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -22675,7 +22210,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir; Diabolical Minion's Seed; 4th Dimension Gem; Celestial Seal; Death's Power; Law of Conservation of Energy; Void Soul; Fiend Cloak of Nulgath; Shadow Legacy of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -22715,32 +22249,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -22779,7 +22288,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir; Diabolical Minion's Seed; 4th Dimension Gem; Celestial Seal; Death's Power; Law of Conservation of Energy; Void Soul; Fiend Cloak of Nulgath; Shadow Legacy of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -22819,32 +22327,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -22883,7 +22366,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir; Diabolical Minion's Seed; 4th Dimension Gem; Celestial Seal; Death's Power; Law of Conservation of Energy; Void Soul; Fiend Cloak of Nulgath; Shadow Legacy of Nulgath; Archfiend Essence Fragment; Roentgenium of Nulgath; The Mortal Coil",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -22924,32 +22406,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -22991,7 +22448,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir; Diabolical Minion's Seed; 4th Dimension Gem; Celestial Seal; Death's Power; Law of Conservation of Energy; Void Soul; Fiend Cloak of Nulgath; Shadow Legacy of Nulgath; Archfiend Essence Fragment; Roentgenium of Nulgath; The Mortal Coil",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -23032,32 +22488,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -23099,7 +22530,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir; Diabolical Minion's Seed; 4th Dimension Gem; Celestial Seal; Death's Power; Law of Conservation of Energy; Void Soul; Fiend Cloak of Nulgath; Shadow Legacy of Nulgath; Archfiend Essence Fragment; Roentgenium of Nulgath; The Mortal Coil",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -23140,32 +22570,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -23207,7 +22612,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir; Diabolical Minion's Seed; 4th Dimension Gem; Celestial Seal; Death's Power; Law of Conservation of Energy; Void Soul; Fiend Cloak of Nulgath; Shadow Legacy of Nulgath; Archfiend Essence Fragment; Roentgenium of Nulgath; The Mortal Coil",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -23248,32 +22652,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -23315,7 +22694,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir; Diabolical Minion's Seed; 4th Dimension Gem; Celestial Seal; Death's Power; Law of Conservation of Energy; Void Soul; Fiend Cloak of Nulgath; Shadow Legacy of Nulgath; Archfiend Essence Fragment; Roentgenium of Nulgath; The Mortal Coil",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -23356,32 +22734,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -23423,7 +22776,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir; Diabolical Minion's Seed; 4th Dimension Gem; Celestial Seal; Death's Power; Law of Conservation of Energy; Void Soul; Fiend Cloak of Nulgath; Shadow Legacy of Nulgath; Archfiend Essence Fragment; Roentgenium of Nulgath; The Mortal Coil",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -23464,32 +22816,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -24604,7 +23931,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-paladin-katana-cape",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Unidentified 13: \"The Contract of Nulgath\"; Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Totem of Nulgath; Scroll of Underworld; Emblem of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -24631,16 +23957,7 @@
         "questCount": 2,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13: \"The Contract of Nulgath\"",
           "Tainted Gem",
@@ -25150,7 +24467,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-spartan-daggers",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Unidentified 13; Blood Gem of the Archfiend; Zee's Red Jasper; Gem of Nulgath; Fiend Cloak of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -25176,12 +24492,7 @@
         "questCount": 1,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13",
           "Blood Gem of the Archfiend",
@@ -25203,7 +24514,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-spartan-banners",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Unidentified 13; Blood Gem of the Archfiend; Zee's Red Jasper; Gem of Nulgath; Fiend Cloak of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -25229,12 +24539,7 @@
         "questCount": 1,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13",
           "Blood Gem of the Archfiend",
@@ -25256,7 +24561,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-spartan-cape",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Unidentified 13; Blood Gem of the Archfiend; Zee's Red Jasper; Gem of Nulgath; Fiend Cloak of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -25282,12 +24586,7 @@
         "questCount": 1,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Unidentified 13",
           "Blood Gem of the Archfiend",
@@ -25309,7 +24608,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/doomblade-of-destruction",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
       "guideLines": [],
@@ -25335,16 +24633,7 @@
         "questCount": 2,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [],
         "image": "verified-existing",
         "primaryGroup": "verified-existing",
@@ -25360,7 +24649,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/doomlord-s-war-mask",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
       "guideLines": [],
@@ -25386,16 +24674,7 @@
         "questCount": 2,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [],
         "image": "verified-existing",
         "primaryGroup": "verified-existing",
@@ -25411,7 +24690,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/shadowfiend-cloak",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
       "guideLines": [],
@@ -25437,16 +24715,7 @@
         "questCount": 2,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [],
         "image": "verified-existing",
         "primaryGroup": "verified-existing",
@@ -25462,7 +24731,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/locks-of-the-doomlord",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
       "guideLines": [],
@@ -25488,16 +24756,7 @@
         "questCount": 2,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [],
         "image": "verified-existing",
         "primaryGroup": "verified-existing",
@@ -31207,7 +30466,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/elite-void-horns",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: One Spiky Boy; New Disguise; Large Piece of Armor; A Fancy, Shmancy New Outfit; Small Bowl-shaped Eating Tool; Your Princess is Not in this Castle; Ready for the Beach; Crawly Leg; Big Fluffy Doggo; Limited Time Drop",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -31242,48 +30500,7 @@
         "questCount": 10,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "One Spiky Boy",
           "New Disguise",
@@ -31310,7 +30527,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/elite-void-plume",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: One Spiky Boy; New Disguise; Large Piece of Armor; A Fancy, Shmancy New Outfit; Small Bowl-shaped Eating Tool; Your Princess is Not in this Castle; Ready for the Beach; Crawly Leg; Big Fluffy Doggo; Limited Time Drop",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -31345,48 +30561,7 @@
         "questCount": 10,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "One Spiky Boy",
           "New Disguise",
@@ -31413,7 +30588,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/elite-void-cape",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: One Spiky Boy; New Disguise; Large Piece of Armor; A Fancy, Shmancy New Outfit; Small Bowl-shaped Eating Tool; Your Princess is Not in this Castle; Ready for the Beach; Crawly Leg; Big Fluffy Doggo; Limited Time Drop",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -31448,48 +30622,7 @@
         "questCount": 10,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "One Spiky Boy",
           "New Disguise",
@@ -31516,7 +30649,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/elite-void-spiked-cape",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: One Spiky Boy; New Disguise; Large Piece of Armor; A Fancy, Shmancy New Outfit; Small Bowl-shaped Eating Tool; Your Princess is Not in this Castle; Ready for the Beach; Crawly Leg; Big Fluffy Doggo; Limited Time Drop",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -31551,48 +30683,7 @@
         "questCount": 10,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "One Spiky Boy",
           "New Disguise",
@@ -31619,7 +30710,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/elite-void-sword",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: One Spiky Boy; New Disguise; Large Piece of Armor; A Fancy, Shmancy New Outfit; Small Bowl-shaped Eating Tool; Your Princess is Not in this Castle; Ready for the Beach; Crawly Leg; Big Fluffy Doggo; Limited Time Drop; Concentrated Mana Extracted",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -31655,52 +30745,7 @@
         "questCount": 11,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "One Spiky Boy",
           "New Disguise",
@@ -31728,7 +30773,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/elite-void-broadsword",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: One Spiky Boy; New Disguise; Large Piece of Armor; A Fancy, Shmancy New Outfit; Small Bowl-shaped Eating Tool; Your Princess is Not in this Castle; Ready for the Beach; Crawly Leg; Big Fluffy Doggo; Limited Time Drop; Concentrated Mana Extracted; …Something? Slain",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -31765,56 +30809,7 @@
         "questCount": 12,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "One Spiky Boy",
           "New Disguise",
@@ -31843,7 +30838,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/elite-void-sword-pet",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: One Spiky Boy; New Disguise; Large Piece of Armor; A Fancy, Shmancy New Outfit; Small Bowl-shaped Eating Tool; Your Princess is Not in this Castle; Ready for the Beach; Crawly Leg; Big Fluffy Doggo; Limited Time Drop; Concentrated Mana Extracted; …Something? Slain; Twisted Armor Piece",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -31881,60 +30875,7 @@
         "questCount": 13,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "One Spiky Boy",
           "New Disguise",
@@ -32979,7 +31920,6 @@
       "status": "PARTIAL",
       "blockers": [
         "Quest acceptance /join missing: Feed the Fiend Shard; Grow the Fiend Shard; Evolve the Fiend Shard; The Fiend Shard's Demand; The Fiend Shard's Finale",
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Essence of Nulgath; Iron Dreadsaw; Nation Soulstealer; Void Nation Caster; Abyssal Priest of Nulgath; Envenomed Edge of Nulgath; Wrath of Nulgath; Black Knight Orb; Nulgath Shaped Chocolate; Elders' Blood; Aelita's Emerald; Unidentified 13; Emblem of Nulgath; Nulgath's Approval; Archfiend's Favor",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -33016,12 +31956,7 @@
           "The Fiend Shard's Demand",
           "The Fiend Shard's Finale"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Essence of Nulgath",
           "Iron Dreadsaw",
@@ -33054,7 +31989,6 @@
       "status": "PARTIAL",
       "blockers": [
         "Quest acceptance /join missing: Feed the Fiend Shard; Grow the Fiend Shard; Evolve the Fiend Shard; The Fiend Shard's Demand; The Fiend Shard's Finale",
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Essence of Nulgath; Iron Dreadsaw; Nation Soulstealer; Void Nation Caster; Abyssal Priest of Nulgath; Envenomed Edge of Nulgath; Wrath of Nulgath; Black Knight Orb; Nulgath Shaped Chocolate; Elders' Blood; Aelita's Emerald; Unidentified 13; Emblem of Nulgath; Nulgath's Approval; Archfiend's Favor",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -33091,12 +32025,7 @@
           "The Fiend Shard's Demand",
           "The Fiend Shard's Finale"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Essence of Nulgath",
           "Iron Dreadsaw",
@@ -33129,7 +32058,6 @@
       "status": "PARTIAL",
       "blockers": [
         "Quest acceptance /join missing: Feed the Fiend Shard; Grow the Fiend Shard; Evolve the Fiend Shard; The Fiend Shard's Demand; The Fiend Shard's Finale",
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Essence of Nulgath; Iron Dreadsaw; Nation Soulstealer; Void Nation Caster; Abyssal Priest of Nulgath; Envenomed Edge of Nulgath; Wrath of Nulgath; Black Knight Orb; Nulgath Shaped Chocolate; Elders' Blood; Aelita's Emerald; Unidentified 13; Emblem of Nulgath; Nulgath's Approval; Archfiend's Favor",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -33166,12 +32094,7 @@
           "The Fiend Shard's Demand",
           "The Fiend Shard's Finale"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Essence of Nulgath",
           "Iron Dreadsaw",
@@ -33204,7 +32127,6 @@
       "status": "PARTIAL",
       "blockers": [
         "Quest acceptance /join missing: Feed the Fiend Shard; Grow the Fiend Shard; Evolve the Fiend Shard; The Fiend Shard's Demand; The Fiend Shard's Finale",
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Essence of Nulgath; Iron Dreadsaw; Nation Soulstealer; Void Nation Caster; Abyssal Priest of Nulgath; Envenomed Edge of Nulgath; Wrath of Nulgath; Black Knight Orb; Nulgath Shaped Chocolate; Elders' Blood; Aelita's Emerald; Unidentified 13; Emblem of Nulgath; Nulgath's Approval; Archfiend's Favor",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -33241,12 +32163,7 @@
           "The Fiend Shard's Demand",
           "The Fiend Shard's Finale"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Essence of Nulgath",
           "Iron Dreadsaw",
@@ -36122,7 +35039,7 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/fiend-s-creed-blade",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Contract with the Abyss; Beyond the Portal",
+        "Mandatory Quest dependencies pending: Contract with the Abyss",
         "Shared material sources missing: Tainted Gem; Essence of Nulgath; Dark Makai of Nulgath; Adventus Wolf; Hot Mama (Pet); Borgar; Abyssal Makai",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -36152,10 +35069,6 @@
           {
             "name": "Contract with the Abyss",
             "requirement": "Must have completed the 'Contract with the Abyss' quest."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
           }
         ],
         "materialsWithoutSharedSources": [
@@ -36181,7 +35094,7 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/fiend-s-creed-blades",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Contract with the Abyss; Beyond the Portal",
+        "Mandatory Quest dependencies pending: Contract with the Abyss",
         "Shared material sources missing: Tainted Gem; Essence of Nulgath; Dark Makai of Nulgath; Adventus Wolf; Hot Mama (Pet); Borgar; Abyssal Makai",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -36211,10 +35124,6 @@
           {
             "name": "Contract with the Abyss",
             "requirement": "Must have completed the 'Contract with the Abyss' quest."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
           }
         ],
         "materialsWithoutSharedSources": [
@@ -36291,7 +35200,6 @@
       "status": "PARTIAL",
       "blockers": [
         "Quest acceptance /join missing: Nulgath's Roulette of Misfortune; Nulgath's Roulette of Misfortune; Nulgath's Roulette of Misfortune; Nulgath's Roulette of Misfortune; Nulgath's Roulette of Misfortune",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Mana Energy for Nulgath; Charged Mana Energy for Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -36329,16 +35237,7 @@
           "Nulgath's Roulette of Misfortune",
           "Nulgath's Roulette of Misfortune"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Mana Energy for Nulgath",
           "Charged Mana Energy for Nulgath"
@@ -36358,7 +35257,6 @@
       "status": "PARTIAL",
       "blockers": [
         "Quest acceptance /join missing: Nulgath's Roulette of Misfortune; Nulgath's Roulette of Misfortune; Nulgath's Roulette of Misfortune; Nulgath's Roulette of Misfortune; Nulgath's Roulette of Misfortune",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Mana Energy for Nulgath; Charged Mana Energy for Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -36396,16 +35294,7 @@
           "Nulgath's Roulette of Misfortune",
           "Nulgath's Roulette of Misfortune"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Mana Energy for Nulgath",
           "Charged Mana Energy for Nulgath"
@@ -36653,7 +35542,6 @@
       "status": "PARTIAL",
       "blockers": [
         "Quest acceptance /join missing: Fairweather Elementals; In Case of Emergency; Blind Devotion; Blessed Visage; Banging on Light's Door; Words Bind; Doomed Darkness; Shady Costuming; The Emperor's Shadow; Throat Sores",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Totem of Nulgath; Gem of Nulgath; Undead Bruiser Rune; Solidified Light; Investigate Temple's Doors; Paladin's Sash; Dented Armor; Talk to Jadzia; Queen's Statue Investigated; Avatar's Statue Investigated; Engraved Vambrace; Elemental Bracelet; Dark Cloth Scrap; Handprints Investigated; Pulsating Shadows; Congealed Darkness; Beast Eyes; Troll Tusks; Oblivion Defeated; Paladin's Keepsake; Infested Troll Hide; Statue Inspected; Window Inspected; Beasts Freed; Torches Examined; Fractured Light Shard; Nation Eliminated; Pedestal Moved; Nation Remains; Elemental Rune; Shelves Examined; Read Travel Log; Elemental Vanquished; Talk to Astero; Pedestal Examined; Frenzied Essence; Nation Essence; Doom Fiend Dewormed; Elemental Study; Infestation Study; Fiend Worm; ArchFiend DragonKnight's Reward; Klunk's Reward; Dirtlicker's Reward; Crag and Bamboozle's Reward; Death's Head Reward",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -36713,20 +35601,7 @@
           "The Emperor's Shadow",
           "Throat Sores"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Tainted Gem",
           "Dark Crystal Shard",
@@ -36794,7 +35669,6 @@
       "status": "PARTIAL",
       "blockers": [
         "Quest acceptance /join missing: Fairweather Elementals; In Case of Emergency; Blind Devotion; Blessed Visage; Banging on Light's Door; Words Bind; Doomed Darkness; Shady Costuming; The Emperor's Shadow; Throat Sores",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Totem of Nulgath; Gem of Nulgath; Undead Bruiser Rune; Solidified Light; Investigate Temple's Doors; Paladin's Sash; Dented Armor; Talk to Jadzia; Queen's Statue Investigated; Avatar's Statue Investigated; Engraved Vambrace; Elemental Bracelet; Dark Cloth Scrap; Handprints Investigated; Pulsating Shadows; Congealed Darkness; Beast Eyes; Troll Tusks; Oblivion Defeated; Paladin's Keepsake; Infested Troll Hide; Statue Inspected; Window Inspected; Beasts Freed; Torches Examined; Fractured Light Shard; Nation Eliminated; Pedestal Moved; Nation Remains; Elemental Rune; Shelves Examined; Read Travel Log; Elemental Vanquished; Talk to Astero; Pedestal Examined; Frenzied Essence; Nation Essence; Doom Fiend Dewormed; Elemental Study; Infestation Study; Fiend Worm; ArchFiend DragonKnight's Reward; Klunk's Reward; Dirtlicker's Reward; Crag and Bamboozle's Reward; Death's Head Reward",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -36854,20 +35728,7 @@
           "The Emperor's Shadow",
           "Throat Sores"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Tainted Gem",
           "Dark Crystal Shard",
@@ -38953,7 +37814,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir; Diabolical Minion's Seed; 4th Dimension Gem; Celestial Seal; Death's Power; Law of Conservation of Energy; Void Soul; Fiend Cloak of Nulgath; Shadow Legacy of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -38993,32 +37853,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -39057,7 +37892,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir; Diabolical Minion's Seed; 4th Dimension Gem; Celestial Seal; Death's Power; Law of Conservation of Energy; Void Soul; Fiend Cloak of Nulgath; Shadow Legacy of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -39097,32 +37931,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -39161,7 +37970,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir; Diabolical Minion's Seed; 4th Dimension Gem; Celestial Seal; Death's Power; Law of Conservation of Energy; Void Soul; Fiend Cloak of Nulgath; Shadow Legacy of Nulgath",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -39201,32 +38009,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -41584,7 +40367,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir; Diabolical Minion's Seed; 4th Dimension Gem; Celestial Seal; Death's Power; Law of Conservation of Energy; Void Soul; Fiend Cloak of Nulgath; Shadow Legacy of Nulgath; Archfiend Essence Fragment; Roentgenium of Nulgath; The Mortal Coil",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -41625,32 +40407,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -44778,7 +43535,6 @@
       "status": "PARTIAL",
       "blockers": [
         "Quest acceptance /join missing: Feed the Fiend Shard; Grow the Fiend Shard; Evolve the Fiend Shard; The Fiend Shard's Demand; The Fiend Shard's Finale",
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Essence of Nulgath; Iron Dreadsaw; Nation Soulstealer; Void Nation Caster; Abyssal Priest of Nulgath; Envenomed Edge of Nulgath; Wrath of Nulgath; Black Knight Orb; Nulgath Shaped Chocolate; Elders' Blood; Aelita's Emerald; Unidentified 13; Emblem of Nulgath; Nulgath's Approval; Archfiend's Favor",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -44815,12 +43571,7 @@
           "The Fiend Shard's Demand",
           "The Fiend Shard's Finale"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Essence of Nulgath",
           "Iron Dreadsaw",
@@ -46446,7 +45197,6 @@
       "blockers": [
         "Quest NPC missing: Twisted Items of Nulgath",
         "Quest acceptance /join missing: Twisted Items of Nulgath",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Phoenix Blade; Chaotic Tentacles (1); Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Gem of Nulgath; Undead Bruiser Rune; Skull Warrior Rune; Blighted Zubami Badge; Spoil of Salek; Sarah's Souvenir",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -46482,20 +45232,7 @@
         "questsMissingAcceptMap": [
           "Twisted Items of Nulgath"
         ],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Phoenix Blade",
           "Chaotic Tentacles (1)",
@@ -49018,7 +47755,6 @@
       "status": "PARTIAL",
       "blockers": [
         "Quest NPC missing: Empowered Overfiend Blade",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Nulgath the Archfiend Defeated?; Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Totem of Nulgath; Gem of Nulgath; Undead Bruiser Rune; Nulgath Insignia",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -49059,16 +47795,7 @@
           "Empowered Overfiend Blade"
         ],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Nulgath the Archfiend Defeated?",
           "Tainted Gem",
@@ -49095,7 +47822,6 @@
       "status": "PARTIAL",
       "blockers": [
         "Quest NPC missing: Empowered Ungodly Reavers",
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Nulgath the Archfiend Defeated?; Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Totem of Nulgath; Gem of Nulgath; Undead Bruiser Rune; Nulgath Insignia",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -49136,16 +47862,7 @@
           "Empowered Ungodly Reavers"
         ],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Nulgath the Archfiend Defeated?",
           "Tainted Gem",
@@ -49475,7 +48192,6 @@
       "status": "PARTIAL",
       "blockers": [
         "Quest NPC missing: Empowered Charged Oblivion Blade",
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Nulgath the Archfiend Defeated?; Diamond of Nulgath; Dark Crystal Shard; Totem of Nulgath; Voucher of Nulgath (non-mem); Bane of Nulgath; Nulgath Insignia",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -49514,12 +48230,7 @@
           "Empowered Charged Oblivion Blade"
         ],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Nulgath the Archfiend Defeated?",
           "Diamond of Nulgath",
@@ -50115,7 +48826,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/empowered-sole-bloodletter",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal; Beyond the Portal",
         "Shared material sources missing: Nulgath the Archfiend Defeated?; The Secret 1; Tainted Gem; Dark Crystal Shard; Diamond of Nulgath; Voucher of Nulgath (non-mem); Nulgath Insignia",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -50152,16 +48862,7 @@
         "questCount": 3,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Nulgath the Archfiend Defeated?",
           "The Secret 1",
@@ -51576,7 +50277,7 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/void-avenger-scythe",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Contract with the Abyss; Beyond the Portal",
+        "Mandatory Quest dependencies pending: Contract with the Abyss",
         "Shared material sources missing: Batwing Scythe; Dark Crystal Shard; Death Scythe of Nulgath; Ungodly Reavers of Nulgath; Scythe of Sisyphean; Heart of the Void; The Scythe of Eternal Rest; Nulgath's Approval; Dracolich Destroyer Scythe; Void Aura; Letter from Asuka and Tendou",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -51606,10 +50307,6 @@
           {
             "name": "Contract with the Abyss",
             "requirement": "Must have completed the 'Contract with the Abyss' quest."
-          },
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
           }
         ],
         "materialsWithoutSharedSources": [
@@ -51753,7 +50450,6 @@
       "verifiedWikiUrl": "https://aqwwiki.wikidot.com/archfiend-baby-dragon-pet",
       "status": "PARTIAL",
       "blockers": [
-        "Mandatory Quest dependencies pending: Beyond the Portal",
         "Shared material sources missing: Breath of Life; Fire Guardian Dragon Soul; Fresh Soul; Unidentified 36; Fiendish Brimstone; ArchFiend Dragon Egg",
         "Nested material sources, alternatives and ownership/shop unlock audit remain incomplete."
       ],
@@ -51779,12 +50475,7 @@
         "questCount": 1,
         "questsMissingNpc": [],
         "questsMissingAcceptMap": [],
-        "unresolvedQuestDependencies": [
-          {
-            "name": "Beyond the Portal",
-            "requirement": "Must have completed the 'Beyond the Portal' quest to access this location."
-          }
-        ],
+        "unresolvedQuestDependencies": [],
         "materialsWithoutSharedSources": [
           "Breath of Life",
           "Fire Guardian Dragon Soul",
@@ -51800,11 +50491,11 @@
     },
     {
       "canonicalId": "burning-blade",
-      "officialName": "Burning Blade (2)",
+      "officialName": "Burning Blade",
       "category": "Weapons",
       "subtype": "Sword",
       "primaryGroupId": null,
-      "verifiedWikiUrl": "https://aqwwiki.wikidot.com/burning-blade-2",
+      "verifiedWikiUrl": "https://aqwwiki.wikidot.com/burning-blade",
       "status": "PENDING",
       "blockers": [
         "Full Quest / ingredient / monster / map / alternative-route audit pending."
@@ -69650,5 +68341,5 @@
       ]
     }
   ],
-  "sourceCount": 306
+  "sourceCount": 307
 }

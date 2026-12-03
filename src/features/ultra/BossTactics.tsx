@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { normalizeThalunethDisplay } from '../../lib/thaluneth-display';
 import {
   AlertTriangle,
@@ -47,22 +48,6 @@ export function QuickNotes({ detail }: { detail: BossDetailData }) {
 }
 export function TauntPanel({ detail }: { detail: BossDetailData }) {
   if(!detail.tauntGuide.length&&!detail.tauntTables?.length)return null;
-  const tauntEntries = (
-    <div className="boss-taunt-entries">
-      {detail.tauntGuide.map((t) => (
-        <article key={t.id}>
-          <Crosshair size={22} aria-hidden="true" />
-          <h3>{t.target}</h3>
-          <dl>
-            <div><dt>Khi nào</dt><dd>{t.timing}</dd></div>
-            <div><dt>Người đảm nhiệm</dt><dd>{t.role}</dd></div>
-            <div><dt>Thực hiện</dt><dd>{t.instruction}</dd></div>
-            {t.failureRisk&&<div><dt>Lưu ý</dt><dd>{combatNoteText(t.failureRisk)}</dd></div>}
-          </dl>
-        </article>
-      ))}
-    </div>
-  );
   if (detail.tauntTables?.length) {
     return (
       <section className="ultra-section ultra-reveal boss-taunt boss-speaker-tactics">
@@ -77,15 +62,35 @@ export function TauntPanel({ detail }: { detail: BossDetailData }) {
       </section>
     );
   }
+  return <TauntGuide entries={detail.tauntGuide} />;
+}
+
+function TauntGuide({ entries }: { entries: BossDetailData["tauntGuide"] }) {
+  const [selected, setSelected] = useState(0);
+  const entry = entries[selected] ?? entries[0];
+  if (!entry) return null;
   return (
-    <section className="ultra-section ultra-reveal boss-taunt">
-      <p className="ultra-eyebrow">Phân công chiến thuật</p>
+    <section className="ultra-section ultra-reveal boss-taunt tactical-taunt" aria-label="Taunt">
       <h2>Taunt</h2>
-      <p>
-        Phân công theo đúng đội hình; các ví dụ dưới đây không phải vai trò bắt
-        buộc cho mọi Class.
-      </p>
-      {tauntEntries}
+      {entries.length > 1 && (
+        <div className="tactical-team-selector" role="group" aria-label="Chọn mục tiêu Taunt">
+          {entries.map((choice, index) => (
+            <button key={choice.id} type="button" aria-pressed={entry.id === choice.id}
+              onClick={() => setSelected(index)}>{choice.target}</button>
+          ))}
+        </div>
+      )}
+      <div className="boss-taunt-entries">
+        <article key={entry.id}>
+          <h3>{entry.target}</h3>
+          <dl>
+            <div><dt>Khi nào</dt><dd>{entry.timing}</dd></div>
+            <div><dt>Người đảm nhiệm</dt><dd>{entry.role}</dd></div>
+            <div><dt>Thực hiện</dt><dd>{entry.instruction}</dd></div>
+            {entry.failureRisk && <div><dt>Lưu ý</dt><dd>{combatNoteText(entry.failureRisk)}</dd></div>}
+          </dl>
+        </article>
+      </div>
     </section>
   );
 }

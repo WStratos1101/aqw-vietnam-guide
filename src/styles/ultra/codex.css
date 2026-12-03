@@ -1883,6 +1883,11 @@
   overflow-wrap: break-word;
 }
 
+.ultra-codex .ultra-hero .ultra-boss-narrative .ultra-description {
+  text-align: start;
+  margin: 0 0 1em;
+}
+
 /* Use the owning card or detail page's accent for the title alone. */
 html[data-theme="dark"] .ultra-codex :is(.boss-display-title, .ultra-card-copy h2) {
   text-shadow: 0 0 0.16em color-mix(in srgb, var(--boss-accent) 32%, transparent);

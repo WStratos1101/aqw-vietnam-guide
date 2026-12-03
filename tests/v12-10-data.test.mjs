@@ -156,7 +156,6 @@ test("Draft feature locks cover direct routes and leave working codices open", (
     "/huong-dan",
     "/trang-bi",
     "/he-thong/old-bookmark",
-    "/cot-truyen/abc",
     "/gioi-thieu",
     "/class/general-class",
     "/class/class-mechanic",
@@ -173,6 +172,8 @@ test("Draft feature locks cover direct routes and leave working codices open", (
     "/farm/blade-of-awe",
     "/farm/item/blade-of-awe",
     "/farmers",
+    "/cot-truyen",
+    "/cot-truyen/dage-s-saga",
   ])
     assert(!isComingSoon(route), route);
   const starters = read("src/content/home-starters.json");
