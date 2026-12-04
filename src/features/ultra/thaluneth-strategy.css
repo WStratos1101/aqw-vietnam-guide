@@ -198,3 +198,9 @@ html[data-theme="dark"] .th-strategy-picks button[aria-pressed="true"] { box-sha
 .th-demo-rules summary { color: var(--th-accent); }
 .th-death-demo { gap: 6px; }
 .th-death-demo .th-demo-columns { gap: 6px 18px; }
+
+/* AQW_OWNER_FORMATION_COLUMN_V3 */
+.th-strategy .th-team-grid .tactical-card:has(> .formation-alternatives) { display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:10px; row-gap:0; align-content:start; align-items:start; }
+.th-strategy .th-team-grid .tactical-card:has(> .formation-alternatives) > :not(.formation-alternatives) { grid-column:1; min-width:0; }
+.th-strategy .th-team-grid .tactical-card:has(> .formation-alternatives) > .formation-alternatives { grid-column:2; grid-row:1 / span 20; display:flex; flex-direction:column; gap:6px; align-self:start; align-items:stretch; padding:0; margin:0; border:0; width:auto; max-width:100%; }
+.th-strategy .th-team-grid .tactical-card:has(> .formation-alternatives) > .formation-alternatives button { min-width:44px; min-height:44px; width:100%; white-space:nowrap; padding:6px 8px; }

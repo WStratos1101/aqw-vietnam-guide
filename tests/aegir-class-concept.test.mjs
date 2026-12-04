@@ -31,7 +31,13 @@ test('standalone Endgame concept has all slots, passives and no acquisition step
   assert.equal(method.merge.mergeShop, 'Hunter Song');
   assert.equal(method.merge.map, "Ultra Thalu’neth");
   assert.equal(method.merge.mapHref, '/ultra-boss/ultra-thaluneth');
-  assert.equal(method.merge.materials, null);
+  assert.equal(method.merge.npc, 'The Last Nameless Hunter');
+  assert.equal(method.merge.materials.kind, 'allOf');
+  assert.deepEqual(method.merge.materials.requirements.map(({name,quantity}) => [name,quantity]), [
+    ['Sea Insignia',10], ['Greatsword of Aegir Nameless Hunter',1], ['Aegir Nameless Hunter (Armor)',1],
+    ['Aegir Nameless Hunter Morph',1], ['Greatsword of Aegir Corrupted Hunter',1],
+    ['Aegir Corrupted Hunter (Armor)',1], ['Aegir Corrupted Hunter Morph',1]
+  ]);
   assert.deepEqual(method.merge.prerequisiteItems, []);
   assert.deepEqual(body.acquisition.reviewedPages, []);
   assert.equal(read('src/content/classes/catalog.json').some(c => c.id === profile.id || c.slug === profile.slug), false);
@@ -66,8 +72,9 @@ test('Class Codex exposes only Nuke with simulated button priorities', () => {
     assert.deepEqual(flows.find(flow => flow.id === 'opening').sequences, [opening]);
     assert.deepEqual(flows.find(flow => flow.id === 'loop').sequences, [rotation.policy.priority]);
     assert.deepEqual(flows.find(flow => flow.id === 'finisher').sequences, [[5]]);
-    assert.ok(flows.every(flow => flow.showInstruction && !flow.sequences.flat().includes(1)));
+    assert.ok(flows.every(flow => !flow.sequences.flat().includes(1)));
     assert.equal(flows.find(flow => flow.kind === 'setup').itemId, humanity.items.items[0].id);
+    for (const id of ['opening','loop']) assert.equal(flows.find(flow => flow.id === id).showInstruction, false);
   }
   assert.doesNotMatch(JSON.stringify(body.combos), /Recorded Damage|Average DPS|Fan-made simulation|B · Dồn sát thương/);
 });
@@ -82,7 +89,7 @@ test('DPS rotation respects cooldowns, uses caster stacks and sustains Humanity'
   const last = {};
   for (const [i, row] of rotation.casts.entries()) {
     assert.ok(row.post <= 20);
-    assert.equal(row.phase, row.pre <= 6 ? 'Physical' : row.pre <= 13 ? 'Magical' : 'True');
+    assert.equal(row.phase, row.pre <= 6 ? 'Physical' : row.pre <= 13 ? 'Hybrid' : 'True');
     if (i) assert.ok(row.cast - rotation.casts[i - 1].cast >= config.model.lock - 1e-6);
     const previous = last[row.skill];
     if (previous) {
@@ -147,12 +154,12 @@ test("ANH uses six local PNGs and isolates passive stats into SELF rows", () => 
   ]);
   const skill2 = body.skills.find(s => s.skillNumber === 2);
   assert.equal(skill2.effects.find(e => e.name === "Predator's Insight").text,
-    "Predator's Insight tăng 1 stack khi đánh trúng. Mỗi stack tăng 3% Crit Chance và 2% Crit Damage trong 8 giây, tối đa 6 stack. Mỗi lần áp làm mới thời hạn.");
+    "Predator's Insight tăng 1 stack khi đánh trúng. Mỗi stack tăng 6% Crit Chance và 4% Crit Damage trong 8 giây, tối đa 6 stack. Mỗi lần áp làm mới thời hạn.");
   assert.equal(skill2.effects.find(e => e.name === "Prey's Smell").text,
-    "Prey's Smell tăng 1 stack khi đánh trúng. Mỗi stack giảm 3% Damage Resistance và 2% Hit Chance trong 8 giây, tối đa 6 stack. Mỗi lần áp làm mới thời hạn.");
+    "Prey's Smell tăng 1 stack khi đánh trúng. Mỗi stack giảm 6% Damage Resistance và 4% Hit Chance trong 8 giây, tối đa 6 stack. Mỗi lần áp làm mới thời hạn.");
   assert.equal(body.skills[0].damageDisplay, undefined);
   assert.equal(spec.skills[0].powerPercent, 130);
-  assert.match(body.skills.find(s => s.skillNumber === 4).effects.find(e => e.name === 'Erosion').text, /3% All Out/);
+  assert.match(body.skills.find(s => s.skillNumber === 4).effects.find(e => e.name === 'Erosion').text, /6% All Out/);
 });
 
 
@@ -164,7 +171,7 @@ test('new timings and independent SELF effects match the exported specification'
   assert.match(effects(1).find(e => e.name === 'Tidal Momentum').text, /1 stack cho mỗi đòn đánh trúng/);
   assert.ok(effects(4).some(e => e.targets.join() === 'SELF' && /từ 3 stack/.test(e.text)));
   assert.ok(effects(4).some(e => e.targets.join() === 'SELF' && /20% Hit Chance.*6 stack/.test(e.text)));
-  for (const pattern of [/50% Dodge/, /1000% All In/, /Tidal Momentum.*2% END/]) {
+  for (const pattern of [/50% Dodge/, /1000% All In/, /Tidal Momentum.*4% END/]) {
     const row = effects(5).find(e => pattern.test(e.text));
     assert.deepEqual(row?.targets, ['SELF']);
   }
@@ -213,8 +220,8 @@ test('balance patch locks nuke power and resource protection in source and expor
   assert.equal(erosion.maxStacks, 6);
   assert.equal(erosion.durationSeconds, 4);
   assert.equal(erosion.refreshOnApply, true);
-  assert.equal(erosion.statsPerStack.dodge * erosion.maxStacks, -.06);
-  assert.equal(erosion.statsPerStack.allOut * erosion.maxStacks, -.18);
+  assert.equal(erosion.statsPerStack.dodge * erosion.maxStacks, -.12);
+  assert.equal(erosion.statsPerStack.allOut * erosion.maxStacks, -.36);
   assert.match(body.skills.find(s => s.skillNumber === 4).effects.find(e => e.name === 'Erosion').text, /tối đa 6 stack/);
   assert.ok(rotations.nuke.casts.filter(row => row.skill === 1).every(row => row.humanity_before > 2));
 });

@@ -281,6 +281,7 @@ function StandardUltraDetail({ boss }: { boss: UltraBoss }) {
       <main
         id="main"
         className="ultra-codex ultra-detail"
+        data-reading-pilot={["darkon-the-conductor", "ultra-dage"].includes(boss.slug) || undefined}
         style={{ "--boss-accent-dark": presentation?.dark||boss.accent,"--boss-accent-light":presentation?.light||boss.accent } as CSSProperties}
       >
         <div className="ultra-back-row">

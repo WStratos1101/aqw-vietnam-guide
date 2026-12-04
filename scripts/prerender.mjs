@@ -1,9 +1,27 @@
+import { farmStyleEntry } from "./lib/farm-style-entry.mjs";
 import { THALUNETH_PATH } from "../src/lib/thaluneth-identity.mjs";
 import { build } from "esbuild";
 import { pathToFileURL } from "node:url";
 import fs from "node:fs";
 import path from "node:path";
 const siteOrigin = "https://aqwvnc.pages.dev";
+
+const manifest = JSON.parse(fs.readFileSync("dist/.vite/manifest.json", "utf8"));
+const farmEntry = farmStyleEntry(manifest);
+if (!manifest[farmEntry]) throw Error("Missing Farm route in the client manifest");
+
+const initialStyles = new Set(manifest["index.html"].css ?? []);
+const visitedChunks = new Set();
+function farmStylesForChunk(key) {
+  if (visitedChunks.has(key)) return [];
+  visitedChunks.add(key);
+  const { css = [], imports = [] } = manifest[key];
+  return [...imports.flatMap(farmStylesForChunk), ...css];
+}
+const farmStyles = [...new Set(farmStylesForChunk(farmEntry))]
+  .filter(file => !initialStyles.has(file))
+  .map(file => `<link rel="stylesheet" crossorigin href="/${file}">`)
+  .join("\n");
 
 await build({
   external: ['/images/*'],
@@ -57,6 +75,10 @@ try {
         /(<meta property="og:description" content=")[^"]*/,
         `$1${escape(rendered.description)}`,
       );
+    // Paint prerendered Farm content with the same styles used after its dynamic import.
+    if (route === "/farm" || route.startsWith("/farm/item/")) {
+      html = html.replace("</head>", `${farmStyles}\n</head>`);
+    }
     if (route === THALUNETH_PATH) {
       const canonical = new URL(route, siteOrigin).href;
       const metadata = JSON.stringify({

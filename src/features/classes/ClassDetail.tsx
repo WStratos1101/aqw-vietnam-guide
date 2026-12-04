@@ -74,6 +74,7 @@ export function ClassDetail({ profile }: { profile: AqwClass }) {
     <main
       id="main"
       className="class-codex class-detail"
+      data-reading-pilot={["swordmaster", "infinite-dark-caster", "void-highlord-vhl-debris-highlord-dhl", "aegirs-unnamed-hunter"].includes(selectedProfile.id) || undefined}
       style={
         {
           "--class-accent-dark": classColors(profile).dark,

@@ -53,6 +53,54 @@
   "acquisitionDesign": {
     "shop": "Hunter Song",
     "location": "Ultra Thalu’neth",
-    "href": "/ultra-boss/ultra-thaluneth"
+    "href": "/ultra-boss/ultra-thaluneth",
+    "npc": "The Last Nameless Hunter",
+    "materials": {
+      "kind": "allOf",
+      "requirements": [
+        {
+          "kind": "item",
+          "itemId": "sea-insignia",
+          "name": "Sea Insignia",
+          "quantity": 10
+        },
+        {
+          "kind": "item",
+          "itemId": "greatsword-of-aegir-nameless-hunter",
+          "name": "Greatsword of Aegir Nameless Hunter",
+          "quantity": 1
+        },
+        {
+          "kind": "item",
+          "itemId": "aegir-nameless-hunter-armor",
+          "name": "Aegir Nameless Hunter (Armor)",
+          "quantity": 1
+        },
+        {
+          "kind": "item",
+          "itemId": "aegir-nameless-hunter-morph",
+          "name": "Aegir Nameless Hunter Morph",
+          "quantity": 1
+        },
+        {
+          "kind": "item",
+          "itemId": "greatsword-of-aegir-corrupted-hunter",
+          "name": "Greatsword of Aegir Corrupted Hunter",
+          "quantity": 1
+        },
+        {
+          "kind": "item",
+          "itemId": "aegir-corrupted-hunter-armor",
+          "name": "Aegir Corrupted Hunter (Armor)",
+          "quantity": 1
+        },
+        {
+          "kind": "item",
+          "itemId": "aegir-corrupted-hunter-morph",
+          "name": "Aegir Corrupted Hunter Morph",
+          "quantity": 1
+        }
+      ]
+    }
   }
 }

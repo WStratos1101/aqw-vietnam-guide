@@ -5,6 +5,7 @@ import { guides, categories, href } from "../content/data";
 import { searchEntries } from "../lib/search";
 import { readStored } from "../lib/storage";
 import type { Entry, SectionKey, GameClass, Item } from "../types/content";
+import { StoryDirectory } from "./StoryDirectory";
 import { Breadcrumb } from "../components/Shell";
 const descriptions: Record<SectionKey, string> = {
   "huong-dan": "Tìm đúng chỉ dẫn cho chặng đường tiếp theo của bạn.",
@@ -76,6 +77,7 @@ export function Library({ category }: { category: SectionKey }) {
     return () => abort.abort();
   }, [Boolean(query.trim()), searchIndex, indexAttempt]);
   const all = category === "huong-dan";
+  const story = category === "cot-truyen";
   const filtered = searchEntries(
     guides,
     query,
@@ -114,7 +116,7 @@ export function Library({ category }: { category: SectionKey }) {
         : all
           ? Object.keys(categories)
           : [];
-  const pageCount = Math.max(1, Math.ceil(filtered.length / 24));
+  const pageCount = story ? 1 : Math.max(1, Math.ceil(filtered.length / 24));
   const currentPage = Math.min(page, pageCount);
   const visible = filtered.slice((currentPage - 1) * 24, currentPage * 24);
   const [compare, setCompare] = useState<string[]>([]);
@@ -131,7 +133,7 @@ export function Library({ category }: { category: SectionKey }) {
               ? "Khám phá Class"
               : categories[category]}
         </h1>
-        <p>{descriptions[category]}</p>
+        <p>{story ? "Đọc theo tuyến truyện, từ biên niên sử Chaos đến các saga bên lề của Lore." : descriptions[category]}</p>
       </div>
       <div className="library-content" data-ui>
         <div className="search-field">
@@ -179,7 +181,7 @@ export function Library({ category }: { category: SectionKey }) {
               </select>
             </label>
           )}
-          <label>
+          {!story && <label>
             Độ khó
             <select
               value={difficulty}
@@ -190,7 +192,7 @@ export function Library({ category }: { category: SectionKey }) {
               <option>Vừa</option>
               <option>Chưa đánh giá</option>
             </select>
-          </label>
+          </label>}
           {category === "class" && (
             <label>
               Sở hữu
@@ -228,6 +230,7 @@ export function Library({ category }: { category: SectionKey }) {
             </button>
           </div>
         )}
+        {story ? <StoryDirectory matches={filtered} entries={guides}/> : <>
         <p className="results-count" role="status">
           {filtered.length} kết quả {query && `cho “${query}”`}
         </p>
@@ -274,6 +277,7 @@ export function Library({ category }: { category: SectionKey }) {
             </button>
           </div>
         )}
+        </>}
         {pageCount > 1 && (
           <nav className="pagination" aria-label="Phân trang thư viện">
             <button

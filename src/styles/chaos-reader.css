@@ -59,3 +59,11 @@ html[data-theme="dark"] .article-page.chaos-reader {
   .chaos-reader :is(.chaos-reader-heading,.chaos-reader-prose,.chaos-reader-reference) { width: calc(100% - 1.5rem); }
   .chaos-reader :is(.chaos-reader-prose,.chaos-reader-heading,.chaos-reader-reference) p { font-size: 1.0625rem; }
 }
+
+body:has(.chaos-reader) .footer-top > div:last-child > a {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+body:has(.chaos-reader) .footer-top > div:last-child > a svg {
+  flex: none;
+}

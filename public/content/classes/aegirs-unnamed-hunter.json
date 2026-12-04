@@ -19,7 +19,7 @@
       "conceptImage": "/images/aqw/class-skills/auh/01_nameless_slash.png",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 4% All In, khiến bản thân nhận thêm sát thương, tối đa 80%.",
+          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
           "targets": [
             "SELF"
           ]
@@ -61,7 +61,7 @@
       "damageDisplay": "210% sức mạnh kỹ năng · Physical / Hybrid / True theo stack",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 4% All In, khiến bản thân nhận thêm sát thương, tối đa 80%.",
+          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
           "targets": [
             "SELF"
           ]
@@ -104,7 +104,7 @@
       "damageDisplay": "150% sức mạnh kỹ năng · Physical / Hybrid / True theo stack",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 4% All In, khiến bản thân nhận thêm sát thương, tối đa 80%.",
+          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
           "targets": [
             "SELF"
           ]
@@ -160,7 +160,7 @@
       "damageDisplay": "280% sức mạnh kỹ năng · Physical / Hybrid / True theo stack",
       "effects": [
         {
-          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 4% All In, khiến bản thân nhận thêm sát thương, tối đa 80%.",
+          "text": "Corrupted Hunter tăng 1 stack trên bản thân khi đánh trúng, tối đa 20 stack. Mỗi lần áp làm mới toàn bộ thời hạn 6 giây. Mỗi stack tăng 2% All In, khiến bản thân nhận thêm sát thương, tối đa 40%.",
           "targets": [
             "SELF"
           ]
@@ -327,7 +327,7 @@
       "name": "Corrupted Covenant",
       "effectType": "Nội tại",
       "passive": true,
-      "description": "Tăng 20% END. Ở 5 stack Corrupted Hunter, tăng 2% Damage Resistance. Chỉ áp mốc cao nhất. Ở 10 stack Corrupted Hunter, tăng 4% Damage Resistance. Chỉ áp mốc cao nhất. Ở 15 stack Corrupted Hunter, tăng 6% Damage Resistance. Chỉ áp mốc cao nhất. Ở 20 stack Corrupted Hunter, tăng 8% Damage Resistance. Chỉ áp mốc cao nhất.",
+      "description": "Tăng 20% END. Ở 5 stack Corrupted Hunter, tăng 4% Damage Resistance. Chỉ áp mốc cao nhất. Ở 10 stack Corrupted Hunter, tăng 8% Damage Resistance. Chỉ áp mốc cao nhất. Ở 15 stack Corrupted Hunter, tăng 12% Damage Resistance. Chỉ áp mốc cao nhất. Ở 20 stack Corrupted Hunter, tăng 16% Damage Resistance. Chỉ áp mốc cao nhất.",
       "conceptImage": "/images/aqw/class-skills/auh/06_passive_shared.png",
       "usageNotes": [],
       "source": "aqwvnc-aegir-v1.5-concept",
@@ -340,25 +340,25 @@
           ]
         },
         {
-          "text": "Ở 5 stack Corrupted Hunter, tăng 2% Damage Resistance. Chỉ áp mốc cao nhất.",
+          "text": "Ở 5 stack Corrupted Hunter, tăng 4% Damage Resistance. Chỉ áp mốc cao nhất.",
           "targets": [
             "SELF"
           ]
         },
         {
-          "text": "Ở 10 stack Corrupted Hunter, tăng 4% Damage Resistance. Chỉ áp mốc cao nhất.",
+          "text": "Ở 10 stack Corrupted Hunter, tăng 8% Damage Resistance. Chỉ áp mốc cao nhất.",
           "targets": [
             "SELF"
           ]
         },
         {
-          "text": "Ở 15 stack Corrupted Hunter, tăng 6% Damage Resistance. Chỉ áp mốc cao nhất.",
+          "text": "Ở 15 stack Corrupted Hunter, tăng 12% Damage Resistance. Chỉ áp mốc cao nhất.",
           "targets": [
             "SELF"
           ]
         },
         {
-          "text": "Ở 20 stack Corrupted Hunter, tăng 8% Damage Resistance. Chỉ áp mốc cao nhất.",
+          "text": "Ở 20 stack Corrupted Hunter, tăng 16% Damage Resistance. Chỉ áp mốc cao nhất.",
           "targets": [
             "SELF"
           ]
@@ -426,8 +426,8 @@
       "notes": [],
       "sequence": [
         4,
-        2,
-        3
+        3,
+        2
       ],
       "flow": [
         {
@@ -436,8 +436,8 @@
           "sequences": [
             [
               4,
-              2,
-              3
+              3,
+              2
             ]
           ],
           "sourceText": "",
@@ -450,8 +450,8 @@
           "sequences": [
             [
               4,
-              2,
-              3
+              3,
+              2
             ]
           ],
           "sourceText": "",
@@ -466,7 +466,7 @@
               5
             ]
           ],
-          "sourceText": "Canh đủ 20 Corrupted Hunter và 6 Predator’s Insight cho đòn nuke mạnh nhất. Duy trì Prey’s Smell và Erosion, rồi nuke khi còn 2–6 Humanity. Sau nuke, để Auto Attack tích lại Tidal Momentum. Nếu còn 2 Humanity và vật phẩm đang hồi, chỉ nuke sớm khi vẫn còn Corrupted Hunter. Với Ultra Boss, chờ cửa sổ hợp lệ và tránh Damage Reversal.",
+          "sourceText": "Canh đủ 20 Corrupted Hunter và 6 Predator’s Insight cho đòn nuke mạnh nhất. Duy trì Prey’s Smell và Erosion, rồi nuke khi có ít nhất 2 Humanity. Sau nuke, để Auto Attack tích lại Tidal Momentum. Nếu còn 2 Humanity và vật phẩm đang hồi, chỉ nuke sớm khi vẫn còn Corrupted Hunter. Với Ultra Boss, chờ cửa sổ hợp lệ và tránh Damage Reversal.",
           "showInstruction": true,
           "kind": "sequence"
         },
@@ -474,7 +474,7 @@
           "id": "recovery",
           "label": "Hồi Humanity",
           "sequences": [],
-          "sourceText": "Homeland Elegy dùng được khi Humanity dưới 5. Trong vòng lặp, ưu tiên dùng khi còn dưới 5 và chưa thể dùng Skill 5 theo mốc combo. Vật phẩm giảm 5 Corrupted Hunter. Tích lại stack trước nuke nếu đủ Humanity.",
+          "sourceText": "Homeland Elegy dùng được khi Humanity dưới 5. Trong vòng lặp, ưu tiên dùng khi còn dưới 3 và chưa thể dùng Skill 5 theo mốc combo. Vật phẩm giảm 5 Corrupted Hunter. Tích lại stack trước nuke nếu đủ Humanity.",
           "showInstruction": true,
           "kind": "setup",
           "itemId": "wish-of-hunter"
@@ -497,7 +497,7 @@
         "verificationStatus": "concept",
         "detailsStatus": "partial",
         "source": "AQWVNC fan-made concept",
-        "sourceHash": "b6e5f8e2679ef1b2cc2d7f91fd5b0060ecbce950457e8bb0b4cb6e826bed20a7",
+        "sourceHash": "6d6d30a88cf9b502fe1e20296d001e31462e503f37db79fbd3ba72e0c73ed261",
         "prerequisites": [],
         "notes": [],
         "membershipRequirement": null,
@@ -514,21 +514,56 @@
             "requirements": [
               {
                 "kind": "item",
-                "itemId": "the-peace-before",
-                "name": "The peace before",
+                "itemId": "sea-insignia",
+                "name": "Sea Insignia",
+                "quantity": 10
+              },
+              {
+                "kind": "item",
+                "itemId": "greatsword-of-aegir-nameless-hunter",
+                "name": "Greatsword of Aegir Nameless Hunter",
                 "quantity": 1
               },
               {
                 "kind": "item",
-                "itemId": "seaborn-insigina",
-                "name": "Deep Insignia",
-                "quantity": 5
+                "itemId": "aegir-nameless-hunter-armor",
+                "name": "Aegir Nameless Hunter (Armor)",
+                "quantity": 1
+              },
+              {
+                "kind": "item",
+                "itemId": "aegir-nameless-hunter-morph",
+                "name": "Aegir Nameless Hunter Morph",
+                "quantity": 1
+              },
+              {
+                "kind": "item",
+                "itemId": "greatsword-of-aegir-corrupted-hunter",
+                "name": "Greatsword of Aegir Corrupted Hunter",
+                "quantity": 1
+              },
+              {
+                "kind": "item",
+                "itemId": "aegir-corrupted-hunter-armor",
+                "name": "Aegir Corrupted Hunter (Armor)",
+                "quantity": 1
+              },
+              {
+                "kind": "item",
+                "itemId": "aegir-corrupted-hunter-morph",
+                "name": "Aegir Corrupted Hunter Morph",
+                "quantity": 1
               }
             ]
           },
           "rawMaterials": [
-            "The peace before ×1",
-            "Deep Insignia ×5"
+            "Sea Insignia ×10",
+            "Greatsword of Aegir Nameless Hunter ×1",
+            "Aegir Nameless Hunter (Armor) ×1",
+            "Aegir Nameless Hunter Morph ×1",
+            "Greatsword of Aegir Corrupted Hunter ×1",
+            "Aegir Corrupted Hunter (Armor) ×1",
+            "Aegir Corrupted Hunter Morph ×1"
           ],
           "prerequisiteItems": [],
           "requiredQuests": []

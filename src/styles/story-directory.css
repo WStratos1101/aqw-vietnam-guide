@@ -1,0 +1,34 @@
+.story-directory {
+  --story-space: 1rem;
+  --story-line: color-mix(in srgb, currentColor 20%, transparent);
+  max-width: 56rem;
+}
+.story-directory :is(ul, p) { margin-block: 0; }
+.story-directory-list { padding: 0; list-style: none; }
+.story-directory-list > li {
+  padding-block: var(--story-space);
+  border-block-end: 1px solid var(--story-line);
+}
+.story-directory-list h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(1.2rem, 2.8vw, 1.75rem);
+  line-height: 1.25;
+  margin-block: 0;
+  overflow-wrap: anywhere;
+}
+.story-directory-list h2 a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 44px;
+}
+.story-directory-list svg { flex: none; }
+.story-directory-list p { max-width: 64ch; padding-block: .15rem .4rem; }
+.story-directory-chapters { display: inline-block; padding-block: .6rem; }
+.story-directory-resources { margin-block: 1.5rem; }
+.story-directory-resources summary { cursor: pointer; padding-block: .75rem; }
+.story-directory-resources a, .story-directory-chapters, .story-related a { text-decoration: underline; text-underline-offset: .18em; }
+.story-related { margin-block: 1rem; }
+.story-related :is(a, summary):focus-visible,
+.story-directory :is(a, summary):focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

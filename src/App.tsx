@@ -17,6 +17,7 @@ import { resolveRoute } from "./lib/routes";
 import React, { useEffect, useState, Component, type ReactNode } from "react";
 import { Header, Footer, Breadcrumb, disclaimer } from "./components/Shell";
 import "./styles/prose-justify.css";
+import "./styles/codex-reading-pilot.css";
 import { Home } from "./features/Home";
 import { SystemArchiveV4 } from "./features/SystemArchiveV4";
 import { LoreRegionPage } from "./features/LoreAtlas";

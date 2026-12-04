@@ -233,7 +233,7 @@ export function ThalunethCombatStrategy({phase,onPhase}: {phase:ThalunethPhase;o
       <h3 id="th-phase"><span id="ish9-counter-title">Chọn pha giao tranh</span></h3>
       <div className="th-inline-picks" role="group" aria-label="Chọn pha chiến thuật">{phaseIds.map(index =>
         <button type="button" key={index} aria-pressed={phase===index} onClick={() => onPhase(index)}>Pha {index+1} · {phaseNames[index]}</button>)}</div>
-      <p>{phases[phase].telegraph} {phase===2 ? `Ưu tiên Migration, đòn niệm và giới hạn ${mechanics.phase3TimeLimitSeconds}s.` : phase===1 ? "Ưu tiên đợt sát thương Magical và nhịp Focus." : "Ưu tiên ổn định Focus và hạ Choir đầu trận."}</p>
+      <p>{phases[phase].telegraph} {phase===2 ? `Ưu tiên Migration, đòn niệm và giới hạn ${mechanics.phase3TimeLimitSeconds}s.` : phase===1 ? "Ưu tiên đợt sát thương Hybrid và nhịp Focus." : "Ưu tiên ổn định Focus và hạ Choir đầu trận."}</p>
     </section>
     <h3 className="th-tactical-title">Phân công chiến thuật</h3>
     <div className="th-tactical-grid tactical-pair">

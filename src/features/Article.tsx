@@ -1,3 +1,4 @@
+import storyRegistry from "../content/story-registry.json";
 import { LoreRegionCanon, hasLoreRegionCanon } from "./LoreAtlas";
 import { ChaosReader } from "./ChaosReader";
 import { EntityShowcase } from "./EntityShowcase";
@@ -15,11 +16,15 @@ import {
 } from "./Interactions";
 import { EntryRow } from "./Library";
 export function Article({ entry }: { entry: Entry }) {
+  const route = href(entry);
+  const story = entry.category === "cot-truyen"
+    ? storyRegistry.stories.find(record => record.href === route || record.legacy.some(page => page.href === route))
+    : undefined;
   const literary = entry.sections.find(section => section.id === "canon-literary-pilot");
   const reference = entry.sections.find(section => section.id === "canon-breakstone-chiral-valley");
   if (entry.category === "cot-truyen" && literary && reference) {
     const archive = entry.sections.filter(section => section !== literary && section !== reference);
-    return <ChaosReader literary={literary} reference={reference} archive={archive}>
+    return <ChaosReader literary={literary} reference={reference} archive={archive} legacy={story?.legacy}>
       {archive.map(section => <GuideSection key={section.id} section={section} entry={entry}/>)}
     </ChaosReader>;
   }
@@ -46,7 +51,13 @@ export function Article({ entry }: { entry: Entry }) {
           ]}
         />
         <h1>{entry.title}</h1>
-        <p className="article-summary">{entry.summary}</p>
+        {story && story.href !== route
+          ? <p className="story-related"><a href={story.href}>Đọc tuyến truyện chính · {story.title}</a></p>
+          : <p className="article-summary">{entry.summary}</p>}
+        {story?.href === route && story.legacy.length > 0 && <details className="story-related">
+          <summary>Mục lục và tư liệu gốc</summary>
+          <ul>{story.legacy.map(page => <li key={page.href}><a href={page.href}>{guides.find(guide => href(guide) === page.href)?.title ?? page.href}</a></li>)}</ul>
+        </details>}
         <div className="article-meta">
           <span>{entry.readMinutes} phút đọc</span>
           <span>

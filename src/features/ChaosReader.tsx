@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import type { Entry } from "../types/content";
 import { BookmarkButton } from "./Interactions";
 import { RichContent } from "./RichContent";
@@ -6,9 +6,22 @@ import "../styles/chaos-reader.css";
 
 type Section = Entry["sections"][number];
 
-export function ChaosReader({ literary, reference, archive, children }: {
-  literary: Section; reference: Section; archive: Section[]; children: ReactNode;
+export function ChaosReader({ literary, reference, archive, children, legacy }: {
+  literary: Section; reference: Section; archive: Section[]; children: ReactNode; legacy?: { href: string }[];
 }) {
+  useEffect(() => {
+    const revealArchive = () => {
+      const target = document.getElementById(location.hash.slice(1));
+      const details = target?.closest<HTMLDetailsElement>(".chaos-reader-archive");
+      if (details && !details.open) {
+        details.open = true;
+        target?.scrollIntoView();
+      }
+    };
+    revealArchive();
+    window.addEventListener("hashchange", revealArchive);
+    return () => window.removeEventListener("hashchange", revealArchive);
+  }, []);
   const blocks = literary.blocks ?? [];
   const chapters = blocks.flatMap(block => block.type === "heading" && block.level === 3 ? [block] : []);
   return (
@@ -41,6 +54,7 @@ export function ChaosReader({ literary, reference, archive, children }: {
             <ul>{archive.map(section => <li key={section.id}><a href={"#" + section.id}>{section.title}</a></li>)}</ul>
           </nav>
           {children}
+          {!!legacy?.length && <ul>{legacy.map((page, index) => <li key={page.href}><a href={page.href}>{index === 0 ? "Mục lục Chương 1" : "Theo dấu Chaos"}</a></li>)}</ul>}
         </details>
       </aside>
     </main>

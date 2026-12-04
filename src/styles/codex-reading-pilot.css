@@ -1,0 +1,46 @@
+/* Reader treatment is scoped to the verified pilot identities. */
+.class-detail[data-reading-pilot] .class-lore-intro,
+.ultra-detail[data-reading-pilot] .ultra-description,
+.ultra-detail.thaluneth-v7 .thaluneth-lore {
+  max-inline-size: 64ch;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  line-height: 1.65;
+  text-align: start !important;
+  overflow-wrap: break-word;
+}
+.class-detail[data-reading-pilot] .class-lore-intro p {
+  margin-block: 0 .75em;
+  text-align: start !important;
+}
+.class-detail[data-reading-pilot] .class-hero-copy,
+.ultra-detail[data-reading-pilot] .ultra-hero-copy,
+.ultra-detail.thaluneth-v7 .ultra-hero-copy {
+  min-inline-size: 0;
+}
+.ultra-detail[data-reading-pilot] .ultra-hero-meta,
+.ultra-detail.thaluneth-v7 .ultra-hero-meta {
+  margin-block-start: 1rem;
+  padding-block-start: .85rem;
+  border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+@media (max-width: 480px) {
+  .class-detail[data-reading-pilot] .class-hero,
+  .ultra-detail[data-reading-pilot] .ultra-hero,
+  .ultra-detail.thaluneth-v7 .ultra-hero {
+    gap: 1rem;
+  }
+  .class-detail[data-reading-pilot] .class-hero-portrait img,
+  .ultra-detail[data-reading-pilot] .ultra-hero-art img,
+  .ultra-detail.thaluneth-v7 .ultra-hero-art img {
+    max-inline-size: 100%;
+    object-fit: contain;
+  }
+  .ultra-detail[data-reading-pilot] .ultra-hero-art,
+  .ultra-detail.thaluneth-v7 .ultra-hero-art {
+    grid-row: 2;
+  }
+  .ultra-detail[data-reading-pilot] .ultra-hero-art img,
+  .ultra-detail.thaluneth-v7 .ultra-hero-art img {
+    max-block-size: clamp(10rem, 52vw, 15rem);
+  }
+}

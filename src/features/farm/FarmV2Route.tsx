@@ -7,7 +7,17 @@ import {
   farmBoost,
 } from "../../lib/farm-details.mjs";
 import { FarmGuide } from "./FarmGuide";
-import { FarmEquipmentSets } from "./FarmEquipmentSets";
+type FarmSetsPanel = typeof import("./FarmEquipmentSets").FarmEquipmentSets;
+let pendingFarmSets: Promise<FarmSetsPanel> | undefined;
+function loadFarmSets() {
+  pendingFarmSets ??= import("./FarmEquipmentSets")
+    .then(module => module.FarmEquipmentSets)
+    .catch(error => {
+      pendingFarmSets = undefined;
+      throw error;
+    });
+  return pendingFarmSets;
+}
 import { farmSetItemHref } from "../../lib/farm-equipment-sets.mjs";
 import { FarmWikiInfo } from "./FarmWikiInfo";
 import { FarmQuestWorkflow, FarmWorkflowSummary, type WorkflowFocus } from "./FarmQuestWorkflow";
@@ -254,6 +264,23 @@ function RouteChips({
     </div>
   );
 }
+function DeferredFarmSets({ item, onItemClick }: { item: Item; onItemClick: (id: string) => void }) {
+  const [Panel, setPanel] = useState<FarmSetsPanel>();
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    let mounted = true;
+    loadFarmSets().then(
+      panel => { if (mounted) setPanel(() => panel); },
+      () => { if (mounted) setFailed(true); },
+    );
+    return () => { mounted = false; };
+  }, [attempt]);
+  if (Panel) return <Panel item={item} items={catalog.items} onItemClick={onItemClick}/>;
+  if (failed) return <p role="status">Chưa tải được Set đồ. <button type="button" onClick={() => { setFailed(false); setAttempt(value => value + 1); }}>Thử lại</button></p>;
+  return <p role="status">Đang tải Set đồ…</p>;
+}
+
 function Detail({
   item,
   region,
@@ -441,7 +468,7 @@ function Detail({
         aria-labelledby={`${id}-${activeTab}-tab`}
         tabIndex={0}
       >
-        {activeTab === "sets" && <FarmEquipmentSets item={item} items={catalog.items} onItemClick={onSetItemClick}/>}
+        {activeTab === "sets" && <DeferredFarmSets item={item} onItemClick={onSetItemClick}/>}
         {activeTab === "overview" && (aqwEnhV9 ? <EnhancementStatsV9 itemId={item.id}><FarmWikiInfo item={item} route={route} /></EnhancementStatsV9> : <FarmWikiInfo item={item} route={route} />)}
         {aqwEnhV9 && (activeTab === "materials" || activeTab === "guide") && <EnhancementFarmPanelV9 profile={aqwEnhV9} items={catalog.items} mode={activeTab} />}
         {!progressionPilot && !aqwEnhV9 && ["methods", "materials", "guide"].includes(activeTab) && (

@@ -109,7 +109,55 @@ var aegir_concept_default = {
   acquisitionDesign: {
     shop: "Hunter Song",
     location: "Ultra Thalu\u2019neth",
-    href: "/ultra-boss/ultra-thaluneth"
+    href: "/ultra-boss/ultra-thaluneth",
+    npc: "The Last Nameless Hunter",
+    materials: {
+      kind: "allOf",
+      requirements: [
+        {
+          kind: "item",
+          itemId: "sea-insignia",
+          name: "Sea Insignia",
+          quantity: 10
+        },
+        {
+          kind: "item",
+          itemId: "greatsword-of-aegir-nameless-hunter",
+          name: "Greatsword of Aegir Nameless Hunter",
+          quantity: 1
+        },
+        {
+          kind: "item",
+          itemId: "aegir-nameless-hunter-armor",
+          name: "Aegir Nameless Hunter (Armor)",
+          quantity: 1
+        },
+        {
+          kind: "item",
+          itemId: "aegir-nameless-hunter-morph",
+          name: "Aegir Nameless Hunter Morph",
+          quantity: 1
+        },
+        {
+          kind: "item",
+          itemId: "greatsword-of-aegir-corrupted-hunter",
+          name: "Greatsword of Aegir Corrupted Hunter",
+          quantity: 1
+        },
+        {
+          kind: "item",
+          itemId: "aegir-corrupted-hunter-armor",
+          name: "Aegir Corrupted Hunter (Armor)",
+          quantity: 1
+        },
+        {
+          kind: "item",
+          itemId: "aegir-corrupted-hunter-morph",
+          name: "Aegir Corrupted Hunter Morph",
+          quantity: 1
+        }
+      ]
+    }
   }
 };
 
@@ -295,10 +343,21 @@ var aegir_humanity_default = {
     initial: 25,
     automaticCombatRecovery: false,
     naturalRecovery: "Rest",
-    skillCosts: { "1": 1, "2": 1, "3": 1, "4": 1, "5": 2 },
+    skillCosts: {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 2
+    },
     autoAttackHoldsAtOrBelow: 2,
     passiveCost: 0,
-    finisherRecovery: { zero: 0, partialMinStacks: 1, partial: 10, fullAtStacks: 20 },
+    finisherRecovery: {
+      zero: 0,
+      partialMinStacks: 1,
+      partial: 10,
+      fullAtStacks: 20
+    },
     description: [
       "Class s\u1EED d\u1EE5ng Humanity thay cho Mana (t\u1ED1i \u0111a 25). Skill 1\u20134 ti\xEAu hao 1 Humanity, Skill 5 ti\xEAu hao 2 Humanity.",
       "Auto Attack t\u1EA1m d\u1EEBng khi c\xF2n 2 Humanity tr\u1EDF xu\u1ED1ng v\xE0 t\u1EF1 ch\u1EA1y l\u1EA1i khi c\xF3 tr\xEAn 2. Humanity \u0111\u01B0\u1EE3c h\u1ED3i ph\u1EE5c th\xF4ng qua Rest, Skill 5 v\xE0 Homeland Elegy."
@@ -315,7 +374,7 @@ var aegir_humanity_default = {
         classId: "aegirs-unnamed-hunter",
         summary: "Ch\u1EC9 c\xF3 th\u1EC3 s\u1EED d\u1EE5ng khi Humanity d\u01B0\u1EDBi 5. H\u1ED3i 10 Humanity v\xE0 gi\u1EA3m 5 stack Corrupted Hunter c\u1EE7a b\u1EA3n th\xE2n. L\xE0m m\u1EDBi th\u1EDDi h\u1EA1n Corrupted Hunter th\xE0nh 6 gi\xE2y n\u1EBFu v\u1EABn c\xF2n stack. Th\u1EDDi gian h\u1ED3i: 30 gi\xE2y.",
         group: "consumable",
-        image: "/images/aqw/class-items/tidal-elegy.png",
+        image: "/images/aqw/classes/auh-concept-portrait.png",
         cooldownSeconds: 30,
         humanityCost: 0,
         humanityBelow: 5,
@@ -975,7 +1034,8 @@ function ClassCombos({
                       }
                     }
                   ),
-                  flow.showInstruction ? /* @__PURE__ */ jsx6("p", { className: "combo-flow-condition", children: flow.sourceText }) : flows.find((f) => f.sourceText === flow.sourceText)?.id === flow.id && /* @__PURE__ */ jsx6(ComboContext, { text: flow.sourceText })
+                  /* AQW_OWNER_HIDE_EMPTY_COMBO_TEXT */
+                  !flow.sourceText.trim() ? null : flow.showInstruction ? /* @__PURE__ */ jsx6("p", { className: "combo-flow-condition", children: flow.sourceText }) : flows.find((f) => f.sourceText === flow.sourceText)?.id === flow.id && /* @__PURE__ */ jsx6(ComboContext, { text: flow.sourceText })
                 ]
               },
               flow.id
@@ -12364,15 +12424,15 @@ function isClassBody(value, id) {
 import { useState as useState5 } from "react";
 import { UserRound as UserRound2 } from "lucide-react";
 
-// src/content/classes/aegir-portrait.json
-var aegir_portrait_default = {
+// src/content/classes/aegir-class-portrait.json
+var aegir_class_portrait_default = {
   id: "aegir-concept-portrait",
-  imagePath: "/images/aqw/classes/auh-concept-portrait.png",
-  width: 752,
-  height: 1142,
-  fileHash: "f0b7f3c320bcea4a3a236da431f0b24c3a8e31ddac4af971e282eb04b65dddc7",
-  source: "user-provided:Skadi-Test.png",
-  originalFilename: "Skadi-Test.png"
+  imagePath: "/images/aqw/classes/aegir-nameless-hunter-owner.png",
+  width: 766,
+  height: 1156,
+  fileHash: "7b129af40ff4b110de2c2f15c39f587f1400332e3fa0fa2d4a62dd395c49e9c3",
+  source: "user-provided:aegir-nameless-hunter-owner.png",
+  originalFilename: "aegir-nameless-hunter-owner.png"
 };
 
 // src/content/classes/portraits.json
@@ -13804,8 +13864,8 @@ function ClassAsset({
   eager = false
 }) {
   const modernWarrior = id === "class-warrior-beast-warrior-pumpkin-lord-warlord" ? home_starters_default.find((a) => a.classId === "warrior-beast-warrior-pumpkin-lord-warlord")?.portrait : void 0;
-  const editorial = id === aegir_portrait_default.id;
-  const asset = editorial ? aegir_portrait_default : modernWarrior ?? portraits_default.find((a) => a.id === id);
+  const editorial = id === aegir_class_portrait_default.id;
+  const asset = editorial ? aegir_class_portrait_default : modernWarrior ?? portraits_default.find((a) => a.id === id);
   const [failed, setFailed] = useState5(false);
   return /* @__PURE__ */ jsx7(
     "div",
@@ -73033,12 +73093,12 @@ var thaluneth_v10_balance_default = {
       bossEffects: [],
       phaseDamageTypes: [
         "Physical Damage",
-        "Magical Damage",
+        "Hybrid Damage",
         "Magical Damage"
       ],
       phaseTypes: [
         "Physical",
-        "Magical",
+        "Hybrid",
         "Magical"
       ]
     },
@@ -73063,12 +73123,12 @@ var thaluneth_v10_balance_default = {
       bossEffects: [],
       phaseDamageTypes: [
         "Physical Damage",
-        "Magical Damage",
+        "Hybrid Damage",
         "Magical Damage"
       ],
       phaseTypes: [
         "Physical / Debuff",
-        "Magical / Debuff",
+        "Hybrid / Debuff",
         "Magical / Debuff"
       ]
     },
@@ -73113,12 +73173,12 @@ var thaluneth_v10_balance_default = {
       bossEffects: [],
       phaseDamageTypes: [
         "Physical Damage",
-        "Magical Damage",
+        "Hybrid Damage",
         "Magical Damage"
       ],
       phaseTypes: [
         "Physical / Disruption",
-        "Magical / Disruption",
+        "Hybrid / Disruption",
         "Magical / Disruption"
       ]
     },
@@ -73164,12 +73224,12 @@ var thaluneth_v10_balance_default = {
       bossEffects: [],
       phaseDamageTypes: [
         "Physical Damage",
-        "Magical Damage",
+        "Hybrid Damage",
         "Magical Damage"
       ],
       phaseTypes: [
         "Physical / AoE",
-        "Magical / AoE",
+        "Hybrid / AoE",
         "Magical / AoE"
       ]
     },
@@ -74795,7 +74855,7 @@ var thaluneth_encounter_default = {
         tactics: "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc khi ch\u1EA1m 35% HP (2.800.000 HP). N\u1EBFu Choir c\xF2n s\u1ED1ng t\u1EA1i m\u1ED1c n\xE0y, Thalu\u2019neth ni\u1EC7m Evolution trong 5 gi\xE2y.",
         startHp: 56e5,
         endHp: 28e5,
-        damageType: "Magical Damage"
+        damageType: "Hybrid Damage"
       },
       {
         id: "tidal-calamity",
@@ -83602,7 +83662,8 @@ function RichContent({
   parentId,
   grouped = false,
   sceneHeadings = false,
-  canonSources = false
+  canonSources = false,
+  literaryChapters = false
 }) {
   if (depth === 0 && !grouped && parentId) {
     const groups = [];
@@ -83624,7 +83685,8 @@ function RichContent({
               grouped: true,
               parentId,
               sceneHeadings,
-              canonSources
+              canonSources,
+              literaryChapters
             }
           )
         },
@@ -83679,11 +83741,15 @@ function RichContent({
     }
     const plain = block.runs.map((r) => r.text).join("").trim();
     if (block.type === "heading") {
-      const Heading = plain.length > 140 ? "p" : sceneHeadings && block.level === 4 ? "h4" : "h3";
+      const Heading = literaryChapters ? block.level === 3 ? "h2" : "h3" : plain.length > 140 ? "p" : sceneHeadings && block.level === 4 ? "h4" : "h3";
       rendered.push(
         /* @__PURE__ */ jsx14(Heading, { id: block.id, children: /* @__PURE__ */ jsx14(Runs, { runs: block.runs, canonSources }) }, block.id)
       );
     } else {
+      if (literaryChapters && block.runs.length === 0) {
+        rendered.push(/* @__PURE__ */ jsx14("span", { id: block.id, "aria-hidden": "true" }, block.id));
+        continue;
+      }
       rendered.push(
         /* @__PURE__ */ jsx14("p", { id: block.id, children: /* @__PURE__ */ jsx14(Runs, { runs: block.runs, canonSources }) }, block.id)
       );
@@ -91785,6 +91851,17 @@ import { jsx as jsx17, jsxs as jsxs16 } from "react/jsx-runtime";
 // src/features/ultra/SpeakerTutorial.tsx
 import { Crosshair as Crosshair4, TriangleAlert as TriangleAlert2, Shield as Shield3, Repeat, ArrowDown } from "lucide-react";
 import { jsx as jsx18, jsxs as jsxs17 } from "react/jsx-runtime";
+
+// src/content/classes/aegir-portrait.json
+var aegir_portrait_default = {
+  id: "aegir-concept-portrait",
+  imagePath: "/images/aqw/classes/auh-concept-portrait.png",
+  width: 720,
+  height: 1142,
+  fileHash: "bf0f8575f804618936291563a1bca386a114d4053035103f5c585752124c80dc",
+  source: "user-provided:ANH-20261203-224754.png",
+  originalFilename: "ANH-20261203-224754.png"
+};
 
 // src/content/ultra/thaluneth-equipment.json
 var thaluneth_equipment_default = {

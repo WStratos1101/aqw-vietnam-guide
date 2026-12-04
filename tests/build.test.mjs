@@ -1,3 +1,4 @@
+import { farmStyleEntry } from "../scripts/lib/farm-style-entry.mjs";
 import { THALUNETH_PATH, LEGACY_THALUNETH_PATH, canonicalUltraPath } from "../src/lib/thaluneth-identity.mjs";
 import { isComingSoon } from "../src/lib/site-feature-access.mjs";
 import { test } from "node:test";
@@ -72,6 +73,26 @@ test("internal links and article TOC targets resolve in prerendered pages", () =
     }
   }
 });
+test("prerender links Farm layouts before paint and scopes their CSS to Farm routes", () => {
+  const manifest = JSON.parse(fs.readFileSync("dist/.vite/manifest.json", "utf8"));
+  const entry = manifest[farmStyleEntry(manifest)];
+  const shared = entry.imports
+    .filter(key => key.startsWith("_FarmTypeIcon-"))
+    .flatMap(key => manifest[key].css);
+  assert.ok(shared.length > 0);
+  assert.ok(entry.css.length > 0);
+  for (const file of [...shared, ...entry.css]) {
+    const link = `<link rel="stylesheet" crossorigin href="/${file}">`;
+    for (const route of ["/farm", "/farm/item/blinding-light-of-destiny"]) {
+      const head = htmlFor(route).split("</head>")[0];
+      assert.equal(head.split(link).length, 2, `${route}: ${file}`);
+    }
+    for (const route of ["/", "/cot-truyen/the-13-lords-of-chaos-saga"]) {
+      assert.ok(!htmlFor(route).split("</head>")[0].includes(link), `${route}: ${file}`);
+    }
+  }
+});
+
 test("unknown route artifact carries 404, recovery and noindex", () => {
   const html = fs.readFileSync("dist/404.html", "utf8");
   assert.match(html, /Lạc khỏi bản đồ/);
@@ -285,4 +306,23 @@ test("Thalu’neth casing is updated in prerendered labels and source slug stays
  const sitemap = fs.readFileSync("dist/sitemap.xml", "utf8");
  assert.ok(sitemap.includes(THALUNETH_PATH));
  assert.ok(!sitemap.includes(LEGACY_THALUNETH_PATH));
+});
+
+test("Story directory registers each primary once and preserves archive routes and exact fragments", () => {
+  const stories = JSON.parse(fs.readFileSync("src/content/story-registry.json", "utf8"));
+  const index = htmlFor("/cot-truyen");
+  assert.equal((index.match(/data-story-id="/g) ?? []).length, stories.stories.length);
+  assert.equal(new Set(stories.stories.map(story => story.href)).size, stories.stories.length);
+  for (const story of stories.stories) {
+    assert.ok(index.includes(`data-story-id="${story.id}"`));
+    assert.ok(routes.includes(story.href), story.id);
+    const primary = htmlFor(story.href);
+    for (const id of story.chapters) assert.ok(primary.includes(`id="${id}"`), id);
+    for (const alias of story.legacy) {
+      assert.ok(routes.includes(alias.href), alias.href);
+      const archive = htmlFor(alias.href);
+      assert.ok(archive.includes(`href="${story.href}"`), alias.href);
+      for (const id of alias.anchors) assert.ok(archive.includes(`id="${id}"`), `${alias.href}#${id}`);
+    }
+  }
 });
