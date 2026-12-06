@@ -1,20 +1,23 @@
-/* Only Farm Enhancement detail. Inherit the current website theme. */
-.aqw-enh-v9-panel {display:grid;gap:14px;min-width:0;color:inherit;}
-.aqw-enh-v9-block {border:1px solid var(--fv2-line, var(--class-line, #80808055));padding:clamp(14px,1.8vw,26px);border-radius:10px;min-width:0;}
-.aqw-enh-v9-block h3 {font-size:clamp(17px,1.6vw,23px);margin:0 0 15px;line-height:1.35;}
-.aqw-enh-v9-block h4 {font-size:15px;margin:16px 0 8px;}
-.aqw-enh-v9-facts {display:flex;gap:8px 28px;flex-wrap:wrap;}
-.aqw-enh-v9-facts p,.aqw-enh-v9-notes p {margin:4px 0;line-height:1.6;}
-.aqw-enh-v9-block ul {padding-left:1.3em;line-height:1.6;}
-.aqw-enh-v9-table {max-width:100%;overflow-x:auto;}
-.aqw-enh-v9-table table {width:100%;border-collapse:collapse;text-align:left;font-size:clamp(12px,1.1vw,15px);}
-.aqw-enh-v9-table th,.aqw-enh-v9-table td {padding:12px 10px;border-bottom:1px solid var(--fv2-line, #80808055);vertical-align:top;line-height:1.55;}
-.aqw-enh-v9-table th {background:color-mix(in srgb,currentColor 6%,transparent);font-weight:700;white-space:nowrap;}
-.aqw-enh-v9-table td:nth-child(2){font-variant-numeric:tabular-nums;white-space:nowrap;}
-.aqw-enh-v9-table td small{display:block;font-size:inherit;opacity:.87;margin-top:5px;}
-.aqw-enh-v9-table td code {font-size:.91em;white-space:normal;overflow-wrap:anywhere;}
-.aqw-enh-v9-link {color:var(--fv2-accent,var(--aqwvn-v4-title,#795612))!important;text-decoration:underline!important;text-underline-offset:3px;}
-.aqw-enh-v9-notes{margin-top:15px;font-size:.88em;opacity:.86;}
-.aqw-enh-v9-stats .fv31-wiki-fields,.aqw-enh-v9-stats .aqw-cp-body > dl,.aqw-enh-v9-stats .aqw-cp-body > a,.aqw-enh-v9-stats [hidden]{display:none!important;}
-.aqw-enh-v9-stats details[data-aqw-enh-v9-outer] > summary{display:none!important;}
-.aqw-enh-v9-stats details[data-aqw-enh-v9-outer]{border:0!important;}
+/* Farm Enhancement detail: crisp 1px borders, zero !important, inherits canonical theme tokens. */
+.aqw-enh-v9-panel { display: grid; gap: 14px; min-width: 0; color: inherit; }
+.aqw-enh-v9-block { border: 1px solid var(--fv2-line, var(--theme-line)); padding: clamp(14px, 1.8vw, 26px); border-radius: 0; min-width: 0; }
+.aqw-enh-v9-block h3 { font-size: clamp(17px, 1.6vw, 23px); margin: 0 0 15px; line-height: 1.35; }
+.aqw-enh-v9-block h4 { font-size: 15px; margin: 16px 0 8px; }
+.aqw-enh-v9-facts { display: flex; gap: 8px 28px; flex-wrap: wrap; }
+.aqw-enh-v9-facts p, .aqw-enh-v9-notes p { margin: 4px 0; line-height: 1.6; }
+.aqw-enh-v9-block ul { padding-left: 1.3em; line-height: 1.6; }
+.aqw-enh-v9-table { max-width: 100%; overflow-x: auto; }
+.aqw-enh-v9-table table { width: 100%; border-collapse: collapse; text-align: left; font-size: clamp(12px, 1.1vw, 15px); }
+.aqw-enh-v9-table th, .aqw-enh-v9-table td { padding: 12px 10px; border-bottom: 1px solid var(--fv2-line, var(--theme-line)); vertical-align: top; line-height: 1.55; }
+.aqw-enh-v9-table th { background: color-mix(in srgb, currentColor 6%, transparent); font-weight: 700; white-space: nowrap; }
+.aqw-enh-v9-table td:nth-child(2) { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.aqw-enh-v9-table td small { display: block; font-size: inherit; opacity: .87; margin-top: 5px; }
+.aqw-enh-v9-table td code { font-size: .91em; white-space: normal; overflow-wrap: anywhere; }
+.fv2-root .aqw-enh-v9-link, .aqw-enh-v9-link { color: var(--fv2-accent, var(--theme-accent)); text-decoration: underline; text-underline-offset: 3px; }
+.aqw-enh-v9-notes { margin-top: 15px; font-size: .88em; opacity: .86; }
+.fv2-root .aqw-enh-v9-stats .fv31-wiki-fields,
+.fv2-root .aqw-enh-v9-stats .aqw-cp-body > dl,
+.fv2-root .aqw-enh-v9-stats .aqw-cp-body > a,
+.fv2-root .aqw-enh-v9-stats [hidden] { display: none; }
+.fv2-root .aqw-enh-v9-stats details[data-aqw-enh-v9-outer] > summary { display: none; }
+.fv2-root .aqw-enh-v9-stats details[data-aqw-enh-v9-outer] { border: 0; }

@@ -1,107 +1,88 @@
-/* AQW Lore atlas: original schematic cartography. Scope all new styles. */
-.lore-atlas{background:var(--surface);color:var(--ink)}
-.lore-atlas-heading p{max-width:41rem;line-height:1.65}
-.lore-map-frame{margin:2rem 0 1.25rem;border:1px solid #8b7554;background:#151b23;color:#f3e4c3;box-shadow:0 12px 30px #0003}
-.lore-map-top{display:flex;align-items:center;gap:12px;padding:14px 20px;letter-spacing:.16em;font-weight:700}
-.lore-map-top small{margin-left:auto;letter-spacing:0;font-weight:400;color:#cbbd9f}
-.lore-map-stage{position:relative;aspect-ratio:1000/640;isolation:isolate;background:#101b24}
-.lore-map-art{display:block;width:100%;height:100%;position:absolute;inset:0}
-.lore-pin{position:absolute;display:flex;align-items:center;flex-direction:column;gap:3px;transform:translate(-50%,-50%);text-decoration:none!important;color:#fff6db!important;z-index:1;max-width:130px}
-.lore-pin-dot{display:grid;place-items:center;width:34px;height:34px;border:2px solid #f3d799;border-radius:50%;color:#f3d799;background:#201930;box-shadow:0 0 0 4px #22183566,0 4px 10px #0007;font-weight:800;line-height:1}
-.lore-pin-name{font-size:clamp(10px,1.15vw,15px);white-space:nowrap;font-weight:800;line-height:1.2;background:#181522eb;padding:2px 6px;border:1px solid #bea57277;text-shadow:0 1px 2px #000}
-.lore-pin:hover,.lore-pin:focus-visible{z-index:5;outline:none}
-.lore-pin:hover .lore-pin-dot,.lore-pin:focus-visible .lore-pin-dot{background:#f3d799;color:#201930;box-shadow:0 0 0 5px #f3d79988}
-.lore-pin:focus-visible .lore-pin-name{outline:2px solid #fff}
-.lore-map-caption{padding:10px 20px;color:#cbbd9f;font-size:.85rem}
-.lore-region-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:8px}
-.lore-region-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:16px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);background:var(--paper);color:var(--ink);text-decoration:none!important}
-.lore-region-card:hover,.lore-region-card:focus-visible{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:-2px}
-.lore-region-number{font-weight:800;color:var(--ink);opacity:.65;font-variant-numeric:tabular-nums}
-.lore-region-card strong,.lore-region-card small{display:block}
-.lore-region-card small{margin-top:4px;font-size:.9rem;line-height:1.5;color:var(--muted)}
-.lore-region-page{max-width:1100px;margin:auto;padding:clamp(32px,6vw,90px) var(--gutter);min-height:65vh}
-.lore-region-kicker{display:block;margin-top:3rem;letter-spacing:.2em;font-weight:700;color:var(--muted)}
-.lore-region-page h1{font-size:clamp(3rem,8vw,7rem);line-height:1.03;margin:.5rem 0 1.25rem}
-.lore-region-intro{font-size:clamp(1.15rem,2vw,1.6rem);max-width:45rem;line-height:1.6}
-.lore-region-pending{margin-top:2.5rem;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:var(--surface);padding:clamp(24px,4vw,48px)}
-.lore-region-pending h2{margin:.8rem 0;font-size:clamp(1.5rem,3vw,2.5rem)}
-.lore-region-pending p{max-width:50ch;margin-bottom:1.5rem}
-#class-khoi-dau,#ban-do-lore{scroll-margin-top:100px}
-@media(max-width:900px){.lore-pin-name{display:none}.lore-pin-dot{width:30px;height:30px;font-size:12px}.lore-map-top{flex-wrap:wrap;gap:8px}.lore-map-top small{width:100%;margin-left:0}}
-@media(max-width:520px){.lore-map-stage{aspect-ratio:1000/800}.lore-pin-dot{width:25px;height:25px;font-size:10px;border-width:1px;box-shadow:0 0 0 2px #221835aa}.lore-pin{min-width:28px;min-height:28px;justify-content:center}.lore-map-top,.lore-map-caption{padding:10px 12px}.lore-region-card{padding:12px}}
+/* AQW Lore atlas: crisp 1px Tactical Guild Codex borders, zero box-shadow/glow. */
+.lore-atlas { background: var(--surface); color: var(--ink); }
+.lore-atlas-heading p { max-width: 41rem; line-height: 1.65; }
+.lore-map-frame { margin: 2rem 0 1.25rem; border: 1px solid var(--theme-line); background: #15141b; color: #f1eef6; }
+.lore-map-top { display: flex; align-items: center; gap: 12px; padding: 14px 20px; letter-spacing: .16em; font-weight: 700; border-bottom: 1px solid #2e2a3b; }
+.lore-map-top small { margin-left: auto; letter-spacing: 0; font-weight: 400; color: #cbbd9f; }
+.lore-map-stage { position: relative; aspect-ratio: 1000/640; isolation: isolate; background: #111015; }
+.lore-map-art { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+.lore-pin { position: absolute; display: flex; align-items: center; flex-direction: column; gap: 3px; transform: translate(-50%,-50%); text-decoration: none; color: #fff6db; z-index: 1; max-width: 130px; }
+.lore-pin-dot { display: grid; place-items: center; width: 34px; height: 34px; border: 2px solid #f3d799; border-radius: 50%; color: #f3d799; background: #1a1822; font-weight: 800; line-height: 1; }
+.lore-pin-name { font-size: clamp(10px,1.15vw,15px); white-space: nowrap; font-weight: 800; line-height: 1.2; background: #181522eb; padding: 2px 6px; border: 1px solid #8b7554; }
+.lore-pin:hover, .lore-pin:focus-visible { z-index: 5; outline: none; }
+.lore-pin:hover .lore-pin-dot, .lore-pin:focus-visible .lore-pin-dot { background: #f3d799; color: #1a1822; outline: 2px solid #f3d799; outline-offset: 2px; }
+.lore-pin:focus-visible .lore-pin-name { outline: 2px solid #fff; }
+.lore-map-caption { padding: 10px 20px; color: #cbbd9f; font-size: .85rem; border-top: 1px solid #2e2a3b; }
+.lore-map-caption a { color: #f3e4c3; text-decoration: underline; }
+.lore-region-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,270px),1fr)); gap: 8px; }
+.lore-region-card { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 12px; align-items: start; padding: 16px; border: 1px solid var(--theme-line); border-radius: 0; background: var(--paper); color: var(--ink); text-decoration: none; }
+.lore-region-card:hover, .lore-region-card:focus-visible { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: -2px; }
+.lore-region-number { font-weight: 800; color: var(--ink); opacity: .65; font-variant-numeric: tabular-nums; }
+.lore-region-card strong, .lore-region-card small { display: block; }
+.lore-region-card small { margin-top: 4px; font-size: .9rem; line-height: 1.5; color: var(--muted); }
+.lore-region-page { max-width: 1100px; margin: auto; padding: clamp(32px,6vw,90px) var(--gutter); min-height: 65vh; }
+.lore-region-kicker { display: block; margin-top: 3rem; letter-spacing: .2em; font-weight: 700; color: var(--muted); }
+.lore-region-page h1 { font-size: clamp(3rem,8vw,7rem); line-height: 1.03; margin: .5rem 0 1.25rem; }
+.lore-region-intro { font-size: clamp(1.15rem,2vw,1.6rem); max-width: 45rem; line-height: 1.6; }
+.lore-region-pending { margin-top: 2.5rem; border: 1px solid var(--theme-line); background: var(--surface); padding: clamp(24px,4vw,48px); }
+.lore-region-pending h2 { margin: .8rem 0; font-size: clamp(1.5rem,3vw,2.5rem); }
+.lore-region-pending p { max-width: 50ch; margin-bottom: 1.5rem; }
+#class-khoi-dau, #ban-do-lore { scroll-margin-top: 100px; }
+
+@media (max-width: 900px) {
+  .lore-pin-name { display: none; }
+  .lore-pin-dot { width: 30px; height: 30px; font-size: 12px; }
+  .lore-map-top { flex-wrap: wrap; gap: 8px; }
+  .lore-map-top small { width: 100%; margin-left: 0; }
+}
+@media (max-width: 520px) {
+  .lore-map-stage { aspect-ratio: 1000/800; }
+  .lore-pin-dot { width: 25px; height: 25px; font-size: 10px; border-width: 1px; }
+  .lore-pin { min-width: 28px; min-height: 28px; justify-content: center; }
+  .lore-map-top, .lore-map-caption { padding: 10px 12px; }
+  .lore-region-card { padding: 12px; }
+}
 
 /* Official map: native aspect ratio and hotspots aligned to the source image. */
-.lore-official-viewport{overflow:auto;max-height:70vh;overscroll-behavior:contain;scrollbar-color:#ac9271 #151b23}
-.lore-official-viewport:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.lore-official-stage{position:relative;isolation:isolate;aspect-ratio:742/444}
-.lore-official-image{display:block;width:100%;height:auto;aspect-ratio:742/444;user-select:none}
-.lore-official-pin,.lore-map-control{position:absolute;transform:translate(-50%,-50%);display:block;padding:0;background:transparent;border:1px solid transparent;border-radius:8px;cursor:pointer;z-index:2}
-.lore-official-pin{width:4.4%;height:8.1%;text-decoration:none!important}
-.lore-official-pin:hover,.lore-official-pin:focus-visible,.lore-map-control:hover,.lore-map-control:focus-visible{outline:2px solid #fbe6a0;outline-offset:1px;background:#fff5be30;box-shadow:0 0 13px #fbe6a099;z-index:4}
-.lore-map-tooltip{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:#171823;color:#ffefc4;padding:.35rem .55rem;white-space:nowrap;box-shadow:0 3px 12px #0008;border:1px solid #c2a967;border-radius:4px;opacity:0;pointer-events:none;font-size:.85rem}
-.lore-official-pin:hover .lore-map-tooltip,.lore-official-pin:focus-visible .lore-map-tooltip{opacity:1}
-.lore-map-toolbar{display:flex;align-items:center;gap:6px;padding:8px 14px;flex-wrap:wrap}
-.lore-map-toolbar span{margin-right:auto;font-size:.8rem;color:#ccbfa6}
-.lore-map-toolbar button{background:#26252c;color:#f3e4c3;border:1px solid #ad9368;padding:.35rem .6rem;border-radius:3px;cursor:pointer}
-.lore-map-toolbar button:disabled{opacity:.45;cursor:default}
-.lore-map-caption a{color:#f3e4c3;text-decoration:underline}
-.lore-map-directory{margin:1rem 0}
-.lore-map-directory summary{cursor:pointer;font-weight:700;padding:12px 0}
-.lore-map-directory .lore-region-grid{margin-top:10px}
-.lore-map-directory .lore-region-card,.lore-extra-regions .lore-region-card{grid-template-columns:minmax(0,1fr) auto}
-.lore-extra-regions{margin-top:1.75rem}
-.lore-extra-regions h3{margin:0 0 .4rem;font-size:1.25rem}
-.lore-extra-regions p{margin-bottom:1rem;color:var(--muted)}
-.lore-official-stage .lore-map-control{min-height:0;min-width:0}
-.lore-atlas,.lore-map-frame,.lore-official-viewport{min-width:0;max-width:100%}
+.lore-official-viewport { overflow: auto; max-height: 70vh; overscroll-behavior: contain; scrollbar-color: #8b7554 #15141b; }
+.lore-official-viewport:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lore-official-stage { position: relative; isolation: isolate; aspect-ratio: 742/444; }
+.lore-official-image { display: block; width: 100%; height: auto; aspect-ratio: 742/444; user-select: none; }
+.lore-official-pin, .lore-map-control { position: absolute; transform: translate(-50%,-50%); display: block; padding: 0; background: transparent; border: 1px solid transparent; border-radius: 2px; cursor: pointer; z-index: 2; }
+.lore-official-pin { width: 4.4%; height: 8.1%; text-decoration: none; }
+.lore-official-pin:hover, .lore-official-pin:focus-visible, .lore-map-control:hover, .lore-map-control:focus-visible { outline: 2px solid #f3d799; outline-offset: 1px; background: rgba(243,215,153,.22); z-index: 4; }
+.lore-map-tooltip { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); background: #1a1822; color: #f1eef6; padding: .35rem .55rem; white-space: nowrap; border: 1px solid #c2a967; border-radius: 0; opacity: 0; pointer-events: none; font-size: .85rem; }
+.lore-official-pin:hover .lore-map-tooltip, .lore-official-pin:focus-visible .lore-map-tooltip { opacity: 1; }
+.lore-map-toolbar { display: flex; align-items: center; gap: 6px; padding: 8px 14px; flex-wrap: wrap; }
+.lore-map-toolbar span { margin-right: auto; font-size: .8rem; color: #ccbfa6; }
+.lore-map-toolbar button { background: #23202e; color: #f1eef6; border: 1px solid #8b7554; padding: .35rem .6rem; border-radius: 0; cursor: pointer; }
+.lore-map-toolbar button:disabled { opacity: .45; cursor: default; }
+.lore-map-directory { margin: 1rem 0; }
+.lore-map-directory summary { cursor: pointer; font-weight: 700; padding: 12px 0; }
+.lore-map-directory .lore-region-grid { margin-top: 10px; }
+.lore-map-directory .lore-region-card, .lore-extra-regions .lore-region-card { grid-template-columns: minmax(0,1fr) auto; }
+.lore-extra-regions { margin-top: 1.75rem; }
+.lore-extra-regions h3 { margin: 0 0 .4rem; font-size: 1.25rem; }
+.lore-extra-regions p { margin-bottom: 1rem; color: var(--muted); }
+.lore-official-stage .lore-map-control { min-height: 0; min-width: 0; }
+.lore-atlas, .lore-map-frame, .lore-official-viewport { min-width: 0; max-width: 100%; }
 
 /* Fixed HD World Map: no pan, zoom, clipping of image or nested scrolling. */
-.lore-fixed-stage{position:relative;isolation:isolate;width:100%;max-width:100%;min-width:0;aspect-ratio:2048/1230;overflow:hidden;overflow:clip}
-.lore-fixed-image{display:block;width:100%;height:auto;max-width:100%;aspect-ratio:2048/1230;user-select:none;pointer-events:none}
-.lore-fixed-pin{position:absolute;transform:translate(-50%,-50%);display:block;width:4.35%;height:7.2%;padding:0;min-width:0;min-height:0;background:transparent;border:1px solid transparent;border-radius:8px;cursor:pointer;z-index:2;text-decoration:none!important;box-sizing:border-box}
-.lore-fixed-pin:focus-visible{outline:2px solid #fbe6a0;outline-offset:1px;background:#fff5be30;box-shadow:0 0 13px #fbe6a099;z-index:4}
-.lore-fixed-tooltip{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:#171823;color:#ffefc4;padding:.35rem .55rem;white-space:nowrap;box-shadow:0 3px 12px #0008;border:1px solid #c2a967;border-radius:4px;opacity:0;pointer-events:none;font-size:.85rem}
-.lore-fixed-pin[data-lore-pin="frozen-northlands"] .lore-fixed-tooltip{bottom:auto;top:100%}
-.lore-fixed-pin:focus-visible .lore-fixed-tooltip{opacity:1}
-@media (hover:hover){.lore-fixed-pin:hover{outline:2px solid #fbe6a0;outline-offset:1px;background:#fff5be30;box-shadow:0 0 13px #fbe6a099;z-index:4}.lore-fixed-pin:hover .lore-fixed-tooltip{opacity:1}}
-.lore-map-caption a{color:#f3e4c3;text-decoration:underline}
-.lore-map-directory{margin:1rem 0}
-.lore-map-directory summary{cursor:pointer;font-weight:700;padding:12px 0}
-.lore-map-directory .lore-region-grid{margin-top:10px}
-.lore-map-directory .lore-region-card,.lore-extra-regions .lore-region-card{grid-template-columns:minmax(0,1fr) auto}
-.lore-extra-regions{margin-top:1.75rem}
-.lore-extra-regions h3{margin:0 0 .4rem;font-size:1.25rem}
-.lore-extra-regions p{margin-bottom:1rem;color:var(--muted)}
-.lore-atlas,.lore-map-frame{min-width:0;max-width:100%}
-
-#lore-region-canon {
-  max-width: 48rem;
-  margin-block-start: clamp(2rem, 4vw, 3.5rem);
+.lore-fixed-stage { position: relative; isolation: isolate; width: 100%; max-width: 100%; min-width: 0; aspect-ratio: 2048/1230; overflow: hidden; overflow: clip; }
+.lore-fixed-image { display: block; width: 100%; height: auto; max-width: 100%; aspect-ratio: 2048/1230; user-select: none; pointer-events: none; }
+.lore-fixed-pin { position: absolute; transform: translate(-50%,-50%); display: block; width: 4.35%; height: 7.2%; padding: 0; min-width: 0; min-height: 0; background: transparent; border: 1px solid transparent; border-radius: 2px; cursor: pointer; z-index: 2; text-decoration: none; box-sizing: border-box; }
+.lore-fixed-pin:focus-visible { outline: 2px solid #f3d799; outline-offset: 1px; background: rgba(243,215,153,.22); z-index: 4; }
+.lore-fixed-tooltip { position: absolute; left: 50%; bottom: 100%; transform: translateX(-50%); background: #1a1822; color: #f1eef6; padding: .35rem .55rem; white-space: nowrap; border: 1px solid #c2a967; border-radius: 0; opacity: 0; pointer-events: none; font-size: .85rem; }
+.lore-fixed-pin[data-lore-pin="frozen-northlands"] .lore-fixed-tooltip { bottom: auto; top: 100%; }
+.lore-fixed-pin:focus-visible .lore-fixed-tooltip { opacity: 1; }
+@media (hover: hover) {
+  .lore-fixed-pin:hover { outline: 2px solid #f3d799; outline-offset: 1px; background: rgba(243,215,153,.22); z-index: 4; }
+  .lore-fixed-pin:hover .lore-fixed-tooltip { opacity: 1; }
 }
 
-#lore-region-canon h2 {
-  margin-block-end: 1rem;
-  font-size: clamp(1.5rem, 3.25vw, 2.625rem);
-  line-height: 1.18;
-}
-
-#lore-region-canon p {
-  margin-block: 0 0.9rem;
-  text-align: start;
-}
-
-#lore-region-canon figure {
-  margin: 1.4rem 0;
-}
-
-#lore-region-canon img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-#lore-region-canon figcaption {
-  margin-block-start: 0.5rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
+#lore-region-canon { max-width: 48rem; margin-block-start: clamp(2rem, 4vw, 3.5rem); }
+#lore-region-canon h2 { margin-block-end: 1rem; font-size: clamp(1.5rem, 3.25vw, 2.625rem); line-height: 1.18; }
+#lore-region-canon p { margin-block: 0 0.9rem; text-align: start; }
+#lore-region-canon figure { margin: 1.4rem 0; }
+#lore-region-canon img { display: block; max-width: 100%; height: auto; }
+#lore-region-canon figcaption { margin-block-start: 0.5rem; color: var(--muted); font-size: 0.9rem; }

@@ -26,7 +26,7 @@
 .thaluneth-v8 .enemy-inspection {margin-top:18px}
 .thaluneth-v8 .monster-selector {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 20px}
 .thaluneth-v8 .monster-selector button {display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:14px;width:100%;border:1px solid var(--ish8-line);background:var(--ish8-panel);color:var(--ish8-text);padding:10px;text-align:left}
-.thaluneth-v8 .monster-selector button[aria-pressed=true] {border-color:var(--ish8-accent);box-shadow:inset 0 -3px var(--ish8-accent)}
+.thaluneth-v8 .monster-selector button[aria-pressed=true] {border-color:var(--ish8-accent);border-bottom:3px solid var(--ish8-accent)}
 .thaluneth-v8 .monster-selector button>span {font-size:14px;font-weight:750;overflow-wrap:anywhere}
 .thaluneth-v8 .monster-selector :is(img,svg) {max-width:100%;object-fit:contain}
 .thaluneth-v8 .enemy-status-grid {display:grid;grid-template-columns:1fr;gap:14px}
@@ -63,7 +63,7 @@
 .thaluneth-v8 .ish8-team-pick {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:20px 0}
 .thaluneth-v8 .ish8-team-pick button {border:1px solid var(--ish8-line);background:var(--ish8-bg);color:var(--ish8-text);padding:15px 9px;font-size:14px;font-weight:800;min-height:79px}
 .thaluneth-v8 .ish8-team-pick small {display:block;font-weight:500;font-size:12px;margin-top:7px;color:var(--ish8-muted)}
-.thaluneth-v8 .ish8-team-pick button[aria-pressed=true] {border-color:var(--ish8-accent);box-shadow:inset 0 3px var(--ish8-accent)}
+.thaluneth-v8 .ish8-team-pick button[aria-pressed=true] {border-color:var(--ish8-accent);border-top:3px solid var(--ish8-accent)}
 .thaluneth-v8 .ish8-rotation-pick>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;border-bottom:1px solid var(--ish8-line)}
 .thaluneth-v8 .ish8-rotation-pick button {background:transparent;color:var(--ish8-muted);border:0;border-bottom:3px solid transparent;padding:14px 5px;font:inherit;font-size:13px;white-space:normal}
 .thaluneth-v8 .ish8-rotation-pick button[aria-pressed=true] {border-color:var(--ish8-accent);background:var(--ish8-bg);color:var(--ish8-text);font-weight:750}

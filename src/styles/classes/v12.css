@@ -7,9 +7,9 @@
   --class-line: var(--theme-line);
 }
 :root[data-theme="light"] .class-codex {
-  --class-raised: #e7e9e2;
-  --class-gold: #515900;
-  --class-accent: var(--class-accent-light, #515900) !important;
+  --class-raised: var(--theme-raised, #eae4d7);
+  --class-gold: var(--theme-accent, #875b17);
+  --class-accent: var(--class-accent-light, var(--theme-accent, #875b17));
 }
 .class-intro {
   grid-template-columns: 1fr 1fr;
@@ -349,17 +349,17 @@
   color: var(--class-white);
   max-width: 100%;
 }
-.class-combo-sequence {
-  display: flex !important;
+.class-codex .class-combo-sequence {
+  display: flex;
   flex-wrap: wrap;
-  gap: 10px !important;
+  gap: 10px;
   list-style: none;
-  padding: 0 !important;
+  padding: 0;
 }
-.class-combo-sequence li {
-  background: none !important;
-  padding: 0 !important;
-  min-width: 0 !important;
+.class-codex .class-combo-sequence li {
+  background: none;
+  padding: 0;
+  min-width: 0;
   max-width: 100px;
 }
 .class-combo-sequence button {
@@ -386,9 +386,9 @@
   padding: 16px;
   background: var(--class-midnight);
 }
-.class-obtain-steps {
+.class-codex .class-obtain-steps {
   position: relative;
-  padding-left: 28px !important;
+  padding-left: 28px;
   display: grid;
   gap: 16px;
   list-style: none;

@@ -1,11 +1,9 @@
 /*
  * V12.12 – scoped Boss palette and uncropped Class artwork.
  * Actual Boss colors live in src/content/presentation/bosses.json.
- * This file does not change game data, skill mechanics, or D1.
+ * Zero !important; consumes canonical --theme-* tokens.
  */
 
-/* The legacy dark Chaos palette must not override a Boss's own accent.
-   These variables are set on the UltraDetail root using BossPresentation. */
 :root[data-theme="dark"] .ultra-codex.ultra-detail {
   --boss-accent: var(--boss-accent-dark);
   --ultra-gold: var(--boss-accent);
@@ -18,9 +16,9 @@
   --chaos-hover: color-mix(in srgb, var(--boss-accent) 86%, white);
   --theme-hover: color-mix(in srgb, var(--boss-accent) 82%, white);
   --ultra-control-border: var(--boss-accent);
-  --ultra-border: color-mix(in srgb, var(--boss-accent) 42%, #322b39);
+  --ultra-border: color-mix(in srgb, var(--boss-accent) 42%, var(--theme-line));
   --boss-border: var(--ultra-border);
-  --boss-accent-muted: color-mix(in srgb, var(--boss-accent) 14%, #130d1d);
+  --boss-accent-muted: color-mix(in srgb, var(--boss-accent) 14%, var(--theme-panel));
   --boss-active-background: var(--boss-accent-muted);
 }
 
@@ -35,41 +33,40 @@
   --chaos-accent: var(--boss-accent);
   --theme-hover: color-mix(in srgb, var(--boss-accent) 85%, black);
   --ultra-control-border: var(--boss-accent);
-  --ultra-border: color-mix(in srgb, var(--boss-accent) 38%, #d2d4d0);
+  --ultra-border: color-mix(in srgb, var(--boss-accent) 38%, var(--theme-line));
   --boss-border: var(--ultra-border);
-  --boss-accent-muted: color-mix(in srgb, var(--boss-accent) 10%, white);
+  --boss-accent-muted: color-mix(in srgb, var(--boss-accent) 10%, var(--theme-panel));
   --boss-active-background: var(--boss-accent-muted);
 }
 
-/* Keep gold Codex branding and target-category colors independent of Boss themes. */
+/* Keep Codex branding independent of Boss themes. */
 :root[data-theme="dark"] .codex-heading,
 :root[data-theme="light"] .codex-heading {
   color: var(--codex-title-gold);
 }
 
-/* Directory cards need enough height to show full-body artwork.
-   Contain (never cover) prevents losing a head, weapon, or feet. */
-.class-directory .class-grid .class-card > .class-art,
-.class-detail .class-related .class-card > .class-art {
+/* Directory cards need enough height to show full-body artwork without cropping. */
+html body .class-directory .class-grid .class-card > .class-art,
+html body .class-detail .class-related .class-card > .class-art {
   display: grid;
   place-items: center;
   width: 100%;
-  height: clamp(185px, 20vw, 275px) !important;
+  height: clamp(185px, 20vw, 275px);
   min-height: 0;
   overflow: hidden;
 }
 
-.class-directory .class-grid .class-card .class-character-art,
-.class-detail .class-related .class-card .class-character-art {
-  position: static !important;
+html body .class-directory .class-grid .class-card .class-character-art,
+html body .class-detail .class-related .class-card .class-character-art {
+  position: static;
   display: block;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100% !important;
-  max-height: 100% !important;
-  object-fit: contain !important;
-  object-position: center center !important;
-  transform: none !important;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  transform: none;
 }
 
 /* Variant selectors stay above the artwork and do not overlap content. */
@@ -103,16 +100,16 @@
   max-height: 620px;
   overflow: hidden;
 }
-.class-detail .class-hero-portrait .class-character-art {
+html body .class-detail .class-hero-portrait .class-character-art {
   display: block;
-  position: static !important;
-  width: 100% !important;
-  height: 100% !important;
-  max-width: 100% !important;
-  max-height: 100% !important;
-  object-fit: contain !important;
-  object-position: center center !important;
-  transform: none !important;
+  position: static;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  transform: none;
 }
 
 /* Home: full-body starter Class art instead of a cropped center portrait. */
@@ -125,21 +122,21 @@
   max-height: min(72vh, 630px);
   overflow: hidden;
 }
-.class-showcase .starter-class-art > img {
+html body .class-showcase .starter-class-art > img {
   display: block;
   width: 100%;
   height: 100%;
   max-width: 100%;
   max-height: 100%;
-  object-fit: contain !important;
+  object-fit: contain;
   object-position: center center;
-  transform: none !important;
+  transform: none;
 }
 
 @media (max-width: 767px) {
-  .class-directory .class-grid .class-card > .class-art,
-  .class-detail .class-related .class-card > .class-art {
-    height: clamp(168px, 41vw, 225px) !important;
+  html body .class-directory .class-grid .class-card > .class-art,
+  html body .class-detail .class-related .class-card > .class-art {
+    height: clamp(168px, 41vw, 225px);
   }
   .class-detail .class-hero-portrait .class-art {
     height: min(52vh, 440px);

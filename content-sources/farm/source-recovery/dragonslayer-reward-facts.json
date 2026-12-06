@@ -1,0 +1,39 @@
+{
+  "format": "reviewed-web-facts",
+  "reviewedAt": "2026-12-06",
+  "pages": [
+    {
+      "url": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+      "readerLines": "241–259, 329–375",
+      "supportingSources": [
+        {
+          "url": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+          "scope": "The completion gate applies to the seven owner-only Crag & Bamboozle pet quest panels."
+        },
+        {
+          "url": "https://aqwwiki.wikidot.com/galanoth-npc",
+          "scope": "Galanoth’s Vasalkar Lair dialogue has a state for completion of the named quest."
+        },
+        {
+          "url": "https://aqwwiki.wikidot.com/vasalkar-s-lair",
+          "scope": "Galanoth and his quest list are present in the active Lair."
+        },
+        {
+          "url": "https://ligadosaqw.blogspot.com/2012/01/guia-vasalkar-lair.html",
+          "scope": "Corroborates that this exact bonus quest is available from Galanoth in /join lair."
+        }
+      ],
+      "quests": [
+        {
+          "name": "Dragonslayer Reward",
+          "sectionIdentity": "Vasalkar Lair/Dragonslayer Reward (Bonus Quest)",
+          "npc": "Galanoth (NPC)",
+          "location": "Vasalkar's Lair",
+          "requirements": [
+            "Complete Dragonslayer Marshal, the previous quest in the same chain."
+          ]
+        }
+      ]
+    }
+  ]
+}

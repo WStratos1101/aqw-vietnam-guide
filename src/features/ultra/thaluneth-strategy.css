@@ -55,7 +55,7 @@ html[data-theme="dark"] .th-strategy {
 .th-strategy-picks > button > span { display: grid; gap: 4px; flex: 1; }
 .th-strategy-picks strong { font-size: 1.25rem; }
 .th-strategy-picks b { font-weight: 600; }
-html[data-theme="dark"] .th-strategy-picks button[aria-pressed="true"] { box-shadow: 0 0 12px #7faeff24; }
+html[data-theme="dark"] .th-strategy-picks button[aria-pressed="true"] { border-color: var(--th-accent); }
 .th-priorities, .th-card-actions, .th-chain, .th-arena ul {
   list-style: none;
   padding: 0;
@@ -164,12 +164,12 @@ html[data-theme="dark"] .th-strategy-picks button[aria-pressed="true"] { box-sha
 
 
 .th-demo { display: grid; gap: 8px; }
-.th-demo p { margin: 0; text-align: start !important; }
+html body .th-demo p { margin: 0; text-align: start; }
 .th-demo-header, .th-demo-controls, .th-stack-picks { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
 .th-demo-header { justify-content: space-between; align-items: end; }
 .th-stack-picks { gap: 4px; margin-block: 4px; }
 .th-stack-picks button { min-width: 44px; }
-.th-stack-picks button[data-filled="true"] { box-shadow: inset 0 -3px var(--th-accent); }
+.th-stack-picks button[data-filled="true"] { border-bottom: 3px solid var(--th-accent); }
 .th-demo small { display: block; }
 .th-demo-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
 .th-demo-columns section > h4 { margin: 0 0 4px; font-size: 1rem; }

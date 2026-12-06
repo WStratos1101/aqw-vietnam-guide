@@ -3487,8 +3487,27 @@
     "classificationType": "Editorial Inferred Tier",
     "verificationStatus": "unverified",
     "confidence": "low",
-    "evidence": [],
-    "sources": [],
+    "evidence": [
+      {
+        "kind": "prerequisite",
+        "value": "Cần quyền truy cập shop từ đợt phát hành Battleon Card Game hoặc BattlePack trước năm 2014.",
+        "source": "https://aqwwiki.wikidot.com/cardclasher-class"
+      },
+      {
+        "kind": "prerequisite",
+        "value": "Đổi mã HeroMart từ Battleon Battle Deck hoặc Anything Goes Bundle để mở shop trong Book of Lore.",
+        "source": "https://aqwwiki.wikidot.com/anything-goes-battle-deck"
+      },
+      {
+        "kind": "prerequisite",
+        "value": "Đổi mã HeroMart từ Battleon Battle Deck hoặc Anything Goes Bundle để mở shop trong Book of Lore.",
+        "source": "https://aqwwiki.wikidot.com/anything-goes-battle-deck"
+      }
+    ],
+    "sources": [
+      "https://aqwwiki.wikidot.com/cardclasher-class",
+      "https://aqwwiki.wikidot.com/anything-goes-battle-deck"
+    ],
     "reason": "Giữ tier hiển thị hiện tại để bảo toàn UI; chưa đủ bằng chứng progression, không xem fallback là đã xác minh. Phân nhóm biên tập AQWVN: HeroMart — Class merch/đổi mã, tách khỏi các giai đoạn progression.",
     "displayCategory": "HeroMart"
   },
@@ -3625,11 +3644,17 @@
         "kind": "material",
         "value": "Right Half of PaladinSlayer Class ×1",
         "source": "https://aqwwiki.wikidot.com/paladinslayer-2"
+      },
+      {
+        "kind": "prerequisite",
+        "value": "Đổi mã HeroMart từ Battleon Series 1 Mod Packs – Combo hoặc Anything Goes Bundle để mở shop trong Book of Lore.",
+        "source": "https://aqwwiki.wikidot.com/anything-goes-series-1-battle-combo"
       }
     ],
     "sources": [
       "https://aqwwiki.wikidot.com/paladinslayer",
-      "https://aqwwiki.wikidot.com/paladinslayer-2"
+      "https://aqwwiki.wikidot.com/paladinslayer-2",
+      "https://aqwwiki.wikidot.com/anything-goes-series-1-battle-combo"
     ],
     "reason": "Giữ phân tầng biên tập; có nhiều loại điều kiện sở hữu kiểm chứng được, không suy từ độ phức tạp combo. Phân nhóm biên tập AQWVN: HeroMart — Class merch/đổi mã, tách khỏi các giai đoạn progression.",
     "displayCategory": "HeroMart"

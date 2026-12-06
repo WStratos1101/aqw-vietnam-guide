@@ -3,15 +3,15 @@
   --fv2-panel: var(--fv2-surface);
   --fv2-panel2: var(--fv2-raised);
   --fv2-line: var(--fv2-border);
-  --fv2-accent: var(--fv2-accent-dark, #e0bc70);
+  --fv2-accent: var(--fv2-accent-dark, var(--theme-accent, #ae77f4));
   --theme-focus: var(--fv2-accent);
-  --fv2-ground: #101112;
-  --fv2-surface: #191b1d;
-  --fv2-raised: #25282b;
-  --fv2-border: #44494e;
-  --fv2-ink: #f2f1ec;
-  --fv2-secondary: #b6bdc4;
-  --fv2-accent-ink: #101112;
+  --fv2-ground: var(--theme-ground, #111015);
+  --fv2-surface: var(--theme-panel, #1a1822);
+  --fv2-raised: var(--theme-raised, #23202e);
+  --fv2-border: var(--theme-line, #2e2a3b);
+  --fv2-ink: var(--theme-text, #f1eef6);
+  --fv2-secondary: var(--theme-secondary, #b4aec2);
+  --fv2-accent-ink: var(--theme-accent-ink, #111015);
   --fv2-selected: color-mix(in srgb, var(--fv2-accent) 16%, var(--fv2-panel));
   --fv2-text: var(--fv2-ink);
   --fv2-muted: var(--fv2-secondary);
@@ -989,14 +989,14 @@
 
 /* Theme follows the global switch, accents follow the selected faction. */
 html[data-theme="light"] .fv2-root {
-  --fv2-ground: #f7f6f0;
-  --fv2-surface: #fffefa;
-  --fv2-raised: #eeeee7;
-  --fv2-border: #c9cbc2;
-  --fv2-ink: #202521;
-  --fv2-secondary: #565f58;
-  --fv2-accent: var(--fv2-accent-light, #795612);
-  --fv2-accent-ink: #fffefa;
+  --fv2-ground: var(--theme-ground, #f4f2ea);
+  --fv2-surface: var(--theme-panel, #faf8f3);
+  --fv2-raised: var(--theme-raised, #eae4d7);
+  --fv2-border: var(--theme-line, #c9bc9c);
+  --fv2-ink: var(--theme-text, #171614);
+  --fv2-secondary: var(--theme-secondary, #565249);
+  --fv2-accent: var(--fv2-accent-light, var(--theme-accent, #875b17));
+  --fv2-accent-ink: var(--theme-accent-ink, #faf8f2);
 }
 .fv2-top {
   flex-wrap: wrap;
@@ -1307,7 +1307,7 @@ html[data-theme="light"] .fv2-root {
   background: var(--fv2-accent);
   color: var(--fv2-accent-ink);
 }
-.fv32-route-picker button:hover { box-shadow: inset 0 0 0 1px var(--fv2-accent); }
+.fv32-route-picker button:hover { border-color: var(--fv2-accent); outline: 1px solid var(--fv2-accent); outline-offset: -1px; }
 .fv32-route-picker button:focus-visible { outline: 3px solid var(--fv2-accent); outline-offset: 3px; }
 @media (max-width: 720px) {
   .fv2-groups nav {
@@ -1372,7 +1372,7 @@ html[data-theme="light"] .fv2-root {
 
 .fv-set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(145px, 100%), 1fr)); gap: 12px; }
 .fv-set-grid > a { min-width: 0; padding: 10px; border: 1px solid var(--fv2-line); border-radius: 8px; color: inherit; text-decoration: none; background: var(--fv2-panel); overflow-wrap: anywhere; }
-.fv-set-grid > a[aria-current="page"] { border: 2px solid var(--fv2-accent); box-shadow: inset 0 0 0 1px var(--fv2-accent); }
+.fv-set-grid > a[aria-current="page"] { border: 2px solid var(--fv2-accent); }
 .fv-set-grid > a:focus-visible { outline: 3px solid var(--fv2-accent); outline-offset: 3px; }
 .fv-set-art { height: 145px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; min-width: 0; }
 .fv-set-art img { display: block; width: 100%; height: 145px; max-width: 100%; max-height: 145px; min-width: 0; object-fit: contain; }

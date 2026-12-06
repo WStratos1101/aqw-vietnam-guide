@@ -1,0 +1,20 @@
+[
+  {
+    "id": "galanoth-s-quests:dragonslayer-reward",
+    "name": "Dragonslayer Reward",
+    "npc": "Galanoth (NPC)",
+    "location": "Vasalkar's Lair",
+    "sectionIdentity": "Vasalkar Lair/Dragonslayer Reward (Bonus Quest)",
+    "destination": {
+      "url": "https://aqwwiki.wikidot.com/galanoth-s-quests",
+      "sourceFile": "content-sources/farm/source-recovery/dragonslayer-reward-facts.json",
+      "sourceHash": "215a58cd8ecb88e29b5c2b770148134f205a052fabd6ef6f664fd7ef6a2bddca",
+      "format": "reviewed-web-facts"
+    },
+    "dependent": {
+      "url": "https://aqwwiki.wikidot.com/bamboozle-s-quests",
+      "location": "N/A",
+      "requirement": "Must have completed the 'Dragonslayer Reward' quest to access these quests."
+    }
+  }
+]

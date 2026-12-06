@@ -1,16 +1,16 @@
 /* AQW field archive: shared ink, paper, brass and reading-rhythm overrides. */
 :root[data-theme="dark"] {
-  --archive-ground: #111315;
-  --archive-panel: #191c1f;
-  --archive-raised: #24282c;
-  --archive-line: #3a3f43;
-  --archive-ink: #f1eee6;
-  --archive-secondary: #b7b5ae;
-  --archive-brass: #c5a76a;
-  --archive-brass-light: #dfc58e;
-  --archive-ink-on-brass: #15130e;
-  --radius-control: 4px;
-  --radius-panel: 3px;
+  --archive-ground: var(--theme-ground, #111015);
+  --archive-panel: var(--theme-panel, #1a1822);
+  --archive-raised: var(--theme-raised, #23202e);
+  --archive-line: var(--theme-line, #2e2a3b);
+  --archive-ink: var(--theme-text, #f1eef6);
+  --archive-secondary: var(--theme-secondary, #b4aec2);
+  --archive-brass: var(--theme-accent, #ae77f4);
+  --archive-brass-light: var(--theme-hover, #c69df8);
+  --archive-ink-on-brass: var(--theme-accent-ink, #111015);
+  --radius-control: 2px;
+  --radius-panel: 2px;
 }
 
 html,

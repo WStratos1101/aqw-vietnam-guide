@@ -23438,11 +23438,13 @@
           "isAvailable": false,
           "availability": "legacy",
           "verificationStatus": "verified",
-          "detailsStatus": "partial",
+          "detailsStatus": "complete",
           "source": "https://aqwwiki.wikidot.com/necromancer-ptr",
           "sourceHash": "2382edfa67e9b3d9b1ce5cfb894bb20d75608eb330053fa090162b2e293b952b",
           "prerequisites": [],
-          "notes": [],
+          "notes": [
+            "Chỉ từng có trên Public Test Realm. Biến thể này không phải Class Necromancer trên máy chủ thường."
+          ],
           "membershipRequirement": true,
           "levelRequirement": null,
           "baseLevel": null,
@@ -23457,16 +23459,27 @@
               "https://aqwwiki.wdfiles.com/local--files/image-tags/legendlarge.png",
               "https://aqwwiki.wdfiles.com/local--files/image-tags/rarelarge.png"
             ],
-            "issues": [
-              "curl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 259 ms: Couldn't connect to server\ncurl: (7) Failed to connect to aqwwiki.wikidot.com port 443 after 244 ms: Couldn't connect to server",
-              "Shop identity is not yet verified"
-            ]
+            "issues": [],
+            "availabilitySource": "https://aqwwiki.wikidot.com/ptr",
+            "recovery": {
+              "source": "https://aqwwiki.wikidot.com/necromancer-ptr",
+              "verifiedAt": "2026-12-06",
+              "reason": "Exact historical shop, location and Gold price; Class is unavailable on live servers.",
+              "method": "Exact named page/row review; original class source retained"
+            },
+            "purchasePrice": {
+              "amount": 100,
+              "currency": "Gold",
+              "sourceText": "100 Gold",
+              "source": "https://aqwwiki.wikidot.com/ptr-enhancements",
+              "method": "Exact Class item row in reviewed Shop page"
+            }
           },
           "shop": {
-            "shopName": "Tên shop chưa xác minh",
-            "source": null,
+            "shopName": "PTR Enhancements",
+            "source": "https://aqwwiki.wikidot.com/ptr-enhancements",
             "npc": null,
-            "map": "PTR Enhancements / Battleon (PTR)",
+            "map": "Battleon (PTR)",
             "price": {
               "amount": 100,
               "currency": "Gold",
@@ -23476,9 +23489,9 @@
           "acquisitionKind": "gold_purchase",
           "purchaseKind": "gold_purchase",
           "verifiedFields": {
-            "shopName": null,
+            "shopName": "PTR Enhancements",
             "npc": null,
-            "map": "PTR Enhancements / Battleon (PTR)",
+            "map": "Battleon (PTR)",
             "currency": "Gold",
             "price": 100,
             "requiredQuest": null,
@@ -23638,7 +23651,7 @@
           }
         }
       ],
-      "reviewStatus": "partial",
+      "reviewStatus": "reviewed",
       "reviewedPages": [
         "https://aqwwiki.wikidot.com/necromancer-ac",
         "https://aqwwiki.wikidot.com/necromancer-ptr",
@@ -34789,13 +34802,15 @@
           "classId": "cardclasher-cc",
           "type": "shop",
           "variantName": "CardClasher (Class)",
-          "isAvailable": true,
-          "availability": "available",
+          "isAvailable": false,
+          "availability": "legacy",
           "verificationStatus": "verified",
           "detailsStatus": "complete",
           "source": "https://aqwwiki.wikidot.com/cardclasher-class",
           "sourceHash": "81e98054555fd8ca67a337093f17b4ac18b16e6052cf590da7c8d6709bc5f632",
-          "prerequisites": [],
+          "prerequisites": [
+            "Cần quyền truy cập shop từ đợt phát hành Battleon Card Game hoặc BattlePack trước năm 2014."
+          ],
           "notes": [],
           "membershipRequirement": null,
           "levelRequirement": null,
@@ -34809,7 +34824,14 @@
             ],
             "linkedSourceHash": "9a804c3ab642e6218448ba541683e8014304c91530c1194f2e952839a675eaa1",
             "availabilityTags": [],
-            "issues": []
+            "issues": [],
+            "officialSource": "https://www.artix.com/posts/battleon-card-game-deal",
+            "recovery": {
+              "source": "https://aqwwiki.wikidot.com/cardclasher-shop",
+              "verifiedAt": "2026-12-06",
+              "reason": "Reviewed legacy entitlement or current variant distribution.",
+              "method": "Exact named page/row review; original class source retained"
+            }
           },
           "shop": {
             "shopName": "CardClasher Shop",
@@ -34832,9 +34854,151 @@
             "price": 0,
             "requiredQuest": null,
             "materials": null,
-            "prerequisites": [],
-            "availability": "available",
+            "prerequisites": [
+              "Cần quyền truy cập shop từ đợt phát hành Battleon Card Game hoặc BattlePack trước năm 2014."
+            ],
+            "availability": "legacy",
             "sourceUrl": "https://aqwwiki.wikidot.com/cardclasher-class",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "cardclasher-2026-battle-deck",
+          "classId": "cardclasher-cc",
+          "type": "shop",
+          "variantName": "CardClasher (Class)",
+          "isAvailable": null,
+          "availability": "limited",
+          "source": "https://aqwwiki.wikidot.com/anything-goes-battle-deck",
+          "sourceSnapshotPath": "content-sources/class-recovery/heromart-2026-redemptions.json",
+          "sourceHash": "ca817cbbbca199becebb77cce2d88bb37d22d50e68c71d2af609143dda2c3c82",
+          "prerequisites": [
+            "Đổi mã HeroMart từ Battleon Battle Deck hoặc Anything Goes Bundle để mở shop trong Book of Lore."
+          ],
+          "notes": [],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "linkedSource": "https://aqwwiki.wikidot.com/anything-goes-battle-deck",
+            "officialSource": "https://www.artix.com/posts/battleon-card-game-deal",
+            "locationText": [
+              "Anything Goes Battle Deck - Book of Lore (HeroMart)"
+            ],
+            "priceText": "0 AC",
+            "purchasePrice": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC",
+              "source": "https://aqwwiki.wikidot.com/anything-goes-battle-deck",
+              "method": "Exact Class row in the badge shop"
+            },
+            "issues": [],
+            "recovery": {
+              "source": "https://aqwwiki.wikidot.com/anything-goes-battle-deck",
+              "verifiedAt": "2026-12-06",
+              "reason": "Exact badge shop row and Artix product unlock.",
+              "method": "Exact named page/row review; original class source retained"
+            }
+          },
+          "shop": {
+            "shopName": "Anything Goes Battle Deck",
+            "source": "https://aqwwiki.wikidot.com/anything-goes-battle-deck",
+            "npc": null,
+            "map": "Book of Lore",
+            "price": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC"
+            }
+          },
+          "detailsStatus": "complete",
+          "verificationStatus": "verified",
+          "acquisitionKind": "heromart",
+          "purchaseKind": "ac_purchase",
+          "verifiedFields": {
+            "shopName": "Anything Goes Battle Deck",
+            "npc": null,
+            "map": "Book of Lore",
+            "currency": "AC",
+            "price": 0,
+            "requiredQuest": null,
+            "materials": null,
+            "prerequisites": [
+              "Đổi mã HeroMart từ Battleon Battle Deck hoặc Anything Goes Bundle để mở shop trong Book of Lore."
+            ],
+            "availability": "limited",
+            "sourceUrl": "https://aqwwiki.wikidot.com/anything-goes-battle-deck",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "cardclasher-ace-2026-battle-deck",
+          "classId": "cardclasher-cc",
+          "type": "shop",
+          "variantName": "CardClasher Ace (Class)",
+          "isAvailable": null,
+          "availability": "limited",
+          "source": "https://aqwwiki.wikidot.com/anything-goes-battle-deck",
+          "sourceSnapshotPath": "content-sources/class-recovery/heromart-2026-redemptions.json",
+          "sourceHash": "ca817cbbbca199becebb77cce2d88bb37d22d50e68c71d2af609143dda2c3c82",
+          "prerequisites": [
+            "Đổi mã HeroMart từ Battleon Battle Deck hoặc Anything Goes Bundle để mở shop trong Book of Lore."
+          ],
+          "notes": [],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "linkedSource": "https://aqwwiki.wikidot.com/anything-goes-battle-deck",
+            "officialSource": "https://www.artix.com/posts/battleon-card-game-deal",
+            "locationText": [
+              "Anything Goes Battle Deck - Book of Lore (HeroMart)"
+            ],
+            "priceText": "0 AC",
+            "purchasePrice": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC",
+              "source": "https://aqwwiki.wikidot.com/anything-goes-battle-deck",
+              "method": "Exact Class row in the badge shop"
+            },
+            "issues": [],
+            "recovery": {
+              "source": "https://aqwwiki.wikidot.com/anything-goes-battle-deck",
+              "verifiedAt": "2026-12-06",
+              "reason": "Exact badge shop row and Artix product unlock.",
+              "method": "Exact named page/row review; original class source retained"
+            }
+          },
+          "shop": {
+            "shopName": "Anything Goes Battle Deck",
+            "source": "https://aqwwiki.wikidot.com/anything-goes-battle-deck",
+            "npc": null,
+            "map": "Book of Lore",
+            "price": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC"
+            }
+          },
+          "detailsStatus": "complete",
+          "verificationStatus": "verified",
+          "acquisitionKind": "heromart",
+          "purchaseKind": "ac_purchase",
+          "verifiedFields": {
+            "shopName": "Anything Goes Battle Deck",
+            "npc": null,
+            "map": "Book of Lore",
+            "currency": "AC",
+            "price": 0,
+            "requiredQuest": null,
+            "materials": null,
+            "prerequisites": [
+              "Đổi mã HeroMart từ Battleon Battle Deck hoặc Anything Goes Bundle để mở shop trong Book of Lore."
+            ],
+            "availability": "limited",
+            "sourceUrl": "https://aqwwiki.wikidot.com/anything-goes-battle-deck",
             "verificationStatus": "verified"
           }
         }
@@ -36340,7 +36504,9 @@
           "source": "https://aqwwiki.wikidot.com/paladinslayer-2",
           "sourceHash": "10e24c9c55dd8788ac74c0c35589d61346e228f9378f6108205ea357be6fe48b",
           "prerequisites": [],
-          "notes": [],
+          "notes": [
+            "Đợt phát hành 2026 cấp quyền nhận biến thể qua Battleon Series 1 Mod Packs – Combo hoặc Anything Goes Bundle. Công thức merge vẫn cần cả hai nửa Class."
+          ],
           "membershipRequirement": null,
           "levelRequirement": null,
           "baseLevel": null,
@@ -36353,7 +36519,14 @@
             ],
             "linkedSourceHash": "0fc4567bd6773887c445df8bc7a29fc4b0b850c6c7f2d5c6ef38d3d33dad16f1",
             "availabilityTags": [],
-            "issues": []
+            "issues": [],
+            "officialSource": "https://www.artix.com/posts/battleon-card-game-deal",
+            "recovery": {
+              "source": "https://aqwwiki.wikidot.com/paladinslayer-combo",
+              "verifiedAt": "2026-12-06",
+              "reason": "Reviewed legacy entitlement or current variant distribution.",
+              "method": "Exact named page/row review; original class source retained"
+            }
           },
           "merge": {
             "mergeShop": "PaladinSlayer Combo",
@@ -36593,6 +36766,76 @@
             ],
             "availability": "available",
             "sourceUrl": "https://aqwwiki.wikidot.com/paladinslayer-2",
+            "verificationStatus": "verified"
+          }
+        },
+        {
+          "id": "paladinslayer-2026-battle-combo",
+          "classId": "paladinslayer-ps",
+          "type": "shop",
+          "variantName": "PaladinSlayer",
+          "isAvailable": null,
+          "availability": "limited",
+          "source": "https://aqwwiki.wikidot.com/anything-goes-series-1-battle-combo",
+          "sourceSnapshotPath": "content-sources/class-recovery/heromart-2026-redemptions.json",
+          "sourceHash": "ca817cbbbca199becebb77cce2d88bb37d22d50e68c71d2af609143dda2c3c82",
+          "prerequisites": [
+            "Đổi mã HeroMart từ Battleon Series 1 Mod Packs – Combo hoặc Anything Goes Bundle để mở shop trong Book of Lore."
+          ],
+          "notes": [],
+          "membershipRequirement": null,
+          "levelRequirement": null,
+          "baseLevel": null,
+          "evidence": {
+            "linkedSource": "https://aqwwiki.wikidot.com/anything-goes-series-1-battle-combo",
+            "officialSource": "https://www.artix.com/posts/battleon-card-game-deal",
+            "locationText": [
+              "Anything Goes Series 1 Battle Combo - Book of Lore (HeroMart)"
+            ],
+            "priceText": "0 AC",
+            "purchasePrice": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC",
+              "source": "https://aqwwiki.wikidot.com/anything-goes-series-1-battle-combo",
+              "method": "Exact Class row in the badge shop"
+            },
+            "issues": [],
+            "recovery": {
+              "source": "https://aqwwiki.wikidot.com/anything-goes-series-1-battle-combo",
+              "verifiedAt": "2026-12-06",
+              "reason": "Exact badge shop row and Artix product unlock.",
+              "method": "Exact named page/row review; original class source retained"
+            }
+          },
+          "shop": {
+            "shopName": "Anything Goes Series 1 Battle Combo",
+            "source": "https://aqwwiki.wikidot.com/anything-goes-series-1-battle-combo",
+            "npc": null,
+            "map": "Book of Lore",
+            "price": {
+              "amount": 0,
+              "currency": "AC",
+              "sourceText": "0 AC"
+            }
+          },
+          "detailsStatus": "complete",
+          "verificationStatus": "verified",
+          "acquisitionKind": "heromart",
+          "purchaseKind": "ac_purchase",
+          "verifiedFields": {
+            "shopName": "Anything Goes Series 1 Battle Combo",
+            "npc": null,
+            "map": "Book of Lore",
+            "currency": "AC",
+            "price": 0,
+            "requiredQuest": null,
+            "materials": null,
+            "prerequisites": [
+              "Đổi mã HeroMart từ Battleon Series 1 Mod Packs – Combo hoặc Anything Goes Bundle để mở shop trong Book of Lore."
+            ],
+            "availability": "limited",
+            "sourceUrl": "https://aqwwiki.wikidot.com/anything-goes-series-1-battle-combo",
             "verificationStatus": "verified"
           }
         }

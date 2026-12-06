@@ -290,7 +290,8 @@
       ],
       "playstyle": "Rút bài rồi chọn đánh địch hoặc buff đồng đội",
       "shortDescription": "CardClasher dùng bài thay cho MP. Draw, Play và Deal tạo các nhánh xử lý khác nhau.",
-      "longDescription": "Draw rút bài ngẫu nhiên cho hai phía và thay bài cũ. Play kích hoạt hiệu ứng lên địch, Deal kích hoạt bài đang giữ để buff nhóm. Card Toss bỏ bài để tích Raise the Stakes, bị tiêu khi dùng Play hoặc Deal."
+      "longDescription": "Draw rút bài ngẫu nhiên cho hai phía và thay bài cũ. Play kích hoạt hiệu ứng lên địch, Deal kích hoạt bài đang giữ để buff nhóm. Card Toss bỏ bài để tích Raise the Stakes, bị tiêu khi dùng Play hoặc Deal.",
+      "normalEnhancement": "Lucky"
     },
     "combos": [
       {
@@ -352,7 +353,12 @@
         ],
         "expectedSource": "https://aqwwiki.wikidot.com/cardclasher-shop"
       }
-    ]
+    ],
+    "normalEnhancementEvidence": {
+      "url": "https://www.aq.com/gamedesignnotes/AQW-HeroMartClassUpdates-30Jul26-10415",
+      "type": "official",
+      "reviewedAt": "2026-12-06"
+    }
   },
   "deathknight-lord-dkl": {
     "source": "https://aqwwiki.wikidot.com/deathknight-lord-merge",
@@ -598,7 +604,8 @@
       ],
       "playstyle": "Quản lý Feeding và Madness trên nhiều mục tiêu",
       "shortDescription": "Kathool Adept tích Madness trên địch, dùng Feeding để tự hồi và cường hóa Frenzied Feast.",
-      "longDescription": "Tentacle Slam tạo Feeding. Frenzied Feast tiêu năm stack để tăng sát thương và tốc độ tích Madness. Call of Kathool! đánh tối đa ba địch và mở debuff ở các mốc 5, 20 và 50 Madness."
+      "longDescription": "Tentacle Slam tạo Feeding. Frenzied Feast tiêu năm stack để tăng sát thương và tốc độ tích Madness. Call of Kathool! đánh tối đa ba địch và mở debuff ở các mốc 5, 20 và 50 Madness.",
+      "normalEnhancement": "Wizard"
     },
     "combos": [
       {
@@ -620,6 +627,11 @@
         "verificationStatus": "needs_review",
         "verificationNote": "Đã đối chiếu cơ chế Feeding và Madness. Chưa kiểm thử vòng combo đầy đủ trong game."
       }
-    ]
+    ],
+    "normalEnhancementEvidence": {
+      "url": "https://www.aq.com/gamedesignnotes/aqw-kathoolclasspreview-17oct26-10496",
+      "type": "official",
+      "reviewedAt": "2026-12-06"
+    }
   }
 }

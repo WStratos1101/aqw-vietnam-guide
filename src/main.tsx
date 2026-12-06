@@ -19,14 +19,7 @@ import './styles/themes.css';
 import "./styles/v12-12-overrides.css";
 import { App } from "./App";
 import "./styles/aqw-archive.css";
-import "./styles/aqwvn-typography.css";
-import "./styles/aqwvn-refinement-v2.css"; // AQWVN-UI-REFINEMENT-V2 // AQWVN-TYPOGRAPHY-V1
-import "./styles/aqwvn-black-chancery.css"; // AQWVN-BLACK-CHANCERY-V3
-import "./styles/aqwvn-font-scope-v4.css"; // AQWVN-FONT-CLASS-HISTORY-V4
-import "./styles/aqwvn-codex-ui-v10.css";
-import "./styles/aqwvn-codex-layout-v5.css"; // AQWVN-CODEX-LAYOUT-V5
-import "./styles/aqwvn-scoped-ui-v8.css"; // AQWVN-SCOPED-UI-V8
-import "./styles/aqwvn-enhancement-ui-v9.css"; // AQWVN-ENHANCEMENT-V9
+import "./styles/aqwvn-codex-unified.css";
 import "./styles/guide-readability.css";
 import {loadRouteViews} from './features/route-views';
 // Keep prerendered Hero visible while its route code loads. All route CSS is

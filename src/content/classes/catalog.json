@@ -4226,6 +4226,7 @@
     "skillCount": 8,
     "codexVersion": "12.1",
     "roleBasis": "Phân loại biên tập theo tác dụng và mục tiêu của bộ kỹ năng. https://aqwwiki.wikidot.com/kathool-adept",
+    "normalEnhancement": "Wizard",
     "difficulty": "Endgame",
     "difficultyBasis": "Phân tầng biên tập AQWVN: Kathool Adept.",
     "difficultyStatus": "editorial",
@@ -6230,6 +6231,7 @@
     "skillCount": 8,
     "codexVersion": "12.1",
     "roleBasis": "Phân loại biên tập theo tác dụng và mục tiêu của bộ kỹ năng. https://aqwwiki.wikidot.com/scion-of-flames-class",
+    "normalEnhancement": "Wizard",
     "difficulty": "Endgame",
     "difficultyBasis": "Phân tầng biên tập AQWVN: Scion of Flames.",
     "difficultyStatus": "editorial",
@@ -8182,7 +8184,7 @@
     ],
     "playstyle": "Rút bài rồi chọn đánh địch hoặc buff đồng đội",
     "acquisitionType": [],
-    "acquisitionSummary": "0 ACs · CardClasher Shop · Card Clasher / Book of Lore",
+    "acquisitionSummary": "0 ACs · Anything Goes Battle Deck · Book of Lore",
     "strengths": [],
     "weaknesses": [],
     "skills": [],
@@ -8216,6 +8218,7 @@
     "skillCount": 8,
     "codexVersion": "12.1",
     "roleBasis": "Phân loại biên tập theo tác dụng và mục tiêu của bộ kỹ năng. https://aqwwiki.wikidot.com/cardclasher-class",
+    "normalEnhancement": "Lucky",
     "difficulty": "Midgame",
     "difficultyBasis": "Phân tầng tạm thời; hồ sơ chưa đủ căn cứ để đánh giá toàn bộ độ phức tạp rotation.",
     "difficultyStatus": "editorial",
@@ -8223,7 +8226,23 @@
     "progressionTierVerification": {
       "status": "unverified",
       "confidence": "low",
-      "evidence": []
+      "evidence": [
+        {
+          "kind": "prerequisite",
+          "value": "Cần quyền truy cập shop từ đợt phát hành Battleon Card Game hoặc BattlePack trước năm 2014.",
+          "source": "https://aqwwiki.wikidot.com/cardclasher-class"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Đổi mã HeroMart từ Battleon Battle Deck hoặc Anything Goes Bundle để mở shop trong Book of Lore.",
+          "source": "https://aqwwiki.wikidot.com/anything-goes-battle-deck"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Đổi mã HeroMart từ Battleon Battle Deck hoặc Anything Goes Bundle để mở shop trong Book of Lore.",
+          "source": "https://aqwwiki.wikidot.com/anything-goes-battle-deck"
+        }
+      ]
     },
     "displayCategory": "HeroMart"
   },
@@ -8501,7 +8520,7 @@
     ],
     "playstyle": "Dùng Morph để phối hợp Focus và khống chế",
     "acquisitionType": [],
-    "acquisitionSummary": "Merge tại: PaladinSlayer Gear · +1 phương án",
+    "acquisitionSummary": "Merge tại: PaladinSlayer Gear · +2 phương án",
     "strengths": [],
     "weaknesses": [],
     "skills": [],
@@ -8535,6 +8554,7 @@
     "skillCount": 8,
     "codexVersion": "12.1",
     "roleBasis": "Phân loại biên tập theo tác dụng và mục tiêu của bộ kỹ năng. https://aqwwiki.wikidot.com/paladinslayer",
+    "normalEnhancement": "Hybrid",
     "difficulty": "Midgame",
     "difficultyBasis": "Phân tầng tạm thời; hồ sơ chưa đủ căn cứ để đánh giá toàn bộ độ phức tạp rotation.",
     "difficultyStatus": "editorial",
@@ -8582,6 +8602,11 @@
           "kind": "material",
           "value": "Right Half of PaladinSlayer Class ×1",
           "source": "https://aqwwiki.wikidot.com/paladinslayer-2"
+        },
+        {
+          "kind": "prerequisite",
+          "value": "Đổi mã HeroMart từ Battleon Series 1 Mod Packs – Combo hoặc Anything Goes Bundle để mở shop trong Book of Lore.",
+          "source": "https://aqwwiki.wikidot.com/anything-goes-series-1-battle-combo"
         }
       ]
     },

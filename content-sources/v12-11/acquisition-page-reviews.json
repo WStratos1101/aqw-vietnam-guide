@@ -684,6 +684,30 @@
     }
   },
   {
+    "classId": "necromancer-necro-pinkomancer",
+    "methodId": "necromancer-ptr-shop-0",
+    "source": "https://aqwwiki.wikidot.com/necromancer-ptr",
+    "verifiedAt": "2026-12-06",
+    "access": "Exact named page/row review; original class source retained",
+    "reason": "Exact historical shop, location and Gold price; Class is unavailable on live servers.",
+    "verifiedFields": {
+      "type": "shop",
+      "shop": {
+        "shopName": "PTR Enhancements",
+        "source": "https://aqwwiki.wikidot.com/ptr-enhancements",
+        "npc": null,
+        "map": "Battleon (PTR)",
+        "price": {
+          "amount": 100,
+          "currency": "Gold",
+          "sourceText": "100 Gold"
+        }
+      },
+      "availability": "legacy",
+      "prerequisites": []
+    }
+  },
+  {
     "classId": "oracle",
     "methodId": "oracle-shop-1",
     "source": "https://aqwwiki.wikidot.com/oracle-class",

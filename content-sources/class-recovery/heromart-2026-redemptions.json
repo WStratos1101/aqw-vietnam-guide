@@ -1,0 +1,42 @@
+{
+  "reviewedAt": "2026-12-06",
+  "officialSource": "https://www.artix.com/posts/battleon-card-game-deal",
+  "shops": [
+    {
+      "classId": "cardclasher-cc",
+      "shopName": "Anything Goes Battle Deck",
+      "source": "https://aqwwiki.wikidot.com/anything-goes-battle-deck",
+      "price": { "amount": 0, "currency": "AC", "sourceText": "0 AC" },
+      "unlockVi": "Đổi mã HeroMart từ Battleon Battle Deck hoặc Anything Goes Bundle để mở shop trong Book of Lore.",
+      "outputs": [
+        { "id": "cardclasher-2026-battle-deck", "variantName": "CardClasher (Class)" },
+        { "id": "cardclasher-ace-2026-battle-deck", "variantName": "CardClasher Ace (Class)" }
+      ]
+    },
+    {
+      "classId": "paladinslayer-ps",
+      "shopName": "Anything Goes Series 1 Battle Combo",
+      "source": "https://aqwwiki.wikidot.com/anything-goes-series-1-battle-combo",
+      "price": { "amount": 0, "currency": "AC", "sourceText": "0 AC" },
+      "unlockVi": "Đổi mã HeroMart từ Battleon Series 1 Mod Packs – Combo hoặc Anything Goes Bundle để mở shop trong Book of Lore.",
+      "outputs": [
+        { "id": "paladinslayer-2026-battle-combo", "variantName": "PaladinSlayer" }
+      ]
+    }
+  ],
+  "existingMethods": [
+    {
+      "classId": "cardclasher-cc",
+      "id": "cardclasher-class-shop-0",
+      "source": "https://aqwwiki.wikidot.com/cardclasher-shop",
+      "unlockVi": "Cần quyền truy cập shop từ đợt phát hành Battleon Card Game hoặc BattlePack trước năm 2014.",
+      "availability": "legacy"
+    },
+    {
+      "classId": "paladinslayer-ps",
+      "id": "paladinslayer-2-merge-0",
+      "source": "https://aqwwiki.wikidot.com/paladinslayer-combo",
+      "unlockVi": "Đợt phát hành 2026 cấp quyền nhận biến thể qua Battleon Series 1 Mod Packs – Combo hoặc Anything Goes Bundle. Công thức merge vẫn cần cả hai nửa Class."
+    }
+  ]
+}
