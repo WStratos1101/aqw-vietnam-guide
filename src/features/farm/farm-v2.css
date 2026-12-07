@@ -1213,9 +1213,14 @@ html[data-theme="light"] .fv2-root {
 .fv2-groups nav {
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
 }
-.fv2-groups button {
+.fv2-groups button,
+html[data-theme="dark"] .fv2-groups button {
   overflow-wrap: normal;
   word-break: normal;
+  font-family: "Montserrat", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: normal;
 }
 .fv2-root :is(.fv2-item-text strong, .fv2-heading h2, .fv2-tabs button) {
   overflow-wrap: normal;

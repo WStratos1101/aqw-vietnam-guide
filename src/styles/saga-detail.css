@@ -1,0 +1,363 @@
+/* Scoped strictly to Saga Detail pages (/cot-truyen/<saga>). Does not change global font-family. */
+.saga-detail {
+  --sd-border: color-mix(in srgb, currentColor 16%, transparent);
+  --sd-border-strong: color-mix(in srgb, currentColor 28%, transparent);
+  --sd-surface: color-mix(in srgb, currentColor 4%, transparent);
+  --sd-surface-hover: color-mix(in srgb, currentColor 7%, transparent);
+  --sd-muted: color-mix(in srgb, currentColor 65%, transparent);
+  --sd-accent: var(--accent, #9b6dff);
+  --sd-cover-bg: #16141d;
+
+  width: min(100% - 2.5rem, 1020px);
+  margin-inline: auto;
+  padding: 1.5rem 0 4rem;
+}
+
+.saga-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 36px;
+  padding: 0.35rem 0.75rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--sd-border-strong);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.saga-detail-back:hover {
+  background: var(--sd-surface-hover);
+  border-color: var(--sd-accent);
+}
+
+/* Top 2-column Hero */
+.saga-hero {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 2rem;
+  padding: 1.5rem;
+  border: 1px solid var(--sd-border);
+  border-radius: 12px;
+  background: var(--sd-surface);
+  align-items: start;
+}
+
+.saga-hero-cover {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--sd-surface);
+  border: 1px dashed var(--sd-border-strong);
+}
+
+.saga-cover-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+}
+
+.saga-placeholder-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sd-muted);
+  letter-spacing: 0.02em;
+}
+
+.saga-toc-empty {
+  margin: 0;
+  padding: 1.5rem 1.25rem;
+  border: 1px dashed var(--sd-border);
+  border-radius: 8px;
+  color: var(--sd-muted);
+  font-size: 0.94rem;
+}
+
+.saga-hero-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.saga-hero-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.saga-hero-kicker {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--sd-accent);
+}
+
+.saga-hero-info h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.2vw, 2.25rem);
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+}
+
+.saga-hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--sd-muted);
+}
+
+.saga-hero-stats span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.saga-hero-desc {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.65;
+  color: var(--sd-muted);
+  max-width: 62ch;
+}
+
+.saga-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.saga-btn-primary,
+.saga-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 42px;
+  padding: 0.5rem 1.15rem;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.saga-btn-primary {
+  background: var(--sd-accent);
+  color: #111015;
+  border: 1px solid var(--sd-accent);
+}
+
+.saga-btn-primary:hover {
+  opacity: 0.9;
+}
+
+.saga-btn-secondary {
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--sd-border-strong);
+}
+
+.saga-btn-secondary:hover {
+  background: var(--sd-surface-hover);
+  border-color: var(--sd-accent);
+}
+
+/* Bottom 2 Tabs: Về | Mục lục */
+.saga-tabs-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 2rem;
+  border-bottom: 1px solid var(--sd-border);
+}
+
+.saga-tab-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  background: transparent;
+  color: var(--sd-muted);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease;
+}
+
+.saga-tab-btn:hover {
+  color: inherit;
+}
+
+.saga-tab-btn[aria-selected="true"] {
+  color: var(--sd-accent);
+  border-bottom-color: var(--sd-accent);
+}
+
+.saga-tab-count {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--sd-surface);
+  border: 1px solid var(--sd-border);
+  color: var(--sd-muted);
+}
+
+.saga-tab-btn[aria-selected="true"] .saga-tab-count {
+  color: var(--sd-accent);
+  border-color: color-mix(in srgb, var(--sd-accent) 40%, transparent);
+}
+
+.saga-tab-panel {
+  padding-top: 1.5rem;
+}
+
+/* About panel */
+.saga-about-box {
+  max-width: 72ch;
+  line-height: 1.75;
+}
+
+.saga-about-box h2 {
+  font-size: 1.2rem;
+  margin: 0 0 0.75rem;
+}
+
+.saga-about-box p {
+  margin: 0 0 1rem;
+  text-align: start;
+}
+
+.saga-about-extra {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--sd-border);
+}
+
+/* TOC panel (chapter grid / list) */
+.saga-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.saga-toc-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 56px;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--sd-border);
+  border-radius: 8px;
+  background: var(--sd-surface);
+  color: inherit;
+  font-family: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.saga-toc-item:hover {
+  background: var(--sd-surface-hover);
+  border-color: var(--sd-accent);
+}
+
+.saga-toc-item-left {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.saga-toc-num {
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--sd-accent);
+  flex-shrink: 0;
+}
+
+.saga-toc-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.saga-toc-meta {
+  font-size: 0.76rem;
+  color: var(--sd-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.saga-toc-item-active {
+  border-color: var(--sd-accent);
+  background: color-mix(in srgb, var(--sd-accent) 10%, transparent);
+}
+
+.saga-sections-body {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--sd-border);
+}
+
+.saga-detail :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--sd-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 760px) {
+  .saga-detail {
+    width: calc(100% - 1.5rem);
+    padding-top: 1rem;
+  }
+
+  .saga-hero {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.15rem;
+  }
+
+  .saga-hero-cover {
+    max-width: 190px;
+  }
+
+  .saga-toc-list {
+    grid-template-columns: 1fr;
+  }
+}

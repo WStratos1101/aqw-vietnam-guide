@@ -1,6 +1,6 @@
 import {isComingSoon} from '../lib/site-feature-access.mjs';
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Search, X, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Search, X, SlidersHorizontal } from "lucide-react";
 import { guides, categories, href } from "../content/data";
 import { searchEntries } from "../lib/search";
 import { readStored } from "../lib/storage";
@@ -123,15 +123,23 @@ export function Library({ category }: { category: SectionKey }) {
   return (
     <main id="main" className="library-page">
       <div className="page-intro">
+        {story && (
+          <a href="/" className="story-back-link">
+            <ArrowLeft size={16} aria-hidden="true" />
+            <span>Quay lại</span>
+          </a>
+        )}
         <Breadcrumb
           items={[{ label: all ? "Thư viện hướng dẫn" : categories[category] }]}
         />
-        <h1>
-          {all
-            ? "Thư viện hướng dẫn"
-            : categories[category] === "Class"
-              ? "Khám phá Class"
-              : categories[category]}
+        <h1 className={story ? "codex-heading" : undefined}>
+          {story
+            ? "Storyline Codex"
+            : all
+              ? "Thư viện hướng dẫn"
+              : categories[category] === "Class"
+                ? "Khám phá Class"
+                : categories[category]}
         </h1>
         <p>{story ? "Đọc theo tuyến truyện, từ biên niên sử Chaos đến các saga bên lề của Lore." : descriptions[category]}</p>
       </div>
@@ -230,7 +238,7 @@ export function Library({ category }: { category: SectionKey }) {
             </button>
           </div>
         )}
-        {story ? <StoryDirectory matches={filtered} entries={guides}/> : <>
+        {story ? <StoryDirectory matches={filtered} entries={guides} searching={Boolean(query.trim() || savedOnly)}/> : <>
         <p className="results-count" role="status">
           {filtered.length} kết quả {query && `cho “${query}”`}
         </p>

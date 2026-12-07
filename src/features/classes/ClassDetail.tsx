@@ -104,13 +104,19 @@ export function ClassDetail({ profile }: { profile: AqwClass }) {
           <p className="class-role">
             <ClassRoles roles={profile.role} />
           </p>
-          {isAegir ? (
-            <div className="class-hero-description class-lore-intro" data-class-intro={selectedProfile.id}>
-              {introduction.split(/\r?\n\s*\r?\n/).map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-            </div>
-          ) : (
-            <p className="class-hero-description class-lore-intro" data-class-intro={selectedProfile.id}>{introduction}</p>
-          )}
+          <div className="class-hero-description class-lore-intro" data-class-intro={selectedProfile.id}>
+            {introduction.split(/\r?\n\s*\r?\n/).map((paragraph) => (
+              <p key={paragraph}>
+                {paragraph.split(/(\*[^*]+\*)/g).map((part, idx) =>
+                  part.startsWith("*") && part.endsWith("*") ? (
+                    <em key={idx}>{part.slice(1, -1)}</em>
+                  ) : (
+                    part
+                  ),
+                )}
+              </p>
+            ))}
+          </div>
           <dl>
             <div>
               <dt>Phong cách</dt>

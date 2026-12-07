@@ -1,6 +1,7 @@
 import storyRegistry from "../content/story-registry.json";
 import { LoreRegionCanon, hasLoreRegionCanon } from "./LoreAtlas";
 import { ChaosReader } from "./ChaosReader";
+import { SagaDetail } from "./SagaDetail";
 import { EntityShowcase } from "./EntityShowcase";
 import { mediaFor } from "../content/media/entities";
 import { RichContent, WeaponRanges } from "./RichContent";
@@ -27,6 +28,16 @@ export function Article({ entry }: { entry: Entry }) {
     return <ChaosReader literary={literary} reference={reference} archive={archive} legacy={story?.legacy}>
       {archive.map(section => <GuideSection key={section.id} section={section} entry={entry}/>)}
     </ChaosReader>;
+  }
+  if (entry.category === "cot-truyen" && story && story.href === route) {
+    return (
+      <SagaDetail entry={entry} story={story}>
+        {hasLoreRegionCanon(entry.slug) && <LoreRegionCanon slug={entry.slug} />}
+        {entry.sections.map((section) => (
+          <GuideSection key={section.id} section={section} entry={entry} />
+        ))}
+      </SagaDetail>
+    );
   }
   const c = entry as GameClass;
   const boss = mediaFor(entry)?.kind === "boss";
