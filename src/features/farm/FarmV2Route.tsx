@@ -721,7 +721,20 @@ export function FarmV2Route({ slug }: { slug?: string }) {
                   setReturns([]);
                 }}
               >
-                <span>{r.id === "all" ? "Tất cả" : r.name}</span>
+                <span className="fv2-group-label">
+                  {r.id !== "all" && r.id !== "unknown" && (
+                    <img
+                      className="fv2-faction-icon"
+                      src={`/images/aqw/factions/${r.id}.${r.id === "aegir" ? "png" : "jpg"}`}
+                      alt=""
+                      aria-hidden="true"
+                      width={18}
+                      height={18}
+                      loading="lazy"
+                    />
+                  )}
+                  <span>{r.id === "all" ? "Tất cả" : r.name}</span>
+                </span>
                 <b>{r.count}</b>
               </button>
             ))}

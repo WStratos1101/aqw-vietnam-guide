@@ -13,6 +13,8 @@ const files: Record<string, string> = {
   Pets: "Pet_Table.png",
   Classes: "class_table.png",
   Grounds: "Ground_Table.png",
+  Enhancements: "Enhancement_Table.jpg",
+  Enhancement: "Enhancement_Table.jpg",
   Sword: "Sword_Table.png",
   Axe: "Axe_Table.png",
   Dagger: "Dagger_Table.png",
@@ -21,6 +23,8 @@ const files: Record<string, string> = {
   Mace: "Mace_Table.png",
   Polearm: "Polearm_Table.png",
   Staff: "Staff_Table.png",
+  Gauntlet: "Gauntlet_Table.png",
+  Wand: "Wand_Table.png",
 };
 export function FarmTypeIcon({ name, fallbackName }: { name: string; fallbackName?: string }) {
   const [failed, setFailed] = useState(false);

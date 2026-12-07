@@ -139,7 +139,7 @@ await runQa(
             );
             await expect(
               page.locator(".fv2-groups button[aria-pressed=true]"),
-            ).toContainText("AWE");
+            ).toContainText("Awe");
             const good = page.getByRole("button", {
               name: "Lọc phe phái: GOOD",
               exact: true,
@@ -187,12 +187,12 @@ await runQa(
             ).toBeVisible();
             await expect(
               page.locator(".fv2-groups button[aria-pressed=true]"),
-            ).toContainText("AWE");
+            ).toContainText("Awe");
             await expect(good).toBeVisible();
             await page.goForward();
             await expect(
               page.locator(".fv2-groups button[aria-pressed=true]"),
-            ).toContainText("GOOD");
+            ).toContainText("Good");
             const factionViewport = await page.evaluate(() => {
               const categories = document.querySelector(".fv2-categories");
               const bounds = categories.getBoundingClientRect();
@@ -222,7 +222,7 @@ await runQa(
             "/farm?group=awe&category=Enhancements&q=Spiral%20Carve&view=reference",
             '[data-inventory-item="enh-awe-weapon-spiral-carve"]',
           );
-          await expect(page.locator(".fv2-groups button[aria-pressed=true]")).toContainText("AWE");
+          await expect(page.locator(".fv2-groups button[aria-pressed=true]")).toContainText("Awe");
           await page.locator('[data-inventory-item="enh-awe-weapon-spiral-carve"]').click();
           await expect(page.locator('[data-item-id="enh-awe-weapon-spiral-carve"]')).toBeVisible();
           await expect(page.locator(".fv2-specs")).toContainText("Hiệu ứng Enhancement");
@@ -240,7 +240,7 @@ await runQa(
             "/farm?group=blacksmithing&category=Enhancements&subtype=Weapon&item=enh-forge-weapon-valiance&view=reference",
             '[data-item-id="enh-forge-weapon-valiance"]',
           );
-          await expect(page.locator(".fv2-groups button[aria-pressed=true]")).toContainText("BLACKSMITHING");
+          await expect(page.locator(".fv2-groups button[aria-pressed=true]")).toContainText("Blacksmithing");
           await expect(page.locator('.fv2-subtypes button[aria-pressed=true]')).toHaveAttribute("aria-label", "Weapon");
           await page.getByRole("tab", { name: "Nguyên liệu", exact: true }).click();
           await expect(page.locator(".fv2-material-source")).toHaveCount(6);
@@ -509,7 +509,7 @@ await runQa(
               )
                 await page.locator(".theme-toggle").click();
               const accents = new Set();
-              for (const group of ["GOOD", "LEGION", "NATION", "CHAOS"]) {
+              for (const group of ["Good", "Legion", "Nation", "Chaos"]) {
                 const control = page
                   .locator(".fv2-groups button")
                   .filter({ hasText: group });

@@ -1,0 +1,369 @@
+{
+  "schema": "aqwvnc.community-class-design.v1",
+  "name": "Aegir's Unnamed Hunter",
+  "id": "aegirs-unnamed-hunter",
+  "version": "1.2",
+  "status": "CUSTOM_DESIGN_SIMULATION_INPUT_NOT_OFFICIAL",
+  "notDropIn": true,
+  "identity": {
+    "classType": "Endgame Hybrid DPS / Debuff / Risk Support",
+    "target": "Single target main; two-target skill 4",
+    "resource": "No mana; HP risk and timing",
+    "classLevelRequirement": 100,
+    "recommendedEnhancement": "Hybrid Caster; exact base AP must be calibrated in repo"
+  },
+  "inspirations": [
+    "Arcana Invoker (ordered transformation and cycle)",
+    "Hollowborn Vindicator (HP cost, lifesteal, penalty)",
+    "Chrono ShadowSlayer / Chrono ShadowHunter (Silver Bullet-style recorded-damage finisher)"
+  ],
+  "stack": {
+    "name": "Corrupted Hunter",
+    "spelling": "verified",
+    "target": "enemy",
+    "maxStacks": 20,
+    "durationSeconds": 18,
+    "refreshOnApply": true,
+    "perCasterPerTarget": true,
+    "stackGainPerActiveSkill": 1,
+    "stackGainPolicy": "1 stack on successful hit for skills 1-4; skill 5 always creates 1 fresh stack after old stacks consumed; 1 per target for skill 4",
+    "snapshotOrder": [
+      "read stacks, phase and rolling damage",
+      "resolve finisher",
+      "remove old Corrupted Hunter stacks",
+      "apply 1 new Corrupted Hunter stack"
+    ],
+    "expiration": "Stacks expire after 18 s without refresh; rolling damage only counts while marked; if debuff expires, previous snapshot is cleared"
+  },
+  "damagePhases": [
+    {
+      "range": [
+        0,
+        6
+      ],
+      "name": "Still Sea",
+      "damageType": "Physical Damage",
+      "passive": "While marked: +8% self damage resistance"
+    },
+    {
+      "range": [
+        7,
+        13
+      ],
+      "name": "Migration",
+      "damageType": "Magical Damage",
+      "passive": "+10% self Haste and -5% self damage resistance"
+    },
+    {
+      "range": [
+        14,
+        20
+      ],
+      "name": "Firstborn Hunt",
+      "damageType": "True Damage",
+      "passive": "+15% self outgoing damage and -12% self damage resistance"
+    }
+  ],
+  "damageTypeOrder": "Read stack count immediately BEFORE the active skill applies its +1 stack. Only damaging skills switch damage type; ally debuff and status effects stay status.",
+  "cooldownsBaseSeconds": {
+    "1": 1.0,
+    "2": 1.75,
+    "3": 2.5,
+    "4": 2.5,
+    "5": 6.0
+  },
+  "cooldownModel": {
+    "notes": "Base cooldowns before Haste; no simultaneous-cast assumption",
+    "minimumEffectiveCooldownSeconds": 0.75,
+    "globalAnimationLockSeconds": 0.35,
+    "note": "Timing is a proposed simulator constraint, not an official AQW engine rule"
+  },
+  "buffsDebuffs": [
+    {
+      "id": "tidal-momentum",
+      "name": "Tidal Momentum",
+      "who": "self",
+      "type": "buff",
+      "sourceSkill": 1,
+      "durationSeconds": 4,
+      "maxStacks": 5,
+      "effectPerStack": "+2% Haste",
+      "maxEffect": "+10% Haste"
+    },
+    {
+      "id": "predators-insight",
+      "name": "Predator's Insight",
+      "who": "self",
+      "type": "buff",
+      "sourceSkill": 2,
+      "durationSeconds": 8,
+      "maxStacks": 4,
+      "effectPerStack": "+3% Crit Chance; +2% Crit Damage",
+      "maxEffect": "+12% Crit Chance; +8% Crit Damage",
+      "interaction": "At 4 stacks, skill 5 adds +30 percentage points to recorded damage coefficient and consumes Insight on use."
+    },
+    {
+      "id": "equation-break",
+      "name": "Equation Break",
+      "who": "enemy",
+      "type": "debuff",
+      "sourceSkill": 2,
+      "durationSeconds": 8,
+      "maxStacks": 4,
+      "effectPerStack": "-3% Damage Resistance; -2% Hit Chance",
+      "maxEffect": "-12% Damage Resistance; -8% Hit Chance"
+    },
+    {
+      "id": "abyssal-sanctuary",
+      "name": "Abyssal Sanctuary",
+      "who": "self",
+      "type": "buff",
+      "sourceSkill": 3,
+      "durationSeconds": 3,
+      "maxStacks": 1,
+      "effect": "+18% Damage Resistance (independent of Shared Burden)"
+    },
+    {
+      "id": "shared-burden",
+      "name": "Shared Burden",
+      "who": "caster and all nearby living party allies (PvE)",
+      "type": "debuff",
+      "sourceSkill": 3,
+      "durationSeconds": 3,
+      "maxStacks": 1,
+      "refreshOnCast": true,
+      "effect": "-12% Damage Resistance and -10% incoming healing",
+      "note": "Does not stack with itself; can be refreshed before expiry; explicitly harms allies as intentional group risk. Not used against friendly PvP targets."
+    },
+    {
+      "id": "oath-of-drowning",
+      "name": "Oath of Drowning",
+      "who": "enemy",
+      "type": "debuff",
+      "sourceSkill": 3,
+      "durationSeconds": 4,
+      "maxStacks": 1,
+      "effect": "-8% outgoing damage"
+    },
+    {
+      "id": "migration-surge",
+      "name": "Migration Surge",
+      "who": "self",
+      "type": "buff",
+      "sourceSkill": 4,
+      "durationSeconds": 6,
+      "maxStacks": 1,
+      "effect": "+20% outgoing damage; +15% Haste; -10% self Damage Resistance"
+    },
+    {
+      "id": "migration-seal",
+      "name": "Migration Seal",
+      "who": "enemy",
+      "type": "debuff",
+      "sourceSkill": 4,
+      "durationSeconds": 6,
+      "maxStacks": 1,
+      "effect": "-10% Dodge; -8% Damage Resistance"
+    },
+    {
+      "id": "abyssal-precision",
+      "name": "Abyssal Precision",
+      "who": "self",
+      "type": "buff",
+      "sourceSkill": 4,
+      "durationSeconds": 6,
+      "maxStacks": 1,
+      "condition": "Equation Break on target has 4 stacks on impact",
+      "effect": "+10% Crit Damage; does not independently change skill 5 coefficient"
+    },
+    {
+      "id": "nameless-blind",
+      "name": "Nameless Blind",
+      "who": "enemy",
+      "type": "debuff",
+      "sourceSkill": 5,
+      "durationSeconds": 1,
+      "maxStacks": 1,
+      "effect": "-50% Hit Chance"
+    }
+  ],
+  "skills": [
+    {
+      "slot": 1,
+      "rank": 0,
+      "name": "Nameless Slash",
+      "cooldownSeconds": 1.0,
+      "targets": "1 enemy",
+      "powerPercent": 130,
+      "damage": true,
+      "guaranteedHit": false,
+      "appliesCorruptedHunter": 1,
+      "onHit": [
+        "gain 1 Tidal Momentum (4s, max5)"
+      ],
+      "notes": "Swift auto; initial stack and rhythm keeper"
+    },
+    {
+      "slot": 2,
+      "rank": 1,
+      "name": "Hunter's Equation",
+      "cooldownSeconds": 1.75,
+      "targets": "1 enemy",
+      "powerPercent": 210,
+      "damage": true,
+      "guaranteedHit": true,
+      "appliesCorruptedHunter": 1,
+      "onHit": [
+        "enemy gains 1 Equation Break (8s, max4)",
+        "caster gains 1 Predator's Insight (8s, max4)"
+      ],
+      "notes": "Primary enemy shred and personal crit setup"
+    },
+    {
+      "slot": 3,
+      "rank": 2,
+      "name": "Covenant of the Still Sea",
+      "cooldownSeconds": 2.5,
+      "targets": "1 enemy; debuff affects all nearby party allies and self",
+      "powerPercent": 150,
+      "damage": true,
+      "guaranteedHit": false,
+      "appliesCorruptedHunter": 1,
+      "onHit": [
+        "lifesteal heals caster 30% of actual damage dealt, capped at 10% max HP per use",
+        "enemy gains Oath of Drowning 4s"
+      ],
+      "onCast": [
+        "self receives Abyssal Sanctuary (+18% DR, 3s)",
+        "caster and all nearby living party allies receive Shared Burden (-12% DR, -10% incoming healing, 3s)"
+      ],
+      "notes": "Team-risk skill: party debuff is intentionally applied even if hit misses; nonstacking but refreshes."
+    },
+    {
+      "slot": 4,
+      "rank": 3,
+      "name": "Migration of the Firstborn",
+      "cooldownSeconds": 2.5,
+      "targets": "up to 2 enemies",
+      "powerPercent": 280,
+      "damage": true,
+      "guaranteedHit": false,
+      "appliesCorruptedHunter": 1,
+      "onCast": [
+        "pay 6% max HP; cannot lower own HP under 1",
+        "self gains Migration Surge 6s"
+      ],
+      "onHit": [
+        "each hit target gains 1 Corrupted Hunter and Migration Seal 6s",
+        "if target has 4 Equation Break stacks, caster gains Abyssal Precision 6s"
+      ],
+      "notes": "Each affected enemy has an independent stack and recorded damage ledger."
+    },
+    {
+      "slot": 5,
+      "rank": 5,
+      "name": "Extinction of the Nameless",
+      "cooldownSeconds": 6,
+      "targets": "1 enemy",
+      "powerPercent": null,
+      "damage": true,
+      "guaranteedHit": true,
+      "appliesCorruptedHunter": 1,
+      "special": "Recorded Damage Nuke; consumes all old Corrupted Hunter stacks then applies 1 new stack",
+      "onHit": [
+        "enemy receives Nameless Blind (-50% Hit Chance, 1s)",
+        "consume all existing Predator's Insight stacks"
+      ],
+      "notes": "Finisher uses V1.2 250% full-stack recorded-damage cap, 15-second window; no double buff application, no recursive finisher."
+    }
+  ],
+  "recordedDamage": {
+    "windowSeconds": 15,
+    "scope": "actual post-mitigation personal skill 1-4 damage against the marked enemy while Corrupted Hunter is active",
+    "aggregation": "rolling window per caster+target; each event counted once",
+    "exclude": [
+      "skill 5 damage",
+      "other teammates damage",
+      "reflected damage",
+      "healing",
+      "environmental damage",
+      "damage from another caster",
+      "unrelated item procs"
+    ],
+    "resetOn": [
+      "Corrupted Hunter expiration",
+      "target death",
+      "caster switches target for that target ledger when no mark persists",
+      "skill 5 consumes Corrupted Hunter"
+    ],
+    "note": "No second pass of outgoing buffs over already-recorded hits; target mitigation is resolved once."
+  },
+  "skill5": {
+    "recordWindowSeconds": 15,
+    "baseCoefficientFormula": "0.20 + 0.10 * stacks + (0.30 if insightStacks >= 4 else 0.0)",
+    "maxStacks": 20,
+    "percentagePointsWithMaxInsight": 30,
+    "requiresInsightStacks": 4,
+    "coefficientCap": 2.5,
+    "sampleCoefficientsPercent": {
+      "0": 0,
+      "5": 70,
+      "10": 120,
+      "14": 160,
+      "20": 220,
+      "20_plus_insight": 250
+    },
+    "finisherDamage": "recordedDamage * coefficient; do not reapply outgoing, critical, or target DR bonuses already reflected in ledger; boss hard caps still apply.",
+    "damageWindowResetsAfterCast": true,
+    "blindHitChancePenaltyPercent": 50,
+    "blindDurationSeconds": 1,
+    "consumesStacks": true,
+    "reapplyFreshStacks": 1,
+    "zeroStackBehavior": "0 damage and apply 1 mark (despite formula constant 0.20); not enough ledger",
+    "reapplyStackAfterResolve": true,
+    "note": "Custom proposal; percentages not official AQW/CSS formula"
+  },
+  "passives": [
+    {
+      "rank": 4,
+      "name": "Fathomless Instinct",
+      "effect": "+15% Hit Chance; +10% Crit Chance"
+    },
+    {
+      "rank": 4,
+      "name": "Corrupted Covenant",
+      "effect": "+20% Endurance; Corrupted Hunter at 5/10/15/20 stacks grants a single bonus 2/4/6/8% enemy Damage Resistance reduction (nonstacking tier; does not grow per hit)."
+    },
+    {
+      "rank": 10,
+      "name": "Legacy of the Firstborn",
+      "effect": "+10% Crit Damage; damage type transitions follow the Corrupted Hunter phase; while at 14-20 stacks, +15% outgoing damage but -12% self Damage Resistance through phase passive (not additional duplicate)."
+    }
+  ],
+  "implementationNotes": [
+    "Fan-made specification: no direct drop-in import into src/content/classes/catalog.json",
+    "Reuse current Class Codex UI only after reading actual schema and data generator source",
+    "Simulation must honor per-target 15 sec damage ledgers and non-stacking Shared Burden",
+    "Requires live gameplay balance testing: true damage caps, burst, party griefing risk and high Haste"
+  ],
+  "simulationAssumptions": {
+    "notOfficialAQWEngine": true,
+    "startup": "0 Corrupted Hunter stacks, no temporary buffs/debuffs, 100% max HP; no ally support for sample",
+    "expectedHitModel": "all damaging skills land; crit damage is expected-value approximation",
+    "baseDamageUnit": "6000 per 100% skill power in target calibration; NOT an official AQW stat",
+    "naturalCritChance": 0.2,
+    "naturalCritMultiplier": 1.5,
+    "critChancePassives": 0.1,
+    "critDamagePassivesAddedToMultiplier": 0.1,
+    "cooldownFormula": "max(0.75, baseCooldownSeconds * (1 - activeHasteFractionAtCast))",
+    "castAnimationLockSeconds": 0.35,
+    "hitTiming": "Damage evaluated at start of cast; lock blocks next cast for 0.35s; skill5 damage at t=15.0 exactly",
+    "outgoingStacks": "additive (+20% Surge and +15% Firstborn)",
+    "drShred": "additive bonus to physical/magical damage against 0 DR dummy; no DR shred benefit to True Damage",
+    "recording": "first strike that creates mark does not count; no skill5 in ledger",
+    "bossDR": 0,
+    "bossDamageCap": null,
+    "groupRisk": "Shared Burden applies to all nearby allies and self for 3 seconds, refresh not stack",
+    "disclaimer": "The 175k DPS scenario requires validating engine, real equipment, haste cap, hit timings and crit in Codex."
+  }
+}

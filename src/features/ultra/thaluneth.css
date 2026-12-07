@@ -336,19 +336,27 @@ html[data-theme="dark"] .th-strategy {
 
 .th-strategy :is(button, select) {
   border: 1px solid var(--th-line);
-  border-radius: 2px;
+  border-radius: 0;
   background: var(--th-surface);
   color: var(--th-ink);
   padding: 8px 12px;
   min-height: 44px;
   font: inherit;
   max-width: 100%;
+  transition: border-color var(--ultra-fast, 160ms), background-color var(--ultra-fast, 160ms), color var(--ultra-fast, 160ms);
 }
 
 .th-strategy :is(a, button, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--th-accent); outline-offset: 2px; }
-.th-strategy button:hover { background: var(--th-raised); }
+.th-strategy button:hover { background: var(--th-raised); border-color: color-mix(in srgb, var(--th-accent) 55%, var(--th-line)); }
 .th-strategy button[aria-pressed="true"] { background: var(--th-raised); border-color: var(--th-accent); color: var(--th-accent); }
 .th-strategy a { color: var(--th-accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Block 1: Chiến thuật giao tranh (aligned to Speaker & Darkon codex.css cards/tabs) */
+.th-strategy > h2 {
+  margin: 0 0 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--th-line);
+}
 
 .th-strategy-picks,
 .th-facts,
@@ -359,10 +367,39 @@ html[data-theme="dark"] .th-strategy {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.th-strategy-picks > button { display: flex; gap: 12px; align-items: flex-start; text-align: start; padding: 16px; }
+.th-strategy-picks > button {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  text-align: start;
+  padding: 18px 20px;
+  border: 1px solid var(--th-line);
+  border-top: 2px solid var(--th-line);
+  background: var(--th-surface);
+}
+
+.th-strategy-picks > button[aria-pressed="true"] {
+  border-color: var(--th-accent);
+  border-top: 3px solid var(--th-accent);
+  background: var(--th-raised);
+  color: var(--th-ink);
+}
+
+.th-strategy-picks > button[aria-pressed="true"] svg {
+  color: var(--th-accent);
+}
+
 .th-strategy-picks > button > span { display: grid; gap: 4px; flex: 1; }
-.th-strategy-picks strong { font-size: 1.25rem; }
-.th-strategy-picks b { font-weight: 600; }
+.th-strategy-picks strong { font-size: 1.2rem; color: var(--th-ink); }
+.th-strategy-picks b { font-weight: 600; color: var(--th-accent); font-size: 0.9rem; }
+
+.th-strategy .th-overview {
+  margin-top: 16px;
+  padding: 20px 22px;
+  border: 1px solid var(--th-line);
+  border-top: 2px solid var(--th-accent);
+  background: var(--th-surface);
+}
 
 .th-priorities,
 .th-card-actions,
@@ -375,11 +412,78 @@ html[data-theme="dark"] .th-strategy {
 
 .th-priorities,
 .th-inline-picks { display: flex; flex-wrap: wrap; gap: 8px; }
-.th-priorities li { display: inline-flex; gap: 8px; align-items: center; margin-inline-end: 12px; }
-.th-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.th-facts > div { padding-block: 8px; border-bottom: 1px solid var(--th-line); }
+
+.th-priorities li {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  padding: 5px 10px;
+  border: 1px solid var(--th-line);
+  background: var(--u-bg);
+  font-size: 12px;
+  color: var(--th-ink);
+}
+
+.th-priorities li svg {
+  color: var(--th-accent);
+}
+
+.th-facts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 16px;
+  border-top: 1px solid var(--th-line);
+  border-left: 1px solid var(--th-line);
+}
+
+.th-facts > div {
+  padding: 12px 14px;
+  border-right: 1px solid var(--th-line);
+  border-bottom: 1px solid var(--th-line);
+  background: var(--u-bg);
+}
+
+.th-facts dt {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--th-muted);
+}
+
 .th-strategy :is(dt, h5) { font-weight: 650; }
 .th-strategy dd { margin: 4px 0 0; }
+
+/* Phase selector strip aligned to Darkon boss-phase-selector / Thalu'neth phase tabs */
+.th-strategy section[aria-labelledby="th-phase"] {
+  padding: 20px 22px;
+  border: 1px solid var(--th-line);
+  background: var(--th-surface);
+}
+
+.th-strategy section[aria-labelledby="th-phase"] .th-inline-picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--th-line);
+  background: var(--u-bg);
+  margin: 12px 0 14px;
+}
+
+.th-strategy section[aria-labelledby="th-phase"] .th-inline-picks button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--th-ink);
+  font-weight: 700;
+  text-align: center;
+}
+
+.th-strategy section[aria-labelledby="th-phase"] .th-inline-picks button[aria-pressed="true"] {
+  background: var(--th-accent);
+  border-color: var(--th-accent);
+  color: var(--u-bg);
+}
+
 .th-team-grid { margin-top: 16px; }
 
 .th-strategy .tactical-card { background: var(--th-surface); border-color: var(--th-line); }
@@ -435,62 +539,257 @@ html[data-theme="dark"] .th-strategy {
 .th-strategy summary { cursor: pointer; font-weight: 650; min-height: 32px; padding-block: 4px; }
 .th-response dd { margin-bottom: 12px; }
 .th-choir-response { padding: 12px; margin-block: 12px; background: var(--th-raised); border-inline-start: 2px solid var(--th-accent); }
-.th-strategy .th-diagrams > .th-mechanic-group { margin: 0; padding-block: 8px; }
-.th-mechanic-group summary strong { color: var(--th-ink); }
-.th-mechanic-group summary > span { display: block; margin-inline-start: 1em; color: var(--th-muted); font-size: 14px; font-weight: 400; }
-.th-mechanic-body { min-width: 0; padding-block: 4px 12px; }
-.th-mechanic-body h4 { margin-top: 16px; }
+/* Block 2: Sơ đồ cơ chế (aligned to Speaker & Darkon accordion cards) */
+.th-strategy .th-diagrams {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--th-line);
+}
 
-.th-chain { display: flex; flex-wrap: wrap; gap: 4px; }
-.th-chain li { flex: 1 1 auto; border-top: 2px solid var(--th-line); padding: 8px; background: var(--th-raised); }
+.th-strategy .th-diagrams > h3 {
+  margin: 0 0 16px;
+}
+
+.th-strategy .th-diagrams > .th-mechanic-group {
+  margin: 0 0 10px;
+  padding: 0;
+  border: 1px solid var(--th-line);
+  border-left: 3px solid var(--th-line);
+  background: var(--th-surface);
+}
+
+.th-strategy .th-diagrams > .th-mechanic-group[open] {
+  border-color: color-mix(in srgb, var(--th-accent) 55%, var(--th-line));
+  border-left-color: var(--th-accent);
+}
+
+.th-mechanic-group > summary {
+  position: relative;
+  list-style: none;
+  padding: 15px 42px 15px 18px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.th-mechanic-group > summary::-webkit-details-marker {
+  display: none;
+}
+
+.th-mechanic-group > summary:hover {
+  background: var(--th-raised);
+}
+
+.th-mechanic-group > summary::after {
+  content: "+";
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--th-accent);
+}
+
+.th-mechanic-group[open] > summary::after {
+  content: "−";
+}
+
+.th-mechanic-group[open] > summary {
+  background: var(--th-raised);
+  border-bottom: 1px solid var(--th-line);
+}
+
+.th-mechanic-group summary strong { color: var(--th-ink); font-size: 1rem; }
+.th-mechanic-group summary > span { display: block; margin-top: 4px; color: var(--th-muted); font-size: 13px; font-weight: 400; line-height: 1.5; }
+.th-mechanic-body { min-width: 0; padding: 18px 20px 22px; background: var(--u-bg); }
+.th-mechanic-body h4 { margin-top: 18px; padding-bottom: 6px; border-bottom: 1px solid var(--th-line); }
+
+/* Block 3: Interactive simulations inside Sơ đồ cơ chế (Zone, HP Gates, Migration 1–5) */
+.th-chain {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0;
+  border: 1px solid var(--th-line);
+  background: var(--th-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.th-chain li {
+  border-top: 2px solid transparent;
+  border-right: 1px solid var(--th-line);
+  padding: 12px 14px;
+  background: var(--th-surface);
+}
+
+.th-chain li:last-child {
+  border-right: 0;
+}
+
 .th-chain li[aria-current],
-.th-hp-gates li { border-color: var(--th-accent); }
-.th-chain li span { display: block; font-size: 0.87em; }
+.th-hp-gates li {
+  border-top-color: var(--th-accent);
+  background: var(--th-raised);
+}
 
-.th-arena { display: grid; justify-items: center; gap: 8px; padding: 16px; margin-block: 12px; background: var(--th-raised); border: 1px solid var(--th-line); }
+.th-hp-gates li strong {
+  display: block;
+  font-size: 1.15rem;
+  color: var(--th-accent);
+  margin-bottom: 4px;
+}
+
+.th-chain li span { display: block; font-size: 0.85em; color: var(--th-muted); margin-top: 3px; }
+
+.th-branches p {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--th-line);
+  border-left: 3px solid currentColor;
+  background: var(--th-surface);
+}
+
+.th-arena {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 18px;
+  margin-block: 14px;
+  background: var(--th-surface);
+  border: 1px solid var(--th-line);
+}
+
 .th-arena > div { text-align: center; }
-.th-zone-ring { min-width: min(100%, 14rem); padding: 12px; border: 2px dashed var(--th-accent); }
-.th-arena ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 4px 0; }
-.th-arena li { display: grid; gap: 2px; justify-items: center; padding: 4px 8px; font-size: 0.82rem; color: var(--th-muted); }
+
+.th-zone-ring {
+  min-width: min(100%, 16rem);
+  padding: 14px 18px;
+  border: 2px dashed var(--th-accent);
+  background: color-mix(in srgb, var(--th-accent) 7%, var(--u-bg));
+}
+
+.th-arena ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0 0; }
+
+.th-arena li {
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  padding: 7px 10px;
+  min-width: 82px;
+  border: 1px solid var(--th-line);
+  background: var(--u-bg);
+  font-size: 0.82rem;
+  color: var(--th-muted);
+}
+
 .th-arena li[data-status="clean"],
 .th-strategy [data-valid="true"] { color: var(--th-valid); }
 .th-arena li[data-status="ones"] { color: var(--th-risk); }
 .th-arena li[data-status="call"],
 .th-strategy [data-valid="false"],
 .th-strategy [data-danger="true"] { color: var(--th-danger); }
-.th-arena li[data-status="dead"] { opacity: 0.75; }
-.th-zone-result { font-weight: 600; }
+.th-arena li[data-status="dead"] { opacity: 0.7; }
 
-.th-lanes { margin-top: 12px; }
-.th-lane { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 4px; border-block-end: 1px solid var(--th-line); font-size: 0.85rem; }
-.th-lane > * { margin: 0; padding: 4px; overflow-wrap: break-word; }
+.th-zone-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--th-line);
+  border-left: 3px solid currentColor;
+  background: var(--th-surface);
+  font-weight: 650;
+}
+
+.th-lanes { margin-top: 12px; border-top: 1px solid var(--th-line); }
+.th-lane { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 8px; border-block-end: 1px solid var(--th-line); font-size: 0.85rem; background: var(--th-surface); }
+.th-lane > * { margin: 0; padding: 8px 10px; overflow-wrap: break-word; }
 .th-lane [data-risk="true"] { color: var(--th-risk); background: color-mix(in srgb, var(--th-risk) 12%, var(--th-surface)); }
 
-/* Interactive mechanic demos */
-.th-demo { display: grid; gap: 8px; }
+/* Interactive mechanic demos (Migration 1–5 & Hero Death) */
+.th-demo { display: grid; gap: 14px; }
 html body .th-demo p { margin: 0; text-align: start; }
 .th-demo-header,
 .th-demo-controls,
-.th-stack-picks { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
-.th-demo-header { justify-content: space-between; align-items: end; }
-.th-stack-picks { gap: 4px; margin-block: 4px; }
-.th-stack-picks button { min-width: 44px; }
-.th-stack-picks button[data-filled="true"] { border-bottom: 3px solid var(--th-accent); }
+.th-stack-picks { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+
+.th-demo-header {
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  border: 1px solid var(--th-line);
+  border-top: 2px solid var(--th-accent);
+  background: var(--th-surface);
+}
+
+.th-stack-picks { gap: 4px; margin-block: 6px 0; }
+.th-stack-picks button {
+  min-width: 44px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--u-bg);
+}
+.th-stack-picks button[data-filled="true"] {
+  border-color: var(--th-accent);
+  border-bottom: 3px solid var(--th-accent);
+  background: color-mix(in srgb, var(--th-accent) 16%, var(--th-surface));
+  color: var(--th-ink);
+}
+.th-stack-picks button[aria-pressed="true"] {
+  background: var(--th-accent);
+  border-color: var(--th-accent);
+  color: var(--u-bg);
+}
+
 .th-demo small { display: block; }
-.th-demo-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
-.th-demo-columns section > h4 { margin: 0 0 4px; font-size: 1rem; }
-.th-demo-event { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid var(--th-line); }
-.th-demo-event button { flex-shrink: 0; }
-.th-demo button:disabled { opacity: 0.6; cursor: default; }
-.th-demo-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px; }
-.th-demo-steps li { flex: 1 1 auto; font-size: 0.9em; border-top: 2px solid var(--th-line); padding: 4px 8px; background: var(--th-raised); }
-.th-demo-steps li:is([aria-current="step"], [data-active="true"]) { color: var(--th-accent); border-color: var(--th-accent); font-weight: 700; }
-.th-hero-picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
-.th-hero-picks button { text-align: start; padding: 4px 8px; min-width: 0; }
+.th-demo-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.th-demo-columns > section,
+.th-demo-columns > p {
+  padding: 14px 16px;
+  border: 1px solid var(--th-line);
+  background: var(--th-surface);
+}
+.th-demo-columns section > h4 { margin: 0 0 8px; font-size: 0.95rem; border-bottom: 1px solid var(--th-line); padding-bottom: 6px; }
+.th-demo-event { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0; border-top: 1px solid var(--th-line); }
+.th-demo-event:first-of-type { border-top: 0; }
+.th-demo-event button { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.th-demo button:disabled { opacity: 0.55; cursor: default; }
+
+.th-demo-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 0;
+  border: 1px solid var(--th-line);
+  background: var(--th-surface);
+}
+.th-demo-steps li {
+  font-size: 0.88em;
+  border-top: 3px solid transparent;
+  border-right: 1px solid var(--th-line);
+  padding: 10px 12px;
+  background: var(--th-surface);
+}
+.th-demo-steps li:last-child { border-right: 0; }
+.th-demo-steps li:is([aria-current="step"], [data-active="true"]) {
+  color: var(--th-accent);
+  border-top-color: var(--th-accent);
+  background: var(--th-raised);
+  font-weight: 700;
+}
+
+.th-hero-picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.th-hero-picks button { text-align: start; padding: 10px 12px; min-width: 0; background: var(--th-surface); }
 .th-hero-picks svg { margin-inline-end: 5px; }
-.th-hero-picks button[data-alive="false"] { color: var(--th-danger); }
+.th-hero-picks button[data-alive="false"] { color: var(--th-danger); border-color: var(--th-danger); }
 .th-hero-picks small span { color: var(--th-accent); text-decoration: underline; text-underline-offset: 2px; }
-.th-death-status { justify-content: space-between; }
+.th-death-status {
+  justify-content: space-between;
+  padding: 12px 14px;
+  border: 1px solid var(--th-line);
+  background: var(--th-surface);
+}
 .th-enhancement { margin-top: 12px; }
 .th-enhancement h5 { margin-bottom: 4px; }
 .th-demo .th-demo-rules { margin: 0; padding: 0; }

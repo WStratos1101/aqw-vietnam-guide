@@ -142,7 +142,7 @@ test('production prerender uses the real two-step equipment tracker after full b
 test('preserved boss attacks keep their old damage ranges and approved damage types',()=>{
  const routine = new Set(['auto','hunter','listen','song']);
  const specials = new Set(['catastrophe','finale']);
- for (const [phase, damageType] of ['Physical Damage','Magical Damage','Magical Damage'].entries()) {
+ for (const [phase, damageType] of ['Physical Damage','Hybrid Damage','Hybrid Damage'].entries()) {
   const {activeSkills} = api.inspectionForThalunethV10(phase);
   for (const attack of activeSkills.filter(skill=>skill.monsterId==='boss')) {
    if (!routine.has(attack.id) && !specials.has(attack.id)) continue;

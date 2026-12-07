@@ -203,7 +203,7 @@ test("group tiles, category counts, aliases, search/sort and history restoration
   assert.equal(
     host
       .querySelector(".fv2-groups button[aria-pressed=true]")
-      .textContent.includes("AWE"),
+      .textContent.includes("Awe"),
     true,
   );
   assert.equal(
@@ -223,7 +223,7 @@ test("group tiles, category counts, aliases, search/sort and history restoration
     ),
     weapons.length,
   );
-  await click(button(".fv2-groups button", "GOOD"));
+  await click(button(".fv2-groups button", "Good"));
   assert.match(window.location.search, /group=good/);
   assert.doesNotMatch(window.location.search, /region=/);
   // Simulate the URLs supplied by browser back/forward; real browser execution is host-only.
@@ -339,7 +339,7 @@ test("V3.1 Wiki info is localized, Sources cards removed, and Role filters share
   await navigate("/farm?category=Armors&subtype=Support");
   assert.equal(host.querySelector(".fv2-subtypes"), null);
   assert.doesNotMatch(window.location.search, /subtype=/);
-  await click(button(".fv2-groups button", "AWE"));
+  await click(button(".fv2-groups button", "Awe"));
   assert.doesNotMatch(window.location.search, /subtype=/);
   await navigate("/farm?category=Grounds&subtype=unrelated");
   assert.equal(host.querySelector(".fv2-subtypes"), null);

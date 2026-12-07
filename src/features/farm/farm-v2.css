@@ -1358,6 +1358,21 @@ html[data-theme="light"] .fv2-root {
 .fv32-workflow :is(th,td) { padding: 10px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--fv2-line); }
 .fv32-workflow :is(th,td):nth-child(2) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .fv32-workflow-summary li { margin: .6rem 0; }
+
+/* Compact official AQW Faction icons (18px) in Farm sidebar */
+.fv2-groups .fv2-group-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.fv2-groups .fv2-faction-icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  object-fit: cover;
+  border: 1px solid var(--fv2-line);
+}
 .fv32-workflow .fv31-step-content { scroll-margin-top: 90px; }
 .fv32-material-body { padding: 1rem; border: 1px solid var(--fv2-line); margin-top: .75rem; min-width: 0; }
 .fv32-workflow [aria-label="Nguyên liệu đang chọn"] { scroll-margin-top: 90px; }

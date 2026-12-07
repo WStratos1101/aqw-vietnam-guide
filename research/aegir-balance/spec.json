@@ -1,0 +1,437 @@
+{
+  "schema": "aqwvnc.community-class-design.v1",
+  "name": "Aegir Nameless Hunter",
+  "id": "aegirs-unnamed-hunter",
+  "version": "1.5",
+  "status": "CUSTOM_DESIGN_SIMULATION_INPUT_NOT_OFFICIAL",
+  "notDropIn": true,
+  "identity": {
+    "classType": "Corruption-based Burst DPS / Offensive Debuffer",
+    "resource": "Humanity",
+    "statModel": "Full Hybrid",
+    "classLevelRequirement": 100
+  },
+  "stack": {
+    "name": "Corrupted Hunter",
+    "target": "self",
+    "maxStacks": 20,
+    "durationSeconds": 6,
+    "stackGainPerSuccessfulCast": 1,
+    "allInPerStack": 0.02,
+    "refreshOnApply": true
+  },
+  "damagePhases": [
+    {
+      "range": [
+        0,
+        6
+      ],
+      "name": "Still Sea",
+      "damageType": "Physical Damage"
+    },
+    {
+      "range": [
+        7,
+        13
+      ],
+      "name": "Migration",
+      "damageType": "Hybrid Damage"
+    },
+    {
+      "range": [
+        14,
+        20
+      ],
+      "name": "Firstborn Hunt",
+      "damageType": "True Damage",
+      "baseDamageType": "Hybrid Damage"
+    }
+  ],
+  "damageTypeOrder": "Read caster Corrupted Hunter before the skill applies or consumes stacks.",
+  "cooldownsBaseSeconds": {
+    "1": 1.0,
+    "2": 1.75,
+    "3": 4,
+    "4": 2.5,
+    "5": 8
+  },
+  "cooldownModel": {
+    "notes": "Base cooldowns before Haste; no simultaneous-cast assumption",
+    "minimumEffectiveCooldownSeconds": 0.75,
+    "globalAnimationLockSeconds": 0.35,
+    "note": "Timing is a proposed simulator constraint, not an official AQW engine rule"
+  },
+  "buffsDebuffs": [
+    {
+      "id": "tidal-momentum",
+      "name": "Tidal Momentum",
+      "who": "self",
+      "type": "buff",
+      "sourceSkill": 1,
+      "durationSeconds": 4,
+      "maxStacks": 5,
+      "effectPerStack": "+4% Haste",
+      "maxEffect": "+20% Haste",
+      "stackGain": 1,
+      "statsPerStack": {
+        "haste": 0.04
+      },
+      "trigger": "Nameless Slash hit"
+    },
+    {
+      "id": "predators-insight",
+      "name": "Predator's Insight",
+      "who": "self",
+      "type": "buff",
+      "sourceSkill": 2,
+      "durationSeconds": 8,
+      "maxStacks": 6,
+      "statsPerStack": {
+        "critChance": 0.06,
+        "critDamage": 0.04
+      },
+      "effectPerStack": "+6% Crit Chance; +4% Crit Damage",
+      "maxEffect": "+36% Crit Chance; +24% Crit Damage",
+      "interaction": "Six stacks multiply Extinction of the Nameless by 1.15."
+    },
+    {
+      "id": "preys-smell",
+      "name": "Prey's Smell",
+      "who": "enemy",
+      "type": "debuff",
+      "sourceSkill": 2,
+      "durationSeconds": 8,
+      "maxStacks": 6,
+      "statsPerStack": {
+        "damageResistance": -0.06,
+        "hitChance": -0.04
+      },
+      "effectPerStack": "-6% Damage Resistance; -4% Hit Chance",
+      "maxEffect": "-36% Damage Resistance; -24% Hit Chance"
+    },
+    {
+      "id": "abyssal-sanctuary",
+      "name": "Abyssal Sanctuary",
+      "who": "self",
+      "type": "buff",
+      "sourceSkill": 3,
+      "durationSeconds": 4,
+      "maxStacks": 1,
+      "effect": "+18% Damage Resistance (independent of Shared Burden)"
+    },
+    {
+      "id": "shared-burden",
+      "name": "Shared Burden",
+      "who": "nearby living PvE allies, excluding caster",
+      "type": "debuff",
+      "sourceSkill": 3,
+      "durationSeconds": 4,
+      "maxStacks": 1,
+      "refreshOnCast": true,
+      "stackable": false,
+      "appliesOnMiss": true,
+      "appliesToSelf": false,
+      "stats": {
+        "allOut": -0.1,
+        "healingIntake": -0.15,
+        "allIn": 0.1
+      },
+      "effect": "-10% All Out, -15% Healing Intake, +10% All In",
+      "note": "Refreshes on cast even on miss; does not stack."
+    },
+    {
+      "id": "oath-of-drowning",
+      "name": "Oath of Drowning",
+      "who": "enemy",
+      "type": "debuff",
+      "sourceSkill": 3,
+      "durationSeconds": 4,
+      "maxStacks": 1,
+      "effect": "-8% outgoing damage"
+    },
+    {
+      "id": "equation-break",
+      "name": "Equation Break",
+      "who": "self",
+      "type": "buff",
+      "sourceSkill": 4,
+      "durationSeconds": 4,
+      "maxStacks": 6,
+      "statsPerStack": {
+        "allOut": 0.04,
+        "haste": 0.04,
+        "allIn": -0.04
+      },
+      "note": "One stack per cast that hits one or more targets."
+    },
+    {
+      "id": "erosion",
+      "name": "Erosion",
+      "who": "enemy",
+      "type": "debuff",
+      "sourceSkill": 4,
+      "durationSeconds": 4,
+      "maxStacks": 6,
+      "statsPerStack": {
+        "dodge": -0.02,
+        "allOut": -0.06
+      },
+      "refreshOnApply": true,
+      "note": "Per target; each successful application refreshes all stacks, including at the cap."
+    },
+    {
+      "id": "abyssal-precision",
+      "name": "Abyssal Precision",
+      "who": "self",
+      "type": "buff",
+      "sourceSkill": 4,
+      "durationSeconds": 6,
+      "maxStacks": 1,
+      "condition": "At least 3 Prey's Smell stacks on Skill 4 hit",
+      "effect": "+10% Crit Damage",
+      "minPreyStacks": 3,
+      "stats": {
+        "critDamage": 0.1
+      }
+    },
+    {
+      "id": "advanced-hit-chance",
+      "who": "self",
+      "type": "buff",
+      "sourceSkill": 4,
+      "durationSeconds": 6,
+      "maxStacks": 1,
+      "requiredPreyStacks": 6,
+      "stats": {
+        "hitChance": 0.2
+      }
+    }
+  ],
+  "skills": [
+    {
+      "slot": 1,
+      "rank": 0,
+      "name": "Nameless Slash",
+      "cooldownSeconds": 1.0,
+      "targets": "1 enemy",
+      "powerPercent": 130,
+      "damage": true,
+      "guaranteedHit": false,
+      "appliesCorruptedHunter": 1,
+      "onHit": [
+        "gain 1 Tidal Momentum (4s, max5)"
+      ],
+      "notes": "Swift auto; initial stack and rhythm keeper",
+      "range": "Short"
+    },
+    {
+      "slot": 2,
+      "rank": 1,
+      "name": "Hunter's Equation",
+      "cooldownSeconds": 1.75,
+      "targets": "1 enemy",
+      "powerPercent": 210,
+      "damage": true,
+      "guaranteedHit": true,
+      "appliesCorruptedHunter": 1,
+      "onHit": [
+        "enemy gains 1 Prey's Smell (8s, max6)",
+        "caster gains 1 Predator's Insight (8s, max6)"
+      ],
+      "notes": "Primary enemy shred and personal crit setup",
+      "range": "Long"
+    },
+    {
+      "slot": 3,
+      "rank": 2,
+      "name": "Covenant of the Still Sea",
+      "cooldownSeconds": 4,
+      "targets": "1 enemy; Shared Burden affects nearby PvE allies excluding the caster",
+      "powerPercent": 150,
+      "damage": true,
+      "guaranteedHit": false,
+      "appliesCorruptedHunter": 1,
+      "onHit": [
+        "lifesteal heals caster 30% of actual damage dealt, capped at 30% max HP per use",
+        "enemy gains Oath of Drowning 4s"
+      ],
+      "onCast": [
+        "self gains +18% DR for 4s",
+        "nearby allies receive Shared Burden for 4s"
+      ],
+      "notes": "Team-risk skill: party debuff is intentionally applied even if hit misses; nonstacking but refreshes.",
+      "range": "Long"
+    },
+    {
+      "slot": 4,
+      "rank": 3,
+      "name": "Migration of the Firstborn",
+      "cooldownSeconds": 2.5,
+      "targets": "up to 2 enemies",
+      "powerPercent": 280,
+      "damage": true,
+      "guaranteedHit": false,
+      "appliesCorruptedHunter": 1,
+      "onCast": [
+        "pay 6% current HP"
+      ],
+      "onHit": [
+        "each hit target gains 1 Erosion; caster gains 1 Corrupted Hunter per successful cast",
+        "caster gains 1 Equation Break per successful cast",
+        "gain Abyssal Precision at 3+ Prey's Smell, plus Hit Chance at 6"
+      ],
+      "notes": "Erosion is tracked per target. Corrupted Hunter and Equation Break each increase once per successful cast.",
+      "range": "Long"
+    },
+    {
+      "slot": 5,
+      "rank": 5,
+      "name": "Extinction of the Nameless",
+      "cooldownSeconds": 8,
+      "targets": "1 enemy",
+      "powerPercent": null,
+      "damage": true,
+      "guaranteedHit": true,
+      "appliesCorruptedHunter": 0,
+      "special": "Corruption burst from caster stacks",
+      "onHit": [
+        "resolve nuke and conditional self defense",
+        "consume Erosion and Prey's Smell on the target for DoT",
+        "consume Predator's Insight for a caster buff",
+        "consume Tidal Momentum for a non-stacking END buff",
+        "consume Equation Break to recover nearby allies",
+        "consume caster Corrupted Hunter and restore Humanity"
+      ],
+      "notes": "Check Humanity and cooldown, snapshot stacks, pay Humanity, resolve damage, then resolve on-hit consumption, reset Corrupted Hunter and restore Humanity from its snapshot. A miss spends the cost and triggers none of the on-hit effects.",
+      "range": "Infinite"
+    }
+  ],
+  "skill5": {
+    "baseMultiplierAtFullStacks": 80,
+    "requiresInsightStacks": 6,
+    "fullInsightMultiplier": 1.15,
+    "dot": {
+      "durationSeconds": 4,
+      "tickSeconds": 1,
+      "powerPerConsumedStack": 0.25,
+      "powerBasis": "total over all ticks",
+      "damageType": "same as cast-start Corrupted Hunter snapshot",
+      "crits": false
+    },
+    "predatorConsumption": {
+      "durationSeconds": 15,
+      "critDamage": 0.04,
+      "critChance": 0.02,
+      "hitChance": 0.02
+    },
+    "allyRecovery": {
+      "durationSeconds": 5,
+      "maxHpFraction": 0.2,
+      "hitChance": 0.15,
+      "critChance": 0.1
+    },
+    "defense": {
+      "durationSeconds": 2,
+      "partialDodge": 0.5,
+      "fullAllIn": -10,
+      "appliesTo": "ordinary damage, subject to encounter rules",
+      "bypassesDefense": [
+        "true",
+        "forced",
+        "mechanic",
+        "wipe"
+      ],
+      "incomingDamageFloor": 0
+    },
+    "tidalConsumption": {
+      "durationSeconds": 15,
+      "endurancePerStack": 0.04
+    }
+  },
+  "passives": [
+    {
+      "rank": 4,
+      "name": "Fathomless Instinct",
+      "effect": "+15% Hit Chance; +10% Crit Chance"
+    },
+    {
+      "rank": 4,
+      "name": "Corrupted Covenant",
+      "effect": "+20% END; highest reached SELF DR tier: +4/8/12/16% at 5/10/15/20 stacks"
+    },
+    {
+      "rank": 10,
+      "name": "Hunter Song",
+      "effect": "+30% Crit Damage; cumulative thresholds, see passiveModel.hunterSongThresholds"
+    }
+  ],
+  "implementationNotes": [
+    "Fan-made design. Combat results are model estimates, not official AQW combat benchmarks."
+  ],
+  "simulationAssumptions": {
+    "notOfficialAQWEngine": true,
+    "startup": "0 Corrupted Hunter stacks, no temporary buffs/debuffs, 100% max HP; no ally support for sample",
+    "expectedHitModel": "all damaging skills land; crit damage is expected-value approximation",
+    "baseDamageUnit": "6000 per 100% skill power in target calibration; NOT an official AQW stat",
+    "naturalCritChance": 0.2,
+    "naturalCritMultiplier": 1.5,
+    "critChancePassives": 0.1,
+    "critDamagePassivesAddedToMultiplier": 0.3,
+    "cooldownFormula": "max(0.75, baseCooldownSeconds * (1 - activeHasteFractionAtCast))",
+    "castAnimationLockSeconds": 0.35,
+    "hitTiming": "Damage evaluated at cast impact; Auto Attack and manual skills share the modeled action lock.",
+    "critScope": "Builder attacks use the existing expected Crit model. The normalized nuke and DoT do not Crit.",
+    "outgoingStacks": "Equation Break and Hunter Song apply to Physical and Hybrid damage only.",
+    "drShred": "Prey's Smell; Erosion reduces enemy All Out.",
+    "bossDR": 0,
+    "bossDamageCap": null,
+    "groupRisk": "Shared Burden affects nearby allies, excluding the caster, for 4 seconds; refreshes without stacking.",
+    "hybridDamageBasis": "Normalized model: phases 2 and 3 share the same calibrated Hybrid base damage unit; True Damage bypasses ordinary outgoing/DR modifiers as before. No new official AQW stat conversion is assumed."
+  },
+  "passiveModel": {
+    "hitChance": 0.15,
+    "critChance": 0.1,
+    "endurance": 0.2,
+    "critDamage": 0.3,
+    "covenantTiers": [
+      {
+        "minStacks": 5,
+        "selfDR": 0.04
+      },
+      {
+        "minStacks": 10,
+        "selfDR": 0.08
+      },
+      {
+        "minStacks": 15,
+        "selfDR": 0.12
+      },
+      {
+        "minStacks": 20,
+        "selfDR": 0.16
+      }
+    ],
+    "hunterSongThresholds": [
+      {
+        "minStacks": 2,
+        "allIn": -0.02
+      },
+      {
+        "minStacks": 4,
+        "haste": 0.04
+      },
+      {
+        "minStacks": 8,
+        "critChance": 0.08
+      },
+      {
+        "minStacks": 16,
+        "dodge": 0.16
+      },
+      {
+        "minStacks": 20,
+        "allOut": 0.2
+      }
+    ]
+  }
+}

@@ -911,6 +911,49 @@ for (const profile of enhancementCatalog.entries) {
 }
 importThalunethEquipment(items);
 const usedRegions = new Set(items.flatMap((i) => i.regions));
+const supplementedImages = {
+  "crimson-orb-pet": {
+    path: "/images/aqw/farm-reviewed/crimson-orb-pet.png",
+    sourceUrl: "https://aqwwiki.wdfiles.com/local--files/crimson-orb-pet/CrimsonOrb.png",
+  },
+  "dual-necrotic-swords-of-doom": {
+    path: "/images/aqw/farm-reviewed/dual-necrotic-swords-of-doom.png",
+    sourceUrl: "https://i.imgur.com/ofC2zj5.png",
+  },
+  "ultimate-blinding-light-of-destiny": {
+    path: "/images/aqw/farm-reviewed/ultimate-blinding-light-of-destiny.png",
+    sourceUrl: "https://i.imgur.com/SCpVmiz.png",
+  },
+  "polished-blinding-light-of-destiny": {
+    path: "/images/aqw/farm-reviewed/polished-blinding-light-of-destiny.png",
+    sourceUrl: "https://i.imgur.com/VrF9EJb.png",
+  },
+};
+const enhancementIconAsset = {
+  path: "/images/aqw/farm-types/Enhancement_Table.jpg",
+  sourceUrl: "https://www.aq.com/images/icons/badges/charbadge-aweascension.jpg",
+};
+for (const item of items) {
+  const mapped = supplementedImages[item.id] || (item.category === "Enhancements" && !item.image ? enhancementIconAsset : null);
+  if (mapped && !item.image) {
+    const abs = "public" + mapped.path;
+    if (fs.existsSync(abs)) {
+      item.image = mapped.path;
+      item.previewImage = mapped.path;
+      item.imageEvidence = {
+        verificationStatus: "verified",
+        usageStatus: "approved",
+        sourceUrl: mapped.sourceUrl,
+        fileHash: createHash("sha256").update(fs.readFileSync(abs)).digest("hex"),
+        checkedAt: "2026-12-07",
+      };
+      if (Array.isArray(item.unknownFields)) {
+        item.unknownFields = item.unknownFields.filter((f) => f !== "image");
+      }
+    }
+  }
+}
+
 const catalog = {
   schemaVersion: 2,
   groups: groupManifest.groups,

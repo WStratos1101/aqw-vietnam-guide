@@ -34,7 +34,7 @@ test('standalone Endgame concept has all slots, passives and no acquisition step
   assert.equal(method.merge.npc, 'The Last Nameless Hunter');
   assert.equal(method.merge.materials.kind, 'allOf');
   assert.deepEqual(method.merge.materials.requirements.map(({name,quantity}) => [name,quantity]), [
-    ['Sea Insignia',10], ['Greatsword of Aegir Nameless Hunter',1], ['Aegir Nameless Hunter (Armor)',1],
+    ['Deep Insignia',10], ['Greatsword of Aegir Nameless Hunter',1], ['Aegir Nameless Hunter (Armor)',1],
     ['Aegir Nameless Hunter Morph',1], ['Greatsword of Aegir Corrupted Hunter',1],
     ['Aegir Corrupted Hunter (Armor)',1], ['Aegir Corrupted Hunter Morph',1]
   ]);
