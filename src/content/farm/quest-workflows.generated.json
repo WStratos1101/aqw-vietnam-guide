@@ -63552,6 +63552,1507 @@
           "sourceHash": "562809e46fd9437e2cf98c458cddd547613037ac9068ee6d126557f9aa979673"
         }
       ]
+    },
+    "a-mysterious-stranger-s-quests:unleash-doom": {
+      "id": "a-mysterious-stranger-s-quests:unleash-doom",
+      "quest": "Unleash Doom",
+      "npc": "A Mysterious Stranger",
+      "location": "Termina Temple",
+      "acceptanceMaps": [
+        "/join terminatemple"
+      ],
+      "map": "/join terminatemple",
+      "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests",
+      "sourceHash": "fa0945c6be55d8ea0c1d33af3c07167df26528ed2142a2b375a1e00bd4ed1155",
+      "sectionIdentity": "nav-3/panel-7",
+      "preconditions": [
+        "Must have completed the previous quest."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Inquisitor Bones",
+          "itemId": "inquisitor-bones",
+          "quantity": 1000000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/inquisitor-bones",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Refined Metal",
+          "itemId": "refined-metal",
+          "quantity": 1000000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/refined-metal",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Dragon Skin",
+          "itemId": "dragon-skin",
+          "quantity": 1000000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/dragon-skin",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "PaladinSlayer's Skull",
+          "itemId": "paladinslayer-s-skull",
+          "quantity": 100000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/paladinslayer-s-skull",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "a-mysterious-stranger-s-quests:necrotic-blade"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "a-mysterious-stranger-s-quests:necrotic-blade": {
+      "id": "a-mysterious-stranger-s-quests:necrotic-blade",
+      "quest": "Necrotic Blade",
+      "npc": "A Mysterious Stranger",
+      "location": "Termina Temple",
+      "acceptanceMaps": [
+        "/join terminatemple"
+      ],
+      "map": "/join terminatemple",
+      "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests",
+      "sourceHash": "fa0945c6be55d8ea0c1d33af3c07167df26528ed2142a2b375a1e00bd4ed1155",
+      "sectionIdentity": "nav-3/panel-6",
+      "preconditions": [
+        "Must have completed the previous quest."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "ShadowReaper Of Doom",
+          "itemId": "shadowreaper-of-doom",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/shadowreaper-of-doom",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Sepulchure's Original Helm",
+          "itemId": "sepulchure-s-original-helm",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/sepulchure-s-original-helm",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Arch DoomKnight Helm",
+          "itemId": "arch-doomknight-helm",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/arch-doomknight-helm",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Dragonlord of Evil",
+          "itemId": "dragonlord-of-evil",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/dragonlord-of-evil",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "DoomTech DoomKnight",
+          "itemId": "doomtech-doomknight",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/doomtech-doomknight",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "a-mysterious-stranger-s-quests:doom-spikes"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "a-mysterious-stranger-s-quests:doom-spikes": {
+      "id": "a-mysterious-stranger-s-quests:doom-spikes",
+      "quest": "Doom Spikes",
+      "npc": "A Mysterious Stranger",
+      "location": "Termina Temple",
+      "acceptanceMaps": [
+        "/join terminatemple"
+      ],
+      "map": "/join terminatemple",
+      "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests",
+      "sourceHash": "fa0945c6be55d8ea0c1d33af3c07167df26528ed2142a2b375a1e00bd4ed1155",
+      "sectionIdentity": "nav-3/panel-5",
+      "preconditions": [
+        "Must be Level 80.",
+        "Must have completed the previous quest."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Xyfrag's Slimy Tooth",
+          "itemId": "xyfrag-s-slimy-tooth",
+          "quantity": 5,
+          "wikiUrl": "https://aqwwiki.wikidot.com/xyfrag-s-slimy-tooth",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Nerfkitten's Fang",
+          "itemId": "nerfkitten-s-fang",
+          "quantity": 3,
+          "wikiUrl": "https://aqwwiki.wikidot.com/nerfkitten-s-fang",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Doomkitten's Molar",
+          "itemId": "doomkitten-s-molar",
+          "quantity": 20,
+          "wikiUrl": "https://aqwwiki.wikidot.com/doomkitten-s-molar",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Maw of the Sea",
+          "itemId": "maw-of-the-sea",
+          "quantity": 10,
+          "wikiUrl": "https://aqwwiki.wikidot.com/maw-of-the-sea",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Deadly Duo's Decayed Denture",
+          "itemId": "deadly-duo-s-decayed-denture",
+          "quantity": 10,
+          "wikiUrl": "https://aqwwiki.wikidot.com/deadly-duo-s-decayed-denture",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "a-mysterious-stranger-s-quests:soul-fracture"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "a-mysterious-stranger-s-quests:soul-fracture": {
+      "id": "a-mysterious-stranger-s-quests:soul-fracture",
+      "quest": "Soul Fracture",
+      "npc": "A Mysterious Stranger",
+      "location": "Termina Temple",
+      "acceptanceMaps": [
+        "/join terminatemple"
+      ],
+      "map": "/join terminatemple",
+      "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests",
+      "sourceHash": "fa0945c6be55d8ea0c1d33af3c07167df26528ed2142a2b375a1e00bd4ed1155",
+      "sectionIdentity": "nav-3/panel-4",
+      "preconditions": [
+        "Must have completed the previous quest."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Soul of Alteon",
+          "itemId": "soul-of-alteon",
+          "quantity": 40,
+          "wikiUrl": "https://aqwwiki.wikidot.com/soul-of-alteon",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Soul of Dethrix",
+          "itemId": "soul-of-dethrix",
+          "quantity": 40,
+          "wikiUrl": "https://aqwwiki.wikidot.com/soul-of-dethrix",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Soul of Sepulchuroth",
+          "itemId": "soul-of-sepulchuroth",
+          "quantity": 40,
+          "wikiUrl": "https://aqwwiki.wikidot.com/soul-of-sepulchuroth",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Soul of Drakath",
+          "itemId": "soul-of-drakath",
+          "quantity": 40,
+          "wikiUrl": "https://aqwwiki.wikidot.com/soul-of-drakath",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Soul of Gravelyn",
+          "itemId": "soul-of-gravelyn",
+          "quantity": 40,
+          "wikiUrl": "https://aqwwiki.wikidot.com/soul-of-gravelyn",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Soul of Doom",
+          "itemId": "soul-of-doom",
+          "quantity": 40,
+          "wikiUrl": "https://aqwwiki.wikidot.com/soul-of-doom",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "a-mysterious-stranger-s-quests:life-carve"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "a-mysterious-stranger-s-quests:life-carve": {
+      "id": "a-mysterious-stranger-s-quests:life-carve",
+      "quest": "Life Carve",
+      "npc": "A Mysterious Stranger",
+      "location": "Termina Temple",
+      "acceptanceMaps": [
+        "/join terminatemple"
+      ],
+      "map": "/join terminatemple",
+      "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests",
+      "sourceHash": "fa0945c6be55d8ea0c1d33af3c07167df26528ed2142a2b375a1e00bd4ed1155",
+      "sectionIdentity": "nav-3/panel-3",
+      "preconditions": [
+        "Must be Level 70.",
+        "Must have completed the previous quest.",
+        "Must have Rank 10 Evil."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Trace of Light",
+          "itemId": "trace-of-light",
+          "quantity": 8,
+          "wikiUrl": "https://aqwwiki.wikidot.com/trace-of-light",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Trace of Dark",
+          "itemId": "trace-of-dark",
+          "quantity": 8,
+          "wikiUrl": "https://aqwwiki.wikidot.com/trace-of-dark",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Trace of Wind",
+          "itemId": "trace-of-wind",
+          "quantity": 8,
+          "wikiUrl": "https://aqwwiki.wikidot.com/trace-of-wind",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Trace of Earth",
+          "itemId": "trace-of-earth",
+          "quantity": 8,
+          "wikiUrl": "https://aqwwiki.wikidot.com/trace-of-earth",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Trace of Energy",
+          "itemId": "trace-of-energy",
+          "quantity": 8,
+          "wikiUrl": "https://aqwwiki.wikidot.com/trace-of-energy",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Trace of Ice",
+          "itemId": "trace-of-ice",
+          "quantity": 8,
+          "wikiUrl": "https://aqwwiki.wikidot.com/trace-of-ice",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Trace of Water",
+          "itemId": "trace-of-water",
+          "quantity": 8,
+          "wikiUrl": "https://aqwwiki.wikidot.com/trace-of-water",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Trace of Fire",
+          "itemId": "trace-of-fire",
+          "quantity": 8,
+          "wikiUrl": "https://aqwwiki.wikidot.com/trace-of-fire",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Trace of Bacon",
+          "itemId": "trace-of-bacon",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/trace-of-bacon",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "a-mysterious-stranger-s-quests:refracted-light"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "a-mysterious-stranger-s-quests:refracted-light": {
+      "id": "a-mysterious-stranger-s-quests:refracted-light",
+      "quest": "Refracted Light",
+      "npc": "A Mysterious Stranger",
+      "location": "Termina Temple",
+      "acceptanceMaps": [
+        "/join terminatemple"
+      ],
+      "map": "/join terminatemple",
+      "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests",
+      "sourceHash": "fa0945c6be55d8ea0c1d33af3c07167df26528ed2142a2b375a1e00bd4ed1155",
+      "sectionIdentity": "nav-3/panel-2",
+      "preconditions": [
+        "Must be Level 60.",
+        "Must have completed the previous quest."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Shadowflame Spike",
+          "itemId": "shadowflame-spike",
+          "quantity": 150,
+          "wikiUrl": "https://aqwwiki.wikidot.com/shadowflame-spike",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Light Fiend Horn",
+          "itemId": "light-fiend-horn",
+          "quantity": 150,
+          "wikiUrl": "https://aqwwiki.wikidot.com/light-fiend-horn",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Underworld Soul Glow",
+          "itemId": "underworld-soul-glow",
+          "quantity": 50,
+          "wikiUrl": "https://aqwwiki.wikidot.com/underworld-soul-glow",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Gold Hammer Chip",
+          "itemId": "gold-hammer-chip",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/gold-hammer-chip",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Shimmering Tentacle",
+          "itemId": "shimmering-tentacle",
+          "quantity": 20,
+          "wikiUrl": "https://aqwwiki.wikidot.com/shimmering-tentacle",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "a-mysterious-stranger-s-quests:of-the-same-cloak"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "a-mysterious-stranger-s-quests:of-the-same-cloak": {
+      "id": "a-mysterious-stranger-s-quests:of-the-same-cloak",
+      "quest": "Of the Same Cloak",
+      "npc": "A Mysterious Stranger",
+      "location": "Termina Temple",
+      "acceptanceMaps": [
+        "/join terminatemple"
+      ],
+      "map": "/join terminatemple",
+      "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests",
+      "sourceHash": "fa0945c6be55d8ea0c1d33af3c07167df26528ed2142a2b375a1e00bd4ed1155",
+      "sectionIdentity": "nav-3/panel-1",
+      "preconditions": [
+        "Must be Level 50.",
+        "Must have completed the previous quest."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "The Mask of the Skulls",
+          "itemId": "the-mask-of-the-skulls",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/the-mask-of-the-skulls",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Doom Worshipper's Blade of Doom",
+          "itemId": "doom-worshipper-s-blade-of-doom",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/doom-worshipper-s-blade-of-doom",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Empress' ShadowCloak",
+          "itemId": "empress-shadowcloak",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/empress-shadowcloak",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Cybernetic Doom Blade",
+          "itemId": "cybernetic-doom-blade",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/cybernetic-doom-blade",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Asherion Armor",
+          "itemId": "asherion-armor",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/asherion-armor",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "a-mysterious-stranger-s-quests:body-soul-and-domination"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "a-mysterious-stranger-s-quests:body-soul-and-domination": {
+      "id": "a-mysterious-stranger-s-quests:body-soul-and-domination",
+      "quest": "Body, Soul and, Domination",
+      "npc": "A Mysterious Stranger",
+      "location": "Termina Temple",
+      "acceptanceMaps": [
+        "/join terminatemple"
+      ],
+      "map": "/join terminatemple",
+      "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests",
+      "sourceHash": "fa0945c6be55d8ea0c1d33af3c07167df26528ed2142a2b375a1e00bd4ed1155",
+      "sectionIdentity": "nav-3/panel-0",
+      "preconditions": [
+        "Must be Level 40."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Fear's Bones",
+          "itemId": "fear-s-bones",
+          "quantity": 13,
+          "wikiUrl": "https://aqwwiki.wikidot.com/fear-s-bones",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Gray Matter",
+          "itemId": "gray-matter",
+          "quantity": 13,
+          "wikiUrl": "https://aqwwiki.wikidot.com/gray-matter",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Titanic Spine",
+          "itemId": "titanic-spine",
+          "quantity": 13,
+          "wikiUrl": "https://aqwwiki.wikidot.com/titanic-spine",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        },
+        {
+          "name": "Doom Knight Plating",
+          "itemId": "doom-knight-plating",
+          "quantity": 13,
+          "wikiUrl": "https://aqwwiki.wikidot.com/doom-knight-plating",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "queen-victoria-alteon-s-quests:echo-of-the-king": {
+      "id": "queen-victoria-alteon-s-quests:echo-of-the-king",
+      "quest": "Echo of the King",
+      "npc": "Queen Victoria Alteon",
+      "location": "Termina Temple",
+      "acceptanceMaps": [
+        "/join terminatemple"
+      ],
+      "map": "/join terminatemple",
+      "source": "https://aqwwiki.wikidot.com/queen-victoria-alteon-s-quests",
+      "sourceHash": "2273b9b1e6393740dd443371b40c529d91405f011a9690c2d00cf1b61c459580",
+      "sectionIdentity": "nav-8/panel-1",
+      "preconditions": [
+        "Must have completed the 'Tell-Tale Heart' quest.",
+        "Must be Level 80.",
+        "Must have Rank 10 Good.",
+        "Must have the following items in your inventory: Alteon's Reforged Armor King Alteon's Crown Royal Dragon Sword Alden's Mace"
+      ],
+      "requirements": [],
+      "ownedItems": [
+        {
+          "name": "Alteon's Reforged Armor",
+          "wikiUrl": "https://aqwwiki.wikidot.com/alteon-s-reforged-armor"
+        },
+        {
+          "name": "King Alteon's Crown",
+          "wikiUrl": "https://aqwwiki.wikidot.com/king-alteon-s-crown"
+        },
+        {
+          "name": "Royal Dragon Sword",
+          "wikiUrl": "https://aqwwiki.wikidot.com/royal-dragon-sword"
+        },
+        {
+          "name": "Alden's Mace",
+          "wikiUrl": "https://aqwwiki.wikidot.com/alden-s-mace"
+        }
+      ],
+      "rows": [],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "tara-s-quests:tell-tale-heart"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "tara-s-quests:tell-tale-heart": {
+      "id": "tara-s-quests:tell-tale-heart",
+      "quest": "Tell-Tale Heart",
+      "npc": "Tara",
+      "location": "Termina Temple",
+      "acceptanceMaps": [
+        "/join terminatemple"
+      ],
+      "map": "/join terminatemple",
+      "source": "https://aqwwiki.wikidot.com/tara-s-quests",
+      "sourceHash": "7b9c1293d69edf5b95b600db63e5db7abc5c277addb59800c03be3a76f1fc0d7",
+      "sectionIdentity": "nav-12/panel-0",
+      "preconditions": [
+        "Must have completed the 'The Storm Queen' quest."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Talk to Felix",
+          "itemId": "talk-to-felix",
+          "quantity": 1,
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/tara-s-quests"
+        },
+        {
+          "name": "Talk to Illaria",
+          "itemId": "talk-to-illaria",
+          "quantity": 1,
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/tara-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "the-master-s-quests:cheater-cheater": {
+      "id": "the-master-s-quests:cheater-cheater",
+      "quest": "Cheater Cheater",
+      "npc": "The Master (NPC)",
+      "location": "Haku Village",
+      "acceptanceMaps": [
+        "/join hakuvillage"
+      ],
+      "map": "/join hakuvillage",
+      "source": "https://aqwwiki.wikidot.com/the-master-s-quests",
+      "sourceHash": "c0d9aa076eec2c5640cb74e43aa33785a0e327e72c4f0e422b576a37c1e78605",
+      "sectionIdentity": "nav-0/panel-7",
+      "preconditions": [
+        "Must have completed the previous quest."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "The Master Fought",
+          "itemId": "the-master-fought",
+          "quantity": 1,
+          "monster": "The Master (Monster)",
+          "monsterWikiUrl": "https://aqwwiki.wikidot.com/the-master-monster",
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "the-master-s-quests:work-smarter-not-harder"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "the-master-s-quests:work-smarter-not-harder": {
+      "id": "the-master-s-quests:work-smarter-not-harder",
+      "quest": "Work Smarter, Not Harder",
+      "npc": "The Master (NPC)",
+      "location": "Haku Village",
+      "acceptanceMaps": [
+        "/join hakuvillage"
+      ],
+      "map": "/join hakuvillage",
+      "source": "https://aqwwiki.wikidot.com/the-master-s-quests",
+      "sourceHash": "c0d9aa076eec2c5640cb74e43aa33785a0e327e72c4f0e422b576a37c1e78605",
+      "sectionIdentity": "nav-0/panel-6",
+      "preconditions": [
+        "Must have completed the previous quest."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Frogzard Defeated",
+          "itemId": "frogzard-defeated",
+          "quantity": 5999500,
+          "wikiUrl": "https://aqwwiki.wikidot.com/frogzard-defeated",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        },
+        {
+          "name": "Gorillaphant Defeated",
+          "itemId": "gorillaphant-defeated",
+          "quantity": 5999500,
+          "wikiUrl": "https://aqwwiki.wikidot.com/gorillaphant-defeated",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        },
+        {
+          "name": "Dragon Defeated",
+          "itemId": "dragon-defeated",
+          "quantity": 5999500,
+          "wikiUrl": "https://aqwwiki.wikidot.com/dragon-defeated",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "the-master-s-quests:ughhhhhh"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "the-master-s-quests:ughhhhhh": {
+      "id": "the-master-s-quests:ughhhhhh",
+      "quest": "Ughhhhhh",
+      "npc": "The Master (NPC)",
+      "location": "Haku Village",
+      "acceptanceMaps": [
+        "/join hakuvillage"
+      ],
+      "map": "/join hakuvillage",
+      "source": "https://aqwwiki.wikidot.com/the-master-s-quests",
+      "sourceHash": "c0d9aa076eec2c5640cb74e43aa33785a0e327e72c4f0e422b576a37c1e78605",
+      "sectionIdentity": "nav-0/panel-5",
+      "preconditions": [
+        "Must have completed the previous quest."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Frogzard Defeated",
+          "itemId": "frogzard-defeated",
+          "quantity": 2000000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/frogzard-defeated",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        },
+        {
+          "name": "Gorillaphant Defeated",
+          "itemId": "gorillaphant-defeated",
+          "quantity": 2000000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/gorillaphant-defeated",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        },
+        {
+          "name": "Dragon Defeated",
+          "itemId": "dragon-defeated",
+          "quantity": 2000000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/dragon-defeated",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "the-master-s-quests:one-million-miles-searching"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "the-master-s-quests:one-million-miles-searching": {
+      "id": "the-master-s-quests:one-million-miles-searching",
+      "quest": "One Million Miles Searching",
+      "npc": "The Master (NPC)",
+      "location": "Haku Village",
+      "acceptanceMaps": [
+        "/join hakuvillage"
+      ],
+      "map": "/join hakuvillage",
+      "source": "https://aqwwiki.wikidot.com/the-master-s-quests",
+      "sourceHash": "c0d9aa076eec2c5640cb74e43aa33785a0e327e72c4f0e422b576a37c1e78605",
+      "sectionIdentity": "nav-0/panel-4",
+      "preconditions": [
+        "Must have completed the previous quest."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Frogzard Defeated",
+          "itemId": "frogzard-defeated",
+          "quantity": 1000000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/frogzard-defeated",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        },
+        {
+          "name": "Gorillaphant Defeated",
+          "itemId": "gorillaphant-defeated",
+          "quantity": 1000000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/gorillaphant-defeated",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        },
+        {
+          "name": "Dragon Defeated",
+          "itemId": "dragon-defeated",
+          "quantity": 1000000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/dragon-defeated",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "the-master-s-quests:discount-diploma"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "the-master-s-quests:discount-diploma": {
+      "id": "the-master-s-quests:discount-diploma",
+      "quest": "Discount Diploma",
+      "npc": "The Master (NPC)",
+      "location": "Haku Village",
+      "acceptanceMaps": [
+        "/join hakuvillage"
+      ],
+      "map": "/join hakuvillage",
+      "source": "https://aqwwiki.wikidot.com/the-master-s-quests",
+      "sourceHash": "c0d9aa076eec2c5640cb74e43aa33785a0e327e72c4f0e422b576a37c1e78605",
+      "sectionIdentity": "nav-0/panel-3",
+      "preconditions": [
+        "Must have completed the previous quest."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Frogzard Defeated",
+          "itemId": "frogzard-defeated",
+          "quantity": 500000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/frogzard-defeated",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        },
+        {
+          "name": "Gorillaphant Defeated",
+          "itemId": "gorillaphant-defeated",
+          "quantity": 500000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/gorillaphant-defeated",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        },
+        {
+          "name": "Dragon Defeated",
+          "itemId": "dragon-defeated",
+          "quantity": 500000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/dragon-defeated",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "the-master-s-quests:deathly-slow-start"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "the-master-s-quests:deathly-slow-start": {
+      "id": "the-master-s-quests:deathly-slow-start",
+      "quest": "Deathly Slow Start",
+      "npc": "The Master (NPC)",
+      "location": "Haku Village",
+      "acceptanceMaps": [
+        "/join hakuvillage"
+      ],
+      "map": "/join hakuvillage",
+      "source": "https://aqwwiki.wikidot.com/the-master-s-quests",
+      "sourceHash": "c0d9aa076eec2c5640cb74e43aa33785a0e327e72c4f0e422b576a37c1e78605",
+      "sectionIdentity": "nav-0/panel-2",
+      "preconditions": [
+        "Must have completed the previous quest."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Frogzard Defeated",
+          "itemId": "frogzard-defeated",
+          "quantity": 500000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/frogzard-defeated",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        },
+        {
+          "name": "Gorillaphant Defeated",
+          "itemId": "gorillaphant-defeated",
+          "quantity": 500000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/gorillaphant-defeated",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        },
+        {
+          "name": "Dragon Defeated",
+          "itemId": "dragon-defeated",
+          "quantity": 500000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/dragon-defeated",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "the-master-s-quests:500-punches-and-500-kicks"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "the-master-s-quests:500-punches-and-500-kicks": {
+      "id": "the-master-s-quests:500-punches-and-500-kicks",
+      "quest": "500 Punches and 500 Kicks",
+      "npc": "The Master (NPC)",
+      "location": "Haku Village",
+      "acceptanceMaps": [
+        "/join hakuvillage"
+      ],
+      "map": "/join hakuvillage",
+      "source": "https://aqwwiki.wikidot.com/the-master-s-quests",
+      "sourceHash": "c0d9aa076eec2c5640cb74e43aa33785a0e327e72c4f0e422b576a37c1e78605",
+      "sectionIdentity": "nav-0/panel-1",
+      "preconditions": [
+        "Must have completed the previous quest."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Frogzard Defeated",
+          "itemId": "frogzard-defeated",
+          "quantity": 500,
+          "wikiUrl": "https://aqwwiki.wikidot.com/frogzard-defeated",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        },
+        {
+          "name": "Gorillaphant Defeated",
+          "itemId": "gorillaphant-defeated",
+          "quantity": 500,
+          "wikiUrl": "https://aqwwiki.wikidot.com/gorillaphant-defeated",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        },
+        {
+          "name": "Dragon Defeated",
+          "itemId": "dragon-defeated",
+          "quantity": 500,
+          "wikiUrl": "https://aqwwiki.wikidot.com/dragon-defeated",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "the-master-s-quests:join-my-dojo"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "the-master-s-quests:join-my-dojo": {
+      "id": "the-master-s-quests:join-my-dojo",
+      "quest": "Join My Dojo",
+      "npc": "The Master (NPC)",
+      "location": "Haku Village",
+      "acceptanceMaps": [
+        "/join hakuvillage"
+      ],
+      "map": "/join hakuvillage",
+      "source": "https://aqwwiki.wikidot.com/the-master-s-quests",
+      "sourceHash": "c0d9aa076eec2c5640cb74e43aa33785a0e327e72c4f0e422b576a37c1e78605",
+      "sectionIdentity": "nav-0/panel-0",
+      "preconditions": [
+        "Must be Level 65."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "vordred-s-quests:voiduminance": {
+      "id": "vordred-s-quests:voiduminance",
+      "quest": "VOIDUMINANCE",
+      "npc": "VORDRED (NPC)",
+      "location": "Stonewood",
+      "acceptanceMaps": [
+        "/join stonewood"
+      ],
+      "map": "/join stonewood",
+      "source": "https://aqwwiki.wikidot.com/vordred-s-quests",
+      "sourceHash": "cb0328df49b18917597f5893484ae0f8173fcbd86321e7be2e593910174c277d",
+      "sectionIdentity": "nav-1/panel-4",
+      "preconditions": [
+        "Must have completed the previous quest."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "(Necro) Scroll of Dark Arts",
+          "itemId": "necro-scroll-of-dark-arts",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/necro-scroll-of-dark-arts",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        },
+        {
+          "name": "Noxus Runes",
+          "itemId": "noxus-runes",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/noxus-runes",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        },
+        {
+          "name": "Sally's Necronomicon",
+          "itemId": "sally-s-necronomicon",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/sally-s-necronomicon",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        },
+        {
+          "name": "Ancient Evil of the Necropolis",
+          "itemId": "ancient-evil-of-the-necropolis",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/ancient-evil-of-the-necropolis",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "vordred-s-quests:more-skulls-on-those-skulls"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "vordred-s-quests:more-skulls-on-those-skulls": {
+      "id": "vordred-s-quests:more-skulls-on-those-skulls",
+      "quest": "MORE SKULLS ON THOSE SKULLS",
+      "npc": "VORDRED (NPC)",
+      "location": "Stonewood",
+      "acceptanceMaps": [
+        "/join stonewood"
+      ],
+      "map": "/join stonewood",
+      "source": "https://aqwwiki.wikidot.com/vordred-s-quests",
+      "sourceHash": "cb0328df49b18917597f5893484ae0f8173fcbd86321e7be2e593910174c277d",
+      "sectionIdentity": "nav-1/panel-3",
+      "preconditions": [
+        "Must have completed the previous quest."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Desolich's Skull",
+          "itemId": "desolich-s-skull",
+          "quantity": 5,
+          "wikiUrl": "https://aqwwiki.wikidot.com/desolich-s-skull",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        },
+        {
+          "name": "Undead Raxgore's Skull",
+          "itemId": "undead-raxgore-s-skull",
+          "quantity": 10,
+          "wikiUrl": "https://aqwwiki.wikidot.com/undead-raxgore-s-skull",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        },
+        {
+          "name": "Legion Lich Lord's Skull",
+          "itemId": "legion-lich-lord-s-skull",
+          "quantity": 15,
+          "wikiUrl": "https://aqwwiki.wikidot.com/legion-lich-lord-s-skull",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        },
+        {
+          "name": "Reaper's Skull",
+          "itemId": "reaper-s-skull",
+          "quantity": 20,
+          "wikiUrl": "https://aqwwiki.wikidot.com/reaper-s-skull",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "vordred-s-quests:more-skulls-on-the-skulls"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "vordred-s-quests:more-skulls-on-the-skulls": {
+      "id": "vordred-s-quests:more-skulls-on-the-skulls",
+      "quest": "MORE SKULLS ON THE SKULLS",
+      "npc": "VORDRED (NPC)",
+      "location": "Stonewood",
+      "acceptanceMaps": [
+        "/join stonewood"
+      ],
+      "map": "/join stonewood",
+      "source": "https://aqwwiki.wikidot.com/vordred-s-quests",
+      "sourceHash": "cb0328df49b18917597f5893484ae0f8173fcbd86321e7be2e593910174c277d",
+      "sectionIdentity": "nav-1/panel-2",
+      "preconditions": [
+        "Must have completed the previous quest."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Shadow Lich",
+          "itemId": "shadow-lich",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/shadow-lich",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        },
+        {
+          "name": "Escherion's Robe",
+          "itemId": "escherion-s-robe",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/escherion-s-robe",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        },
+        {
+          "name": "Undead Terror Armor",
+          "itemId": "undead-terror-armor",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/undead-terror-armor",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        },
+        {
+          "name": "Skulls of the Necromancer",
+          "itemId": "skulls-of-the-necromancer",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/skulls-of-the-necromancer",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        },
+        {
+          "name": "Undead Warrior Executioner",
+          "itemId": "undead-warrior-executioner",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/undead-warrior-executioner",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "vordred-s-quests:more-skulls"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "vordred-s-quests:more-skulls": {
+      "id": "vordred-s-quests:more-skulls",
+      "quest": "MORE SKULLS",
+      "npc": "VORDRED (NPC)",
+      "location": "Stonewood",
+      "acceptanceMaps": [
+        "/join stonewood"
+      ],
+      "map": "/join stonewood",
+      "source": "https://aqwwiki.wikidot.com/vordred-s-quests",
+      "sourceHash": "cb0328df49b18917597f5893484ae0f8173fcbd86321e7be2e593910174c277d",
+      "sectionIdentity": "nav-1/panel-1",
+      "preconditions": [
+        "Must have completed the previous quest."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Bone Axe",
+          "itemId": "bone-axe",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/bone-axe",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        },
+        {
+          "name": "Spine Gripper",
+          "itemId": "spine-gripper",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/spine-gripper",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        },
+        {
+          "name": "Dread Staff",
+          "itemId": "dread-staff",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/dread-staff",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        },
+        {
+          "name": "O-dokuro Blade",
+          "itemId": "o-dokuro-blade",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/o-dokuro-blade",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        },
+        {
+          "name": "Ancient Skull Blade",
+          "itemId": "ancient-skull-blade",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/ancient-skull-blade",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        },
+        {
+          "name": "Dracolich Destroyer Scythe",
+          "itemId": "dracolich-destroyer-scythe",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/dracolich-destroyer-scythe",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        },
+        {
+          "name": "Screaming Might",
+          "itemId": "screaming-might",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/screaming-might",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        },
+        {
+          "name": "Boneblade of Gorgorath",
+          "itemId": "boneblade-of-gorgorath",
+          "quantity": 1,
+          "wikiUrl": "https://aqwwiki.wikidot.com/boneblade-of-gorgorath",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [
+        "vordred-s-quests:skulls"
+      ],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
+    },
+    "vordred-s-quests:skulls": {
+      "id": "vordred-s-quests:skulls",
+      "quest": "SKULLS",
+      "npc": "VORDRED (NPC)",
+      "location": "Stonewood",
+      "acceptanceMaps": [
+        "/join stonewood"
+      ],
+      "map": "/join stonewood",
+      "source": "https://aqwwiki.wikidot.com/vordred-s-quests",
+      "sourceHash": "cb0328df49b18917597f5893484ae0f8173fcbd86321e7be2e593910174c277d",
+      "sectionIdentity": "nav-1/panel-0",
+      "preconditions": [
+        "Must be Level 60.",
+        "Must have Rank 10 DoomWood."
+      ],
+      "requirements": [],
+      "ownedItems": [],
+      "rows": [
+        {
+          "name": "Undead Army Skull",
+          "itemId": "undead-army-skull",
+          "quantity": 1000,
+          "wikiUrl": "https://aqwwiki.wikidot.com/undead-army-skull",
+          "monster": null,
+          "map": null,
+          "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+        }
+      ],
+      "reward": "",
+      "fixedRewards": [],
+      "rewardChoices": [],
+      "randomRewards": [],
+      "randomChoiceRewards": [],
+      "repeatability": null,
+      "dependencies": [],
+      "dependencyChoices": [],
+      "unresolvedDependencies": []
     }
   },
   "materials": {
@@ -73838,12 +75339,29 @@
     },
     "sepulchure-s-original-helm": {
       "name": "Sepulchure's Original Helm",
-      "method": "Quest",
-      "questIds": [
-        "gravelyn-s-quests:sepulchure-s-helm"
+      "method": "Drop",
+      "questIds": [],
+      "tasks": [
+        {
+          "id": "shop-unlock-drop-sepulchure-s-original-helm",
+          "quest": null,
+          "title": "SDKA Gift - Shadowfall · Sepulchure ShadowScythe Armor - Book of Lore · Shadowfall · Toy Sepulchure Shop - Book of Lore",
+          "source": "https://aqwwiki.wikidot.com/sepulchure-s-original-helm",
+          "preconditions": [],
+          "requirements": [],
+          "rows": [
+            {
+              "name": "Sepulchure's Original Helm",
+              "quantity": null,
+              "monster": "SDKA Gift - Shadowfall · Sepulchure ShadowScythe Armor - Book of Lore · Shadowfall · Toy Sepulchure Shop - Book of Lore",
+              "map": "/join shadowfall",
+              "source": "https://aqwwiki.wikidot.com/sepulchure-s-original-helm"
+            }
+          ],
+          "reward": "Sepulchure's Original Helm"
+        }
       ],
-      "tasks": [],
-      "sourceUrl": "https://aqwwiki.wikidot.com/sepulchure-s-original-helm"
+      "sourceHash": "ba30ecbb7126f11cb33aec0d1c0b512418afabd06c638096d88d2dd048097ee8"
     },
     "ascended-face-of-chaos": {
       "name": "Ascended Face of Chaos",
@@ -79261,16 +80779,16 @@
           "quest": null,
           "title": "Vordred's Chestpiece",
           "source": "https://aqwwiki.wikidot.com/vordred-s-chestpiece",
-          "npc": null,
+          "npc": "VORDRED (NPC)",
           "location": "(Grave)Rob Vordred - Stonewood",
-          "map": null,
+          "map": "/join stonewood",
           "shop": "(Grave)Rob Vordred",
           "purchase": {
             "amount": 0,
             "currency": "ACs"
           },
           "preconditions": [
-            "Note: Must have completed the 'VOIDUMINANCE' quest to access this shop."
+            "Must have completed the 'VOIDUMINANCE' quest to access this shop."
           ],
           "requirements": [],
           "rows": [],
@@ -80095,16 +81613,16 @@
           "quest": null,
           "title": "Vordred's Armor",
           "source": "https://aqwwiki.wikidot.com/vordred-s-armor",
-          "npc": null,
+          "npc": "VORDRED (NPC)",
           "location": "(Grave)Rob Vordred - Stonewood",
-          "map": null,
+          "map": "/join stonewood",
           "shop": "(Grave)Rob Vordred",
           "purchase": {
             "amount": 0,
             "currency": "ACs"
           },
           "preconditions": [
-            "Note: Must have completed the 'VOIDUMINANCE' quest to access this shop."
+            "Must have completed the 'VOIDUMINANCE' quest to access this shop."
           ],
           "requirements": [],
           "rows": [],
@@ -80123,16 +81641,16 @@
           "quest": null,
           "title": "Vordred's Helm",
           "source": "https://aqwwiki.wikidot.com/vordred-s-helm",
-          "npc": null,
+          "npc": "VORDRED (NPC)",
           "location": "(Grave)Rob Vordred - Stonewood",
-          "map": null,
+          "map": "/join stonewood",
           "shop": "(Grave)Rob Vordred",
           "purchase": {
             "amount": 0,
             "currency": "ACs"
           },
           "preconditions": [
-            "Note: Must have completed the 'VOIDUMINANCE' quest to access this shop."
+            "Must have completed the 'VOIDUMINANCE' quest to access this shop."
           ],
           "requirements": [],
           "rows": [],
@@ -80151,16 +81669,16 @@
           "quest": null,
           "title": "Vordred's Cape",
           "source": "https://aqwwiki.wikidot.com/vordred-s-cape",
-          "npc": null,
+          "npc": "VORDRED (NPC)",
           "location": "(Grave)Rob Vordred - Stonewood",
-          "map": null,
+          "map": "/join stonewood",
           "shop": "(Grave)Rob Vordred",
           "purchase": {
             "amount": 0,
             "currency": "ACs"
           },
           "preconditions": [
-            "Note: Must have completed the 'VOIDUMINANCE' quest to access this shop."
+            "Must have completed the 'VOIDUMINANCE' quest to access this shop."
           ],
           "requirements": [],
           "rows": [],
@@ -86157,16 +87675,16 @@
           "quest": null,
           "title": "Celestial ArchFiend",
           "source": "https://aqwwiki.wikidot.com/celestial-archfiend",
-          "npc": null,
+          "npc": "Fiend Shard (NPC)",
           "location": "Fiend Shard (Shop) - Prime Fiend Shard",
-          "map": null,
+          "map": "/join fiendshard",
           "shop": "Fiend Shard (Shop)",
           "purchase": {
             "amount": 0,
             "currency": "ACs"
           },
           "preconditions": [
-            "Must have completed the 'The Fiend Shard's Finale' quest"
+            "Must have completed the 'The Fiend Shard's Finale' quest."
           ],
           "requirements": [],
           "rows": [],
@@ -86754,16 +88272,16 @@
           "quest": null,
           "title": "Vordred's Blade",
           "source": "https://aqwwiki.wikidot.com/vordred-s-blade",
-          "npc": null,
+          "npc": "VORDRED (NPC)",
           "location": "(Grave)Rob Vordred - Stonewood",
-          "map": null,
+          "map": "/join stonewood",
           "shop": "(Grave)Rob Vordred",
           "purchase": {
             "amount": 0,
             "currency": "ACs"
           },
           "preconditions": [
-            "Note: Must have completed the 'VOIDUMINANCE' quest to access this shop."
+            "Must have completed the 'VOIDUMINANCE' quest to access this shop."
           ],
           "requirements": [],
           "rows": [],
@@ -86782,16 +88300,16 @@
           "quest": null,
           "title": "Celestial Blade of Judgement",
           "source": "https://aqwwiki.wikidot.com/celestial-blade-of-judgement",
-          "npc": null,
+          "npc": "Fiend Shard (NPC)",
           "location": "Fiend Shard (Shop) - Prime Fiend Shard",
-          "map": null,
+          "map": "/join fiendshard",
           "shop": "Fiend Shard (Shop)",
           "purchase": {
             "amount": 0,
             "currency": "ACs"
           },
           "preconditions": [
-            "Must have completed the 'The Fiend Shard's Finale' quest"
+            "Must have completed the 'The Fiend Shard's Finale' quest."
           ],
           "requirements": [],
           "rows": [],
@@ -87164,16 +88682,17 @@
           "quest": null,
           "title": "King's Echo",
           "source": "https://aqwwiki.wikidot.com/king-s-echo",
-          "npc": null,
+          "npc": "Queen Victoria Alteon",
           "location": "Alteon's Gear - Termina Temple",
-          "map": null,
+          "map": "/join terminatemple",
           "shop": "Alteon's Gear",
           "purchase": {
             "amount": 0,
             "currency": "ACs"
           },
           "preconditions": [
-            "Note: Must have completed the 'Echo of the King' quest to access this shop."
+            "Must be Level 80+ and Rank 10 Good (per Termina Temple questline).",
+            "Must have completed the 'Echo of the King' quest to purchase."
           ],
           "requirements": [],
           "rows": [],
@@ -87192,25 +88711,17 @@
           "quest": null,
           "title": "Verus DoomKnight (Class)",
           "source": "https://aqwwiki.wikidot.com/verus-doomknight-class",
-          "npc": null,
+          "npc": "A Mysterious Stranger",
           "location": "Verus DoomKnight (Shop) - Termina Temple",
-          "map": null,
+          "map": "/join terminatemple",
           "shop": "Verus DoomKnight (Shop)",
           "purchase": {
             "amount": 0,
             "currency": "ACs"
           },
           "preconditions": [
-            "Must have completed the 'Unleash Doom' quest",
-            "Must have completed the 'Unleash Doom' quest to purchase.",
-            "Note: Must be Level 40+ to access this shop.",
-            "Must have completed the 'Necrotic Blade' quest",
-            "Must have completed the 'Refracted Light' quest",
-            "Must have completed the 'Life Carve' quest",
-            "Must have completed the 'Doom Spikes' quest",
-            "Must have completed the 'Soul Fracture' quest",
-            "Must have completed the 'Body, Soul and, Domination' quest",
-            "Must have completed the 'Of the Same Cloak' quest"
+            "Must be Level 40+ to access this shop.",
+            "Must have completed the 'Unleash Doom' quest to purchase."
           ],
           "requirements": [],
           "rows": [],
@@ -87285,16 +88796,17 @@
           "quest": null,
           "title": "Martial Artist (Class)",
           "source": "https://aqwwiki.wikidot.com/martial-artist-class",
-          "npc": null,
+          "npc": "The Master (NPC)",
           "location": "Martial Artist (Shop) - Haku Village",
-          "map": null,
+          "map": "/join hakuvillage",
           "shop": "Martial Artist (Shop)",
           "purchase": {
             "amount": 0,
             "currency": "ACs"
           },
           "preconditions": [
-            "Note: Must have completed the 'Cheater Cheater' quest to access this shop."
+            "Must be Level 65+ to complete the Dojo quest chain.",
+            "Must have completed the 'Cheater Cheater' quest to purchase."
           ],
           "requirements": [],
           "rows": [],
@@ -87491,16 +89003,16 @@
           "quest": null,
           "title": "Rolling Vordred Head",
           "source": "https://aqwwiki.wikidot.com/rolling-vordred-head",
-          "npc": null,
+          "npc": "VORDRED (NPC)",
           "location": "(Grave)Rob Vordred - Stonewood",
-          "map": null,
+          "map": "/join stonewood",
           "shop": "(Grave)Rob Vordred",
           "purchase": {
             "amount": 0,
             "currency": "ACs"
           },
           "preconditions": [
-            "Note: Must have completed the 'VOIDUMINANCE' quest to access this shop."
+            "Must have completed the 'VOIDUMINANCE' quest to access this shop."
           ],
           "requirements": [],
           "rows": [],
@@ -87519,16 +89031,16 @@
           "quest": null,
           "title": "Celestial Abyss Blade",
           "source": "https://aqwwiki.wikidot.com/celestial-abyss-blade",
-          "npc": null,
+          "npc": "Fiend Shard (NPC)",
           "location": "Fiend Shard (Shop) - Prime Fiend Shard",
-          "map": null,
+          "map": "/join fiendshard",
           "shop": "Fiend Shard (Shop)",
           "purchase": {
             "amount": 0,
             "currency": "ACs"
           },
           "preconditions": [
-            "Must have completed the 'The Fiend Shard's Finale' quest"
+            "Must have completed the 'The Fiend Shard's Finale' quest."
           ],
           "requirements": [],
           "rows": [],
@@ -87641,6 +89153,162 @@
       "questIds": [
         "ai-no-miko-s-quests:the-8-heads-of-orochi"
       ]
+    },
+    "fear-s-bones": {
+      "name": "Fear's Bones",
+      "method": "Drop",
+      "questIds": [],
+      "tasks": [
+        {
+          "id": "shop-unlock-drop-fear-s-bones",
+          "quest": null,
+          "title": "Fear (Monster) (Level 36)",
+          "source": "https://aqwwiki.wikidot.com/fear-s-bones",
+          "preconditions": [],
+          "requirements": [],
+          "rows": [
+            {
+              "name": "Fear's Bones",
+              "quantity": null,
+              "monster": "Fear (Monster) (Level 36)",
+              "map": "/join underrealm",
+              "source": "https://aqwwiki.wikidot.com/fear-s-bones"
+            }
+          ],
+          "reward": "Fear's Bones"
+        }
+      ],
+      "sourceHash": "e7090f5c013fbfd80a3a6f88b020aed26c80bf3f773f721708b144f85a556cac"
+    },
+    "gray-matter": {
+      "name": "Gray Matter",
+      "method": "Drop",
+      "questIds": [],
+      "tasks": [
+        {
+          "id": "shop-unlock-drop-gray-matter",
+          "quest": null,
+          "title": "Brain Matter",
+          "source": "https://aqwwiki.wikidot.com/gray-matter",
+          "preconditions": [],
+          "requirements": [],
+          "rows": [
+            {
+              "name": "Gray Matter",
+              "quantity": null,
+              "monster": "Brain Matter",
+              "map": "/join brainmeat",
+              "source": "https://aqwwiki.wikidot.com/gray-matter"
+            }
+          ],
+          "reward": "Gray Matter"
+        }
+      ],
+      "sourceHash": "4d13b6ab4d8999066ec1ab681dfd986c2d2e83ecbdef4cff8923d286891b79d5"
+    },
+    "titanic-spine": {
+      "name": "Titanic Spine",
+      "method": "Drop",
+      "questIds": [],
+      "tasks": [
+        {
+          "id": "shop-unlock-drop-titanic-spine",
+          "quest": null,
+          "title": "Titanic DoomKnight (Version 1)",
+          "source": "https://aqwwiki.wikidot.com/titanic-spine",
+          "preconditions": [],
+          "requirements": [],
+          "rows": [
+            {
+              "name": "Titanic Spine",
+              "quantity": null,
+              "monster": "Titanic DoomKnight (Version 1)",
+              "map": "/join titanattack",
+              "source": "https://aqwwiki.wikidot.com/titanic-spine"
+            }
+          ],
+          "reward": "Titanic Spine"
+        }
+      ],
+      "sourceHash": "a301022a0d34194d79d00e88c10478497bf35d426297e14b306f729bdc574bc2"
+    },
+    "doom-knight-plating": {
+      "name": "Doom Knight Plating",
+      "method": "Drop",
+      "questIds": [],
+      "tasks": [
+        {
+          "id": "shop-unlock-drop-doom-knight-plating",
+          "quest": null,
+          "title": "Doom Knight Armor (2)",
+          "source": "https://aqwwiki.wikidot.com/doom-knight-plating",
+          "preconditions": [],
+          "requirements": [],
+          "rows": [
+            {
+              "name": "Doom Knight Plating",
+              "quantity": null,
+              "monster": "Doom Knight Armor (2)",
+              "map": "/join valleyofdoom",
+              "source": "https://aqwwiki.wikidot.com/doom-knight-plating"
+            }
+          ],
+          "reward": "Doom Knight Plating"
+        }
+      ],
+      "sourceHash": "f8759d08c2a60a90a7833e1114701db894d968e7f5b6de6af80156060842a532"
+    },
+    "arch-doomknight-helm": {
+      "name": "Arch DoomKnight Helm",
+      "method": "Drop",
+      "questIds": [],
+      "tasks": [
+        {
+          "id": "shop-unlock-drop-arch-doomknight-helm",
+          "quest": null,
+          "title": "Shadow Vault",
+          "source": "https://aqwwiki.wikidot.com/arch-doomknight-helm",
+          "preconditions": [],
+          "requirements": [],
+          "rows": [
+            {
+              "name": "Arch DoomKnight Helm",
+              "quantity": null,
+              "monster": "Shadow Vault",
+              "map": "/join shadowvault",
+              "source": "https://aqwwiki.wikidot.com/arch-doomknight-helm"
+            }
+          ],
+          "reward": "Arch DoomKnight Helm"
+        }
+      ],
+      "sourceHash": "f600fb2bf8ffa7f5fe4b491675cb89e7a79d33afa17be9671da44b34674034a0"
+    },
+    "dragonlord-of-evil": {
+      "name": "Dragonlord of Evil",
+      "method": "Drop",
+      "questIds": [],
+      "tasks": [
+        {
+          "id": "shop-unlock-drop-dragonlord-of-evil",
+          "quest": null,
+          "title": "Termina Temple Merge - Termina Temple",
+          "source": "https://aqwwiki.wikidot.com/dragonlord-of-evil",
+          "preconditions": [],
+          "requirements": [],
+          "rows": [
+            {
+              "name": "Dragonlord of Evil",
+              "quantity": null,
+              "monster": "Termina Temple Merge - Termina Temple",
+              "map": "/join terminatemple",
+              "source": "https://aqwwiki.wikidot.com/dragonlord-of-evil"
+            }
+          ],
+          "reward": "Dragonlord of Evil"
+        }
+      ],
+      "sourceHash": "0dddaefa4aa5e451a2ceec0c426cb428e2e5f701e199f175959a73d83424dc70"
     }
   },
   "materialLinks": {
@@ -89063,7 +90731,69 @@
     "golden-badge": "https://aqwwiki.wikidot.com/golden-badge",
     "golden-wing": "https://aqwwiki.wikidot.com/golden-wing",
     "golden-rune": "https://aqwwiki.wikidot.com/golden-rune",
-    "weapon-reflection": "https://aqwwiki.wikidot.com/weapon-reflection"
+    "weapon-reflection": "https://aqwwiki.wikidot.com/weapon-reflection",
+    "fear-s-bones": "https://aqwwiki.wikidot.com/fear-s-bones",
+    "gray-matter": "https://aqwwiki.wikidot.com/gray-matter",
+    "titanic-spine": "https://aqwwiki.wikidot.com/titanic-spine",
+    "doom-knight-plating": "https://aqwwiki.wikidot.com/doom-knight-plating",
+    "the-mask-of-the-skulls": "https://aqwwiki.wikidot.com/the-mask-of-the-skulls",
+    "doom-worshipper-s-blade-of-doom": "https://aqwwiki.wikidot.com/doom-worshipper-s-blade-of-doom",
+    "empress-shadowcloak": "https://aqwwiki.wikidot.com/empress-shadowcloak",
+    "cybernetic-doom-blade": "https://aqwwiki.wikidot.com/cybernetic-doom-blade",
+    "asherion-armor": "https://aqwwiki.wikidot.com/asherion-armor",
+    "shadowflame-spike": "https://aqwwiki.wikidot.com/shadowflame-spike",
+    "light-fiend-horn": "https://aqwwiki.wikidot.com/light-fiend-horn",
+    "underworld-soul-glow": "https://aqwwiki.wikidot.com/underworld-soul-glow",
+    "gold-hammer-chip": "https://aqwwiki.wikidot.com/gold-hammer-chip",
+    "shimmering-tentacle": "https://aqwwiki.wikidot.com/shimmering-tentacle",
+    "trace-of-light": "https://aqwwiki.wikidot.com/trace-of-light",
+    "trace-of-dark": "https://aqwwiki.wikidot.com/trace-of-dark",
+    "trace-of-wind": "https://aqwwiki.wikidot.com/trace-of-wind",
+    "trace-of-earth": "https://aqwwiki.wikidot.com/trace-of-earth",
+    "trace-of-energy": "https://aqwwiki.wikidot.com/trace-of-energy",
+    "trace-of-ice": "https://aqwwiki.wikidot.com/trace-of-ice",
+    "trace-of-water": "https://aqwwiki.wikidot.com/trace-of-water",
+    "trace-of-fire": "https://aqwwiki.wikidot.com/trace-of-fire",
+    "trace-of-bacon": "https://aqwwiki.wikidot.com/trace-of-bacon",
+    "soul-of-alteon": "https://aqwwiki.wikidot.com/soul-of-alteon",
+    "soul-of-dethrix": "https://aqwwiki.wikidot.com/soul-of-dethrix",
+    "soul-of-sepulchuroth": "https://aqwwiki.wikidot.com/soul-of-sepulchuroth",
+    "soul-of-drakath": "https://aqwwiki.wikidot.com/soul-of-drakath",
+    "soul-of-gravelyn": "https://aqwwiki.wikidot.com/soul-of-gravelyn",
+    "soul-of-doom": "https://aqwwiki.wikidot.com/soul-of-doom",
+    "xyfrag-s-slimy-tooth": "https://aqwwiki.wikidot.com/xyfrag-s-slimy-tooth",
+    "nerfkitten-s-fang": "https://aqwwiki.wikidot.com/nerfkitten-s-fang",
+    "doomkitten-s-molar": "https://aqwwiki.wikidot.com/doomkitten-s-molar",
+    "maw-of-the-sea": "https://aqwwiki.wikidot.com/maw-of-the-sea",
+    "deadly-duo-s-decayed-denture": "https://aqwwiki.wikidot.com/deadly-duo-s-decayed-denture",
+    "arch-doomknight-helm": "https://aqwwiki.wikidot.com/arch-doomknight-helm",
+    "dragonlord-of-evil": "https://aqwwiki.wikidot.com/dragonlord-of-evil",
+    "doomtech-doomknight": "https://aqwwiki.wikidot.com/doomtech-doomknight",
+    "inquisitor-bones": "https://aqwwiki.wikidot.com/inquisitor-bones",
+    "refined-metal": "https://aqwwiki.wikidot.com/refined-metal",
+    "dragon-skin": "https://aqwwiki.wikidot.com/dragon-skin",
+    "paladinslayer-s-skull": "https://aqwwiki.wikidot.com/paladinslayer-s-skull",
+    "frogzard-defeated": "https://aqwwiki.wikidot.com/frogzard-defeated",
+    "gorillaphant-defeated": "https://aqwwiki.wikidot.com/gorillaphant-defeated",
+    "dragon-defeated": "https://aqwwiki.wikidot.com/dragon-defeated",
+    "undead-army-skull": "https://aqwwiki.wikidot.com/undead-army-skull",
+    "bone-axe": "https://aqwwiki.wikidot.com/bone-axe",
+    "spine-gripper": "https://aqwwiki.wikidot.com/spine-gripper",
+    "dread-staff": "https://aqwwiki.wikidot.com/dread-staff",
+    "o-dokuro-blade": "https://aqwwiki.wikidot.com/o-dokuro-blade",
+    "ancient-skull-blade": "https://aqwwiki.wikidot.com/ancient-skull-blade",
+    "screaming-might": "https://aqwwiki.wikidot.com/screaming-might",
+    "boneblade-of-gorgorath": "https://aqwwiki.wikidot.com/boneblade-of-gorgorath",
+    "escherion-s-robe": "https://aqwwiki.wikidot.com/escherion-s-robe",
+    "undead-terror-armor": "https://aqwwiki.wikidot.com/undead-terror-armor",
+    "skulls-of-the-necromancer": "https://aqwwiki.wikidot.com/skulls-of-the-necromancer",
+    "undead-warrior-executioner": "https://aqwwiki.wikidot.com/undead-warrior-executioner",
+    "undead-raxgore-s-skull": "https://aqwwiki.wikidot.com/undead-raxgore-s-skull",
+    "legion-lich-lord-s-skull": "https://aqwwiki.wikidot.com/legion-lich-lord-s-skull",
+    "reaper-s-skull": "https://aqwwiki.wikidot.com/reaper-s-skull",
+    "noxus-runes": "https://aqwwiki.wikidot.com/noxus-runes",
+    "sally-s-necronomicon": "https://aqwwiki.wikidot.com/sally-s-necronomicon",
+    "ancient-evil-of-the-necropolis": "https://aqwwiki.wikidot.com/ancient-evil-of-the-necropolis"
   },
   "operationGroups": {
     "artix-s-quests:celestial-copper-of-destiny": [

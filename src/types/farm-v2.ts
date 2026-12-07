@@ -176,6 +176,25 @@ export type FarmV2RouteData = {
   guidePaths?: FarmGuidePath[];
   materialTree?: MaterialNode | null;
   prerequisites?: { value: string; source: string }[];
+  shopUnlock?: {
+    classification:
+      | "DIRECT_PURCHASE"
+      | "SHOP_UNLOCK_REQUIRED"
+      | "ITEM_UNLOCK_REQUIRED"
+      | "SHOP_AND_ITEM_UNLOCK_REQUIRED"
+      | "QUEST_CHAIN_REQUIRED"
+      | "OTHER_CONDITIONAL_UNLOCK";
+    shop: string | null;
+    shopUrl: string | null;
+    npc: string | null;
+    mapCommand: string | null;
+    location: string | null;
+    purchase: { amount: number; currency: string } | null;
+    shopConditions: string[];
+    itemConditions: string[];
+    terminalQuestId: string | null;
+    terminalQuestName: string | null;
+  };
   sources: Source[];
 };
 export type FarmMode = {

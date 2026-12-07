@@ -11,12 +11,12 @@ import { Asset } from "./Asset";
 import { Equipment } from "./Equipment";
 import { THALUNETH_EQUIPMENT_ROUTES } from "./thaluneth-equipment";
 import { CopyCommand } from "../Interactions";
-import "./thaluneth-redesign.css";
+import "./thaluneth.css";
 
 export function ThalunethRedesign({ boss }: { boss: UltraBoss }) {
   const theme = bossPresentation(boss.slug);
   return <BossPhaseProvider key={boss.slug}>
-    <main id="main" className="ultra-codex ultra-detail thaluneth-v6 thaluneth-v7"
+    <main id="main" className="ultra-codex ultra-detail thaluneth-page"
       style={{
         "--boss-accent-dark": theme?.dark, "--boss-accent-light": theme?.light,
         "--boss-accent-secondary-dark": theme?.darkSecondary, "--boss-accent-secondary-light": theme?.lightSecondary,

@@ -10,7 +10,6 @@ import { FormationCard, RotationHeader, TacticalRotation } from "./TacticalForma
 import { anhTeamRotation, homelandElegy, hunterEnhancements } from "./thaluneth-anh-rotation";
 import { classIdentity } from "../../lib/class-identity";
 import type { RotationPresentation } from "./tactical-rotation";
-import "./thaluneth-strategy.css";
 
 const strategyIds = ["survival","sacrifice"] as const;
 const phaseIds = [0,1,2] as const;

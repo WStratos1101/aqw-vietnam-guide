@@ -113,6 +113,23 @@ export function FarmWorkflowSummary({ route, focus, onNavigate, brief }: { route
       <ol>{route.enhancementUnlock.steps.map((line,index)=><li key={index}>{line}</li>)}</ol>
       <p><a href={route.enhancementUnlock.source} target="_blank" rel="noopener noreferrer">Quest trên AQW Wiki</a> · <a href={route.enhancementUnlock.guideSource} target="_blank" rel="noopener noreferrer">Guide gốc / nguồn người dùng</a></p>
     </section>}
+    {route.shopUnlock && <section className="fv2-shop-unlock" aria-label="Điều kiện mở khóa Shop">
+      <p>
+        {route.shopUnlock.shop && <><b>Shop:</b> {route.shopUnlock.shop}</>}
+        {route.shopUnlock.npc && <> · <b>NPC:</b> {route.shopUnlock.npc}</>}
+        {route.shopUnlock.mapCommand && <> · <code>{route.shopUnlock.mapCommand}</code></>}
+        {route.shopUnlock.purchase && <> · <b>Giá:</b> {route.shopUnlock.purchase.amount.toLocaleString("vi-VN")} {route.shopUnlock.purchase.currency}</>}
+      </p>
+      {!!route.shopUnlock.shopConditions.length && <div className="fv32-quest-conditions">
+        <b>Điều kiện mở Shop</b>
+        <ul>{distinctFarmText(route.shopUnlock.shopConditions).map((line, i) => <li key={i}>{friendly(line)}</li>)}</ul>
+      </div>}
+      {!!route.shopUnlock.itemConditions.length && <div className="fv32-quest-conditions">
+        <b>Điều kiện mua vật phẩm</b>
+        <ul>{distinctFarmText(route.shopUnlock.itemConditions).map((line, i) => <li key={i}>{friendly(line)}</li>)}</ul>
+      </div>}
+      {route.shopUnlock.terminalQuestName && <p><b>Quest mở khóa cuối:</b> {route.shopUnlock.terminalQuestName}{tasks.length > 1 ? ` (chuỗi ${tasks.length} Quest theo thứ tự)` : ""}</p>}
+    </section>}
     {!!route.storyPrerequisites?.length && <details><summary>Điều kiện</summary><ul>{route.storyPrerequisites.map(task=><li key={task.questId}>{task.name}</li>)}</ul></details>}
     {route.purchase && <p>Giá: {route.purchase.amount.toLocaleString("en-US")} {route.purchase.currency}</p>}
     {route.method==="Reputation" && route.description && <p>{friendly(route.description)}</p>}
@@ -289,7 +306,7 @@ export function FarmQuestWorkflow({ route, focus, onNavigate, materialsOnly=fals
       <p><a href={route.enhancementUnlock.source} target="_blank" rel="noopener noreferrer">Quest trên AQW Wiki</a> · <a href={route.enhancementUnlock.guideSource} target="_blank" rel="noopener noreferrer">Guide gốc và đoạn trích lưu trong repo</a></p>
     </section>}
     {showMergeGuide && <FarmGuide itemId={itemId} route={route} />}
-    {!showMaterials && <section aria-label="Quy trình Quest"><h3>{tasks.length?"1. Quy trình Quest":"Cách nhận"}</h3>
+    {!showMaterials && <section aria-label="Quy trình Quest"><h3>{tasks.length ? (route.shopUnlock ? "Chuỗi nhiệm vụ cần hoàn thành" : "1. Quy trình Quest") : "Cách nhận"}</h3>
       {tasks.length>0 && <div className="fv31-step-numbers" role="tablist" aria-label="Các Quest" onKeyDown={event=>{
         if(!["ArrowLeft","ArrowRight","Home","End"].includes(event.key))return;
         event.preventDefault(); const at=tasks.findIndex(task=>task.id===quest.id);

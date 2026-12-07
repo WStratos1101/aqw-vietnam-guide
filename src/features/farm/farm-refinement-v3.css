@@ -18,3 +18,16 @@
 .fv2-root .fv33-set-related h4 { margin: 0 0 12px; }
 .fv2-root .fv33-set-related p { line-height: 1.6; }
 .fv2-root .fv33-set-related li { padding: 5px 0; }
+
+.fv2-shop-unlock {
+  border: 1px solid var(--fv2-line, var(--theme-line));
+  border-left: 3px solid var(--fv2-accent, var(--theme-accent));
+  padding: 12px 14px;
+  margin: 10px 0 14px;
+  background: var(--fv2-panel, var(--theme-panel));
+  border-radius: 0;
+}
+.fv2-shop-unlock p {
+  margin: 4px 0;
+  line-height: 1.55;
+}

@@ -198,6 +198,9 @@ test("every shared Quest has real Wiki panel evidence and recipe source hashes r
       sha256: createHash("sha256").update(fs.readFileSync(path)).digest("hex"),
     })),
     read("content-sources/farm/source-recovery/batch-018.json").eternityQuest,
+    ...read("content-sources/farm/source-recovery/shop-unlock-sources.json").sources.map(
+      ({ url, sourceFile, sourceHash }) => ({ url, path: sourceFile, sha256: sourceHash }),
+    ),
   ];
   const bladeFactsPath="content-sources/farm/source-recovery/batch-019.json";
   const bladeFacts=read(bladeFactsPath).reader.goldenBlade;

@@ -489,7 +489,23 @@
               "display": "condition",
               "source": "https://aqwwiki.wikidot.com/valencia-s-quests"
             }
-          ]
+          ],
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Museum · Valencia · Gear of Awe",
+            "shopUrl": null,
+            "npc": null,
+            "mapCommand": "/join museum",
+            "location": "Museum · Valencia · Gear of Awe",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [],
+            "terminalQuestId": "valencia-s-quests:find-the-runes",
+            "terminalQuestName": "Find the Runes!"
+          }
         },
         {
           "id": "reverse-dual-exchange",
@@ -9513,6 +9529,22 @@
             "purchase": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/blinding-light-of-destiny-shop",
             "reason": "0 AC purchase; Get Your Blinding Light of Destiny is an owned inventory gate, not a consumed purchase ingredient. Quest costs remain in their own workflow."
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Blinding Light of Destiny (Shop) - Book of Lore",
+            "shopUrl": null,
+            "npc": null,
+            "mapCommand": null,
+            "location": "Blinding Light of Destiny (Shop) - Book of Lore",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [],
+            "terminalQuestId": "artix-s-quests:the-blinding-light-of-destiny",
+            "terminalQuestName": "The Blinding Light of Destiny"
           }
         },
         {
@@ -11631,6 +11663,24 @@
             "directMaterials": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/drakath-s-armor",
             "reason": "Purchase costs 0 AC. Build Drakath's Armor is an unlock requirement with its own recipe."
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Drakath's Armor - Book of Lore",
+            "shopUrl": null,
+            "npc": "\"Drakath's Armor\" button",
+            "mapCommand": null,
+            "location": "Drakath's Armor - Book of Lore",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must complete Build Drakath's Armor."
+            ],
+            "terminalQuestId": "confrontation-s-quests:build-drakath-s-armor",
+            "terminalQuestName": "Build Drakath's Armor"
           }
         }
       ],
@@ -26039,7 +26089,26 @@
             "source": "https://aqwwiki.wikidot.com/gear-of-awe",
             "reason": "Rank and quest are access gates. The shop price is 0 AC."
           },
-          "npc": "Valencia"
+          "npc": "Valencia",
+          "shopUnlock": {
+            "classification": "OTHER_CONDITIONAL_UNLOCK",
+            "shop": "Gear of Awe - Museum",
+            "shopUrl": null,
+            "npc": "Valencia",
+            "mapCommand": "/join museum",
+            "location": "Gear of Awe - Museum",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Find the Runes!",
+              "Rank 6 Blade of Awe"
+            ],
+            "terminalQuestId": null,
+            "terminalQuestName": null
+          }
         }
       ],
       "regions": [],
@@ -28653,6 +28722,24 @@
             "questIngredients": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/blinding-light-of-destiny-shop",
             "reason": "A 0 AC purchase with an inventory gate. No material is consumed."
+          },
+          "shopUnlock": {
+            "classification": "OTHER_CONDITIONAL_UNLOCK",
+            "shop": "Destiny is Blinding - Book of Lore",
+            "shopUrl": null,
+            "npc": null,
+            "mapCommand": null,
+            "location": "Destiny is Blinding - Book of Lore",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Có Get Your Blinding Light of Destiny trong túi đồ."
+            ],
+            "terminalQuestId": null,
+            "terminalQuestName": null
           }
         }
       ],
@@ -29267,6 +29354,24 @@
             "questIngredients": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/blinding-light-of-destiny-shop",
             "reason": "A 0 AC purchase with an inventory gate. No material is consumed."
+          },
+          "shopUnlock": {
+            "classification": "OTHER_CONDITIONAL_UNLOCK",
+            "shop": "Destiny is Blinding - Book of Lore",
+            "shopUrl": null,
+            "npc": null,
+            "mapCommand": null,
+            "location": "Destiny is Blinding - Book of Lore",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Có Get Your Blinding Light of Destiny trong túi đồ."
+            ],
+            "terminalQuestId": null,
+            "terminalQuestName": null
           }
         }
       ],
@@ -29867,6 +29972,24 @@
             "questIngredients": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/blinding-light-of-destiny-shop",
             "reason": "A 0 AC purchase with an inventory gate. No material is consumed."
+          },
+          "shopUnlock": {
+            "classification": "OTHER_CONDITIONAL_UNLOCK",
+            "shop": "Destiny is Blinding - Book of Lore",
+            "shopUrl": null,
+            "npc": null,
+            "mapCommand": null,
+            "location": "Destiny is Blinding - Book of Lore",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Có Get Your Blinding Light of Destiny trong túi đồ."
+            ],
+            "terminalQuestId": null,
+            "terminalQuestName": null
           }
         }
       ],
@@ -30478,6 +30601,24 @@
             "questIngredients": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/blinding-light-of-destiny-shop",
             "reason": "A 0 AC purchase with an inventory gate. No material is consumed."
+          },
+          "shopUnlock": {
+            "classification": "OTHER_CONDITIONAL_UNLOCK",
+            "shop": "Destiny is Blinding - Book of Lore",
+            "shopUrl": null,
+            "npc": null,
+            "mapCommand": null,
+            "location": "Destiny is Blinding - Book of Lore",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Có Get Your Blinding Light of Destiny trong túi đồ."
+            ],
+            "terminalQuestId": null,
+            "terminalQuestName": null
           }
         }
       ],
@@ -38378,7 +38519,7 @@
           },
           "location": "Fiend Shard (Shop) - Prime Fiend Shard",
           "description": "0 ACs · Fiend Shard (Shop) - Prime Fiend Shard",
-          "mapCommand": null,
+          "mapCommand": "/join fiendshard",
           "steps": [
             "Hoàn thành chuỗi Prime Fiend Shard đến The Fiend Shard's Finale. Quest cuối yêu cầu Level 100 và sở hữu Void Highlord; Class này không bị tiêu hao.",
             "Mua Celestial Archfiend với giá 0 AC tại Fiend Shard Shop."
@@ -38429,60 +38570,31 @@
             "fiend-shard-s-quests:grow-the-fiend-shard",
             "fiend-shard-s-quests:evolve-the-fiend-shard",
             "fiend-shard-s-quests:the-fiend-shard-s-demand",
+            "death-s-head-s-quest:beyond-the-portal",
             "void-highlord-s-quest:void-highlord-s-challenge",
             "fiend-shard-s-quests:the-fiend-shard-s-finale"
           ],
           "questFinishIds": [
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:the-fiend-shard-s-demand",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:feed-the-fiend-shard",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:the-fiend-shard-s-demand",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:feed-the-fiend-shard",
-            "fiend-shard-s-quests:the-fiend-shard-s-demand",
-            "fiend-shard-s-quests:feed-the-fiend-shard",
-            "fiend-shard-s-quests:the-fiend-shard-s-demand",
-            "fiend-shard-s-quests:feed-the-fiend-shard",
-            "fiend-shard-s-quests:feed-the-fiend-shard",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:the-fiend-shard-s-demand",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:evolve-the-fiend-shard",
-            "fiend-shard-s-quests:grow-the-fiend-shard",
-            "fiend-shard-s-quests:evolve-the-fiend-shard",
-            "fiend-shard-s-quests:grow-the-fiend-shard",
-            "fiend-shard-s-quests:evolve-the-fiend-shard",
-            "fiend-shard-s-quests:evolve-the-fiend-shard",
-            "fiend-shard-s-quests:grow-the-fiend-shard",
-            "fiend-shard-s-quests:evolve-the-fiend-shard",
-            "fiend-shard-s-quests:grow-the-fiend-shard",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:the-fiend-shard-s-demand",
-            "fiend-shard-s-quests:evolve-the-fiend-shard",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:feed-the-fiend-shard",
-            "fiend-shard-s-quests:grow-the-fiend-shard"
+            "fiend-shard-s-quests:the-fiend-shard-s-finale"
           ],
           "operationGroups": [],
-          "npc": "Prime Fiend Shard",
+          "npc": "Fiend Shard (NPC)",
           "completionTasks": [
             {
               "id": "material-shop-celestial-archfiend:fiend-shard-shop:0",
               "quest": null,
               "title": "Celestial ArchFiend",
               "source": "https://aqwwiki.wikidot.com/celestial-archfiend",
-              "npc": null,
+              "npc": "Fiend Shard (NPC)",
               "location": "Fiend Shard (Shop) - Prime Fiend Shard",
-              "map": null,
+              "map": "/join fiendshard",
               "shop": "Fiend Shard (Shop)",
               "purchase": {
                 "amount": 0,
                 "currency": "ACs"
               },
               "preconditions": [
-                "Must have completed the 'The Fiend Shard's Finale' quest"
+                "Must have completed the 'The Fiend Shard's Finale' quest."
               ],
               "requirements": [],
               "rows": [],
@@ -38494,45 +38606,45 @@
           "questGraph": [
             {
               "questId": "fiend-shard-s-quests:feed-the-fiend-shard",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/fiend-shard-s-quests"
             },
             {
               "questId": "fiend-shard-s-quests:grow-the-fiend-shard",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/fiend-shard-s-quests"
             },
             {
               "questId": "fiend-shard-s-quests:evolve-the-fiend-shard",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/fiend-shard-s-quests"
             },
             {
               "questId": "fiend-shard-s-quests:the-fiend-shard-s-demand",
-              "role": "unlockCondition",
-              "display": "condition",
-              "source": "https://aqwwiki.wikidot.com/fiend-shard-s-quests"
-            },
-            {
-              "questId": "void-highlord-s-quest:void-highlord-s-challenge",
-              "role": "unlockCondition",
-              "display": "condition",
-              "source": "https://aqwwiki.wikidot.com/void-highlord-s-quest"
-            },
-            {
-              "questId": "fiend-shard-s-quests:the-fiend-shard-s-finale",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/fiend-shard-s-quests"
             },
             {
               "questId": "death-s-head-s-quest:beyond-the-portal",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/death-s-head-s-quest"
+            },
+            {
+              "questId": "void-highlord-s-quest:void-highlord-s-challenge",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/void-highlord-s-quest"
+            },
+            {
+              "questId": "fiend-shard-s-quests:the-fiend-shard-s-finale",
+              "role": "directAcquisition",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/fiend-shard-s-quests"
             }
           ],
           "storyPrerequisites": [
@@ -38582,6 +38694,24 @@
             "purchase": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/celestial-archfiend",
             "reason": "0 AC purchase after unlock; the Finale reagent graph and owned Void Highlord condition are separate."
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Fiend Shard (Shop)",
+            "shopUrl": null,
+            "npc": "Fiend Shard (NPC)",
+            "mapCommand": "/join fiendshard",
+            "location": "Fiend Shard (Shop) - Prime Fiend Shard",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [
+              "Must have completed the 'The Fiend Shard's Finale' quest."
+            ],
+            "itemConditions": [],
+            "terminalQuestId": "fiend-shard-s-quests:the-fiend-shard-s-finale",
+            "terminalQuestName": "The Fiend Shard's Finale"
           }
         }
       ],
@@ -68379,7 +68509,25 @@
               "value": "Có huy hiệu 6 Year Upgrade.",
               "source": "https://aqwwiki.wikidot.com/6-year-upgrade-badge"
             }
-          ]
+          ],
+          "shopUnlock": {
+            "classification": "OTHER_CONDITIONAL_UNLOCK",
+            "shop": "6 Year Upgrade Badge · Book of Lore",
+            "shopUrl": null,
+            "npc": null,
+            "mapCommand": null,
+            "location": "6 Year Upgrade Badge · Book of Lore",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Có huy hiệu 6 Year Upgrade."
+            ],
+            "terminalQuestId": null,
+            "terminalQuestName": null
+          }
         }
       ],
       "regions": [],
@@ -80081,7 +80229,25 @@
               "value": "Đã chọn gói Infinity Titan Upgrade Bonus đủ điều kiện.",
               "source": "https://aqwwiki.wikidot.com/infinity-titan-upgrade-bonus"
             }
-          ]
+          ],
+          "shopUnlock": {
+            "classification": "OTHER_CONDITIONAL_UNLOCK",
+            "shop": "Book of Lore",
+            "shopUrl": null,
+            "npc": null,
+            "mapCommand": null,
+            "location": "Infinity Titan Upgrade Bonus - Book of Lore",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Đã chọn gói Infinity Titan Upgrade Bonus đủ điều kiện."
+            ],
+            "terminalQuestId": null,
+            "terminalQuestName": null
+          }
         }
       ],
       "regions": [],
@@ -81144,7 +81310,25 @@
               "value": "Yêu cầu Membership và shop theo mùa.",
               "source": "https://aqwwiki.wikidot.com/tlapd-yarrr-ly-shop"
             }
-          ]
+          ],
+          "shopUnlock": {
+            "classification": "OTHER_CONDITIONAL_UNLOCK",
+            "shop": "Quibble Coinbiter's Twenty-Ninth Shop",
+            "shopUrl": null,
+            "npc": "Quibble",
+            "mapCommand": "/join pirates",
+            "location": "Lolosia",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Shop Quibble đã đóng."
+            ],
+            "terminalQuestId": null,
+            "terminalQuestName": null
+          }
         }
       ],
       "regions": [],
@@ -174263,6 +174447,28 @@
             "unlockQuests": "applicable",
             "reason": "Shop bán 0 AC; nguyên liệu thuộc quest mở khóa, không phải merge recipe của món đồ.",
             "source": "https://aqwwiki.wikidot.com/apprentice-of-awe-armblades"
+          },
+          "shopUnlock": {
+            "classification": "ITEM_UNLOCK_REQUIRED",
+            "shop": "Trissa's Shop",
+            "shopUrl": null,
+            "npc": "Trissa",
+            "mapCommand": null,
+            "location": "Trissa's Shop - Museum",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'The Dawn of Lore' quest",
+              "Note: Must have completed the 'The Dawn of Lore' quest to purchase.",
+              "Must have completed the 'Artifact Hunting' quest",
+              "Must have completed the 'What Does Lore Have in Store?' quest",
+              "Must have completed the 'Awe-scention' quest"
+            ],
+            "terminalQuestId": "trissa-s-quests:the-dawn-of-lore",
+            "terminalQuestName": "The Dawn of Lore"
           }
         }
       ],
@@ -174594,6 +174800,28 @@
             "unlockQuests": "applicable",
             "reason": "Shop bán 0 AC; nguyên liệu thuộc quest mở khóa, không phải merge recipe của món đồ.",
             "source": "https://aqwwiki.wikidot.com/apprentice-of-awe"
+          },
+          "shopUnlock": {
+            "classification": "ITEM_UNLOCK_REQUIRED",
+            "shop": "Trissa's Shop",
+            "shopUrl": null,
+            "npc": "Trissa",
+            "mapCommand": null,
+            "location": "Trissa's Shop - Museum",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'The Dawn of Lore' quest",
+              "Note: Must have completed the 'The Dawn of Lore' quest to purchase.",
+              "Must have completed the 'Artifact Hunting' quest",
+              "Must have completed the 'What Does Lore Have in Store?' quest",
+              "Must have completed the 'Awe-scention' quest"
+            ],
+            "terminalQuestId": "trissa-s-quests:the-dawn-of-lore",
+            "terminalQuestName": "The Dawn of Lore"
           }
         }
       ],
@@ -174961,6 +175189,28 @@
             "unlockQuests": "applicable",
             "reason": "Shop bán 0 AC; nguyên liệu thuộc quest mở khóa, không phải merge recipe của món đồ.",
             "source": "https://aqwwiki.wikidot.com/apprentice-of-awe-hood"
+          },
+          "shopUnlock": {
+            "classification": "ITEM_UNLOCK_REQUIRED",
+            "shop": "Trissa's Shop",
+            "shopUrl": null,
+            "npc": "Trissa",
+            "mapCommand": null,
+            "location": "Trissa's Shop - Museum",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'The Dawn of Lore' quest",
+              "Note: Must have completed the 'The Dawn of Lore' quest to purchase.",
+              "Must have completed the 'Artifact Hunting' quest",
+              "Must have completed the 'What Does Lore Have in Store?' quest",
+              "Must have completed the 'Awe-scention' quest"
+            ],
+            "terminalQuestId": "trissa-s-quests:the-dawn-of-lore",
+            "terminalQuestName": "The Dawn of Lore"
           }
         }
       ],
@@ -175293,6 +175543,24 @@
             "purchase": "not_applicable",
             "reason": "Direct 0 AC purchase; unlock quest requirements are separate from item recipe.",
             "source": "https://aqwwiki.wikidot.com/apprentice-of-awe-scarf"
+          },
+          "shopUnlock": {
+            "classification": "ITEM_UNLOCK_REQUIRED",
+            "shop": "Trissa's Shop",
+            "shopUrl": null,
+            "npc": "Trissa",
+            "mapCommand": null,
+            "location": "Trissa's Shop - Museum",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'The Dawn of Lore' quest"
+            ],
+            "terminalQuestId": "trissa-s-quests:the-dawn-of-lore",
+            "terminalQuestName": "The Dawn of Lore"
           }
         }
       ],
@@ -175670,6 +175938,24 @@
             "directMaterials": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/trissa-s-shop",
             "reason": "The shop price is 0 AC. Artifact Hunting and its chain unlock the shop offer."
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Trissa's Shop",
+            "shopUrl": null,
+            "npc": "Trissa",
+            "mapCommand": "/join museum",
+            "location": "Trissa's Shop - Museum",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'Artifact Hunting' quest"
+            ],
+            "terminalQuestId": "trissa-s-quests:artifact-hunting",
+            "terminalQuestName": "Artifact Hunting"
           }
         }
       ],
@@ -176015,6 +176301,24 @@
             "directMaterials": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/trissa-s-shop",
             "reason": "The shop price is 0 AC. Artifact Hunting and its chain unlock the shop offer."
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Trissa's Shop",
+            "shopUrl": null,
+            "npc": "Trissa",
+            "mapCommand": "/join museum",
+            "location": "Trissa's Shop - Museum",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'Artifact Hunting' quest"
+            ],
+            "terminalQuestId": "trissa-s-quests:artifact-hunting",
+            "terminalQuestName": "Artifact Hunting"
           }
         }
       ],
@@ -176395,6 +176699,28 @@
             "unlockQuests": "applicable",
             "reason": "Shop bán 0 AC; nguyên liệu thuộc quest mở khóa, không phải merge recipe của món đồ.",
             "source": "https://aqwwiki.wikidot.com/adept-of-awe-hood"
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Trissa's Shop",
+            "shopUrl": null,
+            "npc": "Trissa",
+            "mapCommand": null,
+            "location": "Trissa's Shop - Museum",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'Artifact Hunting' quest",
+              "Must have completed the 'Artifact Hunting' quest to purchase.",
+              "Must have completed the 'The Dawn of Lore' quest",
+              "Must have completed the 'What Does Lore Have in Store?' quest",
+              "Must have completed the 'Awe-scention' quest"
+            ],
+            "terminalQuestId": "trissa-s-quests:artifact-hunting",
+            "terminalQuestName": "Artifact Hunting"
           }
         }
       ],
@@ -176773,6 +177099,28 @@
             "unlockQuests": "applicable",
             "reason": "Shop bán 0 AC; nguyên liệu thuộc quest mở khóa, không phải merge recipe của món đồ.",
             "source": "https://aqwwiki.wikidot.com/adept-of-awe-battle-scarf"
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Trissa's Shop",
+            "shopUrl": null,
+            "npc": "Trissa",
+            "mapCommand": null,
+            "location": "Trissa's Shop - Museum",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'Artifact Hunting' quest",
+              "Must have completed the 'Artifact Hunting' quest to purchase.",
+              "Must have completed the 'The Dawn of Lore' quest",
+              "Must have completed the 'What Does Lore Have in Store?' quest",
+              "Must have completed the 'Awe-scention' quest"
+            ],
+            "terminalQuestId": "trissa-s-quests:artifact-hunting",
+            "terminalQuestName": "Artifact Hunting"
           }
         }
       ],
@@ -177138,6 +177486,24 @@
             "purchase": "not_applicable",
             "reason": "Direct 0 AC purchase; unlock quest requirements are separate from item recipe.",
             "source": "https://aqwwiki.wikidot.com/archmaster-of-awe-battle-armblades"
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Trissa's Shop",
+            "shopUrl": null,
+            "npc": "Trissa",
+            "mapCommand": null,
+            "location": "Trissa's Shop - Museum",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'What Does Lore Have in Store?' quest"
+            ],
+            "terminalQuestId": "trissa-s-quests:what-does-lore-have-in-store",
+            "terminalQuestName": "What Does Lore Have in Store?"
           }
         }
       ],
@@ -177492,6 +177858,24 @@
             "purchase": "not_applicable",
             "reason": "Direct 0 AC purchase; unlock quest requirements are separate from item recipe.",
             "source": "https://aqwwiki.wikidot.com/archmaster-of-awe"
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Trissa's Shop",
+            "shopUrl": null,
+            "npc": "Trissa",
+            "mapCommand": null,
+            "location": "Trissa's Shop - Museum",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'What Does Lore Have in Store?' quest"
+            ],
+            "terminalQuestId": "trissa-s-quests:what-does-lore-have-in-store",
+            "terminalQuestName": "What Does Lore Have in Store?"
           }
         }
       ],
@@ -177869,6 +178253,24 @@
             "purchase": "not_applicable",
             "reason": "Direct 0 AC purchase; unlock quest requirements are separate from item recipe.",
             "source": "https://aqwwiki.wikidot.com/archmaster-of-awe-battle-cowl"
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Trissa's Shop",
+            "shopUrl": null,
+            "npc": "Trissa",
+            "mapCommand": null,
+            "location": "Trissa's Shop - Museum",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'What Does Lore Have in Store?' quest"
+            ],
+            "terminalQuestId": "trissa-s-quests:what-does-lore-have-in-store",
+            "terminalQuestName": "What Does Lore Have in Store?"
           }
         }
       ],
@@ -178237,6 +178639,24 @@
             "purchase": "not_applicable",
             "reason": "Direct 0 AC purchase; unlock quest requirements are separate from item recipe.",
             "source": "https://aqwwiki.wikidot.com/archmaster-of-awe-battle-wings"
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Trissa's Shop",
+            "shopUrl": null,
+            "npc": "Trissa",
+            "mapCommand": null,
+            "location": "Trissa's Shop - Museum",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'What Does Lore Have in Store?' quest"
+            ],
+            "terminalQuestId": "trissa-s-quests:what-does-lore-have-in-store",
+            "terminalQuestName": "What Does Lore Have in Store?"
           }
         }
       ],
@@ -178621,6 +179041,24 @@
             "purchase": "not_applicable",
             "reason": "0 AC item purchase; unlock quest requirements are a separate graph.",
             "source": "https://aqwwiki.wikidot.com/awescended-omni-armblades"
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Trissa's Shop",
+            "shopUrl": null,
+            "npc": "Trissa",
+            "mapCommand": null,
+            "location": "Trissa's Shop - Museum",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'Awe-scention' quest"
+            ],
+            "terminalQuestId": "trissa-s-quests:awe-scention",
+            "terminalQuestName": "Awe-scention"
           }
         }
       ],
@@ -178998,6 +179436,24 @@
             "purchase": "not_applicable",
             "reason": "0 AC item purchase; unlock quest requirements are a separate graph.",
             "source": "https://aqwwiki.wikidot.com/awescended"
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Trissa's Shop",
+            "shopUrl": null,
+            "npc": "Trissa",
+            "mapCommand": null,
+            "location": "Trissa's Shop - Museum",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'Awe-scention' quest"
+            ],
+            "terminalQuestId": "trissa-s-quests:awe-scention",
+            "terminalQuestName": "Awe-scention"
           }
         }
       ],
@@ -179403,6 +179859,24 @@
             "purchase": "not_applicable",
             "reason": "0 AC item purchase; unlock quest requirements are a separate graph.",
             "source": "https://aqwwiki.wikidot.com/awescended-omni-cowl"
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Trissa's Shop",
+            "shopUrl": null,
+            "npc": "Trissa",
+            "mapCommand": null,
+            "location": "Trissa's Shop - Museum",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'Awe-scention' quest"
+            ],
+            "terminalQuestId": "trissa-s-quests:awe-scention",
+            "terminalQuestName": "Awe-scention"
           }
         }
       ],
@@ -179797,6 +180271,24 @@
             "purchase": "not_applicable",
             "reason": "0 AC item purchase; unlock quest requirements are a separate graph.",
             "source": "https://aqwwiki.wikidot.com/awescended-omni-wings"
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Trissa's Shop",
+            "shopUrl": null,
+            "npc": "Trissa",
+            "mapCommand": null,
+            "location": "Trissa's Shop - Museum",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'Awe-scention' quest"
+            ],
+            "terminalQuestId": "trissa-s-quests:awe-scention",
+            "terminalQuestName": "Awe-scention"
           }
         }
       ],
@@ -209127,13 +209619,23 @@
           },
           "location": "(Grave)Rob Vordred - Stonewood",
           "description": "0 ACs · (Grave)Rob Vordred - Stonewood",
-          "mapCommand": null,
+          "mapCommand": "/join stonewood",
           "steps": [],
           "materialTree": null,
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/vordred-s-blade",
               "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/vordred-s-quests",
+              "label": "AQW Wiki · Quest chain",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/grave-rob-vordred",
+              "label": "AQW Wiki · Shop",
               "sourceType": "wiki"
             }
           ],
@@ -209160,8 +209662,16 @@
             }
           ],
           "insigniaSources": [],
-          "questWorkflowIds": [],
-          "questFinishIds": [],
+          "questWorkflowIds": [
+            "vordred-s-quests:skulls",
+            "vordred-s-quests:more-skulls",
+            "vordred-s-quests:more-skulls-on-the-skulls",
+            "vordred-s-quests:more-skulls-on-those-skulls",
+            "vordred-s-quests:voiduminance"
+          ],
+          "questFinishIds": [
+            "vordred-s-quests:voiduminance"
+          ],
           "operationGroups": [],
           "completionTasks": [
             {
@@ -209169,16 +209679,16 @@
               "quest": null,
               "title": "Vordred's Blade",
               "source": "https://aqwwiki.wikidot.com/vordred-s-blade",
-              "npc": null,
+              "npc": "VORDRED (NPC)",
               "location": "(Grave)Rob Vordred - Stonewood",
-              "map": null,
+              "map": "/join stonewood",
               "shop": "(Grave)Rob Vordred",
               "purchase": {
                 "amount": 0,
                 "currency": "ACs"
               },
               "preconditions": [
-                "Note: Must have completed the 'VOIDUMINANCE' quest to access this shop."
+                "Must have completed the 'VOIDUMINANCE' quest to access this shop."
               ],
               "requirements": [],
               "rows": [],
@@ -209187,7 +209697,38 @@
             }
           ],
           "materialTotalsComplete": false,
-          "questGraph": [],
+          "questGraph": [
+            {
+              "questId": "vordred-s-quests:skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:more-skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:more-skulls-on-the-skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:more-skulls-on-those-skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:voiduminance",
+              "role": "directAcquisition",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            }
+          ],
           "storyPrerequisites": [],
           "directMaterials": [],
           "acquisitionDefinitionIds": [],
@@ -209197,6 +209738,25 @@
             "gaps": [],
             "materials": [],
             "equivalentCosts": []
+          },
+          "npc": "VORDRED (NPC)",
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "(Grave)Rob Vordred",
+            "shopUrl": "https://aqwwiki.wikidot.com/grave-rob-vordred",
+            "npc": "VORDRED (NPC)",
+            "mapCommand": "/join stonewood",
+            "location": "Stonewood",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [
+              "Must have completed the 'VOIDUMINANCE' quest to access this shop."
+            ],
+            "itemConditions": [],
+            "terminalQuestId": "vordred-s-quests:voiduminance",
+            "terminalQuestName": "VOIDUMINANCE"
           }
         }
       ],
@@ -209396,13 +209956,23 @@
           },
           "location": "(Grave)Rob Vordred - Stonewood",
           "description": "0 ACs · (Grave)Rob Vordred - Stonewood",
-          "mapCommand": null,
+          "mapCommand": "/join stonewood",
           "steps": [],
           "materialTree": null,
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/vordred-s-armor",
               "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/vordred-s-quests",
+              "label": "AQW Wiki · Quest chain",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/grave-rob-vordred",
+              "label": "AQW Wiki · Shop",
               "sourceType": "wiki"
             }
           ],
@@ -209429,8 +209999,16 @@
             }
           ],
           "insigniaSources": [],
-          "questWorkflowIds": [],
-          "questFinishIds": [],
+          "questWorkflowIds": [
+            "vordred-s-quests:skulls",
+            "vordred-s-quests:more-skulls",
+            "vordred-s-quests:more-skulls-on-the-skulls",
+            "vordred-s-quests:more-skulls-on-those-skulls",
+            "vordred-s-quests:voiduminance"
+          ],
+          "questFinishIds": [
+            "vordred-s-quests:voiduminance"
+          ],
           "operationGroups": [],
           "completionTasks": [
             {
@@ -209438,16 +210016,16 @@
               "quest": null,
               "title": "Vordred's Armor",
               "source": "https://aqwwiki.wikidot.com/vordred-s-armor",
-              "npc": null,
+              "npc": "VORDRED (NPC)",
               "location": "(Grave)Rob Vordred - Stonewood",
-              "map": null,
+              "map": "/join stonewood",
               "shop": "(Grave)Rob Vordred",
               "purchase": {
                 "amount": 0,
                 "currency": "ACs"
               },
               "preconditions": [
-                "Note: Must have completed the 'VOIDUMINANCE' quest to access this shop."
+                "Must have completed the 'VOIDUMINANCE' quest to access this shop."
               ],
               "requirements": [],
               "rows": [],
@@ -209456,7 +210034,38 @@
             }
           ],
           "materialTotalsComplete": false,
-          "questGraph": [],
+          "questGraph": [
+            {
+              "questId": "vordred-s-quests:skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:more-skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:more-skulls-on-the-skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:more-skulls-on-those-skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:voiduminance",
+              "role": "directAcquisition",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            }
+          ],
           "storyPrerequisites": [],
           "directMaterials": [],
           "acquisitionDefinitionIds": [],
@@ -209466,6 +210075,25 @@
             "gaps": [],
             "materials": [],
             "equivalentCosts": []
+          },
+          "npc": "VORDRED (NPC)",
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "(Grave)Rob Vordred",
+            "shopUrl": "https://aqwwiki.wikidot.com/grave-rob-vordred",
+            "npc": "VORDRED (NPC)",
+            "mapCommand": "/join stonewood",
+            "location": "Stonewood",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [
+              "Must have completed the 'VOIDUMINANCE' quest to access this shop."
+            ],
+            "itemConditions": [],
+            "terminalQuestId": "vordred-s-quests:voiduminance",
+            "terminalQuestName": "VOIDUMINANCE"
           }
         }
       ],
@@ -209708,13 +210336,23 @@
           },
           "location": "(Grave)Rob Vordred - Stonewood",
           "description": "0 ACs · (Grave)Rob Vordred - Stonewood",
-          "mapCommand": null,
+          "mapCommand": "/join stonewood",
           "steps": [],
           "materialTree": null,
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/vordred-s-chestpiece",
               "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/vordred-s-quests",
+              "label": "AQW Wiki · Quest chain",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/grave-rob-vordred",
+              "label": "AQW Wiki · Shop",
               "sourceType": "wiki"
             }
           ],
@@ -209741,8 +210379,16 @@
             }
           ],
           "insigniaSources": [],
-          "questWorkflowIds": [],
-          "questFinishIds": [],
+          "questWorkflowIds": [
+            "vordred-s-quests:skulls",
+            "vordred-s-quests:more-skulls",
+            "vordred-s-quests:more-skulls-on-the-skulls",
+            "vordred-s-quests:more-skulls-on-those-skulls",
+            "vordred-s-quests:voiduminance"
+          ],
+          "questFinishIds": [
+            "vordred-s-quests:voiduminance"
+          ],
           "operationGroups": [],
           "completionTasks": [
             {
@@ -209750,16 +210396,16 @@
               "quest": null,
               "title": "Vordred's Chestpiece",
               "source": "https://aqwwiki.wikidot.com/vordred-s-chestpiece",
-              "npc": null,
+              "npc": "VORDRED (NPC)",
               "location": "(Grave)Rob Vordred - Stonewood",
-              "map": null,
+              "map": "/join stonewood",
               "shop": "(Grave)Rob Vordred",
               "purchase": {
                 "amount": 0,
                 "currency": "ACs"
               },
               "preconditions": [
-                "Note: Must have completed the 'VOIDUMINANCE' quest to access this shop."
+                "Must have completed the 'VOIDUMINANCE' quest to access this shop."
               ],
               "requirements": [],
               "rows": [],
@@ -209768,7 +210414,38 @@
             }
           ],
           "materialTotalsComplete": false,
-          "questGraph": [],
+          "questGraph": [
+            {
+              "questId": "vordred-s-quests:skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:more-skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:more-skulls-on-the-skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:more-skulls-on-those-skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:voiduminance",
+              "role": "directAcquisition",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            }
+          ],
           "storyPrerequisites": [],
           "directMaterials": [],
           "acquisitionDefinitionIds": [],
@@ -209778,6 +210455,25 @@
             "gaps": [],
             "materials": [],
             "equivalentCosts": []
+          },
+          "npc": "VORDRED (NPC)",
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "(Grave)Rob Vordred",
+            "shopUrl": "https://aqwwiki.wikidot.com/grave-rob-vordred",
+            "npc": "VORDRED (NPC)",
+            "mapCommand": "/join stonewood",
+            "location": "Stonewood",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [
+              "Must have completed the 'VOIDUMINANCE' quest to access this shop."
+            ],
+            "itemConditions": [],
+            "terminalQuestId": "vordred-s-quests:voiduminance",
+            "terminalQuestName": "VOIDUMINANCE"
           }
         }
       ],
@@ -209977,13 +210673,23 @@
           },
           "location": "(Grave)Rob Vordred - Stonewood",
           "description": "0 ACs · (Grave)Rob Vordred - Stonewood",
-          "mapCommand": null,
+          "mapCommand": "/join stonewood",
           "steps": [],
           "materialTree": null,
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/vordred-s-helm",
               "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/vordred-s-quests",
+              "label": "AQW Wiki · Quest chain",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/grave-rob-vordred",
+              "label": "AQW Wiki · Shop",
               "sourceType": "wiki"
             }
           ],
@@ -210010,8 +210716,16 @@
             }
           ],
           "insigniaSources": [],
-          "questWorkflowIds": [],
-          "questFinishIds": [],
+          "questWorkflowIds": [
+            "vordred-s-quests:skulls",
+            "vordred-s-quests:more-skulls",
+            "vordred-s-quests:more-skulls-on-the-skulls",
+            "vordred-s-quests:more-skulls-on-those-skulls",
+            "vordred-s-quests:voiduminance"
+          ],
+          "questFinishIds": [
+            "vordred-s-quests:voiduminance"
+          ],
           "operationGroups": [],
           "completionTasks": [
             {
@@ -210019,16 +210733,16 @@
               "quest": null,
               "title": "Vordred's Helm",
               "source": "https://aqwwiki.wikidot.com/vordred-s-helm",
-              "npc": null,
+              "npc": "VORDRED (NPC)",
               "location": "(Grave)Rob Vordred - Stonewood",
-              "map": null,
+              "map": "/join stonewood",
               "shop": "(Grave)Rob Vordred",
               "purchase": {
                 "amount": 0,
                 "currency": "ACs"
               },
               "preconditions": [
-                "Note: Must have completed the 'VOIDUMINANCE' quest to access this shop."
+                "Must have completed the 'VOIDUMINANCE' quest to access this shop."
               ],
               "requirements": [],
               "rows": [],
@@ -210037,7 +210751,38 @@
             }
           ],
           "materialTotalsComplete": false,
-          "questGraph": [],
+          "questGraph": [
+            {
+              "questId": "vordred-s-quests:skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:more-skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:more-skulls-on-the-skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:more-skulls-on-those-skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:voiduminance",
+              "role": "directAcquisition",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            }
+          ],
           "storyPrerequisites": [],
           "directMaterials": [],
           "acquisitionDefinitionIds": [],
@@ -210047,6 +210792,25 @@
             "gaps": [],
             "materials": [],
             "equivalentCosts": []
+          },
+          "npc": "VORDRED (NPC)",
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "(Grave)Rob Vordred",
+            "shopUrl": "https://aqwwiki.wikidot.com/grave-rob-vordred",
+            "npc": "VORDRED (NPC)",
+            "mapCommand": "/join stonewood",
+            "location": "Stonewood",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [
+              "Must have completed the 'VOIDUMINANCE' quest to access this shop."
+            ],
+            "itemConditions": [],
+            "terminalQuestId": "vordred-s-quests:voiduminance",
+            "terminalQuestName": "VOIDUMINANCE"
           }
         }
       ],
@@ -210245,13 +211009,23 @@
           },
           "location": "(Grave)Rob Vordred - Stonewood",
           "description": "0 ACs · (Grave)Rob Vordred - Stonewood",
-          "mapCommand": null,
+          "mapCommand": "/join stonewood",
           "steps": [],
           "materialTree": null,
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/vordred-s-cape",
               "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/vordred-s-quests",
+              "label": "AQW Wiki · Quest chain",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/grave-rob-vordred",
+              "label": "AQW Wiki · Shop",
               "sourceType": "wiki"
             }
           ],
@@ -210278,8 +211052,16 @@
             }
           ],
           "insigniaSources": [],
-          "questWorkflowIds": [],
-          "questFinishIds": [],
+          "questWorkflowIds": [
+            "vordred-s-quests:skulls",
+            "vordred-s-quests:more-skulls",
+            "vordred-s-quests:more-skulls-on-the-skulls",
+            "vordred-s-quests:more-skulls-on-those-skulls",
+            "vordred-s-quests:voiduminance"
+          ],
+          "questFinishIds": [
+            "vordred-s-quests:voiduminance"
+          ],
           "operationGroups": [],
           "completionTasks": [
             {
@@ -210287,16 +211069,16 @@
               "quest": null,
               "title": "Vordred's Cape",
               "source": "https://aqwwiki.wikidot.com/vordred-s-cape",
-              "npc": null,
+              "npc": "VORDRED (NPC)",
               "location": "(Grave)Rob Vordred - Stonewood",
-              "map": null,
+              "map": "/join stonewood",
               "shop": "(Grave)Rob Vordred",
               "purchase": {
                 "amount": 0,
                 "currency": "ACs"
               },
               "preconditions": [
-                "Note: Must have completed the 'VOIDUMINANCE' quest to access this shop."
+                "Must have completed the 'VOIDUMINANCE' quest to access this shop."
               ],
               "requirements": [],
               "rows": [],
@@ -210305,7 +211087,38 @@
             }
           ],
           "materialTotalsComplete": false,
-          "questGraph": [],
+          "questGraph": [
+            {
+              "questId": "vordred-s-quests:skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:more-skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:more-skulls-on-the-skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:more-skulls-on-those-skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:voiduminance",
+              "role": "directAcquisition",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            }
+          ],
           "storyPrerequisites": [],
           "directMaterials": [],
           "acquisitionDefinitionIds": [],
@@ -210315,6 +211128,25 @@
             "gaps": [],
             "materials": [],
             "equivalentCosts": []
+          },
+          "npc": "VORDRED (NPC)",
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "(Grave)Rob Vordred",
+            "shopUrl": "https://aqwwiki.wikidot.com/grave-rob-vordred",
+            "npc": "VORDRED (NPC)",
+            "mapCommand": "/join stonewood",
+            "location": "Stonewood",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [
+              "Must have completed the 'VOIDUMINANCE' quest to access this shop."
+            ],
+            "itemConditions": [],
+            "terminalQuestId": "vordred-s-quests:voiduminance",
+            "terminalQuestName": "VOIDUMINANCE"
           }
         }
       ],
@@ -215965,7 +216797,7 @@
           },
           "location": "Fiend Shard (Shop) - Prime Fiend Shard",
           "description": "0 ACs · Fiend Shard (Shop) - Prime Fiend Shard",
-          "mapCommand": null,
+          "mapCommand": "/join fiendshard",
           "steps": [
             "Hoàn thành chuỗi Prime Fiend Shard đến The Fiend Shard's Finale. Quest cuối yêu cầu Level 100 và sở hữu Void Highlord; Class này không bị tiêu hao.",
             "Mua Celestial Blade Of Judgement với giá 0 AC tại Fiend Shard Shop."
@@ -216016,60 +216848,31 @@
             "fiend-shard-s-quests:grow-the-fiend-shard",
             "fiend-shard-s-quests:evolve-the-fiend-shard",
             "fiend-shard-s-quests:the-fiend-shard-s-demand",
+            "death-s-head-s-quest:beyond-the-portal",
             "void-highlord-s-quest:void-highlord-s-challenge",
             "fiend-shard-s-quests:the-fiend-shard-s-finale"
           ],
           "questFinishIds": [
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:the-fiend-shard-s-demand",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:feed-the-fiend-shard",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:the-fiend-shard-s-demand",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:feed-the-fiend-shard",
-            "fiend-shard-s-quests:the-fiend-shard-s-demand",
-            "fiend-shard-s-quests:feed-the-fiend-shard",
-            "fiend-shard-s-quests:the-fiend-shard-s-demand",
-            "fiend-shard-s-quests:feed-the-fiend-shard",
-            "fiend-shard-s-quests:feed-the-fiend-shard",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:the-fiend-shard-s-demand",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:evolve-the-fiend-shard",
-            "fiend-shard-s-quests:grow-the-fiend-shard",
-            "fiend-shard-s-quests:evolve-the-fiend-shard",
-            "fiend-shard-s-quests:grow-the-fiend-shard",
-            "fiend-shard-s-quests:evolve-the-fiend-shard",
-            "fiend-shard-s-quests:evolve-the-fiend-shard",
-            "fiend-shard-s-quests:grow-the-fiend-shard",
-            "fiend-shard-s-quests:evolve-the-fiend-shard",
-            "fiend-shard-s-quests:grow-the-fiend-shard",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:the-fiend-shard-s-demand",
-            "fiend-shard-s-quests:evolve-the-fiend-shard",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:feed-the-fiend-shard",
-            "fiend-shard-s-quests:grow-the-fiend-shard"
+            "fiend-shard-s-quests:the-fiend-shard-s-finale"
           ],
           "operationGroups": [],
-          "npc": "Prime Fiend Shard",
+          "npc": "Fiend Shard (NPC)",
           "completionTasks": [
             {
               "id": "material-shop-celestial-blade-of-judgement:fiend-shard-shop:0",
               "quest": null,
               "title": "Celestial Blade of Judgement",
               "source": "https://aqwwiki.wikidot.com/celestial-blade-of-judgement",
-              "npc": null,
+              "npc": "Fiend Shard (NPC)",
               "location": "Fiend Shard (Shop) - Prime Fiend Shard",
-              "map": null,
+              "map": "/join fiendshard",
               "shop": "Fiend Shard (Shop)",
               "purchase": {
                 "amount": 0,
                 "currency": "ACs"
               },
               "preconditions": [
-                "Must have completed the 'The Fiend Shard's Finale' quest"
+                "Must have completed the 'The Fiend Shard's Finale' quest."
               ],
               "requirements": [],
               "rows": [],
@@ -216081,45 +216884,45 @@
           "questGraph": [
             {
               "questId": "fiend-shard-s-quests:feed-the-fiend-shard",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/fiend-shard-s-quests"
             },
             {
               "questId": "fiend-shard-s-quests:grow-the-fiend-shard",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/fiend-shard-s-quests"
             },
             {
               "questId": "fiend-shard-s-quests:evolve-the-fiend-shard",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/fiend-shard-s-quests"
             },
             {
               "questId": "fiend-shard-s-quests:the-fiend-shard-s-demand",
-              "role": "unlockCondition",
-              "display": "condition",
-              "source": "https://aqwwiki.wikidot.com/fiend-shard-s-quests"
-            },
-            {
-              "questId": "void-highlord-s-quest:void-highlord-s-challenge",
-              "role": "unlockCondition",
-              "display": "condition",
-              "source": "https://aqwwiki.wikidot.com/void-highlord-s-quest"
-            },
-            {
-              "questId": "fiend-shard-s-quests:the-fiend-shard-s-finale",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/fiend-shard-s-quests"
             },
             {
               "questId": "death-s-head-s-quest:beyond-the-portal",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/death-s-head-s-quest"
+            },
+            {
+              "questId": "void-highlord-s-quest:void-highlord-s-challenge",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/void-highlord-s-quest"
+            },
+            {
+              "questId": "fiend-shard-s-quests:the-fiend-shard-s-finale",
+              "role": "directAcquisition",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/fiend-shard-s-quests"
             }
           ],
           "storyPrerequisites": [
@@ -216169,6 +216972,24 @@
             "purchase": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/celestial-blade-of-judgement",
             "reason": "0 AC purchase after unlock; the Finale reagent graph and owned Void Highlord condition are separate."
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Fiend Shard (Shop)",
+            "shopUrl": null,
+            "npc": "Fiend Shard (NPC)",
+            "mapCommand": "/join fiendshard",
+            "location": "Fiend Shard (Shop) - Prime Fiend Shard",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [
+              "Must have completed the 'The Fiend Shard's Finale' quest."
+            ],
+            "itemConditions": [],
+            "terminalQuestId": "fiend-shard-s-quests:the-fiend-shard-s-finale",
+            "terminalQuestName": "The Fiend Shard's Finale"
           }
         }
       ],
@@ -216588,6 +217409,30 @@
             "directMaterials": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/fiend-shard-shop",
             "reason": "Purchase costs 0 AC. The Fiend Shard's Finale is an unlock requirement with its own recipe."
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Fiend Shard (Shop)",
+            "shopUrl": null,
+            "npc": "Prime Fiend Shard",
+            "mapCommand": null,
+            "location": "Fiend Shard (Shop) - Prime Fiend Shard",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'The Fiend Shard's Finale' quest",
+              "Must have completed the 'The Fiend Shard's Finale' quest to purchase.",
+              "Must have completed the 'The Fiend Shard's Demand' quest",
+              "Must have completed the 'Feed the Fiend Shard' quest",
+              "Must have completed the 'Evolve the Fiend Shard' quest",
+              "Must have completed the 'Grow the Fiend Shard' quest",
+              "Must have completed the 'Famiglia di Carcano' quest"
+            ],
+            "terminalQuestId": "fiend-shard-s-quests:the-fiend-shard-s-finale",
+            "terminalQuestName": "The Fiend Shard's Finale"
           }
         }
       ],
@@ -216998,6 +217843,30 @@
             "directMaterials": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/fiend-shard-shop",
             "reason": "Purchase costs 0 AC. The Fiend Shard's Finale is an unlock requirement with its own recipe."
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Fiend Shard (Shop)",
+            "shopUrl": null,
+            "npc": "Prime Fiend Shard",
+            "mapCommand": null,
+            "location": "Fiend Shard (Shop) - Prime Fiend Shard",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'The Fiend Shard's Finale' quest",
+              "Must have completed the 'The Fiend Shard's Finale' quest to purchase.",
+              "Must have completed the 'The Fiend Shard's Demand' quest",
+              "Must have completed the 'Feed the Fiend Shard' quest",
+              "Must have completed the 'Evolve the Fiend Shard' quest",
+              "Must have completed the 'Grow the Fiend Shard' quest",
+              "Must have completed the 'Famiglia di Carcano' quest"
+            ],
+            "terminalQuestId": "fiend-shard-s-quests:the-fiend-shard-s-finale",
+            "terminalQuestName": "The Fiend Shard's Finale"
           }
         }
       ],
@@ -217406,6 +218275,30 @@
             "directMaterials": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/fiend-shard-shop",
             "reason": "Purchase costs 0 AC. The Fiend Shard's Finale is an unlock requirement with its own recipe."
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Fiend Shard (Shop)",
+            "shopUrl": null,
+            "npc": "Prime Fiend Shard",
+            "mapCommand": null,
+            "location": "Fiend Shard (Shop) - Prime Fiend Shard",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'The Fiend Shard's Finale' quest",
+              "Must have completed the 'The Fiend Shard's Finale' quest to purchase.",
+              "Must have completed the 'The Fiend Shard's Demand' quest",
+              "Must have completed the 'Feed the Fiend Shard' quest",
+              "Must have completed the 'Evolve the Fiend Shard' quest",
+              "Must have completed the 'Grow the Fiend Shard' quest",
+              "Must have completed the 'Famiglia di Carcano' quest"
+            ],
+            "terminalQuestId": "fiend-shard-s-quests:the-fiend-shard-s-finale",
+            "terminalQuestName": "The Fiend Shard's Finale"
           }
         }
       ],
@@ -223613,6 +224506,24 @@
             "gaps": [],
             "materials": [],
             "equivalentCosts": []
+          },
+          "shopUnlock": {
+            "classification": "SHOP_UNLOCK_REQUIRED",
+            "shop": "Digital ArchFiend DoomLord (Shop)",
+            "shopUrl": null,
+            "npc": "Catalogue of Oddities",
+            "mapCommand": "/join curio",
+            "location": "Curiosities",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [
+              "Must have ArchFiend DoomLord in your inventory in order to purchase items from this shop."
+            ],
+            "itemConditions": [],
+            "terminalQuestId": null,
+            "terminalQuestName": null
           }
         }
       ],
@@ -223880,6 +224791,24 @@
             "gaps": [],
             "materials": [],
             "equivalentCosts": []
+          },
+          "shopUnlock": {
+            "classification": "SHOP_UNLOCK_REQUIRED",
+            "shop": "Digital ArchFiend DoomLord (Shop)",
+            "shopUrl": null,
+            "npc": "Catalogue of Oddities",
+            "mapCommand": "/join curio",
+            "location": "Curiosities",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [
+              "Must have ArchFiend DoomLord in your inventory in order to purchase items from this shop."
+            ],
+            "itemConditions": [],
+            "terminalQuestId": null,
+            "terminalQuestName": null
           }
         }
       ],
@@ -224151,6 +225080,24 @@
             "gaps": [],
             "materials": [],
             "equivalentCosts": []
+          },
+          "shopUnlock": {
+            "classification": "SHOP_UNLOCK_REQUIRED",
+            "shop": "Digital ArchFiend DoomLord (Shop)",
+            "shopUrl": null,
+            "npc": "Catalogue of Oddities",
+            "mapCommand": "/join curio",
+            "location": "Curiosities",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [
+              "Must have ArchFiend DoomLord in your inventory in order to purchase items from this shop."
+            ],
+            "itemConditions": [],
+            "terminalQuestId": null,
+            "terminalQuestName": null
           }
         }
       ],
@@ -257840,6 +258787,24 @@
             "questIngredients": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/chaos-avenger-class",
             "reason": "Mua với giá 0 AC. Nguyên liệu thuộc quest mở shop một lần cho cả bộ."
+          },
+          "shopUnlock": {
+            "classification": "ITEM_UNLOCK_REQUIRED",
+            "shop": "Chaos Avenger Class",
+            "shopUrl": null,
+            "npc": "Hero (NPC)",
+            "mapCommand": "/join championdrakath",
+            "location": "Chaos Avenger Class - Champion Drakath (Location)",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Đạt cấp 80 và hoàn thành quest Chaos Avenger Class một lần để mở shop cho cả bộ."
+            ],
+            "terminalQuestId": "hero-s-quests:chaos-avenger-class",
+            "terminalQuestName": "Chaos Avenger Class"
           }
         }
       ],
@@ -258169,6 +259134,24 @@
             "questIngredients": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/chaos-avenger-class",
             "reason": "Mua với giá 0 AC. Nguyên liệu thuộc quest mở shop một lần cho cả bộ."
+          },
+          "shopUnlock": {
+            "classification": "ITEM_UNLOCK_REQUIRED",
+            "shop": "Chaos Avenger Class",
+            "shopUrl": null,
+            "npc": "Hero (NPC)",
+            "mapCommand": "/join championdrakath",
+            "location": "Chaos Avenger Class - Champion Drakath (Location)",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Đạt cấp 80 và hoàn thành quest Chaos Avenger Class một lần để mở shop cho cả bộ."
+            ],
+            "terminalQuestId": "hero-s-quests:chaos-avenger-class",
+            "terminalQuestName": "Chaos Avenger Class"
           }
         }
       ],
@@ -258500,6 +259483,24 @@
             "questIngredients": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/chaos-avenger-class",
             "reason": "Mua với giá 0 AC. Nguyên liệu thuộc quest mở shop một lần cho cả bộ."
+          },
+          "shopUnlock": {
+            "classification": "ITEM_UNLOCK_REQUIRED",
+            "shop": "Chaos Avenger Class",
+            "shopUrl": null,
+            "npc": "Hero (NPC)",
+            "mapCommand": "/join championdrakath",
+            "location": "Chaos Avenger Class - Champion Drakath (Location)",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Đạt cấp 80 và hoàn thành quest Chaos Avenger Class một lần để mở shop cho cả bộ."
+            ],
+            "terminalQuestId": "hero-s-quests:chaos-avenger-class",
+            "terminalQuestName": "Chaos Avenger Class"
           }
         }
       ],
@@ -258832,6 +259833,24 @@
             "questIngredients": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/chaos-avenger-class",
             "reason": "Mua với giá 0 AC. Nguyên liệu thuộc quest mở shop một lần cho cả bộ."
+          },
+          "shopUnlock": {
+            "classification": "ITEM_UNLOCK_REQUIRED",
+            "shop": "Chaos Avenger Class",
+            "shopUrl": null,
+            "npc": "Hero (NPC)",
+            "mapCommand": "/join championdrakath",
+            "location": "Chaos Avenger Class - Champion Drakath (Location)",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Đạt cấp 80 và hoàn thành quest Chaos Avenger Class một lần để mở shop cho cả bộ."
+            ],
+            "terminalQuestId": "hero-s-quests:chaos-avenger-class",
+            "terminalQuestName": "Chaos Avenger Class"
           }
         }
       ],
@@ -259159,6 +260178,24 @@
             "questIngredients": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/chaos-avenger-class",
             "reason": "Mua với giá 0 AC. Nguyên liệu thuộc quest mở shop một lần cho cả bộ."
+          },
+          "shopUnlock": {
+            "classification": "ITEM_UNLOCK_REQUIRED",
+            "shop": "Chaos Avenger Class",
+            "shopUrl": null,
+            "npc": "Hero (NPC)",
+            "mapCommand": "/join championdrakath",
+            "location": "Chaos Avenger Class - Champion Drakath (Location)",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Đạt cấp 80 và hoàn thành quest Chaos Avenger Class một lần để mở shop cho cả bộ."
+            ],
+            "terminalQuestId": "hero-s-quests:chaos-avenger-class",
+            "terminalQuestName": "Chaos Avenger Class"
           }
         }
       ],
@@ -259486,6 +260523,24 @@
             "questIngredients": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/chaos-avenger-class",
             "reason": "Mua với giá 0 AC. Nguyên liệu thuộc quest mở shop một lần cho cả bộ."
+          },
+          "shopUnlock": {
+            "classification": "ITEM_UNLOCK_REQUIRED",
+            "shop": "Chaos Avenger Class",
+            "shopUrl": null,
+            "npc": "Hero (NPC)",
+            "mapCommand": "/join championdrakath",
+            "location": "Chaos Avenger Class - Champion Drakath (Location)",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Đạt cấp 80 và hoàn thành quest Chaos Avenger Class một lần để mở shop cho cả bộ."
+            ],
+            "terminalQuestId": "hero-s-quests:chaos-avenger-class",
+            "terminalQuestName": "Chaos Avenger Class"
           }
         }
       ],
@@ -259814,6 +260869,24 @@
             "questIngredients": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/chaos-avenger-class",
             "reason": "Mua với giá 0 AC. Nguyên liệu thuộc quest mở shop một lần cho cả bộ."
+          },
+          "shopUnlock": {
+            "classification": "ITEM_UNLOCK_REQUIRED",
+            "shop": "Chaos Avenger Class",
+            "shopUrl": null,
+            "npc": "Hero (NPC)",
+            "mapCommand": "/join championdrakath",
+            "location": "Chaos Avenger Class - Champion Drakath (Location)",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Đạt cấp 80 và hoàn thành quest Chaos Avenger Class một lần để mở shop cho cả bộ."
+            ],
+            "terminalQuestId": "hero-s-quests:chaos-avenger-class",
+            "terminalQuestName": "Chaos Avenger Class"
           }
         }
       ],
@@ -260174,6 +261247,24 @@
             "purchase": "not_applicable",
             "reason": "Direct 0 AC purchase; unlock quest requirements are separate from item recipe.",
             "source": "https://aqwwiki.wikidot.com/archpaladin-0-ac"
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "ArchPaladin Shop",
+            "shopUrl": null,
+            "npc": "Artix (NPC)",
+            "mapCommand": "/join darkthronehub",
+            "location": "Throne of Darkness Hub",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'Sacred Magic: Eden' quest"
+            ],
+            "terminalQuestId": "artix-s-quests:sacred-magic-eden",
+            "terminalQuestName": "Sacred Magic: Eden"
           }
         }
       ],
@@ -260435,7 +261526,7 @@
           },
           "location": "Alteon's Gear - Termina Temple",
           "description": "Hoàn thành Echo of the King rồi nhận class với 0 AC tại Alteon’s Gear của Queen Victoria Alteon ở Termina Temple.",
-          "mapCommand": null,
+          "mapCommand": "/join terminatemple",
           "steps": [],
           "materialTree": null,
           "sources": [
@@ -260447,6 +261538,11 @@
             {
               "url": "https://aqwwiki.wikidot.com/alteon-s-gear",
               "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/queen-victoria-alteon-s-quests",
+              "label": "AQW Wiki · Quest chain",
               "sourceType": "wiki"
             }
           ],
@@ -260473,8 +261569,13 @@
             }
           ],
           "insigniaSources": [],
-          "questWorkflowIds": [],
-          "questFinishIds": [],
+          "questWorkflowIds": [
+            "tara-s-quests:tell-tale-heart",
+            "queen-victoria-alteon-s-quests:echo-of-the-king"
+          ],
+          "questFinishIds": [
+            "queen-victoria-alteon-s-quests:echo-of-the-king"
+          ],
           "operationGroups": [],
           "completionTasks": [
             {
@@ -260482,16 +261583,17 @@
               "quest": null,
               "title": "King's Echo",
               "source": "https://aqwwiki.wikidot.com/king-s-echo",
-              "npc": null,
+              "npc": "Queen Victoria Alteon",
               "location": "Alteon's Gear - Termina Temple",
-              "map": null,
+              "map": "/join terminatemple",
               "shop": "Alteon's Gear",
               "purchase": {
                 "amount": 0,
                 "currency": "ACs"
               },
               "preconditions": [
-                "Note: Must have completed the 'Echo of the King' quest to access this shop."
+                "Must be Level 80+ and Rank 10 Good (per Termina Temple questline).",
+                "Must have completed the 'Echo of the King' quest to purchase."
               ],
               "requirements": [],
               "rows": [],
@@ -260500,7 +261602,20 @@
             }
           ],
           "materialTotalsComplete": false,
-          "questGraph": [],
+          "questGraph": [
+            {
+              "questId": "tara-s-quests:tell-tale-heart",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/tara-s-quests"
+            },
+            {
+              "questId": "queen-victoria-alteon-s-quests:echo-of-the-king",
+              "role": "directAcquisition",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/queen-victoria-alteon-s-quests"
+            }
+          ],
           "storyPrerequisites": [],
           "directMaterials": [],
           "acquisitionDefinitionIds": [],
@@ -260516,7 +261631,28 @@
               "value": "Hoàn thành Echo of the King.",
               "source": "https://aqwwiki.wikidot.com/alteon-s-gear"
             }
-          ]
+          ],
+          "npc": "Queen Victoria Alteon",
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Alteon's Gear",
+            "shopUrl": "https://aqwwiki.wikidot.com/alteon-s-gear",
+            "npc": "Queen Victoria Alteon",
+            "mapCommand": "/join terminatemple",
+            "location": "Termina Temple",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [
+              "Must be Level 80+ and Rank 10 Good (per Termina Temple questline)."
+            ],
+            "itemConditions": [
+              "Must have completed the 'Echo of the King' quest to purchase."
+            ],
+            "terminalQuestId": "queen-victoria-alteon-s-quests:echo-of-the-king",
+            "terminalQuestName": "Echo of the King"
+          }
         }
       ],
       "regions": [],
@@ -261177,13 +262313,23 @@
           },
           "location": "Verus DoomKnight (Shop) - Termina Temple",
           "description": "0 ACs · Verus DoomKnight (Shop) - Termina Temple",
-          "mapCommand": null,
+          "mapCommand": "/join terminatemple",
           "steps": [],
           "materialTree": null,
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/verus-doomknight-class",
               "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests",
+              "label": "AQW Wiki · Quest chain",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/verus-doomknight-shop",
+              "label": "AQW Wiki · Shop",
               "sourceType": "wiki"
             }
           ],
@@ -261210,8 +262356,19 @@
             }
           ],
           "insigniaSources": [],
-          "questWorkflowIds": [],
-          "questFinishIds": [],
+          "questWorkflowIds": [
+            "a-mysterious-stranger-s-quests:body-soul-and-domination",
+            "a-mysterious-stranger-s-quests:of-the-same-cloak",
+            "a-mysterious-stranger-s-quests:refracted-light",
+            "a-mysterious-stranger-s-quests:life-carve",
+            "a-mysterious-stranger-s-quests:soul-fracture",
+            "a-mysterious-stranger-s-quests:doom-spikes",
+            "a-mysterious-stranger-s-quests:necrotic-blade",
+            "a-mysterious-stranger-s-quests:unleash-doom"
+          ],
+          "questFinishIds": [
+            "a-mysterious-stranger-s-quests:unleash-doom"
+          ],
           "operationGroups": [],
           "completionTasks": [
             {
@@ -261219,25 +262376,17 @@
               "quest": null,
               "title": "Verus DoomKnight (Class)",
               "source": "https://aqwwiki.wikidot.com/verus-doomknight-class",
-              "npc": null,
+              "npc": "A Mysterious Stranger",
               "location": "Verus DoomKnight (Shop) - Termina Temple",
-              "map": null,
+              "map": "/join terminatemple",
               "shop": "Verus DoomKnight (Shop)",
               "purchase": {
                 "amount": 0,
                 "currency": "ACs"
               },
               "preconditions": [
-                "Must have completed the 'Unleash Doom' quest",
-                "Must have completed the 'Unleash Doom' quest to purchase.",
-                "Note: Must be Level 40+ to access this shop.",
-                "Must have completed the 'Necrotic Blade' quest",
-                "Must have completed the 'Refracted Light' quest",
-                "Must have completed the 'Life Carve' quest",
-                "Must have completed the 'Doom Spikes' quest",
-                "Must have completed the 'Soul Fracture' quest",
-                "Must have completed the 'Body, Soul and, Domination' quest",
-                "Must have completed the 'Of the Same Cloak' quest"
+                "Must be Level 40+ to access this shop.",
+                "Must have completed the 'Unleash Doom' quest to purchase."
               ],
               "requirements": [],
               "rows": [],
@@ -261246,7 +262395,56 @@
             }
           ],
           "materialTotalsComplete": false,
-          "questGraph": [],
+          "questGraph": [
+            {
+              "questId": "a-mysterious-stranger-s-quests:body-soul-and-domination",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+            },
+            {
+              "questId": "a-mysterious-stranger-s-quests:of-the-same-cloak",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+            },
+            {
+              "questId": "a-mysterious-stranger-s-quests:refracted-light",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+            },
+            {
+              "questId": "a-mysterious-stranger-s-quests:life-carve",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+            },
+            {
+              "questId": "a-mysterious-stranger-s-quests:soul-fracture",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+            },
+            {
+              "questId": "a-mysterious-stranger-s-quests:doom-spikes",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+            },
+            {
+              "questId": "a-mysterious-stranger-s-quests:necrotic-blade",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+            },
+            {
+              "questId": "a-mysterious-stranger-s-quests:unleash-doom",
+              "role": "directAcquisition",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/a-mysterious-stranger-s-quests"
+            }
+          ],
           "storyPrerequisites": [],
           "directMaterials": [],
           "acquisitionDefinitionIds": [],
@@ -261256,6 +262454,27 @@
             "gaps": [],
             "materials": [],
             "equivalentCosts": []
+          },
+          "npc": "A Mysterious Stranger",
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Verus DoomKnight (Shop)",
+            "shopUrl": "https://aqwwiki.wikidot.com/verus-doomknight-shop",
+            "npc": "A Mysterious Stranger",
+            "mapCommand": "/join terminatemple",
+            "location": "Termina Temple",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [
+              "Must be Level 40+ to access this shop."
+            ],
+            "itemConditions": [
+              "Must have completed the 'Unleash Doom' quest to purchase."
+            ],
+            "terminalQuestId": "a-mysterious-stranger-s-quests:unleash-doom",
+            "terminalQuestName": "Unleash Doom"
           }
         }
       ],
@@ -265012,6 +266231,24 @@
             "purchase": "not_applicable",
             "reason": "Direct 0 AC purchase; unlock quest requirements are separate from item recipe.",
             "source": "https://aqwwiki.wikidot.com/arcana-invoker"
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Arcana Invoker Class Shop",
+            "shopUrl": null,
+            "npc": "Arcana Particle (NPC)",
+            "mapCommand": "/join arcana",
+            "location": "Arcana (Location)",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'Endless Beginning, Final Ends' quest"
+            ],
+            "terminalQuestId": "arcana-particle-s-quests:endless-beginning-final-ends",
+            "terminalQuestName": "Endless Beginning, Final Ends"
           }
         }
       ],
@@ -265391,6 +266628,24 @@
             "purchase": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/chaos-avenger",
             "reason": "Purchase 0 AC after unlock quest; six unlock ingredients are not the shop recipe."
+          },
+          "shopUnlock": {
+            "classification": "ITEM_UNLOCK_REQUIRED",
+            "shop": "Chaos Avenger Class",
+            "shopUrl": null,
+            "npc": "Hero (NPC)",
+            "mapCommand": "/join championdrakath",
+            "location": "Chaos Avenger Class - Champion Drakath (Location)",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Must have completed the 'Chaos Avenger Class' quest"
+            ],
+            "terminalQuestId": "hero-s-quests:chaos-avenger-class",
+            "terminalQuestName": "Chaos Avenger Class"
           }
         }
       ],
@@ -266127,13 +267382,23 @@
           },
           "location": "Martial Artist (Shop) - Haku Village",
           "description": "0 ACs · Martial Artist (Shop) - Haku Village",
-          "mapCommand": null,
+          "mapCommand": "/join hakuvillage",
           "steps": [],
           "materialTree": null,
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/martial-artist-class",
               "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/the-master-s-quests",
+              "label": "AQW Wiki · Quest chain",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/martial-artist-shop",
+              "label": "AQW Wiki · Shop",
               "sourceType": "wiki"
             }
           ],
@@ -266160,8 +267425,19 @@
             }
           ],
           "insigniaSources": [],
-          "questWorkflowIds": [],
-          "questFinishIds": [],
+          "questWorkflowIds": [
+            "the-master-s-quests:join-my-dojo",
+            "the-master-s-quests:500-punches-and-500-kicks",
+            "the-master-s-quests:deathly-slow-start",
+            "the-master-s-quests:discount-diploma",
+            "the-master-s-quests:one-million-miles-searching",
+            "the-master-s-quests:ughhhhhh",
+            "the-master-s-quests:work-smarter-not-harder",
+            "the-master-s-quests:cheater-cheater"
+          ],
+          "questFinishIds": [
+            "the-master-s-quests:cheater-cheater"
+          ],
           "operationGroups": [],
           "completionTasks": [
             {
@@ -266169,16 +267445,17 @@
               "quest": null,
               "title": "Martial Artist (Class)",
               "source": "https://aqwwiki.wikidot.com/martial-artist-class",
-              "npc": null,
+              "npc": "The Master (NPC)",
               "location": "Martial Artist (Shop) - Haku Village",
-              "map": null,
+              "map": "/join hakuvillage",
               "shop": "Martial Artist (Shop)",
               "purchase": {
                 "amount": 0,
                 "currency": "ACs"
               },
               "preconditions": [
-                "Note: Must have completed the 'Cheater Cheater' quest to access this shop."
+                "Must be Level 65+ to complete the Dojo quest chain.",
+                "Must have completed the 'Cheater Cheater' quest to purchase."
               ],
               "requirements": [],
               "rows": [],
@@ -266187,7 +267464,56 @@
             }
           ],
           "materialTotalsComplete": false,
-          "questGraph": [],
+          "questGraph": [
+            {
+              "questId": "the-master-s-quests:join-my-dojo",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+            },
+            {
+              "questId": "the-master-s-quests:500-punches-and-500-kicks",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+            },
+            {
+              "questId": "the-master-s-quests:deathly-slow-start",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+            },
+            {
+              "questId": "the-master-s-quests:discount-diploma",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+            },
+            {
+              "questId": "the-master-s-quests:one-million-miles-searching",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+            },
+            {
+              "questId": "the-master-s-quests:ughhhhhh",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+            },
+            {
+              "questId": "the-master-s-quests:work-smarter-not-harder",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+            },
+            {
+              "questId": "the-master-s-quests:cheater-cheater",
+              "role": "directAcquisition",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/the-master-s-quests"
+            }
+          ],
           "storyPrerequisites": [],
           "directMaterials": [],
           "acquisitionDefinitionIds": [],
@@ -266197,6 +267523,27 @@
             "gaps": [],
             "materials": [],
             "equivalentCosts": []
+          },
+          "npc": "The Master (NPC)",
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Martial Artist (Shop)",
+            "shopUrl": "https://aqwwiki.wikidot.com/martial-artist-shop",
+            "npc": "The Master (NPC)",
+            "mapCommand": "/join hakuvillage",
+            "location": "Haku Village",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [
+              "Must be Level 65+ to complete the Dojo quest chain."
+            ],
+            "itemConditions": [
+              "Must have completed the 'Cheater Cheater' quest to purchase."
+            ],
+            "terminalQuestId": "the-master-s-quests:cheater-cheater",
+            "terminalQuestName": "Cheater Cheater"
           }
         }
       ],
@@ -267098,6 +268445,24 @@
             "gaps": [],
             "materials": [],
             "equivalentCosts": []
+          },
+          "shopUnlock": {
+            "classification": "OTHER_CONDITIONAL_UNLOCK",
+            "shop": "Mythic Elemental Warrior (Shop)",
+            "shopUrl": null,
+            "npc": null,
+            "mapCommand": null,
+            "location": "Book of Lore",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [],
+            "itemConditions": [
+              "Note: Must have purchased a membership or AC package worth $10 USD or more and redeemed this package at Account Management after August 2025."
+            ],
+            "terminalQuestId": null,
+            "terminalQuestName": null
           }
         }
       ],
@@ -282552,6 +283917,24 @@
               }
             ],
             "equivalentCosts": []
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Goated Shop",
+            "shopUrl": null,
+            "npc": "Hero (NPC)",
+            "mapCommand": null,
+            "location": "Goated Shop - Goat Field",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [
+              "Note: Must have completed either the 'Cheeseburger Lover' or 'Extended Vacation' quest to access this shop."
+            ],
+            "itemConditions": [],
+            "terminalQuestId": "hero-s-quests:extended-vacation",
+            "terminalQuestName": "Extended Vacation"
           }
         }
       ],
@@ -291655,13 +293038,23 @@
           },
           "location": "(Grave)Rob Vordred - Stonewood",
           "description": "0 ACs · (Grave)Rob Vordred - Stonewood",
-          "mapCommand": null,
+          "mapCommand": "/join stonewood",
           "steps": [],
           "materialTree": null,
           "sources": [
             {
               "url": "https://aqwwiki.wikidot.com/rolling-vordred-head",
               "label": "AQW Wiki",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/vordred-s-quests",
+              "label": "AQW Wiki · Quest chain",
+              "sourceType": "wiki"
+            },
+            {
+              "url": "https://aqwwiki.wikidot.com/grave-rob-vordred",
+              "label": "AQW Wiki · Shop",
               "sourceType": "wiki"
             }
           ],
@@ -291688,8 +293081,16 @@
             }
           ],
           "insigniaSources": [],
-          "questWorkflowIds": [],
-          "questFinishIds": [],
+          "questWorkflowIds": [
+            "vordred-s-quests:skulls",
+            "vordred-s-quests:more-skulls",
+            "vordred-s-quests:more-skulls-on-the-skulls",
+            "vordred-s-quests:more-skulls-on-those-skulls",
+            "vordred-s-quests:voiduminance"
+          ],
+          "questFinishIds": [
+            "vordred-s-quests:voiduminance"
+          ],
           "operationGroups": [],
           "completionTasks": [
             {
@@ -291697,16 +293098,16 @@
               "quest": null,
               "title": "Rolling Vordred Head",
               "source": "https://aqwwiki.wikidot.com/rolling-vordred-head",
-              "npc": null,
+              "npc": "VORDRED (NPC)",
               "location": "(Grave)Rob Vordred - Stonewood",
-              "map": null,
+              "map": "/join stonewood",
               "shop": "(Grave)Rob Vordred",
               "purchase": {
                 "amount": 0,
                 "currency": "ACs"
               },
               "preconditions": [
-                "Note: Must have completed the 'VOIDUMINANCE' quest to access this shop."
+                "Must have completed the 'VOIDUMINANCE' quest to access this shop."
               ],
               "requirements": [],
               "rows": [],
@@ -291715,7 +293116,38 @@
             }
           ],
           "materialTotalsComplete": false,
-          "questGraph": [],
+          "questGraph": [
+            {
+              "questId": "vordred-s-quests:skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:more-skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:more-skulls-on-the-skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:more-skulls-on-those-skulls",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            },
+            {
+              "questId": "vordred-s-quests:voiduminance",
+              "role": "directAcquisition",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/vordred-s-quests"
+            }
+          ],
           "storyPrerequisites": [],
           "directMaterials": [],
           "acquisitionDefinitionIds": [],
@@ -291725,6 +293157,25 @@
             "gaps": [],
             "materials": [],
             "equivalentCosts": []
+          },
+          "npc": "VORDRED (NPC)",
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "(Grave)Rob Vordred",
+            "shopUrl": "https://aqwwiki.wikidot.com/grave-rob-vordred",
+            "npc": "VORDRED (NPC)",
+            "mapCommand": "/join stonewood",
+            "location": "Stonewood",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [
+              "Must have completed the 'VOIDUMINANCE' quest to access this shop."
+            ],
+            "itemConditions": [],
+            "terminalQuestId": "vordred-s-quests:voiduminance",
+            "terminalQuestName": "VOIDUMINANCE"
           }
         }
       ],
@@ -295451,7 +296902,7 @@
           },
           "location": "Fiend Shard (Shop) - Prime Fiend Shard",
           "description": "0 ACs · Fiend Shard (Shop) - Prime Fiend Shard",
-          "mapCommand": null,
+          "mapCommand": "/join fiendshard",
           "steps": [
             "Hoàn thành chuỗi Prime Fiend Shard đến The Fiend Shard's Finale. Quest cuối yêu cầu Level 100 và sở hữu Void Highlord; Class này không bị tiêu hao.",
             "Mua Celestial Abyss Blade với giá 0 AC tại Fiend Shard Shop."
@@ -295502,60 +296953,31 @@
             "fiend-shard-s-quests:grow-the-fiend-shard",
             "fiend-shard-s-quests:evolve-the-fiend-shard",
             "fiend-shard-s-quests:the-fiend-shard-s-demand",
+            "death-s-head-s-quest:beyond-the-portal",
             "void-highlord-s-quest:void-highlord-s-challenge",
             "fiend-shard-s-quests:the-fiend-shard-s-finale"
           ],
           "questFinishIds": [
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:the-fiend-shard-s-demand",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:feed-the-fiend-shard",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:the-fiend-shard-s-demand",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:feed-the-fiend-shard",
-            "fiend-shard-s-quests:the-fiend-shard-s-demand",
-            "fiend-shard-s-quests:feed-the-fiend-shard",
-            "fiend-shard-s-quests:the-fiend-shard-s-demand",
-            "fiend-shard-s-quests:feed-the-fiend-shard",
-            "fiend-shard-s-quests:feed-the-fiend-shard",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:the-fiend-shard-s-demand",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:evolve-the-fiend-shard",
-            "fiend-shard-s-quests:grow-the-fiend-shard",
-            "fiend-shard-s-quests:evolve-the-fiend-shard",
-            "fiend-shard-s-quests:grow-the-fiend-shard",
-            "fiend-shard-s-quests:evolve-the-fiend-shard",
-            "fiend-shard-s-quests:evolve-the-fiend-shard",
-            "fiend-shard-s-quests:grow-the-fiend-shard",
-            "fiend-shard-s-quests:evolve-the-fiend-shard",
-            "fiend-shard-s-quests:grow-the-fiend-shard",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:the-fiend-shard-s-demand",
-            "fiend-shard-s-quests:evolve-the-fiend-shard",
-            "fiend-shard-s-quests:the-fiend-shard-s-finale",
-            "fiend-shard-s-quests:feed-the-fiend-shard",
-            "fiend-shard-s-quests:grow-the-fiend-shard"
+            "fiend-shard-s-quests:the-fiend-shard-s-finale"
           ],
           "operationGroups": [],
-          "npc": "Prime Fiend Shard",
+          "npc": "Fiend Shard (NPC)",
           "completionTasks": [
             {
               "id": "material-shop-celestial-abyss-blade:fiend-shard-shop:0",
               "quest": null,
               "title": "Celestial Abyss Blade",
               "source": "https://aqwwiki.wikidot.com/celestial-abyss-blade",
-              "npc": null,
+              "npc": "Fiend Shard (NPC)",
               "location": "Fiend Shard (Shop) - Prime Fiend Shard",
-              "map": null,
+              "map": "/join fiendshard",
               "shop": "Fiend Shard (Shop)",
               "purchase": {
                 "amount": 0,
                 "currency": "ACs"
               },
               "preconditions": [
-                "Must have completed the 'The Fiend Shard's Finale' quest"
+                "Must have completed the 'The Fiend Shard's Finale' quest."
               ],
               "requirements": [],
               "rows": [],
@@ -295567,45 +296989,45 @@
           "questGraph": [
             {
               "questId": "fiend-shard-s-quests:feed-the-fiend-shard",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/fiend-shard-s-quests"
             },
             {
               "questId": "fiend-shard-s-quests:grow-the-fiend-shard",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/fiend-shard-s-quests"
             },
             {
               "questId": "fiend-shard-s-quests:evolve-the-fiend-shard",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/fiend-shard-s-quests"
             },
             {
               "questId": "fiend-shard-s-quests:the-fiend-shard-s-demand",
-              "role": "unlockCondition",
-              "display": "condition",
-              "source": "https://aqwwiki.wikidot.com/fiend-shard-s-quests"
-            },
-            {
-              "questId": "void-highlord-s-quest:void-highlord-s-challenge",
-              "role": "unlockCondition",
-              "display": "condition",
-              "source": "https://aqwwiki.wikidot.com/void-highlord-s-quest"
-            },
-            {
-              "questId": "fiend-shard-s-quests:the-fiend-shard-s-finale",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/fiend-shard-s-quests"
             },
             {
               "questId": "death-s-head-s-quest:beyond-the-portal",
-              "role": "unlockCondition",
-              "display": "condition",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
               "source": "https://aqwwiki.wikidot.com/death-s-head-s-quest"
+            },
+            {
+              "questId": "void-highlord-s-quest:void-highlord-s-challenge",
+              "role": "shopUnlockPrerequisite",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/void-highlord-s-quest"
+            },
+            {
+              "questId": "fiend-shard-s-quests:the-fiend-shard-s-finale",
+              "role": "directAcquisition",
+              "display": "stepper",
+              "source": "https://aqwwiki.wikidot.com/fiend-shard-s-quests"
             }
           ],
           "storyPrerequisites": [
@@ -295655,6 +297077,24 @@
             "purchase": "not_applicable",
             "source": "https://aqwwiki.wikidot.com/celestial-abyss-blade",
             "reason": "0 AC purchase after unlock; the Finale reagent graph and owned Void Highlord condition are separate."
+          },
+          "shopUnlock": {
+            "classification": "QUEST_CHAIN_REQUIRED",
+            "shop": "Fiend Shard (Shop)",
+            "shopUrl": null,
+            "npc": "Fiend Shard (NPC)",
+            "mapCommand": "/join fiendshard",
+            "location": "Fiend Shard (Shop) - Prime Fiend Shard",
+            "purchase": {
+              "amount": 0,
+              "currency": "ACs"
+            },
+            "shopConditions": [
+              "Must have completed the 'The Fiend Shard's Finale' quest."
+            ],
+            "itemConditions": [],
+            "terminalQuestId": "fiend-shard-s-quests:the-fiend-shard-s-finale",
+            "terminalQuestName": "The Fiend Shard's Finale"
           }
         }
       ],

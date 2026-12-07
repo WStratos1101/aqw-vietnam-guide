@@ -1,0 +1,566 @@
+/* Thalu’neth — unified page-scoped stylesheet inheriting Ultra Codex tokens.
+   Consolidates legacy v6/v7/v9/v10/strategy overrides onto src/styles/ultra/codex.css. */
+
+.ultra-codex.thaluneth-page {
+  --ultra-border: color-mix(in srgb, var(--boss-accent) 45%, var(--u-bg));
+  color: var(--u-text);
+}
+
+.ultra-codex.thaluneth-page .enemy-notes {
+  display: none;
+}
+
+.ultra-codex.thaluneth-page .ultra-portrait-frame {
+  padding: 8px;
+}
+
+.thaluneth-page .thaluneth-lore {
+  text-align: justify;
+  overflow-wrap: break-word;
+}
+
+.thaluneth-page .thaluneth-dialogue {
+  margin-block: 0.75rem;
+}
+
+.thaluneth-page .thaluneth-dialogue summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.thaluneth-page .thaluneth-dialogue blockquote {
+  margin-inline: 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid currentColor;
+}
+
+.ultra-codex.thaluneth-page .ish-v7-equipment > .ultra-eyebrow {
+  margin-bottom: 9px;
+}
+
+.ultra-codex.thaluneth-page .ish-v7-equipment .ultra-quest-table {
+  margin-top: 14px;
+}
+
+.ultra-codex.thaluneth-page .ish-v7-equipment .ultra-quest > div:nth-child(2) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Battle inspection & phase control */
+.thaluneth-battle *,
+.thaluneth-battle *::before,
+.thaluneth-battle *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.thaluneth-battle button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.thaluneth-battle :is(button, summary, a):focus-visible {
+  outline: 2px solid var(--boss-accent);
+  outline-offset: 2px;
+}
+
+.thaluneth-battle .ish9-inspection {
+  margin-bottom: 60px;
+}
+
+.thaluneth-battle .ish9-inspection-inner {
+  padding: 26px clamp(14px, 2.1vw, 33px) 34px;
+}
+
+.thaluneth-battle .ish9-phase-container {
+  border: 1px solid var(--ultra-border);
+  background: var(--u-panel);
+  margin-bottom: 26px;
+}
+
+.thaluneth-battle .ish9-phase-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 5px;
+  border-bottom: 1px solid var(--thaluneth-secondary, var(--ultra-border));
+}
+
+.thaluneth-battle .ish9-phase-tabs button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 8px;
+  min-height: 64px;
+  border: 0;
+  background: transparent;
+  color: var(--u-text);
+  font-weight: 850;
+  line-height: 1.2;
+}
+
+.thaluneth-battle .ish9-phase-tabs button[aria-pressed="true"] {
+  background: var(--boss-accent);
+  color: var(--u-bg);
+}
+
+.thaluneth-battle .ish9-phase-tabs button > span {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.thaluneth-battle .ish9-phase-tabs strong {
+  font-size: 15px;
+}
+
+.thaluneth-battle .ish9-hp-inspection {
+  padding: 22px clamp(15px, 2vw, 26px);
+  line-height: 1.4;
+}
+
+.thaluneth-battle .ish9-hp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.thaluneth-battle .ish9-hp-top strong {
+  font-size: 24px;
+  font-weight: 850;
+}
+
+.thaluneth-battle .ish9-hp-top span {
+  font-size: 13px;
+  color: var(--u-muted);
+}
+
+.thaluneth-battle .ish9-hp-track {
+  height: 11px;
+  position: relative;
+  background: color-mix(in srgb, var(--boss-accent) 17%, var(--u-bg));
+  margin: 21px 0 8px;
+}
+
+.thaluneth-battle .ish9-hp-track > span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--boss-accent);
+}
+
+.thaluneth-battle .ish9-hp-track > i {
+  position: absolute;
+  height: 19px;
+  top: -4px;
+  width: 3px;
+  background: var(--u-text);
+  transform: translateX(-1px);
+}
+
+.thaluneth-battle .ish9-hp-labels {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  color: var(--u-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.thaluneth-battle .ish9-hp-labels b {
+  color: var(--u-text);
+}
+
+.thaluneth-battle .ish9-hp-inspection details {
+  margin-top: 15px;
+  border-top: 1px solid var(--ultra-border);
+}
+
+.thaluneth-battle .ish9-hp-inspection summary {
+  padding: 13px 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+}
+
+.thaluneth-battle .ish9-hp-inspection summary::-webkit-details-marker {
+  display: none;
+}
+
+.thaluneth-battle .ish9-hp-inspection details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.thaluneth-battle .ish9-hp-inspection details p {
+  font-size: 13px;
+  color: var(--u-muted);
+  line-height: 1.55;
+  margin: 10px 0 0;
+}
+
+/* EnemyInspection overrides */
+.thaluneth-battle .enemy-inspection {
+  margin: 0;
+}
+
+.thaluneth-battle .monster-selector {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.thaluneth-battle .monster-selector button {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  border: 1px solid var(--ultra-border);
+  background: var(--u-panel);
+  color: var(--u-text);
+  padding: 9px;
+}
+
+.thaluneth-battle .monster-selector button[aria-pressed="true"] {
+  border-color: var(--boss-accent);
+  border-bottom: 3px solid var(--boss-accent);
+}
+
+.thaluneth-battle .monster-selector button > span {
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.thaluneth-battle .monster-selector :is(img, svg) {
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.thaluneth-battle .monster-selector .ultra-game-art.compact {
+  width: 100%;
+  object-fit: contain;
+}
+
+.thaluneth-battle .monster-status-portrait:has(.ultra-game-art) {
+  width: min(260px, 45%);
+  max-width: 45%;
+}
+
+.thaluneth-battle .monster-status-portrait .ultra-game-art {
+  display: block;
+  height: auto;
+  object-fit: contain;
+}
+
+.thaluneth-battle .enemy-status-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.thaluneth-battle .enemy-status-card {
+  max-width: none;
+  width: 100%;
+  border: 1px solid var(--ultra-border);
+}
+
+.thaluneth-battle .enemy-skill-tabs {
+  display: flex;
+}
+
+.thaluneth-battle .enemy-skill-tabs button {
+  flex: 1;
+}
+
+.thaluneth-battle .enemy-skill-fields,
+.thaluneth-battle .enemy-skill-entry summary {
+  color: var(--u-text);
+}
+
+.thaluneth-progression-scroll {
+  max-inline-size: 100%;
+  overflow: auto;
+}
+
+.thaluneth-progression {
+  border-collapse: collapse;
+  inline-size: 100%;
+  min-inline-size: 29rem;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+
+.thaluneth-progression :is(th, td) {
+  border-block-end: 1px solid var(--ultra-border, currentColor);
+  padding: 0.4rem 0.65rem;
+}
+
+/* Combat strategy & mechanic diagrams (aligned to codex.css tokens) */
+.th-strategy {
+  --th-surface: var(--u-panel);
+  --th-raised: var(--ultra-raised);
+  --th-ink: var(--u-text);
+  --th-muted: var(--u-muted);
+  --th-line: var(--ultra-border);
+  --th-accent: var(--boss-accent);
+  --th-danger: var(--ultra-danger);
+  --th-valid: #156044;
+  --th-risk: #705014;
+  color: var(--th-ink);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  min-width: 0;
+}
+
+html[data-theme="dark"] .th-strategy {
+  --th-valid: #7dd9ae;
+  --th-risk: #f5c676;
+}
+
+.th-strategy :is(p, li, dd) { color: var(--th-ink); text-align: start; }
+.th-strategy :is(.th-muted, small) { color: var(--th-muted); }
+.th-strategy :is(h3, h4, h5) { color: var(--th-ink); line-height: 1.25; margin: 0 0 12px; }
+.th-strategy h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
+.th-strategy h4 { font-size: 1.12rem; }
+.th-strategy p { margin: 8px 0; max-width: 76ch; }
+.th-strategy svg { width: 17px; height: 17px; stroke-width: 1.5; flex: none; vertical-align: -3px; }
+.th-strategy .th-section { min-width: 0; border-top: 1px solid var(--th-line); margin-top: 24px; padding-top: 20px; }
+
+.th-strategy :is(button, select) {
+  border: 1px solid var(--th-line);
+  border-radius: 2px;
+  background: var(--th-surface);
+  color: var(--th-ink);
+  padding: 8px 12px;
+  min-height: 44px;
+  font: inherit;
+  max-width: 100%;
+}
+
+.th-strategy :is(a, button, select, summary, [tabindex]):focus-visible { outline: 2px solid var(--th-accent); outline-offset: 2px; }
+.th-strategy button:hover { background: var(--th-raised); }
+.th-strategy button[aria-pressed="true"] { background: var(--th-raised); border-color: var(--th-accent); color: var(--th-accent); }
+.th-strategy a { color: var(--th-accent); text-decoration: underline; text-underline-offset: 3px; }
+
+.th-strategy-picks,
+.th-facts,
+.th-team-grid,
+.th-branches {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.th-strategy-picks > button { display: flex; gap: 12px; align-items: flex-start; text-align: start; padding: 16px; }
+.th-strategy-picks > button > span { display: grid; gap: 4px; flex: 1; }
+.th-strategy-picks strong { font-size: 1.25rem; }
+.th-strategy-picks b { font-weight: 600; }
+
+.th-priorities,
+.th-card-actions,
+.th-chain,
+.th-arena ul {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0;
+}
+
+.th-priorities,
+.th-inline-picks { display: flex; flex-wrap: wrap; gap: 8px; }
+.th-priorities li { display: inline-flex; gap: 8px; align-items: center; margin-inline-end: 12px; }
+.th-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.th-facts > div { padding-block: 8px; border-bottom: 1px solid var(--th-line); }
+.th-strategy :is(dt, h5) { font-weight: 650; }
+.th-strategy dd { margin: 4px 0 0; }
+.th-team-grid { margin-top: 16px; }
+
+.th-strategy .tactical-card { background: var(--th-surface); border-color: var(--th-line); }
+.th-strategy .tactical-card.is-selected { border-color: var(--th-accent); }
+.th-strategy .tactical-card .formation-primary { background: transparent; border: 0; }
+.th-strategy .tactical-card .formation-primary[aria-pressed="true"] { color: var(--th-ink); }
+.th-strategy .th-card-actions { color: var(--th-muted); font-size: 12px; padding-inline: 12px; margin: 0 0 8px; }
+.th-strategy .tactical-rotation-header :is(h4, span) { margin: 0; }
+.th-strategy .tactical-rotation-header span { font-size: 13px; color: var(--th-muted); }
+.th-strategy .tactical-rotation-sequence .ability-icon { background: var(--th-surface); }
+.th-strategy .tactical-rotation-sequence button > span:last-child { background: var(--th-raised); }
+
+.th-table-scroll { overflow-x: auto; max-width: 100%; border: 1px solid var(--th-line); }
+.th-strategy table { min-width: 45rem; width: 100%; border-collapse: collapse; text-align: start; font-variant-numeric: tabular-nums; }
+.th-strategy :is(td, th) { border-bottom: 1px solid var(--th-line); padding: 8px; text-align: start; vertical-align: top; }
+.th-strategy th { background: var(--th-raised); }
+.th-strategy .th-tactical-title { margin-block: 24px 0; }
+.th-board-views { margin-block: 12px; }
+
+.th-board-rows {
+  background: var(--th-surface);
+  border: 1px solid var(--th-line);
+  font-size: 13px;
+}
+
+.th-board-row {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  padding: 8px;
+}
+
+.th-board-row > * { overflow-wrap: anywhere; }
+.th-board-row span > small { display: block; }
+.th-board-column-names { background: var(--th-raised); }
+.th-strategy .th-board-step { margin: 0; padding: 0; }
+.th-strategy .th-board-step summary { padding-block: 8px; font-weight: 400; }
+.th-board-step[open] > summary { background: var(--th-raised); }
+.th-board-step summary > span:nth-child(2)::after { content: " +"; color: var(--th-muted); }
+.th-board-step[open] summary > span:nth-child(2)::after { content: " −"; }
+
+.th-board-assignments {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 10px 12px;
+}
+
+.th-strategy .th-board-step > p,
+.th-board-rows > small { display: block; margin: 8px 12px; }
+.th-strategy details { border-top: 1px solid var(--th-line); padding-block: 12px; margin-top: 12px; }
+.th-strategy summary { cursor: pointer; font-weight: 650; min-height: 32px; padding-block: 4px; }
+.th-response dd { margin-bottom: 12px; }
+.th-choir-response { padding: 12px; margin-block: 12px; background: var(--th-raised); border-inline-start: 2px solid var(--th-accent); }
+.th-strategy .th-diagrams > .th-mechanic-group { margin: 0; padding-block: 8px; }
+.th-mechanic-group summary strong { color: var(--th-ink); }
+.th-mechanic-group summary > span { display: block; margin-inline-start: 1em; color: var(--th-muted); font-size: 14px; font-weight: 400; }
+.th-mechanic-body { min-width: 0; padding-block: 4px 12px; }
+.th-mechanic-body h4 { margin-top: 16px; }
+
+.th-chain { display: flex; flex-wrap: wrap; gap: 4px; }
+.th-chain li { flex: 1 1 auto; border-top: 2px solid var(--th-line); padding: 8px; background: var(--th-raised); }
+.th-chain li[aria-current],
+.th-hp-gates li { border-color: var(--th-accent); }
+.th-chain li span { display: block; font-size: 0.87em; }
+
+.th-arena { display: grid; justify-items: center; gap: 8px; padding: 16px; margin-block: 12px; background: var(--th-raised); border: 1px solid var(--th-line); }
+.th-arena > div { text-align: center; }
+.th-zone-ring { min-width: min(100%, 14rem); padding: 12px; border: 2px dashed var(--th-accent); }
+.th-arena ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; margin: 4px 0; }
+.th-arena li { display: grid; gap: 2px; justify-items: center; padding: 4px 8px; font-size: 0.82rem; color: var(--th-muted); }
+.th-arena li[data-status="clean"],
+.th-strategy [data-valid="true"] { color: var(--th-valid); }
+.th-arena li[data-status="ones"] { color: var(--th-risk); }
+.th-arena li[data-status="call"],
+.th-strategy [data-valid="false"],
+.th-strategy [data-danger="true"] { color: var(--th-danger); }
+.th-arena li[data-status="dead"] { opacity: 0.75; }
+.th-zone-result { font-weight: 600; }
+
+.th-lanes { margin-top: 12px; }
+.th-lane { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 4px; border-block-end: 1px solid var(--th-line); font-size: 0.85rem; }
+.th-lane > * { margin: 0; padding: 4px; overflow-wrap: break-word; }
+.th-lane [data-risk="true"] { color: var(--th-risk); background: color-mix(in srgb, var(--th-risk) 12%, var(--th-surface)); }
+
+/* Interactive mechanic demos */
+.th-demo { display: grid; gap: 8px; }
+html body .th-demo p { margin: 0; text-align: start; }
+.th-demo-header,
+.th-demo-controls,
+.th-stack-picks { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.th-demo-header { justify-content: space-between; align-items: end; }
+.th-stack-picks { gap: 4px; margin-block: 4px; }
+.th-stack-picks button { min-width: 44px; }
+.th-stack-picks button[data-filled="true"] { border-bottom: 3px solid var(--th-accent); }
+.th-demo small { display: block; }
+.th-demo-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; }
+.th-demo-columns section > h4 { margin: 0 0 4px; font-size: 1rem; }
+.th-demo-event { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid var(--th-line); }
+.th-demo-event button { flex-shrink: 0; }
+.th-demo button:disabled { opacity: 0.6; cursor: default; }
+.th-demo-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px; }
+.th-demo-steps li { flex: 1 1 auto; font-size: 0.9em; border-top: 2px solid var(--th-line); padding: 4px 8px; background: var(--th-raised); }
+.th-demo-steps li:is([aria-current="step"], [data-active="true"]) { color: var(--th-accent); border-color: var(--th-accent); font-weight: 700; }
+.th-hero-picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.th-hero-picks button { text-align: start; padding: 4px 8px; min-width: 0; }
+.th-hero-picks svg { margin-inline-end: 5px; }
+.th-hero-picks button[data-alive="false"] { color: var(--th-danger); }
+.th-hero-picks small span { color: var(--th-accent); text-decoration: underline; text-underline-offset: 2px; }
+.th-death-status { justify-content: space-between; }
+.th-enhancement { margin-top: 12px; }
+.th-enhancement h5 { margin-bottom: 4px; }
+.th-demo .th-demo-rules { margin: 0; padding: 0; }
+.th-demo-rules summary { color: var(--th-accent); }
+.th-death-demo { gap: 6px; }
+.th-death-demo .th-demo-columns { gap: 6px 18px; }
+
+/* AQW_OWNER_FORMATION_COLUMN_V3 */
+.th-strategy .th-team-grid .tactical-card:has(> .formation-alternatives) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 10px;
+  row-gap: 0;
+  align-content: start;
+  align-items: start;
+}
+.th-strategy .th-team-grid .tactical-card:has(> .formation-alternatives) > :not(.formation-alternatives) {
+  grid-column: 1;
+  min-width: 0;
+}
+.th-strategy .th-team-grid .tactical-card:has(> .formation-alternatives) > .formation-alternatives {
+  grid-column: 2;
+  grid-row: 1 / span 20;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-self: start;
+  align-items: stretch;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  width: auto;
+  max-width: 100%;
+}
+.th-strategy .th-team-grid .tactical-card:has(> .formation-alternatives) > .formation-alternatives button {
+  min-width: 44px;
+  min-height: 44px;
+  width: 100%;
+  white-space: nowrap;
+  padding: 6px 8px;
+}
+
+@media (max-width: 760px) {
+  .th-demo-columns { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .thaluneth-battle .ish9-inspection-inner { padding: 12px 9px 20px; }
+  .thaluneth-battle .monster-selector { grid-template-columns: 1fr; }
+  .thaluneth-battle .ish9-phase-tabs button { padding: 10px 4px; display: block; min-height: 60px; }
+  .thaluneth-battle .ish9-phase-tabs strong { display: block; font-size: 12px; }
+  .thaluneth-battle .ish9-hp-labels { font-size: 10px; }
+}
+
+@media (max-width: 640px) {
+  .th-strategy .th-facts { grid-template-columns: minmax(0, 1fr); }
+  .th-strategy-picks > button { padding: 8px; gap: 4px; }
+  .th-strategy-picks > button > svg:last-child { display: none; }
+  .th-strategy-picks strong { font-size: 1rem; }
+  .th-strategy-picks small { font-size: 0.78rem; }
+}
+
+@media (max-width: 540px) {
+  .th-hero-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thaluneth-battle *,
+  .th-strategy * {
+    animation: none;
+    transition: none;
+  }
+}

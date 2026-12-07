@@ -374,7 +374,7 @@ var aegir_humanity_default = {
         classId: "aegirs-unnamed-hunter",
         summary: "Ch\u1EC9 c\xF3 th\u1EC3 s\u1EED d\u1EE5ng khi Humanity d\u01B0\u1EDBi 5. H\u1ED3i 10 Humanity v\xE0 gi\u1EA3m 5 stack Corrupted Hunter c\u1EE7a b\u1EA3n th\xE2n. L\xE0m m\u1EDBi th\u1EDDi h\u1EA1n Corrupted Hunter th\xE0nh 6 gi\xE2y n\u1EBFu v\u1EABn c\xF2n stack. Th\u1EDDi gian h\u1ED3i: 30 gi\xE2y.",
         group: "consumable",
-        image: "/images/aqw/classes/auh-concept-portrait.png",
+        image: "/images/aqw/class-items/tidal-elegy.png",
         cooldownSeconds: 30,
         humanityCost: 0,
         humanityBelow: 5,
@@ -5834,6 +5834,7 @@ var catalog_default = [
     skillCount: 8,
     codexVersion: "12.1",
     roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/kathool-adept",
+    normalEnhancement: "Wizard",
     difficulty: "Endgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng bi\xEAn t\u1EADp AQWVN: Kathool Adept.",
     difficultyStatus: "editorial",
@@ -7838,6 +7839,7 @@ var catalog_default = [
     skillCount: 8,
     codexVersion: "12.1",
     roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/scion-of-flames-class",
+    normalEnhancement: "Wizard",
     difficulty: "Endgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng bi\xEAn t\u1EADp AQWVN: Scion of Flames.",
     difficultyStatus: "editorial",
@@ -9790,7 +9792,7 @@ var catalog_default = [
     ],
     playstyle: "R\xFAt b\xE0i r\u1ED3i ch\u1ECDn \u0111\xE1nh \u0111\u1ECBch ho\u1EB7c buff \u0111\u1ED3ng \u0111\u1ED9i",
     acquisitionType: [],
-    acquisitionSummary: "0 ACs \xB7 CardClasher Shop \xB7 Card Clasher / Book of Lore",
+    acquisitionSummary: "0 ACs \xB7 Anything Goes Battle Deck \xB7 Book of Lore",
     strengths: [],
     weaknesses: [],
     skills: [],
@@ -9824,6 +9826,7 @@ var catalog_default = [
     skillCount: 8,
     codexVersion: "12.1",
     roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/cardclasher-class",
+    normalEnhancement: "Lucky",
     difficulty: "Midgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
@@ -9831,7 +9834,23 @@ var catalog_default = [
     progressionTierVerification: {
       status: "unverified",
       confidence: "low",
-      evidence: []
+      evidence: [
+        {
+          kind: "prerequisite",
+          value: "C\u1EA7n quy\u1EC1n truy c\u1EADp shop t\u1EEB \u0111\u1EE3t ph\xE1t h\xE0nh Battleon Card Game ho\u1EB7c BattlePack tr\u01B0\u1EDBc n\u0103m 2014.",
+          source: "https://aqwwiki.wikidot.com/cardclasher-class"
+        },
+        {
+          kind: "prerequisite",
+          value: "\u0110\u1ED5i m\xE3 HeroMart t\u1EEB Battleon Battle Deck ho\u1EB7c Anything Goes Bundle \u0111\u1EC3 m\u1EDF shop trong Book of Lore.",
+          source: "https://aqwwiki.wikidot.com/anything-goes-battle-deck"
+        },
+        {
+          kind: "prerequisite",
+          value: "\u0110\u1ED5i m\xE3 HeroMart t\u1EEB Battleon Battle Deck ho\u1EB7c Anything Goes Bundle \u0111\u1EC3 m\u1EDF shop trong Book of Lore.",
+          source: "https://aqwwiki.wikidot.com/anything-goes-battle-deck"
+        }
+      ]
     },
     displayCategory: "HeroMart"
   },
@@ -10109,7 +10128,7 @@ var catalog_default = [
     ],
     playstyle: "D\xF9ng Morph \u0111\u1EC3 ph\u1ED1i h\u1EE3p Focus v\xE0 kh\u1ED1ng ch\u1EBF",
     acquisitionType: [],
-    acquisitionSummary: "Merge t\u1EA1i: PaladinSlayer Gear \xB7 +1 ph\u01B0\u01A1ng \xE1n",
+    acquisitionSummary: "Merge t\u1EA1i: PaladinSlayer Gear \xB7 +2 ph\u01B0\u01A1ng \xE1n",
     strengths: [],
     weaknesses: [],
     skills: [],
@@ -10143,6 +10162,7 @@ var catalog_default = [
     skillCount: 8,
     codexVersion: "12.1",
     roleBasis: "Ph\xE2n lo\u1EA1i bi\xEAn t\u1EADp theo t\xE1c d\u1EE5ng v\xE0 m\u1EE5c ti\xEAu c\u1EE7a b\u1ED9 k\u1EF9 n\u0103ng. https://aqwwiki.wikidot.com/paladinslayer",
+    normalEnhancement: "Hybrid",
     difficulty: "Midgame",
     difficultyBasis: "Ph\xE2n t\u1EA7ng t\u1EA1m th\u1EDDi; h\u1ED3 s\u01A1 ch\u01B0a \u0111\u1EE7 c\u0103n c\u1EE9 \u0111\u1EC3 \u0111\xE1nh gi\xE1 to\xE0n b\u1ED9 \u0111\u1ED9 ph\u1EE9c t\u1EA1p rotation.",
     difficultyStatus: "editorial",
@@ -10190,6 +10210,11 @@ var catalog_default = [
           kind: "material",
           value: "Right Half of PaladinSlayer Class \xD71",
           source: "https://aqwwiki.wikidot.com/paladinslayer-2"
+        },
+        {
+          kind: "prerequisite",
+          value: "\u0110\u1ED5i m\xE3 HeroMart t\u1EEB Battleon Series 1 Mod Packs \u2013 Combo ho\u1EB7c Anything Goes Bundle \u0111\u1EC3 m\u1EDF shop trong Book of Lore.",
+          source: "https://aqwwiki.wikidot.com/anything-goes-series-1-battle-combo"
         }
       ]
     },
@@ -12424,15 +12449,15 @@ function isClassBody(value, id) {
 import { useState as useState5 } from "react";
 import { UserRound as UserRound2 } from "lucide-react";
 
-// src/content/classes/aegir-class-portrait.json
-var aegir_class_portrait_default = {
+// src/content/classes/aegir-portrait.json
+var aegir_portrait_default = {
   id: "aegir-concept-portrait",
-  imagePath: "/images/aqw/classes/aegir-nameless-hunter-owner.png",
-  width: 766,
-  height: 1156,
-  fileHash: "7b129af40ff4b110de2c2f15c39f587f1400332e3fa0fa2d4a62dd395c49e9c3",
-  source: "user-provided:aegir-nameless-hunter-owner.png",
-  originalFilename: "aegir-nameless-hunter-owner.png"
+  imagePath: "/images/aqw/classes/auh-concept-portrait.png",
+  width: 694,
+  height: 1158,
+  fileHash: "7c51e19bd99c6bb45769fa93276d5c05841ad38d0badd972cd05f67b69bd1238",
+  source: "user-provided:\u1EA2nh m\xE0n h\xECnh 2026-12-04 l\xFAc 21.02.21.png",
+  originalFilename: "\u1EA2nh m\xE0n h\xECnh 2026-12-04 l\xFAc 21.02.21.png"
 };
 
 // src/content/classes/portraits.json
@@ -13864,8 +13889,8 @@ function ClassAsset({
   eager = false
 }) {
   const modernWarrior = id === "class-warrior-beast-warrior-pumpkin-lord-warlord" ? home_starters_default.find((a) => a.classId === "warrior-beast-warrior-pumpkin-lord-warlord")?.portrait : void 0;
-  const editorial = id === aegir_class_portrait_default.id;
-  const asset = editorial ? aegir_class_portrait_default : modernWarrior ?? portraits_default.find((a) => a.id === id);
+  const editorial = id === aegir_portrait_default.id;
+  const asset = editorial ? aegir_portrait_default : modernWarrior ?? portraits_default.find((a) => a.id === id);
   const [failed, setFailed] = useState5(false);
   return /* @__PURE__ */ jsx7(
     "div",
@@ -73094,12 +73119,12 @@ var thaluneth_v10_balance_default = {
       phaseDamageTypes: [
         "Physical Damage",
         "Hybrid Damage",
-        "Magical Damage"
+        "Hybrid Damage"
       ],
       phaseTypes: [
         "Physical",
         "Hybrid",
-        "Magical"
+        "Hybrid"
       ]
     },
     hunter: {
@@ -73124,12 +73149,12 @@ var thaluneth_v10_balance_default = {
       phaseDamageTypes: [
         "Physical Damage",
         "Hybrid Damage",
-        "Magical Damage"
+        "Hybrid Damage"
       ],
       phaseTypes: [
         "Physical / Debuff",
         "Hybrid / Debuff",
-        "Magical / Debuff"
+        "Hybrid / Debuff"
       ]
     },
     truth: {
@@ -73174,12 +73199,12 @@ var thaluneth_v10_balance_default = {
       phaseDamageTypes: [
         "Physical Damage",
         "Hybrid Damage",
-        "Magical Damage"
+        "Hybrid Damage"
       ],
       phaseTypes: [
         "Physical / Disruption",
         "Hybrid / Disruption",
-        "Magical / Disruption"
+        "Hybrid / Disruption"
       ]
     },
     zone: {
@@ -73225,12 +73250,12 @@ var thaluneth_v10_balance_default = {
       phaseDamageTypes: [
         "Physical Damage",
         "Hybrid Damage",
-        "Magical Damage"
+        "Hybrid Damage"
       ],
       phaseTypes: [
         "Physical / AoE",
         "Hybrid / AoE",
-        "Magical / AoE"
+        "Hybrid / AoE"
       ]
     },
     catastrophe: {
@@ -74881,7 +74906,7 @@ var thaluneth_encounter_default = {
         tactics: "H\u1EA1 Drowned Choir tr\u01B0\u1EDBc khi g\xE2y \u0111\xF2n k\u1EBFt li\u1EC5u. N\u1EBFu Choir c\xF2n s\u1ED1ng t\u1EA1i m\u1ED1c n\xE0y, Thalu\u2019neth ni\u1EC7m Evolution trong 5 gi\xE2y.",
         startHp: 28e5,
         endHp: 0,
-        damageType: "Magical / True Damage"
+        damageType: "Hybrid / True Damage"
       }
     ],
     exceptions: [
@@ -91851,17 +91876,6 @@ import { jsx as jsx17, jsxs as jsxs16 } from "react/jsx-runtime";
 // src/features/ultra/SpeakerTutorial.tsx
 import { Crosshair as Crosshair4, TriangleAlert as TriangleAlert2, Shield as Shield3, Repeat, ArrowDown } from "lucide-react";
 import { jsx as jsx18, jsxs as jsxs17 } from "react/jsx-runtime";
-
-// src/content/classes/aegir-portrait.json
-var aegir_portrait_default = {
-  id: "aegir-concept-portrait",
-  imagePath: "/images/aqw/classes/auh-concept-portrait.png",
-  width: 720,
-  height: 1142,
-  fileHash: "bf0f8575f804618936291563a1bca386a114d4053035103f5c585752124c80dc",
-  source: "user-provided:ANH-20261203-224754.png",
-  originalFilename: "ANH-20261203-224754.png"
-};
 
 // src/content/ultra/thaluneth-equipment.json
 var thaluneth_equipment_default = {

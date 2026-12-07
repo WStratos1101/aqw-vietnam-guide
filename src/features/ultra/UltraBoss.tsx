@@ -4,7 +4,6 @@ import { normalizeThalunethDisplay as aqwvncNormalizeDisplayV1095 } from '../../
 import { normalizeThalunethDisplay } from '../../lib/thaluneth-display';
 import {BossOfficialTitle}from'./BossOfficialTitle';
 import { ThalunethRedesign } from "./ThalunethRedesign"; // AQWVNC THALUNETH V5 — Scoped redesign
-import { ThalunethPhases } from './ThalunethPhases';
 import {bossDisplayName,bossPresentation,monsterDisplayName} from '../../lib/boss-names';
 import { BossPhaseProvider } from "./BossPhaseInspection";
 import { DarkonTauntSection } from "./DarkonTauntSection"; // AQWVNC-V9
@@ -355,7 +354,6 @@ function StandardUltraDetail({ boss }: { boss: UltraBoss }) {
         )}
         <BossPanel boss={boss} />
         {boss.slug === "darkon-the-conductor" && <DarkonTauntSection />}
-        {boss.slug === "ultra-thaluneth" && <ThalunethPhases />}
         {boss.slug === "ultra-speaker" && <TauntPanel detail={detail} />}
         {boss.slug !== "darkon-the-conductor" &&
           boss.slug !== "ultra-speaker" &&

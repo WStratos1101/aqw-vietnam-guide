@@ -19,6 +19,7 @@ import { enrichFarmReview, loadFarmReviewPages } from "./lib/farm-review-enrichm
 import { applyResearchedFarmRoutes } from "./lib/farm-researched-routes.mjs";
 import { applyPhase02aFarmRecovery } from "./lib/farm-phase-02a-recovery.mjs";
 import { applyPhase02b2Expansion } from "./lib/farm-phase-02b2-expansion.mjs";
+import { applyShopUnlockRecovery } from "./lib/farm-shop-unlock-recovery.mjs";
 import { applyReviewedStoryPrerequisites } from "./lib/farm-prerequisite-recovery.mjs";
 import { applyBatch006FarmRecovery } from "./lib/farm-batch006-recovery.mjs";
 import { applyBatch007FarmRecovery } from "./lib/farm-batch007-recovery.mjs";
@@ -771,6 +772,8 @@ applyReviewedStoryPrerequisites(publicWorkflows, [
   ...read("content-sources/farm/source-recovery/phase-02b2-prerequisites.json"),
 ]);
 applyPhase02b2Expansion(items, publicWorkflows.registry, assets, ultraRecovery.equipment, review.materialSources);
+const shopUnlockStats = applyShopUnlockRecovery(items, publicWorkflows.registry, publicWorkflows.pages, read("content-sources/farm/source-recovery/shop-unlock-sources.json"));
+console.log("Shop unlock recovery:", JSON.stringify(shopUnlockStats));
 write("src/content/farm/quest-workflows.generated.json", publicWorkflows.registry);
 // Canonical Enhancement profiles are researched objects, not physical gear.
 // This overlay is deliberately after the item import/recovery stages so normal

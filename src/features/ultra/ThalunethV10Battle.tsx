@@ -4,8 +4,6 @@ import { ChevronDown } from "lucide-react";
 import type { UltraBoss } from "../../types/ultra";
 import v4 from "../../content/ultra/thaluneth-presentation";
 import { EnemyInspection } from "./EnemyInspection";
-import "./thaluneth-v9.css";
-import "./thaluneth-v10.css";
 import { inspectionForThalunethV10, type ThalunethPhase } from "./thaluneth-v10-balance";
 import { ThalunethCombatStrategy } from "./ThalunethCombatStrategy";
 
@@ -50,7 +48,7 @@ function Encounter({phase,onChange,boss}:{phase:Phase;onChange:(p:Phase)=>void;b
 
 export function ThalunethV10Battle({boss}:{boss:UltraBoss}) {
   const [phase,setPhase]=useState<Phase>(0);
-  return <div className="thaluneth-v9 thaluneth-v10" data-thaluneth-v10="true" data-thaluneth-version={v4.encounterVersion} data-thaluneth-strategy-version="12.1">
+  return <div className="thaluneth-battle" data-thaluneth-v10="true" data-thaluneth-version={v4.encounterVersion} data-thaluneth-strategy-version="12.1">
     <Encounter phase={phase} onChange={setPhase} boss={boss}/>
     <ThalunethCombatStrategy phase={phase} onPhase={setPhase}/>
   </div>;

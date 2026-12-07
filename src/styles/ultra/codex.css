@@ -1896,10 +1896,10 @@ html[data-theme="light"] .ultra-codex :is(.boss-display-title, .ultra-card-copy 
   text-shadow: none;
 }
 
-:is(.ultra-boss-card[data-boss-id="ultra-thaluneth"], .ultra-codex.thaluneth-v7) {
+:is(.ultra-boss-card[data-boss-id="ultra-thaluneth"], .ultra-codex.thaluneth-page) {
   --thaluneth-secondary: var(--boss-accent-secondary-dark);
 }
-html[data-theme="light"] :is(.ultra-boss-card[data-boss-id="ultra-thaluneth"], .ultra-codex.thaluneth-v7) {
+html[data-theme="light"] :is(.ultra-boss-card[data-boss-id="ultra-thaluneth"], .ultra-codex.thaluneth-page) {
   --thaluneth-secondary: var(--boss-accent-secondary-light);
 }
 html[data-theme] .ultra-boss-card[data-boss-id="ultra-thaluneth"] {
