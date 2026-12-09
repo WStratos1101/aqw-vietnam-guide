@@ -1,8 +1,8 @@
 // Frontend availability only. Keep source content and game progress intact.
 export const siteFeatureAccess = Object.freeze({
-  guides: { prefix: "/huong-dan", status: "comingSoon" },
+  guides: { prefix: "/huong-dan", status: "enabled" },
   farming: { prefix: "/farm", status: "enabled" },
-  equipmentLanding: { prefix: "/trang-bi", status: "comingSoon" },
+  equipmentLanding: { prefix: "/trang-bi", status: "enabled" },
   systems: { prefix: "/he-thong", status: "comingSoon" },
   lore: { prefix: "/cot-truyen", status: "enabled" },
   about: { prefix: "/gioi-thieu", status: "comingSoon" },

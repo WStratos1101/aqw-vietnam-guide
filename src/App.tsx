@@ -147,6 +147,8 @@ export function App() {
           /^\/farm(?:\/item\/[^/]+)?$/.test(url.pathname) ||
           isComingSoon(url.pathname) || !!findLoreRegion(url.pathname) || url.pathname === "/" ||
           url.pathname === "/he-thong" ||
+          url.pathname === "/huong-dan" ||
+          url.pathname === "/trang-bi" ||
           url.pathname === "/class" ||
           url.pathname === "/class/thu-vien" ||
           (/^\/class\/[^/]+$/.test(url.pathname) &&
@@ -193,10 +195,16 @@ export function App() {
     ? findBoss(path.split("/")[2])
     : undefined;
   const challenge=path.startsWith('/ultra-boss/')?findChallenge(path.split('/')[2]):undefined;
+  const guideCodexTitle =
+    path === "/huong-dan"
+      ? "Hướng dẫn — Guide Codex"
+      : path === "/trang-bi"
+        ? "Trang bị — Equipment Codex"
+        : undefined;
   const ultraTitle =
     path === "/ultra-boss" ? "Ultra Boss Codex" : ultraBoss?.name||challenge?.name;
   useEffect(() => {
-    document.title = `${lorePending && loreRegion ? loreRegion.name + " — Biên niên sử Lore" : comingSoon ? "Thông tin đang được cập nhật" : is404 ? "Không tìm thấy trang" : farmTitle || challengeTitle || classTitle || ultraTitle || entry?.title || (valid ? categories[category as SectionKey] : path === "/gioi-thieu" ? "Giới thiệu" : "Cẩm nang phiêu lưu")} | AQW Vietnam Guide`;
+    document.title = `${lorePending && loreRegion ? loreRegion.name + " — Biên niên sử Lore" : comingSoon ? "Thông tin đang được cập nhật" : is404 ? "Không tìm thấy trang" : guideCodexTitle || farmTitle || challengeTitle || classTitle || ultraTitle || entry?.title || (valid ? categories[category as SectionKey] : path === "/gioi-thieu" ? "Giới thiệu" : "Cẩm nang phiêu lưu")} | AQW Vietnam Guide`;
     if (lorePending && loreRegion) document.querySelector('meta[name="description"]')?.setAttribute("content", loreRegion.description);
     if (farmTitle) document.querySelector('meta[name="description"]')?.setAttribute("content",`Farm Codex: ${farmItem?.name || "trang bị theo Region"}. Cách nhận, nguyên liệu và nguồn Wiki, hướng dẫn cộng đồng.`);
     if (classTitle)
@@ -242,7 +250,7 @@ export function App() {
       observer.observe(el);
     });
     return () => observer.disconnect();
-  }, [path, is404, entry, category, farmTitle, farmItem, ultraTitle, classTitle, classProfile, challengeTitle, comingSoon, lorePending, loreRegion]);
+  }, [path, is404, entry, category, guideCodexTitle, farmTitle, farmItem, ultraTitle, classTitle, classProfile, challengeTitle, comingSoon, lorePending, loreRegion]);
   return (
     <ErrorBoundary>
       <Header path={path} />
@@ -266,6 +274,10 @@ export function App() {
         <RouteView key={ultraBoss.id} kind="ultra-detail" slug={ultraBoss.slug}/>
       ) : path === "/" ? (
         <Home />
+      ) : path === "/huong-dan" ? (
+        <RouteView kind="guide-codex" />
+      ) : path === "/trang-bi" ? (
+        <RouteView kind="equipment-codex" />
       ) : path === "/he-thong" ? (
         <RouteView kind="system-archive" />
       ) : path === "/gioi-thieu" ? (

@@ -110,7 +110,9 @@ html body .class-codex.class-directory header h1.codex-heading,
 html body .class-codex.class-directory header h1.codex-heading em,
 html body .ultra-codex.ultra-directory .ultra-directory-intro h1.codex-heading,
 html body .ultra-codex.ultra-directory .ultra-directory-intro h1 .codex-display,
-html body .ultra-codex.ultra-directory .ultra-directory-intro h1 em {
+html body .ultra-codex.ultra-directory .ultra-directory-intro h1 em,
+html body .guide-codex .codex-heading,
+html body .equipment-codex .codex-heading {
   font-family: var(--aqwvn-v4-chancery);
   font-style: normal;
   font-weight: 400;

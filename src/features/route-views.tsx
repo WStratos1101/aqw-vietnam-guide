@@ -6,7 +6,9 @@ type Kind =
   | "ultra-directory"
   | "ultra-detail"
   | "challenge-dungeons" | "other-challenges" | "challenge-detail"
-  | "system-archive";
+  | "system-archive"
+  | "guide-codex"
+  | "equipment-codex";
 export interface RouteViewProps {
   slug?: string;
 }
@@ -43,6 +45,14 @@ export async function loadRouteViews(path: string) {
   if (path.replace(/\/$/, "") === "/he-thong" && !views["system-archive"]) {
     const module = await import("./SystemArchiveV4");
     installRouteViews({ "system-archive": module.SystemArchiveV4 });
+  }
+  if (path.replace(/\/$/, "") === "/huong-dan" && !views["guide-codex"]) {
+    const module = await import("./guides/GuideCodex");
+    installRouteViews({ "guide-codex": module.GuideCodex });
+  }
+  if (path.replace(/\/$/, "") === "/trang-bi" && !views["equipment-codex"]) {
+    const module = await import("./equipment/EquipmentCodex");
+    installRouteViews({ "equipment-codex": module.EquipmentCodex });
   }
 }
 export function RouteView({ kind, slug }: { kind: Kind; slug?: string }) {

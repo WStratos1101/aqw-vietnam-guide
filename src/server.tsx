@@ -18,7 +18,9 @@ import {installRouteViews} from './features/route-views';
 import {Directory as ClassDirectory,Detail as ClassDetail} from './features/classes/route';
 import {Directory as UltraDirectory,Detail as UltraDetail} from './features/ultra/route';
 import {SystemArchiveV4} from './features/SystemArchiveV4';
-installRouteViews({'farm-catalog':FarmDirectory,'challenge-dungeons':Dungeons,'other-challenges':Others,'challenge-detail':ChallengeDetail,'class-directory':ClassDirectory,'class-detail':ClassDetail,'ultra-directory':UltraDirectory,'ultra-detail':UltraDetail,'system-archive':SystemArchiveV4});
+import {GuideCodex} from './features/guides/GuideCodex';
+import {EquipmentCodex} from './features/equipment/EquipmentCodex';
+installRouteViews({'farm-catalog':FarmDirectory,'challenge-dungeons':Dungeons,'other-challenges':Others,'challenge-detail':ChallengeDetail,'class-directory':ClassDirectory,'class-detail':ClassDetail,'ultra-directory':UltraDirectory,'ultra-detail':UltraDetail,'system-archive':SystemArchiveV4,'guide-codex':GuideCodex,'equipment-codex':EquipmentCodex});
 import { guides, href, categories } from "./content/data";
 export const routes = [
   ...new Set([
@@ -55,7 +57,11 @@ export function render(path: string) {
     title:
       (lorePending && loreRegion ? loreRegion.name + " — Biên niên sử Lore" : comingSoon ? "Thông tin đang được cập nhật" : is404
         ? "Không tìm thấy trang"
-        : (path === "/farm" ? "Farm Codex" : farmItem?.name) || challenge?.name || (path === "/challenge-dungeon" ? "Challenge Dungeon" : path === "/other-challenges" ? "Other Challenges" : undefined) || (path === "/class" ? "Class Codex" : (profile ? classIdentityLabel(profile.id) : undefined)) ||
+        : path === "/huong-dan"
+          ? "Hướng dẫn — Guide Codex"
+          : path === "/trang-bi"
+            ? "Trang bị — Equipment Codex"
+            : (path === "/farm" ? "Farm Codex" : farmItem?.name) || challenge?.name || (path === "/challenge-dungeon" ? "Challenge Dungeon" : path === "/other-challenges" ? "Other Challenges" : undefined) || (path === "/class" ? "Class Codex" : (profile ? classIdentityLabel(profile.id) : undefined)) ||
           (path === "/ultra-boss"
             ? "Ultra Boss Codex"
             : path.startsWith("/ultra-boss/")

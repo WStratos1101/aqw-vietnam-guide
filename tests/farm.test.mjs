@@ -116,7 +116,7 @@ test("source links and original imported Farm URLs remain distinct from item rou
   ])
     assert.equal(resolveRoute(path, guides, categories).is404, true, path);
   assert.equal(isComingSoon("/farm"), false);
-  assert.equal(isComingSoon("/trang-bi"), true);
+  assert.equal(isComingSoon("/trang-bi"), false);
 });
 
 test("Farmable Now excludes seasonal, uncertain, paid-only and conflicting records", () => {

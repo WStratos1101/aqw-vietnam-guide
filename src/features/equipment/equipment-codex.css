@@ -1,0 +1,144 @@
+.equip-top-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.equip-consumables-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px;
+  margin-bottom: 22px;
+  border: 1px solid var(--theme-accent);
+  background: var(--theme-panel);
+}
+
+.equip-banner-copy {
+  flex: 1 1 360px;
+}
+
+.equip-banner-eyebrow {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--theme-accent);
+  margin-bottom: 4px;
+}
+
+.equip-banner-copy h2 {
+  font-size: clamp(19px, 2vw, 24px);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+
+.equip-banner-copy p {
+  font-size: 14.5px;
+  line-height: 1.62;
+  color: var(--theme-secondary);
+  max-inline-size: 64ch;
+}
+
+.equip-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.equip-banner-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 14px;
+  border: 1px solid var(--theme-line);
+  background: var(--theme-raised);
+  color: var(--theme-text);
+  font-size: 13.5px;
+  font-weight: 650;
+  transition: border-color 150ms ease, color 150ms ease;
+}
+
+.equip-banner-btn:hover {
+  border-color: var(--theme-accent);
+  color: var(--theme-accent);
+}
+
+.equip-sheet-cta-wrap {
+  margin-top: 14px;
+}
+
+.equip-cat-filters {
+  margin-bottom: 14px;
+}
+
+.equip-starter-list,
+.equip-catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 14px;
+}
+
+.equip-item-card {
+  border: 1px solid var(--theme-line);
+  background: var(--theme-ground);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.equip-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.equip-item-head h3 {
+  font-size: 16.5px;
+  line-height: 1.3;
+}
+
+.equip-item-head h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--theme-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.equip-boost-badge,
+.equip-tier-tag {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border: 1px solid var(--theme-accent);
+  color: var(--theme-accent);
+}
+
+.equip-boost-line {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--theme-accent);
+}
+
+.equip-tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.equip-cat-pill {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border: 1px solid var(--theme-line);
+  background: var(--theme-raised);
+  color: var(--theme-secondary);
+}

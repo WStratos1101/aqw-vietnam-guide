@@ -1,0 +1,711 @@
+{
+  "rights_holder": "WStratos & Guild AQWVietnam Collector",
+  "copyright": "© 2026 WStratos (Website, source code, Vietnamese storyline) · © 2020 Guild AQWVietnam Collector (Vietnamese guide info) · © Artix Entertainment LLC (Original game assets & info).",
+  "copyright_vi": "Bản quyền Website, source code và cốt truyện tiếng Việt thuộc về WStratos. Bản quyền thông tin tiếng Việt thuộc về Guild AQWVietnam Collector (2020). Bản quyền hình ảnh và thông tin nguyên bản thuộc về Artix Entertainment.",
+  "title": "Boosted Items & Trang bị",
+  "mechanics": [
+    {
+      "id": "unstable-stable-static-weapon",
+      "title": "Unstable - Stable - Static Weapon",
+      "markdown": "Hiện tại trong game có 3 loại Weapon là ***Unstable:*** *DMG không ổn định* - ***Stable:*** *DMG ổn định* - ***Static:*** *DMG tĩnh (không dao động)*.\n\n***Làm sao để biết được Weapon bạn đang dùng là loại nào?*** Bạn cần chú ý dòng DPS trên thông tin của Weapon:\n\n→ Nếu thấy phần trong ngoặc Min DMG-Max DMG *(hình dưới có range 86-106)* cách nhau không quá lớn thì tức đây là ***Stable Weapon***. Loại này là loại thường thấy nhất.\n\n→ Nếu thấy Min và Max cách nhau lớn *(hình dưới có range 0-236)* thì đó là ***Unstable Weapon***, loại này thì thì DMG khá hên xui lúc thấp thậm chí còn heal cho quái *(Min số âm)* và cao nhất có thể mạnh hơn cả NSoD.\n\n→ Còn 2 hình dưới là ***Static Weapon*** với mức Min bằng với Max. Loại này cho ra DMG ở duy nhất một mức nên nếu bạn cần mức DMG ổn định cao thì có thể chọn loại này *(Test linh tinh hay test thông số nên xài loại này, 2 món phổ biến là* [*Unarmed*](http://aqwwiki.wikidot.com/dual-unarmed) *và* [*Exalted Apotheosis*](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.354qz6zez861)*)*."
+    },
+    {
+      "id": "stack-rule-for-items-booster",
+      "title": "Stack Rule for Items booster",
+      "markdown": "**Chỉ cần nhớ là** ***“same”*** **thì KHÔNG STACK**\n\n- Boosts có cùng loại thì không stack.\n\n→ Ví dụ, nếu bạn trang bị Drago's Royal Guard *(35% XP, CP)* và sau đó là Cape of Awe *(25% XP, CP, Gold, Rep)*, lúc này bạn sẽ dược tăng tổng thể là 35% XP, CP và 25% Gold, Rep.\n\n→ Game sẽ tự động chọn lấy % lớn nhất của mỗi loại, bất kể trang bị trước hay sau và không cộng dồn.\n\n→ Tuy nhiên, boosts dạng tiêu hao *(consumable/misc boosts)*, server boosts và gear boosts sẽ stack được với nhau, kể cả khi chúng có cùng loại. Ví dụ, server đang có 48h XP server boost, bạn sử dụng thêm 1h XP consumable boost và Cape of Awe, lúc này bạn sẽ được ×5 tức tăng thêm 400% XP. Đây sẽ là thời điểm tốt nhất để farm nếu bạn có thể sắp xếp cả ba.\n\n- Còn vể DMG boosts?\n\n→ Tương tự như trên, bạn cũng không thể stack hai loại DMG boosts có tác dụng tương tự - Các items ***\"to tagged monsters\"*** không stack với ***\"to tagged monsters\"*** hay ***\"to all monsters\"*** cũng không stack được với ***\"to all monsters\"***.\n\n→ Tuy nhiên, bạn có thể stack các items có boost DMG lên ***\"to tagged monsters\"*** với ***\"to all monsters\"***.\n\n→ Ví dụ, nếu bạn trang bị ArchFiend DoomLord *(35% All)* với Blinding Light of Destiny *(75% Undead)*, bạn sẽ gây thêm 136.25% DMG đối với Undead monster và 35% với các loại monsters khác.\n\n- Boosts stack như thế nào?\n\n→ Bạn thắc mắc làm sao ArchFiend DoomLord *(AFDL)* stack với Blinding Light of Destiny *(BLoD)* lại được kết quả là 136.25% boost mà không phải 100%? Đơn giản vì boosts stack theo cấp số nhân, chứ không cộng.\n\n→ Với AFDL và BLoD, nó được tính như sau: 1.35 × 1.75 = 2.3625 tức là 136.25%.\n\n- Lưu ý khác\n\n→ Damage boosts không làm tăng DoT (Damage over Time) hoặc HoT (Heal over Time)."
+    },
+    {
+      "id": "boosts-checker",
+      "title": "Boosts Checker",
+      "markdown": "Đây là chức năng hiển thị thông tin boost đang có trên bản thân *(chỉ hiển thị cho Equip Items, không tính Server Boosts và Consumable Boosts)*. Giúp bạn có thể kiểm tra lại được boosts bạn dùng có đúng như mong muốn hay không.\n\nChức năng này được tích hợp trong Stats Overview *(Character > Stats Overview)*"
+    },
+    {
+      "id": "consumable-boosts",
+      "title": "Consumable Boosts",
+      "markdown": "Đây là loại Boosts tiêu hao *(dạng Misc Item)*, ***giúp tăng lượng XP, Gold, Rep và CP nhận được lên gấp đôi***, có thể sử dụng nhiều loại cùng lúc. Stack được với Equipment boosts và Server boosts.\n\n**Một vài cách có thể kiểm được loại Boosts này:**\n\n→ ***C1:*** Thông qua các ***gói nạp ACs và Membership*** cho game *(tất cả đều là boosts 1 giờ)*:\n\n- Nhận được **5 cái** mỗi loại *(XP/Gold/Rep/CP)* khi nạp gói 1, 3 hoặc 6 tháng Membership hoặc mua gói 2000 hay 5000 ACs.\n- Nhận được **10 cái** mỗi loại *(XP/Gold/Rep/CP)* khi nạp gói 12 tháng Membership hoặc mua gói 12000 ACs.\n- Nhận được **15 cái** mỗi loại *(XP/Gold/Rep/CP)* khi nạp gói 40000 ACs.\n\n→ ***C2:*** Với ***Member*** lấy free được 2 cái boosts 1 giờ mỗi ngày; một từ **Ragnar “**[**Free Daily Boost**](http://aqwwiki.wikidot.com/ragnar-s-quests#2)**” quest** ở [/join battleon](http://aqwwiki.wikidot.com/battleon) và một từ **Legend Spin of the Wheel of Doom** ở [/join doom](http://aqwwiki.wikidot.com/doom).\n\n→ ***C3:*** ***Mua bằng 150 ACs/1 cái*** *(loại 1 giờ)* ở Valencia’s [Game Boost Shop](http://aqwwiki.wikidot.com/game-boost-shop) ở [/join battleon](http://aqwwiki.wikidot.com/battleon).\n\n→ ***C4:*** ***Tất cả players*** được nhận free 1 cục boost 1 giờ từ **Weekly Wheel of Doom Spin** ở [/join doom](http://aqwwiki.wikidot.com/doom) bằng cách sử dụng **3 Gears of Doom** và được free 4 cục boosts 20 phút sau khi **login trong 5 ngày liên tiếp**.\n\n*Note:* *Loại Doom XP Boost rớt ra từ Wheel of Doom có thể chuyển đổi qua Gold/Rep/CP boost trong* [*Doom Merge Shop*](http://aqwwiki.wikidot.com/doom-merge-2)*. Hãy chọn cái nào bạn cần nhất!*\n\n→ ***C5:*** ***Nhận được Daily*** thông qua [**tính năng NPC Friendship**](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.yk234r3tsdad) trong game tại [/join battleodium](http://aqwwiki.wikidot.com/battleodium) *(tất cả đều là boosts 20 phút)*:\n\n- XP Boost ×1 nhận được từ Twilly khi có từ 2 Full Hearts trở lên.\n- GOLD Boost ×1 nhận được từ Twig khi có từ 2 Full Hearts trở lên.\n- REP Boost ×1 nhận được từ Zorbak khi có từ 2 Full Hearts trở lên.\n\n*Note:* *Chi tiết cách tặng quà cũng như quà phù hợp* [*xem tại đây*](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.yk234r3tsdad)*.*\n\n→ ***C6:*** ***Farm được*** thông qua ***các quest*** trong game:\n\n- CP boost *(loại 20 phút)* đổi tại [Valencia’s Reward Gem Shop](http://aqwwiki.wikidot.com/reward-gem-shop) ở [/join battleon](http://aqwwiki.wikidot.com/battleon), hoàn thành [Realm Gem Quests](http://aqwwiki.wikidot.com/realm-gem-quests) để có nguyên liệu để đổi.\n- XP boost *(loại 10 phút)* nhận từ Faith’s “[Fish Food](http://aqwwiki.wikidot.com/faith-s-quests)” quest ở [/join greenguardwest](http://aqwwiki.wikidot.com/greenguard-west) *(DC 0.3%)*.\n- Gold/Rep/CP boost *(loại 10 phút)* nhận từ Zifwin the Colorful’s “[Reagents for Zifwin](http://aqwwiki.wikidot.com/zifwin-the-colorful-s-quest)” quest ở [/join nibbleon](http://aqwwiki.wikidot.com/nibbleon) *(DC 20%)*."
+    }
+  ],
+  "listSection": {
+    "sheetUrl": "https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing",
+    "markdown": "**Danh sách đầy đủ:** [*Click vào đây*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *để xem đầy đủ tất cả các items có boosts trong game.*\n\n***Hướng dẫn tra cứu:***\n\n- Sheet “Info” giới thiệu các thông tin cơ bản, sheet “Items” hiển thị danh sách toàn bộ các trang bị có boosts trong game cũng như chi tiết boosts của từng trang bị.\n\n- Để tra cứu trang bị có boosts cao nhất của từng loại boosts, chọn mũi tên ở bên cạnh tiêu đề của cột loại boosts muốn tra cứu *(hàng 1)*, chọn “Sắp xếp Z đến A”."
+  },
+  "starterSection": {
+    "introNote": "*List bên dưới được xếp theo thứ tự từ dễ đến khó. Nhưng nhìn chung, các item bên dưới đều khá dễ lấy cho người mới bắt đầu.*",
+    "groups": [
+      {
+        "id": "point-boosts",
+        "category": "Point Boosts",
+        "items": [
+          {
+            "id": "arcangrove-invoker-point-boosts",
+            "name": "Arcangrove Invoker",
+            "wikiUrl": "http://aqwwiki.wikidot.com/arcangrove-invoker",
+            "boostText": "",
+            "category": "Point Boosts",
+            "tier": "Starter",
+            "rawMarkdown": "[Arcangrove Invoker](http://aqwwiki.wikidot.com/arcangrove-invoker) *(15% Rep va):* hoàn thành Ledgermayne Chaos Lord Story để unlock, vào Book of Lore để lấy set này.",
+            "howToGetMarkdown": "[Arcangrove Invoker](http://aqwwiki.wikidot.com/arcangrove-invoker) *(15% Rep va):* hoàn thành Ledgermayne Chaos Lord Story để unlock, vào Book of Lore để lấy set này."
+          },
+          {
+            "id": "enchanted-frozen-claymore-point-boosts",
+            "name": "Enchanted Frozen Claymore",
+            "wikiUrl": "http://aqwwiki.wikidot.com/enchanted-frozen-claymore",
+            "boostText": "+25% Gold và Rep",
+            "category": "Point Boosts",
+            "tier": "Starter",
+            "rawMarkdown": "[Enchanted Frozen Claymore](http://aqwwiki.wikidot.com/enchanted-frozen-claymore) *(+25% Gold và Rep)*: merge từ [Ice Shard](http://aqwwiki.wikidot.com/ice-shard-2) ×50 tại [Cryonos Merge Shop](http://aqwwiki.wikidot.com/cryonos-merge) *(hoàn thành “*[*Akriloth*](http://aqwwiki.wikidot.com/demento-s-quests#2)*” quest để vào được shop này)* ở [/join northmountain](http://aqwwiki.wikidot.com/north-mountain) hoặc [/join charredplains](http://aqwwiki.wikidot.com/charred-plains).",
+            "howToGetMarkdown": "merge từ [Ice Shard](http://aqwwiki.wikidot.com/ice-shard-2) ×50 tại [Cryonos Merge Shop](http://aqwwiki.wikidot.com/cryonos-merge) *(hoàn thành “*[*Akriloth*](http://aqwwiki.wikidot.com/demento-s-quests#2)*” quest để vào được shop này)* ở [/join northmountain](http://aqwwiki.wikidot.com/north-mountain) hoặc [/join charredplains](http://aqwwiki.wikidot.com/charred-plains)."
+          },
+          {
+            "id": "arcane-blade-of-glory-point-boosts",
+            "name": "Arcane Blade of Glory",
+            "wikiUrl": "http://aqwwiki.wikidot.com/arcane-blade-of-glory",
+            "boostText": "+20% XP",
+            "category": "Point Boosts",
+            "tier": "Starter",
+            "rawMarkdown": "[Arcane Blade of Glory](http://aqwwiki.wikidot.com/arcane-blade-of-glory) hoặc [Shadow Blade of Despair](http://aqwwiki.wikidot.com/shadow-blade-of-despair) *(+20% XP)*: chi tiết cách farm [xem tại đây](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.bqwp2wocdd7m).",
+            "howToGetMarkdown": "chi tiết cách farm [xem tại đây](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.bqwp2wocdd7m)."
+          },
+          {
+            "id": "7-years-played-badge-point-boosts",
+            "name": "7 Years Played Badge",
+            "wikiUrl": "http://aqwwiki.wikidot.com/7-years-played-badge",
+            "boostText": "+25% XP, Gold, Rep, CP",
+            "category": "Point Boosts",
+            "tier": "Starter",
+            "rawMarkdown": "[7 Years Played Badge](http://aqwwiki.wikidot.com/7-years-played-badge) *(+25% XP, Gold, Rep, CP)*: nhận được khi acc của bạn đạt 7 năm tuổi. Vào Book of Lore để lấy.",
+            "howToGetMarkdown": "nhận được khi acc của bạn đạt 7 năm tuổi. Vào Book of Lore để lấy."
+          },
+          {
+            "id": "awethur-s-accoutrements-va-cape-of-awe-point-boosts",
+            "name": "Awethur's Accoutrements và Cape of Awe",
+            "wikiUrl": null,
+            "boostText": "+25% XP, Gold, Rep, CP",
+            "category": "Point Boosts",
+            "tier": "Starter",
+            "rawMarkdown": "Awethur's Accoutrements và Cape of Awe *(+25% XP, Gold, Rep, CP)*: xem chi tiết tại “[Awe Gear](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.w6kckny3ovs5)”.",
+            "howToGetMarkdown": "xem chi tiết tại “[Awe Gear](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.w6kckny3ovs5)”."
+          }
+        ]
+      },
+      {
+        "id": "all-dmg",
+        "category": "All DMG",
+        "items": [
+          {
+            "id": "shadowscythe-general-sinister-helm-all-dmg",
+            "name": "Shadowscythe General Sinister Helm",
+            "wikiUrl": "http://aqwwiki.wikidot.com/shadowscythe-general-sinister-helm-ac",
+            "boostText": "+15% to ALL",
+            "category": "All DMG",
+            "tier": "Starter",
+            "rawMarkdown": "[Shadowscythe General Sinister Helm](http://aqwwiki.wikidot.com/shadowscythe-general-sinister-helm-ac) *(+15% to ALL)*: mua với 100 ACs tại [ShadowScythe General Shop](http://aqwwiki.wikidot.com/shadowscythe-general-shop) của Gravelyn ở [/join shadowfall](http://aqwwiki.wikidot.com/shadowfall).",
+            "howToGetMarkdown": "mua với 100 ACs tại [ShadowScythe General Shop](http://aqwwiki.wikidot.com/shadowscythe-general-shop) của Gravelyn ở [/join shadowfall](http://aqwwiki.wikidot.com/shadowfall)."
+          },
+          {
+            "id": "burning-blade-all-dmg",
+            "name": "Burning Blade",
+            "wikiUrl": "http://aqwwiki.wikidot.com/burning-blade-2",
+            "boostText": "27-33 base damage +15% to ALL",
+            "category": "All DMG",
+            "tier": "Starter",
+            "rawMarkdown": "[Burning Blade](http://aqwwiki.wikidot.com/burning-blade-2) *(27-33 base damage +15% to ALL)*: drop từ Diabolical Warlord *(82k HP, 1% drop rate)* ở [/join lostruinswar](http://aqwwiki.wikidot.com/lost-ruins-war).",
+            "howToGetMarkdown": "drop từ Diabolical Warlord *(82k HP, 1% drop rate)* ở [/join lostruinswar](http://aqwwiki.wikidot.com/lost-ruins-war)."
+          },
+          {
+            "id": "nightlocke-war-staff-all-dmg",
+            "name": "Nightlocke War Staff",
+            "wikiUrl": "http://aqwwiki.wikidot.com/nightlocke-war-staff",
+            "boostText": "20-40 base damage, +15% to ALL",
+            "category": "All DMG",
+            "tier": "Starter",
+            "rawMarkdown": "[Nightlocke War Staff](http://aqwwiki.wikidot.com/nightlocke-war-staff) *(20-40 base damage, +15% to ALL)*: drop từ Nightlocke Staff *(37k HP)* ở [/join aqw3d](http://aqwwiki.wikidot.com/3d-battleon).",
+            "howToGetMarkdown": "drop từ Nightlocke Staff *(37k HP)* ở [/join aqw3d](http://aqwwiki.wikidot.com/3d-battleon)."
+          },
+          {
+            "id": "nightlocke-blade-all-dmg",
+            "name": "Nightlocke Blade",
+            "wikiUrl": "http://aqwwiki.wikidot.com/nightlocke-blade-sword",
+            "boostText": "15-45 base damage, +15% to ALL",
+            "category": "All DMG",
+            "tier": "Starter",
+            "rawMarkdown": "[Nightlocke Blade](http://aqwwiki.wikidot.com/nightlocke-blade-sword) *(15-45 base damage, +15% to ALL)*: drop từ Nightlocke Blade *(62k HP)* ở [/join aqw3d](http://aqwwiki.wikidot.com/3d-battleon).",
+            "howToGetMarkdown": "drop từ Nightlocke Blade *(62k HP)* ở [/join aqw3d](http://aqwwiki.wikidot.com/3d-battleon)."
+          },
+          {
+            "id": "nightlocke-war-axe-all-dmg",
+            "name": "Nightlocke War Axe",
+            "wikiUrl": "http://aqwwiki.wikidot.com/nightlocke-war-axe",
+            "boostText": "30-30 base damage, +15% to ALL",
+            "category": "All DMG",
+            "tier": "Starter",
+            "rawMarkdown": "[Nightlocke War Axe](http://aqwwiki.wikidot.com/nightlocke-war-axe) *(30-30 base damage, +15% to ALL)*: drop từ Nightlocke Axe *(133k HP)* ở [/join aqw3d](http://aqwwiki.wikidot.com/3d-battleon).",
+            "howToGetMarkdown": "drop từ Nightlocke Axe *(133k HP)* ở [/join aqw3d](http://aqwwiki.wikidot.com/3d-battleon)."
+          },
+          {
+            "id": "11-years-played-badge-all-dmg",
+            "name": "11 years played badge",
+            "wikiUrl": "http://aqwwiki.wikidot.com/11-years-played",
+            "boostText": "+25% to ALL",
+            "category": "All DMG",
+            "tier": "Starter",
+            "rawMarkdown": "[11 years played badge](http://aqwwiki.wikidot.com/11-years-played) *(+25% to ALL)*: nhận được khi acc của bạn đạt 11 năm tuổi. Vào Book of Lore để lấy.",
+            "howToGetMarkdown": "nhận được khi acc của bạn đạt 11 năm tuổi. Vào Book of Lore để lấy."
+          }
+        ]
+      },
+      {
+        "id": "undead",
+        "category": "Undead",
+        "items": [
+          {
+            "id": "axe-axe-15-undead",
+            "name": "Axe Axe +15",
+            "wikiUrl": "http://aqwwiki.wikidot.com/axe-axe-15",
+            "boostText": "+15% to undead",
+            "category": "Undead",
+            "tier": "Starter",
+            "rawMarkdown": "[Axe Axe +15](http://aqwwiki.wikidot.com/axe-axe-15) *(+15% to undead)*: merge tại [Live at Yulgars Merge Shop](http://aqwwiki.wikidot.com/live-at-yulgars-merge) ở [/join yulgar](http://aqwwiki.wikidot.com/yulgar-s-inn).",
+            "howToGetMarkdown": "merge tại [Live at Yulgars Merge Shop](http://aqwwiki.wikidot.com/live-at-yulgars-merge) ở [/join yulgar](http://aqwwiki.wikidot.com/yulgar-s-inn)."
+          },
+          {
+            "id": "dual-chainsaw-katanas-undead",
+            "name": "Dual Chainsaw Katanas",
+            "wikiUrl": "http://aqwwiki.wikidot.com/dual-chainsaw-katanas",
+            "boostText": "+25% to undead and human",
+            "category": "Undead",
+            "tier": "Starter",
+            "rawMarkdown": "[Dual Chainsaw Katanas](http://aqwwiki.wikidot.com/dual-chainsaw-katanas) *(+25% to undead and human)*: đánh đủ 100 con Undead tại Screen 2 ở [/join darkoviahorde](http://aqwwiki.wikidot.com/darkovia-horde) *(bộ đếm sẽ tính lại từ đầu nếu bạn thoát khỏi Screen này)*. Sau khi hoàn thành thì vào Book of Lore để lấy.",
+            "howToGetMarkdown": "đánh đủ 100 con Undead tại Screen 2 ở [/join darkoviahorde](http://aqwwiki.wikidot.com/darkovia-horde) *(bộ đếm sẽ tính lại từ đầu nếu bạn thoát khỏi Screen này)*. Sau khi hoàn thành thì vào Book of Lore để lấy."
+          },
+          {
+            "id": "celestial-khopesh-undead",
+            "name": "Celestial Khopesh",
+            "wikiUrl": "http://aqwwiki.wikidot.com/celestial-khopesh",
+            "boostText": "+35% to undead",
+            "category": "Undead",
+            "tier": "Starter",
+            "rawMarkdown": "[Celestial Khopesh](http://aqwwiki.wikidot.com/celestial-khopesh) *(+35% to undead)*: cần hoàn thành [/join cruxshadows](http://aqwwiki.wikidot.com/cruxshadows), sau đó sẽ được 1 badge trong Book of Lore. Bạn sẽ merge từ cây thấp nhất đến cây cuối cùng, cần có Khonsu Seal drop từ Apephryx.",
+            "howToGetMarkdown": "cần hoàn thành [/join cruxshadows](http://aqwwiki.wikidot.com/cruxshadows), sau đó sẽ được 1 badge trong Book of Lore. Bạn sẽ merge từ cây thấp nhất đến cây cuối cùng, cần có Khonsu Seal drop từ Apephryx."
+          }
+        ]
+      },
+      {
+        "id": "chaos",
+        "category": "Chaos",
+        "items": [
+          {
+            "id": "chaorrupter-unlocked-chaos",
+            "name": "Chaorrupter Unlocked",
+            "wikiUrl": null,
+            "boostText": "+50% to chaos",
+            "category": "Chaos",
+            "tier": "Starter",
+            "rawMarkdown": "Chaorrupter Unlocked *(+50% to chaos)*: xem chi tiết tại “[CU Guide](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.t7rpxskicow0)”.",
+            "howToGetMarkdown": "xem chi tiết tại “[CU Guide](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.t7rpxskicow0)”."
+          }
+        ]
+      },
+      {
+        "id": "elemental",
+        "category": "Elemental",
+        "items": [
+          {
+            "id": "trickster-horns-elemental",
+            "name": "Trickster Horns",
+            "wikiUrl": "http://aqwwiki.wikidot.com/trickster-horns",
+            "boostText": "+15% to elemental",
+            "category": "Elemental",
+            "tier": "Starter",
+            "rawMarkdown": "[Trickster Horns](http://aqwwiki.wikidot.com/trickster-horns) *(+15% to elemental)*: nhận từ “[Conquer the Satyr](http://aqwwiki.wikidot.com/fae-s-quests#1)” quest ở [/join fableforest](http://aqwwiki.wikidot.com/fable-forest).",
+            "howToGetMarkdown": "nhận từ “[Conquer the Satyr](http://aqwwiki.wikidot.com/fae-s-quests#1)” quest ở [/join fableforest](http://aqwwiki.wikidot.com/fable-forest)."
+          },
+          {
+            "id": "forest-fury-helm-elemental",
+            "name": "Forest Fury Helm",
+            "wikiUrl": "http://aqwwiki.wikidot.com/forest-fury-helm",
+            "boostText": "+15% to elemental",
+            "category": "Elemental",
+            "tier": "Starter",
+            "rawMarkdown": "[Forest Fury Helm](http://aqwwiki.wikidot.com/forest-fury-helm) *(+15% to elemental)*: nhận từ “[The Forest & Furious](http://aqwwiki.wikidot.com/fae-s-quests#1)” quest ở [/join fableforest](http://aqwwiki.wikidot.com/fable-forest).",
+            "howToGetMarkdown": "nhận từ “[The Forest & Furious](http://aqwwiki.wikidot.com/fae-s-quests#1)” quest ở [/join fableforest](http://aqwwiki.wikidot.com/fable-forest)."
+          },
+          {
+            "id": "fableforest-elements-cape-elemental",
+            "name": "FableForest Elements Cape",
+            "wikiUrl": "http://aqwwiki.wikidot.com/fableforest-elements-cape",
+            "boostText": "+15% to elemental",
+            "category": "Elemental",
+            "tier": "Starter",
+            "rawMarkdown": "[FableForest Elements Cape](http://aqwwiki.wikidot.com/fableforest-elements-cape) *(+15% to elemental)*: merge tại [Fable Forest Merge Shop](http://aqwwiki.wikidot.com/fable-forest-merge) ở [/join fableforest](http://aqwwiki.wikidot.com/fable-forest).",
+            "howToGetMarkdown": "merge tại [Fable Forest Merge Shop](http://aqwwiki.wikidot.com/fable-forest-merge) ở [/join fableforest](http://aqwwiki.wikidot.com/fable-forest)."
+          }
+        ]
+      },
+      {
+        "id": "human",
+        "category": "Human",
+        "items": [
+          {
+            "id": "dual-chainsaw-katanas-human",
+            "name": "Dual Chainsaw Katanas",
+            "wikiUrl": "http://aqwwiki.wikidot.com/dual-chainsaw-katanas",
+            "boostText": "+25% to undead and human",
+            "category": "Human",
+            "tier": "Starter",
+            "rawMarkdown": "[Dual Chainsaw Katanas](http://aqwwiki.wikidot.com/dual-chainsaw-katanas) *(+25% to undead and human)*: đánh đủ 100 con Undead tại Screen 2 ở [/join darkoviahorde](http://aqwwiki.wikidot.com/darkovia-horde) *(bộ đếm sẽ tính lại từ đầu nếu bạn thoát khỏi Screen này)*. Sau khi hoàn thành thì vào Book of Lore để lấy.",
+            "howToGetMarkdown": "đánh đủ 100 con Undead tại Screen 2 ở [/join darkoviahorde](http://aqwwiki.wikidot.com/darkovia-horde) *(bộ đếm sẽ tính lại từ đầu nếu bạn thoát khỏi Screen này)*. Sau khi hoàn thành thì vào Book of Lore để lấy."
+          }
+        ]
+      },
+      {
+        "id": "dragon",
+        "category": "Dragon",
+        "items": [
+          {
+            "id": "enchanted-frozen-claymore-dragon",
+            "name": "Enchanted Frozen Claymore",
+            "wikiUrl": "http://aqwwiki.wikidot.com/enchanted-frozen-claymore",
+            "boostText": "+25% to dragon",
+            "category": "Dragon",
+            "tier": "Starter",
+            "rawMarkdown": "[Enchanted Frozen Claymore](http://aqwwiki.wikidot.com/enchanted-frozen-claymore) *(+25% to dragon)*: merge từ [Ice Shard](http://aqwwiki.wikidot.com/ice-shard-2) ×50 tại [Cryonos Merge Shop](http://aqwwiki.wikidot.com/cryonos-merge) *(hoàn thành “*[*Akriloth*](http://aqwwiki.wikidot.com/demento-s-quests#2)*” quest để vào được shop này)* ở [/join northmountain](http://aqwwiki.wikidot.com/north-mountain) hoặc [/join charredplains](http://aqwwiki.wikidot.com/charred-plains).",
+            "howToGetMarkdown": "merge từ [Ice Shard](http://aqwwiki.wikidot.com/ice-shard-2) ×50 tại [Cryonos Merge Shop](http://aqwwiki.wikidot.com/cryonos-merge) *(hoàn thành “*[*Akriloth*](http://aqwwiki.wikidot.com/demento-s-quests#2)*” quest để vào được shop này)* ở [/join northmountain](http://aqwwiki.wikidot.com/north-mountain) hoặc [/join charredplains](http://aqwwiki.wikidot.com/charred-plains)."
+          }
+        ]
+      }
+    ]
+  },
+  "boostedItems": [
+    {
+      "id": "arcangrove-invoker",
+      "name": "Arcangrove Invoker",
+      "aliases": [],
+      "wikiUrl": "http://aqwwiki.wikidot.com/arcangrove-invoker",
+      "boostText": "",
+      "categories": [
+        "Point Boosts"
+      ],
+      "tier": "Starter",
+      "howToGetMarkdown": "[Arcangrove Invoker](http://aqwwiki.wikidot.com/arcangrove-invoker) *(15% Rep va):* hoàn thành Ledgermayne Chaos Lord Story để unlock, vào Book of Lore để lấy set này."
+    },
+    {
+      "id": "enchanted-frozen-claymore",
+      "name": "Enchanted Frozen Claymore",
+      "aliases": [],
+      "wikiUrl": "http://aqwwiki.wikidot.com/enchanted-frozen-claymore",
+      "boostText": "+25% Gold và Rep · +25% to dragon",
+      "categories": [
+        "Point Boosts",
+        "Dragon"
+      ],
+      "tier": "Starter",
+      "howToGetMarkdown": "merge từ [Ice Shard](http://aqwwiki.wikidot.com/ice-shard-2) ×50 tại [Cryonos Merge Shop](http://aqwwiki.wikidot.com/cryonos-merge) *(hoàn thành “*[*Akriloth*](http://aqwwiki.wikidot.com/demento-s-quests#2)*” quest để vào được shop này)* ở [/join northmountain](http://aqwwiki.wikidot.com/north-mountain) hoặc [/join charredplains](http://aqwwiki.wikidot.com/charred-plains)."
+    },
+    {
+      "id": "arcane-blade-of-glory",
+      "name": "Arcane Blade of Glory",
+      "aliases": [],
+      "wikiUrl": "http://aqwwiki.wikidot.com/arcane-blade-of-glory",
+      "boostText": "+20% XP",
+      "categories": [
+        "Point Boosts"
+      ],
+      "tier": "Starter",
+      "howToGetMarkdown": "chi tiết cách farm [xem tại đây](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.bqwp2wocdd7m)."
+    },
+    {
+      "id": "7-years-played-badge",
+      "name": "7 Years Played Badge",
+      "aliases": [],
+      "wikiUrl": "http://aqwwiki.wikidot.com/7-years-played-badge",
+      "boostText": "+25% XP, Gold, Rep, CP",
+      "categories": [
+        "Point Boosts"
+      ],
+      "tier": "Starter",
+      "howToGetMarkdown": "nhận được khi acc của bạn đạt 7 năm tuổi. Vào Book of Lore để lấy."
+    },
+    {
+      "id": "awethur-s-accoutrements-va-cape-of-awe",
+      "name": "Awethur's Accoutrements và Cape of Awe",
+      "aliases": [],
+      "wikiUrl": null,
+      "boostText": "+25% XP, Gold, Rep, CP",
+      "categories": [
+        "Point Boosts"
+      ],
+      "tier": "Starter",
+      "howToGetMarkdown": "xem chi tiết tại “[Awe Gear](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.w6kckny3ovs5)”."
+    },
+    {
+      "id": "shadowscythe-general-sinister-helm",
+      "name": "Shadowscythe General Sinister Helm",
+      "aliases": [],
+      "wikiUrl": "http://aqwwiki.wikidot.com/shadowscythe-general-sinister-helm-ac",
+      "boostText": "+15% to ALL",
+      "categories": [
+        "All DMG"
+      ],
+      "tier": "Starter",
+      "howToGetMarkdown": "mua với 100 ACs tại [ShadowScythe General Shop](http://aqwwiki.wikidot.com/shadowscythe-general-shop) của Gravelyn ở [/join shadowfall](http://aqwwiki.wikidot.com/shadowfall)."
+    },
+    {
+      "id": "burning-blade",
+      "name": "Burning Blade",
+      "aliases": [
+        "BB"
+      ],
+      "wikiUrl": "http://aqwwiki.wikidot.com/burning-blade-2",
+      "boostText": "27-33 base damage +15% to ALL",
+      "categories": [
+        "All DMG"
+      ],
+      "tier": "Starter",
+      "howToGetMarkdown": "drop từ Diabolical Warlord *(82k HP, 1% drop rate)* ở [/join lostruinswar](http://aqwwiki.wikidot.com/lost-ruins-war)."
+    },
+    {
+      "id": "nightlocke-war-staff",
+      "name": "Nightlocke War Staff",
+      "aliases": [],
+      "wikiUrl": "http://aqwwiki.wikidot.com/nightlocke-war-staff",
+      "boostText": "20-40 base damage, +15% to ALL",
+      "categories": [
+        "All DMG"
+      ],
+      "tier": "Starter",
+      "howToGetMarkdown": "drop từ Nightlocke Staff *(37k HP)* ở [/join aqw3d](http://aqwwiki.wikidot.com/3d-battleon)."
+    },
+    {
+      "id": "nightlocke-blade",
+      "name": "Nightlocke Blade",
+      "aliases": [],
+      "wikiUrl": "http://aqwwiki.wikidot.com/nightlocke-blade-sword",
+      "boostText": "15-45 base damage, +15% to ALL",
+      "categories": [
+        "All DMG"
+      ],
+      "tier": "Starter",
+      "howToGetMarkdown": "drop từ Nightlocke Blade *(62k HP)* ở [/join aqw3d](http://aqwwiki.wikidot.com/3d-battleon)."
+    },
+    {
+      "id": "nightlocke-war-axe",
+      "name": "Nightlocke War Axe",
+      "aliases": [],
+      "wikiUrl": "http://aqwwiki.wikidot.com/nightlocke-war-axe",
+      "boostText": "30-30 base damage, +15% to ALL",
+      "categories": [
+        "All DMG"
+      ],
+      "tier": "Starter",
+      "howToGetMarkdown": "drop từ Nightlocke Axe *(133k HP)* ở [/join aqw3d](http://aqwwiki.wikidot.com/3d-battleon)."
+    },
+    {
+      "id": "11-years-played-badge",
+      "name": "11 years played badge",
+      "aliases": [],
+      "wikiUrl": "http://aqwwiki.wikidot.com/11-years-played",
+      "boostText": "+25% to ALL",
+      "categories": [
+        "All DMG"
+      ],
+      "tier": "Starter",
+      "howToGetMarkdown": "nhận được khi acc của bạn đạt 11 năm tuổi. Vào Book of Lore để lấy."
+    },
+    {
+      "id": "axe-axe-15",
+      "name": "Axe Axe +15",
+      "aliases": [],
+      "wikiUrl": "http://aqwwiki.wikidot.com/axe-axe-15",
+      "boostText": "+15% to undead",
+      "categories": [
+        "Undead"
+      ],
+      "tier": "Starter",
+      "howToGetMarkdown": "merge tại [Live at Yulgars Merge Shop](http://aqwwiki.wikidot.com/live-at-yulgars-merge) ở [/join yulgar](http://aqwwiki.wikidot.com/yulgar-s-inn)."
+    },
+    {
+      "id": "dual-chainsaw-katanas",
+      "name": "Dual Chainsaw Katanas",
+      "aliases": [],
+      "wikiUrl": "http://aqwwiki.wikidot.com/dual-chainsaw-katanas",
+      "boostText": "+25% to undead and human",
+      "categories": [
+        "Undead",
+        "Human"
+      ],
+      "tier": "Starter",
+      "howToGetMarkdown": "đánh đủ 100 con Undead tại Screen 2 ở [/join darkoviahorde](http://aqwwiki.wikidot.com/darkovia-horde) *(bộ đếm sẽ tính lại từ đầu nếu bạn thoát khỏi Screen này)*. Sau khi hoàn thành thì vào Book of Lore để lấy."
+    },
+    {
+      "id": "celestial-khopesh",
+      "name": "Celestial Khopesh",
+      "aliases": [],
+      "wikiUrl": "http://aqwwiki.wikidot.com/celestial-khopesh",
+      "boostText": "+35% to undead",
+      "categories": [
+        "Undead"
+      ],
+      "tier": "Starter",
+      "howToGetMarkdown": "cần hoàn thành [/join cruxshadows](http://aqwwiki.wikidot.com/cruxshadows), sau đó sẽ được 1 badge trong Book of Lore. Bạn sẽ merge từ cây thấp nhất đến cây cuối cùng, cần có Khonsu Seal drop từ Apephryx."
+    },
+    {
+      "id": "chaorrupter-unlocked",
+      "name": "Chaorrupter Unlocked",
+      "aliases": [
+        "CU"
+      ],
+      "wikiUrl": "https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.t7rpxskicow0",
+      "boostText": "+50% to chaos · +50% Chaos / +75% Drakath",
+      "categories": [
+        "Chaos"
+      ],
+      "tier": "Starter",
+      "howToGetMarkdown": "xem chi tiết tại “[CU Guide](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.t7rpxskicow0)”."
+    },
+    {
+      "id": "trickster-horns",
+      "name": "Trickster Horns",
+      "aliases": [],
+      "wikiUrl": "http://aqwwiki.wikidot.com/trickster-horns",
+      "boostText": "+15% to elemental",
+      "categories": [
+        "Elemental"
+      ],
+      "tier": "Starter",
+      "howToGetMarkdown": "nhận từ “[Conquer the Satyr](http://aqwwiki.wikidot.com/fae-s-quests#1)” quest ở [/join fableforest](http://aqwwiki.wikidot.com/fable-forest)."
+    },
+    {
+      "id": "forest-fury-helm",
+      "name": "Forest Fury Helm",
+      "aliases": [],
+      "wikiUrl": "http://aqwwiki.wikidot.com/forest-fury-helm",
+      "boostText": "+15% to elemental",
+      "categories": [
+        "Elemental"
+      ],
+      "tier": "Starter",
+      "howToGetMarkdown": "nhận từ “[The Forest & Furious](http://aqwwiki.wikidot.com/fae-s-quests#1)” quest ở [/join fableforest](http://aqwwiki.wikidot.com/fable-forest)."
+    },
+    {
+      "id": "fableforest-elements-cape",
+      "name": "FableForest Elements Cape",
+      "aliases": [],
+      "wikiUrl": "http://aqwwiki.wikidot.com/fableforest-elements-cape",
+      "boostText": "+15% to elemental",
+      "categories": [
+        "Elemental"
+      ],
+      "tier": "Starter",
+      "howToGetMarkdown": "merge tại [Fable Forest Merge Shop](http://aqwwiki.wikidot.com/fable-forest-merge) ở [/join fableforest](http://aqwwiki.wikidot.com/fable-forest)."
+    },
+    {
+      "id": "empowered-higure",
+      "name": "Empowered Higure",
+      "aliases": [],
+      "wikiUrl": "https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.km8di8827pzi",
+      "boostText": "+51% All DMG · +35% XP, +30% Gold, +50% Rep & CP",
+      "categories": [
+        "All DMG"
+      ],
+      "tier": "Endgame",
+      "howToGetMarkdown": "Nằm trong bộ đề xuất **Maximum Efficiency all around**. Xem hướng dẫn farm chi tiết tại [tài liệu nguồn](https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.km8di8827pzi)."
+    },
+    {
+      "id": "radiant-goddess-of-war",
+      "name": "Radiant Goddess Of War",
+      "aliases": [
+        "RGoW"
+      ],
+      "wikiUrl": "https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.8ffkt2z0gsaw",
+      "boostText": "+50% All Tagged · +35% XP, +30% Gold, +50% Rep & CP",
+      "categories": [
+        "All DMG"
+      ],
+      "tier": "Endgame",
+      "howToGetMarkdown": "Nằm trong bộ đề xuất **Maximum Efficiency all around**. Xem hướng dẫn farm chi tiết tại [tài liệu nguồn](https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.8ffkt2z0gsaw)."
+    },
+    {
+      "id": "necrotic-sword-of-doom",
+      "name": "Necrotic Sword of Doom",
+      "aliases": [
+        "NSoD"
+      ],
+      "wikiUrl": "https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.10ss7jgqcmpx",
+      "boostText": "+51% All DMG",
+      "categories": [
+        "All DMG"
+      ],
+      "tier": "Endgame",
+      "howToGetMarkdown": "Nằm trong bộ đề xuất **Maximum Efficiency all around**. Xem hướng dẫn farm chi tiết tại [tài liệu nguồn](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.10ss7jgqcmpx)."
+    },
+    {
+      "id": "infernal-flame-khopesh",
+      "name": "Infernal Flame Khopesh",
+      "aliases": [
+        "IFK"
+      ],
+      "wikiUrl": "https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.vyotaogssz43",
+      "boostText": "+75% Elemental DMG",
+      "categories": [
+        "Elemental"
+      ],
+      "tier": "Endgame",
+      "howToGetMarkdown": "Nằm trong bộ đề xuất **Elemental Type Monsters**. Xem hướng dẫn farm chi tiết tại [tài liệu nguồn](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.vyotaogssz43)."
+    },
+    {
+      "id": "archfiend-doomlord",
+      "name": "Archfiend Doomlord",
+      "aliases": [
+        "AFDL"
+      ],
+      "wikiUrl": "https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.aofsawr9o1t9",
+      "boostText": "+35% All DMG · +25% XP, Gold, Rep & CP",
+      "categories": [
+        "All DMG"
+      ],
+      "tier": "Endgame",
+      "howToGetMarkdown": "Nằm trong bộ đề xuất **Elemental Type Monsters**. Xem hướng dẫn farm chi tiết tại [tài liệu nguồn](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.aofsawr9o1t9)."
+    },
+    {
+      "id": "head-of-the-legion-beast",
+      "name": "Head of the Legion Beast",
+      "aliases": [
+        "HotLB"
+      ],
+      "wikiUrl": "https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.kpv772oiait3",
+      "boostText": "+30% XP, Gold, Rep, CP · +40% Undead/Human",
+      "categories": [
+        "Point Boosts"
+      ],
+      "tier": "Endgame",
+      "howToGetMarkdown": "Nằm trong bộ đề xuất **Elemental Type Monsters**. Xem hướng dẫn farm chi tiết tại [tài liệu nguồn](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.kpv772oiait3)."
+    },
+    {
+      "id": "nightmare-carnax-s-guardians",
+      "name": "Nightmare Carnax's Guardians",
+      "aliases": [
+        "NCG"
+      ],
+      "wikiUrl": "https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.1m72c6igk1d",
+      "boostText": "+35% All DMG",
+      "categories": [
+        "All DMG"
+      ],
+      "tier": "Endgame",
+      "howToGetMarkdown": "Nằm trong bộ đề xuất **Elemental Type Monsters**. Xem hướng dẫn farm chi tiết tại [tài liệu nguồn](https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.1m72c6igk1d)."
+    },
+    {
+      "id": "empowered-blade-of-chaos",
+      "name": "Empowered Blade of Chaos",
+      "aliases": [
+        "EBoC"
+      ],
+      "wikiUrl": "https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.f1noxiq95d12",
+      "boostText": "+75% Chaos DMG",
+      "categories": [
+        "Chaos"
+      ],
+      "tier": "Endgame",
+      "howToGetMarkdown": "Nằm trong bộ đề xuất **Chaos Type Monsters**. Xem hướng dẫn farm chi tiết tại [tài liệu nguồn](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.f1noxiq95d12)."
+    },
+    {
+      "id": "heroic-titan-s-greatsword",
+      "name": "Heroic Titan's Greatsword",
+      "aliases": [],
+      "wikiUrl": "https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.bgoln83p7cqh",
+      "boostText": "+75% Drakath DMG",
+      "categories": [
+        "Chaos"
+      ],
+      "tier": "Endgame",
+      "howToGetMarkdown": "Nằm trong bộ đề xuất **Chaos Type Monsters**. Xem hướng dẫn farm chi tiết tại [tài liệu nguồn](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.bgoln83p7cqh)."
+    },
+    {
+      "id": "prince-darkon-s-poleaxe",
+      "name": "Prince Darkon's Poleaxe",
+      "aliases": [
+        "PDP"
+      ],
+      "wikiUrl": "https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.o10esuac7mr4",
+      "boostText": "+75% Human DMG",
+      "categories": [
+        "Human"
+      ],
+      "tier": "Endgame",
+      "howToGetMarkdown": "Nằm trong bộ đề xuất **Humans Type Monsters**. Xem hướng dẫn farm chi tiết tại [tài liệu nguồn](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.o10esuac7mr4)."
+    },
+    {
+      "id": "dark-dragon-slayer-s-halberd",
+      "name": "Dark Dragon Slayer's Halberd",
+      "aliases": [],
+      "wikiUrl": "https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.ip6c5lvmtccp",
+      "boostText": "+75% Dragon DMG",
+      "categories": [
+        "Dragon"
+      ],
+      "tier": "Endgame",
+      "howToGetMarkdown": "Nằm trong bộ đề xuất **Dragon Type Monsters**. Xem hướng dẫn farm chi tiết tại [tài liệu nguồn](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.ip6c5lvmtccp)."
+    },
+    {
+      "id": "star-light-of-destiny",
+      "name": "Star Light of Destiny",
+      "aliases": [
+        "SLoD"
+      ],
+      "wikiUrl": "https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.g6uwmzxoa9ry",
+      "boostText": "+75% Human & Undead DMG",
+      "categories": [
+        "Undead"
+      ],
+      "tier": "Endgame",
+      "howToGetMarkdown": "Nằm trong bộ đề xuất **Dragon Type Monsters**. Xem hướng dẫn farm chi tiết tại [tài liệu nguồn](https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.g6uwmzxoa9ry)."
+    },
+    {
+      "id": "blinding-light-of-destiny",
+      "name": "Blinding Light of Destiny",
+      "aliases": [
+        "BLoD"
+      ],
+      "wikiUrl": "https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.hos2br2uh6zb",
+      "boostText": "+75% Undead DMG",
+      "categories": [
+        "Undead"
+      ],
+      "tier": "Endgame",
+      "howToGetMarkdown": "Nằm trong bộ đề xuất **Undead Type Monsters**. Xem hướng dẫn farm chi tiết tại [tài liệu nguồn](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.hos2br2uh6zb)."
+    }
+  ],
+  "bestSets": [
+    {
+      "id": "maximum-efficiency-all-around",
+      "title": "Maximum Efficiency all around",
+      "markdown": "1. Đầu tiên, trang bị [Empowered Higure](https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.km8di8827pzi).\n\n2. Tiếp theo trang bị [Radiant Goddess Of War](https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.8ffkt2z0gsaw) để đạt tối đa hiệu quả đem lại.\n\n*Tất cả những điều này tương đương với hệ số sát thương các loại + boosts cho Class/Reputation Points, Gold và Experience:*\n\n\t***dmgAll: ×1.51***\n\n\t***Undead: ×2.265\tCP: ×1.50***\n\n\t***Chaos: ×2.265\tGold: ×1.30***\n\n\t***Elemental: ×2.265\tRep: ×1.50***\n\n\t***Dragon: ×2.265\tExp: ×1.35***\n\n\t***Human: ×2.265***\n\n*Note:* \n\n*- Nếu bạn không có Empowered Higure nhưng đã đạt lvl 100, hoặc không quan tâm đến XP boost thì có thể thay thế bằng* [*Necrotic Sword of Doom*](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.10ss7jgqcmpx) *(hoặc* [*weapon tăng 51% all DMG*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự).*\n\n*-* *Các buff Heal (trừ HoT) thì chỉ chịu ảnh hưởng từ All DMG. Vì vậy các class có Heal (trừ HoT) làm support trong team thì nên dùng item có All DMG boost cao để có hiệu quả tốt nhất.*"
+    },
+    {
+      "id": "elemental-type-monsters",
+      "title": "Elemental Type Monsters",
+      "markdown": "1. Đầu tiên, trang bị thêm [Infernal Flame Khopesh](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.vyotaogssz43) để gây lượng sát thương tối đa lên quái thuộc hệ Elemental *(hoặc* [*weapon tăng 75% DMG lên Elemental*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*.\n\n2. Tiếp theo trang bị [Archfiend Doomlord](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.aofsawr9o1t9) *(hoặc* [*armor tăng 35% all DMG*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*.\n\n*Tất cả những điều này tương đương với hệ số sát thương* ***×2.3625*** *khi chống lại Elemental Type Mobs.*\n\nNếu muốn đạt sát thương tối đa đồng thời lên tất cả các Types khác *(cũng như gold, exp, rep, cp)*, thì trang bị các món sau:\n\n→ [Infernal Flame Khopesh](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.vyotaogssz43) *(hoặc* [*weapon tăng 75% DMG lên Elemental*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*\n\n→ [Radiant Goddess Of War](https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.8ffkt2z0gsaw)\n\n→ [Head of the Legion Beast](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.kpv772oiait3) *(chỉ để lấy boost exp, có thể bỏ qua nếu không cần)*\n\n→ [Nightmare Carnax's Guardians](https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.1m72c6igk1d) *(hoặc* [*cape tăng 35% all DMG*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*"
+    },
+    {
+      "id": "chaos-type-monsters",
+      "title": "Chaos Type Monsters",
+      "markdown": "1. Đầu tiên, trang bị thêm [Empowered Blade of Chaos](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.f1noxiq95d12) để gây lượng sát thương tối đa lên quái thuộc hệ Chaos *(hoặc* [*weapon tăng 75% DMG lên Chaos*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*.\n\n2. Tiếp theo trang bị [Archfiend Doomlord](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.aofsawr9o1t9) *(hoặc* [*armor tăng 35% all DMG*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*.\n\n*Tất cả những điều này tương đương với hệ số sát thương* ***×2.3625*** *khi chống lại Chaos Type Mobs.*\n\n*Note:* *Ngoài ra, có thể sử d**ụng* [*Chaorrupter Unlocked*](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.t7rpxskicow0) *(chỉ với bản* [*Legend*](http://aqwwiki.wikidot.com/chaorrupter-unlocked-legend) *hoặc* [*AC*](http://aqwwiki.wikidot.com/chaorrupter-unlocked-ac)*) hoặc* [*Heroic Titan's Greatsword*](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.bgoln83p7cqh) *đ**ể thay thế cho weapon trên, dùng để gây lượng sát thương tối đa lên Drakath Type.*\n\nNếu muốn đạt sát thương tối đa đồng thời lên tất cả các Types khác *(cũng như gold, exp, rep, cp)*, thì trang bị các món sau:\n\n→ [Empowered Blade of Chaos](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.f1noxiq95d12) *(hoặc* [*weapon tăng 75% DMG lên Chaos*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*\n\n→ [Radiant Goddess Of War](https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.8ffkt2z0gsaw)\n\n→ [Head of the Legion Beast](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.kpv772oiait3) *(chỉ để lấy boost exp, có thể bỏ qua nếu không cần)*\n\n→ [Nightmare Carnax's Guardians](https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.1m72c6igk1d) *(hoặc* [*cape tăng 35% all DMG*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*"
+    },
+    {
+      "id": "humans-type-monsters",
+      "title": "Humans Type Monsters",
+      "markdown": "1. Đầu tiên, trang bị thêm [Prince Darkon's Poleaxe](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.o10esuac7mr4) để gây lượng sát thương tối đa lên quái thuộc hệ Human *(hoặc* [*weapon tăng 75% DMG lên Human*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*.\n\n2. Tiếp theo trang bị [Archfiend Doomlord](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.aofsawr9o1t9) *(hoặc* [*armor tăng 35% all DMG*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*.\n\n*Tất cả những điều này tương đương với hệ số sát thương* ***×2.3625*** *khi chống lại Human Type Mobs.*\n\nNếu muốn đạt sát thương tối đa đồng thời lên tất cả các Types khác *(cũng như gold, exp, rep, cp)*, thì trang bị các món sau:\n\n→ [Prince Darkon's Poleaxe](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.o10esuac7mr4) *(hoặc* [*weapon tăng 75% DMG lên Human*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*\n\n→ [Radiant Goddess Of War](https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.8ffkt2z0gsaw)\n\n→ [Head of the Legion Beast](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.kpv772oiait3) *(chỉ để lấy boost exp, có thể bỏ qua nếu không cần)*\n\n→ [Nightmare Carnax's Guardians](https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.1m72c6igk1d) *(hoặc* [*cape tăng 35% all DMG*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*"
+    },
+    {
+      "id": "dragon-type-monsters",
+      "title": "Dragon Type Monsters",
+      "markdown": "1. Đầu tiên, trang bị thêm [Dark Dragon Slayer's Halberd](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.ip6c5lvmtccp) để gây lượng sát thương tối đa lên quái thuộc hệ Dragon *(hoặc* [*weapon tăng 75% DMG lên Dragon*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*.\n\n2. Tiếp theo trang bị [Archfiend Doomlord](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.aofsawr9o1t9) *(hoặc* [*armor tăng 35% all DMG*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*.\n\n*Tất cả những điều này tương đương với hệ số sát thương* ***×2.3625*** *khi chống lại Dragon Type Mobs.*\n\nNếu muốn đạt sát thương tối đa đồng thời lên tất cả các Types khác *(cũng như gold, exp, rep, cp)*, thì trang bị các món sau:\n\n→ [Star Light of Destiny](https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.g6uwmzxoa9ry) *(hoặc* [*weapon tăng 75% DMG lên Human và Undead*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*\n\n→ [Radiant Goddess Of War](https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.8ffkt2z0gsaw)\n\n→ [Head of the Legion Beast](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.kpv772oiait3) *(chỉ để lấy boost exp, có thể bỏ qua nếu không cần)*\n\n→ [Nightmare Carnax's Guardians](https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.1m72c6igk1d) *(hoặc* [*cape tăng 35% all DMG*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*"
+    },
+    {
+      "id": "undead-type-monsters",
+      "title": "Undead Type Monsters",
+      "markdown": "1. Đầu tiên, trang bị thêm [Blinding Light of Destiny](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.hos2br2uh6zb) để gây lượng sát thương tối đa lên quái thuộc hệ Undead *(hoặc* [*weapon tăng 75% DMG lên Undead*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*.\n\n2. Tiếp theo trang bị [Archfiend Doomlord](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.aofsawr9o1t9) *(hoặc* [*armor tăng 35% all DMG*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*.\n\n*Tất cả những điều này tương đương với hệ số sát thương* ***×2.3625*** *khi chống lại Undead Type Mobs.*\n\nNếu muốn đạt sát thương tối đa đồng thời lên tất cả các Types khác *(cũng như gold, exp, rep, cp)*, thì trang bị các món sau:\n\n→ [Star Light of Destiny](https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.g6uwmzxoa9ry) *(hoặc* [*weapon tăng 75% DMG lên Human và Undead*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*\n\n→ [Radiant Goddess Of War](https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.8ffkt2z0gsaw)\n\n→ [Head of the Legion Beast](https://docs.google.com/document/d/1yPGo5Qa6hS70jy8AIHhUUnosSknAY9N_qH6m1NETIEA/edit#heading=h.kpv772oiait3) *(chỉ để lấy boost exp, có thể bỏ qua nếu không cần)*\n\n→ [Nightmare Carnax's Guardians](https://docs.google.com/document/d/18Z2Yu0O40dVyh0enB_2k_v4U-De3mg1y-HtThUmvxfU/edit#heading=h.1m72c6igk1d) *(hoặc* [*cape tăng 35% all DMG*](https://docs.google.com/spreadsheets/d/1Xx2oKuZCyq4lh7D5vcmVH9VY2e6Pa61qGDSs14Twg54/edit?usp=sharing) *tương tự)*"
+    }
+  ]
+}

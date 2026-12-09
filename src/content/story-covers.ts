@@ -20,6 +20,23 @@ export const APPROVED_CHAOS_CHAPTER_IDS = new Set([
   "pilot-3-escherion-cornelis",
   "pilot-4-escherion-hydra",
   "pilot-5-escherion-finale",
+  "pilot-6-vath-dwarfhold",
+  "pilot-7-vath-trap",
+  "pilot-8-vath-prison",
+  "pilot-9-vath-uprising",
+  "pilot-10-vath-convoy",
+  "pilot-11-vath-roc",
+  "pilot-12-vath-showdown",
+  "pilot-13-vath-finale",
+  "pilot-14-kitsune-yokai",
+  "pilot-15-kitsune-palace",
+  "pilot-16-kitsune-coast",
+  "pilot-17-kitsune-bamboo",
+  "pilot-18-kitsune-siege",
+  "pilot-19-kitsune-graveyard",
+  "pilot-20-kitsune-odokuro",
+  "pilot-21-kitsune-lair",
+  "pilot-22-kitsune-finale",
 ]);
 
 const DEFAULT_COVER: StoryCoverMeta = {
@@ -129,49 +146,49 @@ export function getStoryCover(storyId: string): StoryCoverMeta {
 
 export const RECENT_CHAPTER_UPDATES: RecentChapterUpdate[] = [
   {
-    id: "pilot-5-escherion-finale",
-    chapterTitle: "Chương 5: Quyền Trượng Đảo Ngược",
+    id: "pilot-22-kitsune-finale",
+    chapterTitle: "Chương 22: Ánh Bình Minh Trên Đảo Yokai",
     sagaId: "the-13-lords-of-chaos-saga",
     sagaTitle: "Biên niên sử Chaos",
     summary:
-      "Trận quyết chiến cuối cùng trong phế tích Tower of Relativity trước quyền trượng Chaos Staff of Inversion của Escherion.",
-    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-5-escherion-finale",
+      "Cuộc quyết chiến cuối cùng tại Đền Thờ Cửu Vĩ khép lại chiến tuyến Quần đảo Yokai và mở đường tiến về Darkovia.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-22-kitsune-finale",
     badge: "Mới nhất",
   },
   {
-    id: "pilot-4-escherion-hydra",
-    chapterTitle: "Chương 4: Mãnh Thú Hồ Đen",
+    id: "pilot-21-kitsune-lair",
+    chapterTitle: "Chương 21: Đền Thờ Cửu Vĩ",
     sagaId: "the-13-lords-of-chaos-saga",
     sagaTitle: "Biên niên sử Chaos",
     summary:
-      "Vượt qua cổng cổ ngữ bên bờ hồ đen, tiến vào Tower of Relativity và đối đầu mãnh thú Hydra bị Chaos tha hóa.",
-    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-4-escherion-hydra",
+      "Tiến sâu vào nội điện của Kitsune đối diện Chaos Beast và mặt thật của quyền năng Cửu Vĩ.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-21-kitsune-lair",
   },
   {
-    id: "pilot-3-escherion-cornelis",
-    chapterTitle: "Chương 3: Tàn Tích Cornelis",
+    id: "pilot-20-kitsune-odokuro",
+    chapterTitle: "Chương 20: Khe Nứt Thời Gian",
     sagaId: "the-13-lords-of-chaos-saga",
     sagaTitle: "Biên niên sử Chaos",
     summary:
-      "Lần theo mảnh Runix Cube cuối cùng giữa phế tích cổ Cornelis cùng Renn và Zio trước khi màn đêm buông xuống.",
-    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-3-escherion-cornelis",
+      "Đụng độ đại yêu O-Dokuro và vượt qua khe nứt thời gian cắt ngang hòn đảo sương mù.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-20-kitsune-odokuro",
   },
   {
-    id: "pilot-2-escherion-faerie",
-    chapterTitle: "Chương 2: Khu Rừng Lệch Nhịp",
+    id: "pilot-19-kitsune-graveyard",
+    chapterTitle: "Chương 19: Nghĩa Địa Khúc Xương Cổ",
     sagaId: "the-13-lords-of-chaos-saga",
     sagaTitle: "Biên niên sử Chaos",
     summary:
-      "Tiến sâu vào Faerie Forest đang bị bóp méo bởi ma pháp Chaos để tìm mảnh Runix Cube thứ hai từ người giữ rừng.",
-    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-2-escherion-faerie",
+      "Lần theo dấu tích chiến binh xưa giữa nghĩa địa cổ để tìm đường tiến về hang ổ Kitsune.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-19-kitsune-graveyard",
   },
   {
-    id: "pilot-1-escherion-mobius",
-    chapterTitle: "Chương 1: Thị Trấn Đảo Ngược",
+    id: "pilot-18-kitsune-siege",
+    chapterTitle: "Chương 18: Đêm Akiba Rực Lửa",
     sagaId: "the-13-lords-of-chaos-saga",
     sagaTitle: "Biên niên sử Chaos",
     summary:
-      "Thị trấn Mobius bị vặn ngược bởi cây trượng của Escherion. Hero gặp Renn, Zio và nhận mảnh Runix Cube đầu tiên.",
-    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-1-escherion-mobius",
+      "Bảo vệ thành phố Akiba trước cuộc vây hãm ban đêm của quân đoàn yêu quái dưới trướng Chaos Lord thứ tư.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-18-kitsune-siege",
   },
 ];
