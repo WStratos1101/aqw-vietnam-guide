@@ -22,7 +22,7 @@ export function JourneyShowcase() {
       title: "Rèn nên số phận",
       description:
         "Giữa pháp trận cổ xưa, một lưỡi kiếm thức tỉnh — nhưng sức mạnh chưa từng thuộc về kẻ chỉ biết chờ đợi. Hãy vượt qua thử thách, săn tìm báu vật thất lạc và tự tay rèn nên huyền thoại mang tên mình.",
-      image: "/images/journey/chapter-2-lae-original.png",
+      image: "/images/journey/chapter-2-lae-original.webp",
       alt: "Hai chiến binh trong cutscene Lae dưới bầu trời sao",
       href: "/farm",
     },

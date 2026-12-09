@@ -725,7 +725,7 @@ export function FarmV2Route({ slug }: { slug?: string }) {
                   {r.id !== "all" && r.id !== "unknown" && (
                     <img
                       className="fv2-faction-icon"
-                      src={`/images/aqw/factions/${r.id}.${r.id === "aegir" ? "png" : "jpg"}`}
+                      src={`/images/aqw/factions/${r.id}.${r.id === "aegir" ? "webp" : "jpg"}`}
                       alt=""
                       aria-hidden="true"
                       width={18}

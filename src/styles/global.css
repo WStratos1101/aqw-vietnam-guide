@@ -38,8 +38,9 @@
 }
 body {
   margin: 0;
-  font-size: 18px;
-  line-height: 1.5;
+  font-size: clamp(15.5px, 0.35vw + 14.8px, 17px);
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
 }
 a {
   color: inherit;

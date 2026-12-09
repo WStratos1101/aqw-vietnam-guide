@@ -1,9 +1,359 @@
 {
   "browser": "Safari via Apple safaridriver",
-  "base": "http://127.0.0.1:4173",
-  "startedAt": "2026-11-18T01:14:56.206Z",
+  "base": "http://127.0.0.1:65373",
+  "startedAt": "2026-12-08T18:12:22.891Z",
   "status": "failed",
-  "checks": [],
+  "checks": [
+    {
+      "name": "Declared feature gate /huong-dan",
+      "status": "failed",
+      "route": "/huong-dan",
+      "width": 1440,
+      "height": 1000,
+      "error": "Coming-soon recovery failed",
+      "diagnosticError": "WebDriver Execute Script: POST /session/[redacted]/execute/sync; HTTP 200; Thông tin đang được cập nhậtVề trang chủ; see responseBody"
+    },
+    {
+      "name": "Declared feature gate /class/thu-vien",
+      "status": "failed",
+      "route": "/class/thu-vien",
+      "width": 1440,
+      "height": 1000,
+      "error": "Coming-soon recovery failed",
+      "diagnosticError": "WebDriver Execute Script: POST /session/[redacted]/execute/sync; HTTP 200; Thông tin đang được cập nhậtVề trang chủ; see responseBody"
+    },
+    {
+      "name": "Legacy Library interactions",
+      "status": "skipped",
+      "reason": "Declared coming-soon routes; no legacy interaction PASS claimed."
+    },
+    {
+      "name": "Current Class search, empty state and reset",
+      "status": "failed",
+      "route": "/class",
+      "width": 1440,
+      "height": 1000,
+      "error": "Class control did not receive pointerdown",
+      "diagnostics": {
+        "height": 1000,
+        "cards": 0,
+        "activeElement": "<input id=\"class-search\" autocomplete=\"off\" placeholder=\"Tìm Class, ví dụ ArchPaladin…\" type=\"search\" value=\"zzzzzzzz\" name=\"q\">",
+        "width": 1440,
+        "query": "zzzzzzzz",
+        "results": "0 hồ sơ phù hợp · Trang 1/1",
+        "empty": true,
+        "error": null,
+        "route": "/class?q=zzzzzzzz",
+        "reset": {
+          "rect": {
+            "y": 749.34375,
+            "x": 96.796875,
+            "width": 129.1875,
+            "height": 54
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "className": "",
+            "text": "Xóa bộ lọc"
+          },
+          "text": "Xóa bộ lọc",
+          "hitIsReset": true,
+          "disabled": false
+        }
+      }
+    },
+    {
+      "name": "Current Class role filter",
+      "status": "failed",
+      "route": "/class?q=zzzzzzzz",
+      "width": 1440,
+      "height": 1000,
+      "error": "Support role filter failed",
+      "diagnostics": {
+        "height": 1000,
+        "cards": 0,
+        "activeElement": "<input id=\"class-search\" autocomplete=\"off\" placeholder=\"Tìm Class, ví dụ ArchPaladin…\" type=\"search\" value=\"zzzzzzzz\" name=\"q\">",
+        "width": 1440,
+        "query": "zzzzzzzz",
+        "results": "0 hồ sơ phù hợp · Trang 1/1",
+        "empty": true,
+        "error": null,
+        "route": "/class?q=zzzzzzzz&role=Support",
+        "reset": {
+          "rect": {
+            "y": 749.34375,
+            "x": 96.796875,
+            "width": 129.1875,
+            "height": 54
+          },
+          "hit": {
+            "tag": "BUTTON",
+            "className": "",
+            "text": "Xóa bộ lọc"
+          },
+          "text": "Xóa bộ lọc",
+          "hitIsReset": true,
+          "disabled": false
+        }
+      }
+    },
+    {
+      "name": "Class keyboard tabs and durable acquisition progress",
+      "status": "failed",
+      "route": "/class/archpaladin-ap",
+      "width": 1440,
+      "height": 1000,
+      "error": "Class acquisition route did not open",
+      "diagnostics": {
+        "height": 1000,
+        "cards": 4,
+        "activeElement": "<button type=\"button\" role=\"tab\" id=\"_r_0_-acquisition-tab\" aria-label=\"CÁCH LẤY CLASS\" aria-selected=\"true\" aria-controls=\"_r_0_-acquisition-panel\" tabindex=\"0\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-scroll-text\" aria-hidden=\"true\"><pat",
+        "width": 1440,
+        "query": null,
+        "results": null,
+        "empty": false,
+        "error": null,
+        "route": "/class/archpaladin-ap",
+        "reset": null
+      }
+    },
+    {
+      "name": "Farm deep link, category counts and browser history",
+      "status": "pass",
+      "route": "/farm/item/blade-of-awe",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "Current Farm quest progress persists across refresh",
+      "status": "pass",
+      "route": "/farm/item/legion-revenant-class?farm-tab=guide",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "Mobile menu and Escape",
+      "status": "failed",
+      "route": "/",
+      "width": 1440,
+      "height": 1000,
+      "error": "Menu did not open",
+      "diagnostics": {
+        "height": 812,
+        "cards": 0,
+        "activeElement": "<body><div id=\"root\"><a class=\"skip\" href=\"#main\">Đến nội dung chính</a><header class=\"header\"><a class=\"brand\" href=\"/\" aria-label=\"AQW Vietnam Collectors — Trang chủ\"><img alt=\"AQW Vietnam Collectors\" class=\"aqw-collectors-logo-v2\" src=\"/aqw-branding/aqw-vietnam-collectors-logo-v2.png\" style=\"display: block; width: clamp(56px, 5.5vw, 88px); height: auto; max-height: 92px; object-fit: contain; fl",
+        "width": 375,
+        "query": null,
+        "results": null,
+        "empty": false,
+        "error": null,
+        "route": "/",
+        "reset": null
+      }
+    },
+    {
+      "name": "Route /trang-bi",
+      "status": "pass",
+      "route": "/trang-bi",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "Route /he-thong",
+      "status": "pass",
+      "route": "/he-thong",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "Route /cot-truyen",
+      "status": "pass",
+      "route": "/cot-truyen",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "Route /gioi-thieu",
+      "status": "pass",
+      "route": "/gioi-thieu",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "Route /class/warrior",
+      "status": "pass",
+      "route": "/class/warrior",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "Route /he-thong/hanh-trang",
+      "status": "pass",
+      "route": "/he-thong/hanh-trang",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "Route /huong-dan/cam-nang-aqw-vietnam",
+      "status": "pass",
+      "route": "/huong-dan/cam-nang-aqw-vietnam",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "Route /he-thong/thuat-ngu-aqw",
+      "status": "pass",
+      "route": "/he-thong/thuat-ngu-aqw",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "Route /trang-bi/general-boosted",
+      "status": "pass",
+      "route": "/trang-bi/general-boosted",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "Boosted guide declared feature gate",
+      "status": "pass",
+      "route": "/trang-bi/general-boosted",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "name": "Native Boosted Items source body",
+      "status": "skipped",
+      "reason": "Declared coming-soon route."
+    },
+    {
+      "name": "Ultra directory and client navigation",
+      "status": "failed",
+      "route": "/ultra-boss",
+      "width": 1440,
+      "height": 1000,
+      "error": "Ultra detail did not open",
+      "diagnostics": {
+        "height": 1000,
+        "cards": 0,
+        "activeElement": "<body><div id=\"root\"><a class=\"skip\" href=\"#main\">Đến nội dung chính</a><header class=\"header\"><a class=\"brand\" href=\"/\" aria-label=\"AQW Vietnam Collectors — Trang chủ\"><img alt=\"AQW Vietnam Collectors\" class=\"aqw-collectors-logo-v2\" src=\"/aqw-branding/aqw-vietnam-collectors-logo-v2.png\" style=\"display: block; width: clamp(56px, 5.5vw, 88px); height: auto; max-height: 92px; object-fit: contain; fl",
+        "width": 1440,
+        "query": null,
+        "results": null,
+        "empty": false,
+        "error": null,
+        "route": "/ultra-boss",
+        "reset": null
+      }
+    },
+    {
+      "name": "Current Ultra copy command or actionable Safari refusal",
+      "status": "failed",
+      "route": "/ultra-boss",
+      "width": 1440,
+      "height": 1000,
+      "error": "Ultra control not keyboard-focusable: {\"selector\":\".command button\",\"reason\":\"missing\",\"ready\":false,\"index\":0}",
+      "diagnostics": {
+        "height": 1000,
+        "cards": 0,
+        "activeElement": "<body><div id=\"root\"><a class=\"skip\" href=\"#main\">Đến nội dung chính</a><header class=\"header\"><a class=\"brand\" href=\"/\" aria-label=\"AQW Vietnam Collectors — Trang chủ\"><img alt=\"AQW Vietnam Collectors\" class=\"aqw-collectors-logo-v2\" src=\"/aqw-branding/aqw-vietnam-collectors-logo-v2.png\" style=\"display: block; width: clamp(56px, 5.5vw, 88px); height: auto; max-height: 92px; object-fit: contain; fl",
+        "width": 1440,
+        "query": null,
+        "results": null,
+        "empty": false,
+        "error": null,
+        "route": "/ultra-boss",
+        "reset": null
+      }
+    },
+    {
+      "name": "Ultra tabs, skills and restored stats layout",
+      "status": "failed",
+      "route": "/ultra-boss",
+      "width": 1440,
+      "height": 1000,
+      "error": "WebDriver Execute Script: POST /session/[redacted]/execute/sync; HTTP 500; javascript error; A JavaScript exception occured: null is not an object (evaluating 'document.querySelector(\".enemy-inspection\").getBoundingClientRect')",
+      "diagnostics": {
+        "height": 1000,
+        "cards": 0,
+        "activeElement": "<body><div id=\"root\"><a class=\"skip\" href=\"#main\">Đến nội dung chính</a><header class=\"header\"><a class=\"brand\" href=\"/\" aria-label=\"AQW Vietnam Collectors — Trang chủ\"><img alt=\"AQW Vietnam Collectors\" class=\"aqw-collectors-logo-v2\" src=\"/aqw-branding/aqw-vietnam-collectors-logo-v2.png\" style=\"display: block; width: clamp(56px, 5.5vw, 88px); height: auto; max-height: 92px; object-fit: contain; fl",
+        "width": 1440,
+        "query": null,
+        "results": null,
+        "empty": false,
+        "error": null,
+        "route": "/ultra-boss",
+        "reset": null
+      }
+    },
+    {
+      "name": "Ultra multiple team accordions",
+      "status": "failed",
+      "route": "/ultra-boss",
+      "width": 1440,
+      "height": 1000,
+      "error": "Expected multiple team accordions",
+      "diagnostics": {
+        "height": 1000,
+        "cards": 0,
+        "activeElement": "<body><div id=\"root\"><a class=\"skip\" href=\"#main\">Đến nội dung chính</a><header class=\"header\"><a class=\"brand\" href=\"/\" aria-label=\"AQW Vietnam Collectors — Trang chủ\"><img alt=\"AQW Vietnam Collectors\" class=\"aqw-collectors-logo-v2\" src=\"/aqw-branding/aqw-vietnam-collectors-logo-v2.png\" style=\"display: block; width: clamp(56px, 5.5vw, 88px); height: auto; max-height: 92px; object-fit: contain; fl",
+        "width": 1440,
+        "query": null,
+        "results": null,
+        "empty": false,
+        "error": null,
+        "route": "/ultra-boss",
+        "reset": null
+      }
+    },
+    {
+      "name": "Ultra equipment switch and durable scoped progress",
+      "status": "failed",
+      "route": "/ultra-boss",
+      "width": 1440,
+      "height": 1000,
+      "error": "Initial Ultra equipment selection is present",
+      "diagnostics": {
+        "height": 1000,
+        "cards": 0,
+        "activeElement": "<body><div id=\"root\"><a class=\"skip\" href=\"#main\">Đến nội dung chính</a><header class=\"header\"><a class=\"brand\" href=\"/\" aria-label=\"AQW Vietnam Collectors — Trang chủ\"><img alt=\"AQW Vietnam Collectors\" class=\"aqw-collectors-logo-v2\" src=\"/aqw-branding/aqw-vietnam-collectors-logo-v2.png\" style=\"display: block; width: clamp(56px, 5.5vw, 88px); height: auto; max-height: 92px; object-fit: contain; fl",
+        "width": 1440,
+        "query": null,
+        "results": null,
+        "empty": false,
+        "error": null,
+        "route": "/ultra-boss",
+        "reset": null
+      }
+    },
+    {
+      "name": "Ultra back to top has icon only",
+      "status": "failed",
+      "route": "/ultra-boss",
+      "width": 1440,
+      "height": 1000,
+      "error": "Back to top failed",
+      "diagnostics": {
+        "height": 1000,
+        "cards": 0,
+        "activeElement": "<body><div id=\"root\"><a class=\"skip\" href=\"#main\">Đến nội dung chính</a><header class=\"header\"><a class=\"brand\" href=\"/\" aria-label=\"AQW Vietnam Collectors — Trang chủ\"><img alt=\"AQW Vietnam Collectors\" class=\"aqw-collectors-logo-v2\" src=\"/aqw-branding/aqw-vietnam-collectors-logo-v2.png\" style=\"display: block; width: clamp(56px, 5.5vw, 88px); height: auto; max-height: 92px; object-fit: contain; fl",
+        "width": 1440,
+        "query": null,
+        "results": null,
+        "empty": false,
+        "error": null,
+        "route": "/ultra-boss",
+        "reset": null
+      }
+    },
+    {
+      "name": "404 recovery",
+      "status": "pass",
+      "route": "/missing-route",
+      "width": 1440,
+      "height": 1000
+    }
+  ],
   "viewports": [
     {
       "width": 375,
@@ -28,6 +378,54 @@
       "height": 1000,
       "mode": "window",
       "route": "/"
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "mode": "window",
+      "route": "/ultra-boss"
+    },
+    {
+      "width": 768,
+      "height": 1000,
+      "mode": "window",
+      "route": "/ultra-boss"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "mode": "window",
+      "route": "/ultra-boss"
+    },
+    {
+      "width": 1920,
+      "height": 1000,
+      "mode": "window",
+      "route": "/ultra-boss"
+    },
+    {
+      "width": 375,
+      "height": 812,
+      "mode": "window",
+      "route": "/ultra-boss/ultra-dage"
+    },
+    {
+      "width": 768,
+      "height": 1000,
+      "mode": "window",
+      "route": "/ultra-boss/ultra-dage"
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "mode": "window",
+      "route": "/ultra-boss/ultra-dage"
+    },
+    {
+      "width": 1920,
+      "height": 1000,
+      "mode": "window",
+      "route": "/ultra-boss/ultra-dage"
     }
   ],
   "screenshots": [
@@ -48,15 +446,7 @@
     "qa/safari/home-768-05.png",
     "qa/safari/home-768-06.png",
     "qa/safari/home-768-07.png",
-    "qa/safari/home-768-08.png",
     "qa/safari/home-1440-01.png",
-    "qa/safari/home-1440-02.png",
-    "qa/safari/home-1440-03.png",
-    "qa/safari/home-1440-04.png",
-    "qa/safari/home-1440-05.png",
-    "qa/safari/home-1440-06.png",
-    "qa/safari/home-1440-07.png",
-    "qa/safari/home-1440-08.png",
     "qa/safari/home-1920-01.png",
     "qa/safari/home-1920-02.png",
     "qa/safari/home-1920-03.png",
@@ -64,10 +454,178 @@
     "qa/safari/home-1920-05.png",
     "qa/safari/home-1920-06.png",
     "qa/safari/home-1920-07.png",
-    "qa/safari/home-1920-08.png",
-    "qa/safari/home-1920-09.png"
+    "qa/safari/-ultra-boss-375-01.png",
+    "qa/safari/-ultra-boss-375-02.png",
+    "qa/safari/-ultra-boss-375-03.png",
+    "qa/safari/-ultra-boss-375-04.png",
+    "qa/safari/-ultra-boss-375-05.png",
+    "qa/safari/-ultra-boss-375-06.png",
+    "qa/safari/-ultra-boss-375-07.png",
+    "qa/safari/-ultra-boss-375-08.png",
+    "qa/safari/-ultra-boss-375-09.png",
+    "qa/safari/-ultra-boss-375-10.png",
+    "qa/safari/-ultra-boss-375-11.png",
+    "qa/safari/-ultra-boss-375-12.png",
+    "qa/safari/-ultra-boss-375-13.png",
+    "qa/safari/-ultra-boss-375-14.png",
+    "qa/safari/-ultra-boss-375-15.png",
+    "qa/safari/-ultra-boss-768-01.png",
+    "qa/safari/-ultra-boss-768-02.png",
+    "qa/safari/-ultra-boss-768-03.png",
+    "qa/safari/-ultra-boss-768-04.png",
+    "qa/safari/-ultra-boss-768-05.png",
+    "qa/safari/-ultra-boss-768-06.png",
+    "qa/safari/-ultra-boss-768-07.png",
+    "qa/safari/-ultra-boss-768-08.png",
+    "qa/safari/-ultra-boss-768-09.png",
+    "qa/safari/-ultra-boss-1440-01.png",
+    "qa/safari/-ultra-boss-1920-01.png",
+    "qa/safari/-ultra-boss-1920-02.png",
+    "qa/safari/-ultra-boss-1920-03.png",
+    "qa/safari/-ultra-boss-1920-04.png",
+    "qa/safari/-ultra-boss-1920-05.png",
+    "qa/safari/-ultra-boss-1920-06.png",
+    "qa/safari/-ultra-boss-ultra-dage-375-01.png",
+    "qa/safari/-ultra-boss-ultra-dage-375-02.png",
+    "qa/safari/-ultra-boss-ultra-dage-375-03.png",
+    "qa/safari/-ultra-boss-ultra-dage-375-04.png",
+    "qa/safari/-ultra-boss-ultra-dage-375-05.png",
+    "qa/safari/-ultra-boss-ultra-dage-375-06.png",
+    "qa/safari/-ultra-boss-ultra-dage-375-07.png",
+    "qa/safari/-ultra-boss-ultra-dage-375-08.png",
+    "qa/safari/-ultra-boss-ultra-dage-375-09.png",
+    "qa/safari/-ultra-boss-ultra-dage-375-10.png",
+    "qa/safari/-ultra-boss-ultra-dage-768-01.png",
+    "qa/safari/-ultra-boss-ultra-dage-768-02.png",
+    "qa/safari/-ultra-boss-ultra-dage-768-03.png",
+    "qa/safari/-ultra-boss-ultra-dage-768-04.png",
+    "qa/safari/-ultra-boss-ultra-dage-768-05.png",
+    "qa/safari/-ultra-boss-ultra-dage-768-06.png",
+    "qa/safari/-ultra-boss-ultra-dage-768-07.png",
+    "qa/safari/-ultra-boss-ultra-dage-1440-01.png",
+    "qa/safari/-ultra-boss-ultra-dage-1440-02.png",
+    "qa/safari/-ultra-boss-ultra-dage-1440-03.png",
+    "qa/safari/-ultra-boss-ultra-dage-1440-04.png",
+    "qa/safari/-ultra-boss-ultra-dage-1440-05.png",
+    "qa/safari/-ultra-boss-ultra-dage-1440-06.png",
+    "qa/safari/-ultra-boss-ultra-dage-1920-01.png",
+    "qa/safari/-ultra-boss-ultra-dage-1920-02.png",
+    "qa/safari/-ultra-boss-ultra-dage-1920-03.png",
+    "qa/safari/-ultra-boss-ultra-dage-1920-04.png",
+    "qa/safari/-ultra-boss-ultra-dage-1920-05.png",
+    "qa/safari/-ultra-boss-ultra-dage-1920-06.png",
+    "qa/safari/failure-4.png",
+    "qa/safari/failure-5.png",
+    "qa/safari/failure-6.png",
+    "qa/safari/failure-9.png",
+    "qa/safari/failure-21.png",
+    "qa/safari/failure-22.png",
+    "qa/safari/failure-23.png",
+    "qa/safari/failure-24.png",
+    "qa/safari/failure-25.png",
+    "qa/safari/failure-26.png"
   ],
-  "limitations": [],
+  "limitations": [
+    "Legacy Library search, comparison, bookmarks, saved-only filter and article TOC are unavailable in the gated Library and replaced Farm article UI. Current Class/Farm Codex interactions are checked separately; legacy assertions are retained.",
+    "Native Boosted Items article is behind its declared feature gate; full source-body assertion retained for enabled deployments.",
+    "Reduced motion follows macOS accessibility settings; verify enabled state manually.",
+    "Safari screenshots are viewport captures, one per scroll segment."
+  ],
+  "phase": "ui",
+  "webdriverErrors": [
+    {
+      "method": "GET",
+      "endpoint": "/status",
+      "command": "GET /status",
+      "httpStatus": null,
+      "w3cError": null,
+      "w3cMessage": null,
+      "responseBody": "",
+      "step": {},
+      "transportError": "TypeError"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/status",
+      "command": "GET /status",
+      "httpStatus": null,
+      "w3cError": null,
+      "w3cMessage": null,
+      "responseBody": "",
+      "step": {},
+      "transportError": "TypeError"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/status",
+      "command": "GET /status",
+      "httpStatus": null,
+      "w3cError": null,
+      "w3cMessage": null,
+      "responseBody": "",
+      "step": {},
+      "transportError": "TypeError"
+    },
+    {
+      "method": "GET",
+      "endpoint": "/status",
+      "command": "GET /status",
+      "httpStatus": null,
+      "w3cError": null,
+      "w3cMessage": null,
+      "responseBody": "",
+      "step": {},
+      "transportError": "TypeError"
+    },
+    {
+      "method": "POST",
+      "endpoint": "/session/[redacted]/execute/sync",
+      "command": "Execute Script",
+      "httpStatus": 200,
+      "w3cError": "Thông tin đang được cập nhậtVề trang chủ",
+      "w3cMessage": null,
+      "responseBody": "{\"value\":{\"height\":1000,\"cards\":0,\"activeElement\":\"<body><div id=\\\"root\\\"><a class=\\\"skip\\\" href=\\\"#main\\\">Đến nội dung chính</a><header class=\\\"header\\\"><a class=\\\"brand\\\" href=\\\"/\\\" aria-label=\\\"AQW Vietnam Collectors — Trang chủ\\\"><img alt=\\\"AQW Vietnam Collectors\\\" class=\\\"aqw-collectors-logo-v2\\\" src=\\\"/aqw-branding/aqw-vietnam-collectors-logo-v2.png\\\" style=\\\"display: block; width: clamp(56px, 5.5vw, 88px); height: auto; max-height: 92px; object-fit: contain; fl\",\"width\":1440,\"query\":null,\"results\":null,\"empty\":false,\"error\":\"Thông tin đang được cập nhậtVề trang chủ\",\"route\":\"/huong-dan\",\"reset\":null}}",
+      "step": {
+        "name": "Declared feature gate /huong-dan",
+        "route": "/huong-dan",
+        "width": 1440,
+        "height": 1000,
+        "check": "Declared feature gate /huong-dan"
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/session/[redacted]/execute/sync",
+      "command": "Execute Script",
+      "httpStatus": 200,
+      "w3cError": "Thông tin đang được cập nhậtVề trang chủ",
+      "w3cMessage": null,
+      "responseBody": "{\"value\":{\"height\":1000,\"cards\":0,\"activeElement\":\"<body><div id=\\\"root\\\"><a class=\\\"skip\\\" href=\\\"#main\\\">Đến nội dung chính</a><header class=\\\"header\\\"><a class=\\\"brand\\\" href=\\\"/\\\" aria-label=\\\"AQW Vietnam Collectors — Trang chủ\\\"><img alt=\\\"AQW Vietnam Collectors\\\" class=\\\"aqw-collectors-logo-v2\\\" src=\\\"/aqw-branding/aqw-vietnam-collectors-logo-v2.png\\\" style=\\\"display: block; width: clamp(56px, 5.5vw, 88px); height: auto; max-height: 92px; object-fit: contain; fl\",\"width\":1440,\"query\":null,\"results\":null,\"empty\":false,\"error\":\"Thông tin đang được cập nhậtVề trang chủ\",\"route\":\"/class/thu-vien\",\"reset\":null}}",
+      "step": {
+        "name": "Declared feature gate /class/thu-vien",
+        "route": "/class/thu-vien",
+        "width": 1440,
+        "height": 1000,
+        "check": "Declared feature gate /class/thu-vien"
+      }
+    },
+    {
+      "method": "POST",
+      "endpoint": "/session/[redacted]/execute/sync",
+      "command": "Execute Script",
+      "httpStatus": 500,
+      "w3cError": "javascript error",
+      "w3cMessage": "A JavaScript exception occured: null is not an object (evaluating 'document.querySelector(\".enemy-inspection\").getBoundingClientRect')",
+      "responseBody": "{\"value\":{\"error\":\"javascript error\",\"message\":\"A JavaScript exception occured: null is not an object (evaluating 'document.querySelector(\\\".enemy-inspection\\\").getBoundingClientRect')\",\"stacktrace\":\"\"}}",
+      "step": {
+        "name": "Ultra tabs, skills and restored stats layout",
+        "route": "/ultra-boss",
+        "width": 1440,
+        "height": 1000,
+        "check": "Ultra tabs, skills and restored stats layout"
+      }
+    }
+  ],
   "capabilities": {
     "safari:platformVersion": "15.7.7",
     "safari:automaticInspection": false,
@@ -80,19 +638,39 @@
     "strictFileInteractability": false,
     "browserName": "Safari",
     "safari:useSimulator": false,
-    "safari:automaticProfiling": false,
+    "safari:platformBuildVersion": "24G720",
     "setWindowRect": true,
     "acceptInsecureCerts": false,
-    "safari:platformBuildVersion": "24G720",
+    "safari:automaticProfiling": false,
+    "pageLoadStrategy": "none",
     "safari:experimentalWebSocketUrl": false,
     "platformName": "macOS",
     "safari:diagnose": false
+  },
+  "currentStep": {
+    "name": "404 recovery",
+    "route": "/missing-route",
+    "width": 1440,
+    "height": 1000
   },
   "layoutDiagnostics": [
     {
       "route": "/",
       "width": 375,
-      "overflowing": []
+      "overflowing": [
+        {
+          "className": "",
+          "width": 83,
+          "tag": "BUTTON",
+          "right": 398.796875
+        },
+        {
+          "className": "",
+          "width": 384.0999755859375,
+          "tag": "IMG",
+          "right": 402.10997581481934
+        }
+      ]
     },
     {
       "route": "/",
@@ -100,23 +678,16 @@
       "overflowing": [
         {
           "className": "",
-          "width": 352.0050048828125,
+          "width": 507.74847412109375,
           "tag": "IMG",
-          "right": 771.1908569335938
+          "right": 776.334716796875
         }
       ]
     },
     {
       "route": "/",
       "width": 1440,
-      "overflowing": [
-        {
-          "className": "",
-          "width": 629.1124877929688,
-          "tag": "IMG",
-          "right": 1444.9483642578125
-        }
-      ]
+      "overflowing": []
     },
     {
       "route": "/",
@@ -124,1244 +695,466 @@
       "overflowing": [
         {
           "className": "",
-          "width": 841.103271484375,
+          "width": 868.2890625,
           "tag": "IMG",
-          "right": 1927.739990234375
+          "right": 1929.5628662109375
         }
       ]
     },
     {
       "route": "/ultra-boss",
       "width": 375,
+      "overflowing": []
+    },
+    {
+      "route": "/ultra-boss",
+      "width": 768,
+      "overflowing": []
+    },
+    {
+      "route": "/ultra-boss",
+      "width": 1440,
+      "overflowing": []
+    },
+    {
+      "route": "/ultra-boss",
+      "width": 1920,
+      "overflowing": []
+    },
+    {
+      "route": "/ultra-boss/ultra-dage",
+      "width": 375,
       "overflowing": [
         {
-          "className": "ultra-boss-card",
-          "width": 540.203125,
-          "tag": "A",
-          "right": 560.203125
+          "className": "equipment-thumbnail ultra-equipment-choice selected",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": -259
         },
         {
-          "className": "ultra-card-art",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-game-art ",
-          "width": 540.203125,
+          "className": "",
+          "width": 52,
           "tag": "IMG",
-          "right": 560.203125
+          "right": -267
         },
         {
-          "className": "ultra-card-copy",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "H2",
-          "right": 540.203125
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": -183
         },
         {
           "className": "",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-access",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-reward",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-action",
-          "width": 500.203125,
-          "tag": "SPAN",
-          "right": 540.203125
-        },
-        {
-          "className": "lucide lucide-arrow-right",
-          "width": 18,
-          "tag": "svg",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 10.5,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "",
-          "width": 5.25,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "ultra-boss-card",
-          "width": 540.203125,
-          "tag": "A",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-art",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-game-art ",
-          "width": 540.203125,
+          "width": 52,
           "tag": "IMG",
-          "right": 560.203125
+          "right": -191
         },
         {
-          "className": "ultra-card-copy",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "H2",
-          "right": 540.203125
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": -107
         },
         {
           "className": "",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-access",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-reward",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-action",
-          "width": 500.203125,
-          "tag": "SPAN",
-          "right": 540.203125
-        },
-        {
-          "className": "lucide lucide-arrow-right",
-          "width": 18,
-          "tag": "svg",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 10.5,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "",
-          "width": 5.25,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "ultra-boss-card",
-          "width": 540.203125,
-          "tag": "A",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-art",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-game-art ",
-          "width": 540.203125,
+          "width": 52,
           "tag": "IMG",
-          "right": 560.203125
+          "right": -115
         },
         {
-          "className": "ultra-card-copy",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "H2",
-          "right": 540.203125
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": -31
         },
         {
           "className": "",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-access",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-reward",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-action",
-          "width": 500.203125,
-          "tag": "SPAN",
-          "right": 540.203125
-        },
-        {
-          "className": "lucide lucide-arrow-right",
-          "width": 18,
-          "tag": "svg",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 10.5,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "",
-          "width": 5.25,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "ultra-boss-card",
-          "width": 540.203125,
-          "tag": "A",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-art",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-game-art ",
-          "width": 540.203125,
+          "width": 52,
           "tag": "IMG",
-          "right": 560.203125
+          "right": -39
         },
         {
-          "className": "ultra-card-copy",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "H2",
-          "right": 540.203125
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": 45
         },
         {
           "className": "",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-access",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-reward",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-action",
-          "width": 500.203125,
-          "tag": "SPAN",
-          "right": 540.203125
-        },
-        {
-          "className": "lucide lucide-arrow-right",
-          "width": 18,
-          "tag": "svg",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 10.5,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "",
-          "width": 5.25,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "ultra-boss-card",
-          "width": 540.203125,
-          "tag": "A",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-art",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-game-art ",
-          "width": 540.203125,
+          "width": 52,
           "tag": "IMG",
-          "right": 560.203125
+          "right": 37
         },
         {
-          "className": "ultra-card-copy",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "H2",
-          "right": 540.203125
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": 425
         },
         {
           "className": "",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-access",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-reward",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-action",
-          "width": 500.203125,
-          "tag": "SPAN",
-          "right": 540.203125
-        },
-        {
-          "className": "lucide lucide-arrow-right",
-          "width": 18,
-          "tag": "svg",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 10.5,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "",
-          "width": 5.25,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "ultra-boss-card",
-          "width": 540.203125,
-          "tag": "A",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-art",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-game-art ",
-          "width": 540.203125,
+          "width": 52,
           "tag": "IMG",
-          "right": 560.203125
+          "right": 417
         },
         {
-          "className": "ultra-card-copy",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "H2",
-          "right": 540.203125
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": 501
         },
         {
           "className": "",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-access",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-reward",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-action",
-          "width": 500.203125,
-          "tag": "SPAN",
-          "right": 540.203125
-        },
-        {
-          "className": "lucide lucide-arrow-right",
-          "width": 18,
-          "tag": "svg",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 10.5,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "",
-          "width": 5.25,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "ultra-boss-card",
-          "width": 540.203125,
-          "tag": "A",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-art",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-game-art ",
-          "width": 540.203125,
+          "width": 52,
           "tag": "IMG",
-          "right": 560.203125
+          "right": 493
         },
         {
-          "className": "ultra-card-copy",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "H2",
-          "right": 540.203125
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": 577
         },
         {
           "className": "",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-access",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-reward",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-action",
-          "width": 500.203125,
-          "tag": "SPAN",
-          "right": 540.203125
-        },
-        {
-          "className": "lucide lucide-arrow-right",
-          "width": 18,
-          "tag": "svg",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 10.5,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "",
-          "width": 5.25,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "ultra-boss-card",
-          "width": 540.203125,
-          "tag": "A",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-art",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-game-art ",
-          "width": 540.203125,
+          "width": 52,
           "tag": "IMG",
-          "right": 560.203125
+          "right": 569
         },
         {
-          "className": "ultra-card-copy",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "H2",
-          "right": 540.203125
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": 653
         },
         {
           "className": "",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-access",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-reward",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-action",
-          "width": 500.203125,
-          "tag": "SPAN",
-          "right": 540.203125
-        },
-        {
-          "className": "lucide lucide-arrow-right",
-          "width": 18,
-          "tag": "svg",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 10.5,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "",
-          "width": 5.25,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "ultra-boss-card",
-          "width": 540.203125,
-          "tag": "A",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-art",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-game-art ",
-          "width": 540.203125,
+          "width": 52,
           "tag": "IMG",
-          "right": 560.203125
+          "right": 645
         },
         {
-          "className": "ultra-card-copy",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "H2",
-          "right": 540.203125
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": 729
         },
         {
           "className": "",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-access",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-reward",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-action",
-          "width": 500.203125,
-          "tag": "SPAN",
-          "right": 540.203125
-        },
-        {
-          "className": "lucide lucide-arrow-right",
-          "width": 18,
-          "tag": "svg",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 10.5,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "",
-          "width": 5.25,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "ultra-boss-card",
-          "width": 540.203125,
-          "tag": "A",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-art",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-game-art ",
-          "width": 540.203125,
+          "width": 52,
           "tag": "IMG",
-          "right": 560.203125
+          "right": 721
         },
         {
-          "className": "ultra-card-copy",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "H2",
-          "right": 540.203125
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": 805
         },
         {
           "className": "",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-access",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-reward",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-action",
-          "width": 500.203125,
-          "tag": "SPAN",
-          "right": 540.203125
-        },
-        {
-          "className": "lucide lucide-arrow-right",
-          "width": 18,
-          "tag": "svg",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 10.5,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "",
-          "width": 5.25,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "ultra-boss-card",
-          "width": 540.203125,
-          "tag": "A",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-art",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-game-art ",
-          "width": 540.203125,
+          "width": 52,
           "tag": "IMG",
-          "right": 560.203125
+          "right": 797
         },
         {
-          "className": "ultra-card-copy",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "H2",
-          "right": 540.203125
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": 881
         },
         {
           "className": "",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-access",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-reward",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-action",
-          "width": 500.203125,
-          "tag": "SPAN",
-          "right": 540.203125
-        },
-        {
-          "className": "lucide lucide-arrow-right",
-          "width": 18,
-          "tag": "svg",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 10.5,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "",
-          "width": 5.25,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "ultra-boss-card",
-          "width": 540.203125,
-          "tag": "A",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-art",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-game-art ",
-          "width": 540.203125,
+          "width": 52,
           "tag": "IMG",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-copy",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "H2",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-access",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-reward",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-action",
-          "width": 500.203125,
-          "tag": "SPAN",
-          "right": 540.203125
-        },
-        {
-          "className": "lucide lucide-arrow-right",
-          "width": 18,
-          "tag": "svg",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 10.5,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "",
-          "width": 5.25,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "ultra-boss-card",
-          "width": 540.203125,
-          "tag": "A",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-art",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-game-art ",
-          "width": 540.203125,
-          "tag": "IMG",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-copy",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "H2",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-access",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-reward",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-action",
-          "width": 500.203125,
-          "tag": "SPAN",
-          "right": 540.203125
-        },
-        {
-          "className": "lucide lucide-arrow-right",
-          "width": 18,
-          "tag": "svg",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 10.5,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "",
-          "width": 5.25,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "ultra-boss-card",
-          "width": 540.203125,
-          "tag": "A",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-art",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-game-art ",
-          "width": 540.203125,
-          "tag": "IMG",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-copy",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "H2",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-access",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-reward",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-action",
-          "width": 500.203125,
-          "tag": "SPAN",
-          "right": 540.203125
-        },
-        {
-          "className": "lucide lucide-arrow-right",
-          "width": 18,
-          "tag": "svg",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 10.5,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "",
-          "width": 5.25,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "ultra-boss-card",
-          "width": 540.203125,
-          "tag": "A",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-art",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-game-art ",
-          "width": 540.203125,
-          "tag": "IMG",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-copy",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "H2",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-access",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-reward",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-action",
-          "width": 500.203125,
-          "tag": "SPAN",
-          "right": 540.203125
-        },
-        {
-          "className": "lucide lucide-arrow-right",
-          "width": 18,
-          "tag": "svg",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 10.5,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "",
-          "width": 5.25,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "ultra-boss-card",
-          "width": 540.203125,
-          "tag": "A",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-art",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-game-art ",
-          "width": 540.203125,
-          "tag": "IMG",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-copy",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "H2",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-access",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-reward",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-action",
-          "width": 500.203125,
-          "tag": "SPAN",
-          "right": 540.203125
-        },
-        {
-          "className": "lucide lucide-arrow-right",
-          "width": 18,
-          "tag": "svg",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 10.5,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "",
-          "width": 5.25,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "ultra-boss-card",
-          "width": 540.203125,
-          "tag": "A",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-art",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-game-art ",
-          "width": 540.203125,
-          "tag": "IMG",
-          "right": 560.203125
-        },
-        {
-          "className": "ultra-card-copy",
-          "width": 540.203125,
-          "tag": "DIV",
-          "right": 560.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "H2",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-access",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-reward",
-          "width": 500.203125,
-          "tag": "P",
-          "right": 540.203125
-        },
-        {
-          "className": "ultra-card-action",
-          "width": 500.203125,
-          "tag": "SPAN",
-          "right": 540.203125
-        },
-        {
-          "className": "lucide lucide-arrow-right",
-          "width": 18,
-          "tag": "svg",
-          "right": 540.203125
-        },
-        {
-          "className": "",
-          "width": 10.5,
-          "tag": "path",
-          "right": 536.453125
-        },
-        {
-          "className": "",
-          "width": 5.25,
-          "tag": "path",
-          "right": 536.453125
+          "right": 873
         }
       ]
+    },
+    {
+      "route": "/ultra-boss/ultra-dage",
+      "width": 768,
+      "overflowing": [
+        {
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": 819.546875
+        },
+        {
+          "className": "",
+          "width": 52,
+          "tag": "IMG",
+          "right": 811.546875
+        },
+        {
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": 895.546875
+        },
+        {
+          "className": "",
+          "width": 52,
+          "tag": "IMG",
+          "right": 887.546875
+        },
+        {
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": 971.546875
+        },
+        {
+          "className": "",
+          "width": 52,
+          "tag": "IMG",
+          "right": 963.546875
+        },
+        {
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": 1047.546875
+        },
+        {
+          "className": "",
+          "width": 52,
+          "tag": "IMG",
+          "right": 1039.546875
+        },
+        {
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": 1123.546875
+        },
+        {
+          "className": "",
+          "width": 52,
+          "tag": "IMG",
+          "right": 1115.546875
+        },
+        {
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": 1199.546875
+        },
+        {
+          "className": "",
+          "width": 52,
+          "tag": "IMG",
+          "right": 1191.546875
+        },
+        {
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 68,
+          "tag": "BUTTON",
+          "right": 1275.546875
+        },
+        {
+          "className": "",
+          "width": 52,
+          "tag": "IMG",
+          "right": 1267.546875
+        }
+      ]
+    },
+    {
+      "route": "/ultra-boss/ultra-dage",
+      "width": 1440,
+      "overflowing": [
+        {
+          "className": "equipment-thumbnail ultra-equipment-choice ",
+          "width": 76,
+          "tag": "BUTTON",
+          "right": 1446.796875
+        }
+      ]
+    },
+    {
+      "route": "/ultra-boss/ultra-dage",
+      "width": 1920,
+      "overflowing": []
     }
   ],
-  "error": "Overflow at 375 on /ultra-boss: [{\"className\":\"ultra-boss-card\",\"width\":540.203125,\"tag\":\"A\",\"right\":560.203125},{\"className\":\"ultra-card-art\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"ultra-game-art \",\"width\":540.203125,\"tag\":\"IMG\",\"right\":560.203125},{\"className\":\"ultra-card-copy\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"H2\",\"right\":540.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-access\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-reward\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-action\",\"width\":500.203125,\"tag\":\"SPAN\",\"right\":540.203125},{\"className\":\"lucide lucide-arrow-right\",\"width\":18,\"tag\":\"svg\",\"right\":540.203125},{\"className\":\"\",\"width\":10.5,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"\",\"width\":5.25,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"ultra-boss-card\",\"width\":540.203125,\"tag\":\"A\",\"right\":560.203125},{\"className\":\"ultra-card-art\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"ultra-game-art \",\"width\":540.203125,\"tag\":\"IMG\",\"right\":560.203125},{\"className\":\"ultra-card-copy\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"H2\",\"right\":540.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-access\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-reward\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-action\",\"width\":500.203125,\"tag\":\"SPAN\",\"right\":540.203125},{\"className\":\"lucide lucide-arrow-right\",\"width\":18,\"tag\":\"svg\",\"right\":540.203125},{\"className\":\"\",\"width\":10.5,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"\",\"width\":5.25,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"ultra-boss-card\",\"width\":540.203125,\"tag\":\"A\",\"right\":560.203125},{\"className\":\"ultra-card-art\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"ultra-game-art \",\"width\":540.203125,\"tag\":\"IMG\",\"right\":560.203125},{\"className\":\"ultra-card-copy\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"H2\",\"right\":540.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-access\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-reward\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-action\",\"width\":500.203125,\"tag\":\"SPAN\",\"right\":540.203125},{\"className\":\"lucide lucide-arrow-right\",\"width\":18,\"tag\":\"svg\",\"right\":540.203125},{\"className\":\"\",\"width\":10.5,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"\",\"width\":5.25,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"ultra-boss-card\",\"width\":540.203125,\"tag\":\"A\",\"right\":560.203125},{\"className\":\"ultra-card-art\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"ultra-game-art \",\"width\":540.203125,\"tag\":\"IMG\",\"right\":560.203125},{\"className\":\"ultra-card-copy\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"H2\",\"right\":540.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-access\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-reward\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-action\",\"width\":500.203125,\"tag\":\"SPAN\",\"right\":540.203125},{\"className\":\"lucide lucide-arrow-right\",\"width\":18,\"tag\":\"svg\",\"right\":540.203125},{\"className\":\"\",\"width\":10.5,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"\",\"width\":5.25,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"ultra-boss-card\",\"width\":540.203125,\"tag\":\"A\",\"right\":560.203125},{\"className\":\"ultra-card-art\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"ultra-game-art \",\"width\":540.203125,\"tag\":\"IMG\",\"right\":560.203125},{\"className\":\"ultra-card-copy\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"H2\",\"right\":540.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-access\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-reward\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-action\",\"width\":500.203125,\"tag\":\"SPAN\",\"right\":540.203125},{\"className\":\"lucide lucide-arrow-right\",\"width\":18,\"tag\":\"svg\",\"right\":540.203125},{\"className\":\"\",\"width\":10.5,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"\",\"width\":5.25,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"ultra-boss-card\",\"width\":540.203125,\"tag\":\"A\",\"right\":560.203125},{\"className\":\"ultra-card-art\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"ultra-game-art \",\"width\":540.203125,\"tag\":\"IMG\",\"right\":560.203125},{\"className\":\"ultra-card-copy\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"H2\",\"right\":540.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-access\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-reward\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-action\",\"width\":500.203125,\"tag\":\"SPAN\",\"right\":540.203125},{\"className\":\"lucide lucide-arrow-right\",\"width\":18,\"tag\":\"svg\",\"right\":540.203125},{\"className\":\"\",\"width\":10.5,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"\",\"width\":5.25,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"ultra-boss-card\",\"width\":540.203125,\"tag\":\"A\",\"right\":560.203125},{\"className\":\"ultra-card-art\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"ultra-game-art \",\"width\":540.203125,\"tag\":\"IMG\",\"right\":560.203125},{\"className\":\"ultra-card-copy\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"H2\",\"right\":540.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-access\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-reward\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-action\",\"width\":500.203125,\"tag\":\"SPAN\",\"right\":540.203125},{\"className\":\"lucide lucide-arrow-right\",\"width\":18,\"tag\":\"svg\",\"right\":540.203125},{\"className\":\"\",\"width\":10.5,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"\",\"width\":5.25,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"ultra-boss-card\",\"width\":540.203125,\"tag\":\"A\",\"right\":560.203125},{\"className\":\"ultra-card-art\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"ultra-game-art \",\"width\":540.203125,\"tag\":\"IMG\",\"right\":560.203125},{\"className\":\"ultra-card-copy\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"H2\",\"right\":540.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-access\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-reward\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-action\",\"width\":500.203125,\"tag\":\"SPAN\",\"right\":540.203125},{\"className\":\"lucide lucide-arrow-right\",\"width\":18,\"tag\":\"svg\",\"right\":540.203125},{\"className\":\"\",\"width\":10.5,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"\",\"width\":5.25,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"ultra-boss-card\",\"width\":540.203125,\"tag\":\"A\",\"right\":560.203125},{\"className\":\"ultra-card-art\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"ultra-game-art \",\"width\":540.203125,\"tag\":\"IMG\",\"right\":560.203125},{\"className\":\"ultra-card-copy\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"H2\",\"right\":540.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-access\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-reward\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-action\",\"width\":500.203125,\"tag\":\"SPAN\",\"right\":540.203125},{\"className\":\"lucide lucide-arrow-right\",\"width\":18,\"tag\":\"svg\",\"right\":540.203125},{\"className\":\"\",\"width\":10.5,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"\",\"width\":5.25,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"ultra-boss-card\",\"width\":540.203125,\"tag\":\"A\",\"right\":560.203125},{\"className\":\"ultra-card-art\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"ultra-game-art \",\"width\":540.203125,\"tag\":\"IMG\",\"right\":560.203125},{\"className\":\"ultra-card-copy\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"H2\",\"right\":540.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-access\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-reward\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-action\",\"width\":500.203125,\"tag\":\"SPAN\",\"right\":540.203125},{\"className\":\"lucide lucide-arrow-right\",\"width\":18,\"tag\":\"svg\",\"right\":540.203125},{\"className\":\"\",\"width\":10.5,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"\",\"width\":5.25,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"ultra-boss-card\",\"width\":540.203125,\"tag\":\"A\",\"right\":560.203125},{\"className\":\"ultra-card-art\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"ultra-game-art \",\"width\":540.203125,\"tag\":\"IMG\",\"right\":560.203125},{\"className\":\"ultra-card-copy\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"H2\",\"right\":540.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-access\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-reward\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-action\",\"width\":500.203125,\"tag\":\"SPAN\",\"right\":540.203125},{\"className\":\"lucide lucide-arrow-right\",\"width\":18,\"tag\":\"svg\",\"right\":540.203125},{\"className\":\"\",\"width\":10.5,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"\",\"width\":5.25,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"ultra-boss-card\",\"width\":540.203125,\"tag\":\"A\",\"right\":560.203125},{\"className\":\"ultra-card-art\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"ultra-game-art \",\"width\":540.203125,\"tag\":\"IMG\",\"right\":560.203125},{\"className\":\"ultra-card-copy\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"H2\",\"right\":540.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-access\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-reward\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-action\",\"width\":500.203125,\"tag\":\"SPAN\",\"right\":540.203125},{\"className\":\"lucide lucide-arrow-right\",\"width\":18,\"tag\":\"svg\",\"right\":540.203125},{\"className\":\"\",\"width\":10.5,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"\",\"width\":5.25,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"ultra-boss-card\",\"width\":540.203125,\"tag\":\"A\",\"right\":560.203125},{\"className\":\"ultra-card-art\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"ultra-game-art \",\"width\":540.203125,\"tag\":\"IMG\",\"right\":560.203125},{\"className\":\"ultra-card-copy\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"H2\",\"right\":540.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-access\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-reward\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-action\",\"width\":500.203125,\"tag\":\"SPAN\",\"right\":540.203125},{\"className\":\"lucide lucide-arrow-right\",\"width\":18,\"tag\":\"svg\",\"right\":540.203125},{\"className\":\"\",\"width\":10.5,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"\",\"width\":5.25,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"ultra-boss-card\",\"width\":540.203125,\"tag\":\"A\",\"right\":560.203125},{\"className\":\"ultra-card-art\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"ultra-game-art \",\"width\":540.203125,\"tag\":\"IMG\",\"right\":560.203125},{\"className\":\"ultra-card-copy\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"H2\",\"right\":540.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-access\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-reward\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-action\",\"width\":500.203125,\"tag\":\"SPAN\",\"right\":540.203125},{\"className\":\"lucide lucide-arrow-right\",\"width\":18,\"tag\":\"svg\",\"right\":540.203125},{\"className\":\"\",\"width\":10.5,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"\",\"width\":5.25,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"ultra-boss-card\",\"width\":540.203125,\"tag\":\"A\",\"right\":560.203125},{\"className\":\"ultra-card-art\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"ultra-game-art \",\"width\":540.203125,\"tag\":\"IMG\",\"right\":560.203125},{\"className\":\"ultra-card-copy\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"H2\",\"right\":540.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-access\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-reward\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-action\",\"width\":500.203125,\"tag\":\"SPAN\",\"right\":540.203125},{\"className\":\"lucide lucide-arrow-right\",\"width\":18,\"tag\":\"svg\",\"right\":540.203125},{\"className\":\"\",\"width\":10.5,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"\",\"width\":5.25,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"ultra-boss-card\",\"width\":540.203125,\"tag\":\"A\",\"right\":560.203125},{\"className\":\"ultra-card-art\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"ultra-game-art \",\"width\":540.203125,\"tag\":\"IMG\",\"right\":560.203125},{\"className\":\"ultra-card-copy\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"H2\",\"right\":540.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-access\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-reward\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-action\",\"width\":500.203125,\"tag\":\"SPAN\",\"right\":540.203125},{\"className\":\"lucide lucide-arrow-right\",\"width\":18,\"tag\":\"svg\",\"right\":540.203125},{\"className\":\"\",\"width\":10.5,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"\",\"width\":5.25,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"ultra-boss-card\",\"width\":540.203125,\"tag\":\"A\",\"right\":560.203125},{\"className\":\"ultra-card-art\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"ultra-game-art \",\"width\":540.203125,\"tag\":\"IMG\",\"right\":560.203125},{\"className\":\"ultra-card-copy\",\"width\":540.203125,\"tag\":\"DIV\",\"right\":560.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"H2\",\"right\":540.203125},{\"className\":\"\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-access\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-reward\",\"width\":500.203125,\"tag\":\"P\",\"right\":540.203125},{\"className\":\"ultra-card-action\",\"width\":500.203125,\"tag\":\"SPAN\",\"right\":540.203125},{\"className\":\"lucide lucide-arrow-right\",\"width\":18,\"tag\":\"svg\",\"right\":540.203125},{\"className\":\"\",\"width\":10.5,\"tag\":\"path\",\"right\":536.453125},{\"className\":\"\",\"width\":5.25,\"tag\":\"path\",\"right\":536.453125}]\n\ntrue !== false\n",
+  "classResetBeforeClick": {
+    "height": 1000,
+    "cards": 0,
+    "activeElement": "<input id=\"class-search\" autocomplete=\"off\" placeholder=\"Tìm Class, ví dụ ArchPaladin…\" type=\"search\" value=\"zzzzzzzz\" name=\"q\">",
+    "width": 1440,
+    "query": "zzzzzzzz",
+    "results": "0 hồ sơ phù hợp · Trang 1/1",
+    "empty": true,
+    "error": null,
+    "route": "/class?q=zzzzzzzz",
+    "reset": {
+      "rect": {
+        "y": 749.34375,
+        "x": 96.796875,
+        "width": 129.1875,
+        "height": 54
+      },
+      "hit": {
+        "tag": "BUTTON",
+        "className": "",
+        "text": "Xóa bộ lọc"
+      },
+      "text": "Xóa bộ lọc",
+      "hitIsReset": true,
+      "disabled": false
+    }
+  },
+  "classKeyboardProgress": {
+    "keys": [
+      "CÁCH LẤY CLASS",
+      "BỘ SKILL",
+      "HƯỚNG DẪN COMBO",
+      "BỘ SKILL",
+      "CÁCH LẤY CLASS"
+    ]
+  },
+  "consoleChecks": [
+    {
+      "name": "Farm deep link, category counts and browser history",
+      "errorCount": 0
+    },
+    {
+      "name": "Current Farm quest progress persists across refresh",
+      "errorCount": 0
+    },
+    {
+      "name": "Route /trang-bi",
+      "errorCount": 0
+    },
+    {
+      "name": "Route /he-thong",
+      "errorCount": 0
+    },
+    {
+      "name": "Route /cot-truyen",
+      "errorCount": 0
+    },
+    {
+      "name": "Route /gioi-thieu",
+      "errorCount": 0
+    },
+    {
+      "name": "Route /class/warrior",
+      "errorCount": 0
+    },
+    {
+      "name": "Route /he-thong/hanh-trang",
+      "errorCount": 0
+    },
+    {
+      "name": "Route /huong-dan/cam-nang-aqw-vietnam",
+      "errorCount": 0
+    },
+    {
+      "name": "Route /he-thong/thuat-ngu-aqw",
+      "errorCount": 0
+    },
+    {
+      "name": "Route /trang-bi/general-boosted",
+      "errorCount": 0
+    },
+    {
+      "name": "Boosted guide declared feature gate",
+      "errorCount": 0
+    },
+    {
+      "name": "404 recovery",
+      "errorCount": 0
+    }
+  ],
+  "farmProgressBeforeRefresh": {
+    "checked": true,
+    "events": [
+      {
+        "type": "click",
+        "trusted": true,
+        "checked": true
+      },
+      {
+        "type": "input",
+        "trusted": true,
+        "checked": true
+      },
+      {
+        "type": "change",
+        "trusted": true,
+        "checked": true
+      }
+    ]
+  },
+  "farmProgressAfterRefresh": true,
+  "error": "12 Safari checks failed in collect-all mode",
+  "collectAll": true,
+  "collectedFailures": [
+    {
+      "name": "Declared feature gate /huong-dan",
+      "route": "/huong-dan",
+      "error": "Coming-soon recovery failed"
+    },
+    {
+      "name": "Declared feature gate /class/thu-vien",
+      "route": "/class/thu-vien",
+      "error": "Coming-soon recovery failed"
+    },
+    {
+      "name": "Current Class search, empty state and reset",
+      "route": "/class",
+      "error": "Class control did not receive pointerdown"
+    },
+    {
+      "name": "Current Class role filter",
+      "route": "/class?q=zzzzzzzz",
+      "error": "Support role filter failed"
+    },
+    {
+      "name": "Class keyboard tabs and durable acquisition progress",
+      "route": "/class/archpaladin-ap",
+      "error": "Class acquisition route did not open"
+    },
+    {
+      "name": "Mobile menu and Escape",
+      "route": "/",
+      "error": "Menu did not open"
+    },
+    {
+      "name": "Ultra directory and client navigation",
+      "route": "/ultra-boss",
+      "error": "Ultra detail did not open"
+    },
+    {
+      "name": "Current Ultra copy command or actionable Safari refusal",
+      "route": "/ultra-boss",
+      "error": "Ultra control not keyboard-focusable: {\"selector\":\".command button\",\"reason\":\"missing\",\"ready\":false,\"index\":0}"
+    },
+    {
+      "name": "Ultra tabs, skills and restored stats layout",
+      "route": "/ultra-boss",
+      "error": "WebDriver Execute Script: POST /session/[redacted]/execute/sync; HTTP 500; javascript error; A JavaScript exception occured: null is not an object (evaluating 'document.querySelector(\".enemy-inspection\").getBoundingClientRect')"
+    },
+    {
+      "name": "Ultra multiple team accordions",
+      "route": "/ultra-boss",
+      "error": "Expected multiple team accordions"
+    },
+    {
+      "name": "Ultra equipment switch and durable scoped progress",
+      "route": "/ultra-boss",
+      "error": "Initial Ultra equipment selection is present"
+    },
+    {
+      "name": "Ultra back to top has icon only",
+      "route": "/ultra-boss",
+      "error": "Back to top failed"
+    }
+  ],
+  "failedCheckCount": 12,
   "driverLog": "",
-  "finishedAt": "2026-11-18T01:15:33.653Z"
+  "finishedAt": "2026-12-08T18:15:24.939Z"
 }

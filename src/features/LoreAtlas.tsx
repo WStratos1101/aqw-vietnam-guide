@@ -14,7 +14,7 @@ export function LoreAtlas() {
       <div className="lore-map-frame">
         <div className="lore-map-top"><Compass size={20} aria-hidden="true" /><span>WORLD MAP · LORE</span><small>Chạm vào biểu tượng vùng đất để khám phá</small></div>
         <div className="lore-fixed-stage" data-lore-map-mode="fixed">
-            <img className="lore-fixed-image" src="/art/aqw-world-map-official.png" alt="World Map gốc trong AdventureQuest Worlds" width={2048} height={1230} loading="lazy" draggable={false}/>
+            <img className="lore-fixed-image" src="/art/aqw-world-map-official.webp" alt="World Map gốc trong AdventureQuest Worlds" width={2048} height={1230} loading="lazy" draggable={false}/>
             {pins.map(region => (
               <a key={region.slug} className="lore-fixed-pin" href={loreRegionHref(region)}
                 style={{left:region.x+"%",top:region.y+"%"}}

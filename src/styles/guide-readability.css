@@ -56,12 +56,34 @@ html[data-theme] .header :is(.theme-toggle, .menu-button, .search-link) {
 main .hero .hero-copy > p,
 main.article-page .article-body :is(p, li):not(table *),
 main.fv2-root .aqwvn-page-quip {
-  text-align: start !important;
+  text-align: start;
 }
 main.article-page .article-body :is(p, li):not(table *) {
-  max-inline-size: 72ch;
-  line-height: 1.65;
+  font-size: clamp(15.5px, 0.35vw + 14.8px, 17px);
+  max-inline-size: 68ch;
+  line-height: 1.72;
   overflow-wrap: anywhere;
+}
+main.article-page .article-body p + p {
+  margin-block-start: 0.9em;
+}
+main.article-page .article-body :is(h2, h3, h4) {
+  line-height: 1.28;
+  text-wrap: balance;
+}
+main.class-detail :is(.class-lore-intro, .class-skill-desc, .class-combo-explanation, .class-notes) :is(p, li),
+main.ultra-detail :is(.ultra-description, .boss-panel) :is(p, li):not(table *) {
+  font-size: clamp(14.5px, 0.25vw + 14px, 16px);
+  line-height: 1.68;
+  max-inline-size: 68ch;
+}
+main.fv2-root :is(p, li):not(table *) {
+  line-height: 1.62;
+}
+main.about-page .about-content :is(p, li) {
+  font-size: clamp(15.5px, 0.35vw + 14.8px, 17px);
+  line-height: 1.72;
+  max-inline-size: 66ch;
 }
 main .hero-copy > :is(h1, p, .hero-actions).reveal.is-visible { animation: none; }
 
@@ -118,12 +140,6 @@ main:is(.class-directory, .ultra-directory, .challenge-directory) :is(.class-emp
 }
 
 .footer { padding-block-start: 48px; }
-html body .class-codex.class-directory { padding-top: 28px; }
-html body .class-codex.class-directory > header.class-intro { padding-top: 14px !important; }
-html body .class-codex.class-directory .class-intro h1.codex-heading {
-  margin-bottom: 18px !important;
-}
-html body .class-codex.class-directory > p.aqwvn-page-quip { margin-bottom: 24px !important; }
 html[data-theme] main.class-directory .class-filter-panel {
   border: 0;
   border-block: 1px solid var(--class-line);
@@ -162,8 +178,8 @@ main.fv2-root :is(.fv2-categories, .fv2-subtypes) button:focus-visible {
 
 @media (max-width: 760px) {
   html body .class-codex.class-directory { padding-top: 20px; }
-  html body .class-codex.class-directory > header.class-intro { padding-top: 0 !important; }
-  html body .class-codex.class-directory > p.aqwvn-page-quip { margin-bottom: 18px !important; }
+  html body .class-codex.class-directory > header.class-intro { padding-top: 0; }
+  html body .class-codex.class-directory > p.aqwvn-page-quip { margin-bottom: 18px; }
   main.class-directory .class-filters select { padding-inline: 8px; }
   main.ultra-directory .ultra-directory-intro { padding-bottom: 18px; }
   .footer { padding-block-start: 32px; }
@@ -173,8 +189,10 @@ main.fv2-root :is(.fv2-categories, .fv2-subtypes) button:focus-visible {
 }
 
 main.article-page .article-summary {
-  text-align: start !important;
-  max-inline-size: 64ch;
+  text-align: start;
+  font-size: clamp(16px, 0.45vw + 15px, 18.5px);
+  line-height: 1.64;
+  max-inline-size: 66ch;
 }
 main.article-page .entity-art .ultra-asset-placeholder {
   color: var(--theme-text);

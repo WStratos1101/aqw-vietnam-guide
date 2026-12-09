@@ -156,7 +156,7 @@ export function RichContent({
         continue;
       }
       rendered.push(
-        <p key={block.id} id={block.id}>
+        <p key={block.id || `p-${i}`} id={block.id}>
           <Runs runs={block.runs} canonSources={canonSources} />
         </p>,
       );

@@ -16,6 +16,10 @@ export interface RecentChapterUpdate {
 export const APPROVED_CHAOS_CHAPTER_IDS = new Set([
   "pilot-0-champion-of-chaos",
   "pilot-1-escherion-mobius",
+  "pilot-2-escherion-faerie",
+  "pilot-3-escherion-cornelis",
+  "pilot-4-escherion-hydra",
+  "pilot-5-escherion-finale",
 ]);
 
 const DEFAULT_COVER: StoryCoverMeta = {
@@ -125,23 +129,49 @@ export function getStoryCover(storyId: string): StoryCoverMeta {
 
 export const RECENT_CHAPTER_UPDATES: RecentChapterUpdate[] = [
   {
+    id: "pilot-5-escherion-finale",
+    chapterTitle: "Chương 5: Quyền Trượng Đảo Ngược",
+    sagaId: "the-13-lords-of-chaos-saga",
+    sagaTitle: "Biên niên sử Chaos",
+    summary:
+      "Trận quyết chiến cuối cùng trong phế tích Tower of Relativity trước quyền trượng Chaos Staff of Inversion của Escherion.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-5-escherion-finale",
+    badge: "Mới nhất",
+  },
+  {
+    id: "pilot-4-escherion-hydra",
+    chapterTitle: "Chương 4: Mãnh Thú Hồ Đen",
+    sagaId: "the-13-lords-of-chaos-saga",
+    sagaTitle: "Biên niên sử Chaos",
+    summary:
+      "Vượt qua cổng cổ ngữ bên bờ hồ đen, tiến vào Tower of Relativity và đối đầu mãnh thú Hydra bị Chaos tha hóa.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-4-escherion-hydra",
+  },
+  {
+    id: "pilot-3-escherion-cornelis",
+    chapterTitle: "Chương 3: Tàn Tích Cornelis",
+    sagaId: "the-13-lords-of-chaos-saga",
+    sagaTitle: "Biên niên sử Chaos",
+    summary:
+      "Lần theo mảnh Runix Cube cuối cùng giữa phế tích cổ Cornelis cùng Renn và Zio trước khi màn đêm buông xuống.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-3-escherion-cornelis",
+  },
+  {
+    id: "pilot-2-escherion-faerie",
+    chapterTitle: "Chương 2: Khu Rừng Lệch Nhịp",
+    sagaId: "the-13-lords-of-chaos-saga",
+    sagaTitle: "Biên niên sử Chaos",
+    summary:
+      "Tiến sâu vào Faerie Forest đang bị bóp méo bởi ma pháp Chaos để tìm mảnh Runix Cube thứ hai từ người giữ rừng.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-2-escherion-faerie",
+  },
+  {
     id: "pilot-1-escherion-mobius",
     chapterTitle: "Chương 1: Thị Trấn Đảo Ngược",
     sagaId: "the-13-lords-of-chaos-saga",
     sagaTitle: "Biên niên sử Chaos",
     summary:
-      "Thị trấn Mobius bị vặn ngược bởi cây trượng của Escherion. Hero gặp Renn, Zio và nhận mảnh Runix Cube đầu tiên từ Anna và Otto.",
+      "Thị trấn Mobius bị vặn ngược bởi cây trượng của Escherion. Hero gặp Renn, Zio và nhận mảnh Runix Cube đầu tiên.",
     href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-1-escherion-mobius",
-    badge: "Mới nhất",
-  },
-  {
-    id: "pilot-0-champion-of-chaos",
-    chapterTitle: "Chương 0: Champion of Chaos",
-    sagaId: "the-13-lords-of-chaos-saga",
-    sagaTitle: "Biên niên sử Chaos",
-    summary:
-      "Lời kể của Drakath trước Chaos Gate: ngày sụp đổ Dreadhaven, khế ước với Queen of All Monsters và trận quyết đấu tại Swordhaven.",
-    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-0-champion-of-chaos",
-    badge: "Tiền truyện",
   },
 ];

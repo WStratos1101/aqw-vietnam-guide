@@ -1,296 +1,82 @@
 {
   "kind": "darkon",
-  "status": "passed",
+  "status": "failed",
   "phase": "ui",
-  "startedAt": "2026-11-17T18:42:51.755Z",
+  "startedAt": "2026-12-08T18:11:11.083Z",
   "browser": "chromium",
-  "browserPath": "/Users/wstratos/Desktop/Project/aqw-vietnam-guide/Update/_qa-browsers/",
+  "browserPath": "/Volumes/WS-3/Ổ cứng Data/Project/aqw-vietnam-guide/Update/_qa-browsers/",
   "cases": [
     {
       "width": 375,
       "theme": "dark",
-      "status": "passed",
-      "phases": [
-        {
-          "id": "overture",
-          "status": "passed",
-          "screenshot": "375-dark-overture.png"
-        },
-        {
-          "id": "recitative",
-          "status": "passed",
-          "screenshot": "375-dark-recitative.png"
-        },
-        {
-          "id": "madness",
-          "status": "passed",
-          "screenshot": "375-dark-madness.png"
-        },
-        {
-          "id": "rush",
-          "status": "passed",
-          "screenshot": "375-dark-rush.png"
-        }
-      ]
+      "status": "failed",
+      "phases": [],
+      "error": "expect(locator).toContainText(expected) failed\n\nLocator: locator('.enemy-inspection').locator('.tactical-mechanics')\nExpected substring: \"Melancholic Melodies\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toContainText\" locator('.enemy-inspection').locator('.tactical-mechanics') with timeout 5000ms\n  - waiting for locator('.enemy-inspection').locator('.tactical-mechanics')\n",
+      "consoleErrors": []
     },
     {
       "width": 375,
       "theme": "light",
-      "status": "passed",
-      "phases": [
-        {
-          "id": "overture",
-          "status": "passed",
-          "screenshot": "375-light-overture.png"
-        },
-        {
-          "id": "recitative",
-          "status": "passed",
-          "screenshot": "375-light-recitative.png"
-        },
-        {
-          "id": "madness",
-          "status": "passed",
-          "screenshot": "375-light-madness.png"
-        },
-        {
-          "id": "rush",
-          "status": "passed",
-          "screenshot": "375-light-rush.png"
-        }
-      ]
+      "status": "failed",
+      "phases": [],
+      "error": "expect(locator).toContainText(expected) failed\n\nLocator: locator('.enemy-inspection').locator('.tactical-mechanics')\nExpected substring: \"Melancholic Melodies\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toContainText\" locator('.enemy-inspection').locator('.tactical-mechanics') with timeout 5000ms\n  - waiting for locator('.enemy-inspection').locator('.tactical-mechanics')\n",
+      "consoleErrors": []
     },
     {
       "width": 768,
       "theme": "dark",
-      "status": "passed",
-      "phases": [
-        {
-          "id": "overture",
-          "status": "passed",
-          "screenshot": "768-dark-overture.png"
-        },
-        {
-          "id": "recitative",
-          "status": "passed",
-          "screenshot": "768-dark-recitative.png"
-        },
-        {
-          "id": "madness",
-          "status": "passed",
-          "screenshot": "768-dark-madness.png"
-        },
-        {
-          "id": "rush",
-          "status": "passed",
-          "screenshot": "768-dark-rush.png"
-        }
-      ]
+      "status": "failed",
+      "phases": [],
+      "error": "expect(locator).toContainText(expected) failed\n\nLocator: locator('.enemy-inspection').locator('.tactical-mechanics')\nExpected substring: \"Melancholic Melodies\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toContainText\" locator('.enemy-inspection').locator('.tactical-mechanics') with timeout 5000ms\n  - waiting for locator('.enemy-inspection').locator('.tactical-mechanics')\n",
+      "consoleErrors": []
     },
     {
       "width": 768,
       "theme": "light",
-      "status": "passed",
-      "phases": [
-        {
-          "id": "overture",
-          "status": "passed",
-          "screenshot": "768-light-overture.png"
-        },
-        {
-          "id": "recitative",
-          "status": "passed",
-          "screenshot": "768-light-recitative.png"
-        },
-        {
-          "id": "madness",
-          "status": "passed",
-          "screenshot": "768-light-madness.png"
-        },
-        {
-          "id": "rush",
-          "status": "passed",
-          "screenshot": "768-light-rush.png"
-        }
-      ]
+      "status": "failed",
+      "phases": [],
+      "error": "expect(locator).toContainText(expected) failed\n\nLocator: locator('.enemy-inspection').locator('.tactical-mechanics')\nExpected substring: \"Melancholic Melodies\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toContainText\" locator('.enemy-inspection').locator('.tactical-mechanics') with timeout 5000ms\n  - waiting for locator('.enemy-inspection').locator('.tactical-mechanics')\n",
+      "consoleErrors": []
     },
     {
       "width": 1440,
       "theme": "dark",
-      "status": "passed",
-      "phases": [
-        {
-          "id": "overture",
-          "status": "passed",
-          "screenshot": "1440-dark-overture.png"
-        },
-        {
-          "id": "recitative",
-          "status": "passed",
-          "screenshot": "1440-dark-recitative.png"
-        },
-        {
-          "id": "madness",
-          "status": "passed",
-          "screenshot": "1440-dark-madness.png"
-        },
-        {
-          "id": "rush",
-          "status": "passed",
-          "screenshot": "1440-dark-rush.png"
-        }
-      ]
+      "status": "failed",
+      "phases": [],
+      "error": "expect(locator).toContainText(expected) failed\n\nLocator: locator('.enemy-inspection').locator('.tactical-mechanics')\nExpected substring: \"Melancholic Melodies\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toContainText\" locator('.enemy-inspection').locator('.tactical-mechanics') with timeout 5000ms\n  - waiting for locator('.enemy-inspection').locator('.tactical-mechanics')\n",
+      "consoleErrors": []
     },
     {
       "width": 1440,
       "theme": "light",
-      "status": "passed",
-      "phases": [
-        {
-          "id": "overture",
-          "status": "passed",
-          "screenshot": "1440-light-overture.png"
-        },
-        {
-          "id": "recitative",
-          "status": "passed",
-          "screenshot": "1440-light-recitative.png"
-        },
-        {
-          "id": "madness",
-          "status": "passed",
-          "screenshot": "1440-light-madness.png"
-        },
-        {
-          "id": "rush",
-          "status": "passed",
-          "screenshot": "1440-light-rush.png"
-        }
-      ]
+      "status": "failed",
+      "phases": [],
+      "error": "expect(locator).toContainText(expected) failed\n\nLocator: locator('.enemy-inspection').locator('.tactical-mechanics')\nExpected substring: \"Melancholic Melodies\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toContainText\" locator('.enemy-inspection').locator('.tactical-mechanics') with timeout 5000ms\n  - waiting for locator('.enemy-inspection').locator('.tactical-mechanics')\n",
+      "consoleErrors": []
     },
     {
       "width": 1920,
       "theme": "dark",
-      "status": "passed",
-      "phases": [
-        {
-          "id": "overture",
-          "status": "passed",
-          "screenshot": "1920-dark-overture.png"
-        },
-        {
-          "id": "recitative",
-          "status": "passed",
-          "screenshot": "1920-dark-recitative.png"
-        },
-        {
-          "id": "madness",
-          "status": "passed",
-          "screenshot": "1920-dark-madness.png"
-        },
-        {
-          "id": "rush",
-          "status": "passed",
-          "screenshot": "1920-dark-rush.png"
-        }
-      ]
+      "status": "failed",
+      "phases": [],
+      "error": "expect(locator).toContainText(expected) failed\n\nLocator: locator('.enemy-inspection').locator('.tactical-mechanics')\nExpected substring: \"Melancholic Melodies\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toContainText\" locator('.enemy-inspection').locator('.tactical-mechanics') with timeout 5000ms\n  - waiting for locator('.enemy-inspection').locator('.tactical-mechanics')\n",
+      "consoleErrors": []
     },
     {
       "width": 1920,
       "theme": "light",
-      "status": "passed",
-      "phases": [
-        {
-          "id": "overture",
-          "status": "passed",
-          "screenshot": "1920-light-overture.png"
-        },
-        {
-          "id": "recitative",
-          "status": "passed",
-          "screenshot": "1920-light-recitative.png"
-        },
-        {
-          "id": "madness",
-          "status": "passed",
-          "screenshot": "1920-light-madness.png"
-        },
-        {
-          "id": "rush",
-          "status": "passed",
-          "screenshot": "1920-light-rush.png"
-        }
-      ]
+      "status": "failed",
+      "phases": [],
+      "error": "expect(locator).toContainText(expected) failed\n\nLocator: locator('.enemy-inspection').locator('.tactical-mechanics')\nExpected substring: \"Melancholic Melodies\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toContainText\" locator('.enemy-inspection').locator('.tactical-mechanics') with timeout 5000ms\n  - waiting for locator('.enemy-inspection').locator('.tactical-mechanics')\n",
+      "consoleErrors": []
     }
   ],
-  "screenshots": [
-    "375-dark-overture.png",
-    "375-dark-overture-passives.png",
-    "375-dark-recitative.png",
-    "375-dark-recitative-passives.png",
-    "375-dark-madness.png",
-    "375-dark-madness-passives.png",
-    "375-dark-rush.png",
-    "375-dark-rush-passives.png",
-    "375-light-overture.png",
-    "375-light-overture-passives.png",
-    "375-light-recitative.png",
-    "375-light-recitative-passives.png",
-    "375-light-madness.png",
-    "375-light-madness-passives.png",
-    "375-light-rush.png",
-    "375-light-rush-passives.png",
-    "768-dark-overture.png",
-    "768-dark-overture-passives.png",
-    "768-dark-recitative.png",
-    "768-dark-recitative-passives.png",
-    "768-dark-madness.png",
-    "768-dark-madness-passives.png",
-    "768-dark-rush.png",
-    "768-dark-rush-passives.png",
-    "768-light-overture.png",
-    "768-light-overture-passives.png",
-    "768-light-recitative.png",
-    "768-light-recitative-passives.png",
-    "768-light-madness.png",
-    "768-light-madness-passives.png",
-    "768-light-rush.png",
-    "768-light-rush-passives.png",
-    "1440-dark-overture.png",
-    "1440-dark-overture-passives.png",
-    "1440-dark-recitative.png",
-    "1440-dark-recitative-passives.png",
-    "1440-dark-madness.png",
-    "1440-dark-madness-passives.png",
-    "1440-dark-rush.png",
-    "1440-dark-rush-passives.png",
-    "1440-light-overture.png",
-    "1440-light-overture-passives.png",
-    "1440-light-recitative.png",
-    "1440-light-recitative-passives.png",
-    "1440-light-madness.png",
-    "1440-light-madness-passives.png",
-    "1440-light-rush.png",
-    "1440-light-rush-passives.png",
-    "1920-dark-overture.png",
-    "1920-dark-overture-passives.png",
-    "1920-dark-recitative.png",
-    "1920-dark-recitative-passives.png",
-    "1920-dark-madness.png",
-    "1920-dark-madness-passives.png",
-    "1920-dark-rush.png",
-    "1920-dark-rush-passives.png",
-    "1920-light-overture.png",
-    "1920-light-overture-passives.png",
-    "1920-light-recitative.png",
-    "1920-light-recitative-passives.png",
-    "1920-light-madness.png",
-    "1920-light-madness-passives.png",
-    "1920-light-rush.png",
-    "1920-light-rush-passives.png"
+  "screenshots": [],
+  "errors": [
+    "Error: One or more QA cases failed; inspect case details.\n    at runQa (file:///Volumes/WS-3/O%CC%82%CC%89%20cu%CC%9B%CC%81ng%20Data/Project/aqw-vietnam-guide/scripts/qa-runtime.mjs:135:13)\n    at async file:///Volumes/WS-3/O%CC%82%CC%89%20cu%CC%9B%CC%81ng%20Data/Project/aqw-vietnam-guide/scripts/qa-darkon.mjs:11:1"
   ],
-  "errors": [],
-  "baseUrl": "http://127.0.0.1:51403",
+  "baseUrl": "http://127.0.0.1:65301",
   "route": "/ultra-boss/darkon-the-conductor",
-  "finishedAt": "2026-11-17T18:43:15.186Z"
+  "cause": "ui_test_error",
+  "finishedAt": "2026-12-08T18:12:17.578Z"
 }

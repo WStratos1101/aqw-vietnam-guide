@@ -28,6 +28,8 @@
     "content:ultra": "node scripts/import-ultra-guides.mjs",
     "content:classes": "node scripts/import-classes.mjs && node scripts/apply-calendar-extension.mjs && node scripts/normalize-current-skill-values.mjs && node scripts/apply-class-codex.mjs && node scripts/build-calendar-combos-v12-9.mjs && node scripts/build-skill-inspection-v12-10.mjs && node scripts/recover-acquisition-v12-11.mjs && node scripts/normalize-acquisition-v12-7.mjs && node scripts/apply-class-acquisition.mjs && node scripts/apply-class-ui.mjs && node scripts/build-progression-tiers.mjs && node scripts/build-calendar-families.mjs && node scripts/build-home-starters.mjs",
     "assets:sync": "python3 scripts/sync-aqw-assets.py",
+    "assets:optimize-webp": "node scripts/optimize-images-webp.mjs",
+    "assets:r2-upload": "node scripts/upload-r2-assets.mjs",
     "test:chromium": "node tests/chromium.mjs",
     "content:combat": "node scripts/import-boss-combat.mjs && node scripts/build-boss-detail.mjs",
     "test:combat": "node tests/combat-browser.mjs",

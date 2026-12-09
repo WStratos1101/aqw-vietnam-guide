@@ -19,7 +19,6 @@ import { Header, Footer, Breadcrumb, disclaimer } from "./components/Shell";
 import "./styles/prose-justify.css";
 import "./styles/codex-reading-pilot.css";
 import { Home } from "./features/Home";
-import { SystemArchiveV4 } from "./features/SystemArchiveV4";
 import { LoreRegionPage } from "./features/LoreAtlas";
 import { findLoreRegion } from "./content/lore-regions";
 import { Library } from "./features/Library";
@@ -147,6 +146,7 @@ export function App() {
           /^\/(ultra-boss|challenge-dungeon|other-challenges)(?:\/|$)/.test(url.pathname) ||
           /^\/farm(?:\/item\/[^/]+)?$/.test(url.pathname) ||
           isComingSoon(url.pathname) || !!findLoreRegion(url.pathname) || url.pathname === "/" ||
+          url.pathname === "/he-thong" ||
           url.pathname === "/class" ||
           url.pathname === "/class/thu-vien" ||
           (/^\/class\/[^/]+$/.test(url.pathname) &&
@@ -267,7 +267,7 @@ export function App() {
       ) : path === "/" ? (
         <Home />
       ) : path === "/he-thong" ? (
-        <SystemArchiveV4 />
+        <RouteView kind="system-archive" />
       ) : path === "/gioi-thieu" ? (
         <About />
       ) : entry ? (

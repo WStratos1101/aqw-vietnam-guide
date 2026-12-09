@@ -3,9 +3,9 @@ import { useEffect, useState } from "react";
 import { Sun, Moon } from "lucide-react";
 import { jsx } from "react/jsx-runtime";
 function ThemeToggle() {
-  const [theme, setTheme] = useState("dark");
+  const [theme, setTheme] = useState("light");
   useEffect(() => {
-    setTheme(document.documentElement.dataset.theme || "dark");
+    setTheme(document.documentElement.dataset.theme || "light");
   }, []);
   function toggle() {
     const next = theme === "dark" ? "light" : "dark";

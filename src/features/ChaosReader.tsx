@@ -351,9 +351,11 @@ export function ChaosReader({
   if (viewMode === "saga") {
     const totalWords = chapters.reduce((acc, ch) => acc + ch.wordCount, 0);
     const totalMinutes = Math.max(1, Math.round(totalWords / 220));
-    const latestChapterIndex = chapters.findIndex(
-      (c) => c.id === "pilot-1-escherion-mobius",
-    );
+    const latestChapterIndex = chapters.length > 0 ? chapters.length - 1 : -1;
+    const latestChapterLabel =
+      latestChapterIndex >= 0
+        ? chapters[latestChapterIndex].title.split(":")[0].trim()
+        : "";
 
     return (
       <main id="main" className="saga-detail">
@@ -415,7 +417,7 @@ export function ChaosReader({
                     className="saga-btn-secondary"
                     onClick={() => openChapter(latestChapterIndex)}
                   >
-                    <span>Đọc Chương 1 (Mới nhất)</span>
+                    <span>Đọc {latestChapterLabel} (Mới nhất)</span>
                   </button>
                 )
               )}

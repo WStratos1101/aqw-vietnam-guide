@@ -55,10 +55,10 @@
 }
 
 .library-page .page-intro h1.codex-heading {
-  font-family: var(--codex-display-font);
-  font-weight: var(--codex-display-weight);
-  font-style: var(--codex-display-style);
-  letter-spacing: var(--codex-display-tracking);
+  font-family: var(--aqwvn-v4-chancery, "AQWVN Black Chancery", Georgia, serif) !important;
+  font-weight: 400;
+  font-style: normal;
+  letter-spacing: 0.02em;
   color: var(--codex-title-gold);
 }
 

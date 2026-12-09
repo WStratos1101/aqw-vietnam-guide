@@ -34,8 +34,6 @@ import { Equipment } from "./Equipment";
 import { inspectionFor } from "./EnemyInspection";
 import { CopyCommand } from "../Interactions";
 import type { UltraBoss } from "../../types/ultra";
-import "../../styles/ultra/codex.css";
-import "../../styles/ultra/v9.css";
 import "../../styles/ultra/v12-5.css";
 function useReveal(key: string) {
   useEffect(() => {

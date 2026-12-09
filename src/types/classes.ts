@@ -1,4 +1,6 @@
 import type { ContentSection, RichBlock } from "./content";
+import type { ClassAcquisition, ObtainStep } from "./class-acquisition";
+export type { ObtainStep };
 export type ClassRole =
   | "DPS"
   | "Tank"
@@ -81,24 +83,6 @@ export interface ClassSkill {
   source: string;
   passive?: boolean;
 }
-export interface ObtainStep {
-  id: string;
-  stepNumber: number;
-  title: string;
-  description: string;
-  map?: string;
-  location?: string;
-  materials?: string[];
-  materialTree?: import("../lib/material-requirements.mjs").MaterialNode;
-  npc?: string;
-  joinCommand?: string;
-  requirement: string[];
-  reward: string;
-  repeatable: boolean;
-  source: string;
-  dependencies: string[];
-  details?: RichBlock[];
-}
 export interface ClassCombo {
   flow?: { id: string; label: string; sequences: number[][]; sourceText: string; kind: string; itemId?: string; showInstruction?: boolean }[];
   verificationStatus?: string;
@@ -148,7 +132,7 @@ export interface AqwClass {
   skillCount?: number;
 }
 export interface ClassBody {
-  acquisition?: import("./class-acquisition").ClassAcquisition;
+  acquisition?: ClassAcquisition;
   classContent: true;
   classId: string;
   skills: ClassSkill[];

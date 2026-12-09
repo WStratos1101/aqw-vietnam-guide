@@ -5,7 +5,8 @@ type Kind =
   | "class-detail"
   | "ultra-directory"
   | "ultra-detail"
-  | "challenge-dungeons" | "other-challenges" | "challenge-detail";
+  | "challenge-dungeons" | "other-challenges" | "challenge-detail"
+  | "system-archive";
 export interface RouteViewProps {
   slug?: string;
 }
@@ -38,6 +39,10 @@ export async function loadRouteViews(path: string) {
       "ultra-directory": module.Directory,
       "ultra-detail": module.Detail,
     });
+  }
+  if (path.replace(/\/$/, "") === "/he-thong" && !views["system-archive"]) {
+    const module = await import("./SystemArchiveV4");
+    installRouteViews({ "system-archive": module.SystemArchiveV4 });
   }
 }
 export function RouteView({ kind, slug }: { kind: Kind; slug?: string }) {

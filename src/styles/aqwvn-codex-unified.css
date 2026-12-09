@@ -49,14 +49,17 @@ html body :is(pre, code, kbd) {
 }
 
 :where(p, li, dd) {
-  letter-spacing: -0.012em;
+  letter-spacing: 0;
+  line-height: 1.65;
 }
 
 :where(.hero-copy > p, .section-heading > p, .lore-showcase-heading > p,
   .class-hero-description, .ultra-directory-intro > p,
   .page-intro > p, .ultra-description, .class-select > p) {
-  line-height: 1.53;
-  letter-spacing: -0.018em;
+  font-size: clamp(15.5px, 0.45vw + 14.5px, 18px);
+  line-height: 1.64;
+  letter-spacing: -0.004em;
+  max-inline-size: 68ch;
 }
 
 /* Page-level titles outside Farming/Ultra Codex use Gilroy ExtraBold */
@@ -145,7 +148,7 @@ html body .fv2-root .fv2-top .fv2-codex-eyebrow {
 
 /* Class directory header rhythm (aligned with Ultra directory) */
 html body .class-codex.class-directory {
-  padding-top: 40px;
+  padding-top: 28px;
 }
 
 html body .class-codex.class-directory > header.class-intro {
@@ -156,7 +159,7 @@ html body .class-codex.class-directory > header.class-intro {
   width: 100%;
   max-width: 1480px;
   margin: 0 auto;
-  padding: 40px 0 0;
+  padding: 14px 0 0;
   min-height: 0;
 }
 
@@ -169,7 +172,7 @@ html body .class-codex.class-directory > header.class-intro > div {
 html body .class-codex.class-directory .class-intro h1.codex-heading {
   display: block;
   width: 100%;
-  margin: 0 0 26px;
+  margin: 0 0 18px;
   padding: 0;
   max-width: 100%;
   white-space: nowrap;
@@ -183,15 +186,15 @@ html body .aqwvn-page-quip,
 html body .ultra-directory-intro > p:not(.ultra-eyebrow) {
   box-sizing: border-box;
   display: block;
-  max-width: 100%;
+  max-width: 74ch;
   width: 100%;
   padding: 12px 0 12px 20px;
   margin: 12px 0 24px;
   border-left: 4px solid var(--theme-accent);
   color: var(--theme-secondary);
   font-family: var(--aqwvn-v4-body);
-  font-size: clamp(12px, 1.05vw, 17px);
-  line-height: 1.4;
+  font-size: clamp(14.5px, 0.35vw + 13.8px, 16.5px);
+  line-height: 1.6;
   font-weight: 500;
   white-space: normal;
   text-wrap: pretty;
@@ -199,7 +202,7 @@ html body .ultra-directory-intro > p:not(.ultra-eyebrow) {
 
 html body .class-codex.class-directory > p.aqwvn-page-quip {
   max-width: 1480px;
-  margin: 0 auto 52px;
+  margin: 0 auto 24px;
   padding: 11px 0 11px 20px;
 }
 

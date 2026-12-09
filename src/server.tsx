@@ -17,7 +17,8 @@ import { App } from "./App";
 import {installRouteViews} from './features/route-views';
 import {Directory as ClassDirectory,Detail as ClassDetail} from './features/classes/route';
 import {Directory as UltraDirectory,Detail as UltraDetail} from './features/ultra/route';
-installRouteViews({'farm-catalog':FarmDirectory,'challenge-dungeons':Dungeons,'other-challenges':Others,'challenge-detail':ChallengeDetail,'class-directory':ClassDirectory,'class-detail':ClassDetail,'ultra-directory':UltraDirectory,'ultra-detail':UltraDetail});
+import {SystemArchiveV4} from './features/SystemArchiveV4';
+installRouteViews({'farm-catalog':FarmDirectory,'challenge-dungeons':Dungeons,'other-challenges':Others,'challenge-detail':ChallengeDetail,'class-directory':ClassDirectory,'class-detail':ClassDetail,'ultra-directory':UltraDirectory,'ultra-detail':UltraDetail,'system-archive':SystemArchiveV4});
 import { guides, href, categories } from "./content/data";
 export const routes = [
   ...new Set([

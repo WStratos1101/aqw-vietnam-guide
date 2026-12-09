@@ -1,5 +1,23 @@
 import type { MaterialNode } from "../lib/material-requirements.mjs";
-import type { ObtainStep } from "./classes";
+import type { RichBlock } from "./content";
+export interface ObtainStep {
+  id: string;
+  stepNumber: number;
+  title: string;
+  description: string;
+  map?: string;
+  location?: string;
+  materials?: string[];
+  materialTree?: MaterialNode;
+  npc?: string;
+  joinCommand?: string;
+  requirement: string[];
+  reward: string;
+  repeatable: boolean;
+  source: string;
+  dependencies: string[];
+  details?: RichBlock[];
+}
 export interface AcquisitionPrice {
   amount: number;
   currency: string;

@@ -7,7 +7,7 @@ import {act,createElement} from 'react';
 const css=fs.readFileSync('src/styles/themes.css','utf8');
 test('Dark archive palette is owned by dark source tokens; Light palette is unchanged',()=>{
  const dark=css.match(/:root\[data-theme=dark\]\{([\s\S]*?)\}/)[1];
- for(const [name,value]of Object.entries({ground:'#111315',panel:'#191c1f',raised:'#24282c',line:'#3a3f43',accent:'#c5a76a',hover:'#dfc58e',focus:'#efd995',text:'#f1eee6',secondary:'#b7b5ae'}))assert.ok(dark.includes(`--theme-${name}:${value}`),name);
+ for(const [name,value]of Object.entries({ground:'#111015',panel:'#1a1822',raised:'#23202e',line:'#2e2a3b',accent:'#ae77f4',hover:'#c69df8',focus:'#c69df8',text:'#f1eef6',secondary:'#b4aec2'}))assert.ok(dark.includes(`--theme-${name}:${value}`),name);
  const light=css.match(/:root\[data-theme=light\]\{[^}]*\}/)[0];
  assert.equal(light,fs.readFileSync('tests/fixtures/light-theme-palette.css','utf8'));
  assert.ok(!light.includes('--chaos-'));

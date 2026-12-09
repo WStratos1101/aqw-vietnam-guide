@@ -4,6 +4,7 @@ let failures = 0,
   files = 0;
 function scan(dir) {
   for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (f.name.startsWith("._")) continue;
     const p = dir + "/" + f.name;
     if (f.isDirectory()) scan(p);
     else if (/\.tsx?$/.test(p)) {

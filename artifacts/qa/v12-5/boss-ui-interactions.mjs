@@ -44564,7 +44564,7 @@ var assets_default = [
     credit: "Artwork Migration of Sea do ng\u01B0\u1EDDi d\xF9ng cung c\u1EA5p.",
     usageStatus: "approved",
     usageNote: "\u1EA2nh c\u1EADn c\u1EA3nh Thalu\u2019neth do ng\u01B0\u1EDDi d\xF9ng cung c\u1EA5p, 28/11/2026.",
-    localPath: "/art/ultra/thaluneth-the-firstborn.png",
+    localPath: "/art/ultra/thaluneth-the-firstborn.webp",
     width: 2620,
     height: 1088
   },
@@ -44576,7 +44576,7 @@ var assets_default = [
     credit: "Artwork Migration of Sea do ng\u01B0\u1EDDi d\xF9ng cung c\u1EA5p.",
     usageStatus: "approved",
     usageNote: "B\u1EA3n PNG g\u1ED1c do ng\u01B0\u1EDDi d\xF9ng cung c\u1EA5p (B03_7_1_Drowned_Choir_In_Scene_Closeup.png).",
-    localPath: "/art/ultra/drowned-choir.png",
+    localPath: "/art/ultra/drowned-choir.webp",
     width: 1200,
     height: 784
   }
@@ -45629,7 +45629,7 @@ var thaluneth_encounter_default = {
     ]
   },
   detail: {
-    storyDescription: "Thalu\u2019neth \u0111\xE3 t\u1ED3n t\u1EA1i d\u01B0\u1EDBi v\u1EF1c s\xE2u t\u1EEB tr\u01B0\u1EDBc khi nh\u1EEFng ng\u1ECDn \u0111\xE8n \u0111\u1EA7u ti\xEAn \u0111\u01B0\u1EE3c th\u1EAFp tr\xEAn b\u1EDD bi\u1EC3n. H\u1EAFn mu\u1ED1n h\u1EE3p nh\u1EA5t m\u1ECDi sinh m\u1EC7nh th\xE0nh m\u1ED9t \xFD th\u1EE9c. V\u1EDBi h\u1EAFn, s\u1EF1 \u0111\u1ED3ng h\xF3a l\xE0 c\xE1ch ch\u1EA5m d\u1EE9t c\xF4 \u0111\u1ED9c, chia c\xE1ch v\xE0 xung \u0111\u1ED9t gi\u1EEFa c\xE1c c\xE1 th\u1EC3. Drowned Choir t\u1EEBng l\xE0 nh\u1EEFng Hunter chi\u1EBFn \u0111\u1EA5u ch\u1ED1ng l\u1EA1i sinh v\u1EADt d\u01B0\u1EDBi v\u1EF1c. S\u1EE9c m\u1EA1nh \u0111\u1EA1i d\u01B0\u01A1ng tha h\xF3a h\u1ECD, cu\u1ED1n \xFD th\u1EE9c \u0111\u1ED9c l\u1EADp c\u1EE7a t\u1EEBng ng\u01B0\u1EDDi v\xE0o \xFD th\u1EE9c Thalu\u2019neth. H\u1ECD v\u1EABn gi\u1EEF h\xECnh h\xE0i, k\xFD \u1EE9c v\xE0 kh\u1EA3 n\u0103ng chi\u1EBFn \u0111\u1EA5u n\u0103m x\u01B0a, nh\u01B0ng kh\xF4ng c\xF2n \xFD ch\xED ri\xEAng. Kh\xF4ng c\u1EA7n ai \u0111i\u1EC1u khi\u1EC3n t\u1EEB b\xEAn ngo\xE0i, b\u1EDFi ch\xEDnh h\u1ECD \u0111\xE3 tr\u1EDF th\xE0nh m\u1ED9t ph\u1EA7n c\u1EE7a Thalu\u2019neth.\n\n\u0110\u1ED1i v\u1EDBi Thalu\u2019neth, c\xE1i ch\u1EBFt ch\u01B0a bao gi\u1EDD l\xE0 \u0111\xEDch \u0111\u1EBFn. H\u1EAFn kh\xF4ng t\xECm ki\u1EBFm linh h\u1ED3n c\u1EE7a nh\u1EEFng k\u1EBB \u0111\xE3 ng\xE3 xu\u1ED1ng, m\xE0 h\u01B0\u1EDBng \u0111\u1EBFn \xFD th\u1EE9c c\u1EE7a nh\u1EEFng sinh m\u1EC7nh v\u1EABn c\xF2n ch\u1ED1ng tr\u1EA3. Ch\u1EEBng n\xE0o v\u1EABn c\xF2n m\u1ED9t Hunter \u0111\u1EE9ng gi\u1EEFa v\u1EF1c s\xE2u, kh\xE1t v\u1ECDng h\u1EE3p nh\u1EA5t c\u1EE7a Firstborn v\u1EABn ch\u01B0a th\u1EC3 ho\xE0n th\xE0nh.",
+    storyDescription: "Thalu\u2019neth \u0111\xE3 t\u1ED3n t\u1EA1i d\u01B0\u1EDBi v\u1EF1c s\xE2u t\u1EEB tr\u01B0\u1EDBc khi nh\u1EEFng ng\u1ECDn \u0111\xE8n \u0111\u1EA7u ti\xEAn \u0111\u01B0\u1EE3c th\u1EAFp tr\xEAn b\u1EDD bi\u1EC3n. H\u1EAFn mu\u1ED1n h\u1EE3p nh\u1EA5t m\u1ECDi sinh m\u1EC7nh th\xE0nh m\u1ED9t \xFD th\u1EE9c, coi \u0111\u1ED3ng h\xF3a l\xE0 c\xE1ch ch\u1EA5m d\u1EE9t c\xF4 \u0111\u1ED9c, chia c\xE1ch v\xE0 xung \u0111\u1ED9t gi\u1EEFa c\xE1c c\xE1 th\u1EC3. Drowned Choir t\u1EEBng l\xE0 nh\u1EEFng Hunter xu\u1ED1ng v\u1EF1c s\u0103n qu\xE1i v\u1EADt bi\u1EC3n r\u1ED3i b\u1ECB s\u1EE9c m\u1EA1nh \u0111\u1EA1i d\u01B0\u01A1ng cu\u1ED1n s\u1EA1ch \xFD ch\xED ri\xEAng. H\xECnh h\xE0i, k\xFD \u1EE9c v\xE0 k\u1EF9 n\u0103ng chi\u1EBFn \u0111\u1EA5u n\u0103m x\u01B0a v\u1EABn c\xF2n nguy\xEAn. Kh\xF4ng c\u1EA7n m\u1EC7nh l\u1EC7nh t\u1EEB b\xEAn ngo\xE0i: h\u1ECD \u0111\xE1nh chung m\u1ED9t nh\u1ECBp v\xEC b\u1EA3n th\xE2n h\u1ECD \u0111\xE3 l\xE0 m\u1ED9t ph\u1EA7n c\u1EE7a Thalu\u2019neth.\n\nC\xE1i ch\u1EBFt ch\u01B0a bao gi\u1EDD l\xE0 \u0111\xEDch \u0111\u1EBFn c\u1EE7a Firstborn. H\u1EAFn nh\u1EAFm v\xE0o \xFD th\u1EE9c c\u1EE7a nh\u1EEFng k\u1EBB c\xF2n \u0111\u1EE9ng v\u1EEFng v\xE0 ch\u1ED1ng tr\u1EA3. Tr\xEAn chi\u1EBFn tr\u01B0\u1EDDng, Thalu\u2019neth v\xE0 Drowned Choir \u0111\xE1nh song song. B\u1ECF s\xF3t Choir s\u1EBD kh\xF3a ng\u01B0\u1EE1ng chuy\u1EC3n pha b\u1EB1ng Evolution; tr\u01B0\u1EE3t nh\u1ECBp Zone, nh\u1EA7m d\u1EA5u Ones v\xE0 The Call hay \u0111\u1EC3 t\u1EA7ng Migration ch\u1EA1m \u0111\u1EC9nh \u1EDF pha cu\u1ED1i s\u1EBD k\u1EBFt th\xFAc tr\u1EADn \u0111\u1EA5u tr\u01B0\u1EDBc khi Hunter k\u1ECBp g\u01B0\u1EE3ng d\u1EADy.",
     storyStatus: "Lore v\xE0 \u0111\u1EB7c t\u1EA3 giao tranh c\u1EE7a Migration of Sea do AQWVNC bi\xEAn so\u1EA1n.",
     resetInfo: {
       label: "Weekly Boss",
@@ -51371,7 +51371,7 @@ var aegir_concept_default = {
         {
           kind: "item",
           itemId: "sea-insignia",
-          name: "Sea Insignia",
+          name: "Deep Insignia",
           quantity: 10
         },
         {
@@ -62386,7 +62386,7 @@ import { useId, useState as useState5 } from "react";
 import { ArrowLeftRight, Clock, Repeat2, ScrollText, UserRound as UserRound2 } from "lucide-react";
 
 // src/content/classes/art-runtime.json
-var art_runtime_default = [{ id: "alpha-omega-doommega-ao-male", classId: "alpha-omega-doommega-ao", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/5bdae3c751ba2b66bba97c6d.png", width: 329, height: 522, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/alpha-omega-legend" }, { id: "alpha-omega-doommega-ao-female", classId: "alpha-omega-doommega-ao", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/d51ce7b62183bd8e6bdd1f54.png", width: 324, height: 512, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/alpha-omega-legend" }, { id: "archfiend-af-male", classId: "archfiend-af", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/50fa99a8bfd3a38d251c43c3.png", width: 319, height: 540, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archfiend-0-ac" }, { id: "arachnomancer-arach-male", classId: "arachnomancer-arach", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/babcdc6ced699a97ac016235.png", width: 342, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/arachnomancer-ac" }, { id: "arcana-invoker-ai-male", classId: "arcana-invoker-ai", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/f7872646a544e48e88e76440.png", width: 314, height: 605, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/arcana-invoker" }, { id: "archfiend-af-female", classId: "archfiend-af", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/7986c54e54b9dbc52ba27748.png", width: 308, height: 530, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archfiend-0-ac" }, { id: "arcana-invoker-ai-female", classId: "arcana-invoker-ai", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/5318d5f083c1084671b72ca2.png", width: 275, height: 598, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/arcana-invoker" }, { id: "arachnomancer-arach-female", classId: "arachnomancer-arach", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/707fe259ef599105e4aee2ab.png", width: 304, height: 558, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/arachnomancer-ac" }, { id: "archmage-am-male", classId: "archmage-am", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/c017de0a4953e9042e0d3a48.png", width: 374, height: 582, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archmage-class" }, { id: "artifact-antique-hunter-ah-male", classId: "artifact-antique-hunter-ah", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/0c3ad2c76156fb2ae31b7b9b.png", width: 314, height: 577, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/artifact-hunter-class-ac" }, { id: "archmage-am-female", classId: "archmage-am", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/b6b35fdd257094482a76a0d5.png", width: 354, height: 565, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archmage-class" }, { id: "artifact-antique-hunter-ah-female", classId: "artifact-antique-hunter-ah", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/331d9787c023703fe4b533a4.png", width: 304, height: 562, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/artifact-hunter-class-ac" }, { id: "barber-male", classId: "barber", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/6556a8735742089ccb60adf0.png", width: 279, height: 609, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/barber" }, { id: "bard-troubador-of-love-male", classId: "bard-troubador-of-love", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/45fba02114dcde108caf6061.png", width: 306, height: 526, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/bard" }, { id: "battlemage-dark-royal-battlemage-dbm-rbm-male", classId: "battlemage-dark-royal-battlemage-dbm-rbm", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/e04eded73aec70049dc0b95d.png", width: 348, height: 634, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/battlemage-class" }, { id: "barber-female", classId: "barber", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/788a935c17dcf3f9d7245535.png", width: 263, height: 604, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/barber" }, { id: "bard-troubador-of-love-female", classId: "bard-troubador-of-love", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/57982ae5d77c12ac788b4fab.png", width: 286, height: 516, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/bard" }, { id: "battlemage-dark-royal-battlemage-dbm-rbm-female", classId: "battlemage-dark-royal-battlemage-dbm-rbm", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/d4d78c93fd0990a49aadee38.png", width: 368, height: 628, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/battlemage-class" }, { id: "berserker-beta-berserker-brutal-berserker-male", classId: "berserker-beta-berserker-brutal-berserker", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/56ec9d790c17ec17a8a099ae.png", width: 347, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/berserker" }, { id: "beastmaster-male", classId: "beastmaster", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/55da6a7ec4fbe7b40a163f6c.png", width: 339, height: 566, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/beastmaster-ac" }, { id: "berserker-beta-berserker-brutal-berserker-female", classId: "berserker-beta-berserker-brutal-berserker", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/d47b361e2ac9e8e0a38fdd14.png", width: 347, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/berserker" }, { id: "beastmaster-female", classId: "beastmaster", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/de582318880f8e8800634eb3.png", width: 357, height: 628, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/beastmaster-ac" }, { id: "chaos-avenger-cav-male", classId: "chaos-avenger-cav", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/fee490079e1e4eaa83828f81.png", width: 330, height: 580, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chaos-avenger" }, { id: "blood-ancient-ba-male", classId: "blood-ancient-ba", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/789ca1a7a0e5d075c150ee50.png", width: 304, height: 566, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/blood-ancient-ac" }, { id: "blood-ancient-ba-female", classId: "blood-ancient-ba", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/45a33179236e3523da834b1e.png", width: 358, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/blood-ancient-ac" }, { id: "chaos-avenger-cav-female", classId: "chaos-avenger-cav", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/92321b2d1809522548b387eb.png", width: 322, height: 568, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chaos-avenger" }, { id: "chrono-assassin-ca-male", classId: "chrono-assassin-ca", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/2638952fba0899dca826c32f.png", width: 290, height: 525, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chrono-assassin-ac" }, { id: "chrono-assassin-ca-female", classId: "chrono-assassin-ca", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/b17fc3dc051be55ad4606b45.png", width: 290, height: 595, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chrono-assassin-ac" }, { id: "chunin-imperial-chunin-imc-male", classId: "chunin-imperial-chunin-imc", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/3da4b71fe3d0fe21e5df74d9.png", width: 346, height: 622, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chunin-ac" }, { id: "classic-legion-doomknight-cldk-male", classId: "classic-legion-doomknight-cldk", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.png", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-2" }, { id: "classic-legion-doomknight-cldk-female", classId: "classic-legion-doomknight-cldk", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.png", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-2" }, { id: "chunin-imperial-chunin-imc-female", classId: "chunin-imperial-chunin-imc", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/0b3263865c3436e7012cb1b6.png", width: 337, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chunin-ac" }, { id: "dark-lord-dl-darkside-male", classId: "dark-lord-dl-darkside", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8e2b142cc245a0d6f9dda06c.png", width: 324, height: 580, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-lord" }, { id: "cryomancer-cryo-dark-sakura-cryomancer-male", classId: "cryomancer-cryo-dark-sakura-cryomancer", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/efb4b5fd0f0c9b16ce067bc5.png", width: 315, height: 552, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/cryomancer-merge" }, { id: "dark-lord-dl-darkside-female", classId: "dark-lord-dl-darkside", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/891db5d86e64ce7bbbcae8a9.png", width: 294, height: 581, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-lord" }, { id: "cryomancer-cryo-dark-sakura-cryomancer-female", classId: "cryomancer-cryo-dark-sakura-cryomancer", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/4b85f7bd3cdcb05ecef40107.png", width: 301, height: 563, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/cryomancer-merge" }, { id: "deathknight-dk-male", classId: "deathknight-dk", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/1d7448e9621f92e22c2a9462.png", width: 276, height: 508, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/deathknight-class-ac" }, { id: "deathknight-dk-female", classId: "deathknight-dk", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/fe4ef7d71ab538ae48d8e743.png", width: 265, height: 519, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/deathknight-class-ac" }, { id: "dragon-drakkar-draco-knight-drk-male", classId: "dragon-drakkar-draco-knight-drk", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/31311af5da5496cebd53aec9.png", width: 296, height: 517, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragon-knight-class" }, { id: "dragon-of-time-dt-edot-male", classId: "dragon-of-time-dt-edot", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/5b95fad548430be49e22ea07.png", width: 458, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragon-of-time-class" }, { id: "doomknight-dmk-male", classId: "doomknight-dmk", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/f7be6d489f0d11c3077f63d1.png", width: 368, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/doomknight-ac" }, { id: "dragon-of-time-dt-edot-female", classId: "dragon-of-time-dt-edot", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/b4347f1cc22f1e781841349b.png", width: 431, height: 645, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragon-of-time-class" }, { id: "dragon-drakkar-draco-knight-drk-female", classId: "dragon-drakkar-draco-knight-drk", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/7700968e72416ffd0a7d2732.png", width: 284, height: 501, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragon-knight-class" }, { id: "doomknight-dmk-female", classId: "doomknight-dmk", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/c3214332bd51c6ee7272f18f.png", width: 501, height: 687, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/doomknight-ac" }, { id: "dragonlord-drl-male", classId: "dragonlord-drl", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/f11113578ab4260fd159067e.png", width: 350, height: 574, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragonlord-class" }, { id: "dragonslayer-ds-male", classId: "dragonslayer-ds", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/72e1de3114192d9b67602a2d.png", width: 326, height: 538, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragonslayer-class" }, { id: "dragonslayer-ds-female", classId: "dragonslayer-ds", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/4ef5af0826223940fc4af99c.png", width: 308, height: 528, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragonslayer-class" }, { id: "dragonlord-drl-female", classId: "dragonlord-drl", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/93948d3445b722bd65caf085.png", width: 296, height: 536, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragonlord-class" }, { id: "drakel-warlord-dw-male", classId: "drakel-warlord-dw", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/c2ff0f66a87278bf89a683ac.png", width: 295, height: 539, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/drakel-warlord-legend" }, { id: "drakel-warlord-dw-female", classId: "drakel-warlord-dw", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/50eebe7d89815d5fde2759b0.png", width: 297, height: 532, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/drakel-warlord-legend" }, { id: "eternal-inversionist-ei-male", classId: "eternal-inversionist-ei", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8858dd1e5ff53fe209d3ca36.png", width: 304, height: 552, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/eternal-inversionist-class-0-ac" }, { id: "evolved-leprechaun-el-male", classId: "evolved-leprechaun-el", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/c2c877a3dddd28e110f3c436.png", width: 310, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-leprechaun-ac" }, { id: "evolved-pumpkin-lord-epl-male", classId: "evolved-pumpkin-lord-epl", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8bcc63e864f24b9766678838.png", width: 372, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-pumpkin-lord-non-legend" }, { id: "eternal-inversionist-ei-female", classId: "eternal-inversionist-ei", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/4da5dd5d6daf117860f81ef9.png", width: 292, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/eternal-inversionist-class-0-ac" }, { id: "evolved-leprechaun-el-female", classId: "evolved-leprechaun-el", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/27b64fc1b93a9ffe74350ab0.png", width: 310, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-leprechaun-ac" }, { id: "evolved-pumpkin-lord-epl-female", classId: "evolved-pumpkin-lord-epl", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/f8f1cd6ed1e6131906cd20e1.png", width: 352, height: 637, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-pumpkin-lord-non-legend" }, { id: "flame-dragon-warrior-fdw-male", classId: "flame-dragon-warrior-fdw", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8d061ceed26a791bf2fc9663.png", width: 447, height: 601, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/flame-dragon-warrior-class" }, { id: "evolved-shaman-es-male", classId: "evolved-shaman-es", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/9c3cac7bbb97cdbedcc48535.png", width: 373, height: 593, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-shaman-ac" }, { id: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh-male", classId: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/060b325f96c7c477bc0faf0e.png", width: 341, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/exalted-soul-cleaver" }, { id: "flame-dragon-warrior-fdw-female", classId: "flame-dragon-warrior-fdw", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/0b1d418fba8d8d4a8b78f140.png", width: 410, height: 641, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/flame-dragon-warrior-class" }, { id: "evolved-shaman-es-female", classId: "evolved-shaman-es", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/e7ef1ff9131c1be93bdc0f3a.png", width: 343, height: 594, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-shaman-ac" }, { id: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh-female", classId: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/0a4cc9971fcbc35ee144c181.png", width: 302, height: 560, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/exalted-soul-cleaver" }, { id: "frostval-barbarian-fb-male", classId: "frostval-barbarian-fb", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/2e24223caf66e53eed425663.png", width: 353, height: 610, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frostval-barbarian-ac" }, { id: "frost-spiritreaver-fsr-male", classId: "frost-spiritreaver-fsr", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/f2b7137f8a7dc04cca4c9b17.png", width: 352, height: 593, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frost-spiritreaver-class" }, { id: "glacial-berserker-gb-male", classId: "glacial-berserker-gb", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/ce144fd1036ec62139749e8c.png", width: 358, height: 698, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/glacial-berserker-class-ac" }, { id: "frostval-barbarian-fb-female", classId: "frostval-barbarian-fb", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/1e35a943eef797b969f5c388.png", width: 328, height: 604, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frostval-barbarian-ac" }, { id: "frost-spiritreaver-fsr-female", classId: "frost-spiritreaver-fsr", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/eca6c81b6938f632dac04513.png", width: 351, height: 597, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frost-spiritreaver-class" }, { id: "glacial-berserker-gb-female", classId: "glacial-berserker-gb", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/bf4de9d16e9385e6a071d770.png", width: 339, height: 645, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/glacial-berserker-class-ac" }, { id: "grim-necromancer-gn-male", classId: "grim-necromancer-gn", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/af249a91d1bd917db4fa1b6f.png", width: 443, height: 632, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/grim-necromancer-class" }, { id: "guardian-male", classId: "guardian", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/27cb94d0d7490d63b7cfb36b.png", width: 348, height: 539, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/guardian-class" }, { id: "grim-necromancer-gn-female", classId: "grim-necromancer-gn", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/3fb7c02719fe6e23d1ec0b76.png", width: 367, height: 601, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/grim-necromancer-class" }, { id: "guardian-female", classId: "guardian", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/c9c13aeb1fc825162eb530ef.png", width: 291, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/guardian-class" }, { id: "highseas-commander-hsc-male", classId: "highseas-commander-hsc", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/bdcf026d8d4bdf8838b9f78d.png", width: 393, height: 623, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/highseas-commander" }, { id: "hollowborn-vindicator-hbv-male", classId: "hollowborn-vindicator-hbv", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/dbf068a3a207ad995bb1aad7.png", width: 541, height: 587, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/hollowborn-vindicator" }, { id: "healer-acolyte-witch-male", classId: "healer-acolyte-witch", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8b8ea1247d372ab67da9f8ba.png", width: 340, height: 606, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/healer" }, { id: "highseas-commander-hsc-female", classId: "highseas-commander-hsc", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/37292ea90d87b0cb1c4506eb.png", width: 360, height: 614, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/highseas-commander" }, { id: "hollowborn-vindicator-hbv-female", classId: "hollowborn-vindicator-hbv", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/d16ba647bbe21bbaa274b368.png", width: 508, height: 558, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/hollowborn-vindicator" }, { id: "healer-acolyte-witch-female", classId: "healer-acolyte-witch", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/2080f59268d76dffeae1be41.png", width: 281, height: 591, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/healer" }, { id: "horc-evader-he-male", classId: "horc-evader-he", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/c81bb7059e42f87df8a03a94.png", width: 341, height: 595, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/horc-evader-ac" }, { id: "king-s-echo-ke-male", classId: "king-s-echo-ke", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/ba76819ebe799b36b0de9943.png", width: 346, height: 564, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/king-s-echo" }, { id: "king-s-echo-ke-female", classId: "king-s-echo-ke", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/610b298ac3dea100346d4bcd.png", width: 326, height: 569, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/king-s-echo" }, { id: "horc-evader-he-female", classId: "horc-evader-he", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/aa9d99461923bcf668871525.png", width: 338, height: 595, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/horc-evader-ac" }, { id: "legion-doomknight-ldk-male", classId: "legion-doomknight-ldk", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.png", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-0-ac" }, { id: "legion-doomknight-ldk-female", classId: "legion-doomknight-ldk", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.png", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-0-ac" }, { id: "legendary-hero-lh-dark-legendary-hero-dlh-male", classId: "legendary-hero-lh-dark-legendary-hero-dlh", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/bc91a5c17832414a48275866.png", width: 334, height: 597, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legendary-hero-class" }, { id: "legendary-hero-lh-dark-legendary-hero-dlh-female", classId: "legendary-hero-lh-dark-legendary-hero-dlh", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/5382bfbb5b743d4823a323fd.png", width: 296, height: 582, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legendary-hero-class" }, { id: "lightcaster-lc-male", classId: "lightcaster-lc", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/d09dd89c2e60e10dad4cce6c.png", width: 380, height: 614, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lightcaster-class" }, { id: "lich-male", classId: "lich", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/e91b834a3d2257836765e404.png", width: 577, height: 600, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lich-class" }, { id: "lich-female", classId: "lich", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/5cbc565ac2493a636a6938bc.png", width: 556, height: 606, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lich-class" }, { id: "lightcaster-lc-female", classId: "lightcaster-lc", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/19f7029c01c9364096180a0e.png", width: 358, height: 594, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lightcaster-class" }, { id: "mage-sorcerer-male", classId: "mage-sorcerer", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/e44816bd8cb3ccc06ebe0cd8.png", width: 341, height: 586, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/mage" }, { id: "lord-of-order-loo-male", classId: "lord-of-order-loo", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/808deccdcc20c40b33d73c9c.png", width: 417, height: 649, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lord-of-order-quest" }, { id: "lycan-male", classId: "lycan", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/053032c73b0aac1212841deb.png", width: 449, height: 639, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lycan-class-ac" }, { id: "mage-sorcerer-female", classId: "mage-sorcerer", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/969a147e63e94fc29d4a54c4.png", width: 302, height: 578, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/mage" }, { id: "lycan-female", classId: "lycan", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/16c7d4119c0c05f275153d50.png", width: 379, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lycan-class-ac" }, { id: "lord-of-order-loo-female", classId: "lord-of-order-loo", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/5ef3efc120d0255394efed92.png", width: 398, height: 579, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lord-of-order-quest" }, { id: "martial-artist-ma-master-martial-artist-mma-male", classId: "martial-artist-ma-master-martial-artist-mma", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/85052bbeb0fc241778f26bee.png", width: 321, height: 571, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/martial-artist-class" }, { id: "master-ranger-mr-ranger-male", classId: "master-ranger-mr-ranger", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/9d811e4392b60bf0d3a4c80d.png", width: 302, height: 515, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-ranger" }, { id: "martial-artist-ma-master-martial-artist-mma-female", classId: "martial-artist-ma-master-martial-artist-mma", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/ca1167e61b7f4d6f69fc22fd.png", width: 291, height: 569, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/martial-artist-class" }, { id: "master-ranger-mr-ranger-female", classId: "master-ranger-mr-ranger", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/1ffca8d2cfd4cc4c43fb4c56.png", width: 266, height: 510, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-ranger" }, { id: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc-male", classId: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/d4308e8864d6ba47b7cd56bd.png", width: 359, height: 608, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/naval-commander-class" }, { id: "mindbreaker-mb-male", classId: "mindbreaker-mb", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/98c2bb15b89e24076e1c2035.png", width: 301, height: 493, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/mindbreaker" }, { id: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc-female", classId: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/b39e30e4be151d176c277c17.png", width: 359, height: 631, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/naval-commander-class" }, { id: "mindbreaker-mb-female", classId: "mindbreaker-mb", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/0d6e78d90fcd5301867153b5.png", width: 291, height: 542, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/mindbreaker" }, { id: "ninja-assassin-ninja-warrior-male", classId: "ninja-assassin-ninja-warrior", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/3620d75df0e4497e3bcd2f83.png", width: 296, height: 510, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ninja-class" }, { id: "northlands-monk-nlm-male", classId: "northlands-monk-nlm", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/ca261019ff58d5a12ecc2784.png", width: 362, height: 630, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/northlands-monk-class-0-ac" }, { id: "ninja-assassin-ninja-warrior-female", classId: "ninja-assassin-ninja-warrior", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/ed2cb99d3e1719315efe69d5.png", width: 352, height: 623, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ninja-class" }, { id: "oracle-male", classId: "oracle", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/033df3b039c4579f2766c33e.png", width: 293, height: 532, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/oracle" }, { id: "northlands-monk-nlm-female", classId: "northlands-monk-nlm", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/1e9e760a5fa2f364c6cb3d2b.png", width: 356, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/northlands-monk-class-0-ac" }, { id: "oracle-female", classId: "oracle", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/c0a39828852d527162b3ef0e.png", width: 284, height: 539, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/oracle" }, { id: "psionic-mindbreaker-pmb-male", classId: "psionic-mindbreaker-pmb", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/ce4e22c52d63b1bbb1f72b4c.png", width: 298, height: 577, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/psionic-mindbreaker" }, { id: "paladin-silver-paladin-male", classId: "paladin-silver-paladin", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/499756d937a90f4bfa12349e.png", width: 351, height: 569, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/paladin-class" }, { id: "prismatic-evolved-clawsuit-pcs-ecs-male", classId: "prismatic-evolved-clawsuit-pcs-ecs", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8f5ccef8a71cee5973c6247f.png", width: 357, height: 573, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/prismatic-clawsuit-class" }, { id: "paladin-silver-paladin-female", classId: "paladin-silver-paladin", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/0e27ae97b74c5f0b3a5c03d2.png", width: 289, height: 533, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/paladin-class" }, { id: "psionic-mindbreaker-pmb-female", classId: "psionic-mindbreaker-pmb", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/a23808f8215adbb3bd1da0fd.png", width: 306, height: 578, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/psionic-mindbreaker" }, { id: "prismatic-evolved-clawsuit-pcs-ecs-female", classId: "prismatic-evolved-clawsuit-pcs-ecs", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/dfff73fd34c7f54d689cba24.png", width: 341, height: 579, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/prismatic-clawsuit-class" }, { id: "pyromancer-pyro-pink-romancer-pr-male", classId: "pyromancer-pyro-pink-romancer-pr", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/f212ad76bfc504f721b7497c.png", width: 302, height: 541, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/pyromancer-class-ac" }, { id: "rogue-renegade-male", classId: "rogue-renegade", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/f88690ed56560991dacdb2e8.png", width: 297, height: 533, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/rogue" }, { id: "pyromancer-pyro-pink-romancer-pr-female", classId: "pyromancer-pyro-pink-romancer-pr", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/e5d73be9d615b17983a8dd8b.png", width: 275, height: 538, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/pyromancer-class-ac" }, { id: "rogue-renegade-female", classId: "rogue-renegade", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/2bcbf9de2121597dd0ecf35d.png", width: 282, height: 534, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/rogue" }, { id: "shadowscythe-general-ssg-male", classId: "shadowscythe-general-ssg", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/3bf484b43e510bdfcb68d6f0.png", width: 413, height: 685, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/shadowscythe-general-class-ac" }, { id: "scion-of-flames-sof-male", classId: "scion-of-flames-sof", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/b194db013f3ba7a8abed8bca.png", width: 522, height: 631, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/scion-of-flames-class" }, { id: "shadowscythe-general-ssg-female", classId: "shadowscythe-general-ssg", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/17896760986e32935d4e6f3c.png", width: 385, height: 642, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/shadowscythe-general-class-ac" }, { id: "scion-of-flames-sof-female", classId: "scion-of-flames-sof", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/d8c11fd53ed2d9dca308097b.png", width: 492, height: 620, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/scion-of-flames-class" }, { id: "shaman-male", classId: "shaman", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/d5afc021cb0c69008d72f906.png", width: 324, height: 539, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/shaman" }, { id: "skycharged-grenadier-scg-male", classId: "skycharged-grenadier-scg", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/65b3ee2dd19d6acc6fab5888.png", width: 339, height: 611, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/skycharged-grenadier" }, { id: "skyguard-grenadier-sgg-male", classId: "skyguard-grenadier-sgg", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/0a5a1c85dd91bb1171630cf9.png", width: 295, height: 548, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/skyguard-grenadier-ac" }, { id: "skycharged-grenadier-scg-female", classId: "skycharged-grenadier-scg", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/ef58babb07083b7c5dbbcda4.png", width: 335, height: 613, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/skycharged-grenadier" }, { id: "shaman-female", classId: "shaman", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/c4b4def2af9f78bdd6c255b5.png", width: 289, height: 542, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/shaman" }, { id: "skyguard-grenadier-sgg-female", classId: "skyguard-grenadier-sgg", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/50b7053d2fb8e8ec6c427ced.png", width: 309, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/skyguard-grenadier-ac" }, { id: "stone-crusher-sc-infinity-titan-it-male", classId: "stone-crusher-sc-infinity-titan-it", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/221ef43c4365e4a77a137f8c.png", width: 328, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/stonecrusher-ac" }, { id: "stone-crusher-sc-infinity-titan-it-female", classId: "stone-crusher-sc-infinity-titan-it", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/36dfd53efbe48a680fd21004.png", width: 325, height: 617, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/stonecrusher-ac" }, { id: "troll-spellsmith-tss-male", classId: "troll-spellsmith-tss", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/5527972dea4978eefdb76c7b.png", width: 301, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/troll-spellsmith-ac" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-male", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/663040bfb46e8015fc10f89a.png", width: 315, height: 568, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ultra-omniknight-ac" }, { id: "troll-spellsmith-tss-female", classId: "troll-spellsmith-tss", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/38d0e34e76e07740cafa3e17.png", width: 301, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/troll-spellsmith-ac" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-female", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/9b8cdf042a487e21fb27b7c8.png", width: 315, height: 546, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ultra-omniknight-ac" }, { id: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl-male", classId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/0b5524e333fd1592a78080d9.png", width: 334, height: 622, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vampire-lord-class-ac" }, { id: "undeadslayer-us-male", classId: "undeadslayer-us", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/b9eb1f0e6ca5ef83d3617860.png", width: 292, height: 499, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/undeadslayer-ac" }, { id: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl-female", classId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/675b8537983c58017b7a5458.png", width: 424, height: 628, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vampire-lord-class-ac" }, { id: "undead-goat-unundead-goat-ug-male", classId: "undead-goat-unundead-goat-ug", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/7222d11a78f4c2892d083c00.png", width: 351, height: 613, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/undead-goat" }, { id: "undeadslayer-us-female", classId: "undeadslayer-us", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/acc26ef92f899571ca11998e.png", width: 304, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/undeadslayer-ac" }, { id: "verus-doomknight-vdk-male", classId: "verus-doomknight-vdk", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/3168f78cf2074a452f2c78bc.png", width: 337, height: 645, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/verus-doomknight-class" }, { id: "void-highlord-vhl-debris-highlord-dhl-male", classId: "void-highlord-vhl-debris-highlord-dhl", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/0f298209b73522383e2c82da.png", width: 337, height: 642, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/void-highlord-class" }, { id: "vindicator-of-they-vot-the-collector-tc-male", classId: "vindicator-of-they-vot-the-collector-tc", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/452913fa9e73443a1b50e50d.png", width: 326, height: 597, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vindicator-of-they-ac" }, { id: "verus-doomknight-vdk-female", classId: "verus-doomknight-vdk", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/3bed535bd9f377300ba4834c.png", width: 315, height: 619, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/verus-doomknight-class" }, { id: "void-highlord-vhl-debris-highlord-dhl-female", classId: "void-highlord-vhl-debris-highlord-dhl", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/c88268adffc0395d4208cace.png", width: 306, height: 593, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/void-highlord-class" }, { id: "vindicator-of-they-vot-the-collector-tc-female", classId: "vindicator-of-they-vot-the-collector-tc", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/34ab770dd131f7a70033be42.png", width: 299, height: 526, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vindicator-of-they-ac" }, { id: "yami-no-ronin-ynr-male", classId: "yami-no-ronin-ynr", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/10f7b7f8d30d35ad384cdd9e.png", width: 340, height: 618, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/yami-no-ronin-class" }, { id: "chronomancer-cm-chronomancer-prime-cmp-male", classId: "chronomancer-cm-chronomancer-prime-cmp", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/850c2036683d597df54b3f64.png", width: 363, height: 557, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chronomancer" }, { id: "yami-no-ronin-ynr-female", classId: "yami-no-ronin-ynr", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/54ef9925bf3136c25a64a734.png", width: 346, height: 612, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/yami-no-ronin-class" }, { id: "infinity-interstellar-knight-ik-male", classId: "infinity-interstellar-knight-ik", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/138ca705b2b83e302c7c9806.png", width: 300, height: 600, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/infinity-knight" }, { id: "infinity-interstellar-knight-ik-female", classId: "infinity-interstellar-knight-ik", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/ea837db72764b24f2d49138a.png", width: 322, height: 569, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/infinity-knight" }, { id: "cardclasher-cc-male", classId: "cardclasher-cc", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/dd06ef0d352516181b9c4523.png", width: 330, height: 564, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/cardclasher-class" }, { id: "phantom-phantasm-chronomancer-phcm-male", classId: "phantom-phantasm-chronomancer-phcm", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8aa23cb90091b53dee65d574.png", width: 319, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/phantom-chronomancer-class" }, { id: "archivist-of-time-temporis-aot-male", classId: "archivist-of-time-temporis-aot", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/e5d078333094d133006b1be6.png", width: 359, height: 606, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archivist-of-time" }, { id: "cardclasher-cc-female", classId: "cardclasher-cc", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/6ec32795d47034bdd08d37a3.png", width: 330, height: 564, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/cardclasher-class" }, { id: "phantom-phantasm-chronomancer-phcm-female", classId: "phantom-phantasm-chronomancer-phcm", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/6f737249412cc0ea69a62ae1.png", width: 315, height: 577, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/phantom-chronomancer-class" }, { id: "archivist-of-time-temporis-aot-female", classId: "archivist-of-time-temporis-aot", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/2fd0172c85b6185415050094.png", width: 343, height: 593, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archivist-of-time" }, { id: "great-thief-gt-male", classId: "great-thief-gt", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/7bdfcf20db9458363ed90f5c.png", width: 309, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/great-thief" }, { id: "master-of-moglins-mom-dark-master-of-moglins-dmom-male", classId: "master-of-moglins-mom-dark-master-of-moglins-dmom", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/95af93f2e9b0623b7c4ca7eb.png", width: 316, height: 528, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-of-moglins-class-2" }, { id: "legion-paladin-lp-male", classId: "legion-paladin-lp", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/99a5e0367538bbceaeeede20.png", width: 397, height: 632, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-paladin-class" }, { id: "great-thief-gt-female", classId: "great-thief-gt", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/f322e5df24abb6fc7b6d5f12.png", width: 300, height: 540, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/great-thief" }, { id: "master-of-moglins-mom-dark-master-of-moglins-dmom-female", classId: "master-of-moglins-mom-dark-master-of-moglins-dmom", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/90a664a839408c0e63962968.png", width: 378, height: 633, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-of-moglins-class-2" }, { id: "legion-paladin-lp-female", classId: "legion-paladin-lp", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/a1edb85e4dcdb28d8ce16d47.png", width: 358, height: 611, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-paladin-class" }, { id: "calendar-chrono-commandant-male", classId: "calendar-chrono-commandant", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/e91cdbc676ac9331ba7182df.png", width: 313, height: 577, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chrono-commandant" }, { id: "not-a-mod-nam-male", classId: "not-a-mod-nam", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/dcd43717f7b468a049d6daf0.png", width: 330, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/not-a-mod" }, { id: "paladinslayer-ps-male", classId: "paladinslayer-ps", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/c71f373edd6a0e1fdeffa2e9.png", width: 315, height: 574, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/paladinslayer" }, { id: "calendar-chrono-commandant-female", classId: "calendar-chrono-commandant", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/e9182c05b7e76526e270e987.png", width: 328, height: 570, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chrono-commandant" }, { id: "not-a-mod-nam-female", classId: "not-a-mod-nam", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/a49cc4a053a725c6d270f137.png", width: 330, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/not-a-mod" }, { id: "paladinslayer-ps-female", classId: "paladinslayer-ps", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/3071806529498bc16f8dd157.png", width: 315, height: 574, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/paladinslayer" }, { id: "calendar-necrotic-chronomancer-male", classId: "calendar-necrotic-chronomancer", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/83bc2d2cc10ab43943f5b8b3.png", width: 397, height: 614, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/necrotic-chronomancer" }, { id: "calendar-necrotic-chronomancer-female", classId: "calendar-necrotic-chronomancer", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/d46dfc9377f499c7ad0644c0.png", width: 350, height: 604, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/necrotic-chronomancer" }, { id: "calendar-nechronomancer-male", classId: "calendar-nechronomancer", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/54427568e9331e1e31424d22.png", width: 376, height: 576, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/nechronomancer" }, { id: "calendar-corrupted-chronomancer-male", classId: "calendar-corrupted-chronomancer", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/dcbc765c5d113e1dcdb84ffd.png", width: 453, height: 652, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class" }, { id: "calendar-nechronomancer-female", classId: "calendar-nechronomancer", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/e9b3f4beb7f0381ede06fd20.png", width: 343, height: 577, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/nechronomancer" }, { id: "calendar-corrupted-chronomancer-female", classId: "calendar-corrupted-chronomancer", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/736a07f9ea8bee9d054932c3.png", width: 378, height: 626, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class" }, { id: "calendar-timekeeper-male", classId: "calendar-timekeeper", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/d3f24fb75bcc2faf0f97a053.png", width: 360, height: 597, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timekeeper" }, { id: "calendar-timekiller-male", classId: "calendar-timekiller", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/91aef4d17deafbee7567dec9.png", width: 296, height: 559, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timekiller" }, { id: "calendar-timekeeper-female", classId: "calendar-timekeeper", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/0cacb6f9141e035f05d79a58.png", width: 337, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timekeeper" }, { id: "calendar-timeless-chronomancer-male", classId: "calendar-timeless-chronomancer", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/edc8f67fabcc3044570d6c84.png", width: 397, height: 591, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac" }, { id: "calendar-timeless-chronomancer-female", classId: "calendar-timeless-chronomancer", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/5b4d9b331f47ce436ac1d30c.png", width: 373, height: 582, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac" }, { id: "alpha-pirate-pirate-pirate-male", classId: "alpha-pirate-pirate", variantName: "Pirate \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/06fce0fe800e0bec7a08635a.png", width: 290, height: 522, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/pirate" }, { id: "alpha-omega-doommega-ao-alpha-omega-non-legend-male", classId: "alpha-omega-doommega-ao", variantName: "Alpha Omega (Non-Legend) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/5bdae3c751ba2b66bba97c6d.png", width: 329, height: 522, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/alpha-omega-non-legend" }, { id: "abyssal-angel-aa-abyssal-angel-s-shadow-aas-abyssal-angel-non-legend-male", classId: "abyssal-angel-aa-abyssal-angel-s-shadow-aas", variantName: "Abyssal Angel (Non-Legend) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/f0dc001ccf86b016af531349.png", width: 327, height: 570, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/abyssal-angel-non-legend" }, { id: "alpha-omega-doommega-ao-alpha-omega-non-legend-female", classId: "alpha-omega-doommega-ao", variantName: "Alpha Omega (Non-Legend) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/d51ce7b62183bd8e6bdd1f54.png", width: 324, height: 512, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/alpha-omega-non-legend" }, { id: "alpha-pirate-pirate-pirate-female", classId: "alpha-pirate-pirate", variantName: "Pirate \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/b01da059c2c7a2522d9a9ac4.png", width: 281, height: 544, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/pirate" }, { id: "archfiend-af-archfiend-ac-male", classId: "archfiend-af", variantName: "ArchFiend (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/50fa99a8bfd3a38d251c43c3.png", width: 319, height: 540, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archfiend-ac" }, { id: "archfiend-af-archfiend-ac-female", classId: "archfiend-af", variantName: "ArchFiend (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/7986c54e54b9dbc52ba27748.png", width: 308, height: 530, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archfiend-ac" }, { id: "artifact-antique-hunter-ah-antique-hunter-class-0-ac-male", classId: "artifact-antique-hunter-ah", variantName: "Antique Hunter (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/dc6db7c18605d309941c4e54.png", width: 314, height: 576, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/antique-hunter-class-0-ac" }, { id: "archpaladin-ap-archpaladin-ac-male", classId: "archpaladin-ap", variantName: "ArchPaladin (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/82467bb0cd10a5f4893a007d.png", width: 370, height: 623, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archpaladin-ac" }, { id: "artifact-antique-hunter-ah-antique-hunter-class-0-ac-female", classId: "artifact-antique-hunter-ah", variantName: "Antique Hunter (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/7ae7e5c03c3a90319050e7d2.png", width: 290, height: 571, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/antique-hunter-class-0-ac" }, { id: "artifact-antique-hunter-ah-antique-hunter-class-ac-male", classId: "artifact-antique-hunter-ah", variantName: "Antique Hunter (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/dc6db7c18605d309941c4e54.png", width: 314, height: 576, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/antique-hunter-class-ac" }, { id: "artifact-antique-hunter-ah-antique-hunter-class-ac-female", classId: "artifact-antique-hunter-ah", variantName: "Antique Hunter (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/7ae7e5c03c3a90319050e7d2.png", width: 290, height: 571, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/antique-hunter-class-ac" }, { id: "archpaladin-ap-archpaladin-ac-female", classId: "archpaladin-ap", variantName: "ArchPaladin (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/3f3de1f0e3e9a31cb864d889.png", width: 306, height: 563, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archpaladin-ac" }, { id: "berserker-beta-berserker-brutal-berserker-brutal-berserker-class-male", classId: "berserker-beta-berserker-brutal-berserker", variantName: "Brutal Berserker \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/43ccaaf874925e469cb8d712.png", width: 354, height: 562, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/brutal-berserker-class" }, { id: "beastmaster-beastmaster-0-ac-male", classId: "beastmaster", variantName: "BeastMaster (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/55da6a7ec4fbe7b40a163f6c.png", width: 339, height: 566, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/beastmaster-0-ac" }, { id: "berserker-beta-berserker-brutal-berserker-brutal-berserker-class-female", classId: "berserker-beta-berserker-brutal-berserker", variantName: "Brutal Berserker \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/5c25196a322f8ace635355c1.png", width: 332, height: 580, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/brutal-berserker-class" }, { id: "beastmaster-beastmaster-0-ac-female", classId: "beastmaster", variantName: "BeastMaster (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/de582318880f8e8800634eb3.png", width: 357, height: 628, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/beastmaster-0-ac" }, { id: "blood-titan-bt-frostblood-titan-fbt-frostblood-titan-male", classId: "blood-titan-bt-frostblood-titan-fbt", variantName: "Frostblood Titan \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/d56d8b72b015a5a9c46837cc.png", width: 482, height: 633, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frostblood-titan" }, { id: "blood-ancient-ba-blood-ancient-merge-male", classId: "blood-ancient-ba", variantName: "Blood Ancient (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/789ca1a7a0e5d075c150ee50.png", width: 304, height: 566, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/blood-ancient-merge" }, { id: "blood-titan-bt-frostblood-titan-fbt-frostblood-titan-female", classId: "blood-titan-bt-frostblood-titan-fbt", variantName: "Frostblood Titan \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/7ed229f354537ac0cce7c141.png", width: 430, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frostblood-titan" }, { id: "blood-ancient-ba-blood-ancient-merge-female", classId: "blood-ancient-ba", variantName: "Blood Ancient (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/45a33179236e3523da834b1e.png", width: 358, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/blood-ancient-merge" }, { id: "chrono-assassin-ca-chrono-assassin-merge-male", classId: "chrono-assassin-ca", variantName: "Chrono Assassin (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/2638952fba0899dca826c32f.png", width: 290, height: 525, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chrono-assassin-merge" }, { id: "chrono-assassin-ca-chrono-assassin-merge-female", classId: "chrono-assassin-ca", variantName: "Chrono Assassin (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/b17fc3dc051be55ad4606b45.png", width: 290, height: 595, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chrono-assassin-merge" }, { id: "classic-legion-doomknight-cldk-classic-legion-doomknight-ac-male", classId: "classic-legion-doomknight-cldk", variantName: "Classic Legion DoomKnight (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.png", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/classic-legion-doomknight-ac" }, { id: "chunin-imperial-chunin-imc-chunin-merge-male", classId: "chunin-imperial-chunin-imc", variantName: "Chunin (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/efa10ce33fb6a274acbd4851.png", width: 346, height: 622, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chunin-merge" }, { id: "classic-legion-doomknight-cldk-classic-legion-doomknight-ac-female", classId: "classic-legion-doomknight-cldk", variantName: "Classic Legion DoomKnight (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.png", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/classic-legion-doomknight-ac" }, { id: "classic-legion-doomknight-cldk-classic-legion-doomknight-merge-1-male", classId: "classic-legion-doomknight-cldk", variantName: "Classic Legion DoomKnight (Merge) (1) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.png", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-1" }, { id: "classic-legion-doomknight-cldk-classic-legion-doomknight-merge-1-female", classId: "classic-legion-doomknight-cldk", variantName: "Classic Legion DoomKnight (Merge) (1) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.png", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-1" }, { id: "chunin-imperial-chunin-imc-chunin-merge-female", classId: "chunin-imperial-chunin-imc", variantName: "Chunin (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/897190d533778eb078110034.png", width: 337, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chunin-merge" }, { id: "chunin-imperial-chunin-imc-imperial-chunin-male", classId: "chunin-imperial-chunin-imc", variantName: "Imperial Chunin \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/0bd09f4b8318714442faabcd.png", width: 362, height: 643, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/imperial-chunin" }, { id: "chunin-imperial-chunin-imc-imperial-chunin-female", classId: "chunin-imperial-chunin-imc", variantName: "Imperial Chunin \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/7c478697c032f3a6cd170d05.png", width: 341, height: 627, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/imperial-chunin" }, { id: "cryomancer-cryo-dark-sakura-cryomancer-cryomancer-ac-male", classId: "cryomancer-cryo-dark-sakura-cryomancer", variantName: "Cryomancer (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/efb4b5fd0f0c9b16ce067bc5.png", width: 315, height: 552, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/cryomancer-ac" }, { id: "cryomancer-cryo-dark-sakura-cryomancer-cryomancer-ac-female", classId: "cryomancer-cryo-dark-sakura-cryomancer", variantName: "Cryomancer (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/4b85f7bd3cdcb05ecef40107.png", width: 301, height: 563, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/cryomancer-ac" }, { id: "cryomancer-cryo-dark-sakura-cryomancer-sakura-cryomancer-class-male", classId: "cryomancer-cryo-dark-sakura-cryomancer", variantName: "Sakura Cryomancer \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/29df29de8b92ba359f685db8.png", width: 323, height: 547, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/sakura-cryomancer-class" }, { id: "cryomancer-cryo-dark-sakura-cryomancer-sakura-cryomancer-class-female", classId: "cryomancer-cryo-dark-sakura-cryomancer", variantName: "Sakura Cryomancer \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/d14c07bfed93c0278ed13274.png", width: 299, height: 569, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/sakura-cryomancer-class" }, { id: "deathknight-dk-deathknight-class-0-ac-male", classId: "deathknight-dk", variantName: "DeathKnight (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/1d7448e9621f92e22c2a9462.png", width: 276, height: 508, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/deathknight-class-0-ac" }, { id: "deathknight-dk-deathknight-class-0-ac-female", classId: "deathknight-dk", variantName: "DeathKnight (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/fe4ef7d71ab538ae48d8e743.png", width: 265, height: 519, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/deathknight-class-0-ac" }, { id: "doomknight-dmk-doomknight-0-ac-male", classId: "doomknight-dmk", variantName: "DoomKnight (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/f7be6d489f0d11c3077f63d1.png", width: 368, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/doomknight-0-ac" }, { id: "doomknight-dmk-doomknight-0-ac-female", classId: "doomknight-dmk", variantName: "DoomKnight (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/c3214332bd51c6ee7272f18f.png", width: 501, height: 687, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/doomknight-0-ac" }, { id: "dragonslayer-ds-dragonslayer-infinity-male", classId: "dragonslayer-ds", variantName: "Dragonslayer (Infinity) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/3a8fcf76c1f3b4be6d47b9b3.png", width: 360, height: 535, verificationStatus: "excluded_wrong_game", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragonslayer-infinity" }, { id: "dragonslayer-ds-dragonslayer-infinity-female", classId: "dragonslayer-ds", variantName: "Dragonslayer (Infinity) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/14d01e928ddfaf0c7af4ffc2.png", width: 345, height: 525, verificationStatus: "excluded_wrong_game", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragonslayer-infinity" }, { id: "drakel-warlord-dw-drakel-warlord-non-legend-male", classId: "drakel-warlord-dw", variantName: "Drakel Warlord (Non-Legend) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/c2ff0f66a87278bf89a683ac.png", width: 295, height: 539, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/drakel-warlord-non-legend" }, { id: "drakel-warlord-dw-drakel-warlord-non-legend-female", classId: "drakel-warlord-dw", variantName: "Drakel Warlord (Non-Legend) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/50eebe7d89815d5fde2759b0.png", width: 297, height: 532, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/drakel-warlord-non-legend" }, { id: "eternal-inversionist-ei-eternal-inversionist-class-ac-male", classId: "eternal-inversionist-ei", variantName: "Eternal Inversionist (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/8858dd1e5ff53fe209d3ca36.png", width: 304, height: 552, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/eternal-inversionist-class-ac" }, { id: "evolved-leprechaun-el-evolved-leprechaun-merge-male", classId: "evolved-leprechaun-el", variantName: "Evolved Leprechaun (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/c2c877a3dddd28e110f3c436.png", width: 310, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-leprechaun-merge" }, { id: "evolved-pumpkin-lord-epl-evolved-pumpkin-lord-legend-male", classId: "evolved-pumpkin-lord-epl", variantName: "Evolved Pumpkin Lord (Legend) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/8bcc63e864f24b9766678838.png", width: 372, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-pumpkin-lord-legend" }, { id: "eternal-inversionist-ei-eternal-inversionist-class-ac-female", classId: "eternal-inversionist-ei", variantName: "Eternal Inversionist (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/4da5dd5d6daf117860f81ef9.png", width: 292, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/eternal-inversionist-class-ac" }, { id: "evolved-leprechaun-el-evolved-leprechaun-merge-female", classId: "evolved-leprechaun-el", variantName: "Evolved Leprechaun (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/27b64fc1b93a9ffe74350ab0.png", width: 310, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-leprechaun-merge" }, { id: "evolved-pumpkin-lord-epl-evolved-pumpkin-lord-legend-female", classId: "evolved-pumpkin-lord-epl", variantName: "Evolved Pumpkin Lord (Legend) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/f8f1cd6ed1e6131906cd20e1.png", width: 352, height: 637, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-pumpkin-lord-legend" }, { id: "evolved-shaman-es-evolved-shaman-0-ac-male", classId: "evolved-shaman-es", variantName: "Evolved Shaman (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/9c3cac7bbb97cdbedcc48535.png", width: 373, height: 593, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-shaman-0-ac" }, { id: "evolved-shaman-es-evolved-shaman-0-ac-female", classId: "evolved-shaman-es", variantName: "Evolved Shaman (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/e7ef1ff9131c1be93bdc0f3a.png", width: 343, height: 594, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-shaman-0-ac" }, { id: "frostval-barbarian-fb-frostval-barbarian-0-ac-male", classId: "frostval-barbarian-fb", variantName: "Frostval Barbarian (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/2e24223caf66e53eed425663.png", width: 353, height: 610, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frostval-barbarian-0-ac" }, { id: "frostval-barbarian-fb-frostval-barbarian-0-ac-female", classId: "frostval-barbarian-fb", variantName: "Frostval Barbarian (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1e35a943eef797b969f5c388.png", width: 328, height: 604, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frostval-barbarian-0-ac" }, { id: "glacial-berserker-gb-glacial-berserker-class-0-ac-male", classId: "glacial-berserker-gb", variantName: "Glacial Berserker (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/ce144fd1036ec62139749e8c.png", width: 358, height: 698, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/glacial-berserker-class-0-ac" }, { id: "glacial-berserker-gb-glacial-berserker-class-0-ac-female", classId: "glacial-berserker-gb", variantName: "Glacial Berserker (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/bf4de9d16e9385e6a071d770.png", width: 339, height: 645, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/glacial-berserker-class-0-ac" }, { id: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw-glaceran-warlord-male", classId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw", variantName: "Glaceran Warlord \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/b5bf2ef282146587377b19de.png", width: 370, height: 618, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/glaceran-warlord" }, { id: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw-glaceran-warlord-female", classId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw", variantName: "Glaceran Warlord \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/aed9a694a25a215642640201.png", width: 318, height: 579, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/glaceran-warlord" }, { id: "horc-evader-he-horc-evader-0-ac-male", classId: "horc-evader-he", variantName: "Horc Evader (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/c81bb7059e42f87df8a03a94.png", width: 341, height: 595, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/horc-evader-0-ac" }, { id: "horc-evader-he-horc-evader-0-ac-female", classId: "horc-evader-he", variantName: "Horc Evader (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/aa9d99461923bcf668871525.png", width: 338, height: 595, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/horc-evader-0-ac" }, { id: "legion-doomknight-ldk-legion-doomknight-class-ac-male", classId: "legion-doomknight-ldk", variantName: "Legion Doomknight (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.png", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-ac" }, { id: "legion-doomknight-ldk-legion-doomknight-class-ac-female", classId: "legion-doomknight-ldk", variantName: "Legion Doomknight (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.png", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-ac" }, { id: "legion-doomknight-ldk-legion-doomknight-class-merge-1-male", classId: "legion-doomknight-ldk", variantName: "Legion DoomKnight (Merge) (1) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.png", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-1" }, { id: "legion-doomknight-ldk-legion-doomknight-class-merge-1-female", classId: "legion-doomknight-ldk", variantName: "Legion DoomKnight (Merge) (1) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.png", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-1" }, { id: "legion-doomknight-ldk-legion-doomknight-class-merge-2-male", classId: "legion-doomknight-ldk", variantName: "Legion DoomKnight (Merge) (2) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.png", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-2" }, { id: "legion-doomknight-ldk-legion-doomknight-class-merge-2-female", classId: "legion-doomknight-ldk", variantName: "Legion DoomKnight (Merge) (2) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.png", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-2" }, { id: "legendary-hero-lh-dark-legendary-hero-dlh-dark-legendary-hero-male", classId: "legendary-hero-lh-dark-legendary-hero-dlh", variantName: "Dark Legendary Hero \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/ae5aad98596b85288e432e0b.png", width: 325, height: 605, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-legendary-hero" }, { id: "legendary-hero-lh-dark-legendary-hero-dlh-dark-legendary-hero-female", classId: "legendary-hero-lh-dark-legendary-hero-dlh", variantName: "Dark Legendary Hero \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/ecb8fe56252c8dfac7604a77.png", width: 283, height: 578, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-legendary-hero" }, { id: "lord-of-order-loo-lord-of-order-0-ac-male", classId: "lord-of-order-loo", variantName: "Lord Of Order (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/808deccdcc20c40b33d73c9c.png", width: 417, height: 649, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lord-of-order-0-ac" }, { id: "lord-of-order-loo-lord-of-order-0-ac-female", classId: "lord-of-order-loo", variantName: "Lord Of Order (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/5ef3efc120d0255394efed92.png", width: 398, height: 579, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lord-of-order-0-ac" }, { id: "lord-of-order-loo-lord-of-order-ac-male", classId: "lord-of-order-loo", variantName: "Lord Of Order (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/808deccdcc20c40b33d73c9c.png", width: 417, height: 649, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lord-of-order-ac" }, { id: "lord-of-order-loo-lord-of-order-ac-female", classId: "lord-of-order-loo", variantName: "Lord Of Order (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/5ef3efc120d0255394efed92.png", width: 398, height: 579, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lord-of-order-ac" }, { id: "mage-sorcerer-mage-rare-male", classId: "mage-sorcerer", variantName: "Mage (Rare) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/2221f3683ee83703d4861dc2.png", width: 350, height: 606, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/mage-rare" }, { id: "lycan-lycan-class-0-ac-male", classId: "lycan", variantName: "Lycan (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/053032c73b0aac1212841deb.png", width: 449, height: 639, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lycan-class-0-ac" }, { id: "mage-sorcerer-mage-rare-female", classId: "mage-sorcerer", variantName: "Mage (Rare) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/0794d66e09179f734a55adeb.png", width: 345, height: 611, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/mage-rare" }, { id: "lycan-lycan-class-0-ac-female", classId: "lycan", variantName: "Lycan (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/16c7d4119c0c05f275153d50.png", width: 379, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lycan-class-0-ac" }, { id: "martial-artist-ma-master-martial-artist-mma-master-martial-artist-class-0-ac-male", classId: "martial-artist-ma-master-martial-artist-mma", variantName: "Master Martial Artist (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/8784a2f4e9c1cf0a1d7b66e6.png", width: 298, height: 580, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-martial-artist-class-0-ac" }, { id: "master-ranger-mr-ranger-ranger-male", classId: "master-ranger-mr-ranger", variantName: "Ranger \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/9d811e4392b60bf0d3a4c80d.png", width: 302, height: 515, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ranger" }, { id: "master-ranger-mr-ranger-ranger-female", classId: "master-ranger-mr-ranger", variantName: "Ranger \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1ffca8d2cfd4cc4c43fb4c56.png", width: 266, height: 510, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ranger" }, { id: "martial-artist-ma-master-martial-artist-mma-master-martial-artist-class-0-ac-female", classId: "martial-artist-ma-master-martial-artist-mma", variantName: "Master Martial Artist (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1a787bef4b3cbf86bc102fd3.png", width: 296, height: 572, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-martial-artist-class-0-ac" }, { id: "martial-artist-ma-master-martial-artist-mma-master-martial-artist-class-ac-male", classId: "martial-artist-ma-master-martial-artist-mma", variantName: "Master Martial Artist (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/8784a2f4e9c1cf0a1d7b66e6.png", width: 298, height: 580, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-martial-artist-class-ac" }, { id: "martial-artist-ma-master-martial-artist-mma-master-martial-artist-class-ac-female", classId: "martial-artist-ma-master-martial-artist-mma", variantName: "Master Martial Artist (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1a787bef4b3cbf86bc102fd3.png", width: 296, height: 572, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-martial-artist-class-ac" }, { id: "northlands-monk-nlm-northlands-monk-class-ac-male", classId: "northlands-monk-nlm", variantName: "Northlands Monk (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/ca261019ff58d5a12ecc2784.png", width: 362, height: 630, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/northlands-monk-class-ac" }, { id: "northlands-monk-nlm-northlands-monk-class-ac-female", classId: "northlands-monk-nlm", variantName: "Northlands Monk (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1e9e760a5fa2f364c6cb3d2b.png", width: 356, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/northlands-monk-class-ac" }, { id: "northlands-monk-nlm-northlands-monk-class-free-player-male", classId: "northlands-monk-nlm", variantName: "Northlands Monk (Free Player) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/ca261019ff58d5a12ecc2784.png", width: 362, height: 630, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/northlands-monk-class-free-player" }, { id: "northlands-monk-nlm-northlands-monk-class-free-player-female", classId: "northlands-monk-nlm", variantName: "Northlands Monk (Free Player) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1e9e760a5fa2f364c6cb3d2b.png", width: 356, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/northlands-monk-class-free-player" }, { id: "paladin-silver-paladin-silver-paladin-male", classId: "paladin-silver-paladin", variantName: "Silver Paladin \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/499756d937a90f4bfa12349e.png", width: 351, height: 569, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/silver-paladin" }, { id: "paladin-silver-paladin-silver-paladin-female", classId: "paladin-silver-paladin", variantName: "Silver Paladin \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/87c296d402c6a84f5e3bbc01.png", width: 269, height: 520, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/silver-paladin" }, { id: "pyromancer-pyro-pink-romancer-pr-pyromancer-class-merge-male", classId: "pyromancer-pyro-pink-romancer-pr", variantName: "Pyromancer (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/f212ad76bfc504f721b7497c.png", width: 302, height: 541, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/pyromancer-class-merge" }, { id: "pyromancer-pyro-pink-romancer-pr-pyromancer-class-merge-female", classId: "pyromancer-pyro-pink-romancer-pr", variantName: "Pyromancer (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/e5d73be9d615b17983a8dd8b.png", width: 275, height: 538, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/pyromancer-class-merge" }, { id: "rogue-renegade-rogue-rare-male", classId: "rogue-renegade", variantName: "Rogue (Rare) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/796a0008ea1b415055a1b8ff.png", width: 355, height: 603, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/rogue-rare" }, { id: "rogue-renegade-rogue-rare-female", classId: "rogue-renegade", variantName: "Rogue (Rare) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/891750ffe20c21344f104e2e.png", width: 324, height: 636, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/rogue-rare" }, { id: "shadowscythe-general-ssg-shadowscythe-general-class-merge-male", classId: "shadowscythe-general-ssg", variantName: "ShadowScythe General (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/3bf484b43e510bdfcb68d6f0.png", width: 413, height: 685, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/shadowscythe-general-class-merge" }, { id: "shadowscythe-general-ssg-shadowscythe-general-class-merge-female", classId: "shadowscythe-general-ssg", variantName: "ShadowScythe General (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/17896760986e32935d4e6f3c.png", width: 385, height: 642, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/shadowscythe-general-class-merge" }, { id: "skyguard-grenadier-sgg-skyguard-grenadier-0-ac-male", classId: "skyguard-grenadier-sgg", variantName: "SkyGuard Grenadier (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/0a5a1c85dd91bb1171630cf9.png", width: 295, height: 548, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/skyguard-grenadier-0-ac" }, { id: "skyguard-grenadier-sgg-skyguard-grenadier-0-ac-female", classId: "skyguard-grenadier-sgg", variantName: "SkyGuard Grenadier (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/50b7053d2fb8e8ec6c427ced.png", width: 309, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/skyguard-grenadier-0-ac" }, { id: "stone-crusher-sc-infinity-titan-it-stonecrusher-merge-male", classId: "stone-crusher-sc-infinity-titan-it", variantName: "StoneCrusher (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/221ef43c4365e4a77a137f8c.png", width: 328, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/stonecrusher-merge" }, { id: "stone-crusher-sc-infinity-titan-it-stonecrusher-merge-female", classId: "stone-crusher-sc-infinity-titan-it", variantName: "StoneCrusher (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/36dfd53efbe48a680fd21004.png", width: 325, height: 617, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/stonecrusher-merge" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-dark-ultra-omninight-0-ac-male", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Dark Ultra OmniNight (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/79b0f625e7b445d86e8e4e31.png", width: 383, height: 634, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-ultra-omninight-0-ac" }, { id: "troll-spellsmith-tss-troll-spellsmith-0-ac-male", classId: "troll-spellsmith-tss", variantName: "Troll Spellsmith (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/5527972dea4978eefdb76c7b.png", width: 301, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/troll-spellsmith-0-ac" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-dark-ultra-omninight-0-ac-female", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Dark Ultra OmniNight (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1ee4b9e1d2772105fb7013c9.png", width: 353, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-ultra-omninight-0-ac" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-dark-ultra-omninight-ac-male", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Dark Ultra OmniNight (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/79b0f625e7b445d86e8e4e31.png", width: 383, height: 634, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-ultra-omninight-ac" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-dark-ultra-omninight-ac-female", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Dark Ultra OmniNight (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1ee4b9e1d2772105fb7013c9.png", width: 353, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-ultra-omninight-ac" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-ultra-omniknight-merge-male", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Ultra OmniKnight (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/663040bfb46e8015fc10f89a.png", width: 315, height: 568, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ultra-omniknight-merge" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-ultra-omniknight-merge-female", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Ultra OmniKnight (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/9b8cdf042a487e21fb27b7c8.png", width: 315, height: 546, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ultra-omniknight-merge" }, { id: "troll-spellsmith-tss-troll-spellsmith-0-ac-female", classId: "troll-spellsmith-tss", variantName: "Troll Spellsmith (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/38d0e34e76e07740cafa3e17.png", width: 301, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/troll-spellsmith-0-ac" }, { id: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl-vampire-lord-class-merge-male", classId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl", variantName: "Vampire Lord (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/0b5524e333fd1592a78080d9.png", width: 334, height: 622, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vampire-lord-class-merge" }, { id: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl-vampire-lord-class-merge-female", classId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl", variantName: "Vampire Lord (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/675b8537983c58017b7a5458.png", width: 424, height: 628, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vampire-lord-class-merge" }, { id: "undeadslayer-us-undeadslayer-0-ac-male", classId: "undeadslayer-us", variantName: "UndeadSlayer (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/b9eb1f0e6ca5ef83d3617860.png", width: 292, height: 499, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/undeadslayer-0-ac" }, { id: "undeadslayer-us-undeadslayer-0-ac-female", classId: "undeadslayer-us", variantName: "UndeadSlayer (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/acc26ef92f899571ca11998e.png", width: 304, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/undeadslayer-0-ac" }, { id: "vindicator-of-they-vot-the-collector-tc-vindicator-of-they-merge-male", classId: "vindicator-of-they-vot-the-collector-tc", variantName: "Vindicator Of They (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/452913fa9e73443a1b50e50d.png", width: 326, height: 597, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vindicator-of-they-merge" }, { id: "vindicator-of-they-vot-the-collector-tc-vindicator-of-they-merge-female", classId: "vindicator-of-they-vot-the-collector-tc", variantName: "Vindicator Of They (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/34ab770dd131f7a70033be42.png", width: 299, height: 526, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vindicator-of-they-merge" }, { id: "void-highlord-vhl-debris-highlord-dhl-debris-highlord-class-male", classId: "void-highlord-vhl-debris-highlord-dhl", variantName: "Debris Highlord \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/78051e766a19dffb474ba4e4.png", width: 348, height: 598, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/debris-highlord-class" }, { id: "void-highlord-vhl-debris-highlord-dhl-debris-highlord-class-female", classId: "void-highlord-vhl-debris-highlord-dhl", variantName: "Debris Highlord \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/6bff0810659291fa527db871.png", width: 332, height: 568, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/debris-highlord-class" }, { id: "void-highlord-vhl-debris-highlord-dhl-void-highlord-ioda-class-male", classId: "void-highlord-vhl-debris-highlord-dhl", variantName: "Void Highlord (IoDA) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/0f298209b73522383e2c82da.png", width: 337, height: 642, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/void-highlord-ioda-class" }, { id: "void-highlord-vhl-debris-highlord-dhl-void-highlord-ioda-class-female", classId: "void-highlord-vhl-debris-highlord-dhl", variantName: "Void Highlord (IoDA) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/c88268adffc0395d4208cace.png", width: 306, height: 593, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/void-highlord-ioda-class" }, { id: "warrior-beast-warrior-pumpkin-lord-warlord-warrior-class-male", classId: "warrior-beast-warrior-pumpkin-lord-warlord", variantName: "Warrior \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/350c5b824d3cd19417ce5935.png", width: 333, height: 563, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/warrior-class" }, { id: "chronomancer-cm-chronomancer-prime-cmp-chronomancer-prime-male", classId: "chronomancer-cm-chronomancer-prime-cmp", variantName: "Chronomancer Prime \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/63b2a05770f04dffeb6c8ac8.png", width: 409, height: 623, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chronomancer-prime" }, { id: "chronomancer-cm-chronomancer-prime-cmp-chronomancer-prime-female", classId: "chronomancer-cm-chronomancer-prime-cmp", variantName: "Chronomancer Prime \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/df734ee67e309229d4dd0736.png", width: 370, height: 609, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chronomancer-prime" }, { id: "warrior-beast-warrior-pumpkin-lord-warlord-warrior-class-female", classId: "warrior-beast-warrior-pumpkin-lord-warlord", variantName: "Warrior \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/0ae1a5678c211d2e8a914e4f.png", width: 276, height: 536, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/warrior-class" }, { id: "phantom-phantasm-chronomancer-phcm-phantasm-chronomancer-male", classId: "phantom-phantasm-chronomancer-phcm", variantName: "Phantasm Chronomancer \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/213b432787f8085fbe555149.png", width: 305, height: 562, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/phantasm-chronomancer" }, { id: "phantom-phantasm-chronomancer-phcm-phantasm-chronomancer-female", classId: "phantom-phantasm-chronomancer-phcm", variantName: "Phantasm Chronomancer \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/aebe90af21a41b3d51c03e74.png", width: 308, height: 567, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/phantasm-chronomancer" }, { id: "calendar-timeless-chronomancer-timeless-chronomancer-class-merge-male", classId: "calendar-timeless-chronomancer", variantName: "Timeless Chronomancer (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/edc8f67fabcc3044570d6c84.png", width: 397, height: 591, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-merge" }, { id: "calendar-timeless-chronomancer-timeless-chronomancer-class-merge-female", classId: "calendar-timeless-chronomancer", variantName: "Timeless Chronomancer (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/5b4d9b331f47ce436ac1d30c.png", width: 373, height: 582, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-merge" }];
+var art_runtime_default = [{ id: "alpha-omega-doommega-ao-male", classId: "alpha-omega-doommega-ao", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/5bdae3c751ba2b66bba97c6d.webp", width: 329, height: 522, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/alpha-omega-legend" }, { id: "alpha-omega-doommega-ao-female", classId: "alpha-omega-doommega-ao", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/d51ce7b62183bd8e6bdd1f54.webp", width: 324, height: 512, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/alpha-omega-legend" }, { id: "archfiend-af-male", classId: "archfiend-af", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/50fa99a8bfd3a38d251c43c3.webp", width: 319, height: 540, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archfiend-0-ac" }, { id: "arachnomancer-arach-male", classId: "arachnomancer-arach", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/babcdc6ced699a97ac016235.webp", width: 342, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/arachnomancer-ac" }, { id: "arcana-invoker-ai-male", classId: "arcana-invoker-ai", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/f7872646a544e48e88e76440.webp", width: 314, height: 605, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/arcana-invoker" }, { id: "archfiend-af-female", classId: "archfiend-af", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/7986c54e54b9dbc52ba27748.webp", width: 308, height: 530, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archfiend-0-ac" }, { id: "arcana-invoker-ai-female", classId: "arcana-invoker-ai", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/5318d5f083c1084671b72ca2.webp", width: 275, height: 598, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/arcana-invoker" }, { id: "arachnomancer-arach-female", classId: "arachnomancer-arach", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/707fe259ef599105e4aee2ab.webp", width: 304, height: 558, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/arachnomancer-ac" }, { id: "archmage-am-male", classId: "archmage-am", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/c017de0a4953e9042e0d3a48.webp", width: 374, height: 582, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archmage-class" }, { id: "artifact-antique-hunter-ah-male", classId: "artifact-antique-hunter-ah", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/0c3ad2c76156fb2ae31b7b9b.webp", width: 314, height: 577, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/artifact-hunter-class-ac" }, { id: "archmage-am-female", classId: "archmage-am", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/b6b35fdd257094482a76a0d5.webp", width: 354, height: 565, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archmage-class" }, { id: "artifact-antique-hunter-ah-female", classId: "artifact-antique-hunter-ah", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/331d9787c023703fe4b533a4.webp", width: 304, height: 562, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/artifact-hunter-class-ac" }, { id: "barber-male", classId: "barber", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/6556a8735742089ccb60adf0.webp", width: 279, height: 609, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/barber" }, { id: "bard-troubador-of-love-male", classId: "bard-troubador-of-love", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/45fba02114dcde108caf6061.webp", width: 306, height: 526, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/bard" }, { id: "battlemage-dark-royal-battlemage-dbm-rbm-male", classId: "battlemage-dark-royal-battlemage-dbm-rbm", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/e04eded73aec70049dc0b95d.webp", width: 348, height: 634, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/battlemage-class" }, { id: "barber-female", classId: "barber", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/788a935c17dcf3f9d7245535.webp", width: 263, height: 604, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/barber" }, { id: "bard-troubador-of-love-female", classId: "bard-troubador-of-love", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/57982ae5d77c12ac788b4fab.webp", width: 286, height: 516, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/bard" }, { id: "battlemage-dark-royal-battlemage-dbm-rbm-female", classId: "battlemage-dark-royal-battlemage-dbm-rbm", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/d4d78c93fd0990a49aadee38.webp", width: 368, height: 628, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/battlemage-class" }, { id: "berserker-beta-berserker-brutal-berserker-male", classId: "berserker-beta-berserker-brutal-berserker", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/56ec9d790c17ec17a8a099ae.webp", width: 347, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/berserker" }, { id: "beastmaster-male", classId: "beastmaster", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/55da6a7ec4fbe7b40a163f6c.webp", width: 339, height: 566, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/beastmaster-ac" }, { id: "berserker-beta-berserker-brutal-berserker-female", classId: "berserker-beta-berserker-brutal-berserker", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/d47b361e2ac9e8e0a38fdd14.webp", width: 347, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/berserker" }, { id: "beastmaster-female", classId: "beastmaster", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/de582318880f8e8800634eb3.webp", width: 357, height: 628, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/beastmaster-ac" }, { id: "chaos-avenger-cav-male", classId: "chaos-avenger-cav", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/fee490079e1e4eaa83828f81.webp", width: 330, height: 580, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chaos-avenger" }, { id: "blood-ancient-ba-male", classId: "blood-ancient-ba", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/789ca1a7a0e5d075c150ee50.webp", width: 304, height: 566, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/blood-ancient-ac" }, { id: "blood-ancient-ba-female", classId: "blood-ancient-ba", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/45a33179236e3523da834b1e.webp", width: 358, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/blood-ancient-ac" }, { id: "chaos-avenger-cav-female", classId: "chaos-avenger-cav", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/92321b2d1809522548b387eb.webp", width: 322, height: 568, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chaos-avenger" }, { id: "chrono-assassin-ca-male", classId: "chrono-assassin-ca", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/2638952fba0899dca826c32f.webp", width: 290, height: 525, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chrono-assassin-ac" }, { id: "chrono-assassin-ca-female", classId: "chrono-assassin-ca", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/b17fc3dc051be55ad4606b45.webp", width: 290, height: 595, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chrono-assassin-ac" }, { id: "chunin-imperial-chunin-imc-male", classId: "chunin-imperial-chunin-imc", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/3da4b71fe3d0fe21e5df74d9.webp", width: 346, height: 622, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chunin-ac" }, { id: "classic-legion-doomknight-cldk-male", classId: "classic-legion-doomknight-cldk", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.webp", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-2" }, { id: "classic-legion-doomknight-cldk-female", classId: "classic-legion-doomknight-cldk", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.webp", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-2" }, { id: "chunin-imperial-chunin-imc-female", classId: "chunin-imperial-chunin-imc", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/0b3263865c3436e7012cb1b6.webp", width: 337, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chunin-ac" }, { id: "dark-lord-dl-darkside-male", classId: "dark-lord-dl-darkside", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8e2b142cc245a0d6f9dda06c.webp", width: 324, height: 580, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-lord" }, { id: "cryomancer-cryo-dark-sakura-cryomancer-male", classId: "cryomancer-cryo-dark-sakura-cryomancer", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/efb4b5fd0f0c9b16ce067bc5.webp", width: 315, height: 552, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/cryomancer-merge" }, { id: "dark-lord-dl-darkside-female", classId: "dark-lord-dl-darkside", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/891db5d86e64ce7bbbcae8a9.webp", width: 294, height: 581, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-lord" }, { id: "cryomancer-cryo-dark-sakura-cryomancer-female", classId: "cryomancer-cryo-dark-sakura-cryomancer", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/4b85f7bd3cdcb05ecef40107.webp", width: 301, height: 563, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/cryomancer-merge" }, { id: "deathknight-dk-male", classId: "deathknight-dk", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/1d7448e9621f92e22c2a9462.webp", width: 276, height: 508, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/deathknight-class-ac" }, { id: "deathknight-dk-female", classId: "deathknight-dk", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/fe4ef7d71ab538ae48d8e743.webp", width: 265, height: 519, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/deathknight-class-ac" }, { id: "dragon-drakkar-draco-knight-drk-male", classId: "dragon-drakkar-draco-knight-drk", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/31311af5da5496cebd53aec9.webp", width: 296, height: 517, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragon-knight-class" }, { id: "dragon-of-time-dt-edot-male", classId: "dragon-of-time-dt-edot", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/5b95fad548430be49e22ea07.webp", width: 458, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragon-of-time-class" }, { id: "doomknight-dmk-male", classId: "doomknight-dmk", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/f7be6d489f0d11c3077f63d1.webp", width: 368, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/doomknight-ac" }, { id: "dragon-of-time-dt-edot-female", classId: "dragon-of-time-dt-edot", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/b4347f1cc22f1e781841349b.webp", width: 431, height: 645, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragon-of-time-class" }, { id: "dragon-drakkar-draco-knight-drk-female", classId: "dragon-drakkar-draco-knight-drk", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/7700968e72416ffd0a7d2732.webp", width: 284, height: 501, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragon-knight-class" }, { id: "doomknight-dmk-female", classId: "doomknight-dmk", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/c3214332bd51c6ee7272f18f.webp", width: 501, height: 687, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/doomknight-ac" }, { id: "dragonlord-drl-male", classId: "dragonlord-drl", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/f11113578ab4260fd159067e.webp", width: 350, height: 574, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragonlord-class" }, { id: "dragonslayer-ds-male", classId: "dragonslayer-ds", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/72e1de3114192d9b67602a2d.webp", width: 326, height: 538, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragonslayer-class" }, { id: "dragonslayer-ds-female", classId: "dragonslayer-ds", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/4ef5af0826223940fc4af99c.webp", width: 308, height: 528, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragonslayer-class" }, { id: "dragonlord-drl-female", classId: "dragonlord-drl", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/93948d3445b722bd65caf085.webp", width: 296, height: 536, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragonlord-class" }, { id: "drakel-warlord-dw-male", classId: "drakel-warlord-dw", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/c2ff0f66a87278bf89a683ac.webp", width: 295, height: 539, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/drakel-warlord-legend" }, { id: "drakel-warlord-dw-female", classId: "drakel-warlord-dw", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/50eebe7d89815d5fde2759b0.webp", width: 297, height: 532, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/drakel-warlord-legend" }, { id: "eternal-inversionist-ei-male", classId: "eternal-inversionist-ei", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8858dd1e5ff53fe209d3ca36.webp", width: 304, height: 552, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/eternal-inversionist-class-0-ac" }, { id: "evolved-leprechaun-el-male", classId: "evolved-leprechaun-el", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/c2c877a3dddd28e110f3c436.webp", width: 310, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-leprechaun-ac" }, { id: "evolved-pumpkin-lord-epl-male", classId: "evolved-pumpkin-lord-epl", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8bcc63e864f24b9766678838.webp", width: 372, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-pumpkin-lord-non-legend" }, { id: "eternal-inversionist-ei-female", classId: "eternal-inversionist-ei", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/4da5dd5d6daf117860f81ef9.webp", width: 292, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/eternal-inversionist-class-0-ac" }, { id: "evolved-leprechaun-el-female", classId: "evolved-leprechaun-el", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/27b64fc1b93a9ffe74350ab0.webp", width: 310, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-leprechaun-ac" }, { id: "evolved-pumpkin-lord-epl-female", classId: "evolved-pumpkin-lord-epl", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/f8f1cd6ed1e6131906cd20e1.webp", width: 352, height: 637, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-pumpkin-lord-non-legend" }, { id: "flame-dragon-warrior-fdw-male", classId: "flame-dragon-warrior-fdw", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8d061ceed26a791bf2fc9663.webp", width: 447, height: 601, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/flame-dragon-warrior-class" }, { id: "evolved-shaman-es-male", classId: "evolved-shaman-es", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/9c3cac7bbb97cdbedcc48535.webp", width: 373, height: 593, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-shaman-ac" }, { id: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh-male", classId: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/060b325f96c7c477bc0faf0e.webp", width: 341, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/exalted-soul-cleaver" }, { id: "flame-dragon-warrior-fdw-female", classId: "flame-dragon-warrior-fdw", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/0b1d418fba8d8d4a8b78f140.webp", width: 410, height: 641, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/flame-dragon-warrior-class" }, { id: "evolved-shaman-es-female", classId: "evolved-shaman-es", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/e7ef1ff9131c1be93bdc0f3a.webp", width: 343, height: 594, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-shaman-ac" }, { id: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh-female", classId: "exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/0a4cc9971fcbc35ee144c181.webp", width: 302, height: 560, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/exalted-soul-cleaver" }, { id: "frostval-barbarian-fb-male", classId: "frostval-barbarian-fb", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/2e24223caf66e53eed425663.webp", width: 353, height: 610, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frostval-barbarian-ac" }, { id: "frost-spiritreaver-fsr-male", classId: "frost-spiritreaver-fsr", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/f2b7137f8a7dc04cca4c9b17.webp", width: 352, height: 593, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frost-spiritreaver-class" }, { id: "glacial-berserker-gb-male", classId: "glacial-berserker-gb", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/ce144fd1036ec62139749e8c.webp", width: 358, height: 698, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/glacial-berserker-class-ac" }, { id: "frostval-barbarian-fb-female", classId: "frostval-barbarian-fb", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/1e35a943eef797b969f5c388.webp", width: 328, height: 604, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frostval-barbarian-ac" }, { id: "frost-spiritreaver-fsr-female", classId: "frost-spiritreaver-fsr", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/eca6c81b6938f632dac04513.webp", width: 351, height: 597, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frost-spiritreaver-class" }, { id: "glacial-berserker-gb-female", classId: "glacial-berserker-gb", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/bf4de9d16e9385e6a071d770.webp", width: 339, height: 645, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/glacial-berserker-class-ac" }, { id: "grim-necromancer-gn-male", classId: "grim-necromancer-gn", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/af249a91d1bd917db4fa1b6f.webp", width: 443, height: 632, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/grim-necromancer-class" }, { id: "guardian-male", classId: "guardian", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/27cb94d0d7490d63b7cfb36b.webp", width: 348, height: 539, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/guardian-class" }, { id: "grim-necromancer-gn-female", classId: "grim-necromancer-gn", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/3fb7c02719fe6e23d1ec0b76.webp", width: 367, height: 601, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/grim-necromancer-class" }, { id: "guardian-female", classId: "guardian", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/c9c13aeb1fc825162eb530ef.webp", width: 291, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/guardian-class" }, { id: "highseas-commander-hsc-male", classId: "highseas-commander-hsc", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/bdcf026d8d4bdf8838b9f78d.webp", width: 393, height: 623, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/highseas-commander" }, { id: "hollowborn-vindicator-hbv-male", classId: "hollowborn-vindicator-hbv", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/dbf068a3a207ad995bb1aad7.webp", width: 541, height: 587, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/hollowborn-vindicator" }, { id: "healer-acolyte-witch-male", classId: "healer-acolyte-witch", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8b8ea1247d372ab67da9f8ba.webp", width: 340, height: 606, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/healer" }, { id: "highseas-commander-hsc-female", classId: "highseas-commander-hsc", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/37292ea90d87b0cb1c4506eb.webp", width: 360, height: 614, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/highseas-commander" }, { id: "hollowborn-vindicator-hbv-female", classId: "hollowborn-vindicator-hbv", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/d16ba647bbe21bbaa274b368.webp", width: 508, height: 558, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/hollowborn-vindicator" }, { id: "healer-acolyte-witch-female", classId: "healer-acolyte-witch", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/2080f59268d76dffeae1be41.webp", width: 281, height: 591, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/healer" }, { id: "horc-evader-he-male", classId: "horc-evader-he", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/c81bb7059e42f87df8a03a94.webp", width: 341, height: 595, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/horc-evader-ac" }, { id: "king-s-echo-ke-male", classId: "king-s-echo-ke", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/ba76819ebe799b36b0de9943.webp", width: 346, height: 564, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/king-s-echo" }, { id: "king-s-echo-ke-female", classId: "king-s-echo-ke", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/610b298ac3dea100346d4bcd.webp", width: 326, height: 569, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/king-s-echo" }, { id: "horc-evader-he-female", classId: "horc-evader-he", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/aa9d99461923bcf668871525.webp", width: 338, height: 595, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/horc-evader-ac" }, { id: "legion-doomknight-ldk-male", classId: "legion-doomknight-ldk", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.webp", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-0-ac" }, { id: "legion-doomknight-ldk-female", classId: "legion-doomknight-ldk", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.webp", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-0-ac" }, { id: "legendary-hero-lh-dark-legendary-hero-dlh-male", classId: "legendary-hero-lh-dark-legendary-hero-dlh", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/bc91a5c17832414a48275866.webp", width: 334, height: 597, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legendary-hero-class" }, { id: "legendary-hero-lh-dark-legendary-hero-dlh-female", classId: "legendary-hero-lh-dark-legendary-hero-dlh", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/5382bfbb5b743d4823a323fd.webp", width: 296, height: 582, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legendary-hero-class" }, { id: "lightcaster-lc-male", classId: "lightcaster-lc", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/d09dd89c2e60e10dad4cce6c.webp", width: 380, height: 614, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lightcaster-class" }, { id: "lich-male", classId: "lich", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/e91b834a3d2257836765e404.webp", width: 577, height: 600, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lich-class" }, { id: "lich-female", classId: "lich", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/5cbc565ac2493a636a6938bc.webp", width: 556, height: 606, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lich-class" }, { id: "lightcaster-lc-female", classId: "lightcaster-lc", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/19f7029c01c9364096180a0e.webp", width: 358, height: 594, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lightcaster-class" }, { id: "mage-sorcerer-male", classId: "mage-sorcerer", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/e44816bd8cb3ccc06ebe0cd8.webp", width: 341, height: 586, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/mage" }, { id: "lord-of-order-loo-male", classId: "lord-of-order-loo", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/808deccdcc20c40b33d73c9c.webp", width: 417, height: 649, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lord-of-order-quest" }, { id: "lycan-male", classId: "lycan", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/053032c73b0aac1212841deb.webp", width: 449, height: 639, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lycan-class-ac" }, { id: "mage-sorcerer-female", classId: "mage-sorcerer", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/969a147e63e94fc29d4a54c4.webp", width: 302, height: 578, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/mage" }, { id: "lycan-female", classId: "lycan", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/16c7d4119c0c05f275153d50.webp", width: 379, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lycan-class-ac" }, { id: "lord-of-order-loo-female", classId: "lord-of-order-loo", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/5ef3efc120d0255394efed92.webp", width: 398, height: 579, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lord-of-order-quest" }, { id: "martial-artist-ma-master-martial-artist-mma-male", classId: "martial-artist-ma-master-martial-artist-mma", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/85052bbeb0fc241778f26bee.webp", width: 321, height: 571, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/martial-artist-class" }, { id: "master-ranger-mr-ranger-male", classId: "master-ranger-mr-ranger", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/9d811e4392b60bf0d3a4c80d.webp", width: 302, height: 515, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-ranger" }, { id: "martial-artist-ma-master-martial-artist-mma-female", classId: "martial-artist-ma-master-martial-artist-mma", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/ca1167e61b7f4d6f69fc22fd.webp", width: 291, height: 569, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/martial-artist-class" }, { id: "master-ranger-mr-ranger-female", classId: "master-ranger-mr-ranger", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/1ffca8d2cfd4cc4c43fb4c56.webp", width: 266, height: 510, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-ranger" }, { id: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc-male", classId: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/d4308e8864d6ba47b7cd56bd.webp", width: 359, height: 608, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/naval-commander-class" }, { id: "mindbreaker-mb-male", classId: "mindbreaker-mb", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/98c2bb15b89e24076e1c2035.webp", width: 301, height: 493, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/mindbreaker" }, { id: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc-female", classId: "naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/b39e30e4be151d176c277c17.webp", width: 359, height: 631, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/naval-commander-class" }, { id: "mindbreaker-mb-female", classId: "mindbreaker-mb", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/0d6e78d90fcd5301867153b5.webp", width: 291, height: 542, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/mindbreaker" }, { id: "ninja-assassin-ninja-warrior-male", classId: "ninja-assassin-ninja-warrior", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/3620d75df0e4497e3bcd2f83.webp", width: 296, height: 510, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ninja-class" }, { id: "northlands-monk-nlm-male", classId: "northlands-monk-nlm", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/ca261019ff58d5a12ecc2784.webp", width: 362, height: 630, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/northlands-monk-class-0-ac" }, { id: "ninja-assassin-ninja-warrior-female", classId: "ninja-assassin-ninja-warrior", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/ed2cb99d3e1719315efe69d5.webp", width: 352, height: 623, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ninja-class" }, { id: "oracle-male", classId: "oracle", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/033df3b039c4579f2766c33e.webp", width: 293, height: 532, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/oracle" }, { id: "northlands-monk-nlm-female", classId: "northlands-monk-nlm", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/1e9e760a5fa2f364c6cb3d2b.webp", width: 356, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/northlands-monk-class-0-ac" }, { id: "oracle-female", classId: "oracle", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/c0a39828852d527162b3ef0e.webp", width: 284, height: 539, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/oracle" }, { id: "psionic-mindbreaker-pmb-male", classId: "psionic-mindbreaker-pmb", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/ce4e22c52d63b1bbb1f72b4c.webp", width: 298, height: 577, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/psionic-mindbreaker" }, { id: "paladin-silver-paladin-male", classId: "paladin-silver-paladin", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/499756d937a90f4bfa12349e.webp", width: 351, height: 569, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/paladin-class" }, { id: "prismatic-evolved-clawsuit-pcs-ecs-male", classId: "prismatic-evolved-clawsuit-pcs-ecs", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8f5ccef8a71cee5973c6247f.webp", width: 357, height: 573, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/prismatic-clawsuit-class" }, { id: "paladin-silver-paladin-female", classId: "paladin-silver-paladin", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/0e27ae97b74c5f0b3a5c03d2.webp", width: 289, height: 533, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/paladin-class" }, { id: "psionic-mindbreaker-pmb-female", classId: "psionic-mindbreaker-pmb", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/a23808f8215adbb3bd1da0fd.webp", width: 306, height: 578, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/psionic-mindbreaker" }, { id: "prismatic-evolved-clawsuit-pcs-ecs-female", classId: "prismatic-evolved-clawsuit-pcs-ecs", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/dfff73fd34c7f54d689cba24.webp", width: 341, height: 579, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/prismatic-clawsuit-class" }, { id: "pyromancer-pyro-pink-romancer-pr-male", classId: "pyromancer-pyro-pink-romancer-pr", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/f212ad76bfc504f721b7497c.webp", width: 302, height: 541, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/pyromancer-class-ac" }, { id: "rogue-renegade-male", classId: "rogue-renegade", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/f88690ed56560991dacdb2e8.webp", width: 297, height: 533, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/rogue" }, { id: "pyromancer-pyro-pink-romancer-pr-female", classId: "pyromancer-pyro-pink-romancer-pr", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/e5d73be9d615b17983a8dd8b.webp", width: 275, height: 538, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/pyromancer-class-ac" }, { id: "rogue-renegade-female", classId: "rogue-renegade", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/2bcbf9de2121597dd0ecf35d.webp", width: 282, height: 534, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/rogue" }, { id: "shadowscythe-general-ssg-male", classId: "shadowscythe-general-ssg", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/3bf484b43e510bdfcb68d6f0.webp", width: 413, height: 685, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/shadowscythe-general-class-ac" }, { id: "scion-of-flames-sof-male", classId: "scion-of-flames-sof", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/b194db013f3ba7a8abed8bca.webp", width: 522, height: 631, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/scion-of-flames-class" }, { id: "shadowscythe-general-ssg-female", classId: "shadowscythe-general-ssg", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/17896760986e32935d4e6f3c.webp", width: 385, height: 642, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/shadowscythe-general-class-ac" }, { id: "scion-of-flames-sof-female", classId: "scion-of-flames-sof", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/d8c11fd53ed2d9dca308097b.webp", width: 492, height: 620, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/scion-of-flames-class" }, { id: "shaman-male", classId: "shaman", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/d5afc021cb0c69008d72f906.webp", width: 324, height: 539, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/shaman" }, { id: "skycharged-grenadier-scg-male", classId: "skycharged-grenadier-scg", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/65b3ee2dd19d6acc6fab5888.webp", width: 339, height: 611, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/skycharged-grenadier" }, { id: "skyguard-grenadier-sgg-male", classId: "skyguard-grenadier-sgg", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/0a5a1c85dd91bb1171630cf9.webp", width: 295, height: 548, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/skyguard-grenadier-ac" }, { id: "skycharged-grenadier-scg-female", classId: "skycharged-grenadier-scg", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/ef58babb07083b7c5dbbcda4.webp", width: 335, height: 613, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/skycharged-grenadier" }, { id: "shaman-female", classId: "shaman", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/c4b4def2af9f78bdd6c255b5.webp", width: 289, height: 542, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/shaman" }, { id: "skyguard-grenadier-sgg-female", classId: "skyguard-grenadier-sgg", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/50b7053d2fb8e8ec6c427ced.webp", width: 309, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/skyguard-grenadier-ac" }, { id: "stone-crusher-sc-infinity-titan-it-male", classId: "stone-crusher-sc-infinity-titan-it", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/221ef43c4365e4a77a137f8c.webp", width: 328, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/stonecrusher-ac" }, { id: "stone-crusher-sc-infinity-titan-it-female", classId: "stone-crusher-sc-infinity-titan-it", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/36dfd53efbe48a680fd21004.webp", width: 325, height: 617, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/stonecrusher-ac" }, { id: "troll-spellsmith-tss-male", classId: "troll-spellsmith-tss", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/5527972dea4978eefdb76c7b.webp", width: 301, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/troll-spellsmith-ac" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-male", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/663040bfb46e8015fc10f89a.webp", width: 315, height: 568, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ultra-omniknight-ac" }, { id: "troll-spellsmith-tss-female", classId: "troll-spellsmith-tss", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/38d0e34e76e07740cafa3e17.webp", width: 301, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/troll-spellsmith-ac" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-female", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/9b8cdf042a487e21fb27b7c8.webp", width: 315, height: 546, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ultra-omniknight-ac" }, { id: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl-male", classId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/0b5524e333fd1592a78080d9.webp", width: 334, height: 622, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vampire-lord-class-ac" }, { id: "undeadslayer-us-male", classId: "undeadslayer-us", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/b9eb1f0e6ca5ef83d3617860.webp", width: 292, height: 499, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/undeadslayer-ac" }, { id: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl-female", classId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/675b8537983c58017b7a5458.webp", width: 424, height: 628, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vampire-lord-class-ac" }, { id: "undead-goat-unundead-goat-ug-male", classId: "undead-goat-unundead-goat-ug", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/7222d11a78f4c2892d083c00.webp", width: 351, height: 613, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/undead-goat" }, { id: "undeadslayer-us-female", classId: "undeadslayer-us", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/acc26ef92f899571ca11998e.webp", width: 304, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/undeadslayer-ac" }, { id: "verus-doomknight-vdk-male", classId: "verus-doomknight-vdk", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/3168f78cf2074a452f2c78bc.webp", width: 337, height: 645, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/verus-doomknight-class" }, { id: "void-highlord-vhl-debris-highlord-dhl-male", classId: "void-highlord-vhl-debris-highlord-dhl", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/0f298209b73522383e2c82da.webp", width: 337, height: 642, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/void-highlord-class" }, { id: "vindicator-of-they-vot-the-collector-tc-male", classId: "vindicator-of-they-vot-the-collector-tc", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/452913fa9e73443a1b50e50d.webp", width: 326, height: 597, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vindicator-of-they-ac" }, { id: "verus-doomknight-vdk-female", classId: "verus-doomknight-vdk", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/3bed535bd9f377300ba4834c.webp", width: 315, height: 619, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/verus-doomknight-class" }, { id: "void-highlord-vhl-debris-highlord-dhl-female", classId: "void-highlord-vhl-debris-highlord-dhl", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/c88268adffc0395d4208cace.webp", width: 306, height: 593, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/void-highlord-class" }, { id: "vindicator-of-they-vot-the-collector-tc-female", classId: "vindicator-of-they-vot-the-collector-tc", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/34ab770dd131f7a70033be42.webp", width: 299, height: 526, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vindicator-of-they-ac" }, { id: "yami-no-ronin-ynr-male", classId: "yami-no-ronin-ynr", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/10f7b7f8d30d35ad384cdd9e.webp", width: 340, height: 618, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/yami-no-ronin-class" }, { id: "chronomancer-cm-chronomancer-prime-cmp-male", classId: "chronomancer-cm-chronomancer-prime-cmp", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/850c2036683d597df54b3f64.webp", width: 363, height: 557, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chronomancer" }, { id: "yami-no-ronin-ynr-female", classId: "yami-no-ronin-ynr", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/54ef9925bf3136c25a64a734.webp", width: 346, height: 612, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/yami-no-ronin-class" }, { id: "infinity-interstellar-knight-ik-male", classId: "infinity-interstellar-knight-ik", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/138ca705b2b83e302c7c9806.webp", width: 300, height: 600, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/infinity-knight" }, { id: "infinity-interstellar-knight-ik-female", classId: "infinity-interstellar-knight-ik", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/ea837db72764b24f2d49138a.webp", width: 322, height: 569, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/infinity-knight" }, { id: "cardclasher-cc-male", classId: "cardclasher-cc", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/dd06ef0d352516181b9c4523.webp", width: 330, height: 564, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/cardclasher-class" }, { id: "phantom-phantasm-chronomancer-phcm-male", classId: "phantom-phantasm-chronomancer-phcm", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/8aa23cb90091b53dee65d574.webp", width: 319, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/phantom-chronomancer-class" }, { id: "archivist-of-time-temporis-aot-male", classId: "archivist-of-time-temporis-aot", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/e5d078333094d133006b1be6.webp", width: 359, height: 606, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archivist-of-time" }, { id: "cardclasher-cc-female", classId: "cardclasher-cc", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/6ec32795d47034bdd08d37a3.webp", width: 330, height: 564, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/cardclasher-class" }, { id: "phantom-phantasm-chronomancer-phcm-female", classId: "phantom-phantasm-chronomancer-phcm", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/6f737249412cc0ea69a62ae1.webp", width: 315, height: 577, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/phantom-chronomancer-class" }, { id: "archivist-of-time-temporis-aot-female", classId: "archivist-of-time-temporis-aot", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/2fd0172c85b6185415050094.webp", width: 343, height: 593, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archivist-of-time" }, { id: "great-thief-gt-male", classId: "great-thief-gt", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/7bdfcf20db9458363ed90f5c.webp", width: 309, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/great-thief" }, { id: "master-of-moglins-mom-dark-master-of-moglins-dmom-male", classId: "master-of-moglins-mom-dark-master-of-moglins-dmom", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/95af93f2e9b0623b7c4ca7eb.webp", width: 316, height: 528, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-of-moglins-class-2" }, { id: "legion-paladin-lp-male", classId: "legion-paladin-lp", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/99a5e0367538bbceaeeede20.webp", width: 397, height: 632, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-paladin-class" }, { id: "great-thief-gt-female", classId: "great-thief-gt", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/f322e5df24abb6fc7b6d5f12.webp", width: 300, height: 540, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/great-thief" }, { id: "master-of-moglins-mom-dark-master-of-moglins-dmom-female", classId: "master-of-moglins-mom-dark-master-of-moglins-dmom", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/90a664a839408c0e63962968.webp", width: 378, height: 633, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-of-moglins-class-2" }, { id: "legion-paladin-lp-female", classId: "legion-paladin-lp", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/a1edb85e4dcdb28d8ce16d47.webp", width: 358, height: 611, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-paladin-class" }, { id: "calendar-chrono-commandant-male", classId: "calendar-chrono-commandant", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/e91cdbc676ac9331ba7182df.webp", width: 313, height: 577, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chrono-commandant" }, { id: "not-a-mod-nam-male", classId: "not-a-mod-nam", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/dcd43717f7b468a049d6daf0.webp", width: 330, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/not-a-mod" }, { id: "paladinslayer-ps-male", classId: "paladinslayer-ps", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/c71f373edd6a0e1fdeffa2e9.webp", width: 315, height: 574, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/paladinslayer" }, { id: "calendar-chrono-commandant-female", classId: "calendar-chrono-commandant", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/e9182c05b7e76526e270e987.webp", width: 328, height: 570, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chrono-commandant" }, { id: "not-a-mod-nam-female", classId: "not-a-mod-nam", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/a49cc4a053a725c6d270f137.webp", width: 330, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/not-a-mod" }, { id: "paladinslayer-ps-female", classId: "paladinslayer-ps", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/3071806529498bc16f8dd157.webp", width: 315, height: 574, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/paladinslayer" }, { id: "calendar-necrotic-chronomancer-male", classId: "calendar-necrotic-chronomancer", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/83bc2d2cc10ab43943f5b8b3.webp", width: 397, height: 614, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/necrotic-chronomancer" }, { id: "calendar-necrotic-chronomancer-female", classId: "calendar-necrotic-chronomancer", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/d46dfc9377f499c7ad0644c0.webp", width: 350, height: 604, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/necrotic-chronomancer" }, { id: "calendar-nechronomancer-male", classId: "calendar-nechronomancer", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/54427568e9331e1e31424d22.webp", width: 376, height: 576, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/nechronomancer" }, { id: "calendar-corrupted-chronomancer-male", classId: "calendar-corrupted-chronomancer", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/dcbc765c5d113e1dcdb84ffd.webp", width: 453, height: 652, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class" }, { id: "calendar-nechronomancer-female", classId: "calendar-nechronomancer", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/e9b3f4beb7f0381ede06fd20.webp", width: 343, height: 577, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/nechronomancer" }, { id: "calendar-corrupted-chronomancer-female", classId: "calendar-corrupted-chronomancer", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/736a07f9ea8bee9d054932c3.webp", width: 378, height: 626, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class" }, { id: "calendar-timekeeper-male", classId: "calendar-timekeeper", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/d3f24fb75bcc2faf0f97a053.webp", width: 360, height: 597, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timekeeper" }, { id: "calendar-timekiller-male", classId: "calendar-timekiller", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/91aef4d17deafbee7567dec9.webp", width: 296, height: 559, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timekiller" }, { id: "calendar-timekeeper-female", classId: "calendar-timekeeper", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/0cacb6f9141e035f05d79a58.webp", width: 337, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timekeeper" }, { id: "calendar-timeless-chronomancer-male", classId: "calendar-timeless-chronomancer", variantName: "Male", variantType: "art", imagePath: "/images/aqw/class-art/edc8f67fabcc3044570d6c84.webp", width: 397, height: 591, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac" }, { id: "calendar-timeless-chronomancer-female", classId: "calendar-timeless-chronomancer", variantName: "Female", variantType: "art", imagePath: "/images/aqw/class-art/5b4d9b331f47ce436ac1d30c.webp", width: 373, height: 582, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac" }, { id: "alpha-pirate-pirate-pirate-male", classId: "alpha-pirate-pirate", variantName: "Pirate \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/06fce0fe800e0bec7a08635a.webp", width: 290, height: 522, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/pirate" }, { id: "alpha-omega-doommega-ao-alpha-omega-non-legend-male", classId: "alpha-omega-doommega-ao", variantName: "Alpha Omega (Non-Legend) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/5bdae3c751ba2b66bba97c6d.webp", width: 329, height: 522, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/alpha-omega-non-legend" }, { id: "abyssal-angel-aa-abyssal-angel-s-shadow-aas-abyssal-angel-non-legend-male", classId: "abyssal-angel-aa-abyssal-angel-s-shadow-aas", variantName: "Abyssal Angel (Non-Legend) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/f0dc001ccf86b016af531349.webp", width: 327, height: 570, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/abyssal-angel-non-legend" }, { id: "alpha-omega-doommega-ao-alpha-omega-non-legend-female", classId: "alpha-omega-doommega-ao", variantName: "Alpha Omega (Non-Legend) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/d51ce7b62183bd8e6bdd1f54.webp", width: 324, height: 512, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/alpha-omega-non-legend" }, { id: "alpha-pirate-pirate-pirate-female", classId: "alpha-pirate-pirate", variantName: "Pirate \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/b01da059c2c7a2522d9a9ac4.webp", width: 281, height: 544, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/pirate" }, { id: "archfiend-af-archfiend-ac-male", classId: "archfiend-af", variantName: "ArchFiend (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/50fa99a8bfd3a38d251c43c3.webp", width: 319, height: 540, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archfiend-ac" }, { id: "archfiend-af-archfiend-ac-female", classId: "archfiend-af", variantName: "ArchFiend (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/7986c54e54b9dbc52ba27748.webp", width: 308, height: 530, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archfiend-ac" }, { id: "artifact-antique-hunter-ah-antique-hunter-class-0-ac-male", classId: "artifact-antique-hunter-ah", variantName: "Antique Hunter (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/dc6db7c18605d309941c4e54.webp", width: 314, height: 576, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/antique-hunter-class-0-ac" }, { id: "archpaladin-ap-archpaladin-ac-male", classId: "archpaladin-ap", variantName: "ArchPaladin (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/82467bb0cd10a5f4893a007d.webp", width: 370, height: 623, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archpaladin-ac" }, { id: "artifact-antique-hunter-ah-antique-hunter-class-0-ac-female", classId: "artifact-antique-hunter-ah", variantName: "Antique Hunter (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/7ae7e5c03c3a90319050e7d2.webp", width: 290, height: 571, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/antique-hunter-class-0-ac" }, { id: "artifact-antique-hunter-ah-antique-hunter-class-ac-male", classId: "artifact-antique-hunter-ah", variantName: "Antique Hunter (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/dc6db7c18605d309941c4e54.webp", width: 314, height: 576, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/antique-hunter-class-ac" }, { id: "artifact-antique-hunter-ah-antique-hunter-class-ac-female", classId: "artifact-antique-hunter-ah", variantName: "Antique Hunter (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/7ae7e5c03c3a90319050e7d2.webp", width: 290, height: 571, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/antique-hunter-class-ac" }, { id: "archpaladin-ap-archpaladin-ac-female", classId: "archpaladin-ap", variantName: "ArchPaladin (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/3f3de1f0e3e9a31cb864d889.webp", width: 306, height: 563, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/archpaladin-ac" }, { id: "berserker-beta-berserker-brutal-berserker-brutal-berserker-class-male", classId: "berserker-beta-berserker-brutal-berserker", variantName: "Brutal Berserker \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/43ccaaf874925e469cb8d712.webp", width: 354, height: 562, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/brutal-berserker-class" }, { id: "beastmaster-beastmaster-0-ac-male", classId: "beastmaster", variantName: "BeastMaster (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/55da6a7ec4fbe7b40a163f6c.webp", width: 339, height: 566, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/beastmaster-0-ac" }, { id: "berserker-beta-berserker-brutal-berserker-brutal-berserker-class-female", classId: "berserker-beta-berserker-brutal-berserker", variantName: "Brutal Berserker \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/5c25196a322f8ace635355c1.webp", width: 332, height: 580, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/brutal-berserker-class" }, { id: "beastmaster-beastmaster-0-ac-female", classId: "beastmaster", variantName: "BeastMaster (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/de582318880f8e8800634eb3.webp", width: 357, height: 628, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/beastmaster-0-ac" }, { id: "blood-titan-bt-frostblood-titan-fbt-frostblood-titan-male", classId: "blood-titan-bt-frostblood-titan-fbt", variantName: "Frostblood Titan \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/d56d8b72b015a5a9c46837cc.webp", width: 482, height: 633, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frostblood-titan" }, { id: "blood-ancient-ba-blood-ancient-merge-male", classId: "blood-ancient-ba", variantName: "Blood Ancient (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/789ca1a7a0e5d075c150ee50.webp", width: 304, height: 566, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/blood-ancient-merge" }, { id: "blood-titan-bt-frostblood-titan-fbt-frostblood-titan-female", classId: "blood-titan-bt-frostblood-titan-fbt", variantName: "Frostblood Titan \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/7ed229f354537ac0cce7c141.webp", width: 430, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frostblood-titan" }, { id: "blood-ancient-ba-blood-ancient-merge-female", classId: "blood-ancient-ba", variantName: "Blood Ancient (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/45a33179236e3523da834b1e.webp", width: 358, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/blood-ancient-merge" }, { id: "chrono-assassin-ca-chrono-assassin-merge-male", classId: "chrono-assassin-ca", variantName: "Chrono Assassin (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/2638952fba0899dca826c32f.webp", width: 290, height: 525, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chrono-assassin-merge" }, { id: "chrono-assassin-ca-chrono-assassin-merge-female", classId: "chrono-assassin-ca", variantName: "Chrono Assassin (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/b17fc3dc051be55ad4606b45.webp", width: 290, height: 595, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chrono-assassin-merge" }, { id: "classic-legion-doomknight-cldk-classic-legion-doomknight-ac-male", classId: "classic-legion-doomknight-cldk", variantName: "Classic Legion DoomKnight (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.webp", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/classic-legion-doomknight-ac" }, { id: "chunin-imperial-chunin-imc-chunin-merge-male", classId: "chunin-imperial-chunin-imc", variantName: "Chunin (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/efa10ce33fb6a274acbd4851.webp", width: 346, height: 622, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chunin-merge" }, { id: "classic-legion-doomknight-cldk-classic-legion-doomknight-ac-female", classId: "classic-legion-doomknight-cldk", variantName: "Classic Legion DoomKnight (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.webp", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/classic-legion-doomknight-ac" }, { id: "classic-legion-doomknight-cldk-classic-legion-doomknight-merge-1-male", classId: "classic-legion-doomknight-cldk", variantName: "Classic Legion DoomKnight (Merge) (1) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.webp", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-1" }, { id: "classic-legion-doomknight-cldk-classic-legion-doomknight-merge-1-female", classId: "classic-legion-doomknight-cldk", variantName: "Classic Legion DoomKnight (Merge) (1) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.webp", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-1" }, { id: "chunin-imperial-chunin-imc-chunin-merge-female", classId: "chunin-imperial-chunin-imc", variantName: "Chunin (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/897190d533778eb078110034.webp", width: 337, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chunin-merge" }, { id: "chunin-imperial-chunin-imc-imperial-chunin-male", classId: "chunin-imperial-chunin-imc", variantName: "Imperial Chunin \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/0bd09f4b8318714442faabcd.webp", width: 362, height: 643, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/imperial-chunin" }, { id: "chunin-imperial-chunin-imc-imperial-chunin-female", classId: "chunin-imperial-chunin-imc", variantName: "Imperial Chunin \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/7c478697c032f3a6cd170d05.webp", width: 341, height: 627, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/imperial-chunin" }, { id: "cryomancer-cryo-dark-sakura-cryomancer-cryomancer-ac-male", classId: "cryomancer-cryo-dark-sakura-cryomancer", variantName: "Cryomancer (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/efb4b5fd0f0c9b16ce067bc5.webp", width: 315, height: 552, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/cryomancer-ac" }, { id: "cryomancer-cryo-dark-sakura-cryomancer-cryomancer-ac-female", classId: "cryomancer-cryo-dark-sakura-cryomancer", variantName: "Cryomancer (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/4b85f7bd3cdcb05ecef40107.webp", width: 301, height: 563, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/cryomancer-ac" }, { id: "cryomancer-cryo-dark-sakura-cryomancer-sakura-cryomancer-class-male", classId: "cryomancer-cryo-dark-sakura-cryomancer", variantName: "Sakura Cryomancer \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/29df29de8b92ba359f685db8.webp", width: 323, height: 547, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/sakura-cryomancer-class" }, { id: "cryomancer-cryo-dark-sakura-cryomancer-sakura-cryomancer-class-female", classId: "cryomancer-cryo-dark-sakura-cryomancer", variantName: "Sakura Cryomancer \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/d14c07bfed93c0278ed13274.webp", width: 299, height: 569, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/sakura-cryomancer-class" }, { id: "deathknight-dk-deathknight-class-0-ac-male", classId: "deathknight-dk", variantName: "DeathKnight (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/1d7448e9621f92e22c2a9462.webp", width: 276, height: 508, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/deathknight-class-0-ac" }, { id: "deathknight-dk-deathknight-class-0-ac-female", classId: "deathknight-dk", variantName: "DeathKnight (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/fe4ef7d71ab538ae48d8e743.webp", width: 265, height: 519, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/deathknight-class-0-ac" }, { id: "doomknight-dmk-doomknight-0-ac-male", classId: "doomknight-dmk", variantName: "DoomKnight (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/f7be6d489f0d11c3077f63d1.webp", width: 368, height: 575, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/doomknight-0-ac" }, { id: "doomknight-dmk-doomknight-0-ac-female", classId: "doomknight-dmk", variantName: "DoomKnight (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/c3214332bd51c6ee7272f18f.webp", width: 501, height: 687, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/doomknight-0-ac" }, { id: "dragonslayer-ds-dragonslayer-infinity-male", classId: "dragonslayer-ds", variantName: "Dragonslayer (Infinity) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/3a8fcf76c1f3b4be6d47b9b3.webp", width: 360, height: 535, verificationStatus: "excluded_wrong_game", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragonslayer-infinity" }, { id: "dragonslayer-ds-dragonslayer-infinity-female", classId: "dragonslayer-ds", variantName: "Dragonslayer (Infinity) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/14d01e928ddfaf0c7af4ffc2.webp", width: 345, height: 525, verificationStatus: "excluded_wrong_game", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dragonslayer-infinity" }, { id: "drakel-warlord-dw-drakel-warlord-non-legend-male", classId: "drakel-warlord-dw", variantName: "Drakel Warlord (Non-Legend) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/c2ff0f66a87278bf89a683ac.webp", width: 295, height: 539, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/drakel-warlord-non-legend" }, { id: "drakel-warlord-dw-drakel-warlord-non-legend-female", classId: "drakel-warlord-dw", variantName: "Drakel Warlord (Non-Legend) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/50eebe7d89815d5fde2759b0.webp", width: 297, height: 532, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/drakel-warlord-non-legend" }, { id: "eternal-inversionist-ei-eternal-inversionist-class-ac-male", classId: "eternal-inversionist-ei", variantName: "Eternal Inversionist (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/8858dd1e5ff53fe209d3ca36.webp", width: 304, height: 552, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/eternal-inversionist-class-ac" }, { id: "evolved-leprechaun-el-evolved-leprechaun-merge-male", classId: "evolved-leprechaun-el", variantName: "Evolved Leprechaun (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/c2c877a3dddd28e110f3c436.webp", width: 310, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-leprechaun-merge" }, { id: "evolved-pumpkin-lord-epl-evolved-pumpkin-lord-legend-male", classId: "evolved-pumpkin-lord-epl", variantName: "Evolved Pumpkin Lord (Legend) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/8bcc63e864f24b9766678838.webp", width: 372, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-pumpkin-lord-legend" }, { id: "eternal-inversionist-ei-eternal-inversionist-class-ac-female", classId: "eternal-inversionist-ei", variantName: "Eternal Inversionist (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/4da5dd5d6daf117860f81ef9.webp", width: 292, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/eternal-inversionist-class-ac" }, { id: "evolved-leprechaun-el-evolved-leprechaun-merge-female", classId: "evolved-leprechaun-el", variantName: "Evolved Leprechaun (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/27b64fc1b93a9ffe74350ab0.webp", width: 310, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-leprechaun-merge" }, { id: "evolved-pumpkin-lord-epl-evolved-pumpkin-lord-legend-female", classId: "evolved-pumpkin-lord-epl", variantName: "Evolved Pumpkin Lord (Legend) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/f8f1cd6ed1e6131906cd20e1.webp", width: 352, height: 637, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-pumpkin-lord-legend" }, { id: "evolved-shaman-es-evolved-shaman-0-ac-male", classId: "evolved-shaman-es", variantName: "Evolved Shaman (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/9c3cac7bbb97cdbedcc48535.webp", width: 373, height: 593, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-shaman-0-ac" }, { id: "evolved-shaman-es-evolved-shaman-0-ac-female", classId: "evolved-shaman-es", variantName: "Evolved Shaman (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/e7ef1ff9131c1be93bdc0f3a.webp", width: 343, height: 594, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/evolved-shaman-0-ac" }, { id: "frostval-barbarian-fb-frostval-barbarian-0-ac-male", classId: "frostval-barbarian-fb", variantName: "Frostval Barbarian (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/2e24223caf66e53eed425663.webp", width: 353, height: 610, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frostval-barbarian-0-ac" }, { id: "frostval-barbarian-fb-frostval-barbarian-0-ac-female", classId: "frostval-barbarian-fb", variantName: "Frostval Barbarian (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1e35a943eef797b969f5c388.webp", width: 328, height: 604, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/frostval-barbarian-0-ac" }, { id: "glacial-berserker-gb-glacial-berserker-class-0-ac-male", classId: "glacial-berserker-gb", variantName: "Glacial Berserker (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/ce144fd1036ec62139749e8c.webp", width: 358, height: 698, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/glacial-berserker-class-0-ac" }, { id: "glacial-berserker-gb-glacial-berserker-class-0-ac-female", classId: "glacial-berserker-gb", variantName: "Glacial Berserker (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/bf4de9d16e9385e6a071d770.webp", width: 339, height: 645, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/glacial-berserker-class-0-ac" }, { id: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw-glaceran-warlord-male", classId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw", variantName: "Glaceran Warlord \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/b5bf2ef282146587377b19de.webp", width: 370, height: 618, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/glaceran-warlord" }, { id: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw-glaceran-warlord-female", classId: "glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw", variantName: "Glaceran Warlord \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/aed9a694a25a215642640201.webp", width: 318, height: 579, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/glaceran-warlord" }, { id: "horc-evader-he-horc-evader-0-ac-male", classId: "horc-evader-he", variantName: "Horc Evader (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/c81bb7059e42f87df8a03a94.webp", width: 341, height: 595, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/horc-evader-0-ac" }, { id: "horc-evader-he-horc-evader-0-ac-female", classId: "horc-evader-he", variantName: "Horc Evader (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/aa9d99461923bcf668871525.webp", width: 338, height: 595, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/horc-evader-0-ac" }, { id: "legion-doomknight-ldk-legion-doomknight-class-ac-male", classId: "legion-doomknight-ldk", variantName: "Legion Doomknight (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.webp", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-ac" }, { id: "legion-doomknight-ldk-legion-doomknight-class-ac-female", classId: "legion-doomknight-ldk", variantName: "Legion Doomknight (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.webp", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-ac" }, { id: "legion-doomknight-ldk-legion-doomknight-class-merge-1-male", classId: "legion-doomknight-ldk", variantName: "Legion DoomKnight (Merge) (1) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.webp", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-1" }, { id: "legion-doomknight-ldk-legion-doomknight-class-merge-1-female", classId: "legion-doomknight-ldk", variantName: "Legion DoomKnight (Merge) (1) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.webp", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-1" }, { id: "legion-doomknight-ldk-legion-doomknight-class-merge-2-male", classId: "legion-doomknight-ldk", variantName: "Legion DoomKnight (Merge) (2) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/045b8c5a0d52292ea0b49f24.webp", width: 462, height: 667, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-2" }, { id: "legion-doomknight-ldk-legion-doomknight-class-merge-2-female", classId: "legion-doomknight-ldk", variantName: "Legion DoomKnight (Merge) (2) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/f8979a4a264a50e28fc1476e.webp", width: 385, height: 672, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/legion-doomknight-class-merge-2" }, { id: "legendary-hero-lh-dark-legendary-hero-dlh-dark-legendary-hero-male", classId: "legendary-hero-lh-dark-legendary-hero-dlh", variantName: "Dark Legendary Hero \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/ae5aad98596b85288e432e0b.webp", width: 325, height: 605, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-legendary-hero" }, { id: "legendary-hero-lh-dark-legendary-hero-dlh-dark-legendary-hero-female", classId: "legendary-hero-lh-dark-legendary-hero-dlh", variantName: "Dark Legendary Hero \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/ecb8fe56252c8dfac7604a77.webp", width: 283, height: 578, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-legendary-hero" }, { id: "lord-of-order-loo-lord-of-order-0-ac-male", classId: "lord-of-order-loo", variantName: "Lord Of Order (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/808deccdcc20c40b33d73c9c.webp", width: 417, height: 649, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lord-of-order-0-ac" }, { id: "lord-of-order-loo-lord-of-order-0-ac-female", classId: "lord-of-order-loo", variantName: "Lord Of Order (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/5ef3efc120d0255394efed92.webp", width: 398, height: 579, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lord-of-order-0-ac" }, { id: "lord-of-order-loo-lord-of-order-ac-male", classId: "lord-of-order-loo", variantName: "Lord Of Order (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/808deccdcc20c40b33d73c9c.webp", width: 417, height: 649, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lord-of-order-ac" }, { id: "lord-of-order-loo-lord-of-order-ac-female", classId: "lord-of-order-loo", variantName: "Lord Of Order (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/5ef3efc120d0255394efed92.webp", width: 398, height: 579, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lord-of-order-ac" }, { id: "mage-sorcerer-mage-rare-male", classId: "mage-sorcerer", variantName: "Mage (Rare) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/2221f3683ee83703d4861dc2.webp", width: 350, height: 606, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/mage-rare" }, { id: "lycan-lycan-class-0-ac-male", classId: "lycan", variantName: "Lycan (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/053032c73b0aac1212841deb.webp", width: 449, height: 639, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lycan-class-0-ac" }, { id: "mage-sorcerer-mage-rare-female", classId: "mage-sorcerer", variantName: "Mage (Rare) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/0794d66e09179f734a55adeb.webp", width: 345, height: 611, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/mage-rare" }, { id: "lycan-lycan-class-0-ac-female", classId: "lycan", variantName: "Lycan (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/16c7d4119c0c05f275153d50.webp", width: 379, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/lycan-class-0-ac" }, { id: "martial-artist-ma-master-martial-artist-mma-master-martial-artist-class-0-ac-male", classId: "martial-artist-ma-master-martial-artist-mma", variantName: "Master Martial Artist (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/8784a2f4e9c1cf0a1d7b66e6.webp", width: 298, height: 580, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-martial-artist-class-0-ac" }, { id: "master-ranger-mr-ranger-ranger-male", classId: "master-ranger-mr-ranger", variantName: "Ranger \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/9d811e4392b60bf0d3a4c80d.webp", width: 302, height: 515, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ranger" }, { id: "master-ranger-mr-ranger-ranger-female", classId: "master-ranger-mr-ranger", variantName: "Ranger \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1ffca8d2cfd4cc4c43fb4c56.webp", width: 266, height: 510, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ranger" }, { id: "martial-artist-ma-master-martial-artist-mma-master-martial-artist-class-0-ac-female", classId: "martial-artist-ma-master-martial-artist-mma", variantName: "Master Martial Artist (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1a787bef4b3cbf86bc102fd3.webp", width: 296, height: 572, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-martial-artist-class-0-ac" }, { id: "martial-artist-ma-master-martial-artist-mma-master-martial-artist-class-ac-male", classId: "martial-artist-ma-master-martial-artist-mma", variantName: "Master Martial Artist (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/8784a2f4e9c1cf0a1d7b66e6.webp", width: 298, height: 580, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-martial-artist-class-ac" }, { id: "martial-artist-ma-master-martial-artist-mma-master-martial-artist-class-ac-female", classId: "martial-artist-ma-master-martial-artist-mma", variantName: "Master Martial Artist (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1a787bef4b3cbf86bc102fd3.webp", width: 296, height: 572, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/master-martial-artist-class-ac" }, { id: "northlands-monk-nlm-northlands-monk-class-ac-male", classId: "northlands-monk-nlm", variantName: "Northlands Monk (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/ca261019ff58d5a12ecc2784.webp", width: 362, height: 630, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/northlands-monk-class-ac" }, { id: "northlands-monk-nlm-northlands-monk-class-ac-female", classId: "northlands-monk-nlm", variantName: "Northlands Monk (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1e9e760a5fa2f364c6cb3d2b.webp", width: 356, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/northlands-monk-class-ac" }, { id: "northlands-monk-nlm-northlands-monk-class-free-player-male", classId: "northlands-monk-nlm", variantName: "Northlands Monk (Free Player) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/ca261019ff58d5a12ecc2784.webp", width: 362, height: 630, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/northlands-monk-class-free-player" }, { id: "northlands-monk-nlm-northlands-monk-class-free-player-female", classId: "northlands-monk-nlm", variantName: "Northlands Monk (Free Player) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1e9e760a5fa2f364c6cb3d2b.webp", width: 356, height: 596, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/northlands-monk-class-free-player" }, { id: "paladin-silver-paladin-silver-paladin-male", classId: "paladin-silver-paladin", variantName: "Silver Paladin \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/499756d937a90f4bfa12349e.webp", width: 351, height: 569, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/silver-paladin" }, { id: "paladin-silver-paladin-silver-paladin-female", classId: "paladin-silver-paladin", variantName: "Silver Paladin \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/87c296d402c6a84f5e3bbc01.webp", width: 269, height: 520, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/silver-paladin" }, { id: "pyromancer-pyro-pink-romancer-pr-pyromancer-class-merge-male", classId: "pyromancer-pyro-pink-romancer-pr", variantName: "Pyromancer (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/f212ad76bfc504f721b7497c.webp", width: 302, height: 541, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/pyromancer-class-merge" }, { id: "pyromancer-pyro-pink-romancer-pr-pyromancer-class-merge-female", classId: "pyromancer-pyro-pink-romancer-pr", variantName: "Pyromancer (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/e5d73be9d615b17983a8dd8b.webp", width: 275, height: 538, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/pyromancer-class-merge" }, { id: "rogue-renegade-rogue-rare-male", classId: "rogue-renegade", variantName: "Rogue (Rare) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/796a0008ea1b415055a1b8ff.webp", width: 355, height: 603, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/rogue-rare" }, { id: "rogue-renegade-rogue-rare-female", classId: "rogue-renegade", variantName: "Rogue (Rare) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/891750ffe20c21344f104e2e.webp", width: 324, height: 636, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/rogue-rare" }, { id: "shadowscythe-general-ssg-shadowscythe-general-class-merge-male", classId: "shadowscythe-general-ssg", variantName: "ShadowScythe General (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/3bf484b43e510bdfcb68d6f0.webp", width: 413, height: 685, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/shadowscythe-general-class-merge" }, { id: "shadowscythe-general-ssg-shadowscythe-general-class-merge-female", classId: "shadowscythe-general-ssg", variantName: "ShadowScythe General (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/17896760986e32935d4e6f3c.webp", width: 385, height: 642, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/shadowscythe-general-class-merge" }, { id: "skyguard-grenadier-sgg-skyguard-grenadier-0-ac-male", classId: "skyguard-grenadier-sgg", variantName: "SkyGuard Grenadier (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/0a5a1c85dd91bb1171630cf9.webp", width: 295, height: 548, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/skyguard-grenadier-0-ac" }, { id: "skyguard-grenadier-sgg-skyguard-grenadier-0-ac-female", classId: "skyguard-grenadier-sgg", variantName: "SkyGuard Grenadier (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/50b7053d2fb8e8ec6c427ced.webp", width: 309, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/skyguard-grenadier-0-ac" }, { id: "stone-crusher-sc-infinity-titan-it-stonecrusher-merge-male", classId: "stone-crusher-sc-infinity-titan-it", variantName: "StoneCrusher (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/221ef43c4365e4a77a137f8c.webp", width: 328, height: 615, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/stonecrusher-merge" }, { id: "stone-crusher-sc-infinity-titan-it-stonecrusher-merge-female", classId: "stone-crusher-sc-infinity-titan-it", variantName: "StoneCrusher (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/36dfd53efbe48a680fd21004.webp", width: 325, height: 617, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/stonecrusher-merge" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-dark-ultra-omninight-0-ac-male", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Dark Ultra OmniNight (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/79b0f625e7b445d86e8e4e31.webp", width: 383, height: 634, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-ultra-omninight-0-ac" }, { id: "troll-spellsmith-tss-troll-spellsmith-0-ac-male", classId: "troll-spellsmith-tss", variantName: "Troll Spellsmith (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/5527972dea4978eefdb76c7b.webp", width: 301, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/troll-spellsmith-0-ac" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-dark-ultra-omninight-0-ac-female", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Dark Ultra OmniNight (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1ee4b9e1d2772105fb7013c9.webp", width: 353, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-ultra-omninight-0-ac" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-dark-ultra-omninight-ac-male", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Dark Ultra OmniNight (AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/79b0f625e7b445d86e8e4e31.webp", width: 383, height: 634, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-ultra-omninight-ac" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-dark-ultra-omninight-ac-female", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Dark Ultra OmniNight (AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/1ee4b9e1d2772105fb7013c9.webp", width: 353, height: 629, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/dark-ultra-omninight-ac" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-ultra-omniknight-merge-male", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Ultra OmniKnight (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/663040bfb46e8015fc10f89a.webp", width: 315, height: 568, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ultra-omniknight-merge" }, { id: "ultra-omniknight-uok-dark-ultra-omninight-duon-ultra-omniknight-merge-female", classId: "ultra-omniknight-uok-dark-ultra-omninight-duon", variantName: "Ultra OmniKnight (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/9b8cdf042a487e21fb27b7c8.webp", width: 315, height: 546, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/ultra-omniknight-merge" }, { id: "troll-spellsmith-tss-troll-spellsmith-0-ac-female", classId: "troll-spellsmith-tss", variantName: "Troll Spellsmith (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/38d0e34e76e07740cafa3e17.webp", width: 301, height: 589, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/troll-spellsmith-0-ac" }, { id: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl-vampire-lord-class-merge-male", classId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl", variantName: "Vampire Lord (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/0b5524e333fd1592a78080d9.webp", width: 334, height: 622, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vampire-lord-class-merge" }, { id: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl-vampire-lord-class-merge-female", classId: "vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl", variantName: "Vampire Lord (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/675b8537983c58017b7a5458.webp", width: 424, height: 628, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vampire-lord-class-merge" }, { id: "undeadslayer-us-undeadslayer-0-ac-male", classId: "undeadslayer-us", variantName: "UndeadSlayer (0 AC) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/b9eb1f0e6ca5ef83d3617860.webp", width: 292, height: 499, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/undeadslayer-0-ac" }, { id: "undeadslayer-us-undeadslayer-0-ac-female", classId: "undeadslayer-us", variantName: "UndeadSlayer (0 AC) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/acc26ef92f899571ca11998e.webp", width: 304, height: 555, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/undeadslayer-0-ac" }, { id: "vindicator-of-they-vot-the-collector-tc-vindicator-of-they-merge-male", classId: "vindicator-of-they-vot-the-collector-tc", variantName: "Vindicator Of They (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/452913fa9e73443a1b50e50d.webp", width: 326, height: 597, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vindicator-of-they-merge" }, { id: "vindicator-of-they-vot-the-collector-tc-vindicator-of-they-merge-female", classId: "vindicator-of-they-vot-the-collector-tc", variantName: "Vindicator Of They (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/34ab770dd131f7a70033be42.webp", width: 299, height: 526, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/vindicator-of-they-merge" }, { id: "void-highlord-vhl-debris-highlord-dhl-debris-highlord-class-male", classId: "void-highlord-vhl-debris-highlord-dhl", variantName: "Debris Highlord \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/78051e766a19dffb474ba4e4.webp", width: 348, height: 598, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/debris-highlord-class" }, { id: "void-highlord-vhl-debris-highlord-dhl-debris-highlord-class-female", classId: "void-highlord-vhl-debris-highlord-dhl", variantName: "Debris Highlord \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/6bff0810659291fa527db871.webp", width: 332, height: 568, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/debris-highlord-class" }, { id: "void-highlord-vhl-debris-highlord-dhl-void-highlord-ioda-class-male", classId: "void-highlord-vhl-debris-highlord-dhl", variantName: "Void Highlord (IoDA) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/0f298209b73522383e2c82da.webp", width: 337, height: 642, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/void-highlord-ioda-class" }, { id: "void-highlord-vhl-debris-highlord-dhl-void-highlord-ioda-class-female", classId: "void-highlord-vhl-debris-highlord-dhl", variantName: "Void Highlord (IoDA) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/c88268adffc0395d4208cace.webp", width: 306, height: 593, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/void-highlord-ioda-class" }, { id: "warrior-beast-warrior-pumpkin-lord-warlord-warrior-class-male", classId: "warrior-beast-warrior-pumpkin-lord-warlord", variantName: "Warrior \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/350c5b824d3cd19417ce5935.webp", width: 333, height: 563, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/warrior-class" }, { id: "chronomancer-cm-chronomancer-prime-cmp-chronomancer-prime-male", classId: "chronomancer-cm-chronomancer-prime-cmp", variantName: "Chronomancer Prime \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/63b2a05770f04dffeb6c8ac8.webp", width: 409, height: 623, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chronomancer-prime" }, { id: "chronomancer-cm-chronomancer-prime-cmp-chronomancer-prime-female", classId: "chronomancer-cm-chronomancer-prime-cmp", variantName: "Chronomancer Prime \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/df734ee67e309229d4dd0736.webp", width: 370, height: 609, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/chronomancer-prime" }, { id: "warrior-beast-warrior-pumpkin-lord-warlord-warrior-class-female", classId: "warrior-beast-warrior-pumpkin-lord-warlord", variantName: "Warrior \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/0ae1a5678c211d2e8a914e4f.webp", width: 276, height: 536, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/warrior-class" }, { id: "phantom-phantasm-chronomancer-phcm-phantasm-chronomancer-male", classId: "phantom-phantasm-chronomancer-phcm", variantName: "Phantasm Chronomancer \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/213b432787f8085fbe555149.webp", width: 305, height: 562, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/phantasm-chronomancer" }, { id: "phantom-phantasm-chronomancer-phcm-phantasm-chronomancer-female", classId: "phantom-phantasm-chronomancer-phcm", variantName: "Phantasm Chronomancer \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/aebe90af21a41b3d51c03e74.webp", width: 308, height: 567, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/phantasm-chronomancer" }, { id: "calendar-timeless-chronomancer-timeless-chronomancer-class-merge-male", classId: "calendar-timeless-chronomancer", variantName: "Timeless Chronomancer (Merge) \xB7 Male", variantType: "class_skin", imagePath: "/images/aqw/class-art/edc8f67fabcc3044570d6c84.webp", width: 397, height: 591, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-merge" }, { id: "calendar-timeless-chronomancer-timeless-chronomancer-class-merge-female", classId: "calendar-timeless-chronomancer", variantName: "Timeless Chronomancer (Merge) \xB7 Female", variantType: "class_skin", imagePath: "/images/aqw/class-art/5b4d9b331f47ce436ac1d30c.webp", width: 373, height: 582, verificationStatus: "verified", usageStatus: "approved_noncommercial", source: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-merge" }];
 
 // src/content/classes/calendar-variant-runtime.json
 var calendar_variant_runtime_default = {
@@ -62394,7 +62394,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "chrono-chaos",
     portrait: {
-      imagePath: "/images/aqw/classes/f947821610e122540a50e8e1.png",
+      imagePath: "/images/aqw/classes/f947821610e122540a50e8e1.webp",
       width: 341,
       height: 549,
       source: "https://aqwwiki.wikidot.com/chronocorruptor"
@@ -62473,7 +62473,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "chrono-chaos",
     portrait: {
-      imagePath: "/images/aqw/classes/bc00a2beabc583b484ace8ce.png",
+      imagePath: "/images/aqw/classes/bc00a2beabc583b484ace8ce.webp",
       width: 375,
       height: 582,
       source: "https://aqwwiki.wikidot.com/chrono-chaorruptor"
@@ -62733,7 +62733,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "timekeeper-timekiller",
     portrait: {
-      imagePath: "/images/aqw/classes/d3f24fb75bcc2faf0f97a053.png",
+      imagePath: "/images/aqw/classes/d3f24fb75bcc2faf0f97a053.webp",
       width: 360,
       height: 597,
       source: "https://aqwwiki.wikidot.com/timekeeper"
@@ -62993,7 +62993,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "timekeeper-timekiller",
     portrait: {
-      imagePath: "/images/aqw/classes/91aef4d17deafbee7567dec9.png",
+      imagePath: "/images/aqw/classes/91aef4d17deafbee7567dec9.webp",
       width: 296,
       height: 559,
       source: "https://aqwwiki.wikidot.com/timekiller"
@@ -63072,7 +63072,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "chrono-command",
     portrait: {
-      imagePath: "/images/aqw/classes/39a1a71d2cce19b56201077d.png",
+      imagePath: "/images/aqw/classes/39a1a71d2cce19b56201077d.webp",
       width: 338,
       height: 580,
       source: "https://aqwwiki.wikidot.com/chronocommander"
@@ -63151,7 +63151,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "chrono-command",
     portrait: {
-      imagePath: "/images/aqw/classes/e91cdbc676ac9331ba7182df.png",
+      imagePath: "/images/aqw/classes/e91cdbc676ac9331ba7182df.webp",
       width: 313,
       height: 577,
       source: "https://aqwwiki.wikidot.com/chrono-commandant"
@@ -63411,7 +63411,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "chrono-dragon",
     portrait: {
-      imagePath: "/images/aqw/classes/ff3dd464a9899f08647cb3f3.png",
+      imagePath: "/images/aqw/classes/ff3dd464a9899f08647cb3f3.webp",
       width: 352,
       height: 551,
       source: "https://aqwwiki.wikidot.com/chrono-dragonknight-class"
@@ -63491,7 +63491,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "chrono-dragon",
     portrait: {
-      imagePath: "/images/aqw/classes/a709295a719666dd48d5ad2e.png",
+      imagePath: "/images/aqw/classes/a709295a719666dd48d5ad2e.webp",
       width: 374,
       height: 584,
       source: "https://aqwwiki.wikidot.com/chrono-dataknight"
@@ -63751,7 +63751,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "shadow-of-time",
     portrait: {
-      imagePath: "/images/aqw/class-art/4d2878cf1802d7778881c718.png",
+      imagePath: "/images/aqw/class-art/4d2878cf1802d7778881c718.webp",
       width: 457,
       height: 649,
       source: "https://aqwwiki.wikidot.com/shadowwalker-of-time-class"
@@ -63828,7 +63828,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "shadow-of-time",
     portrait: {
-      imagePath: "/images/aqw/class-art/48f837be456d02a61d7db5f9.png",
+      imagePath: "/images/aqw/class-art/48f837be456d02a61d7db5f9.webp",
       width: 456,
       height: 653,
       source: "https://aqwwiki.wikidot.com/shadowstalker-of-time-class"
@@ -63963,7 +63963,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "shadow-of-time",
     portrait: {
-      imagePath: "/images/aqw/class-art/cd3c48ea4eca4965dafd83f8.png",
+      imagePath: "/images/aqw/class-art/cd3c48ea4eca4965dafd83f8.webp",
       width: 376,
       height: 595,
       source: "https://aqwwiki.wikidot.com/shadowweaver-of-time"
@@ -64382,7 +64382,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "chrono-corrupted",
     portrait: {
-      imagePath: "/images/aqw/classes/dcbc765c5d113e1dcdb84ffd.png",
+      imagePath: "/images/aqw/classes/dcbc765c5d113e1dcdb84ffd.webp",
       width: 453,
       height: 652,
       source: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class"
@@ -64567,7 +64567,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "chrono-corrupted",
     portrait: {
-      imagePath: "/images/aqw/classes/edc8f67fabcc3044570d6c84.png",
+      imagePath: "/images/aqw/classes/edc8f67fabcc3044570d6c84.webp",
       width: 397,
       height: 591,
       source: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac"
@@ -64888,7 +64888,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "chrono-underworld",
     portrait: {
-      imagePath: "/images/aqw/classes/d1adff238385502a00baf511.png",
+      imagePath: "/images/aqw/classes/d1adff238385502a00baf511.webp",
       width: 433,
       height: 558,
       source: "https://aqwwiki.wikidot.com/underworld-chronomancer-class"
@@ -65025,7 +65025,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "chrono-underworld",
     portrait: {
-      imagePath: "/images/aqw/classes/a6c5deecc2a204eb1bc9bc4f.png",
+      imagePath: "/images/aqw/classes/a6c5deecc2a204eb1bc9bc4f.webp",
       width: 393,
       height: 524,
       source: "https://aqwwiki.wikidot.com/overworld-chronomancer-ac"
@@ -65298,7 +65298,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "chrono-necrotic",
     portrait: {
-      imagePath: "/images/aqw/classes/54427568e9331e1e31424d22.png",
+      imagePath: "/images/aqw/classes/54427568e9331e1e31424d22.webp",
       width: 376,
       height: 576,
       source: "https://aqwwiki.wikidot.com/nechronomancer"
@@ -65435,7 +65435,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "chrono-necrotic",
     portrait: {
-      imagePath: "/images/aqw/classes/83bc2d2cc10ab43943f5b8b3.png",
+      imagePath: "/images/aqw/classes/83bc2d2cc10ab43943f5b8b3.webp",
       width: 397,
       height: 614,
       source: "https://aqwwiki.wikidot.com/necrotic-chronomancer"
@@ -65776,7 +65776,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "chrono-quantum",
     portrait: {
-      imagePath: "/images/aqw/classes/1b983f0de32b918d54479d79.png",
+      imagePath: "/images/aqw/classes/1b983f0de32b918d54479d79.webp",
       width: 330,
       height: 580,
       source: "https://aqwwiki.wikidot.com/quantum-chronomancer-class"
@@ -66124,7 +66124,7 @@ var calendar_variant_runtime_default = {
     ],
     familyId: "chrono-quantum",
     portrait: {
-      imagePath: "/images/aqw/classes/f86ea8d82e7f2b490f603ec5.png",
+      imagePath: "/images/aqw/classes/f86ea8d82e7f2b490f603ec5.webp",
       width: 308,
       height: 581,
       source: "https://aqwwiki.wikidot.com/continuum-chronomancer-class"
@@ -66261,7 +66261,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "chrono-paladin",
     portrait: {
-      imagePath: "/images/aqw/classes/cb5fc34b3522a7a932905e50.png",
+      imagePath: "/images/aqw/classes/cb5fc34b3522a7a932905e50.webp",
       width: 319,
       height: 580,
       source: "https://aqwwiki.wikidot.com/paladin-chronomancer-class"
@@ -66411,7 +66411,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "chrono-paladin",
     portrait: {
-      imagePath: "/images/aqw/classes/27ad1e693effc4edf3ede045.png",
+      imagePath: "/images/aqw/classes/27ad1e693effc4edf3ede045.webp",
       width: 330,
       height: 576,
       source: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class"
@@ -66731,7 +66731,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "chrono-shadow-gunslinger",
     portrait: {
-      imagePath: "/images/aqw/classes/534d3fc1182e1e78f117ad90.png",
+      imagePath: "/images/aqw/classes/534d3fc1182e1e78f117ad90.webp",
       width: 340,
       height: 581,
       source: "https://aqwwiki.wikidot.com/chrono-shadowslayer-class"
@@ -66869,7 +66869,7 @@ var calendar_variant_runtime_default = {
     skillNameOverrides: [],
     familyId: "chrono-shadow-gunslinger",
     portrait: {
-      imagePath: "/images/aqw/classes/aa71355733a543f1b0f6aa15.png",
+      imagePath: "/images/aqw/classes/aa71355733a543f1b0f6aa15.webp",
       width: 329,
       height: 524,
       source: "https://aqwwiki.wikidot.com/chrono-shadowhunter"
@@ -70351,7 +70351,7 @@ import { UserRound } from "lucide-react";
 // src/content/classes/aegir-portrait.json
 var aegir_portrait_default = {
   id: "aegir-concept-portrait",
-  imagePath: "/images/aqw/classes/auh-concept-portrait.png",
+  imagePath: "/images/aqw/classes/auh-concept-portrait.webp",
   width: 694,
   height: 1158,
   fileHash: "7c51e19bd99c6bb45769fa93276d5c05841ad38d0badd972cd05f67b69bd1238",
@@ -70364,7 +70364,7 @@ var portraits_default = [
   {
     id: "class-archpaladin-ap",
     name: "ArchPaladin",
-    imagePath: "/images/aqw/classes/class-archpaladin-ap.png",
+    imagePath: "/images/aqw/classes/class-archpaladin-ap.webp",
     width: 370,
     height: 623,
     sourceUrl: "https://aqwwiki.wikidot.com/archpaladin-0-ac",
@@ -70373,7 +70373,7 @@ var portraits_default = [
   {
     id: "class-alpha-omega-doommega-ao",
     name: "Alpha Omega/DOOMmega (AO)",
-    imagePath: "/images/aqw/classes/5bdae3c751ba2b66bba97c6d.png",
+    imagePath: "/images/aqw/classes/5bdae3c751ba2b66bba97c6d.webp",
     width: 329,
     height: 522,
     sourceUrl: "https://aqwwiki.wikidot.com/alpha-omega-legend",
@@ -70382,7 +70382,7 @@ var portraits_default = [
   {
     id: "class-alpha-pirate-pirate",
     name: "Alpha Pirate - Pirate",
-    imagePath: "/images/aqw/classes/5b197eba33d86325acd68612.png",
+    imagePath: "/images/aqw/classes/5b197eba33d86325acd68612.webp",
     width: 377,
     height: 618,
     sourceUrl: "https://aqwwiki.wikidot.com/alpha-pirate-class",
@@ -70391,7 +70391,7 @@ var portraits_default = [
   {
     id: "class-abyssal-angel-aa-abyssal-angel-s-shadow-aas",
     name: "Abyssal Angel (AA) - Abyssal Angel's Shadow (AAS)",
-    imagePath: "/images/aqw/classes/f0dc001ccf86b016af531349.png",
+    imagePath: "/images/aqw/classes/f0dc001ccf86b016af531349.webp",
     width: 327,
     height: 570,
     sourceUrl: "https://aqwwiki.wikidot.com/abyssal-angel-legend",
@@ -70400,7 +70400,7 @@ var portraits_default = [
   {
     id: "class-archfiend-af",
     name: "ArchFiend (AF)",
-    imagePath: "/images/aqw/classes/50fa99a8bfd3a38d251c43c3.png",
+    imagePath: "/images/aqw/classes/50fa99a8bfd3a38d251c43c3.webp",
     width: 319,
     height: 540,
     sourceUrl: "https://aqwwiki.wikidot.com/archfiend-0-ac",
@@ -70409,7 +70409,7 @@ var portraits_default = [
   {
     id: "class-arachnomancer-arach",
     name: "Arachnomancer (Arach)",
-    imagePath: "/images/aqw/classes/babcdc6ced699a97ac016235.png",
+    imagePath: "/images/aqw/classes/babcdc6ced699a97ac016235.webp",
     width: 342,
     height: 615,
     sourceUrl: "https://aqwwiki.wikidot.com/arachnomancer-ac",
@@ -70418,7 +70418,7 @@ var portraits_default = [
   {
     id: "class-arcana-invoker-ai",
     name: "Arcana Invoker (AI)",
-    imagePath: "/images/aqw/classes/f7872646a544e48e88e76440.png",
+    imagePath: "/images/aqw/classes/f7872646a544e48e88e76440.webp",
     width: 314,
     height: 605,
     sourceUrl: "https://aqwwiki.wikidot.com/arcana-invoker",
@@ -70427,7 +70427,7 @@ var portraits_default = [
   {
     id: "class-archmage-am",
     name: "ArchMage (AM)",
-    imagePath: "/images/aqw/classes/c017de0a4953e9042e0d3a48.png",
+    imagePath: "/images/aqw/classes/c017de0a4953e9042e0d3a48.webp",
     width: 374,
     height: 582,
     sourceUrl: "https://aqwwiki.wikidot.com/archmage-class",
@@ -70436,7 +70436,7 @@ var portraits_default = [
   {
     id: "class-battlemage-dark-royal-battlemage-dbm-rbm",
     name: "BattleMage - Dark/Royal BattleMage (DBM/RBM)",
-    imagePath: "/images/aqw/classes/e04eded73aec70049dc0b95d.png",
+    imagePath: "/images/aqw/classes/e04eded73aec70049dc0b95d.webp",
     width: 348,
     height: 634,
     sourceUrl: "https://aqwwiki.wikidot.com/battlemage-class",
@@ -70445,7 +70445,7 @@ var portraits_default = [
   {
     id: "class-barber",
     name: "Barber",
-    imagePath: "/images/aqw/classes/6556a8735742089ccb60adf0.png",
+    imagePath: "/images/aqw/classes/6556a8735742089ccb60adf0.webp",
     width: 279,
     height: 609,
     sourceUrl: "https://aqwwiki.wikidot.com/barber",
@@ -70454,7 +70454,7 @@ var portraits_default = [
   {
     id: "class-artifact-antique-hunter-ah",
     name: "Artifact/Antique Hunter (AH)",
-    imagePath: "/images/aqw/classes/0c3ad2c76156fb2ae31b7b9b.png",
+    imagePath: "/images/aqw/classes/0c3ad2c76156fb2ae31b7b9b.webp",
     width: 314,
     height: 577,
     sourceUrl: "https://aqwwiki.wikidot.com/artifact-hunter-class-ac",
@@ -70463,7 +70463,7 @@ var portraits_default = [
   {
     id: "class-berserker-beta-berserker-brutal-berserker",
     name: "Berserker/Beta Berserker/Brutal Berserker",
-    imagePath: "/images/aqw/classes/56ec9d790c17ec17a8a099ae.png",
+    imagePath: "/images/aqw/classes/56ec9d790c17ec17a8a099ae.webp",
     width: 347,
     height: 575,
     sourceUrl: "https://aqwwiki.wikidot.com/berserker",
@@ -70472,7 +70472,7 @@ var portraits_default = [
   {
     id: "class-blood-ancient-ba",
     name: "Blood Ancient (BA)",
-    imagePath: "/images/aqw/classes/789ca1a7a0e5d075c150ee50.png",
+    imagePath: "/images/aqw/classes/789ca1a7a0e5d075c150ee50.webp",
     width: 304,
     height: 566,
     sourceUrl: "https://aqwwiki.wikidot.com/blood-ancient-ac",
@@ -70481,7 +70481,7 @@ var portraits_default = [
   {
     id: "class-beastmaster",
     name: "BeastMaster",
-    imagePath: "/images/aqw/classes/55da6a7ec4fbe7b40a163f6c.png",
+    imagePath: "/images/aqw/classes/55da6a7ec4fbe7b40a163f6c.webp",
     width: 339,
     height: 566,
     sourceUrl: "https://aqwwiki.wikidot.com/beastmaster-ac",
@@ -70490,7 +70490,7 @@ var portraits_default = [
   {
     id: "class-blaze-binder-bb-firelord-summoner-fls",
     name: "Blaze Binder",
-    imagePath: "/images/aqw/classes/6ea407ba9dcecd7243f3eadb.png",
+    imagePath: "/images/aqw/classes/6ea407ba9dcecd7243f3eadb.webp",
     width: 333,
     height: 629,
     sourceUrl: "https://aqwwiki.wikidot.com/blaze-binder-merge",
@@ -70499,7 +70499,7 @@ var portraits_default = [
   {
     id: "class-chaos-avenger-cav",
     name: "Chaos Avenger (CAv)",
-    imagePath: "/images/aqw/classes/fee490079e1e4eaa83828f81.png",
+    imagePath: "/images/aqw/classes/fee490079e1e4eaa83828f81.webp",
     width: 330,
     height: 580,
     sourceUrl: "https://aqwwiki.wikidot.com/chaos-avenger",
@@ -70508,7 +70508,7 @@ var portraits_default = [
   {
     id: "class-chunin-imperial-chunin-imc",
     name: "Chunin - Imperial Chunin (ImC)",
-    imagePath: "/images/aqw/classes/3da4b71fe3d0fe21e5df74d9.png",
+    imagePath: "/images/aqw/classes/3da4b71fe3d0fe21e5df74d9.webp",
     width: 346,
     height: 622,
     sourceUrl: "https://aqwwiki.wikidot.com/chunin-ac",
@@ -70517,7 +70517,7 @@ var portraits_default = [
   {
     id: "class-chaos-shaper-csp",
     name: "Chaos Shaper (CSP)",
-    imagePath: "/images/aqw/classes/5ad6be04b3ef935c4585774e.png",
+    imagePath: "/images/aqw/classes/5ad6be04b3ef935c4585774e.webp",
     width: 282,
     height: 501,
     sourceUrl: "https://aqwwiki.wikidot.com/chaos-shaper-class",
@@ -70526,7 +70526,7 @@ var portraits_default = [
   {
     id: "class-chaos-slayer-cs-chaos-champion-prime-ccp",
     name: "Chaos Slayer (CS) - Chaos Champion Prime (CCP)",
-    imagePath: "/images/aqw/classes/cead30294064be27aa6d1dd1.png",
+    imagePath: "/images/aqw/classes/cead30294064be27aa6d1dd1.webp",
     width: 361,
     height: 575,
     sourceUrl: "https://aqwwiki.wikidot.com/chaos-slayer-berserker-ac",
@@ -70535,7 +70535,7 @@ var portraits_default = [
   {
     id: "class-classic-ninja",
     name: "Classic Ninja",
-    imagePath: "/images/aqw/classes/3620d75df0e4497e3bcd2f83.png",
+    imagePath: "/images/aqw/classes/3620d75df0e4497e3bcd2f83.webp",
     width: 296,
     height: 510,
     sourceUrl: "https://aqwwiki.wikidot.com/classic-ninja",
@@ -70544,7 +70544,7 @@ var portraits_default = [
   {
     id: "class-classic-legion-doomknight-cldk",
     name: "Classic Legion DoomKnight (CLDK)",
-    imagePath: "/images/aqw/classes/045b8c5a0d52292ea0b49f24.png",
+    imagePath: "/images/aqw/classes/045b8c5a0d52292ea0b49f24.webp",
     width: 462,
     height: 667,
     sourceUrl: "https://aqwwiki.wikidot.com/classic-legion-doomknight-merge-2",
@@ -70553,7 +70553,7 @@ var portraits_default = [
   {
     id: "class-chrono-assassin-ca",
     name: "Chrono Assassin (CA)",
-    imagePath: "/images/aqw/classes/2638952fba0899dca826c32f.png",
+    imagePath: "/images/aqw/classes/2638952fba0899dca826c32f.webp",
     width: 290,
     height: 525,
     sourceUrl: "https://aqwwiki.wikidot.com/chrono-assassin-ac",
@@ -70562,7 +70562,7 @@ var portraits_default = [
   {
     id: "class-dark-lord-dl-darkside",
     name: "Dark Lord (DL) - Darkside",
-    imagePath: "/images/aqw/classes/8e2b142cc245a0d6f9dda06c.png",
+    imagePath: "/images/aqw/classes/8e2b142cc245a0d6f9dda06c.webp",
     width: 324,
     height: 580,
     sourceUrl: "https://aqwwiki.wikidot.com/dark-lord",
@@ -70571,7 +70571,7 @@ var portraits_default = [
   {
     id: "class-cryomancer-cryo-dark-sakura-cryomancer",
     name: "Cryomancer (Cryo) - Dark/Sakura Cryomancer",
-    imagePath: "/images/aqw/classes/efb4b5fd0f0c9b16ce067bc5.png",
+    imagePath: "/images/aqw/classes/efb4b5fd0f0c9b16ce067bc5.webp",
     width: 315,
     height: 552,
     sourceUrl: "https://aqwwiki.wikidot.com/cryomancer-merge",
@@ -70580,7 +70580,7 @@ var portraits_default = [
   {
     id: "class-daimon",
     name: "Daimon",
-    imagePath: "/images/aqw/classes/92d01484dc142e003030ad78.png",
+    imagePath: "/images/aqw/classes/92d01484dc142e003030ad78.webp",
     width: 267,
     height: 572,
     sourceUrl: "https://aqwwiki.wikidot.com/daimon-legend",
@@ -70589,7 +70589,7 @@ var portraits_default = [
   {
     id: "class-deathknight-dk",
     name: "DeathKnight (DK)",
-    imagePath: "/images/aqw/classes/1d7448e9621f92e22c2a9462.png",
+    imagePath: "/images/aqw/classes/1d7448e9621f92e22c2a9462.webp",
     width: 276,
     height: 508,
     sourceUrl: "https://aqwwiki.wikidot.com/deathknight-class-ac",
@@ -70598,7 +70598,7 @@ var portraits_default = [
   {
     id: "class-darkblood-stormking-dbsk",
     name: "Darkblood StormKing (DBSK)",
-    imagePath: "/images/aqw/classes/cd1813ab1e0cd657fd6af44a.png",
+    imagePath: "/images/aqw/classes/cd1813ab1e0cd657fd6af44a.webp",
     width: 343,
     height: 602,
     sourceUrl: "https://aqwwiki.wikidot.com/darkblood-stormking-ac",
@@ -70607,7 +70607,7 @@ var portraits_default = [
   {
     id: "class-dragon-drakkar-draco-knight-drk",
     name: "Dragon/Drakkar/Draco Knight (DrK)",
-    imagePath: "/images/aqw/classes/31311af5da5496cebd53aec9.png",
+    imagePath: "/images/aqw/classes/31311af5da5496cebd53aec9.webp",
     width: 296,
     height: 517,
     sourceUrl: "https://aqwwiki.wikidot.com/dragon-knight-class",
@@ -70616,7 +70616,7 @@ var portraits_default = [
   {
     id: "class-doomknight-dmk",
     name: "DoomKnight (DmK)",
-    imagePath: "/images/aqw/classes/f7be6d489f0d11c3077f63d1.png",
+    imagePath: "/images/aqw/classes/f7be6d489f0d11c3077f63d1.webp",
     width: 368,
     height: 575,
     sourceUrl: "https://aqwwiki.wikidot.com/doomknight-ac",
@@ -70625,7 +70625,7 @@ var portraits_default = [
   {
     id: "class-dragon-dragonsoul-shadow-dragon-shinobi-dss-sds",
     name: "Dragon/DragonSoul/Shadow Dragon Shinobi (DSS/SDS)",
-    imagePath: "/images/aqw/classes/4dbe0f3e3a821cfe232c2175.png",
+    imagePath: "/images/aqw/classes/4dbe0f3e3a821cfe232c2175.webp",
     width: 349,
     height: 538,
     sourceUrl: "https://aqwwiki.wikidot.com/dragon-shinobi-class-ac",
@@ -70634,7 +70634,7 @@ var portraits_default = [
   {
     id: "class-dragonslayer-ds",
     name: "Dragonslayer (DS)",
-    imagePath: "/images/aqw/classes/72e1de3114192d9b67602a2d.png",
+    imagePath: "/images/aqw/classes/72e1de3114192d9b67602a2d.webp",
     width: 326,
     height: 538,
     sourceUrl: "https://aqwwiki.wikidot.com/dragonslayer-class",
@@ -70643,7 +70643,7 @@ var portraits_default = [
   {
     id: "class-dragon-of-time-dt-edot",
     name: "Dragon of Time",
-    imagePath: "/images/aqw/classes/5b95fad548430be49e22ea07.png",
+    imagePath: "/images/aqw/classes/5b95fad548430be49e22ea07.webp",
     width: 458,
     height: 629,
     sourceUrl: "https://aqwwiki.wikidot.com/dragon-of-time-class",
@@ -70652,7 +70652,7 @@ var portraits_default = [
   {
     id: "class-dragonlord-drl",
     name: "Dragonlord (DrL)",
-    imagePath: "/images/aqw/classes/f11113578ab4260fd159067e.png",
+    imagePath: "/images/aqw/classes/f11113578ab4260fd159067e.webp",
     width: 350,
     height: 574,
     sourceUrl: "https://aqwwiki.wikidot.com/dragonlord-class",
@@ -70661,7 +70661,7 @@ var portraits_default = [
   {
     id: "class-elemental-dracomancer-ed-love-caster",
     name: "Elemental Dracomancer (ED) - Love Caster",
-    imagePath: "/images/aqw/classes/5b65079c87091961d10eb3b9.png",
+    imagePath: "/images/aqw/classes/5b65079c87091961d10eb3b9.webp",
     width: 373,
     height: 615,
     sourceUrl: "https://aqwwiki.wikidot.com/elemental-dracomancer-ac",
@@ -70670,7 +70670,7 @@ var portraits_default = [
   {
     id: "class-drakel-warlord-dw",
     name: "Drakel Warlord (DW)",
-    imagePath: "/images/aqw/classes/c2ff0f66a87278bf89a683ac.png",
+    imagePath: "/images/aqw/classes/c2ff0f66a87278bf89a683ac.webp",
     width: 295,
     height: 539,
     sourceUrl: "https://aqwwiki.wikidot.com/drakel-warlord-legend",
@@ -70679,7 +70679,7 @@ var portraits_default = [
   {
     id: "class-evolved-leprechaun-el",
     name: "Evolved Leprechaun (EL)",
-    imagePath: "/images/aqw/classes/c2c877a3dddd28e110f3c436.png",
+    imagePath: "/images/aqw/classes/c2c877a3dddd28e110f3c436.webp",
     width: 310,
     height: 596,
     sourceUrl: "https://aqwwiki.wikidot.com/evolved-leprechaun-ac",
@@ -70688,7 +70688,7 @@ var portraits_default = [
   {
     id: "class-eternal-inversionist-ei",
     name: "Eternal Inversionist (EI)",
-    imagePath: "/images/aqw/classes/8858dd1e5ff53fe209d3ca36.png",
+    imagePath: "/images/aqw/classes/8858dd1e5ff53fe209d3ca36.webp",
     width: 304,
     height: 552,
     sourceUrl: "https://aqwwiki.wikidot.com/eternal-inversionist-class-0-ac",
@@ -70697,7 +70697,7 @@ var portraits_default = [
   {
     id: "class-evolved-pumpkin-lord-epl",
     name: "Evolved Pumpkin Lord (EPL)",
-    imagePath: "/images/aqw/classes/8bcc63e864f24b9766678838.png",
+    imagePath: "/images/aqw/classes/8bcc63e864f24b9766678838.webp",
     width: 372,
     height: 629,
     sourceUrl: "https://aqwwiki.wikidot.com/evolved-pumpkin-lord-non-legend",
@@ -70706,7 +70706,7 @@ var portraits_default = [
   {
     id: "class-flame-dragon-warrior-fdw",
     name: "Flame Dragon Warrior (FDW)",
-    imagePath: "/images/aqw/classes/8d061ceed26a791bf2fc9663.png",
+    imagePath: "/images/aqw/classes/8d061ceed26a791bf2fc9663.webp",
     width: 447,
     height: 601,
     sourceUrl: "https://aqwwiki.wikidot.com/flame-dragon-warrior-class",
@@ -70715,7 +70715,7 @@ var portraits_default = [
   {
     id: "class-evolved-shaman-es",
     name: "Evolved Shaman (ES)",
-    imagePath: "/images/aqw/classes/9c3cac7bbb97cdbedcc48535.png",
+    imagePath: "/images/aqw/classes/9c3cac7bbb97cdbedcc48535.webp",
     width: 373,
     height: 593,
     sourceUrl: "https://aqwwiki.wikidot.com/evolved-shaman-ac",
@@ -70724,7 +70724,7 @@ var portraits_default = [
   {
     id: "class-exalted-soul-cleaver-esc-exalted-dark-harbinger-eh-dh",
     name: "Exalted Soul Cleaver (ESC) - Exalted/Dark Harbinger (EH/DH)",
-    imagePath: "/images/aqw/classes/060b325f96c7c477bc0faf0e.png",
+    imagePath: "/images/aqw/classes/060b325f96c7c477bc0faf0e.webp",
     width: 341,
     height: 575,
     sourceUrl: "https://aqwwiki.wikidot.com/exalted-soul-cleaver",
@@ -70733,7 +70733,7 @@ var portraits_default = [
   {
     id: "class-glacial-berserker-gb",
     name: "Glacial Berserker (GB)",
-    imagePath: "/images/aqw/classes/ce144fd1036ec62139749e8c.png",
+    imagePath: "/images/aqw/classes/ce144fd1036ec62139749e8c.webp",
     width: 358,
     height: 698,
     sourceUrl: "https://aqwwiki.wikidot.com/glacial-berserker-class-ac",
@@ -70742,7 +70742,7 @@ var portraits_default = [
   {
     id: "class-frost-spiritreaver-fsr",
     name: "Frost SpiritReaver (FSR)",
-    imagePath: "/images/aqw/classes/f2b7137f8a7dc04cca4c9b17.png",
+    imagePath: "/images/aqw/classes/f2b7137f8a7dc04cca4c9b17.webp",
     width: 352,
     height: 593,
     sourceUrl: "https://aqwwiki.wikidot.com/frost-spiritreaver-class",
@@ -70751,7 +70751,7 @@ var portraits_default = [
   {
     id: "class-frostval-barbarian-fb",
     name: "Frostval Barbarian (FB)",
-    imagePath: "/images/aqw/classes/2e24223caf66e53eed425663.png",
+    imagePath: "/images/aqw/classes/2e24223caf66e53eed425663.webp",
     width: 353,
     height: 610,
     sourceUrl: "https://aqwwiki.wikidot.com/frostval-barbarian-ac",
@@ -70760,7 +70760,7 @@ var portraits_default = [
   {
     id: "class-grim-necromancer-gn",
     name: "Grim Necromancer (GN)",
-    imagePath: "/images/aqw/classes/af249a91d1bd917db4fa1b6f.png",
+    imagePath: "/images/aqw/classes/af249a91d1bd917db4fa1b6f.webp",
     width: 443,
     height: 632,
     sourceUrl: "https://aqwwiki.wikidot.com/grim-necromancer-class",
@@ -70769,7 +70769,7 @@ var portraits_default = [
   {
     id: "class-healer-acolyte-witch",
     name: "Healer - Acolyte - Witch",
-    imagePath: "/images/aqw/classes/8b8ea1247d372ab67da9f8ba.png",
+    imagePath: "/images/aqw/classes/8b8ea1247d372ab67da9f8ba.webp",
     width: 340,
     height: 606,
     sourceUrl: "https://aqwwiki.wikidot.com/healer",
@@ -70778,7 +70778,7 @@ var portraits_default = [
   {
     id: "class-guardian",
     name: "Guardian",
-    imagePath: "/images/aqw/classes/27cb94d0d7490d63b7cfb36b.png",
+    imagePath: "/images/aqw/classes/27cb94d0d7490d63b7cfb36b.webp",
     width: 348,
     height: 539,
     sourceUrl: "https://aqwwiki.wikidot.com/guardian-class",
@@ -70787,7 +70787,7 @@ var portraits_default = [
   {
     id: "class-highseas-commander-hsc",
     name: "HighSeas Commander (HSC)",
-    imagePath: "/images/aqw/classes/bdcf026d8d4bdf8838b9f78d.png",
+    imagePath: "/images/aqw/classes/bdcf026d8d4bdf8838b9f78d.webp",
     width: 393,
     height: 623,
     sourceUrl: "https://aqwwiki.wikidot.com/highseas-commander",
@@ -70796,7 +70796,7 @@ var portraits_default = [
   {
     id: "class-hollowborn-vindicator-hbv",
     name: "Hollowborn Vindicator (HBV)",
-    imagePath: "/images/aqw/classes/dbf068a3a207ad995bb1aad7.png",
+    imagePath: "/images/aqw/classes/dbf068a3a207ad995bb1aad7.webp",
     width: 541,
     height: 587,
     sourceUrl: "https://aqwwiki.wikidot.com/hollowborn-vindicator",
@@ -70805,7 +70805,7 @@ var portraits_default = [
   {
     id: "class-legendary-hero-lh-dark-legendary-hero-dlh",
     name: "Legendary Hero (LH) - Dark Legendary Hero (DLH)",
-    imagePath: "/images/aqw/classes/bc91a5c17832414a48275866.png",
+    imagePath: "/images/aqw/classes/bc91a5c17832414a48275866.webp",
     width: 334,
     height: 597,
     sourceUrl: "https://aqwwiki.wikidot.com/legendary-hero-class",
@@ -70814,7 +70814,7 @@ var portraits_default = [
   {
     id: "class-horc-evader-he",
     name: "Horc Evader (HE)",
-    imagePath: "/images/aqw/classes/c81bb7059e42f87df8a03a94.png",
+    imagePath: "/images/aqw/classes/c81bb7059e42f87df8a03a94.webp",
     width: 341,
     height: 595,
     sourceUrl: "https://aqwwiki.wikidot.com/horc-evader-ac",
@@ -70823,7 +70823,7 @@ var portraits_default = [
   {
     id: "class-kathool-adept-ka",
     name: "Kathool Adept (KA)",
-    imagePath: "/images/aqw/classes/f4d322a93265abe8903b1b39.png",
+    imagePath: "/images/aqw/classes/f4d322a93265abe8903b1b39.webp",
     width: 479,
     height: 588,
     sourceUrl: "https://aqwwiki.wikidot.com/kathool-adept",
@@ -70832,7 +70832,7 @@ var portraits_default = [
   {
     id: "class-legion-doomknight-ldk",
     name: "Legion DoomKnight (LDK)",
-    imagePath: "/images/aqw/classes/045b8c5a0d52292ea0b49f24.png",
+    imagePath: "/images/aqw/classes/045b8c5a0d52292ea0b49f24.webp",
     width: 462,
     height: 667,
     sourceUrl: "https://aqwwiki.wikidot.com/legion-doomknight-class-0-ac",
@@ -70841,7 +70841,7 @@ var portraits_default = [
   {
     id: "class-king-s-echo-ke",
     name: "King's Echo (KE)",
-    imagePath: "/images/aqw/classes/ba76819ebe799b36b0de9943.png",
+    imagePath: "/images/aqw/classes/ba76819ebe799b36b0de9943.webp",
     width: 346,
     height: 564,
     sourceUrl: "https://aqwwiki.wikidot.com/king-s-echo",
@@ -70850,7 +70850,7 @@ var portraits_default = [
   {
     id: "class-legendary-ultra-mythic-elemental-warrior-lew-uew-mew",
     name: "Legendary/Ultra/Mythic Elemental Warrior (LEW/UEW/MEW)",
-    imagePath: "/images/aqw/classes/61ec0d61c784b2db5b0c726d.png",
+    imagePath: "/images/aqw/classes/61ec0d61c784b2db5b0c726d.webp",
     width: 371,
     height: 616,
     sourceUrl: "https://aqwwiki.wikidot.com/legendary-elemental-warrior",
@@ -70859,7 +70859,7 @@ var portraits_default = [
   {
     id: "class-lightcaster-lc",
     name: "LightCaster (LC)",
-    imagePath: "/images/aqw/classes/d09dd89c2e60e10dad4cce6c.png",
+    imagePath: "/images/aqw/classes/d09dd89c2e60e10dad4cce6c.webp",
     width: 380,
     height: 614,
     sourceUrl: "https://aqwwiki.wikidot.com/lightcaster-class",
@@ -70868,7 +70868,7 @@ var portraits_default = [
   {
     id: "class-lich",
     name: "Lich",
-    imagePath: "/images/aqw/classes/e91b834a3d2257836765e404.png",
+    imagePath: "/images/aqw/classes/e91b834a3d2257836765e404.webp",
     width: 577,
     height: 600,
     sourceUrl: "https://aqwwiki.wikidot.com/lich-class",
@@ -70877,7 +70877,7 @@ var portraits_default = [
   {
     id: "class-legion-revenant-lr",
     name: "Legion Revenant (LR)",
-    imagePath: "/images/aqw/classes/e87eace937a53648665351b0.png",
+    imagePath: "/images/aqw/classes/e87eace937a53648665351b0.webp",
     width: 363,
     height: 541,
     sourceUrl: "https://aqwwiki.wikidot.com/legion-revenant-class",
@@ -70886,7 +70886,7 @@ var portraits_default = [
   {
     id: "class-mage-sorcerer",
     name: "Mage - Sorcerer",
-    imagePath: "/images/aqw/classes/e44816bd8cb3ccc06ebe0cd8.png",
+    imagePath: "/images/aqw/classes/e44816bd8cb3ccc06ebe0cd8.webp",
     width: 341,
     height: 586,
     sourceUrl: "https://aqwwiki.wikidot.com/mage",
@@ -70895,7 +70895,7 @@ var portraits_default = [
   {
     id: "class-lycan",
     name: "Lycan",
-    imagePath: "/images/aqw/classes/053032c73b0aac1212841deb.png",
+    imagePath: "/images/aqw/classes/053032c73b0aac1212841deb.webp",
     width: 449,
     height: 639,
     sourceUrl: "https://aqwwiki.wikidot.com/lycan-class-ac",
@@ -70904,7 +70904,7 @@ var portraits_default = [
   {
     id: "class-lord-of-order-loo",
     name: "Lord of Order",
-    imagePath: "/images/aqw/classes/808deccdcc20c40b33d73c9c.png",
+    imagePath: "/images/aqw/classes/808deccdcc20c40b33d73c9c.webp",
     width: 417,
     height: 649,
     sourceUrl: "https://aqwwiki.wikidot.com/lord-of-order-quest",
@@ -70913,7 +70913,7 @@ var portraits_default = [
   {
     id: "class-master-ranger-mr-ranger",
     name: "Master Ranger (MR) - Ranger",
-    imagePath: "/images/aqw/classes/9d811e4392b60bf0d3a4c80d.png",
+    imagePath: "/images/aqw/classes/9d811e4392b60bf0d3a4c80d.webp",
     width: 302,
     height: 515,
     sourceUrl: "https://aqwwiki.wikidot.com/master-ranger",
@@ -70922,7 +70922,7 @@ var portraits_default = [
   {
     id: "class-mindbreaker-mb",
     name: "MindBreaker (MB)",
-    imagePath: "/images/aqw/classes/98c2bb15b89e24076e1c2035.png",
+    imagePath: "/images/aqw/classes/98c2bb15b89e24076e1c2035.webp",
     width: 301,
     height: 493,
     sourceUrl: "https://aqwwiki.wikidot.com/mindbreaker",
@@ -70931,7 +70931,7 @@ var portraits_default = [
   {
     id: "class-martial-artist-ma-master-martial-artist-mma",
     name: "Martial Artist (MA) - Master Martial Artist (MMA)",
-    imagePath: "/images/aqw/classes/85052bbeb0fc241778f26bee.png",
+    imagePath: "/images/aqw/classes/85052bbeb0fc241778f26bee.webp",
     width: 321,
     height: 571,
     sourceUrl: "https://aqwwiki.wikidot.com/martial-artist-class",
@@ -70940,7 +70940,7 @@ var portraits_default = [
   {
     id: "class-naval-commander-nc-heroic-legendary-naval-commander-hnc-lnc",
     name: "Naval Commander (NC) - Heroic/Legendary Naval Commander (HNC/LNC)",
-    imagePath: "/images/aqw/classes/d4308e8864d6ba47b7cd56bd.png",
+    imagePath: "/images/aqw/classes/d4308e8864d6ba47b7cd56bd.webp",
     width: 359,
     height: 608,
     sourceUrl: "https://aqwwiki.wikidot.com/naval-commander-class",
@@ -70949,7 +70949,7 @@ var portraits_default = [
   {
     id: "class-mechajouster-mj",
     name: "MechaJouster (MJ)",
-    imagePath: "/images/aqw/classes/1446efe7fae56773abcd2b5a.png",
+    imagePath: "/images/aqw/classes/1446efe7fae56773abcd2b5a.webp",
     width: 776,
     height: 618,
     sourceUrl: "https://aqwwiki.wikidot.com/mechajouster",
@@ -70958,7 +70958,7 @@ var portraits_default = [
   {
     id: "class-necromancer-necro-pinkomancer",
     name: "Necromancer (Necro) - Pinkomancer",
-    imagePath: "/images/aqw/classes/abeff3a6fa31f7f30032cc2c.png",
+    imagePath: "/images/aqw/classes/abeff3a6fa31f7f30032cc2c.webp",
     width: 402,
     height: 614,
     sourceUrl: "https://aqwwiki.wikidot.com/necromancer-ac",
@@ -70967,7 +70967,7 @@ var portraits_default = [
   {
     id: "class-ninja-assassin-ninja-warrior",
     name: "Ninja - Assassin - Ninja Warrior",
-    imagePath: "/images/aqw/classes/3620d75df0e4497e3bcd2f83.png",
+    imagePath: "/images/aqw/classes/3620d75df0e4497e3bcd2f83.webp",
     width: 296,
     height: 510,
     sourceUrl: "https://aqwwiki.wikidot.com/ninja-class",
@@ -70976,7 +70976,7 @@ var portraits_default = [
   {
     id: "class-paladin-silver-paladin",
     name: "Paladin - Silver Paladin",
-    imagePath: "/images/aqw/classes/499756d937a90f4bfa12349e.png",
+    imagePath: "/images/aqw/classes/499756d937a90f4bfa12349e.webp",
     width: 351,
     height: 569,
     sourceUrl: "https://aqwwiki.wikidot.com/paladin-class",
@@ -70985,7 +70985,7 @@ var portraits_default = [
   {
     id: "class-northlands-monk-nlm",
     name: "Northlands Monk (NLM)",
-    imagePath: "/images/aqw/classes/ca261019ff58d5a12ecc2784.png",
+    imagePath: "/images/aqw/classes/ca261019ff58d5a12ecc2784.webp",
     width: 362,
     height: 630,
     sourceUrl: "https://aqwwiki.wikidot.com/northlands-monk-class-0-ac",
@@ -70994,7 +70994,7 @@ var portraits_default = [
   {
     id: "class-prismatic-evolved-clawsuit-pcs-ecs",
     name: "Prismatic/Evolved ClawSuit (PCS/ECS)",
-    imagePath: "/images/aqw/classes/8f5ccef8a71cee5973c6247f.png",
+    imagePath: "/images/aqw/classes/8f5ccef8a71cee5973c6247f.webp",
     width: 357,
     height: 573,
     sourceUrl: "https://aqwwiki.wikidot.com/prismatic-clawsuit-class",
@@ -71003,7 +71003,7 @@ var portraits_default = [
   {
     id: "class-psionic-mindbreaker-pmb",
     name: "Psionic MindBreaker (PMB)",
-    imagePath: "/images/aqw/classes/ce4e22c52d63b1bbb1f72b4c.png",
+    imagePath: "/images/aqw/classes/ce4e22c52d63b1bbb1f72b4c.webp",
     width: 298,
     height: 577,
     sourceUrl: "https://aqwwiki.wikidot.com/psionic-mindbreaker",
@@ -71012,7 +71012,7 @@ var portraits_default = [
   {
     id: "class-oracle",
     name: "Oracle",
-    imagePath: "/images/aqw/classes/033df3b039c4579f2766c33e.png",
+    imagePath: "/images/aqw/classes/033df3b039c4579f2766c33e.webp",
     width: 293,
     height: 532,
     sourceUrl: "https://aqwwiki.wikidot.com/oracle",
@@ -71021,7 +71021,7 @@ var portraits_default = [
   {
     id: "class-rogue-renegade",
     name: "Rogue - Renegade",
-    imagePath: "/images/aqw/classes/f88690ed56560991dacdb2e8.png",
+    imagePath: "/images/aqw/classes/f88690ed56560991dacdb2e8.webp",
     width: 297,
     height: 533,
     sourceUrl: "https://aqwwiki.wikidot.com/rogue",
@@ -71030,7 +71030,7 @@ var portraits_default = [
   {
     id: "class-pyromancer-pyro-pink-romancer-pr",
     name: "Pyromancer (Pyro) - Pink Romancer (PR)",
-    imagePath: "/images/aqw/classes/f212ad76bfc504f721b7497c.png",
+    imagePath: "/images/aqw/classes/f212ad76bfc504f721b7497c.webp",
     width: 302,
     height: 541,
     sourceUrl: "https://aqwwiki.wikidot.com/pyromancer-class-ac",
@@ -71039,7 +71039,7 @@ var portraits_default = [
   {
     id: "class-shadowscythe-general-ssg",
     name: "ShadowScythe General (SSG)",
-    imagePath: "/images/aqw/classes/3bf484b43e510bdfcb68d6f0.png",
+    imagePath: "/images/aqw/classes/3bf484b43e510bdfcb68d6f0.webp",
     width: 413,
     height: 685,
     sourceUrl: "https://aqwwiki.wikidot.com/shadowscythe-general-class-ac",
@@ -71048,7 +71048,7 @@ var portraits_default = [
   {
     id: "class-sentinel",
     name: "Sentinel",
-    imagePath: "/images/aqw/classes/3f349e1d275e31e86c65bc64.png",
+    imagePath: "/images/aqw/classes/3f349e1d275e31e86c65bc64.webp",
     width: 355,
     height: 625,
     sourceUrl: "https://aqwwiki.wikidot.com/sentinel",
@@ -71057,7 +71057,7 @@ var portraits_default = [
   {
     id: "class-shaman",
     name: "Shaman",
-    imagePath: "/images/aqw/classes/d5afc021cb0c69008d72f906.png",
+    imagePath: "/images/aqw/classes/d5afc021cb0c69008d72f906.webp",
     width: 324,
     height: 539,
     sourceUrl: "https://aqwwiki.wikidot.com/shaman",
@@ -71066,7 +71066,7 @@ var portraits_default = [
   {
     id: "class-skycharged-grenadier-scg",
     name: "SkyCharged Grenadier (SCG)",
-    imagePath: "/images/aqw/classes/65b3ee2dd19d6acc6fab5888.png",
+    imagePath: "/images/aqw/classes/65b3ee2dd19d6acc6fab5888.webp",
     width: 339,
     height: 611,
     sourceUrl: "https://aqwwiki.wikidot.com/skycharged-grenadier",
@@ -71075,7 +71075,7 @@ var portraits_default = [
   {
     id: "class-star-captain-stc",
     name: "Star Captain (StC)",
-    imagePath: "/images/aqw/classes/dd41b6afbcca2e62a2a6254a.png",
+    imagePath: "/images/aqw/classes/dd41b6afbcca2e62a2a6254a.webp",
     width: 326,
     height: 586,
     sourceUrl: "https://aqwwiki.wikidot.com/star-captain",
@@ -71084,7 +71084,7 @@ var portraits_default = [
   {
     id: "class-stone-crusher-sc-infinity-titan-it",
     name: "Stone Crusher (SC) - Infinity Titan (IT)",
-    imagePath: "/images/aqw/classes/221ef43c4365e4a77a137f8c.png",
+    imagePath: "/images/aqw/classes/221ef43c4365e4a77a137f8c.webp",
     width: 328,
     height: 615,
     sourceUrl: "https://aqwwiki.wikidot.com/stonecrusher-ac",
@@ -71093,7 +71093,7 @@ var portraits_default = [
   {
     id: "class-troll-spellsmith-tss",
     name: "Troll Spellsmith (TSS)",
-    imagePath: "/images/aqw/classes/5527972dea4978eefdb76c7b.png",
+    imagePath: "/images/aqw/classes/5527972dea4978eefdb76c7b.webp",
     width: 301,
     height: 589,
     sourceUrl: "https://aqwwiki.wikidot.com/troll-spellsmith-ac",
@@ -71102,7 +71102,7 @@ var portraits_default = [
   {
     id: "class-thief-of-hours-toh",
     name: "Thief of Hours (ToH)",
-    imagePath: "/images/aqw/classes/b2ef25ea40e87a124186fe8b.png",
+    imagePath: "/images/aqw/classes/b2ef25ea40e87a124186fe8b.webp",
     width: 314,
     height: 560,
     sourceUrl: "https://aqwwiki.wikidot.com/thief-of-hours-ac",
@@ -71111,7 +71111,7 @@ var portraits_default = [
   {
     id: "class-ultra-omniknight-uok-dark-ultra-omninight-duon",
     name: "Ultra OmniKnight (UOK) - Dark Ultra OmniNight (DUON)",
-    imagePath: "/images/aqw/classes/663040bfb46e8015fc10f89a.png",
+    imagePath: "/images/aqw/classes/663040bfb46e8015fc10f89a.webp",
     width: 315,
     height: 568,
     sourceUrl: "https://aqwwiki.wikidot.com/ultra-omniknight-ac",
@@ -71120,7 +71120,7 @@ var portraits_default = [
   {
     id: "class-vampire-lord-vl-enchanted-royal-vampire-lord-evl-rvl",
     name: "Vampire Lord (VL) - Enchanted/Royal Vampire Lord (EVL/RVL)",
-    imagePath: "/images/aqw/classes/0b5524e333fd1592a78080d9.png",
+    imagePath: "/images/aqw/classes/0b5524e333fd1592a78080d9.webp",
     width: 334,
     height: 622,
     sourceUrl: "https://aqwwiki.wikidot.com/vampire-lord-class-ac",
@@ -71129,7 +71129,7 @@ var portraits_default = [
   {
     id: "class-undead-goat-unundead-goat-ug",
     name: "Undead Goat - Unundead Goat (UG)",
-    imagePath: "/images/aqw/classes/7222d11a78f4c2892d083c00.png",
+    imagePath: "/images/aqw/classes/7222d11a78f4c2892d083c00.webp",
     width: 351,
     height: 613,
     sourceUrl: "https://aqwwiki.wikidot.com/undead-goat",
@@ -71138,7 +71138,7 @@ var portraits_default = [
   {
     id: "class-undeadslayer-us",
     name: "UndeadSlayer (US)",
-    imagePath: "/images/aqw/classes/b9eb1f0e6ca5ef83d3617860.png",
+    imagePath: "/images/aqw/classes/b9eb1f0e6ca5ef83d3617860.webp",
     width: 292,
     height: 499,
     sourceUrl: "https://aqwwiki.wikidot.com/undeadslayer-ac",
@@ -71147,7 +71147,7 @@ var portraits_default = [
   {
     id: "class-vindicator-of-they-vot-the-collector-tc",
     name: "Vindicator Of They (VoT) - The Collector (TC)",
-    imagePath: "/images/aqw/classes/452913fa9e73443a1b50e50d.png",
+    imagePath: "/images/aqw/classes/452913fa9e73443a1b50e50d.webp",
     width: 326,
     height: 597,
     sourceUrl: "https://aqwwiki.wikidot.com/vindicator-of-they-ac",
@@ -71156,7 +71156,7 @@ var portraits_default = [
   {
     id: "class-verus-doomknight-vdk",
     name: "Verus DoomKnight (VDK)",
-    imagePath: "/images/aqw/classes/3168f78cf2074a452f2c78bc.png",
+    imagePath: "/images/aqw/classes/3168f78cf2074a452f2c78bc.webp",
     width: 337,
     height: 645,
     sourceUrl: "https://aqwwiki.wikidot.com/verus-doomknight-class",
@@ -71165,7 +71165,7 @@ var portraits_default = [
   {
     id: "class-warrior-beast-warrior-pumpkin-lord-warlord",
     name: "Warrior - Beast Warrior - Pumpkin Lord - Warlord",
-    imagePath: "/images/aqw/classes/2ee050630394de6f979aaf12.png",
+    imagePath: "/images/aqw/classes/2ee050630394de6f979aaf12.webp",
     width: 324,
     height: 541,
     sourceUrl: "https://aqwwiki.wikidot.com/warrior-rare",
@@ -71174,7 +71174,7 @@ var portraits_default = [
   {
     id: "class-void-highlord-vhl-debris-highlord-dhl",
     name: "Void Highlord (VHL) - Debris Highlord (DHL)",
-    imagePath: "/images/aqw/classes/0f298209b73522383e2c82da.png",
+    imagePath: "/images/aqw/classes/0f298209b73522383e2c82da.webp",
     width: 337,
     height: 642,
     sourceUrl: "https://aqwwiki.wikidot.com/void-highlord-class",
@@ -71183,7 +71183,7 @@ var portraits_default = [
   {
     id: "class-yami-no-ronin-ynr",
     name: "Yami no Ronin (YnR)",
-    imagePath: "/images/aqw/classes/10f7b7f8d30d35ad384cdd9e.png",
+    imagePath: "/images/aqw/classes/10f7b7f8d30d35ad384cdd9e.webp",
     width: 340,
     height: 618,
     sourceUrl: "https://aqwwiki.wikidot.com/yami-no-ronin-class",
@@ -71192,7 +71192,7 @@ var portraits_default = [
   {
     id: "class-chronomancer-cm-chronomancer-prime-cmp",
     name: "Chronomancer (CM) - Chronomancer Prime (CMP)",
-    imagePath: "/images/aqw/classes/850c2036683d597df54b3f64.png",
+    imagePath: "/images/aqw/classes/850c2036683d597df54b3f64.webp",
     width: 363,
     height: 557,
     sourceUrl: "https://aqwwiki.wikidot.com/chronomancer",
@@ -71201,7 +71201,7 @@ var portraits_default = [
   {
     id: "class-phantom-phantasm-chronomancer-phcm",
     name: "Phantom/Phantasm Chronomancer (PhCM)",
-    imagePath: "/images/aqw/classes/8aa23cb90091b53dee65d574.png",
+    imagePath: "/images/aqw/classes/8aa23cb90091b53dee65d574.webp",
     width: 319,
     height: 589,
     sourceUrl: "https://aqwwiki.wikidot.com/phantom-chronomancer-class",
@@ -71210,7 +71210,7 @@ var portraits_default = [
   {
     id: "class-shadowwalker-stalker-weaver-of-time-swot-ssot",
     name: "ShadowWalker/Stalker/Weaver of Time (SWoT/SSoT)",
-    imagePath: "/images/aqw/classes/4d2878cf1802d7778881c718.png",
+    imagePath: "/images/aqw/classes/4d2878cf1802d7778881c718.webp",
     width: 457,
     height: 649,
     sourceUrl: "https://aqwwiki.wikidot.com/shadowwalker-of-time-class",
@@ -71219,7 +71219,7 @@ var portraits_default = [
   {
     id: "class-infinity-interstellar-knight-ik",
     name: "Infinity/Interstellar Knight (IK)",
-    imagePath: "/images/aqw/classes/138ca705b2b83e302c7c9806.png",
+    imagePath: "/images/aqw/classes/138ca705b2b83e302c7c9806.webp",
     width: 300,
     height: 600,
     sourceUrl: "https://aqwwiki.wikidot.com/infinity-knight",
@@ -71228,7 +71228,7 @@ var portraits_default = [
   {
     id: "class-archivist-of-time-temporis-aot",
     name: "Archivist of Time/Temporis (AoT)",
-    imagePath: "/images/aqw/classes/e5d078333094d133006b1be6.png",
+    imagePath: "/images/aqw/classes/e5d078333094d133006b1be6.webp",
     width: 359,
     height: 606,
     sourceUrl: "https://aqwwiki.wikidot.com/archivist-of-time",
@@ -71237,7 +71237,7 @@ var portraits_default = [
   {
     id: "class-eternal-immortal-empyrean-chronomancer-ecm-icm",
     name: "Eternal/Immortal/Empyrean Chronomancer (ECM/ICM)",
-    imagePath: "/images/aqw/classes/1e23858192e410035881d48a.png",
+    imagePath: "/images/aqw/classes/1e23858192e410035881d48a.webp",
     width: 309,
     height: 588,
     sourceUrl: "https://aqwwiki.wikidot.com/eternal-chronomancer-class",
@@ -71246,7 +71246,7 @@ var portraits_default = [
   {
     id: "class-great-thief-gt",
     name: "Great Thief (GT)",
-    imagePath: "/images/aqw/classes/7bdfcf20db9458363ed90f5c.png",
+    imagePath: "/images/aqw/classes/7bdfcf20db9458363ed90f5c.webp",
     width: 309,
     height: 555,
     sourceUrl: "https://aqwwiki.wikidot.com/great-thief",
@@ -71255,7 +71255,7 @@ var portraits_default = [
   {
     id: "class-legion-paladin-lp",
     name: "Legion Paladin (LP)",
-    imagePath: "/images/aqw/classes/99a5e0367538bbceaeeede20.png",
+    imagePath: "/images/aqw/classes/99a5e0367538bbceaeeede20.webp",
     width: 397,
     height: 632,
     sourceUrl: "https://aqwwiki.wikidot.com/legion-paladin-class",
@@ -71264,7 +71264,7 @@ var portraits_default = [
   {
     id: "class-not-a-mod-nam",
     name: "NOT A MOD (NAM)",
-    imagePath: "/images/aqw/classes/dcd43717f7b468a049d6daf0.png",
+    imagePath: "/images/aqw/classes/dcd43717f7b468a049d6daf0.webp",
     width: 330,
     height: 575,
     sourceUrl: "https://aqwwiki.wikidot.com/not-a-mod",
@@ -71273,7 +71273,7 @@ var portraits_default = [
   {
     id: "class-paladinslayer-ps",
     name: "PaladinSlayer (PS)",
-    imagePath: "/images/aqw/classes/c71f373edd6a0e1fdeffa2e9.png",
+    imagePath: "/images/aqw/classes/c71f373edd6a0e1fdeffa2e9.webp",
     width: 315,
     height: 574,
     sourceUrl: "https://aqwwiki.wikidot.com/paladinslayer",
@@ -71282,7 +71282,7 @@ var portraits_default = [
   {
     id: "class-master-of-moglins-mom-dark-master-of-moglins-dmom",
     name: "Master of Moglins (MoM) - Dark Master of Moglins (DMoM)",
-    imagePath: "/images/aqw/classes/95af93f2e9b0623b7c4ca7eb.png",
+    imagePath: "/images/aqw/classes/95af93f2e9b0623b7c4ca7eb.webp",
     width: 316,
     height: 528,
     sourceUrl: "https://aqwwiki.wikidot.com/master-of-moglins-class-2",
@@ -71291,7 +71291,7 @@ var portraits_default = [
   {
     id: "class-bard-troubador-of-love",
     name: "Bard - Troubador of Love",
-    imagePath: "/images/aqw/classes/45fba02114dcde108caf6061.png",
+    imagePath: "/images/aqw/classes/45fba02114dcde108caf6061.webp",
     width: 306,
     height: 526,
     sourceUrl: "https://aqwwiki.wikidot.com/bard",
@@ -71300,7 +71300,7 @@ var portraits_default = [
   {
     id: "class-blood-titan-bt-frostblood-titan-fbt",
     name: "Blood Titan (BT) - FrostBlood Titan (FBT)",
-    imagePath: "/images/aqw/classes/4dcb3aafa668bceda721e9df.png",
+    imagePath: "/images/aqw/classes/4dcb3aafa668bceda721e9df.webp",
     width: 488,
     height: 578,
     sourceUrl: "https://aqwwiki.wikidot.com/blood-titan-legend",
@@ -71309,7 +71309,7 @@ var portraits_default = [
   {
     id: "class-deathknight-lord-dkl",
     name: "Deathknight Lord (DKL)",
-    imagePath: "/images/aqw/classes/7453141ddc161d9bd7fa1d66.png",
+    imagePath: "/images/aqw/classes/7453141ddc161d9bd7fa1d66.webp",
     width: 310,
     height: 548,
     sourceUrl: "https://aqwwiki.wikidot.com/deathknight-lord-merge",
@@ -71318,7 +71318,7 @@ var portraits_default = [
   {
     id: "class-enforcer-protosartorium",
     name: "Enforcer - ProtoSartorium",
-    imagePath: "/images/aqw/classes/59c0de11d55b3caa9402cb11.png",
+    imagePath: "/images/aqw/classes/59c0de11d55b3caa9402cb11.webp",
     width: 325,
     height: 551,
     sourceUrl: "https://aqwwiki.wikidot.com/enforcer",
@@ -71327,7 +71327,7 @@ var portraits_default = [
   {
     id: "class-scion-of-flames-sof",
     name: "Scion of Flames (SoF)",
-    imagePath: "/images/aqw/classes/b194db013f3ba7a8abed8bca.png",
+    imagePath: "/images/aqw/classes/b194db013f3ba7a8abed8bca.webp",
     width: 522,
     height: 631,
     sourceUrl: "https://aqwwiki.wikidot.com/scion-of-flames-class",
@@ -71336,7 +71336,7 @@ var portraits_default = [
   {
     id: "class-scarlet-sorceress-ss",
     name: "Scarlet Sorceress (SS)",
-    imagePath: "/images/aqw/classes/68241942a7693f805ce78f52.png",
+    imagePath: "/images/aqw/classes/68241942a7693f805ce78f52.webp",
     width: 345,
     height: 631,
     sourceUrl: "https://aqwwiki.wikidot.com/scarlet-sorceress-ac",
@@ -71345,7 +71345,7 @@ var portraits_default = [
   {
     id: "class-skyguard-grenadier-sgg",
     name: "SkyGuard Grenadier (SGG)",
-    imagePath: "/images/aqw/classes/0a5a1c85dd91bb1171630cf9.png",
+    imagePath: "/images/aqw/classes/0a5a1c85dd91bb1171630cf9.webp",
     width: 295,
     height: 548,
     sourceUrl: "https://aqwwiki.wikidot.com/skyguard-grenadier-ac",
@@ -71354,7 +71354,7 @@ var portraits_default = [
   {
     id: "class-sovereign-of-storms-sos",
     name: "Sovereign of Storms (SoS)",
-    imagePath: "/images/aqw/classes/a200d2a6caf83cb8c5a3329f.png",
+    imagePath: "/images/aqw/classes/a200d2a6caf83cb8c5a3329f.webp",
     width: 321,
     height: 595,
     sourceUrl: "https://aqwwiki.wikidot.com/sovereign-of-storms",
@@ -71363,7 +71363,7 @@ var portraits_default = [
   {
     id: "class-cardclasher-cc",
     name: "CardClasher (CC)",
-    imagePath: "/images/aqw/classes/dd06ef0d352516181b9c4523.png",
+    imagePath: "/images/aqw/classes/dd06ef0d352516181b9c4523.webp",
     width: 330,
     height: 564,
     sourceUrl: "https://aqwwiki.wikidot.com/cardclasher-class",
@@ -71372,7 +71372,7 @@ var portraits_default = [
   {
     id: "class-glacial-glaceran-warlord-dark-savage-glaceran-warlord-gw-dgw-sgw",
     name: "Glacial/Glaceran Warlord - Dark/Savage Glaceran Warlord (GW/DGW/SGW)",
-    imagePath: "/images/aqw/classes/8c72a76d96dbc4c75caf44e1.png",
+    imagePath: "/images/aqw/classes/8c72a76d96dbc4c75caf44e1.webp",
     width: 383,
     height: 623,
     sourceUrl: "https://aqwwiki.wikidot.com/glacial-warlord-class",
@@ -71381,7 +71381,7 @@ var portraits_default = [
   {
     id: "class-calendar-chrono-commandant",
     name: "Chrono Commandant",
-    imagePath: "/images/aqw/classes/e91cdbc676ac9331ba7182df.png",
+    imagePath: "/images/aqw/classes/e91cdbc676ac9331ba7182df.webp",
     width: 313,
     height: 577,
     sourceUrl: "https://aqwwiki.wikidot.com/chrono-commandant",
@@ -71390,7 +71390,7 @@ var portraits_default = [
   {
     id: "class-calendar-necrotic-chronomancer",
     name: "Necrotic Chronomancer",
-    imagePath: "/images/aqw/classes/83bc2d2cc10ab43943f5b8b3.png",
+    imagePath: "/images/aqw/classes/83bc2d2cc10ab43943f5b8b3.webp",
     width: 397,
     height: 614,
     sourceUrl: "https://aqwwiki.wikidot.com/necrotic-chronomancer",
@@ -71399,7 +71399,7 @@ var portraits_default = [
   {
     id: "class-calendar-quantum-chronomancer",
     name: "Quantum Chronomancer",
-    imagePath: "/images/aqw/classes/1b983f0de32b918d54479d79.png",
+    imagePath: "/images/aqw/classes/1b983f0de32b918d54479d79.webp",
     width: 330,
     height: 580,
     sourceUrl: "https://aqwwiki.wikidot.com/quantum-chronomancer-class",
@@ -71408,7 +71408,7 @@ var portraits_default = [
   {
     id: "class-calendar-chronocommander",
     name: "ChronoCommander",
-    imagePath: "/images/aqw/classes/39a1a71d2cce19b56201077d.png",
+    imagePath: "/images/aqw/classes/39a1a71d2cce19b56201077d.webp",
     width: 338,
     height: 580,
     sourceUrl: "https://aqwwiki.wikidot.com/chronocommander",
@@ -71417,7 +71417,7 @@ var portraits_default = [
   {
     id: "class-calendar-continuum-chronomancer",
     name: "Continuum Chronomancer",
-    imagePath: "/images/aqw/classes/f86ea8d82e7f2b490f603ec5.png",
+    imagePath: "/images/aqw/classes/f86ea8d82e7f2b490f603ec5.webp",
     width: 308,
     height: 581,
     sourceUrl: "https://aqwwiki.wikidot.com/continuum-chronomancer-class",
@@ -71426,7 +71426,7 @@ var portraits_default = [
   {
     id: "class-calendar-corrupted-chronomancer",
     name: "Corrupted Chronomancer",
-    imagePath: "/images/aqw/classes/dcbc765c5d113e1dcdb84ffd.png",
+    imagePath: "/images/aqw/classes/dcbc765c5d113e1dcdb84ffd.webp",
     width: 453,
     height: 652,
     sourceUrl: "https://aqwwiki.wikidot.com/corrupted-chronomancer-class",
@@ -71435,7 +71435,7 @@ var portraits_default = [
   {
     id: "class-calendar-nechronomancer",
     name: "Nechronomancer",
-    imagePath: "/images/aqw/classes/54427568e9331e1e31424d22.png",
+    imagePath: "/images/aqw/classes/54427568e9331e1e31424d22.webp",
     width: 376,
     height: 576,
     sourceUrl: "https://aqwwiki.wikidot.com/nechronomancer",
@@ -71444,7 +71444,7 @@ var portraits_default = [
   {
     id: "class-calendar-overworld-chronomancer",
     name: "Overworld Chronomancer (AC)",
-    imagePath: "/images/aqw/classes/a6c5deecc2a204eb1bc9bc4f.png",
+    imagePath: "/images/aqw/classes/a6c5deecc2a204eb1bc9bc4f.webp",
     width: 393,
     height: 524,
     sourceUrl: "https://aqwwiki.wikidot.com/overworld-chronomancer-ac",
@@ -71453,7 +71453,7 @@ var portraits_default = [
   {
     id: "class-calendar-timekeeper",
     name: "TimeKeeper",
-    imagePath: "/images/aqw/classes/d3f24fb75bcc2faf0f97a053.png",
+    imagePath: "/images/aqw/classes/d3f24fb75bcc2faf0f97a053.webp",
     width: 360,
     height: 597,
     sourceUrl: "https://aqwwiki.wikidot.com/timekeeper",
@@ -71462,7 +71462,7 @@ var portraits_default = [
   {
     id: "class-calendar-timekiller",
     name: "TimeKiller",
-    imagePath: "/images/aqw/classes/91aef4d17deafbee7567dec9.png",
+    imagePath: "/images/aqw/classes/91aef4d17deafbee7567dec9.webp",
     width: 296,
     height: 559,
     sourceUrl: "https://aqwwiki.wikidot.com/timekiller",
@@ -71471,7 +71471,7 @@ var portraits_default = [
   {
     id: "class-calendar-timeless-chronomancer",
     name: "Timeless Chronomancer (AC)",
-    imagePath: "/images/aqw/classes/edc8f67fabcc3044570d6c84.png",
+    imagePath: "/images/aqw/classes/edc8f67fabcc3044570d6c84.webp",
     width: 397,
     height: 591,
     sourceUrl: "https://aqwwiki.wikidot.com/timeless-chronomancer-class-ac",
@@ -71480,7 +71480,7 @@ var portraits_default = [
   {
     id: "class-calendar-underworld-chronomancer",
     name: "Underworld Chronomancer",
-    imagePath: "/images/aqw/classes/d1adff238385502a00baf511.png",
+    imagePath: "/images/aqw/classes/d1adff238385502a00baf511.webp",
     width: 433,
     height: 558,
     sourceUrl: "https://aqwwiki.wikidot.com/underworld-chronomancer-class",
@@ -71489,7 +71489,7 @@ var portraits_default = [
   {
     id: "class-calendar-chrono-chaorruptor",
     name: "Chrono Chaorruptor",
-    imagePath: "/images/aqw/classes/bc00a2beabc583b484ace8ce.png",
+    imagePath: "/images/aqw/classes/bc00a2beabc583b484ace8ce.webp",
     width: 375,
     height: 582,
     sourceUrl: "https://aqwwiki.wikidot.com/chrono-chaorruptor",
@@ -71498,7 +71498,7 @@ var portraits_default = [
   {
     id: "class-calendar-chronocorruptor",
     name: "ChronoCorruptor",
-    imagePath: "/images/aqw/classes/f947821610e122540a50e8e1.png",
+    imagePath: "/images/aqw/classes/f947821610e122540a50e8e1.webp",
     width: 341,
     height: 549,
     sourceUrl: "https://aqwwiki.wikidot.com/chronocorruptor",
@@ -71507,7 +71507,7 @@ var portraits_default = [
   {
     id: "class-calendar-chrono-dataknight",
     name: "Chrono DataKnight",
-    imagePath: "/images/aqw/classes/a709295a719666dd48d5ad2e.png",
+    imagePath: "/images/aqw/classes/a709295a719666dd48d5ad2e.webp",
     width: 374,
     height: 584,
     sourceUrl: "https://aqwwiki.wikidot.com/chrono-dataknight",
@@ -71516,7 +71516,7 @@ var portraits_default = [
   {
     id: "class-calendar-chrono-shadowslayer",
     name: "Chrono ShadowSlayer",
-    imagePath: "/images/aqw/classes/534d3fc1182e1e78f117ad90.png",
+    imagePath: "/images/aqw/classes/534d3fc1182e1e78f117ad90.webp",
     width: 340,
     height: 581,
     sourceUrl: "https://aqwwiki.wikidot.com/chrono-shadowslayer-class",
@@ -71525,7 +71525,7 @@ var portraits_default = [
   {
     id: "class-calendar-chrono-shadowhunter",
     name: "Chrono ShadowHunter",
-    imagePath: "/images/aqw/classes/aa71355733a543f1b0f6aa15.png",
+    imagePath: "/images/aqw/classes/aa71355733a543f1b0f6aa15.webp",
     width: 329,
     height: 524,
     sourceUrl: "https://aqwwiki.wikidot.com/chrono-shadowhunter",
@@ -71534,7 +71534,7 @@ var portraits_default = [
   {
     id: "class-calendar-chrono-dragonknight",
     name: "Chrono DragonKnight",
-    imagePath: "/images/aqw/classes/ff3dd464a9899f08647cb3f3.png",
+    imagePath: "/images/aqw/classes/ff3dd464a9899f08647cb3f3.webp",
     width: 352,
     height: 551,
     sourceUrl: "https://aqwwiki.wikidot.com/chrono-dragonknight-class",
@@ -71543,7 +71543,7 @@ var portraits_default = [
   {
     id: "class-calendar-obsidian-paladin-chronomancer",
     name: "Obsidian Paladin Chronomancer",
-    imagePath: "/images/aqw/classes/27ad1e693effc4edf3ede045.png",
+    imagePath: "/images/aqw/classes/27ad1e693effc4edf3ede045.webp",
     width: 330,
     height: 576,
     sourceUrl: "https://aqwwiki.wikidot.com/obsidian-paladin-chronomancer-class",
@@ -71552,101 +71552,11 @@ var portraits_default = [
   {
     id: "class-calendar-paladin-chronomancer",
     name: "Paladin Chronomancer",
-    imagePath: "/images/aqw/classes/cb5fc34b3522a7a932905e50.png",
+    imagePath: "/images/aqw/classes/cb5fc34b3522a7a932905e50.webp",
     width: 319,
     height: 580,
     sourceUrl: "https://aqwwiki.wikidot.com/paladin-chronomancer-class",
     verificationStatus: "verified"
-  },
-  {
-    id: "class-swordmaster",
-    classId: "swordmaster",
-    name: "SwordMaster",
-    imagePath: "/images/aqw/classes/7ee19a48dde0427168888c.png",
-    width: 377,
-    height: 614,
-    sha256: "7ee19a48dde0427168888c3b2b9f78c02f8ae57f690f6139fbf6454cce512a50",
-    sourceUrl: "https://aqwwiki.wikidot.com/swordmaster-class-ac",
-    originalImageUrl: "https://i.imgur.com/G2YkurI.png",
-    verificationStatus: "verified",
-    verificationMethod: "Exact Wiki Class appearance panel; PNG decoded with sips. SwordMaster family shares artwork where each page links the same image.",
-    usageStatus: "approved_noncommercial",
-    policyUrl: "https://www.artix.com/community/brand-and-assets-usage/"
-  },
-  {
-    id: "class-infinite-dark-caster",
-    classId: "infinite-dark-caster",
-    name: "Infinite Dark Caster",
-    imagePath: "/images/aqw/classes/add0ac53207d2094f15889.png",
-    width: 398,
-    height: 569,
-    sha256: "add0ac53207d2094f15889407eac339d588d41e6c27e349f26091fe47f071b0f",
-    sourceUrl: "https://aqwwiki.wikidot.com/infinite-legion-dark-caster",
-    originalImageUrl: "https://i.imgur.com/NPZUz6Y.png",
-    verificationStatus: "verified",
-    verificationMethod: "Exact Wiki Class appearance panel; PNG decoded with sips. SwordMaster family shares artwork where each page links the same image.",
-    usageStatus: "approved_noncommercial",
-    policyUrl: "https://www.artix.com/community/brand-and-assets-usage/"
-  },
-  {
-    id: "class-immortal-dark-caster",
-    classId: "immortal-dark-caster",
-    name: "Immortal Dark Caster",
-    imagePath: "/images/aqw/classes/de88c2b7dc7423a3be39fd.png",
-    width: 380,
-    height: 577,
-    sha256: "de88c2b7dc7423a3be39fd580baa1500b81ac85ca5d0342f223a841c8504cc32",
-    sourceUrl: "https://aqwwiki.wikidot.com/immortal-dark-caster-class-ac",
-    originalImageUrl: "https://i.imgur.com/DeERdRC.png",
-    verificationStatus: "verified",
-    verificationMethod: "Exact Wiki Class appearance panel; PNG decoded with sips. SwordMaster family shares artwork where each page links the same image.",
-    usageStatus: "approved_noncommercial",
-    policyUrl: "https://www.artix.com/community/brand-and-assets-usage/"
-  },
-  {
-    id: "class-timeless-dark-caster",
-    classId: "timeless-dark-caster",
-    name: "Timeless Dark Caster",
-    imagePath: "/images/aqw/classes/d6807957538b8cdcdf21f8.png",
-    width: 370,
-    height: 576,
-    sha256: "d6807957538b8cdcdf21f8d035d33e1f68b7724910e3cc6e636a40949be2b042",
-    sourceUrl: "https://aqwwiki.wikidot.com/timeless-dark-caster-ac",
-    originalImageUrl: "https://i.imgur.com/cg1j9f8.png",
-    verificationStatus: "verified",
-    verificationMethod: "Exact Wiki Class appearance panel; PNG decoded with sips. SwordMaster family shares artwork where each page links the same image.",
-    usageStatus: "approved_noncommercial",
-    policyUrl: "https://www.artix.com/community/brand-and-assets-usage/"
-  },
-  {
-    id: "class-swordmaster-assassin",
-    classId: "swordmaster-assassin",
-    name: "SwordMaster Assassin",
-    imagePath: "/images/aqw/classes/7ee19a48dde0427168888c.png",
-    width: 377,
-    height: 614,
-    sha256: "7ee19a48dde0427168888c3b2b9f78c02f8ae57f690f6139fbf6454cce512a50",
-    sourceUrl: "https://aqwwiki.wikidot.com/swordmaster-assassin-ac",
-    originalImageUrl: "https://i.imgur.com/G2YkurI.png",
-    verificationStatus: "verified",
-    verificationMethod: "Exact Wiki Class appearance panel; PNG decoded with sips. SwordMaster family shares artwork where each page links the same image.",
-    usageStatus: "approved_noncommercial",
-    policyUrl: "https://www.artix.com/community/brand-and-assets-usage/"
-  },
-  {
-    id: "class-legion-swordmaster-assassin",
-    classId: "legion-swordmaster-assassin",
-    name: "Legion SwordMaster Assassin",
-    imagePath: "/images/aqw/classes/7ee19a48dde0427168888c.png",
-    width: 377,
-    height: 614,
-    sha256: "7ee19a48dde0427168888c3b2b9f78c02f8ae57f690f6139fbf6454cce512a50",
-    sourceUrl: "https://aqwwiki.wikidot.com/legion-swordmaster-assassin",
-    originalImageUrl: "https://i.imgur.com/G2YkurI.png",
-    verificationStatus: "verified",
-    verificationMethod: "Exact Wiki Class appearance panel; PNG decoded with sips. SwordMaster family shares artwork where each page links the same image.",
-    usageStatus: "approved_noncommercial",
-    policyUrl: "https://www.artix.com/community/brand-and-assets-usage/"
   }
 ];
 
@@ -71665,7 +71575,7 @@ var home_starters_default = [
     damageType: "V\u1EADt l\xFD",
     enhancement: "Fighter",
     portrait: {
-      imagePath: "/images/aqw/class-art/350c5b824d3cd19417ce5935.png",
+      imagePath: "/images/aqw/class-art/350c5b824d3cd19417ce5935.webp",
       width: 333,
       height: 563,
       sha256: "350c5b824d3cd19417ce5935e811d461d4bb19eb5f65028c3df610fcd5d86814",
@@ -71703,7 +71613,7 @@ var home_starters_default = [
       id: "class-mage-sorcerer",
       classId: "mage-sorcerer",
       name: "Mage - Sorcerer",
-      imagePath: "/images/aqw/classes/e44816bd8cb3ccc06ebe0cd8.png",
+      imagePath: "/images/aqw/classes/e44816bd8cb3ccc06ebe0cd8.webp",
       width: 341,
       height: 586,
       sha256: "e44816bd8cb3ccc06ebe0cd82c34c43e0dbd27089a46f012a9dc0ba39ab689c2",
@@ -71733,7 +71643,7 @@ var home_starters_default = [
       id: "class-healer-acolyte-witch",
       classId: "healer-acolyte-witch",
       name: "Healer - Acolyte - Witch",
-      imagePath: "/images/aqw/classes/8b8ea1247d372ab67da9f8ba.png",
+      imagePath: "/images/aqw/classes/8b8ea1247d372ab67da9f8ba.webp",
       width: 340,
       height: 606,
       sha256: "8b8ea1247d372ab67da9f8bad167163f6bf8cdd92d7905a4193eb9daa0d63cc3",
@@ -71763,7 +71673,7 @@ var home_starters_default = [
       id: "class-rogue-renegade",
       classId: "rogue-renegade",
       name: "Rogue - Renegade",
-      imagePath: "/images/aqw/classes/f88690ed56560991dacdb2e8.png",
+      imagePath: "/images/aqw/classes/f88690ed56560991dacdb2e8.webp",
       width: 297,
       height: 533,
       sha256: "f88690ed56560991dacdb2e8e4b43077abb2278229244f7d796a3d5db0788756",
@@ -85143,7 +85053,7 @@ function RichContent({
 // src/content/challenges/assets.json
 var assets_default2 = [
   {
-    imagePath: "/images/aqw/challenges/9f5e68f2fe620abdf0ab00ad.png",
+    imagePath: "/images/aqw/challenges/9f5e68f2fe620abdf0ab00ad.webp",
     width: 955,
     height: 493,
     sha256: "9f5e68f2fe620abdf0ab00ade9601ad963994e4650c2c1972c7f6978b2a38738",
@@ -85157,10 +85067,10 @@ var assets_default2 = [
     entity: "shrine-of-the-midnight-sun",
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageNote: "Source-identified Screen 1 location artwork; noncommercial fan guide",
-    localPath: "/images/aqw/challenges/9f5e68f2fe620abdf0ab00ad.png"
+    localPath: "/images/aqw/challenges/9f5e68f2fe620abdf0ab00ad.webp"
   },
   {
-    imagePath: "/images/aqw/challenges/3440de1a0aa20715d226b059.png",
+    imagePath: "/images/aqw/challenges/3440de1a0aa20715d226b059.webp",
     width: 957,
     height: 493,
     sha256: "3440de1a0aa20715d226b05947de4c31c99d48090949091f766839d23fc3b758",
@@ -85174,10 +85084,10 @@ var assets_default2 = [
     entity: "ascension-of-the-eclipse",
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageNote: "Source-identified Screen 1 location artwork; noncommercial fan guide",
-    localPath: "/images/aqw/challenges/3440de1a0aa20715d226b059.png"
+    localPath: "/images/aqw/challenges/3440de1a0aa20715d226b059.webp"
   },
   {
-    imagePath: "/images/aqw/challenges/7990eed2b19227f42ccf383b.png",
+    imagePath: "/images/aqw/challenges/7990eed2b19227f42ccf383b.webp",
     width: 958,
     height: 493,
     sha256: "7990eed2b19227f42ccf383b6c494e860e95897df50eae6a610b6a9f19b7379f",
@@ -85191,10 +85101,10 @@ var assets_default2 = [
     entity: "temple-of-the-solstice-moon",
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageNote: "Source-identified Screen 1 location artwork; noncommercial fan guide",
-    localPath: "/images/aqw/challenges/7990eed2b19227f42ccf383b.png"
+    localPath: "/images/aqw/challenges/7990eed2b19227f42ccf383b.webp"
   },
   {
-    imagePath: "/images/aqw/challenges/486073eb1c9766d7708b3da0.png",
+    imagePath: "/images/aqw/challenges/486073eb1c9766d7708b3da0.webp",
     width: 958,
     height: 493,
     sha256: "486073eb1c9766d7708b3da0b457ce734d686035bf450caad426b56ee8fa3c04",
@@ -85208,10 +85118,10 @@ var assets_default2 = [
     entity: "infernal-arena",
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageNote: "Source-identified Screen 1 location artwork; noncommercial fan guide",
-    localPath: "/images/aqw/challenges/486073eb1c9766d7708b3da0.png"
+    localPath: "/images/aqw/challenges/486073eb1c9766d7708b3da0.webp"
   },
   {
-    imagePath: "/images/aqw/challenges/0d8869e19e27d066cb1f3982.png",
+    imagePath: "/images/aqw/challenges/0d8869e19e27d066cb1f3982.webp",
     width: 959,
     height: 494,
     sha256: "0d8869e19e27d066cb1f398201703e2029b078efc550fc2fe3fb937aa34416fd",
@@ -85225,10 +85135,10 @@ var assets_default2 = [
     entity: "four-harbingers",
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageNote: "Source-identified Screen 1 location artwork; noncommercial fan guide",
-    localPath: "/images/aqw/challenges/0d8869e19e27d066cb1f3982.png"
+    localPath: "/images/aqw/challenges/0d8869e19e27d066cb1f3982.webp"
   },
   {
-    imagePath: "/images/aqw/challenges/318418c19e76dcc28aae655b.png",
+    imagePath: "/images/aqw/challenges/318418c19e76dcc28aae655b.webp",
     width: 959,
     height: 494,
     sha256: "318418c19e76dcc28aae655b1f8fd34f7b67e5c643c4359918482162d11ba492",
@@ -85242,7 +85152,7 @@ var assets_default2 = [
     entity: "the-gaol-of-eternal-torment-and-misery",
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageNote: "Source-identified Screen 1 location artwork; noncommercial fan guide",
-    localPath: "/images/aqw/challenges/318418c19e76dcc28aae655b.png"
+    localPath: "/images/aqw/challenges/318418c19e76dcc28aae655b.webp"
   },
   {
     id: "monster-dying-light",
@@ -85252,8 +85162,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/9f6694381d67d969e23d1c11.png",
-    imagePath: "/images/aqw/challenges/9f6694381d67d969e23d1c11.png",
+    localPath: "/images/aqw/challenges/9f6694381d67d969e23d1c11.webp",
+    imagePath: "/images/aqw/challenges/9f6694381d67d969e23d1c11.webp",
     width: 325,
     height: 426,
     sha256: "9f6694381d67d969e23d1c1103216c0b3947bf824d57be8e6cd4446de9af2065",
@@ -85269,8 +85179,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/7cd5aafd75f55936be790909.png",
-    imagePath: "/images/aqw/challenges/7cd5aafd75f55936be790909.png",
+    localPath: "/images/aqw/challenges/7cd5aafd75f55936be790909.webp",
+    imagePath: "/images/aqw/challenges/7cd5aafd75f55936be790909.webp",
     width: 386,
     height: 532,
     sha256: "7cd5aafd75f55936be790909f6902b9705294294ea5acbba2bad44112bba3ff7",
@@ -85286,8 +85196,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/96c899a3fea3366cf0005fe0.png",
-    imagePath: "/images/aqw/challenges/96c899a3fea3366cf0005fe0.png",
+    localPath: "/images/aqw/challenges/96c899a3fea3366cf0005fe0.webp",
+    imagePath: "/images/aqw/challenges/96c899a3fea3366cf0005fe0.webp",
     width: 431,
     height: 532,
     sha256: "96c899a3fea3366cf0005fe0ff0cf47817cf374e07be940d3f2f483fc3159167",
@@ -85303,8 +85213,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/cc3b8f5497555278af72a944.png",
-    imagePath: "/images/aqw/challenges/cc3b8f5497555278af72a944.png",
+    localPath: "/images/aqw/challenges/cc3b8f5497555278af72a944.webp",
+    imagePath: "/images/aqw/challenges/cc3b8f5497555278af72a944.webp",
     width: 322,
     height: 374,
     sha256: "cc3b8f5497555278af72a9443271b1613d3c8e311fce5b7be13999c74dda4699",
@@ -85320,8 +85230,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/ac770b8c4450af4f0bde8fa9.png",
-    imagePath: "/images/aqw/challenges/ac770b8c4450af4f0bde8fa9.png",
+    localPath: "/images/aqw/challenges/ac770b8c4450af4f0bde8fa9.webp",
+    imagePath: "/images/aqw/challenges/ac770b8c4450af4f0bde8fa9.webp",
     width: 404,
     height: 499,
     sha256: "ac770b8c4450af4f0bde8fa92d5956d965896f974b3a74e8785905df948a4ee1",
@@ -85337,8 +85247,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/4b21440ed984c8fa94956a07.png",
-    imagePath: "/images/aqw/challenges/4b21440ed984c8fa94956a07.png",
+    localPath: "/images/aqw/challenges/4b21440ed984c8fa94956a07.webp",
+    imagePath: "/images/aqw/challenges/4b21440ed984c8fa94956a07.webp",
     width: 402,
     height: 405,
     sha256: "4b21440ed984c8fa94956a07e1c9eb763257e6d994039f0c143abe9201565de5",
@@ -85354,8 +85264,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/ca686137a6a2b6573088e42e.png",
-    imagePath: "/images/aqw/challenges/ca686137a6a2b6573088e42e.png",
+    localPath: "/images/aqw/challenges/ca686137a6a2b6573088e42e.webp",
+    imagePath: "/images/aqw/challenges/ca686137a6a2b6573088e42e.webp",
     width: 484,
     height: 533,
     sha256: "ca686137a6a2b6573088e42ec459783ca9c920852b81d11efc0dae19216ff027",
@@ -85371,8 +85281,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/236c63492e086e78a718da94.png",
-    imagePath: "/images/aqw/challenges/236c63492e086e78a718da94.png",
+    localPath: "/images/aqw/challenges/236c63492e086e78a718da94.webp",
+    imagePath: "/images/aqw/challenges/236c63492e086e78a718da94.webp",
     width: 448,
     height: 537,
     sha256: "236c63492e086e78a718da94ca28c583e397af9e28ab898cc74dc1d5eecf544c",
@@ -85388,8 +85298,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/4b4353da47b8f1b092218443.png",
-    imagePath: "/images/aqw/challenges/4b4353da47b8f1b092218443.png",
+    localPath: "/images/aqw/challenges/4b4353da47b8f1b092218443.webp",
+    imagePath: "/images/aqw/challenges/4b4353da47b8f1b092218443.webp",
     width: 432,
     height: 513,
     sha256: "4b4353da47b8f1b092218443a7dba47e928740d63089d8458f92850e28c78827",
@@ -85405,8 +85315,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/a05bcd255fa3759609f7802d.png",
-    imagePath: "/images/aqw/challenges/a05bcd255fa3759609f7802d.png",
+    localPath: "/images/aqw/challenges/a05bcd255fa3759609f7802d.webp",
+    imagePath: "/images/aqw/challenges/a05bcd255fa3759609f7802d.webp",
     width: 377,
     height: 510,
     sha256: "a05bcd255fa3759609f7802d7407c57f681d8b4e276d85ae7dbb14930b4f3182",
@@ -85422,8 +85332,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/36cd96ef19f14c750042fddd.png",
-    imagePath: "/images/aqw/challenges/36cd96ef19f14c750042fddd.png",
+    localPath: "/images/aqw/challenges/36cd96ef19f14c750042fddd.webp",
+    imagePath: "/images/aqw/challenges/36cd96ef19f14c750042fddd.webp",
     width: 504,
     height: 482,
     sha256: "36cd96ef19f14c750042fddd2a114af997414ab833ab9d4113cafeb486564046",
@@ -85439,8 +85349,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/d13e1bc53b7aa85b66479207.png",
-    imagePath: "/images/aqw/challenges/d13e1bc53b7aa85b66479207.png",
+    localPath: "/images/aqw/challenges/d13e1bc53b7aa85b66479207.webp",
+    imagePath: "/images/aqw/challenges/d13e1bc53b7aa85b66479207.webp",
     width: 720,
     height: 551,
     sha256: "d13e1bc53b7aa85b6647920718555b9b1eeb5fdb3bd331a7124c76c95fcd38b5",
@@ -85456,8 +85366,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/0acb8f10a04c84aeb771c407.png",
-    imagePath: "/images/aqw/challenges/0acb8f10a04c84aeb771c407.png",
+    localPath: "/images/aqw/challenges/0acb8f10a04c84aeb771c407.webp",
+    imagePath: "/images/aqw/challenges/0acb8f10a04c84aeb771c407.webp",
     width: 421,
     height: 524,
     sha256: "0acb8f10a04c84aeb771c407dfbd06ab83d3161d83e58efba0c3bd6212bb8b8d",
@@ -85473,8 +85383,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/62443bbdf8b3419ec57e05d6.png",
-    imagePath: "/images/aqw/challenges/62443bbdf8b3419ec57e05d6.png",
+    localPath: "/images/aqw/challenges/62443bbdf8b3419ec57e05d6.webp",
+    imagePath: "/images/aqw/challenges/62443bbdf8b3419ec57e05d6.webp",
     width: 779,
     height: 499,
     sha256: "62443bbdf8b3419ec57e05d61b2eab886cc2e89d9dcc07d76219a753e93ad5a8",
@@ -85490,8 +85400,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/cb86558adc556672e233ec2f.png",
-    imagePath: "/images/aqw/challenges/cb86558adc556672e233ec2f.png",
+    localPath: "/images/aqw/challenges/cb86558adc556672e233ec2f.webp",
+    imagePath: "/images/aqw/challenges/cb86558adc556672e233ec2f.webp",
     width: 274,
     height: 481,
     sha256: "cb86558adc556672e233ec2ffd27cd1b4a257e72d961b5e0369f72e668e208dd",
@@ -85507,8 +85417,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/5f1c6e185607d1767cf2fbf9.png",
-    imagePath: "/images/aqw/challenges/5f1c6e185607d1767cf2fbf9.png",
+    localPath: "/images/aqw/challenges/5f1c6e185607d1767cf2fbf9.webp",
+    imagePath: "/images/aqw/challenges/5f1c6e185607d1767cf2fbf9.webp",
     width: 550,
     height: 529,
     sha256: "5f1c6e185607d1767cf2fbf9bdf99c8057346f3192b2e65c09e437f77c985c7f",
@@ -85524,8 +85434,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/5d2d80d17cbb8a2582569a09.png",
-    imagePath: "/images/aqw/challenges/5d2d80d17cbb8a2582569a09.png",
+    localPath: "/images/aqw/challenges/5d2d80d17cbb8a2582569a09.webp",
+    imagePath: "/images/aqw/challenges/5d2d80d17cbb8a2582569a09.webp",
     width: 307,
     height: 483,
     sha256: "5d2d80d17cbb8a2582569a097db49929aa71fe8ef6c0240fc1d416b7da936291",
@@ -85541,8 +85451,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/d754517e922f3189fc98de06.png",
-    imagePath: "/images/aqw/challenges/d754517e922f3189fc98de06.png",
+    localPath: "/images/aqw/challenges/d754517e922f3189fc98de06.webp",
+    imagePath: "/images/aqw/challenges/d754517e922f3189fc98de06.webp",
     width: 402,
     height: 519,
     sha256: "d754517e922f3189fc98de0684199f45bce44c4e151d48f0b8dcbbaff4d2e9a6",
@@ -85558,8 +85468,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/59929db4787876a61e6374fd.png",
-    imagePath: "/images/aqw/challenges/59929db4787876a61e6374fd.png",
+    localPath: "/images/aqw/challenges/59929db4787876a61e6374fd.webp",
+    imagePath: "/images/aqw/challenges/59929db4787876a61e6374fd.webp",
     width: 545,
     height: 509,
     sha256: "59929db4787876a61e6374fdd8298066e111ea231c232efa36bfa41d2089e1c9",
@@ -85575,8 +85485,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/ddb705900e6872dedf9279d7.png",
-    imagePath: "/images/aqw/challenges/ddb705900e6872dedf9279d7.png",
+    localPath: "/images/aqw/challenges/ddb705900e6872dedf9279d7.webp",
+    imagePath: "/images/aqw/challenges/ddb705900e6872dedf9279d7.webp",
     width: 412,
     height: 505,
     sha256: "ddb705900e6872dedf9279d77939e78aad010a3a2cbdbb8dc979bd3f824fb455",
@@ -85592,8 +85502,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/e20e06ee311bcc440f41e9b0.png",
-    imagePath: "/images/aqw/challenges/e20e06ee311bcc440f41e9b0.png",
+    localPath: "/images/aqw/challenges/e20e06ee311bcc440f41e9b0.webp",
+    imagePath: "/images/aqw/challenges/e20e06ee311bcc440f41e9b0.webp",
     width: 321,
     height: 517,
     sha256: "e20e06ee311bcc440f41e9b077d650aec92e4308a3baa2e615e3bbde61052b05",
@@ -85609,8 +85519,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/6c799f0e7ee564c91a1fc419.png",
-    imagePath: "/images/aqw/challenges/6c799f0e7ee564c91a1fc419.png",
+    localPath: "/images/aqw/challenges/6c799f0e7ee564c91a1fc419.webp",
+    imagePath: "/images/aqw/challenges/6c799f0e7ee564c91a1fc419.webp",
     width: 415,
     height: 475,
     sha256: "6c799f0e7ee564c91a1fc419e9e10b0e0a8f005b5f26afbdd034b73f99136e97",
@@ -85626,8 +85536,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/14ae08626668098557daa234.png",
-    imagePath: "/images/aqw/challenges/14ae08626668098557daa234.png",
+    localPath: "/images/aqw/challenges/14ae08626668098557daa234.webp",
+    imagePath: "/images/aqw/challenges/14ae08626668098557daa234.webp",
     width: 477,
     height: 475,
     sha256: "14ae08626668098557daa2344f2b2969e7e86b985883ea44b62d849fd8311c3b",
@@ -85643,8 +85553,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/db6b77ac23de59bd0d269597.png",
-    imagePath: "/images/aqw/challenges/db6b77ac23de59bd0d269597.png",
+    localPath: "/images/aqw/challenges/db6b77ac23de59bd0d269597.webp",
+    imagePath: "/images/aqw/challenges/db6b77ac23de59bd0d269597.webp",
     width: 556,
     height: 453,
     sha256: "db6b77ac23de59bd0d269597960d35e786c8a0fa2793f22e1e8dba3cc9668aa0",
@@ -85660,8 +85570,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/840e1b393a2642bcd26b7564.png",
-    imagePath: "/images/aqw/challenges/840e1b393a2642bcd26b7564.png",
+    localPath: "/images/aqw/challenges/840e1b393a2642bcd26b7564.webp",
+    imagePath: "/images/aqw/challenges/840e1b393a2642bcd26b7564.webp",
     width: 381,
     height: 508,
     sha256: "840e1b393a2642bcd26b75644d26f138a79d95c19c83a31800045a38907055c1",
@@ -85677,8 +85587,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/b40f1ae380a81eaf4bb3c2b6.png",
-    imagePath: "/images/aqw/challenges/b40f1ae380a81eaf4bb3c2b6.png",
+    localPath: "/images/aqw/challenges/b40f1ae380a81eaf4bb3c2b6.webp",
+    imagePath: "/images/aqw/challenges/b40f1ae380a81eaf4bb3c2b6.webp",
     width: 519,
     height: 476,
     sha256: "b40f1ae380a81eaf4bb3c2b67eb21ba6a68d64e2c03b6e7cbe341ff6269bf509",
@@ -85694,8 +85604,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/1512be116fd5da41c72eeafc.png",
-    imagePath: "/images/aqw/challenges/1512be116fd5da41c72eeafc.png",
+    localPath: "/images/aqw/challenges/1512be116fd5da41c72eeafc.webp",
+    imagePath: "/images/aqw/challenges/1512be116fd5da41c72eeafc.webp",
     width: 959,
     height: 480,
     sha256: "1512be116fd5da41c72eeafc27db62f6aaf05a957a10c71489f864592c60b918",
@@ -85711,8 +85621,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/7e6a1f690b0250fe38e9a918.png",
-    imagePath: "/images/aqw/challenges/7e6a1f690b0250fe38e9a918.png",
+    localPath: "/images/aqw/challenges/7e6a1f690b0250fe38e9a918.webp",
+    imagePath: "/images/aqw/challenges/7e6a1f690b0250fe38e9a918.webp",
     width: 294,
     height: 373,
     sha256: "7e6a1f690b0250fe38e9a9183a4b159f28433b5e55f50a3505a7fc778d19bfe0",
@@ -85728,8 +85638,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/1315808b55f49d16c17392a6.png",
-    imagePath: "/images/aqw/challenges/1315808b55f49d16c17392a6.png",
+    localPath: "/images/aqw/challenges/1315808b55f49d16c17392a6.webp",
+    imagePath: "/images/aqw/challenges/1315808b55f49d16c17392a6.webp",
     width: 336,
     height: 573,
     sha256: "1315808b55f49d16c17392a68331b7c182a56c78e974242528cecfc56e3631f4",
@@ -85745,8 +85655,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/64e38b915b188808b96248ae.png",
-    imagePath: "/images/aqw/challenges/64e38b915b188808b96248ae.png",
+    localPath: "/images/aqw/challenges/64e38b915b188808b96248ae.webp",
+    imagePath: "/images/aqw/challenges/64e38b915b188808b96248ae.webp",
     width: 361,
     height: 499,
     sha256: "64e38b915b188808b96248ae83744f64b856cc2ecba250667d5ce70a683b6b96",
@@ -85762,8 +85672,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/7cd238eac8d641706fbed344.png",
-    imagePath: "/images/aqw/challenges/7cd238eac8d641706fbed344.png",
+    localPath: "/images/aqw/challenges/7cd238eac8d641706fbed344.webp",
+    imagePath: "/images/aqw/challenges/7cd238eac8d641706fbed344.webp",
     width: 372,
     height: 423,
     sha256: "7cd238eac8d641706fbed344bd4becaec38da5be79da76e0c5bb43f7b75cc619",
@@ -85779,8 +85689,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/75c6ffc956687ef9b1b43d22.png",
-    imagePath: "/images/aqw/challenges/75c6ffc956687ef9b1b43d22.png",
+    localPath: "/images/aqw/challenges/75c6ffc956687ef9b1b43d22.webp",
+    imagePath: "/images/aqw/challenges/75c6ffc956687ef9b1b43d22.webp",
     width: 697,
     height: 605,
     sha256: "75c6ffc956687ef9b1b43d229c9920a4c82fad9963f695be7715ebc580f9c071",
@@ -85796,8 +85706,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/d4554dcd2cb277b8337d94e3.png",
-    imagePath: "/images/aqw/challenges/d4554dcd2cb277b8337d94e3.png",
+    localPath: "/images/aqw/challenges/d4554dcd2cb277b8337d94e3.webp",
+    imagePath: "/images/aqw/challenges/d4554dcd2cb277b8337d94e3.webp",
     width: 298,
     height: 362,
     sha256: "d4554dcd2cb277b8337d94e3949cccd5a3f0b131a65690c32bf349b6ecf724d8",
@@ -85813,8 +85723,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/eef5448368277d1f474ee50c.png",
-    imagePath: "/images/aqw/challenges/eef5448368277d1f474ee50c.png",
+    localPath: "/images/aqw/challenges/eef5448368277d1f474ee50c.webp",
+    imagePath: "/images/aqw/challenges/eef5448368277d1f474ee50c.webp",
     width: 260,
     height: 456,
     sha256: "eef5448368277d1f474ee50c20c9fca15541dcbda8363df842c878df017767a0",
@@ -85830,8 +85740,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/63b8033f0a53f7181f80ffd3.png",
-    imagePath: "/images/aqw/challenges/63b8033f0a53f7181f80ffd3.png",
+    localPath: "/images/aqw/challenges/63b8033f0a53f7181f80ffd3.webp",
+    imagePath: "/images/aqw/challenges/63b8033f0a53f7181f80ffd3.webp",
     width: 606,
     height: 484,
     sha256: "63b8033f0a53f7181f80ffd3adf03422aac80c39bece12557cb79b8d2afe35d2",
@@ -85847,8 +85757,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/019377039011992056217b36.png",
-    imagePath: "/images/aqw/challenges/019377039011992056217b36.png",
+    localPath: "/images/aqw/challenges/019377039011992056217b36.webp",
+    imagePath: "/images/aqw/challenges/019377039011992056217b36.webp",
     width: 274,
     height: 482,
     sha256: "019377039011992056217b36e592ce25668ac6e48d3de59c595dbb7dc1ff5432",
@@ -85864,8 +85774,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/d7499c03aab8efa5a92787ee.png",
-    imagePath: "/images/aqw/challenges/d7499c03aab8efa5a92787ee.png",
+    localPath: "/images/aqw/challenges/d7499c03aab8efa5a92787ee.webp",
+    imagePath: "/images/aqw/challenges/d7499c03aab8efa5a92787ee.webp",
     width: 764,
     height: 514,
     sha256: "d7499c03aab8efa5a92787ee664101c18ad83f401c9264ff3721ef9459314a76",
@@ -85881,8 +85791,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/a27957e9cc29cc09692829be.png",
-    imagePath: "/images/aqw/challenges/a27957e9cc29cc09692829be.png",
+    localPath: "/images/aqw/challenges/a27957e9cc29cc09692829be.webp",
+    imagePath: "/images/aqw/challenges/a27957e9cc29cc09692829be.webp",
     width: 442,
     height: 474,
     sha256: "a27957e9cc29cc09692829be4a52369f39bb7ad9e1b0acea3d657c0b9e17cd4a",
@@ -85898,8 +85808,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/2c6b32cd199d9ce3fc979bf1.png",
-    imagePath: "/images/aqw/challenges/2c6b32cd199d9ce3fc979bf1.png",
+    localPath: "/images/aqw/challenges/2c6b32cd199d9ce3fc979bf1.webp",
+    imagePath: "/images/aqw/challenges/2c6b32cd199d9ce3fc979bf1.webp",
     width: 362,
     height: 410,
     sha256: "2c6b32cd199d9ce3fc979bf1fe65ea95878206ef7902946ace8904d4ff3f273f",
@@ -85915,8 +85825,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/ff41efa20631783374d98030.png",
-    imagePath: "/images/aqw/challenges/ff41efa20631783374d98030.png",
+    localPath: "/images/aqw/challenges/ff41efa20631783374d98030.webp",
+    imagePath: "/images/aqw/challenges/ff41efa20631783374d98030.webp",
     width: 588,
     height: 440,
     sha256: "ff41efa20631783374d980301d6190edef214e0f0c260b2bfc1453de43b64407",
@@ -85932,8 +85842,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/c5655679855e1cba583da9b1.png",
-    imagePath: "/images/aqw/challenges/c5655679855e1cba583da9b1.png",
+    localPath: "/images/aqw/challenges/c5655679855e1cba583da9b1.webp",
+    imagePath: "/images/aqw/challenges/c5655679855e1cba583da9b1.webp",
     width: 468,
     height: 418,
     sha256: "c5655679855e1cba583da9b10b29712bdfb98c588f07231e2ff7ab999725eb23",
@@ -85949,8 +85859,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/09b61aa7d918b50922edd256.png",
-    imagePath: "/images/aqw/challenges/09b61aa7d918b50922edd256.png",
+    localPath: "/images/aqw/challenges/09b61aa7d918b50922edd256.webp",
+    imagePath: "/images/aqw/challenges/09b61aa7d918b50922edd256.webp",
     width: 459,
     height: 397,
     sha256: "09b61aa7d918b50922edd256800d1b0aa733508366656ed362258d4fce7575d9",
@@ -85966,8 +85876,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/4cc41fe65250f8ed5906c2f7.png",
-    imagePath: "/images/aqw/challenges/4cc41fe65250f8ed5906c2f7.png",
+    localPath: "/images/aqw/challenges/4cc41fe65250f8ed5906c2f7.webp",
+    imagePath: "/images/aqw/challenges/4cc41fe65250f8ed5906c2f7.webp",
     width: 816,
     height: 396,
     sha256: "4cc41fe65250f8ed5906c2f7e2c4945e8cd99cb12eea617e2f663477ce40943b",
@@ -85983,8 +85893,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/46a53836cfc914e70cc79742.png",
-    imagePath: "/images/aqw/challenges/46a53836cfc914e70cc79742.png",
+    localPath: "/images/aqw/challenges/46a53836cfc914e70cc79742.webp",
+    imagePath: "/images/aqw/challenges/46a53836cfc914e70cc79742.webp",
     width: 310,
     height: 532,
     sha256: "46a53836cfc914e70cc797428e5184cc9483b7960b53b31d823cfb4c4c0f49ff",
@@ -86000,8 +85910,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/380842ff723385757ffb7e1c.png",
-    imagePath: "/images/aqw/challenges/380842ff723385757ffb7e1c.png",
+    localPath: "/images/aqw/challenges/380842ff723385757ffb7e1c.webp",
+    imagePath: "/images/aqw/challenges/380842ff723385757ffb7e1c.webp",
     width: 442,
     height: 432,
     sha256: "380842ff723385757ffb7e1c06990c5713c34632f632271dc51b85b6c0d34e28",
@@ -86017,8 +85927,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/e93a5899a26c3d77306bccb5.png",
-    imagePath: "/images/aqw/challenges/e93a5899a26c3d77306bccb5.png",
+    localPath: "/images/aqw/challenges/e93a5899a26c3d77306bccb5.webp",
+    imagePath: "/images/aqw/challenges/e93a5899a26c3d77306bccb5.webp",
     width: 434,
     height: 544,
     sha256: "e93a5899a26c3d77306bccb52340d09f9ad4d3f477b1a6928b04da84e4e6bb55",
@@ -86034,8 +85944,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/39fa5057bef67497a0d5134a.png",
-    imagePath: "/images/aqw/challenges/39fa5057bef67497a0d5134a.png",
+    localPath: "/images/aqw/challenges/39fa5057bef67497a0d5134a.webp",
+    imagePath: "/images/aqw/challenges/39fa5057bef67497a0d5134a.webp",
     width: 958,
     height: 506,
     sha256: "39fa5057bef67497a0d5134ab1d91b53015058adb899646c8fe87b5ed89a8b0e",
@@ -86051,8 +85961,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/4d0fe7ba9c10bb315836d733.png",
-    imagePath: "/images/aqw/challenges/4d0fe7ba9c10bb315836d733.png",
+    localPath: "/images/aqw/challenges/4d0fe7ba9c10bb315836d733.webp",
+    imagePath: "/images/aqw/challenges/4d0fe7ba9c10bb315836d733.webp",
     width: 356,
     height: 528,
     sha256: "4d0fe7ba9c10bb315836d733a8fa006a0477ec63dc788efd3eb9dc9e17e49c1e",
@@ -86068,8 +85978,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/ece794503462dfda26c9118a.png",
-    imagePath: "/images/aqw/challenges/ece794503462dfda26c9118a.png",
+    localPath: "/images/aqw/challenges/ece794503462dfda26c9118a.webp",
+    imagePath: "/images/aqw/challenges/ece794503462dfda26c9118a.webp",
     width: 692,
     height: 442,
     sha256: "ece794503462dfda26c9118a942eb4007e66b0d3e0a226ee65fcb7c4ea992025",
@@ -86085,8 +85995,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/6c7ec6cd3b9f54f525a985bf.png",
-    imagePath: "/images/aqw/challenges/6c7ec6cd3b9f54f525a985bf.png",
+    localPath: "/images/aqw/challenges/6c7ec6cd3b9f54f525a985bf.webp",
+    imagePath: "/images/aqw/challenges/6c7ec6cd3b9f54f525a985bf.webp",
     width: 532,
     height: 524,
     sha256: "6c7ec6cd3b9f54f525a985bfdc3e1eb793c00f8138084796827c5693be791e54",
@@ -86102,8 +86012,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/990aba45cb82b5883c483910.png",
-    imagePath: "/images/aqw/challenges/990aba45cb82b5883c483910.png",
+    localPath: "/images/aqw/challenges/990aba45cb82b5883c483910.webp",
+    imagePath: "/images/aqw/challenges/990aba45cb82b5883c483910.webp",
     width: 832,
     height: 599,
     sha256: "990aba45cb82b5883c4839103f6c0452000f778982f473faedb4d9334e9f3962",
@@ -86119,8 +86029,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/b53192aa784de738d0cb89e7.png",
-    imagePath: "/images/aqw/challenges/b53192aa784de738d0cb89e7.png",
+    localPath: "/images/aqw/challenges/b53192aa784de738d0cb89e7.webp",
+    imagePath: "/images/aqw/challenges/b53192aa784de738d0cb89e7.webp",
     width: 414,
     height: 362,
     sha256: "b53192aa784de738d0cb89e70cc3c38d791f9d4dd3e02a2e6edb47707b65a0cf",
@@ -86136,8 +86046,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/ceb9ac113564d30a922812c3.png",
-    imagePath: "/images/aqw/challenges/ceb9ac113564d30a922812c3.png",
+    localPath: "/images/aqw/challenges/ceb9ac113564d30a922812c3.webp",
+    imagePath: "/images/aqw/challenges/ceb9ac113564d30a922812c3.webp",
     width: 869,
     height: 433,
     sha256: "ceb9ac113564d30a922812c351c58f430957e3bb75900c2f46d1906fe1de6de9",
@@ -86153,8 +86063,8 @@ var assets_default2 = [
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageStatus: "approved",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/f259bcbcc0de0b324f774509.png",
-    imagePath: "/images/aqw/challenges/f259bcbcc0de0b324f774509.png",
+    localPath: "/images/aqw/challenges/f259bcbcc0de0b324f774509.webp",
+    imagePath: "/images/aqw/challenges/f259bcbcc0de0b324f774509.webp",
     width: 462,
     height: 443,
     sha256: "f259bcbcc0de0b324f774509b22714dbb4d5b687136d4b09f816471ae51964fc",
@@ -86163,7 +86073,7 @@ var assets_default2 = [
     originalImageUrl: "https://i.imgur.com/NQU49GR.png"
   },
   {
-    imagePath: "/images/aqw/challenges/9b189746293ac1c1701bf155.png",
+    imagePath: "/images/aqw/challenges/9b189746293ac1c1701bf155.webp",
     width: 506,
     height: 530,
     sha256: "9b189746293ac1c1701bf155faa25e3431f023dd90d9353ba535ec52abf8d916",
@@ -86177,10 +86087,10 @@ var assets_default2 = [
     entity: "dawn-knight",
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/9b189746293ac1c1701bf155.png"
+    localPath: "/images/aqw/challenges/9b189746293ac1c1701bf155.webp"
   },
   {
-    imagePath: "/images/aqw/challenges/50a43ffe7311a38c8faaaf36.png",
+    imagePath: "/images/aqw/challenges/50a43ffe7311a38c8faaaf36.webp",
     width: 399,
     height: 535,
     sha256: "50a43ffe7311a38c8faaaf3633884799dd76c7e274d615a36b4f0f7344991adc",
@@ -86194,10 +86104,10 @@ var assets_default2 = [
     entity: "hollow-solstice",
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/50a43ffe7311a38c8faaaf36.png"
+    localPath: "/images/aqw/challenges/50a43ffe7311a38c8faaaf36.webp"
   },
   {
-    imagePath: "/images/aqw/challenges/2a58d469ec25f7c7d52661a7.png",
+    imagePath: "/images/aqw/challenges/2a58d469ec25f7c7d52661a7.webp",
     width: 375,
     height: 387,
     sha256: "2a58d469ec25f7c7d52661a738cc4b8515fb40fb049e17f1ee5d8ca99501e731",
@@ -86211,10 +86121,10 @@ var assets_default2 = [
     entity: "fallen-star-2",
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/2a58d469ec25f7c7d52661a7.png"
+    localPath: "/images/aqw/challenges/2a58d469ec25f7c7d52661a7.webp"
   },
   {
-    imagePath: "/images/aqw/challenges/85f6a87bb422feeb32e614f2.png",
+    imagePath: "/images/aqw/challenges/85f6a87bb422feeb32e614f2.webp",
     width: 435,
     height: 464,
     sha256: "85f6a87bb422feeb32e614f27c91f88787f07dc528fb8d4feaae62fc455db75a",
@@ -86228,10 +86138,10 @@ var assets_default2 = [
     entity: "imprisoned-fairy",
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/85f6a87bb422feeb32e614f2.png"
+    localPath: "/images/aqw/challenges/85f6a87bb422feeb32e614f2.webp"
   },
   {
-    imagePath: "/images/aqw/challenges/302e44ee534f1ba71f6134c5.png",
+    imagePath: "/images/aqw/challenges/302e44ee534f1ba71f6134c5.webp",
     width: 384,
     height: 557,
     sha256: "302e44ee534f1ba71f6134c54eb7d026757c708b15f9a2c05e8637a461efdd62",
@@ -86245,10 +86155,10 @@ var assets_default2 = [
     entity: "key-of-sholemoh",
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/302e44ee534f1ba71f6134c5.png"
+    localPath: "/images/aqw/challenges/302e44ee534f1ba71f6134c5.webp"
   },
   {
-    imagePath: "/images/aqw/challenges/1d5edb9189284f980e89f9be.png",
+    imagePath: "/images/aqw/challenges/1d5edb9189284f980e89f9be.webp",
     width: 372,
     height: 378,
     sha256: "1d5edb9189284f980e89f9bed02c725c240fed9d6175811c6070c621e3e687d7",
@@ -86262,10 +86172,10 @@ var assets_default2 = [
     entity: "fames",
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/1d5edb9189284f980e89f9be.png"
+    localPath: "/images/aqw/challenges/1d5edb9189284f980e89f9be.webp"
   },
   {
-    imagePath: "/images/aqw/challenges/a57f09193ab9a86345b50e42.png",
+    imagePath: "/images/aqw/challenges/a57f09193ab9a86345b50e42.webp",
     width: 471,
     height: 448,
     sha256: "a57f09193ab9a86345b50e42f2540dfc3c486ddd35b6e6602ac5d8f74bc99be2",
@@ -86279,10 +86189,10 @@ var assets_default2 = [
     entity: "mors",
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/a57f09193ab9a86345b50e42.png"
+    localPath: "/images/aqw/challenges/a57f09193ab9a86345b50e42.webp"
   },
   {
-    imagePath: "/images/aqw/challenges/4d9ecec7ef50ca3ee47fd18d.png",
+    imagePath: "/images/aqw/challenges/4d9ecec7ef50ca3ee47fd18d.webp",
     width: 418,
     height: 530,
     sha256: "4d9ecec7ef50ca3ee47fd18d0d1695ef95f13361035fa666d18096ea8dd1efdb",
@@ -86296,10 +86206,10 @@ var assets_default2 = [
     entity: "salek-sprayer",
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/4d9ecec7ef50ca3ee47fd18d.png"
+    localPath: "/images/aqw/challenges/4d9ecec7ef50ca3ee47fd18d.webp"
   },
   {
-    imagePath: "/images/aqw/challenges/a1285e6f6fd98de0be440438.png",
+    imagePath: "/images/aqw/challenges/a1285e6f6fd98de0be440438.webp",
     width: 622,
     height: 330,
     sha256: "a1285e6f6fd98de0be44043898650ddca74330b88323f9e8b77e164e71d698ab",
@@ -86313,7 +86223,7 @@ var assets_default2 = [
     entity: "sarah-the-nerfkitten",
     credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
     usageNote: "Sole Monster artwork on the exact stat page",
-    localPath: "/images/aqw/challenges/a1285e6f6fd98de0be440438.png"
+    localPath: "/images/aqw/challenges/a1285e6f6fd98de0be440438.webp"
   }
 ];
 
@@ -86568,7 +86478,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/class-skills/archpaladin-ap-skill-1-icon.png",
+    imagePath: "/images/aqw/class-skills/archpaladin-ap-skill-1-icon.webp",
     originalImageUrl: "https://aqwwiki.wdfiles.com/local--files/image-tags/Auto_Attack.png",
     authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC",
     verifiedAt: "2026-11-07",
@@ -86612,7 +86522,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/class-skills/archpaladin-ap-skill-2-icon.png",
+    imagePath: "/images/aqw/class-skills/archpaladin-ap-skill-2-icon.webp",
     originalImageUrl: "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill218.png",
     authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC",
     verifiedAt: "2026-11-07",
@@ -86656,7 +86566,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/class-skills/archpaladin-ap-skill-3-icon.png",
+    imagePath: "/images/aqw/class-skills/archpaladin-ap-skill-3-icon.webp",
     originalImageUrl: "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill219.png",
     authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC",
     verifiedAt: "2026-11-07",
@@ -86700,7 +86610,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/class-skills/archpaladin-ap-skill-4-icon.png",
+    imagePath: "/images/aqw/class-skills/archpaladin-ap-skill-4-icon.webp",
     originalImageUrl: "https://aqwwiki.wdfiles.com/local--files/classes-skills/Skill220.png",
     authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC",
     verifiedAt: "2026-11-07",
@@ -86772,7 +86682,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/class-skills/archpaladin-ap-passive-1-icon.png",
+    imagePath: "/images/aqw/class-skills/archpaladin-ap-passive-1-icon.webp",
     originalImageUrl: "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
     authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC",
     verifiedAt: "2026-11-07",
@@ -86816,7 +86726,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/class-skills/archpaladin-ap-passive-1-icon.png",
+    imagePath: "/images/aqw/class-skills/archpaladin-ap-passive-1-icon.webp",
     originalImageUrl: "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
     authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC",
     verifiedAt: "2026-11-07",
@@ -86860,7 +86770,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/class-skills/archpaladin-ap-passive-1-icon.png",
+    imagePath: "/images/aqw/class-skills/archpaladin-ap-passive-1-icon.webp",
     originalImageUrl: "https://aqwwiki.wdfiles.com/local--files/image-tags/Passive_Skill.png",
     authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC",
     verifiedAt: "2026-11-07",
@@ -86906,7 +86816,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/classes/class-archpaladin-ap.png",
+    imagePath: "/images/aqw/classes/class-archpaladin-ap.webp",
     originalImageUrl: "https://i.imgur.com/lqq9RWF.png",
     authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC",
     verifiedAt: "2026-11-07",
@@ -91154,7 +91064,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/ultra-bosses/ultra-ezrajal-portrait.png",
+    imagePath: "/images/aqw/ultra-bosses/ultra-ezrajal-portrait.webp",
     originalImageUrl: "https://i.imgur.com/XynsWFk.png",
     authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC; ngu\u1ED3n \u1EA3nh ng\u01B0\u1EDDi d\xF9ng ch\u1EC9 \u0111\u1ECBnh: Vietnam Collector",
     verifiedAt: "2026-11-07",
@@ -91209,7 +91119,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/ultra-bosses/ultra-warden-boss-0.png",
+    imagePath: "/images/aqw/ultra-bosses/ultra-warden-boss-0.webp",
     originalImageUrl: "https://i.imgur.com/OT8aKxQ.png",
     authorOrCredit: "AdventureQuest Worlds game graphics \xA9 Artix Entertainment LLC; AQW Wiki contributors (CC BY-SA 3.0 page).",
     verifiedAt: "2026-11-08",
@@ -91267,7 +91177,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/ultra-bosses/ultra-engineer-boss-0.png",
+    imagePath: "/images/aqw/ultra-bosses/ultra-engineer-boss-0.webp",
     originalImageUrl: "https://i.imgur.com/5nA2bzC.png",
     authorOrCredit: "AdventureQuest Worlds game graphics \xA9 Artix Entertainment LLC; AQW Wiki contributors (CC BY-SA 3.0 page).",
     verifiedAt: "2026-11-08",
@@ -91325,7 +91235,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/ultra-bosses/ultra-tyndarius-boss-0.png",
+    imagePath: "/images/aqw/ultra-bosses/ultra-tyndarius-boss-0.webp",
     originalImageUrl: "https://imgur.com/DHcUlqt.png",
     authorOrCredit: "AdventureQuest Worlds game graphics \xA9 Artix Entertainment LLC; AQW Wiki contributors (CC BY-SA 3.0 page).",
     verifiedAt: "2026-11-08",
@@ -91383,7 +91293,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/ultra-bosses/ultra-dage-boss-reviewed.png",
+    imagePath: "/images/aqw/ultra-bosses/ultra-dage-boss-reviewed.webp",
     originalImageUrl: "https://imgur.com/zWsbpo2.png",
     authorOrCredit: "AdventureQuest Worlds game graphics \xA9 Artix Entertainment LLC; AQW Wiki contributors (CC BY-SA 3.0 page).",
     verifiedAt: "2026-11-08",
@@ -91441,7 +91351,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/ultra-bosses/ultra-nulgath-boss-reviewed.png",
+    imagePath: "/images/aqw/ultra-bosses/ultra-nulgath-boss-reviewed.webp",
     originalImageUrl: "https://i.imgur.com/GdeB3eq.png",
     authorOrCredit: "AdventureQuest Worlds game graphics \xA9 Artix Entertainment LLC; AQW Wiki contributors (CC BY-SA 3.0 page).",
     verifiedAt: "2026-11-08",
@@ -91499,7 +91409,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/ultra-bosses/ultra-drago-boss-0.png",
+    imagePath: "/images/aqw/ultra-bosses/ultra-drago-boss-0.webp",
     originalImageUrl: "https://imgur.com/iGMPbvQ.png",
     authorOrCredit: "AdventureQuest Worlds game graphics \xA9 Artix Entertainment LLC; AQW Wiki contributors (CC BY-SA 3.0 page).",
     verifiedAt: "2026-11-08",
@@ -91557,7 +91467,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/ultra-bosses/ultra-speaker-boss-0.png",
+    imagePath: "/images/aqw/ultra-bosses/ultra-speaker-boss-0.webp",
     originalImageUrl: "https://i.imgur.com/Ons3QgA.png",
     authorOrCredit: "AdventureQuest Worlds game graphics \xA9 Artix Entertainment LLC; AQW Wiki contributors (CC BY-SA 3.0 page).",
     verifiedAt: "2026-11-08",
@@ -91877,7 +91787,7 @@ var aqw_assets_default = [
     candidateImages: [],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/equipment/necrotic-blade-of-the-underworld.png",
+    imagePath: "/images/aqw/equipment/necrotic-blade-of-the-underworld.webp",
     originalImageUrl: "https://i.imgur.com/OFIZBff.png",
     authorOrCredit: "AdventureQuest Worlds game graphics \xA9 Artix Entertainment LLC; AQW Wiki contributors.",
     verifiedAt: "2026-11-08",
@@ -91913,7 +91823,7 @@ var aqw_assets_default = [
     candidateImages: [],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/equipment/empowered-undead-champion.png",
+    imagePath: "/images/aqw/equipment/empowered-undead-champion.webp",
     originalImageUrl: "http://i.imgur.com/9gSlmFt.png",
     authorOrCredit: "AdventureQuest Worlds game graphics \xA9 Artix Entertainment LLC; AQW Wiki contributors.",
     verifiedAt: "2026-11-08",
@@ -91955,7 +91865,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/weapons/item-apotheosis.png",
+    imagePath: "/images/aqw/weapons/item-apotheosis.webp",
     originalImageUrl: "https://i.imgur.com/rRfCTkM.png",
     authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC; ngu\u1ED3n \u1EA3nh ng\u01B0\u1EDDi d\xF9ng ch\u1EC9 \u0111\u1ECBnh: Vietnam Collector",
     verifiedAt: "2026-11-07",
@@ -92043,7 +91953,7 @@ var aqw_assets_default = [
     imageRole: "portrait",
     sourcePage: "https://aqwwiki.wikidot.com/attack-drone",
     originalImageUrl: "https://i.imgur.com/jQafUbR.png",
-    imagePath: "/images/aqw/ultra-bosses/ultra-engineer-attack-drone-0.png",
+    imagePath: "/images/aqw/ultra-bosses/ultra-engineer-attack-drone-0.webp",
     candidatePath: "content-sources/v678/ultra-engineer-attack-drone-0.png",
     width: 357,
     height: 541,
@@ -92087,7 +91997,7 @@ var aqw_assets_default = [
     imageRole: "portrait",
     sourcePage: "https://aqwwiki.wikidot.com/defense-drone",
     originalImageUrl: "https://i.imgur.com/D663ct4.png",
-    imagePath: "/images/aqw/ultra-bosses/ultra-engineer-defense-drone-0.png",
+    imagePath: "/images/aqw/ultra-bosses/ultra-engineer-defense-drone-0.webp",
     candidatePath: "content-sources/v678/ultra-engineer-defense-drone-0.png",
     width: 326,
     height: 531,
@@ -92131,7 +92041,7 @@ var aqw_assets_default = [
     imageRole: "portrait",
     sourcePage: "https://aqwwiki.wikidot.com/ultra-fire-orb-monster",
     originalImageUrl: "https://imgur.com/Xyv3Pq3.png",
-    imagePath: "/images/aqw/ultra-bosses/ultra-tyndarius-orb-0.png",
+    imagePath: "/images/aqw/ultra-bosses/ultra-tyndarius-orb-0.webp",
     candidatePath: "content-sources/v678/ultra-tyndarius-orb-0.png",
     width: 285,
     height: 249,
@@ -92175,7 +92085,7 @@ var aqw_assets_default = [
     imageRole: "portrait",
     sourcePage: "https://aqwwiki.wikidot.com/overfiend-blade",
     originalImageUrl: "https://i.imgur.com/BCcj538.png",
-    imagePath: "/images/aqw/ultra-bosses/ultra-nulgath-overfiend-blade-reviewed.png",
+    imagePath: "/images/aqw/ultra-bosses/ultra-nulgath-overfiend-blade-reviewed.webp",
     candidatePath: "content-sources/v678/ultra-nulgath-overfiend-blade-reviewed.png",
     width: 230,
     height: 561,
@@ -92219,7 +92129,7 @@ var aqw_assets_default = [
     imageRole: "portrait",
     sourcePage: "https://aqwwiki.wikidot.com/bowmaster-algie",
     originalImageUrl: "https://imgur.com/9CCWCqn.png",
-    imagePath: "/images/aqw/ultra-bosses/ultra-drago-algie-0.png",
+    imagePath: "/images/aqw/ultra-bosses/ultra-drago-algie-0.webp",
     candidatePath: "content-sources/v678/ultra-drago-algie-0.png",
     width: 499,
     height: 478,
@@ -92263,7 +92173,7 @@ var aqw_assets_default = [
     imageRole: "portrait",
     sourcePage: "https://aqwwiki.wikidot.com/executioner-dene",
     originalImageUrl: "https://imgur.com/xIxGEbc.png",
-    imagePath: "/images/aqw/ultra-bosses/ultra-drago-dene-0.png",
+    imagePath: "/images/aqw/ultra-bosses/ultra-drago-dene-0.webp",
     candidatePath: "content-sources/v678/ultra-drago-dene-0.png",
     width: 570,
     height: 507,
@@ -92307,7 +92217,7 @@ var aqw_assets_default = [
     imageRole: "equipment",
     sourcePage: "https://aqwwiki.wikidot.com/infernal-flame-khopesh",
     originalImageUrl: "https://imgur.com/RSJfJG1.png",
-    imagePath: "/images/aqw/equipment/infernal-flame-khopesh.png",
+    imagePath: "/images/aqw/equipment/infernal-flame-khopesh.webp",
     candidatePath: "content-sources/v9/infernal-flame-khopesh.png",
     width: 657,
     height: 352,
@@ -92332,7 +92242,7 @@ var aqw_assets_default = [
     imageRole: "equipment",
     sourcePage: "https://aqwwiki.wikidot.com/sin-of-the-abyss",
     originalImageUrl: "https://i.imgur.com/CRgXcD9.png",
-    imagePath: "/images/aqw/equipment/sin-of-the-abyss.png",
+    imagePath: "/images/aqw/equipment/sin-of-the-abyss.webp",
     candidatePath: "content-sources/v9/sin-of-the-abyss.png",
     width: 825,
     height: 313,
@@ -92357,7 +92267,7 @@ var aqw_assets_default = [
     imageRole: "equipment",
     sourcePage: "https://aqwwiki.wikidot.com/drago-s-royal-guard",
     originalImageUrl: "https://imgur.com/HbI8ShN.png",
-    imagePath: "/images/aqw/equipment/drago-s-royal-guard.png",
+    imagePath: "/images/aqw/equipment/drago-s-royal-guard.webp",
     candidatePath: "content-sources/v9/drago-s-royal-guard.png",
     width: 330,
     height: 592,
@@ -92382,7 +92292,7 @@ var aqw_assets_default = [
     imageRole: "equipment",
     sourcePage: "https://aqwwiki.wikidot.com/malgor-s-shadowflame-blade",
     originalImageUrl: "https://i.imgur.com/4fknVeI.png",
-    imagePath: "/images/aqw/equipment/malgor-s-shadowflame-blade.png",
+    imagePath: "/images/aqw/equipment/malgor-s-shadowflame-blade.webp",
     candidatePath: "content-sources/v9/malgor-s-shadowflame-blade.png",
     width: 844,
     height: 324,
@@ -92407,7 +92317,7 @@ var aqw_assets_default = [
     imageRole: "equipment",
     sourcePage: "https://aqwwiki.wikidot.com/dual-exalted-apotheosis",
     originalImageUrl: "https://i.imgur.com/4t1HNK9.png",
-    imagePath: "/images/aqw/equipment/dual-exalted-apotheosis.png",
+    imagePath: "/images/aqw/equipment/dual-exalted-apotheosis.webp",
     candidatePath: "content-sources/v9/dual-exalted-apotheosis.png",
     width: 717,
     height: 392,
@@ -92432,7 +92342,7 @@ var aqw_assets_default = [
     imageRole: "equipment",
     sourcePage: "https://aqwwiki.wikidot.com/exalted-duality",
     originalImageUrl: "https://imgur.com/18qhdiw.png",
-    imagePath: "/images/aqw/equipment/exalted-duality.png",
+    imagePath: "/images/aqw/equipment/exalted-duality.webp",
     candidatePath: "content-sources/v9/exalted-duality.png",
     width: 851,
     height: 526,
@@ -92458,7 +92368,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/god-of-the-depths",
     originalImageUrl: "https://i.imgur.com/unFk86E.png",
     candidatePath: "content-sources/recovery/challenge-god-of-the-depths.png",
-    imagePath: "/images/aqw/ultra-bosses/challenge-god-of-the-depths.png",
+    imagePath: "/images/aqw/ultra-bosses/challenge-god-of-the-depths.webp",
     width: 848,
     height: 384,
     fileHash: "07330d8d16236540f69ec699c9be463dbd291e816fb89475fd8fab8f11816c40",
@@ -92483,7 +92393,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/sacrosanct-tendril",
     originalImageUrl: "https://i.imgur.com/wpqb1k8.png",
     candidatePath: "content-sources/recovery/challenge-god-of-the-depths-add.png",
-    imagePath: "/images/aqw/ultra-bosses/challenge-god-of-the-depths-add.png",
+    imagePath: "/images/aqw/ultra-bosses/challenge-god-of-the-depths-add.webp",
     width: 330,
     height: 576,
     fileHash: "16a34504e09e70e5955ed8e3512b58ea54586baafb926e83f798d8ba87d63d9b",
@@ -92508,7 +92418,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/kolr-usurper-of-flames",
     originalImageUrl: "https://i.imgur.com/cpDNEYC.png",
     candidatePath: "content-sources/recovery/challenge-kolr-usurper-of-flames.png",
-    imagePath: "/images/aqw/ultra-bosses/challenge-kolr-usurper-of-flames.png",
+    imagePath: "/images/aqw/ultra-bosses/challenge-kolr-usurper-of-flames.webp",
     width: 578,
     height: 584,
     fileHash: "89bee9f8a5e653ff9c609f3ac7669f6d41f5ba16a1ab32cd0e3737628863e29a",
@@ -92533,7 +92443,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/astral-empyrean",
     originalImageUrl: "https://i.imgur.com/OEQFoqJ.png",
     candidatePath: "content-sources/recovery/challenge-astral-empyrean.png",
-    imagePath: "/images/aqw/ultra-bosses/challenge-astral-empyrean.png",
+    imagePath: "/images/aqw/ultra-bosses/challenge-astral-empyrean.webp",
     width: 668,
     height: 530,
     fileHash: "bc84b2f1cec009dff159e528d4bb13f1eaddec8eafd13884f4ebc7a61ffef544",
@@ -92558,7 +92468,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/champion-drakath-monster",
     originalImageUrl: "https://imgur.com/aYr37HB.png",
     candidatePath: "content-sources/recovery/challenge-champion-drakath.png",
-    imagePath: "/images/aqw/ultra-bosses/challenge-champion-drakath.png",
+    imagePath: "/images/aqw/ultra-bosses/challenge-champion-drakath.webp",
     width: 716,
     height: 518,
     fileHash: "356127fc3147c8dc7745aecca6f826eddb1dd072217f5c05f537248dc3a17357",
@@ -92583,7 +92493,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/darkon-the-conductor",
     originalImageUrl: "https://i.imgur.com/hLe6GMx.png",
     candidatePath: "content-sources/recovery/challenge-darkon-the-conductor.png",
-    imagePath: "/images/aqw/ultra-bosses/challenge-darkon-the-conductor.png",
+    imagePath: "/images/aqw/ultra-bosses/challenge-darkon-the-conductor.webp",
     width: 519,
     height: 542,
     fileHash: "88fd3f45848e94fb7f146c50c29c9dbeec22eeb5e448f55cbb8b0d0ed8e58373",
@@ -92608,7 +92518,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/gramiel-the-graceful",
     originalImageUrl: "https://i.imgur.com/PS5HxB3.png",
     candidatePath: "content-sources/recovery/challenge-gramiel-the-graceful.png",
-    imagePath: "/images/aqw/ultra-bosses/challenge-gramiel-the-graceful.png",
+    imagePath: "/images/aqw/ultra-bosses/challenge-gramiel-the-graceful.webp",
     width: 441,
     height: 564,
     fileHash: "2e370809c0abf30641b20ba7cce15d2cc1845da355d2c42e5a31c25123528d62",
@@ -92633,7 +92543,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/grace-crystal",
     originalImageUrl: "https://i.imgur.com/blhfgVo.png",
     candidatePath: "content-sources/recovery/challenge-gramiel-the-graceful-add.png",
-    imagePath: "/images/aqw/ultra-bosses/challenge-gramiel-the-graceful-add.png",
+    imagePath: "/images/aqw/ultra-bosses/challenge-gramiel-the-graceful-add.webp",
     width: 373,
     height: 561,
     fileHash: "2461c74144191841ea13b80a2583f7a76866ba9ebe8ba2177b34981de02df8b0",
@@ -92658,7 +92568,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/kasuko",
     originalImageUrl: "https://i.imgur.com/6qs2TdC.png",
     candidatePath: "content-sources/recovery/challenge-kasuko.png",
-    imagePath: "/images/aqw/ultra-bosses/challenge-kasuko.png",
+    imagePath: "/images/aqw/ultra-bosses/challenge-kasuko.webp",
     width: 676,
     height: 554,
     fileHash: "369979c63a5e81eed7cc9e02206b07e467ac811869b5767b97b977d909ede020",
@@ -92683,7 +92593,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/whirlpool",
     originalImageUrl: "https://i.imgur.com/aOpJVan.png",
     candidatePath: "content-sources/recovery/challenge-kasuko-add.png",
-    imagePath: "/images/aqw/ultra-bosses/challenge-kasuko-add.png",
+    imagePath: "/images/aqw/ultra-bosses/challenge-kasuko-add.webp",
     width: 388,
     height: 294,
     fileHash: "0f59c97d0de2eee98ea54d775efe0db1bb953fcef4cf8a8fa8cbf8b8ac94bb42",
@@ -92708,7 +92618,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/batara-kala",
     originalImageUrl: "https://i.imgur.com/eRzOXhd.png",
     candidatePath: "content-sources/recovery/challenge-batara-kala.png",
-    imagePath: "/images/aqw/ultra-bosses/challenge-batara-kala.png",
+    imagePath: "/images/aqw/ultra-bosses/challenge-batara-kala.webp",
     width: 678,
     height: 566,
     fileHash: "16f162ee67d57d370a51ce8ff36dc5903086878b48b94dae367307e5a05b7672",
@@ -92733,7 +92643,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/ultra-iara-monster",
     originalImageUrl: "https://i.imgur.com/RVVLVcv.png",
     candidatePath: "content-sources/recovery/challenge-ultra-iara.png",
-    imagePath: "/images/aqw/ultra-bosses/challenge-ultra-iara.png",
+    imagePath: "/images/aqw/ultra-bosses/challenge-ultra-iara.webp",
     width: 360,
     height: 483,
     fileHash: "905d2746d60398d5ca42344816cf190a5861fecd2a34fd9f0b1036e69e417602",
@@ -92758,7 +92668,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/apex-mindsmasher-blade",
     originalImageUrl: "https://i.imgur.com/gqud7WX.png",
     candidatePath: "content-sources/recovery/equipment-apex-mindsmasher-blade.png",
-    imagePath: "/images/aqw/equipment/equipment-apex-mindsmasher-blade.png",
+    imagePath: "/images/aqw/equipment/equipment-apex-mindsmasher-blade.webp",
     width: 645,
     height: 395,
     fileHash: "2e0505234cc770199060b766925b0fd47b5715bfe53f5d49b26907b8b6afca7f",
@@ -92783,7 +92693,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/apex-mindsmasher-blades",
     originalImageUrl: "https://i.imgur.com/df6zQwK.png",
     candidatePath: "content-sources/recovery/equipment-apex-mindsmasher-blades.png",
-    imagePath: "/images/aqw/equipment/equipment-apex-mindsmasher-blades.png",
+    imagePath: "/images/aqw/equipment/equipment-apex-mindsmasher-blades.webp",
     width: 779,
     height: 416,
     fileHash: "a0c0aed0cdf2bc50367ca08854b88a7dff68a38b50e2b42371ffe622c6c47f0e",
@@ -92808,7 +92718,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/adeptus-kathooli",
     originalImageUrl: "https://i.imgur.com/wvVX1nI.png",
     candidatePath: "content-sources/recovery/equipment-adeptus-kathooli.png",
-    imagePath: "/images/aqw/equipment/equipment-adeptus-kathooli.png",
+    imagePath: "/images/aqw/equipment/equipment-adeptus-kathooli.webp",
     width: 442,
     height: 579,
     fileHash: "8063fb8c5cb277cf75581f950009f5a221d951dc26df30156ccf44c4567377ef",
@@ -92833,7 +92743,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/liberta-aeterna",
     originalImageUrl: "https://i.imgur.com/Xt1SSk8.png",
     candidatePath: "content-sources/recovery/equipment-liberta-aeterna.png",
-    imagePath: "/images/aqw/equipment/equipment-liberta-aeterna.png",
+    imagePath: "/images/aqw/equipment/equipment-liberta-aeterna.webp",
     width: 880,
     height: 333,
     fileHash: "f790b09bd4de6b84361dbd2cacc8f275b098e237af40e8ea24bff6bcf59a0b96",
@@ -92858,7 +92768,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/flame-scion-gauntlets",
     originalImageUrl: "https://i.imgur.com/6ivec6h.png",
     candidatePath: "content-sources/recovery/equipment-flame-scion-gauntlets.png",
-    imagePath: "/images/aqw/equipment/equipment-flame-scion-gauntlets.png",
+    imagePath: "/images/aqw/equipment/equipment-flame-scion-gauntlets.webp",
     width: 512,
     height: 369,
     fileHash: "61fffa151f05d5e375e7b79dd8276dd95dfa57591ad675a627342930dcaf36cc",
@@ -92883,7 +92793,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/star-light-of-destiny",
     originalImageUrl: "https://i.imgur.com/AyWxBpM.png",
     candidatePath: "content-sources/recovery/equipment-star-light-of-destiny.png",
-    imagePath: "/images/aqw/equipment/equipment-star-light-of-destiny.png",
+    imagePath: "/images/aqw/equipment/equipment-star-light-of-destiny.webp",
     width: 604,
     height: 442,
     fileHash: "4be572a087ac9f1d08640d9b73cd4566ebe2b29bc11331cd8901bd05e4c95609",
@@ -92908,7 +92818,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/star-lights-of-destiny",
     originalImageUrl: "https://i.imgur.com/Uc9RG8u.png",
     candidatePath: "content-sources/recovery/equipment-star-lights-of-destiny.png",
-    imagePath: "/images/aqw/equipment/equipment-star-lights-of-destiny.png",
+    imagePath: "/images/aqw/equipment/equipment-star-lights-of-destiny.webp",
     width: 786,
     height: 434,
     fileHash: "2290a9797fcedb5407d219c2dbe74a13b0b9fdd96155a0ea346162115adc3b6e",
@@ -92933,7 +92843,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/star-light-of-the-empyrean",
     originalImageUrl: "https://i.imgur.com/AyWxBpM.png",
     candidatePath: "content-sources/recovery/equipment-star-light-of-the-empyrean.png",
-    imagePath: "/images/aqw/equipment/equipment-star-light-of-the-empyrean.png",
+    imagePath: "/images/aqw/equipment/equipment-star-light-of-the-empyrean.webp",
     width: 604,
     height: 442,
     fileHash: "4be572a087ac9f1d08640d9b73cd4566ebe2b29bc11331cd8901bd05e4c95609",
@@ -92958,7 +92868,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/star-lights-of-the-empyrean",
     originalImageUrl: "https://i.imgur.com/Uc9RG8u.png",
     candidatePath: "content-sources/recovery/equipment-star-lights-of-the-empyrean.png",
-    imagePath: "/images/aqw/equipment/equipment-star-lights-of-the-empyrean.png",
+    imagePath: "/images/aqw/equipment/equipment-star-lights-of-the-empyrean.webp",
     width: 786,
     height: 434,
     fileHash: "2290a9797fcedb5407d219c2dbe74a13b0b9fdd96155a0ea346162115adc3b6e",
@@ -92983,7 +92893,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/celestial-paladin-2",
     originalImageUrl: "https://i.imgur.com/1kR7qId.png",
     candidatePath: "content-sources/recovery/equipment-celestial-paladin.png",
-    imagePath: "/images/aqw/equipment/equipment-celestial-paladin.png",
+    imagePath: "/images/aqw/equipment/equipment-celestial-paladin.webp",
     width: 379,
     height: 616,
     fileHash: "355d7d11fa3517eb647d6bf5408f4b1ce6c4b04b743393c8df024075bedb85fe",
@@ -93008,7 +92918,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-blade-of-chaos",
     originalImageUrl: "https://imgur.com/4bdd3vJ.png",
     candidatePath: "content-sources/recovery/equipment-empowered-blade-of-chaos.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-blade-of-chaos.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-blade-of-chaos.webp",
     width: 845,
     height: 303,
     fileHash: "1a72231bb4081c3d30912b8d3595e403b0df94926100a4f84b758a8f5036fa33",
@@ -93033,7 +92943,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-chaos-avenger-s-greatsword",
     originalImageUrl: "https://imgur.com/x6AeBlz.png",
     candidatePath: "content-sources/recovery/equipment-empowered-chaos-avenger-s-greatsword.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-chaos-avenger-s-greatsword.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-chaos-avenger-s-greatsword.webp",
     width: 757,
     height: 263,
     fileHash: "40c539ea109ffb3cccaf5d0bfbcbf9271890ef624eedcc062b3c7c5e0d74aad4",
@@ -93058,7 +92968,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-chaos-avenger-armor",
     originalImageUrl: "https://i.imgur.com/vnp2Qf7.png",
     candidatePath: "content-sources/recovery/equipment-empowered-chaos-avenger-armor.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-chaos-avenger-armor.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-chaos-avenger-armor.webp",
     width: 330,
     height: 580,
     fileHash: "fee490079e1e4eaa83828f810f4c0bce37bf046252c89f3da0b16a11b441c5e1",
@@ -93083,7 +92993,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/darkon-s-debris-2-reconstructed",
     originalImageUrl: "https://i.imgur.com/BabvENF.png",
     candidatePath: "content-sources/recovery/equipment-darkon-s-debris-2-reconstructed.png",
-    imagePath: "/images/aqw/equipment/equipment-darkon-s-debris-2-reconstructed.png",
+    imagePath: "/images/aqw/equipment/equipment-darkon-s-debris-2-reconstructed.webp",
     width: 879,
     height: 380,
     fileHash: "f74d742abadc884f7c9f76bfd89c5bbd84883f52729a2e986c28da156f426cf7",
@@ -93108,7 +93018,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/dual-darkon-s-debris-2",
     originalImageUrl: "https://i.imgur.com/Wzxa50S.png",
     candidatePath: "content-sources/recovery/equipment-dual-darkon-s-debris-2.png",
-    imagePath: "/images/aqw/equipment/equipment-dual-darkon-s-debris-2.png",
+    imagePath: "/images/aqw/equipment/equipment-dual-darkon-s-debris-2.webp",
     width: 946,
     height: 373,
     fileHash: "aafcaf9083f2e4924f987d1fa09c7aa6cc24a1d3b03bc059a9a9b419b0127aa6",
@@ -93133,7 +93043,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-darkon-s-debris-1",
     originalImageUrl: "https://i.imgur.com/OLtEibf.png",
     candidatePath: "content-sources/recovery/equipment-empowered-darkon-s-debris-1.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-darkon-s-debris-1.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-darkon-s-debris-1.webp",
     width: 396,
     height: 561,
     fileHash: "e73c942498cb3005e531fb5a5b7796dda5d9d70f55fd5a6caad7b6bd386a6cc8",
@@ -93158,7 +93068,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/gramiel-s-divine-enoch",
     originalImageUrl: "https://i.imgur.com/rbiqTY1.png",
     candidatePath: "content-sources/recovery/equipment-gramiel-s-divine-enoch.png",
-    imagePath: "/images/aqw/equipment/equipment-gramiel-s-divine-enoch.png",
+    imagePath: "/images/aqw/equipment/equipment-gramiel-s-divine-enoch.webp",
     width: 894,
     height: 476,
     fileHash: "15c5fccc54c9c4e2b1077a7b9885e47598bf7661f03b13a4c242f9c05f9992ed",
@@ -93183,7 +93093,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-grandmaster-gramiel",
     originalImageUrl: "https://i.imgur.com/tDnNpRR.png",
     candidatePath: "content-sources/recovery/equipment-empowered-grandmaster-gramiel.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-grandmaster-gramiel.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-grandmaster-gramiel.webp",
     width: 341,
     height: 588,
     fileHash: "7f795c791ff00295e8f2bdd4e54f45e531902b1aede0529d5b17d5b013561850",
@@ -93208,7 +93118,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/gramiel-s-divine-enoch-pet",
     originalImageUrl: "https://i.imgur.com/70xunw2.png",
     candidatePath: "content-sources/recovery/equipment-gramiel-s-divine-enoch-pet.png",
-    imagePath: "/images/aqw/equipment/equipment-gramiel-s-divine-enoch-pet.png",
+    imagePath: "/images/aqw/equipment/equipment-gramiel-s-divine-enoch-pet.webp",
     width: 304,
     height: 650,
     fileHash: "b23b478d50e9e5c0b773b4fe241bc90ae21ba6080a8a3deeb78b9b00eebda087",
@@ -93233,7 +93143,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/gramiel-s-divine-enoch-battle-pet",
     originalImageUrl: "https://i.imgur.com/70xunw2.png",
     candidatePath: "content-sources/recovery/equipment-gramiel-s-divine-enoch-battle-pet.png",
-    imagePath: "/images/aqw/equipment/equipment-gramiel-s-divine-enoch-battle-pet.png",
+    imagePath: "/images/aqw/equipment/equipment-gramiel-s-divine-enoch-battle-pet.webp",
     width: 304,
     height: 650,
     fileHash: "b23b478d50e9e5c0b773b4fe241bc90ae21ba6080a8a3deeb78b9b00eebda087",
@@ -93258,7 +93168,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/blaze-of-awe",
     originalImageUrl: "https://i.imgur.com/wm9sWYc.png",
     candidatePath: "content-sources/recovery/equipment-blaze-of-awe.png",
-    imagePath: "/images/aqw/equipment/equipment-blaze-of-awe.png",
+    imagePath: "/images/aqw/equipment/equipment-blaze-of-awe.webp",
     width: 787,
     height: 300,
     fileHash: "fbc2437c7e7e72f732b69475468991a8d88494bed3e1f61fd5848d80239f79e4",
@@ -93283,7 +93193,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/blazing-light-of-destiny",
     originalImageUrl: "https://i.imgur.com/tbJLSUR.png",
     candidatePath: "content-sources/recovery/equipment-blazing-light-of-destiny.png",
-    imagePath: "/images/aqw/equipment/equipment-blazing-light-of-destiny.png",
+    imagePath: "/images/aqw/equipment/equipment-blazing-light-of-destiny.webp",
     width: 516,
     height: 370,
     fileHash: "0ae179b06c80b9f0a050fdc576b195efced10895fbaec024603872b8583e904c",
@@ -93308,7 +93218,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/burning-sword-of-doom",
     originalImageUrl: "https://i.imgur.com/LySHtno.png",
     candidatePath: "content-sources/recovery/equipment-burning-sword-of-doom.png",
-    imagePath: "/images/aqw/equipment/equipment-burning-sword-of-doom.png",
+    imagePath: "/images/aqw/equipment/equipment-burning-sword-of-doom.webp",
     width: 798,
     height: 370,
     fileHash: "b40cbda01f624acecaf014ba78b5ed3dccc2619356664f47c931b3679393b1f2",
@@ -93333,7 +93243,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/dalang-sinden",
     originalImageUrl: "https://imgur.com/4xGjMaB.png",
     candidatePath: "content-sources/recovery/equipment-dalang-sinden.png",
-    imagePath: "/images/aqw/equipment/equipment-dalang-sinden.png",
+    imagePath: "/images/aqw/equipment/equipment-dalang-sinden.webp",
     width: 288,
     height: 575,
     fileHash: "867f348033fa8454769de5bce4f1fb860082fb510aab8a295507d90c01ac3568",
@@ -93358,7 +93268,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/kala-s-living-head",
     originalImageUrl: "https://imgur.com/x19YBHM.png",
     candidatePath: "content-sources/recovery/equipment-kala-s-living-head.png",
-    imagePath: "/images/aqw/equipment/equipment-kala-s-living-head.png",
+    imagePath: "/images/aqw/equipment/equipment-kala-s-living-head.webp",
     width: 357,
     height: 447,
     fileHash: "574ee226c552b52f978799444693cbab5c2edf23f4a1817d24755f195ccfb0aa",
@@ -93383,7 +93293,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/iara-s-water-orb",
     originalImageUrl: "https://imgur.com/F5xcVmA.png",
     candidatePath: "content-sources/recovery/equipment-iara-s-water-orb.png",
-    imagePath: "/images/aqw/equipment/equipment-iara-s-water-orb.png",
+    imagePath: "/images/aqw/equipment/equipment-iara-s-water-orb.webp",
     width: 559,
     height: 291,
     fileHash: "efd00496cc8a1f4be106610d0a206b2d72b26b421293f8fdf16b5453aef2ddea",
@@ -93408,7 +93318,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/iara-s-brush",
     originalImageUrl: "https://imgur.com/yMKg9vq.png",
     candidatePath: "content-sources/recovery/equipment-iara-s-brush.png",
-    imagePath: "/images/aqw/equipment/equipment-iara-s-brush.png",
+    imagePath: "/images/aqw/equipment/equipment-iara-s-brush.webp",
     width: 457,
     height: 245,
     fileHash: "d8cb6a19fae547fc78b787260c453513b4df4f9a365812fd4da9e2bad371809d",
@@ -93433,7 +93343,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/iara-s-acolyte-s-staff",
     originalImageUrl: "https://imgur.com/WT3D1tk.png",
     candidatePath: "content-sources/recovery/equipment-iara-s-acolyte-s-staff.png",
-    imagePath: "/images/aqw/equipment/equipment-iara-s-acolyte-s-staff.png",
+    imagePath: "/images/aqw/equipment/equipment-iara-s-acolyte-s-staff.webp",
     width: 802,
     height: 306,
     fileHash: "daf9713ab9e17a3e5ed67d39f1cc3f64ceacb10378c275aa7b4aa4101a6376fb",
@@ -93458,7 +93368,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/iara-s-acolyte",
     originalImageUrl: "https://imgur.com/6yY8IsZ.png",
     candidatePath: "content-sources/recovery/equipment-iara-s-acolyte.png",
-    imagePath: "/images/aqw/equipment/equipment-iara-s-acolyte.png",
+    imagePath: "/images/aqw/equipment/equipment-iara-s-acolyte.webp",
     width: 288,
     height: 558,
     fileHash: "681ba488919ed723832e58ef6003b8738af351b9091f15caa2ca033691c222a8",
@@ -93483,7 +93393,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/prince-darkon-s-poleaxe",
     originalImageUrl: "https://imgur.com/Thfdnbd.png",
     candidatePath: "content-sources/recovery/equipment-prince-darkon-s-poleaxe.png",
-    imagePath: "/images/aqw/equipment/equipment-prince-darkon-s-poleaxe.png",
+    imagePath: "/images/aqw/equipment/equipment-prince-darkon-s-poleaxe.webp",
     width: 932,
     height: 398,
     fileHash: "c1123dd647b643d503285c06c854a09a019cbd1f192cf7ae7520ab3ab5789cd4",
@@ -93508,7 +93418,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/algie-s-bow",
     originalImageUrl: "https://i.imgur.com/T46RUOe.png",
     candidatePath: "content-sources/recovery/equipment-algie-s-bow.png",
-    imagePath: "/images/aqw/equipment/equipment-algie-s-bow.png",
+    imagePath: "/images/aqw/equipment/equipment-algie-s-bow.webp",
     width: 857,
     height: 329,
     fileHash: "264ea1619f79bdc3d7ef9ac0986f09562b0dff70c25660e30f3bd40d3873a68e",
@@ -93533,7 +93443,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/dene-s-axe",
     originalImageUrl: "https://imgur.com/RrombIy.png",
     candidatePath: "content-sources/recovery/equipment-dene-s-axe.png",
-    imagePath: "/images/aqw/equipment/equipment-dene-s-axe.png",
+    imagePath: "/images/aqw/equipment/equipment-dene-s-axe.webp",
     width: 668,
     height: 344,
     fileHash: "ce8fd202ff7e7a9ef557b84bb146e987247e587606582f4fa37f89f855ccf866",
@@ -93558,7 +93468,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-overfiend-blade",
     originalImageUrl: "https://i.imgur.com/eb2wglW.png",
     candidatePath: "content-sources/recovery/equipment-empowered-overfiend-blade.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-overfiend-blade.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-overfiend-blade.webp",
     width: 809,
     height: 357,
     fileHash: "ccebe7d7fc002c2a749cfa147ebaac2b113415ef823bb23b73ba6b7a9915d947",
@@ -93583,7 +93493,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-ungodly-reavers",
     originalImageUrl: "https://i.imgur.com/SmEWgAY.png",
     candidatePath: "content-sources/recovery/equipment-empowered-ungodly-reavers.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-ungodly-reavers.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-ungodly-reavers.webp",
     width: 680,
     height: 466,
     fileHash: "8bdc385472534dfc41b68ebb0b1f5232f83ba72cf8c43b14f6436ebce8e65a23",
@@ -93608,7 +93518,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-shadow-spear",
     originalImageUrl: "https://aqwwiki.wdfiles.com/local--files/shadow-spear-of-nulgath/SSoNN.png",
     candidatePath: "content-sources/recovery/equipment-empowered-shadow-spear.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-shadow-spear.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-shadow-spear.webp",
     width: 872,
     height: 345,
     fileHash: "3aa60d37ff05879b5262a4d79ec9762977cb7feef07f3b217f118655f1676535",
@@ -93633,7 +93543,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-bloodletter",
     originalImageUrl: "https://aqwwiki.wdfiles.com/local--files/bloodletter-of-nulgath/BloodletterofNulgath.png",
     candidatePath: "content-sources/recovery/equipment-empowered-bloodletter.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-bloodletter.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-bloodletter.webp",
     width: 772,
     height: 263,
     fileHash: "19765994c7e055ca8c44fce3707354a1fdccb17dfe090357c7c12dbfda85f3e6",
@@ -93658,7 +93568,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-prismatic-manslayer",
     originalImageUrl: "https://imgur.com/nziL7EC.png",
     candidatePath: "content-sources/recovery/equipment-empowered-prismatic-manslayer.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-prismatic-manslayer.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-prismatic-manslayer.webp",
     width: 793,
     height: 286,
     fileHash: "fd8926c9e38353cef58ab74e61bc846647637d78cbd392c9428ea4793b0b982d",
@@ -93683,7 +93593,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-prismatic-manslayers",
     originalImageUrl: "https://imgur.com/V1o5c2n.png",
     candidatePath: "content-sources/recovery/equipment-empowered-prismatic-manslayers.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-prismatic-manslayers.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-prismatic-manslayers.webp",
     width: 819,
     height: 235,
     fileHash: "b67d8692ec87b1d753cabfa58eba497d4e03a77fce3a56822136d43cbb2e7dac",
@@ -93708,7 +93618,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-oblivion-blade",
     originalImageUrl: "https://i.imgur.com/CABbqMR.png",
     candidatePath: "content-sources/recovery/equipment-empowered-oblivion-blade.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-oblivion-blade.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-oblivion-blade.webp",
     width: 908,
     height: 322,
     fileHash: "180856b49ac66a294b186a7340562fc975f5611d886ec1dafe04e2e0581b3d2b",
@@ -93733,7 +93643,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-charged-oblivion-blade",
     originalImageUrl: "https://i.imgur.com/M75mTUx.png",
     candidatePath: "content-sources/recovery/equipment-empowered-charged-oblivion-blade.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-charged-oblivion-blade.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-charged-oblivion-blade.webp",
     width: 857,
     height: 373,
     fileHash: "76047a896fb273506d3424daea897440e943a793814ee940e90fa8ae499bb1ba",
@@ -93758,7 +93668,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-legacy-of-nulgath",
     originalImageUrl: "https://aqwwiki.wdfiles.com/local--files/legacy-of-nulgath/LegacyofNulgathM.png",
     candidatePath: "content-sources/recovery/equipment-empowered-legacy-of-nulgath.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-legacy-of-nulgath.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-legacy-of-nulgath.webp",
     width: 339,
     height: 579,
     fileHash: "6057397225c492a183430adc789648667a1fa2ddb7d194d70effc50ee0462804",
@@ -93783,7 +93693,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-worshipper-of-nulgath",
     originalImageUrl: "https://aqwwiki.wdfiles.com/local--files/worshipper-of-nulgath/WorshipperofNulgathM.png",
     candidatePath: "content-sources/recovery/equipment-empowered-worshipper-of-nulgath.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-worshipper-of-nulgath.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-worshipper-of-nulgath.webp",
     width: 333,
     height: 536,
     fileHash: "08877d6f2ffcb255bc4476238f3d00a95f3833c2f97b3c221c2d195a7ab76125",
@@ -93808,7 +93718,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-evolved-void",
     originalImageUrl: "http://i.imgur.com/Ei43Xrk.png",
     candidatePath: "content-sources/recovery/equipment-empowered-evolved-void.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-evolved-void.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-evolved-void.webp",
     width: 334,
     height: 583,
     fileHash: "357ab4e49a5896c1ed586c2bebd28f4c6d92e038f51ab361fe15fd03ba3cf46b",
@@ -93833,7 +93743,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-evolved-fiend",
     originalImageUrl: "http://i.imgur.com/C2IENXu.png",
     candidatePath: "content-sources/recovery/equipment-empowered-evolved-fiend.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-evolved-fiend.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-evolved-fiend.webp",
     width: 316,
     height: 582,
     fileHash: "1b19f305a687f5043dc1f19a9d301f01839ef5711a58aef04cc0d1e9776385a2",
@@ -93858,7 +93768,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-evolved-blood",
     originalImageUrl: "https://i.imgur.com/gYQZqdQ.png",
     candidatePath: "content-sources/recovery/equipment-empowered-evolved-blood.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-evolved-blood.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-evolved-blood.webp",
     width: 323,
     height: 604,
     fileHash: "f8d21a5b47f8123210f7973c0cf1bf20bbea158a88b1532c5042ced158141600",
@@ -93883,7 +93793,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-evolved-hex",
     originalImageUrl: "http://i.imgur.com/KwQMY4y.png",
     candidatePath: "content-sources/recovery/equipment-empowered-evolved-hex.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-evolved-hex.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-evolved-hex.webp",
     width: 332,
     height: 614,
     fileHash: "80f0582e37c016576a7bd3c479ce31cb6c61ef0f5868a339f6ca2c5050f548be",
@@ -93908,7 +93818,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-evolved-shadow",
     originalImageUrl: "http://i.imgur.com/Ftf4fvY.png",
     candidatePath: "content-sources/recovery/equipment-empowered-evolved-shadow.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-evolved-shadow.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-evolved-shadow.webp",
     width: 319,
     height: 608,
     fileHash: "3fbb86b14863db93657edb4448b5d90f3b050cdbcc315d9833f3cda504d28acf",
@@ -93933,7 +93843,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-blademaster",
     originalImageUrl: "https://aqwwiki.wdfiles.com/local--files/living-blademaster/LivingBlademasterMN.png",
     candidatePath: "content-sources/recovery/equipment-empowered-blademaster.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-blademaster.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-blademaster.webp",
     width: 382,
     height: 526,
     fileHash: "243be16ea52842a1f93773c253ab3b767c895813ee19ac3d97339c08bad6982a",
@@ -93958,7 +93868,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-blademaster-s-katana",
     originalImageUrl: "https://aqwwiki.wdfiles.com/local--files/blademaster-s-katana/BMK.png",
     candidatePath: "content-sources/recovery/equipment-empowered-blademaster-s-katana.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-blademaster-s-katana.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-blademaster-s-katana.webp",
     width: 633,
     height: 199,
     fileHash: "7d7a36ed0311770016fe4cfa599d1948f0d8ed20ec1144d5d951b22705fb0866",
@@ -93983,7 +93893,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-dual-katanas",
     originalImageUrl: "https://aqwwiki.wdfiles.com/local--files/blademaster-s-dual-katanas/BladeMaster'sDualKatanas.png",
     candidatePath: "content-sources/recovery/equipment-empowered-dual-katanas.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-dual-katanas.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-dual-katanas.webp",
     width: 698,
     height: 280,
     fileHash: "570a598c790a9d5e1acba74d9074e8aaa606c423998e787c6bf9d3a391c72f68",
@@ -94008,7 +93918,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-caladbolg",
     originalImageUrl: "http://i.imgur.com/WWOAZAX.png",
     candidatePath: "content-sources/recovery/equipment-empowered-caladbolg.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-caladbolg.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-caladbolg.webp",
     width: 840,
     height: 344,
     fileHash: "2b71c01812303014c20e8b83d0066ab7d2417089b8b63855952daad70408f057",
@@ -94033,7 +93943,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-dual-caladbolgs",
     originalImageUrl: "http://i.imgur.com/qfl66Wp.png",
     candidatePath: "content-sources/recovery/equipment-empowered-dual-caladbolgs.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-dual-caladbolgs.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-dual-caladbolgs.webp",
     width: 995,
     height: 384,
     fileHash: "cdbe1544dda4386ed7bc4451131eabff9c7903a7132af9288fe8dad7c0b74803",
@@ -94058,7 +93968,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-dark-caster",
     originalImageUrl: "https://aqwwiki.wdfiles.com/local--files/classic-dark-caster/DarkCasterMale.png",
     candidatePath: "content-sources/recovery/equipment-empowered-dark-caster.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-dark-caster.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-dark-caster.webp",
     width: 323,
     height: 547,
     fileHash: "dd60288bcd31fe205a167f435da19807e47582e78edc21b55d61b7f95ad45385",
@@ -94083,7 +93993,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-forge-spawn",
     originalImageUrl: "https://i.imgur.com/pWRNfFD.png",
     candidatePath: "content-sources/recovery/equipment-empowered-forge-spawn.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-forge-spawn.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-forge-spawn.webp",
     width: 333,
     height: 577,
     fileHash: "9a693172a53c14867ffc0c8d5f67362a992810a41ae0f2884ea7894417dd4bd6",
@@ -94108,7 +94018,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-lich-king",
     originalImageUrl: "http://i.imgur.com/5bRL1cx.png",
     candidatePath: "content-sources/recovery/equipment-empowered-lich-king.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-lich-king.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-lich-king.webp",
     width: 334,
     height: 581,
     fileHash: "9ff59c51cb435cd526482b7a6aa9d10b01cd1fc68e50db897b916f8352fc8c58",
@@ -94133,7 +94043,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-paragon-plate",
     originalImageUrl: "https://aqwwiki.wdfiles.com/local--files/paragon-plate/ParagonPlateM.png",
     candidatePath: "content-sources/recovery/equipment-empowered-paragon-plate.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-paragon-plate.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-paragon-plate.webp",
     width: 332,
     height: 534,
     fileHash: "e87115f31d600ccbd2f7ed31f2e55741e3a1583a8560f2bc6156f23d39926b75",
@@ -94158,7 +94068,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-undead-champion",
     originalImageUrl: "http://i.imgur.com/9gSlmFt.png",
     candidatePath: "content-sources/recovery/equipment-empowered-undead-champion.png",
-    imagePath: "/images/aqw/equipment/empowered-undead-champion.png",
+    imagePath: "/images/aqw/equipment/empowered-undead-champion.webp",
     width: 349,
     height: 600,
     fileHash: "f155c518cee985d8c70b0311ef8c4341a6543cd288391802cba7dfec5dc26e31",
@@ -94183,7 +94093,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-hollowborn-caladbolg",
     originalImageUrl: "https://i.imgur.com/7HsHod8.png",
     candidatePath: "content-sources/recovery/equipment-empowered-hollowborn-caladbolg.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-hollowborn-caladbolg.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-hollowborn-caladbolg.webp",
     width: 905,
     height: 370,
     fileHash: "58edbb98315776454bd4658c9d47de89897001171ad49ea5cba54d2927c09e91",
@@ -94208,7 +94118,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-dual-hollowborn-caladbolgs",
     originalImageUrl: "https://i.imgur.com/hRfIn5H.png",
     candidatePath: "content-sources/recovery/equipment-empowered-dual-hollowborn-caladbolgs.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-dual-hollowborn-caladbolgs.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-dual-hollowborn-caladbolgs.webp",
     width: 875,
     height: 332,
     fileHash: "d963b74a2cb2595cd6c6998a1e666f003aac19b30e214e6e1dc2b6f10717883b",
@@ -94233,7 +94143,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-prismatic-paragon",
     originalImageUrl: "https://aqwwiki.wdfiles.com/local--files/prismatic-paragon-plate/ParagonPlate.png",
     candidatePath: "content-sources/recovery/equipment-empowered-prismatic-paragon.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-prismatic-paragon.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-prismatic-paragon.webp",
     width: 319,
     height: 516,
     fileHash: "11037612d4cc0154895c48bb1644ea9cb120bb126ea58e7e632f9b603d3d779f",
@@ -94258,7 +94168,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/infernal-flame-pyromancer",
     originalImageUrl: "https://imgur.com/vgeZFTW.png",
     candidatePath: "content-sources/recovery/equipment-infernal-flame-pyromancer.png",
-    imagePath: "/images/aqw/equipment/equipment-infernal-flame-pyromancer.png",
+    imagePath: "/images/aqw/equipment/equipment-infernal-flame-pyromancer.webp",
     width: 296,
     height: 512,
     fileHash: "ed2e2dcabc3cc1a0b2ca6ba7aeb0cf34db634246a170bf03483698bd157bc051",
@@ -94283,7 +94193,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/infernal-flame-horns",
     originalImageUrl: "https://imgur.com/e0gVd9k.png",
     candidatePath: "content-sources/recovery/equipment-infernal-flame-horns.png",
-    imagePath: "/images/aqw/equipment/equipment-infernal-flame-horns.png",
+    imagePath: "/images/aqw/equipment/equipment-infernal-flame-horns.webp",
     width: 495,
     height: 431,
     fileHash: "a7ceb985c9703193eb5d38b4672390ca05f4bc7c06408c098bb99916fc5ea459",
@@ -94308,7 +94218,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/infernal-flame-hood",
     originalImageUrl: "https://imgur.com/J94pdJY.png",
     candidatePath: "content-sources/recovery/equipment-infernal-flame-hood.png",
-    imagePath: "/images/aqw/equipment/equipment-infernal-flame-hood.png",
+    imagePath: "/images/aqw/equipment/equipment-infernal-flame-hood.webp",
     width: 303,
     height: 488,
     fileHash: "a9674f77c8eff0ed36fd82de1a3aa4ae1cbae0c0b638e445f264cb8dd9f092f4",
@@ -94333,7 +94243,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/infernal-claws-runes",
     originalImageUrl: "https://imgur.com/XeYc0hu.png",
     candidatePath: "content-sources/recovery/equipment-infernal-claws-runes.png",
-    imagePath: "/images/aqw/equipment/equipment-infernal-claws-runes.png",
+    imagePath: "/images/aqw/equipment/equipment-infernal-claws-runes.webp",
     width: 578,
     height: 494,
     fileHash: "d65357c294a1392948f18b07fac63a5ff927837731a6ba3f939752267968d2fb",
@@ -94358,7 +94268,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/infernal-flame-claws",
     originalImageUrl: "https://imgur.com/1zjdGup.png",
     candidatePath: "content-sources/recovery/equipment-infernal-flame-claws.png",
-    imagePath: "/images/aqw/equipment/equipment-infernal-flame-claws.png",
+    imagePath: "/images/aqw/equipment/equipment-infernal-flame-claws.webp",
     width: 580,
     height: 489,
     fileHash: "426c049d01cb0a2a20933e8e0ee9cba14b793996175366664e00fdb3fc6f63ab",
@@ -94383,7 +94293,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/infernal-flame-runes",
     originalImageUrl: "https://imgur.com/vZ3Hvqm.png",
     candidatePath: "content-sources/recovery/equipment-infernal-flame-runes.png",
-    imagePath: "/images/aqw/equipment/equipment-infernal-flame-runes.png",
+    imagePath: "/images/aqw/equipment/equipment-infernal-flame-runes.webp",
     width: 258,
     height: 340,
     fileHash: "b85364d0f93e676a0cee1b3e993248c41c239fe8aea826f0a2d6d918748484a2",
@@ -94408,7 +94318,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/war-blade-of-courage",
     originalImageUrl: "https://i.imgur.com/78YPylr.png",
     candidatePath: "content-sources/recovery/equipment-war-blade-of-courage.png",
-    imagePath: "/images/aqw/equipment/equipment-war-blade-of-courage.png",
+    imagePath: "/images/aqw/equipment/equipment-war-blade-of-courage.webp",
     width: 635,
     height: 337,
     fileHash: "e4befff86d03637dbc13772335f7e4af3d8c9f7d84ae2aea32ae1152147db99f",
@@ -94433,7 +94343,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/war-blades-of-courage",
     originalImageUrl: "https://i.imgur.com/MUdyi2c.png",
     candidatePath: "content-sources/recovery/equipment-war-blades-of-courage.png",
-    imagePath: "/images/aqw/equipment/equipment-war-blades-of-courage.png",
+    imagePath: "/images/aqw/equipment/equipment-war-blades-of-courage.webp",
     width: 796,
     height: 329,
     fileHash: "ad426e4e7292f49412de2072bf71959bde00288117d23a51dd2795dd4c6439d7",
@@ -94458,7 +94368,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/war-blade-of-power",
     originalImageUrl: "https://i.imgur.com/qmrhU1n.png",
     candidatePath: "content-sources/recovery/equipment-war-blade-of-power.png",
-    imagePath: "/images/aqw/equipment/equipment-war-blade-of-power.png",
+    imagePath: "/images/aqw/equipment/equipment-war-blade-of-power.webp",
     width: 802,
     height: 434,
     fileHash: "31d54bbc695ff870f40dbaf0821dc3fd06ee31b8fc89870c2d64b18bcd166153",
@@ -94483,7 +94393,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/war-blade-of-speed",
     originalImageUrl: "https://i.imgur.com/RlsRHlJ.png",
     candidatePath: "content-sources/recovery/equipment-war-blade-of-speed.png",
-    imagePath: "/images/aqw/equipment/equipment-war-blade-of-speed.png",
+    imagePath: "/images/aqw/equipment/equipment-war-blade-of-speed.webp",
     width: 720,
     height: 351,
     fileHash: "896bf456f8a526c0e4931ee6cce3ce283aacc25ab96639a9d35c0a50012936ea",
@@ -94508,7 +94418,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/war-blades-of-speed",
     originalImageUrl: "https://i.imgur.com/3AK2ZG2.png",
     candidatePath: "content-sources/recovery/equipment-war-blades-of-speed.png",
-    imagePath: "/images/aqw/equipment/equipment-war-blades-of-speed.png",
+    imagePath: "/images/aqw/equipment/equipment-war-blades-of-speed.webp",
     width: 766,
     height: 292,
     fileHash: "e2677675066ed6e1bd382db14f701155442621973e7c99a63d717c36e208f0c1",
@@ -94533,7 +94443,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/war-blade-of-strength",
     originalImageUrl: "https://i.imgur.com/VBq9mLv.png",
     candidatePath: "content-sources/recovery/equipment-war-blade-of-strength.png",
-    imagePath: "/images/aqw/equipment/equipment-war-blade-of-strength.png",
+    imagePath: "/images/aqw/equipment/equipment-war-blade-of-strength.webp",
     width: 768,
     height: 365,
     fileHash: "5bca67c7d2b0a6b53badba981c4b66e23753380ca5062f59cd063694078a0bf7",
@@ -94558,7 +94468,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/war-blade-of-wisdom",
     originalImageUrl: "https://i.imgur.com/JpTzBE8.png",
     candidatePath: "content-sources/recovery/equipment-war-blade-of-wisdom.png",
-    imagePath: "/images/aqw/equipment/equipment-war-blade-of-wisdom.png",
+    imagePath: "/images/aqw/equipment/equipment-war-blade-of-wisdom.webp",
     width: 732,
     height: 374,
     fileHash: "9fa21ad016a4637aaac03ee92500d295154c1b238b3b7eff4e311d2d69eec979",
@@ -94583,7 +94493,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/goddess-of-war-blades",
     originalImageUrl: "https://imgur.com/z11c0BU.png",
     candidatePath: "content-sources/recovery/equipment-goddess-of-war-blades.png",
-    imagePath: "/images/aqw/equipment/equipment-goddess-of-war-blades.png",
+    imagePath: "/images/aqw/equipment/equipment-goddess-of-war-blades.webp",
     width: 587,
     height: 418,
     fileHash: "3ebeb4a3c8249dbf046a5fe6d97c9cc98ebb6c34106547ccd91c26747b75e7ca",
@@ -94608,7 +94518,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/goddess-of-war-cloak",
     originalImageUrl: "https://i.imgur.com/cYLrBJY.png",
     candidatePath: "content-sources/recovery/equipment-goddess-of-war-cloak.png",
-    imagePath: "/images/aqw/equipment/equipment-goddess-of-war-cloak.png",
+    imagePath: "/images/aqw/equipment/equipment-goddess-of-war-cloak.webp",
     width: 655,
     height: 419,
     fileHash: "593eb899443c88e28b2c7b21cb6cba09389dd0cce9009ced6cd4f9c7eb2a5b80",
@@ -94633,7 +94543,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/goddess-of-war-prestige-cloak",
     originalImageUrl: "https://imgur.com/zdkPF81.png",
     candidatePath: "content-sources/recovery/equipment-goddess-of-war-prestige-cloak.png",
-    imagePath: "/images/aqw/equipment/equipment-goddess-of-war-prestige-cloak.png",
+    imagePath: "/images/aqw/equipment/equipment-goddess-of-war-prestige-cloak.webp",
     width: 582,
     height: 584,
     fileHash: "a1fc9d528df0ae2540599e72d0bc5bd4f5885b280d167ae02f824576d8cacf25",
@@ -94658,7 +94568,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/goddess-of-war",
     originalImageUrl: "https://i.imgur.com/nEQngZq.png",
     candidatePath: "content-sources/recovery/equipment-goddess-of-war.png",
-    imagePath: "/images/aqw/equipment/equipment-goddess-of-war.png",
+    imagePath: "/images/aqw/equipment/equipment-goddess-of-war.webp",
     width: 398,
     height: 558,
     fileHash: "4649650515990ca98c59c1cfaa83812e35f95d7d25543c5046787905fa180bd3",
@@ -94683,7 +94593,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/radiant-goddess-of-war",
     originalImageUrl: "https://i.imgur.com/nEQngZq.png",
     candidatePath: "content-sources/recovery/equipment-radiant-goddess-of-war.png",
-    imagePath: "/images/aqw/equipment/equipment-radiant-goddess-of-war.png",
+    imagePath: "/images/aqw/equipment/equipment-radiant-goddess-of-war.webp",
     width: 398,
     height: 558,
     fileHash: "4649650515990ca98c59c1cfaa83812e35f95d7d25543c5046787905fa180bd3",
@@ -94708,7 +94618,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-sole-bloodletter",
     originalImageUrl: "https://i.imgur.com/Q1v6hAb.png",
     candidatePath: "content-sources/recovery/equipment-empowered-sole-bloodletter.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-sole-bloodletter.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-sole-bloodletter.webp",
     width: 800,
     height: 275,
     fileHash: "2343ed80af0c4eda60ac658c5b2fd297ea765a58695ff8d5cd72dd79a568d733",
@@ -94733,7 +94643,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/thyllian-domination-spear",
     originalImageUrl: "https://i.imgur.com/wwcMSpE.png",
     candidatePath: "content-sources/recovery/equipment-thyllian-domination-spear.png",
-    imagePath: "/images/aqw/equipment/equipment-thyllian-domination-spear.png",
+    imagePath: "/images/aqw/equipment/equipment-thyllian-domination-spear.webp",
     width: 758,
     height: 469,
     fileHash: "34155628828091adf37c1ff3732c557ff0dbb93112e4a7de3054b874f50f39ef",
@@ -94758,7 +94668,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/thyllian-domination-spears",
     originalImageUrl: "https://i.imgur.com/ffsaNLE.png",
     candidatePath: "content-sources/recovery/equipment-thyllian-domination-spears.png",
-    imagePath: "/images/aqw/equipment/equipment-thyllian-domination-spears.png",
+    imagePath: "/images/aqw/equipment/equipment-thyllian-domination-spears.webp",
     width: 755,
     height: 377,
     fileHash: "1a4bea48c25a2b5d42b94da55bb0dc653e8ba57b70e67bad433b1155a1b9eaf2",
@@ -94783,7 +94693,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-drakath-armor",
     originalImageUrl: "http://i.imgur.com/COqOdkV.png",
     candidatePath: "content-sources/recovery/equipment-empowered-drakath-armor.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-drakath-armor.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-drakath-armor.webp",
     width: 396,
     height: 585,
     fileHash: "b7066de30870cc8cbe740320b749c3a9550a64c0fde548de2919e1f71f6f55d8",
@@ -94808,7 +94718,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-original-drakath-armor",
     originalImageUrl: "https://aqwwiki.wdfiles.com/local--files/original-drakath-armor/DrakathArmorO.png",
     candidatePath: "content-sources/recovery/equipment-empowered-original-drakath-armor.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-original-drakath-armor.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-original-drakath-armor.webp",
     width: 307,
     height: 552,
     fileHash: "508ad34c6108ba3e45a7ead57dacfc98f1148ea36dd0cedc6424e2e5b348344c",
@@ -94833,7 +94743,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/chaorrupter-locked",
     originalImageUrl: "https://i.imgur.com/uQcCYUP.png",
     candidatePath: "content-sources/recovery/equipment-chaorrupter-locked.png",
-    imagePath: "/images/aqw/equipment/equipment-chaorrupter-locked.png",
+    imagePath: "/images/aqw/equipment/equipment-chaorrupter-locked.webp",
     width: 674,
     height: 242,
     fileHash: "010583e0cc1fa7ac1b8ff01ec2f132685503f661f790f248e1a3c4eab61dac61",
@@ -94858,7 +94768,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/dual-chaorrupter-locked",
     originalImageUrl: "https://i.imgur.com/N8nQK3X.png",
     candidatePath: "content-sources/recovery/equipment-dual-chaorrupter-locked.png",
-    imagePath: "/images/aqw/equipment/equipment-dual-chaorrupter-locked.png",
+    imagePath: "/images/aqw/equipment/equipment-dual-chaorrupter-locked.webp",
     width: 874,
     height: 263,
     fileHash: "207ccaccfef66cb2ca2eb97145189a717f10263071a217e6fd81fa9508dd12bc",
@@ -94883,7 +94793,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/polished-sword-of-dragon-control",
     originalImageUrl: "https://imgur.com/cJi0jrd.png",
     candidatePath: "content-sources/recovery/equipment-polished-sword-of-dragon-control.png",
-    imagePath: "/images/aqw/equipment/equipment-polished-sword-of-dragon-control.png",
+    imagePath: "/images/aqw/equipment/equipment-polished-sword-of-dragon-control.webp",
     width: 760,
     height: 277,
     fileHash: "9ed208519914f1e1890e380317cbadb088d2b8346ddda33429f5c07398d55342",
@@ -94908,7 +94818,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/polished-supreme-arcane-staff",
     originalImageUrl: "https://imgur.com/F08n4P2.png",
     candidatePath: "content-sources/recovery/equipment-polished-supreme-arcane-staff.png",
-    imagePath: "/images/aqw/equipment/equipment-polished-supreme-arcane-staff.png",
+    imagePath: "/images/aqw/equipment/equipment-polished-supreme-arcane-staff.webp",
     width: 643,
     height: 374,
     fileHash: "44d5962f7761f2b23054d591ce51aa277a98ae93921d1c3630b5e4d14ec6357a",
@@ -94933,7 +94843,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/colorful-chaos-rose",
     originalImageUrl: "https://imgur.com/vcKlw6E.png",
     candidatePath: "content-sources/recovery/equipment-colorful-chaos-rose.png",
-    imagePath: "/images/aqw/equipment/equipment-colorful-chaos-rose.png",
+    imagePath: "/images/aqw/equipment/equipment-colorful-chaos-rose.webp",
     width: 621,
     height: 307,
     fileHash: "95fc4a4ff0968c7aad4488107e129783620a541d10e31827a003a575a4e069e5",
@@ -94958,7 +94868,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/royal-chaos-rose",
     originalImageUrl: "https://imgur.com/nHGQHLT.png",
     candidatePath: "content-sources/recovery/equipment-royal-chaos-rose.png",
-    imagePath: "/images/aqw/equipment/equipment-royal-chaos-rose.png",
+    imagePath: "/images/aqw/equipment/equipment-royal-chaos-rose.webp",
     width: 623,
     height: 309,
     fileHash: "a303f7bd2a52e8e34e192f28c14620d9c9d672b43e6d61327e78b32220d75094",
@@ -94983,7 +94893,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-kitsune-s-chaos-mask",
     originalImageUrl: "https://i.imgur.com/rJi97u0.png",
     candidatePath: "content-sources/recovery/equipment-empowered-kitsune-s-chaos-mask.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-kitsune-s-chaos-mask.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-kitsune-s-chaos-mask.webp",
     width: 344,
     height: 448,
     fileHash: "c142a28dc8581d4fa0bf8b24359e23a52c8a1617a10578c7f951cac6abaabfc2",
@@ -95008,7 +94918,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/chaotic-guilt-blade",
     originalImageUrl: "https://i.imgur.com/qSpbmaM.png",
     candidatePath: "content-sources/recovery/equipment-chaotic-guilt-blade.png",
-    imagePath: "/images/aqw/equipment/equipment-chaotic-guilt-blade.png",
+    imagePath: "/images/aqw/equipment/equipment-chaotic-guilt-blade.webp",
     width: 751,
     height: 359,
     fileHash: "d3ab0a6a300240d4d501d02a2c2f82db2903965c0fa5c3264b98b5fd3a153945",
@@ -95033,7 +94943,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-higure",
     originalImageUrl: "https://imgur.com/Vt2rXGa.png",
     candidatePath: "content-sources/recovery/equipment-empowered-higure.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-higure.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-higure.webp",
     width: 767,
     height: 348,
     fileHash: "e8ef8ce3fd076487a118df2e802a72b3e29915b831bf1df9b8e3a45b704e13a9",
@@ -95058,7 +94968,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/hollowborn-vindicator-spear",
     originalImageUrl: "https://i.imgur.com/A2KUEYR.png",
     candidatePath: "content-sources/recovery/equipment-hollowborn-vindicator-spear.png",
-    imagePath: "/images/aqw/equipment/equipment-hollowborn-vindicator-spear.png",
+    imagePath: "/images/aqw/equipment/equipment-hollowborn-vindicator-spear.webp",
     width: 964,
     height: 343,
     fileHash: "3328406a8576227c44b41dffcfa5a119f1c2c89199632c076c0b2d8b6caad4cb",
@@ -95083,7 +94993,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/hollowborn-vindicator-armor",
     originalImageUrl: "https://i.imgur.com/MQiMvkj.png",
     candidatePath: "content-sources/recovery/equipment-hollowborn-vindicator-armor.png",
-    imagePath: "/images/aqw/equipment/equipment-hollowborn-vindicator-armor.png",
+    imagePath: "/images/aqw/equipment/equipment-hollowborn-vindicator-armor.webp",
     width: 541,
     height: 587,
     fileHash: "dbf068a3a207ad995bb1aad7e000e9f72b81617967b05462eec52cc1f4630673",
@@ -95108,7 +95018,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/hollowborn-vindicator-helm",
     originalImageUrl: "https://i.imgur.com/Zk1DMEP.png",
     candidatePath: "content-sources/recovery/equipment-hollowborn-vindicator-helm.png",
-    imagePath: "/images/aqw/equipment/equipment-hollowborn-vindicator-helm.png",
+    imagePath: "/images/aqw/equipment/equipment-hollowborn-vindicator-helm.webp",
     width: 350,
     height: 385,
     fileHash: "dee3167563ffb46dc2a08eb49738e0caebd3bd53ee69293a02d33ed39090bf03",
@@ -95133,7 +95043,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/hollowborn-vindicator-wings",
     originalImageUrl: "https://i.imgur.com/Abpt6RC.png",
     candidatePath: "content-sources/recovery/equipment-hollowborn-vindicator-wings.png",
-    imagePath: "/images/aqw/equipment/equipment-hollowborn-vindicator-wings.png",
+    imagePath: "/images/aqw/equipment/equipment-hollowborn-vindicator-wings.webp",
     width: 624,
     height: 620,
     fileHash: "28f3a784f7a606b3b62e70236fe916a83b3f7ab09ee88c69da4fa33de35eb8d0",
@@ -95158,7 +95068,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/celestial-grace-orb",
     originalImageUrl: "https://i.imgur.com/y5xjqDN.png",
     candidatePath: "content-sources/recovery/equipment-celestial-grace-orb.png",
-    imagePath: "/images/aqw/equipment/equipment-celestial-grace-orb.png",
+    imagePath: "/images/aqw/equipment/equipment-celestial-grace-orb.webp",
     width: 331,
     height: 282,
     fileHash: "4749cebfa68adca4f29b4880ffc1cdae66aadc0742ad1b50ea4deb73253824f1",
@@ -95183,7 +95093,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/celestial-grace-orbs",
     originalImageUrl: "https://i.imgur.com/foLNQ9n.png",
     candidatePath: "content-sources/recovery/equipment-celestial-grace-orbs.png",
-    imagePath: "/images/aqw/equipment/equipment-celestial-grace-orbs.png",
+    imagePath: "/images/aqw/equipment/equipment-celestial-grace-orbs.webp",
     width: 510,
     height: 304,
     fileHash: "0764622a1ef181dd4b8646c43a41d66fea1054a47199c7cb799cd0ac92e53f7c",
@@ -95208,7 +95118,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/celestial-gramiel-armor",
     originalImageUrl: "https://i.imgur.com/zKWeo6F.png",
     candidatePath: "content-sources/recovery/equipment-celestial-gramiel-armor.png",
-    imagePath: "/images/aqw/equipment/equipment-celestial-gramiel-armor.png",
+    imagePath: "/images/aqw/equipment/equipment-celestial-gramiel-armor.webp",
     width: 385,
     height: 623,
     fileHash: "ff118f5909198d474af60eaeeb40863783821f8ea452dab7d0b0201e75fe4399",
@@ -95233,7 +95143,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/celestial-gramiel-robes",
     originalImageUrl: "https://i.imgur.com/HodQF2V.png",
     candidatePath: "content-sources/recovery/equipment-celestial-gramiel-robes.png",
-    imagePath: "/images/aqw/equipment/equipment-celestial-gramiel-robes.png",
+    imagePath: "/images/aqw/equipment/equipment-celestial-gramiel-robes.webp",
     width: 359,
     height: 628,
     fileHash: "7c16a213cb400ee52720c79152994999da1956a1095dd6ff37e368988c3e59ff",
@@ -95258,7 +95168,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/celestial-gramiel-halo",
     originalImageUrl: "https://i.imgur.com/J5sMwdp.png",
     candidatePath: "content-sources/recovery/equipment-celestial-gramiel-halo.png",
-    imagePath: "/images/aqw/equipment/equipment-celestial-gramiel-halo.png",
+    imagePath: "/images/aqw/equipment/equipment-celestial-gramiel-halo.webp",
     width: 408,
     height: 433,
     fileHash: "339877e46df32009861d5dfeed1b36bd7a282fe313caf88c6fc1dec01ddeb684",
@@ -95283,7 +95193,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/celestial-gramiel-gaze",
     originalImageUrl: "https://i.imgur.com/0gx0Ea2.png",
     candidatePath: "content-sources/recovery/equipment-celestial-gramiel-gaze.png",
-    imagePath: "/images/aqw/equipment/equipment-celestial-gramiel-gaze.png",
+    imagePath: "/images/aqw/equipment/equipment-celestial-gramiel-gaze.webp",
     width: 406,
     height: 427,
     fileHash: "159b48f42e85f9c3c3bfd6133c85982d6d46b8eda0677d8b18c70b747667824b",
@@ -95308,7 +95218,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/ascended-gramiel-wings",
     originalImageUrl: "https://i.imgur.com/8ASjWkG.png",
     candidatePath: "content-sources/recovery/equipment-ascended-gramiel-wings.png",
-    imagePath: "/images/aqw/equipment/equipment-ascended-gramiel-wings.png",
+    imagePath: "/images/aqw/equipment/equipment-ascended-gramiel-wings.webp",
     width: 543,
     height: 647,
     fileHash: "37e500188d1eb8e45950c0c85b10cb22fd241a8a4dedd8a2f60ab7f5e891aa89",
@@ -95333,7 +95243,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/sin-of-the-underworld",
     originalImageUrl: "https://i.imgur.com/LVzqIm2.png",
     candidatePath: "content-sources/recovery/equipment-sin-of-the-underworld.png",
-    imagePath: "/images/aqw/equipment/equipment-sin-of-the-underworld.png",
+    imagePath: "/images/aqw/equipment/equipment-sin-of-the-underworld.webp",
     width: 748,
     height: 277,
     fileHash: "0ab5dcf9fb81f307f9886f12d20c29504d713b47f5d318762d1705fc8c86f9b5",
@@ -95358,7 +95268,7 @@ var aqw_assets_default = [
     sourcePage: "https://aqwwiki.wikidot.com/empowered-bonfire-altar",
     originalImageUrl: "https://imgur.com/VrSytM3.png",
     candidatePath: "content-sources/recovery/equipment-empowered-bonfire-altar.png",
-    imagePath: "/images/aqw/equipment/equipment-empowered-bonfire-altar.png",
+    imagePath: "/images/aqw/equipment/equipment-empowered-bonfire-altar.webp",
     width: 501,
     height: 541,
     fileHash: "6746e5ee32d0163942e0417881939f533a3077736586de9a0c84b536b63810be",
@@ -95388,7 +95298,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/equipment/farm-nightmare-carnax-guardians.png",
+    imagePath: "/images/aqw/equipment/farm-nightmare-carnax-guardians.webp",
     originalImageUrl: "https://i.imgur.com/Gbk6nhG.png",
     authorOrCredit: "AQW artwork \xA9 Artix Entertainment LLC; AQW Wiki image credit: GuardMice",
     verifiedAt: "2026-11-21",
@@ -95424,7 +95334,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/equipment/farm-hollowborn-reaper-s-scythe.png",
+    imagePath: "/images/aqw/equipment/farm-hollowborn-reaper-s-scythe.webp",
     originalImageUrl: "https://i.imgur.com/t4w4UMV.png",
     authorOrCredit: "AQW artwork \xA9 Artix Entertainment LLC; AQW Wiki image credit: Apus",
     verifiedAt: "2026-11-21",
@@ -95460,7 +95370,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/equipment/farm-void-avenger-scythe.png",
+    imagePath: "/images/aqw/equipment/farm-void-avenger-scythe.webp",
     originalImageUrl: "https://i.imgur.com/cLxJY4u.png",
     authorOrCredit: "AQW artwork \xA9 Artix Entertainment LLC; AQW Wiki image credit: Tendou no Mazo",
     verifiedAt: "2026-11-21",
@@ -95496,7 +95406,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/equipment/farm-taro-prismatic-manslayer.png",
+    imagePath: "/images/aqw/equipment/farm-taro-prismatic-manslayer.webp",
     originalImageUrl: "https://i.imgur.com/nziL7EC.png",
     authorOrCredit: "AQW artwork \xA9 Artix Entertainment LLC; AQW Wiki image credit: Menace",
     verifiedAt: "2026-11-21",
@@ -95532,7 +95442,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/equipment/farm-ultimate-lich-king-permanent.png",
+    imagePath: "/images/aqw/equipment/farm-ultimate-lich-king-permanent.webp",
     originalImageUrl: "https://i.imgur.com/5bRL1cx.png",
     authorOrCredit: "AQW artwork \xA9 Artix Entertainment LLC; AQW Wiki image credit: Didaak and masterfighter9000",
     verifiedAt: "2026-11-21",
@@ -95568,7 +95478,7 @@ var aqw_assets_default = [
     ],
     verificationStatus: "verified",
     usageStatus: "approved",
-    imagePath: "/images/aqw/equipment/farm-burning-blade-of-abezeth.png",
+    imagePath: "/images/aqw/equipment/farm-burning-blade-of-abezeth.webp",
     originalImageUrl: "https://i.imgur.com/j8fNWKt.png",
     authorOrCredit: "AQW artwork \xA9 Artix Entertainment LLC; AQW Wiki image credit: Nguy99, Nicres and rruurruu77",
     verifiedAt: "2026-11-21",
@@ -95605,7 +95515,7 @@ var aqw_assets_default = [
     verificationStatus: "verified",
     usageStatus: "approved",
     policyUrl: "https://www.aq.com/lore/guides/assetusageguidelines",
-    imagePath: "/images/aqw/equipment/farm-archfiend-baby-dragon.png",
+    imagePath: "/images/aqw/equipment/farm-archfiend-baby-dragon.webp",
     originalImageUrl: "https://i.imgur.com/uSGq0rR.png",
     authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC. AQWorlds Wiki credit: Indisturb.",
     verifiedAt: "2026-11-22",
@@ -95642,7 +95552,7 @@ var aqw_assets_default = [
     verificationStatus: "verified",
     usageStatus: "approved",
     policyUrl: "https://www.aq.com/lore/guides/assetusageguidelines",
-    imagePath: "/images/aqw/equipment/farm-burning-blade.png",
+    imagePath: "/images/aqw/equipment/farm-burning-blade.webp",
     originalImageUrl: "https://i.imgur.com/TNNwR7f.png",
     authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC. AQWorlds Wiki credit: rickyb20.",
     verifiedAt: "2026-11-22",
@@ -95679,7 +95589,7 @@ var aqw_assets_default = [
     verificationStatus: "verified",
     usageStatus: "approved",
     policyUrl: "https://www.aq.com/lore/guides/assetusageguidelines",
-    imagePath: "/images/aqw/equipment/farm-prismatic-floating-sigil.png",
+    imagePath: "/images/aqw/equipment/farm-prismatic-floating-sigil.webp",
     originalImageUrl: "https://i.imgur.com/mdkT73m.png",
     authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC. AQWorlds Wiki credit: Apus.",
     verifiedAt: "2026-11-22",
@@ -95716,7 +95626,7 @@ var aqw_assets_default = [
     verificationStatus: "verified",
     usageStatus: "approved",
     policyUrl: "https://www.aq.com/lore/guides/assetusageguidelines",
-    imagePath: "/images/aqw/equipment/farm-sheathed-providence.png",
+    imagePath: "/images/aqw/equipment/farm-sheathed-providence.webp",
     originalImageUrl: "https://i.imgur.com/6wM4NXY.png",
     authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC. AQWorlds Wiki credit: Apus.",
     verifiedAt: "2026-11-22",
@@ -95753,7 +95663,7 @@ var aqw_assets_default = [
     verificationStatus: "verified",
     usageStatus: "approved",
     policyUrl: "https://www.aq.com/lore/guides/assetusageguidelines",
-    imagePath: "/images/aqw/equipment/farm-prismatic-sigil.png",
+    imagePath: "/images/aqw/equipment/farm-prismatic-sigil.webp",
     originalImageUrl: "https://i.imgur.com/2z0eyJ7.png",
     authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC. AQWorlds Wiki credit: Apus.",
     verifiedAt: "2026-11-22",
@@ -95790,7 +95700,7 @@ var aqw_assets_default = [
     verificationStatus: "verified",
     usageStatus: "approved",
     policyUrl: "https://www.aq.com/lore/guides/assetusageguidelines",
-    imagePath: "/images/aqw/equipment/farm-providence.png",
+    imagePath: "/images/aqw/equipment/farm-providence.webp",
     originalImageUrl: "https://i.imgur.com/NSyVXo9.png",
     authorOrCredit: "AdventureQuest Worlds artwork \xA9 Artix Entertainment LLC. AQWorlds Wiki credit: Apus.",
     verifiedAt: "2026-11-22",
@@ -97968,7 +97878,7 @@ var thaluneth_equipment_default = {
       baseDamage: "30-30",
       artwork: {
         id: "thaluneth-greatsword-h01-a",
-        imagePath: "/images/aqw/thaluneth/unnamed-aegirs-hunter-greatsword-h01-a.png",
+        imagePath: "/images/aqw/thaluneth/unnamed-aegirs-hunter-greatsword-h01-a.webp",
         width: 5719,
         height: 2056,
         fileHash: "bb6adcd77df93891d327f111546f3c09bc64e2b3f9e62729d2b6e372918da231",
@@ -98355,7 +98265,7 @@ var equipment_default = {
   ],
   assets: [
     {
-      imagePath: "/images/aqw/challenges/afa443aae08044cce16048fc.png",
+      imagePath: "/images/aqw/challenges/afa443aae08044cce16048fc.webp",
       width: 691,
       height: 279,
       sha256: "afa443aae08044cce16048fc066b0a1085608674ea8dff51fb67c6d178b082c0",
@@ -98369,10 +98279,10 @@ var equipment_default = {
       originalImageUrl: "https://imgur.com/BxsuY0C.png",
       credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
       usageNote: "Exact item artwork from canonical Wiki item page",
-      localPath: "/images/aqw/challenges/afa443aae08044cce16048fc.png"
+      localPath: "/images/aqw/challenges/afa443aae08044cce16048fc.webp"
     },
     {
-      imagePath: "/images/aqw/challenges/e508ae0b91cfbdb99875233f.png",
+      imagePath: "/images/aqw/challenges/e508ae0b91cfbdb99875233f.webp",
       width: 691,
       height: 279,
       sha256: "e508ae0b91cfbdb99875233f657ed0e239390d940877efb2fd8c2e4b50b059c1",
@@ -98386,10 +98296,10 @@ var equipment_default = {
       originalImageUrl: "https://imgur.com/CGg35ub.png",
       credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
       usageNote: "Exact item artwork from canonical Wiki item page",
-      localPath: "/images/aqw/challenges/e508ae0b91cfbdb99875233f.png"
+      localPath: "/images/aqw/challenges/e508ae0b91cfbdb99875233f.webp"
     },
     {
-      imagePath: "/images/aqw/challenges/ea9e9977b56437b88c2f32d3.png",
+      imagePath: "/images/aqw/challenges/ea9e9977b56437b88c2f32d3.webp",
       width: 734,
       height: 312,
       sha256: "ea9e9977b56437b88c2f32d31c8bf201b52a79608bc19d70573810332b1e1195",
@@ -98403,7 +98313,7 @@ var equipment_default = {
       originalImageUrl: "https://imgur.com/ZvvA30n.png",
       credit: "AdventureQuest Worlds \xA9 Artix Entertainment LLC",
       usageNote: "Exact item artwork from canonical Wiki item page",
-      localPath: "/images/aqw/challenges/ea9e9977b56437b88c2f32d3.png"
+      localPath: "/images/aqw/challenges/ea9e9977b56437b88c2f32d3.webp"
     }
   ]
 };
@@ -100506,72 +100416,72 @@ function EnemyInspection({ slug, encounter: supplied, phaseStatus }) {
 // src/content/ultra/canon-narratives.json
 var canon_narratives_default = {
   "ultra-ezrajal": [
-    "C\u1EEDa Antechamber kh\xE9p d\u01B0\u1EDBi hai \u1EA5n nguy\xEAn t\u1ED1, L\u1EEDa v\xE0 B\u0103ng. Khi kh\xF3a m\u1EDF, Ezrajal ch\u1EDD \u1EDF ph\xEDa trong. V\u1ECB qu\xFD t\u1ED9c Celestial tr\u1EA5n gi\u1EEF l\u1ED1i v\xE0o Tower of Exaltia, v\xE0 Hero ph\u1EA3i v\u01B0\u1EE3t qua \xF4ng m\u1EDBi c\xF3 th\u1EC3 ti\u1EBFn t\u1EDBi nh\u1EEFng gian ph\xF2ng c\xF2n l\u1EA1i.",
-    "T\u1EA1i Inn at the Edge of Time, cu\u1ED9c th\u1EED th\xE1ch \u0111\u01B0a Hero g\u1EB7p l\u1EA1i Ezrajal. Ng\u01B0\u1EDDi \u0111\u1EA7u ti\xEAn tr\u1EA5n c\u1EEDa th\xE1p c\u0169ng l\xE0 ng\u01B0\u1EDDi \u0111\u1EA7u ti\xEAn ra ngh\xEAnh chi\u1EBFn."
+    "C\u1EEDa Antechamber kh\xE9p ch\u1EB7t d\u01B0\u1EDBi hai \u1EA5n nguy\xEAn t\u1ED1 L\u1EEDa v\xE0 B\u0103ng. Ph\xEDa sau l\u1EDBp kh\xF3a \u1EA5y, v\u1ECB qu\xFD t\u1ED9c Celestial Ezrajal tr\u1EA5n gi\u1EEF l\u1ED1i v\xE0o \u0111\u1EA7u ti\xEAn c\u1EE7a Tower of Exaltia. Mu\u1ED1n ti\u1EBFn s\xE2u v\xE0o nh\u1EEFng gian ph\xF2ng c\xF2n l\u1EA1i trong th\xE1p, m\u1ECDi t\u1ED5 \u0111\u1ED9i \u0111\u1EC1u ph\u1EA3i b\u01B0\u1EDBc qua c\u1EEDa \u1EA3i c\u1EE7a \xF4ng tr\u01B0\u1EDBc.",
+    "T\u1EA1i Inn at the Edge of Time, cu\u1ED9c th\u1EED th\xE1ch \u0111\u01B0a Hero gi\xE1p m\u1EB7t l\u1EA1i ch\xEDnh Ezrajal. \u0110\u1EE9ng tr\u01B0\u1EDBc ng\u01B0\u1EDDi g\xE1c c\u1ED5ng \u0111\u1EA7u ti\xEAn c\u1EE7a t\xF2a th\xE1p, c\u1EA3 \u0111\u1ED9i bu\u1ED9c ph\u1EA3i ki\u1EC3m so\xE1t s\xE1t th\u01B0\u01A1ng chu\u1EA9n x\xE1c qua t\u1EEBng nh\u1ECBp ph\u1EA3n \u0111\xF2n v\xE0 kh\xF3a k\u1EF9 n\u0103ng. Ch\u1EC9 c\u1EA7n ra tay sai c\u1EEDa s\u1ED5, to\xE0n b\u1ED9 h\xE0ng ng\u0169 s\u1EBD t\u1EF1 \u0111\u1EA9y m\xECnh v\xE0o th\u1EBF b\u1EA5t l\u1EE3i ngay t\u1EEB ph\xFAt m\u1EDF m\xE0n."
   ],
   "ultra-warden": [
-    "Qua Antechamber l\xE0 The Reliquary. \u1EA4n Phong v\xE0 M\u1ED9c c\xF2n gi\u1EEF c\u1EEDa, ph\xEDa trong l\xE0 t\u1EA1o v\u1EADt do Tower of Exaltia sinh ra. The Warden canh gi\u1EEF nh\u1EEFng g\xEC \u0111\u01B0\u1EE3c c\u1EA5t t\u1EA1i \u0111\xE2y. Mu\u1ED1n \u0111\u1EBFn The Apex, Hero ph\u1EA3i v\u01B0\u1EE3t qua n\xF3.",
-    "Sir Cole \u0111\xE3 t\xECm kh\u1EAFp nh\u1EEFng d\xF2ng th\u1EDDi gian \u0111\u1EC3 mang v\u1EC1 m\u1ED9t The Warden m\u1EA1nh h\u01A1n. Sau chuy\u1EBFn \u0111i qua t\xF2a th\xE1p, Hero g\u1EB7p l\u1EA1i ng\u01B0\u1EDDi gi\u1EEF \u0111i\u1EC7n trong cu\u1ED9c th\u1EED th\xE1ch c\u1EE7a Inn at the Edge of Time."
+    "Qua kh\u1ECFi Antechamber l\xE0 The Reliquary, n\u01A1i \u1EA5n Phong v\xE0 M\u1ED9c gi\u1EEF ch\u1EB7t l\u1ED1i \u0111i v\xE0o kho l\u01B0u tr\u1EEF c\u1EE7a Tower of Exaltia. Ph\xEDa trong l\xE0 The Warden, t\u1EA1o v\u1EADt do ch\xEDnh t\xF2a th\xE1p d\u1EF1ng n\xEAn \u0111\u1EC3 canh gi\u1EEF m\u1ECDi di v\u1EADt c\u1EA5t gi\u1EA5u t\u1EA1i \u0111\xE2y. \u0110\u01B0\u1EDDng l\xEAn The Apex ch\u1EC9 m\u1EDF khi th\u1EF1c th\u1EC3 canh \u0111i\u1EC7n n\xE0y b\u1ECB \u0111\xE1nh b\u1EA1i.",
+    "Sir Cole \u0111\xE3 l\u1EA7n qua nhi\u1EC1u d\xF2ng th\u1EDDi gian \u0111\u1EC3 \u0111\u01B0a v\u1EC1 m\u1ED9t phi\xEAn b\u1EA3n The Warden m\u1EA1nh h\u01A1n h\u1EB3n tr\u1EADn c\u0169. Trong th\u1EED th\xE1ch t\u1EA1i Inn at the Edge of Time, c\u1ED7 canh \u0111i\u1EC7n \xE9p c\u1EA3 t\u1ED5 \u0111\u1ED9i duy tr\xEC nh\u1ECBp h\u1ED3i m\xE1u v\xE0 gi\u1EA3m s\xE1t th\u01B0\u01A1ng li\xEAn t\u1EE5c. Kh\xF4ng c\xF3 ch\u1ED7 cho s\u1EF1 l\u01A1 l\xE0 khi \xE1p l\u1EF1c sinh t\u1ED3n b\u1ECB si\u1EBFt ch\u1EB7t qua t\u1EEBng \u0111\u1EE3t \u0111\xE1nh di\u1EC7n r\u1ED9ng."
   ],
   "ultra-engineer": [
-    "The Apex n\u1EB1m tr\xEAn \u0111\u1EC9nh Tower of Exaltia. T\u1EA1i \u0111\xF3 The Engineer tr\u1EA5n gi\u1EEF v\u0169 kh\xED t\u1EEBng xu\u1EA5t hi\u1EC7n trong tr\u1EADn cu\u1ED1i c\u1EE7a Ehr\u2019Ishin, v\u1EDBi hai c\u1ED7 m\xE1y b\xEAn m\xECnh.",
-    "The Engineer b\u01B0\u1EDBc v\xE0o cu\u1ED9c th\u1EED th\xE1ch t\u1EEB Time Inn c\xF9ng c\u1EA3 Offense Drone l\u1EABn Defense Drone. M\u1ED9t c\u1ED7 m\xE1y t\u1EA5n c\xF4ng, c\u1ED7 kia gi\u1EEF th\u1EBF ph\xF2ng th\u1EE7. C\u1EA3 hai che ch\u1EAFn cho ng\u01B0\u1EDDi \u0111i\u1EC1u khi\u1EC3n."
+    "The Apex n\u1EB1m tr\xEAn t\u1EA7ng cao nh\u1EA5t c\u1EE7a Tower of Exaltia. T\u1EA1i \u0111\xE2y, The Engineer n\u1EAFm gi\u1EEF th\u1EE9 v\u0169 kh\xED t\u1EEBng xu\u1EA5t hi\u1EC7n trong tr\u1EADn \u0111\xE1nh cu\u1ED1i c\u1EE7a Ehr\u2019Ishin, \u0111i c\xF9ng hai c\u1ED7 m\xE1y h\u1ED9 v\u1EC7 kh\xF4ng r\u1EDDi n\u1EEDa b\u01B0\u1EDBc. To\xE0n b\u1ED9 c\u1EA5u tr\xFAc ph\xF2ng ng\u1EF1 \u0111\u1EC9nh th\xE1p \u0111\u1EC1u xoay quanh b\u1ED9 ba c\u01A1 kh\xED n\xE0y.",
+    "B\u01B0\u1EDBc v\xE0o th\u1EED th\xE1ch t\u1EEB Time Inn, The Engineer mang theo c\u1EA3 Offense Drone l\u1EABn Defense Drone. M\u1ED9t c\u1ED7 d\u1ED3n \xE1p l\u1EF1c t\u1EA5n c\xF4ng li\xEAn t\u1EE5c, c\u1ED7 c\xF2n l\u1EA1i d\u1EF1ng l\u1EDBp che ch\u1EAFn b\u1EA3o v\u1EC7 ng\u01B0\u1EDDi \u0111i\u1EC1u khi\u1EC3n. T\u1ED5 \u0111\u1ED9i bu\u1ED9c ph\u1EA3i ph\xE2n chia m\u1EE5c ti\xEAu d\u1EE9t kho\xE1t v\xE0 h\u1EA1 hai drone \u0111\xFAng nh\u1ECBp tr\u01B0\u1EDBc khi \u0111\xF2n h\u1EE7y di\u1EC7t t\u1EEB th\xE1p ph\xE1o k\u1ECBp k\xEDch ho\u1EA1t."
   ],
   "ultra-tyndarius": [
-    "Embersea Isles \u0111\xE3 bi\u1EBFt \u0111\u1EBFn c\xE1i t\xEAn Tyndarius t\u1EEB tr\u01B0\u1EDBc khi \u0111\u1ED9i qu\xE2n c\u1EE7a h\u1EAFn ti\u1EBFn v\xE0o Plane of Fire. Vi\xEAn t\u01B0\u1EDBng t\u1EEBng ph\u1EE5c v\u1EE5 Queen of Monsters v\u1EC1 sau b\u1EAFt tay v\u1EDBi Malgor. Nh\u1EDD s\u1EE9c m\u1EA1nh c\u1EE7a \u0111\u1ED3ng minh m\u1EDBi, Firestorm Onslaught b\u1ECB bi\u1EBFn \u0111\u1ED5i th\xE0nh l\u1EF1c l\u01B0\u1EE3ng ShadowFlame d\xF9ng \u0111\u1EC3 x\xE2m l\u1EA5n ch\xEDnh c\xF5i L\u1EEDa.",
-    "Hero c\xF9ng Galanoth t\xECm c\xE1ch b\u1EA3o v\u1EC7 Fire Avatar, r\u1ED3i \u0111\u1EBFn n\u01A1i Varga r\xE8n h\u1ECD cho cu\u1ED9c \u0111\u1ED1i \u0111\u1EA7u \u0111ang t\u1EDBi. \u0110\u1EBFn cu\u1ED1i chi\u1EBFn d\u1ECBch, Tyndarius \u0111\xE3 \u0111\u1EB7t ch\xE2n l\xEAn Lore. V\u1ECB t\u01B0\u1EDBng t\u1EEBng \u0111\u01B0a qu\xE2n sang c\xF5i kh\xE1c gi\u1EDD tr\u1EDF th\xE0nh m\u1ED1i \u0111e d\u1ECDa \u0111\u1ED1i v\u1EDBi c\u1EA3 th\u1EBF gi\u1EDBi m\xE0 Hero \u0111ang b\u1EA3o v\u1EC7. Cu\u1ED9c ch\u1EA1m tr\xE1n Ultra \u0111\u1EB7t Hero tr\u1EDF l\u1EA1i tr\u1EADn cu\u1ED1i \u1EA5y, tr\u01B0\u1EDBc Tyndarius trong h\xECnh h\xE0i Fire Avatar."
+    "Embersea Isles \u0111\xE3 bi\u1EBFt t\u1EDBi c\xE1i t\xEAn Tyndarius t\u1EEB tr\u01B0\u1EDBc khi qu\xE2n c\u1EE7a h\u1EAFn tr\xE0n v\xE0o Plane of Fire. Vi\xEAn t\u01B0\u1EDBng t\u1EEBng ph\u1EE5c v\u1EE5 Queen of Monsters v\u1EC1 sau b\u1EAFt tay v\u1EDBi Malgor, bi\u1EBFn Firestorm Onslaught th\xE0nh l\u1EF1c l\u01B0\u1EE3ng ShadowFlame \u0111\u1EC3 x\xE2m l\u1EA5n ch\xEDnh c\xF5i L\u1EEDa. Hero c\xF9ng Galanoth \u0111\xE3 t\xECm c\xE1ch b\u1EA3o v\u1EC7 Fire Avatar r\u1ED3i qua l\xF2 r\xE8n c\u1EE7a Varga chu\u1EA9n b\u1ECB cho cu\u1ED9c quy\u1EBFt chi\u1EBFn.",
+    "\u0110\u1EBFn cu\u1ED1i chi\u1EBFn d\u1ECBch, Tyndarius \u0111\xE3 \u0111\u1EB7t ch\xE2n l\xEAn Lore trong h\xECnh h\xE0i Fire Avatar. Cu\u1ED9c ch\u1EA1m tr\xE1n Ultra \u0111\u1EB7t t\u1ED5 \u0111\u1ED9i tr\u1EDF l\u1EA1i tr\u1EADn chi\u1EBFn sinh t\u1EED \u1EA5y, n\u01A1i hai qu\u1EA3 c\u1EA7u l\u1EEDa h\u1ED9 v\u1EC7 li\xEAn t\u1EE5c khu\u1EBFch \u0111\u1EA1i s\u1EE9c \xE9p l\xEAn to\xE0n \u0111\u1ED9i. Gi\u1EEF \u0111\xFAng nh\u1ECBp taunt tr\xEAn c\u1EA3 Tyndarius l\u1EABn hai th\u1EF1c th\u1EC3 ph\u1EE5 l\xE0 y\xEAu c\u1EA7u b\u1EAFt bu\u1ED9c n\u1EBFu kh\xF4ng mu\u1ED1n chi\u1EBFn tuy\u1EBFn v\u1EE1 ngay trong v\xE0i gi\xE2y \u0111\u1EA7u."
   ],
   "ultra-dage": [
-    "Dage t\u1EEBng l\xE0 m\u1ED9t ph\xE1p s\u01B0 g\u1ECDi h\u1ED3n t\xECm s\u1EE9c m\u1EA1nh qua giao k\xE8o v\u1EDBi Nulgath. Khi \u0111\u1EBFn h\u1EA1n tr\u1EA3 gi\xE1, h\u1EAFn \u0111\xE3 d\xF9ng ki\u1EBFn th\u1EE9c thu \u0111\u01B0\u1EE3c \u0111\u1EC3 bu\u1ED9c m\u1ED9t ph\u1EA7n linh h\u1ED3n m\xECnh v\xE0o b\u1ED9 gi\xE1p t\u1EF1 ch\u1EBF. Ph\u1EA7n c\xF2n l\u1EA1i trong b\u1ED9 gi\xE1p mang theo s\u1EE9c m\u1EA1nh v\xE0 tri th\u1EE9c c\u1EE7a \u0111\u1EDDi tr\u01B0\u1EDBc. K\u1EBB t\u1EEBng ch\u1ECBu \u0111i\u1EC1u kho\u1EA3n c\u1EE7a Archfiend v\u1EC1 sau d\u1EF1ng l\u1EF1c l\u01B0\u1EE3ng ri\xEAng v\xE0 chu\u1EA9n b\u1ECB cu\u1ED9c chi\u1EBFn v\u1EDBi ch\u1EE7 c\u0169.",
-    "Khi Hero \u0111\u1EE9ng tr\u01B0\u1EDBc Dage \u1EDF Underworld, k\u1EBB mang b\u1ED9 gi\xE1p \u1EA5y \u0111\xE3 l\xE0 l\xE3nh ch\xFAa Undead Legion. Nh\u1EEFng k\u1EBB ph\u1EE5c v\u1EE5 h\u1EAFn, d\xF9 c\xF2n s\u1ED1ng hay \u0111\xE3 ch\u1EBFt, \u0111\u1EC1u b\u1ECB r\xE0ng bu\u1ED9c v\xE0o qu\xE2n \u0111o\xE0n. Cu\u1ED9c \u0111\u1ED1i \u0111\u1EA7u Ultra di\u1EC5n ra tr\u01B0\u1EDBc ch\xEDnh v\u1ECB ch\u1EC9 huy \u0111\xE3 \u0111i t\u1EEB ch\u1ED7 \u0111em linh h\u1ED3n m\xECnh ra giao k\xE8o \u0111\u1EBFn ch\u1ED7 n\u1EAFm l\u1EDDi ph\u1EE5c t\xF9ng c\u1EE7a m\u1ED9t \u0111\u1EA1o qu\xE2n."
+    "Dage t\u1EEBng l\xE0 m\u1ED9t ph\xE1p s\u01B0 g\u1ECDi h\u1ED3n t\xECm ki\u1EBFm s\u1EE9c m\u1EA1nh qua b\u1EA3n giao k\xE8o v\u1EDBi Nulgath. Khi \u0111\u1EBFn h\u1EA1n tr\u1EA3 gi\xE1, h\u1EAFn d\xF9ng ch\xEDnh tri th\u1EE9c h\u1ECDc \u0111\u01B0\u1EE3c \u0111\u1EC3 bu\u1ED9c m\u1ED9t ph\u1EA7n linh h\u1ED3n m\xECnh v\xE0o b\u1ED9 gi\xE1p t\u1EF1 r\xE8n, gi\u1EEF l\u1EA1i s\u1EE9c m\u1EA1nh c\u1EE7a \u0111\u1EDDi tr\u01B0\u1EDBc r\u1ED3i d\u1EF1ng n\xEAn Undead Legion \u0111\u1EC3 tuy\xEAn chi\u1EBFn v\u1EDBi ch\u1EE7 c\u0169.",
+    "T\u1EA1i Underworld, k\u1EBB mang b\u1ED9 gi\xE1p \u1EA5y nay l\xE0 v\u1ECB ch\u1EC9 huy t\u1ED1i cao n\u1EAFm l\u1EDDi ph\u1EE5c t\xF9ng c\u1EE7a c\u1EA3 m\u1ED9t \u0111\u1EA1o qu\xE2n b\u1EA5t t\u1EED. \u0110\u1ED1i m\u1EB7t Ultra Dage \u0111\u1ED3ng ngh\u0129a v\u1EDBi vi\u1EC7c b\u01B0\u1EDBc v\xE0o quy t\u1EAFc t\xE0n nh\u1EABn c\u1EE7a qu\xE2n \u0111o\xE0n: h\u1ED3i m\xE1u th\xF4ng th\u01B0\u1EDDng b\u1ECB \u0111\u1EA3o ng\u01B0\u1EE3c th\xE0nh s\xE1t th\u01B0\u01A1ng. T\u1ED5 \u0111\u1ED9i ph\u1EA3i d\u1EF1a v\xE0o v\xF9ng s\xE1ng tr\xEAn s\xE0n, lu\xE2n chuy\u1EC3n ph\xF2ng th\u1EE7 v\xE0 gi\u1EEF nh\u1ECBp s\u1ED1ng c\xF2n trong kh\xF4ng gian kh\xF4ng dung th\u1EE9 cho sai l\u1EA7m."
   ],
   "ultra-nulgath": [
-    "\u1EDE Tercessuinotlim, Nulgath the Archfiend \u0111em s\u1EE9c m\u1EA1nh ra trao \u0111\u1ED5i b\u1EB1ng nh\u1EEFng giao k\xE8o c\xF3 gi\xE1 l\xE0 linh h\u1ED3n. Dage t\u1EEBng l\xE0 m\u1ED9t trong nh\u1EEFng ng\u01B0\u1EDDi nh\u1EADn l\u1EDDi. K\u1EBB h\u1ECDc \u0111\u01B0\u1EE3c c\xE1ch gi\u1EEF l\u1EA1i m\u1ED9t ph\u1EA7n h\u1ED3n c\u1EE7a m\xECnh sau n\xE0y d\u1EF1ng qu\xE2n \u0111o\xE0n ri\xEAng, tr\u1EDF th\xE0nh \u0111\u1ED1i th\u1EE7 c\u1EE7a Archfiend trong cu\u1ED9c tranh quy\u1EC1n \u1EDF Underworld.",
-    "Nation v\u1EABn quy t\u1EE5 nh\u1EEFng ng\u01B0\u1EDDi \u0111i theo Nulgath. Trong th\u1EED th\xE1ch Ultra, Hero g\u1EB7p l\u1EA1i v\u1ECB l\xE3nh ch\xFAa t\u1EEBng \u0111\u1ED1i di\u1EC7n \u1EDF Tercessuinotlim, l\u1EA7n n\xE0y v\u1EDBi Overfiend Blade b\xEAn c\u1EA1nh. Vi\u1EC7c m\u1ED9t ng\u01B0\u1EDDi t\u1EEBng k\xFD giao k\xE8o c\xF3 th\u1EC3 \u0111\u1EE9ng l\xEAn ch\u1ED1ng Nulgath \u0111\xE3 c\xF3 ti\u1EC1n l\u1EC7. \u0110i\u1EC1u \u0111\xF3 c\u0169ng n\xF3i l\xEAn th\u1EE9 quy\u1EC1n l\u1EF1c m\xE0 Archfiend t\u1EEBng \u0111em ra ban ph\xE1t v\xE0 tr\xF4ng \u0111\u1EE3i ng\u01B0\u1EDDi nh\u1EADn ph\u1EA3i tr\u1EA3 gi\xE1."
+    "\u1EDE Tercessuinotlim, Nulgath the Archfiend \u0111em s\u1EE9c m\u1EA1nh ra \u0111\u1ED5i b\u1EB1ng nh\u1EEFng b\u1EA3n giao k\xE8o tr\u1EA3 gi\xE1 b\u1EB1ng linh h\u1ED3n. Dage t\u1EEBng l\xE0 m\u1ED9t trong nh\u1EEFng k\u1EBB k\xFD t\xEAn r\u1ED3i \u0111\u1EE9ng l\xEAn ch\u1ED1ng l\u1EA1i ch\u1EE7 c\u0169, m\u1EDF ra ti\u1EC1n l\u1EC7 hi\u1EBFm hoi trong cu\u1ED9c tranh quy\u1EC1n t\u1EA1i Underworld. D\xF9 v\u1EADy, Nation v\u1EABn quy t\u1EE5 h\xE0ng ng\u0169 trung th\xE0nh \u0111i theo v\u1ECB l\xE3nh ch\xFAa n\xE0y.",
+    "Trong th\u1EED th\xE1ch Ultra, Hero \u0111\u1ED1i di\u1EC7n l\u1EA1i Nulgath c\xF9ng thanh Overfiend Blade k\u1EC1 b\xEAn. L\u01B0\u1EE1i ki\u1EBFm \u1EA5y v\u1EEBa l\xE0 ngu\u1ED3n \xE1p l\u1EF1c s\xE1t th\u01B0\u01A1ng ri\xEAng, v\u1EEBa bu\u1ED9c t\u1ED5 \u0111\u1ED9i ph\u1EA3i chia nh\u1ECBp kh\xF3a m\u1EE5c ti\xEAu v\xE0 x\u1EED l\xFD hi\u1EC7u \u1EE9ng b\xE0o m\xF2n li\xEAn t\u1EE5c. B\u01B0\u1EDBc v\xE0o l\xE3nh \u0111\u1ECBa c\u1EE7a Archfiend, m\u1ECDi k\u1EBD h\u1EDF trong \u0111\u1ED9i h\xECnh \u0111\u1EC1u l\u1EADp t\u1EE9c b\u1ECB thanh to\xE1n b\u1EB1ng \u0111\xFAng c\xE1i gi\xE1 m\xE1u."
   ],
   "ultra-drago": [
-    "T\u1EA1i Astravia Castle, cu\u1ED9c \u0111\u1ED1i \u0111\u1EA7u v\u1EDBi King Drago c\xF3 th\u1EC3 di\u1EC5n ra theo m\u1ED9t ng\u1EA3 kh\xE1c. Trong th\u1EED th\xE1ch Ultra, Hero g\u1EB7p Re thay v\xEC La. Re \u0111\xE3 d\u1EABn \u0111\u1EE3t t\u1EA5n c\xF4ng qua l\xE2u \u0111\xE0i v\xE0 \u0111\xE1nh tan ph\u1EA7n l\u1EDBn qu\xE2n c\u1EE7a nh\xE0 vua. B\xEAn ngai ch\u1EC9 c\xF2n Drago v\xE0 hai t\u01B0\u1EDBng \u0111\u1EE9ng \u0111\u1EA7u c\u1EE7a \xF4ng, Executioner Dene v\xE0 Bowmaster Algie.",
-    "Drago d\u1ED3n ph\xE9p thu\u1EADt cho hai ng\u01B0\u1EDDi c\xF2n \u1EDF l\u1EA1i. H\u1ECD gi\u1EEF l\u1ED1i v\xE0o ngai trong l\xFAc Judgement \u0111ang t\u1EDBi g\u1EA7n. Re g\u1ECDi Hero v\xE0o m\u1ED9t cu\u1ED9c h\u1EA1 b\u1EC7 ph\u1EA3i ho\xE0n th\xE0nh tr\u01B0\u1EDBc khi tai h\u1ECDa \u1EADp xu\u1ED1ng c\u1EA3 l\xE2u \u0111\xE0i. V\u1ECB vua \u0111\u1EE9ng sau hai t\u01B0\u1EDBng l\u0129nh, v\xE0 \u0111\u01B0\u1EDDng t\u1EDBi \xF4ng thu h\u1EB9p l\u1EA1i theo t\u1EEBng b\u01B0\u1EDBc c\u1EE7a ch\xEDnh nh\u1EEFng ng\u01B0\u1EDDi v\u1EABn b\u1EA3o v\u1EC7 ngai v\xE0ng."
+    "T\u1EA1i Astravia Castle, cu\u1ED9c \u0111\u1ED1i \u0111\u1EA7u v\u1EDBi King Drago m\u1EDF ra theo m\u1ED9t ng\u1EA3 kh\xE1c khi Hero \u0111i c\xF9ng Re thay v\xEC La. Re \u0111\xE3 d\u1EABn \u0111\u1EE3t \u0111\u1ED9t k\xEDch xuy\xEAn qua l\xE2u \u0111\xE0i v\xE0 \u0111\xE1nh tan ph\u1EA7n l\u1EDBn qu\xE2n \u0111\u1ED9i ho\xE0ng gia. Quanh ngai v\xE0ng ch\u1EC9 c\xF2n l\u1EA1i Drago c\xF9ng hai t\u01B0\u1EDBng l\u0129nh th\xE2n c\u1EADn nh\u1EA5t l\xE0 Executioner Dene v\xE0 Bowmaster Algie.",
+    "Drago d\u1ED3n ph\xE9p thu\u1EADt v\xE0o hai vi\xEAn t\u01B0\u1EDBng c\xF2n \u0111\u1EE9ng v\u1EEFng \u0111\u1EC3 gi\u1EEF ch\u1EB7t l\u1ED1i v\xE0o ngai khi Judgement \u0111ang t\u1EDBi g\u1EA7n. Re y\xEAu c\u1EA7u h\u1EA1 nh\xE0 vua tr\u01B0\u1EDBc khi tai h\u1ECDa \u1EADp xu\u1ED1ng c\u1EA3 t\xF2a th\xE0nh. T\u1ED5 \u0111\u1ED9i ph\u1EA3i t\xE1ch nh\u1ECBp x\u1EED l\xFD Dene v\xE0 Algie song song v\u1EDBi vi\u1EC7c gi\u1EEF \xE1p l\u1EF1c l\xEAn Drago, b\u1EDFi ch\u1EC9 c\u1EA7n \u0111\u1EC3 m\u1ED9t m\u0169i c\xF4ng t\u1EF1 do qu\xE1 l\xE2u, c\u1EA3 ph\xF2ng ngai s\u1EBD s\u1EE5p \u0111\u1ED5."
   ],
   "ultra-speaker": [
-    "Khi Fiamme g\u1ECDi Hero \u0111\u1EBFn b\u1EA3o v\u1EC7 Plane of Fire, qu\xE2n c\u1EE7a Tyndarius \u0111\xE3 mang s\u1EE9c m\u1EA1nh c\u1EE7a Malgor. Firestorm Onslaught bi\u1EBFn th\xE0nh ShadowFlame d\u01B0\u1EDBi tay The First Speaker, r\u1ED3i tr\xE0n v\xE0o ch\xEDnh c\xF5i L\u1EEDa.",
-    "Sau cu\u1ED9c chi\u1EBFn, Vohu c\u1EA3nh b\xE1o Malgor mu\u1ED1n x\xF3a s\u1EA1ch Lore th\xEAm m\u1ED9t l\u1EA7n n\u1EEFa. Hero t\xECm \u0111\u1EBFn The First Speaker, k\u1EBB t\u1EEBng ph\u1EE5c v\u1EE5 m\xECnh trong m\u1ED9t th\u1EDDi \u0111\xE3 qua."
+    "Malgor ch\xEDnh l\xE0 The First Speaker, th\u1EF1c th\u1EC3 sinh ra t\u1EEB b\xF3ng t\u1ED1i c\u1EE7a Mana Core v\xE0 t\u1EEBng ph\u1EE5c v\u1EE5 Hero trong m\u1ED9t th\u1EDDi \u0111\xE3 qua. Khi Fiamme g\u1ECDi vi\u1EC7n binh gi\u1EEF Plane of Fire, Firestorm Onslaught c\u1EE7a Tyndarius \u0111\xE3 b\u1ECB h\u1EAFn u\u1ED1n th\xE0nh l\u1EF1c l\u01B0\u1EE3ng ShadowFlame \u0111\u1EC3 \u0111\xE1nh th\u1EB3ng v\xE0o c\xF5i L\u1EEDa. Chi\u1EBFn d\u1ECBch v\u1EEBa kh\xE9p l\u1EA1i, Vohu b\xE1o tin Malgor l\u1EA1i chu\u1EA9n b\u1ECB x\xF3a s\u1EA1ch Lore. Hero bu\u1ED9c ph\u1EA3i t\xECm th\u1EB3ng t\u1EDBi k\u1EBB kh\u1EDFi x\u01B0\u1EDBng tr\u01B0\u1EDBc khi m\u1EB7t tr\u1EADn k\u1ECBp m\u1EDF r\u1ED9ng.",
+    "Giao tranh v\u1EDBi The First Speaker kh\xF4ng cho ph\xE9p \u0111\xE1nh theo qu\xE1n t\xEDnh. H\u1EAFn \xE9p c\u1EA3 4 ng\u01B0\u1EDDi \u0111\u1ECDc chu\u1EA9n t\u1EEBng nh\u1ECBp Truth v\xE0 Listen, xoay v\xF2ng Focus \u0111\xFAng l\u01B0\u1EE3t v\xE0 ra v\xE0o v\xF9ng ch\u1EC9 \u0111\u1ECBnh kh\xF4ng tr\u1EC5 n\u1EEDa gi\xE2y. M\u1ECDi sai s\xF3t v\u1EC1 v\u1ECB tr\xED hay th\u1EE9 t\u1EF1 nh\u1EADn \u0111\xF2n \u0111\u1EC1u \u0111\xE1nh s\u1EADp to\xE0n b\u1ED9 v\xF2ng l\u1EB7p c\u1EE7a \u0111\u1ED9i ngay l\u1EADp t\u1EE9c, b\u1EDFi k\u1EBB \u0111\u1EE9ng \u0111\u1ED1i di\u1EC7n n\u1EAFm r\xF5 t\u1EEBng th\xF3i quen chi\u1EBFn \u0111\u1EA5u c\u1EE7a \u0111\u1ED1i th\u1EE7."
   ],
   "god-of-the-depths": [
-    "Kathool t\u1EEBng \u0111\u01B0\u1EE3c g\u1ECDi l\xE0 m\u1ED9t Chaos Beast v\xE0 \u0111\xE3 \xE1m c\xE1c v\xF9ng s\xE2u c\u1EE7a Lore t\u1EEB tr\u01B0\u1EDBc nh\u1EEFng s\u1EF1 ki\u1EC7n ng\u01B0\u1EDDi ch\u01A1i bi\u1EBFt. \u0110\u1EBFn cu\u1ED1i Voice in the Sea, n\xF3 \u0111\u1EA1t \u0111\u1EBFn th\u1EA7n t\xEDnh v\xE0 m\u1EA5t h\xECnh d\u1EA1ng c\u1ED1 \u0111\u1ECBnh. V\u1EDBi Kathool, v\u1EF1c s\xE2u c\xF3 th\u1EC3 n\u1EB1m \u1EDF n\u01A1i ch\u01B0a ai \u0111\u1EB7t ch\xE2n ho\u1EB7c trong ph\u1EA7n v\xF4 th\u1EE9c c\u1EE7a t\xE2m tr\xED v\xE0 t\xE2m h\u1ED3n.",
-    "T\u1EA1i n\u01A1i Kathool t\xE1i sinh, Holothurian ch\u1EC9 cho Hero bi\u1EBFt \u0111\xE3 c\xF3 m\u1ED9t hi\u1EC7n th\xE2n m\u1EDBi. Nh\u1EEFng c\u01A1 th\u1EC3 c\xF3 th\u1EC3 mang \u1EA3nh h\u01B0\u1EDFng c\u1EE7a Kathool theo c\xE1ch ri\xEAng, v\xE0 sinh v\u1EADt k\xE9o t\u1EDBi \u0103n m\u1ED9t hi\u1EC7n th\xE2n c\xF3 th\u1EC3 bi\u1EBFn \u0111\u1ED5i sau \u0111\xF3. Ng\u01B0\u1EDDi l\u1EB7n xu\u1ED1ng ch\u1ED7 \u1EA5y ch\u1EA1m tr\xE1n m\u1ED9t h\xECnh h\xE0i c\xF3 th\u1EC3 b\u1ECB \u0111\xE1nh b\u1EA1i. Kathool c\xF2n c\xF3 th\u1EC3 hi\u1EC7n di\u1EC7n \u1EDF nh\u1EEFng n\u01A1i m\xE0 tr\u1EADn \u0111\u1ED1i \u0111\u1EA7u \u0111\xF3 ch\u01B0a ch\u1EA1m t\u1EDBi."
+    "Kathool t\u1EEBng \u0111\u01B0\u1EE3c g\u1ECDi l\xE0 m\u1ED9t Chaos Beast, \xE1m \u1EA3nh nh\u1EEFng v\xF9ng s\xE2u c\u1EE7a Lore t\u1EEB tr\u01B0\u1EDBc khi ng\u01B0\u1EDDi ch\u01A1i k\u1ECBp bi\u1EBFt t\u1EDBi t\xEAn n\xF3. \u0110\u1EBFn cu\u1ED1i Voice in the Sea, th\u1EF1c th\u1EC3 n\xE0y ch\u1EA1m t\u1EDBi th\u1EA7n t\xEDnh v\xE0 r\u0169 b\u1ECF h\xECnh d\u1EA1ng c\u1ED1 \u0111\u1ECBnh. V\u1EDBi Kathool, v\u1EF1c s\xE2u v\u1EEBa l\xE0 \u0111\xE1y bi\u1EC3n ch\u01B0a ai \u0111\u1EB7t ch\xE2n t\u1EDBi, v\u1EEBa l\xE0 ph\u1EA7n v\xF4 th\u1EE9c b\xEAn trong t\xE2m tr\xED con ng\u01B0\u1EDDi.",
+    "T\u1EA1i n\u01A1i Kathool t\xE1i sinh, Holothurian ch\u1EC9 ra m\u1ED9t hi\u1EC7n th\xE2n m\u1EDBi v\u1EEBa th\xE0nh h\xECnh, n\u01A1i nh\u1EEFng sinh v\u1EADt k\xE9o t\u1EDBi \u0103n x\xE1c n\xF3 \u0111\u1EC1u b\u1ECB bi\u1EBFn \u0111\u1ED5i. Ng\u01B0\u1EDDi l\u1EB7n xu\u1ED1ng \u0111\u1ED1i m\u1EB7t v\u1EDBi h\xECnh h\xE0i \u1EA5y ph\u1EA3i ch\u1ECBu \xE1p l\u1EF1c t\xE2m tr\xED l\u1EABn nh\u1EEFng \u0111\u1EE3t s\xE1t th\u01B0\u01A1ng c\u1EAFt s\xE2u v\xE0o \u0111\u1ED9i h\xECnh. \u0110\xE1nh b\u1EA1i hi\u1EC7n th\xE2n tr\u01B0\u1EDBc m\u1EAFt ch\u1EC9 kh\xE9p l\u1EA1i m\u1ED9t m\u1EB7t tr\u1EADn, c\xF2n b\u1EA3n th\u1EC3 Kathool v\u1EABn hi\u1EC7n di\u1EC7n \u1EDF nh\u1EEFng t\u1EA7ng s\xE2u ch\u01B0a ai ch\u1EA1m t\u1EDBi."
   ],
   "kolr-usurper-of-flames": [
-    "Kolr \u0111\xE3 \u0111o\u1EA1t ng\u1ECDn l\u1EEDa c\u1EE7a Aleister. Ch\xEDnh th\u1EE9 h\u1EAFn c\u01B0\u1EDBp \u0111\u01B0\u1EE3c thi\xEAu r\u1EE5i linh h\u1ED3n h\u1EAFn, theo l\u1EDDi Aleister \u1EDF Flame Usurper. \xDD ch\xED v\xE0 c\u0103m h\u1EADn c\xF2n s\xF3t l\u1EA1i v\u1EABn gi\u1EEF cho k\u1EBB so\xE1n \u0111o\u1EA1t hi\u1EC7n di\u1EC7n. Hero g\u1EB7p ph\u1EA7n c\xF2n l\u1EA1i \u1EA5y khi chi\u1EBFn s\u1EF1 \u1EDF Rubedo Peak \u0111\xE3 \u0111\u01B0a Flame of the Beyond \u0111\u1EBFn \u0111o\u1EA1n k\u1EBFt.",
-    "Aleister nh\u1EDD Hero d\u1EADp t\u1EAFt nh\u1EEFng g\xEC Kolr \u0111\u1EC3 l\u1EA1i. \xD4ng c\u0169ng gi\u1EA3i th\xEDch v\xEC sao Hero \u0111\xE3 \u0111i qua c\xE1c l\xF2 r\xE8n r\u1ED3i m\u1EDBi \u0111\u1ED1i m\u1EB7t v\u1EDBi ng\u1ECDn l\u1EEDa trong tay Kolr: s\u1EE9c n\xF3ng \u1EA5y c\u1EA7n \u0111\u01B0\u1EE3c l\xE0m quen t\u1EEBng b\u01B0\u1EDBc tr\u01B0\u1EDBc khi c\xF3 th\u1EC3 mang n\xF3. Th\u1EE9 b\u1ECB c\u01B0\u1EE1ng \u0111o\u1EA1t \u0111\xE3 h\u1EE7y ng\u01B0\u1EDDi chi\u1EBFm \u0111o\u1EA1t. Trong tay ng\u01B0\u1EDDi ti\u1EBFp nh\u1EADn sau cu\u1ED9c \u0111\u1ED1i \u0111\u1EA7u, n\xF3 c\xF3 th\u1EC3 gi\xFAp gi\u1EEF l\u1EA1i Lore."
+    "Kolr \u0111\xE3 c\u01B0\u1EE1ng \u0111o\u1EA1t ng\u1ECDn l\u1EEDa c\u1EE7a Aleister, v\xE0 ch\xEDnh th\u1EE9 s\u1EE9c m\u1EA1nh c\u01B0\u1EDBp \u0111\u01B0\u1EE3c \u1EA5y \u0111\xE3 thi\xEAu r\u1EE5i linh h\u1ED3n h\u1EAFn. Theo l\u1EDDi Aleister t\u1EA1i Flame Usurper, ch\u1EC9 c\xF2n \xFD ch\xED v\xE0 c\u01A1n c\u0103m h\u1EADn b\xE1m tr\u1EE5 l\u1EA1i \u0111\u1EC3 gi\u1EEF h\xECnh h\xE0i k\u1EBB so\xE1n \u0111o\u1EA1t \u0111\u1EE9ng v\u1EEFng tr\xEAn \u0111\u1EC9nh Rubedo Peak, khi chi\u1EBFn d\u1ECBch Flame of the Beyond \u0111i t\u1EDBi h\u1ED3i k\u1EBFt.",
+    "Aleister nh\u1EDD Hero d\u1EADp t\u1EAFt ph\u1EA7n t\xE0n d\u01B0 m\xE0 Kolr \u0111\u1EC3 l\u1EA1i sau khi \u0111\xE3 r\xE8n s\u1EE9c ch\u1ECBu \u0111\u1EF1ng qua c\xE1c l\xF2 l\u1EEDa. Ng\u1ECDn l\u1EEDa t\u1EEBng nu\u1ED1t ch\u1EEDng k\u1EBB chi\u1EBFm \u0111o\u1EA1t nay tr\xFAt to\xE0n b\u1ED9 s\u1EE9c n\xF3ng xu\u1ED1ng t\u1ED5 \u0111\u1ED9i tr\u01B0\u1EDBc m\u1EB7t. Gi\u1EEF v\u1EEFng nh\u1ECBp ph\xF2ng ng\u1EF1 v\xE0 x\u1EED l\xFD d\u1EE9t kho\xE1t t\u1EEBng \u0111\u1EE3t b\xF9ng ph\xE1t l\xE0 \u0111i\u1EC1u ki\u1EC7n \u0111\u1EC3 ki\u1EC3m so\xE1t ng\u1ECDn l\u1EEDa \u1EA5y thay v\xEC b\u1ECB n\xF3 thi\xEAu r\u1EE5i."
   ],
   "astral-empyrean": [
-    "C\xE1c v\xEC sao t\u1EEBng \u0111\u1EBFn g\u1EB7p Hero d\u01B0\u1EDBi h\xECnh Empyrean Dragon, h\u1EE3p th\u1EC3 t\u1EEB b\u1ED1n ch\xF2m sao \u0111\u01B0\u1EE3c t\xF4n l\xE0 th\u1EA7n. Sau tr\u1EADn \u1EDF Nova Shrine, h\xECnh h\xE0i \u1EA5y ch\u1ECBu thua v\xE0 c\xE1c ch\xF2m sao t\xE1ch nhau tr\u1EDF l\u1EA1i. Trong l\u1EDDi k\u1EC3 c\u1EE7a Empress Ai No Miko, \u0111\xE2y l\xE0 l\u1EA7n \u0111\u1EA7u c\xE1c v\xEC sao bi\u1EBFt \u0111\u1EBFn th\u1EA5t b\u1EA1i.",
-    "L\u1EDDi th\xE1ch th\u1EE9 hai \u0111\u1EBFn t\u1EA1i Astral Shrine. L\u1EA7n n\xE0y ch\xFAng quay l\u1EA1i trong h\xECnh Astral Empyrean, v\xE0 v\u1ECB n\u1EEF ho\xE0ng b\xE1o tr\u01B0\u1EDBc r\u1EB1ng Hero s\u1EBD g\u1EB7p m\u1ED9t cu\u1ED9c \u0111\u1EA5u kh\xE1c v\u1EDBi l\u1EA7n tr\u01B0\u1EDBc. \u0110i\u1EC1u \u0111\u01B0a hai b\xEAn tr\u1EDF l\u1EA1i tr\u01B0\u1EDBc m\u1EB7t nhau l\xE0 k\u1EBFt qu\u1EA3 c\u1EE7a cu\u1ED9c g\u1EB7p \u0111\u1EA7u. Nh\u1EEFng v\xEC sao t\u1EEBng t\xE1ch ra nay c\xF9ng t\xECm \u0111\u1EBFn ng\u01B0\u1EDDi \u0111\xE3 bu\u1ED9c ch\xFAng ch\u1EA5p nh\u1EADn th\u1EA5t b\u1EA1i."
+    "B\u1ED1n ch\xF2m sao t\u1EEBng \u0111\u01B0\u1EE3c t\xF4n nh\u01B0 th\u1EA7n linh \u0111\xE3 h\u1EE3p th\u1EC3 th\xE0nh Empyrean Dragon \u0111\u1EC3 \u0111\u1ED1i \u0111\u1EA7u Hero t\u1EA1i Nova Shrine. Sau tr\u1EADn chi\u1EBFn \u0111\xF3, h\xECnh h\xE0i h\u1EE3p nh\u1EA5t ch\u1ECBu thua v\xE0 c\xE1c ch\xF2m sao bu\u1ED9c ph\u1EA3i t\xE1ch r\u1EDDi nhau. Theo l\u1EDDi Empress Ai No Miko, \u0111\xF3 l\xE0 l\u1EA7n \u0111\u1EA7u ti\xEAn nh\u1EEFng v\xEC sao bi\u1EBFt t\u1EDBi m\xF9i th\u1EA5t b\u1EA1i.",
+    "L\u1EDDi th\xE1ch th\u1EE9c th\u1EE9 hai \u0111\u1EBFn t\u1EA1i Astral Shrine khi ch\xFAng t\xE1i h\u1EE3p d\u01B0\u1EDBi h\xECnh d\u1EA1ng Astral Empyrean. N\u1EEF ho\xE0ng c\u1EA3nh b\xE1o cu\u1ED9c \u0111\u1ED1i \u0111\u1EA7u l\u1EA7n n\xE0y kh\xF4ng c\xF2n gi\u1ED1ng tr\u1EADn tr\u01B0\u1EDBc. Nh\u1EEFng v\xEC sao t\u1EEBng t\xE1ch ra nay quay l\u1EA1i v\u1EDBi s\u1EE9c \xE9p d\u1ED3n d\u1EADp v\xE0 nh\u1ECBp t\u1EA5n c\xF4ng s\u1EAFc b\xE9n h\u01A1n h\u1EB3n, bu\u1ED9c c\u1EA3 t\u1ED5 \u0111\u1ED9i ph\u1EA3i t\xEDnh to\xE1n ch\u1EB7t ch\u1EBD t\u1EEBng pha ph\xF2ng th\u1EE7 l\u1EABn d\u1ED3n s\xE1t th\u01B0\u01A1ng."
   ],
   "champion-drakath": [
-    "Dreadhaven c\xF2n gi\u1EEF c\xE2u chuy\u1EC7n v\u1EC1 m\u1ED9t ho\xE0ng t\u1EED tr\u1EBB t\xEAn Drakath. V\u1EC1 sau, Lore bi\u1EBFt \u0111\u1EBFn h\u1EAFn v\u1EDBi danh x\u01B0ng Champion of Chaos. Khi cu\u1ED9c truy \u0111u\u1ED5i c\xE1c Chaos Lords \u0111\u01B0a Hero l\xEAn \u0111\u1EC9nh Mount DoomSkull, Drakath \u0111\xE3 \u0111\u1EE3i \u1EDF \u0111\xF3.",
-    "Tr\xEAn \u0111\u1EC9nh n\xFAi, h\u1EAFn ti\u1EBFt l\u1ED9 danh t\xEDnh ng\u01B0\u1EDDi th\u1EE9 m\u01B0\u1EDDi ba. L\u1EDDi \u1EA5y bu\u1ED9c Hero ph\u1EA3i t\u1EF1 ch\u1ECDn m\xECnh s\u1EBD \u0111\u1EE9ng v\u1EC1 \u0111\xE2u. Khi hai ng\u01B0\u1EDDi \u0111\u1ED1i m\u1EB7t m\u1ED9t l\u1EA7n n\u1EEFa, Drakath v\u1EABn mang danh x\u01B0ng c\u1EE7a k\u1EBB t\u1EEBng \u0111\u1EB7t Hero tr\u01B0\u1EDBc l\u1EF1a ch\u1ECDn \u1EA5y."
+    "Dreadhaven t\u1EEBng l\u01B0u l\u1EA1i c\xE2u chuy\u1EC7n v\u1EC1 m\u1ED9t ho\xE0ng t\u1EED tr\u1EBB mang t\xEAn Drakath, tr\u01B0\u1EDBc khi c\u1EA3 Lore bi\u1EBFt \u0111\u1EBFn h\u1EAFn v\u1EDBi danh x\u01B0ng Champion of Chaos. Khi cu\u1ED9c truy \u0111u\u1ED5i c\xE1c Chaos Lords \u0111\u01B0a Hero l\xEAn \u0111\u1EBFn \u0111\u1EC9nh Mount DoomSkull, Drakath \u0111\xE3 \u0111\u1EE9ng s\u1EB5n \u1EDF \u0111\xF3 \u0111\u1EC3 ch\u1EDD cu\u1ED9c ch\u1EA1m tr\xE1n cu\u1ED1i c\xF9ng.",
+    "Tr\xEAn \u0111\u1EC9nh n\xFAi, h\u1EAFn l\u1EADt m\u1EDF danh t\xEDnh ng\u01B0\u1EDDi th\u1EE9 m\u01B0\u1EDDi ba v\xE0 bu\u1ED9c Hero ph\u1EA3i t\u1EF1 ch\u1ECDn phe \u0111\u1EE9ng v\u1EC1. Khi \u0111\u1ED1i m\u1EB7t l\u1EA1i Champion Drakath trong th\u1EED th\xE1ch Ultra, t\u1EEBng m\u1ED1c HP c\u1EE7a h\u1EAFn \u0111\u1EC1u k\xE9o theo nh\u1EEFng \u0111\u1EE3t b\xF9ng n\u1ED5 s\xE1t th\u01B0\u01A1ng v\xE0 y\xEAu c\u1EA7u taunt ch\u1EB7t ch\u1EBD. M\u1ED9t nh\u1ECBp kh\xF3a tr\u01B0\u1EE3t \u1EDF c\xE1c ng\u01B0\u1EE1ng cu\u1ED1i \u0111\u1EE7 \u0111\u1EC3 qu\xE9t s\u1EA1ch to\xE0n b\u1ED9 \u0111\u1ED9i h\xECnh ch\u1EC9 trong ch\u1EDBp m\u1EAFt."
   ],
   "darkon-the-conductor": [
-    "Astravia \u0111\xE3 \u0111i v\xE0o m\u1ED9t th\u1EA3m h\u1ECDa do ch\xEDnh v\u1ECB ho\xE0ng t\u1EED Darkon kh\u1EDFi \u0111\u1ED9ng. Sau l\u1EA7n h\u1EAFn g\u1ECDi Primordial Judgement, Hero tr\u1EDF l\u1EA1i m\u1ED9t th\xE0nh ph\u1ED1 \u0111\xE3 \u0111\u1ED5i kh\xE1c \u0111\u1EC3 t\xECm ng\u01B0\u1EDDi s\u1ED1ng s\xF3t. \u0110\u1EBFn cu\u1ED1i Elegy of Madness, Lore \u0111\u1EE9ng tr\u01B0\u1EDBc nguy c\u01A1 b\u1ECB x\xF3a \u0111i \u0111\u1EC3 nh\u01B0\u1EDDng ch\u1ED7 cho m\u1ED9t th\u1EF1c t\u1EA1i ho\xE0n h\u1EA3o h\u01A1n theo d\u1EF1 \u0111\u1ECBnh c\u1EE7a Darkon. C\xE1i gi\xE1 c\u1EE7a vi\u1EC5n c\u1EA3nh \u1EA5y l\xE0 nh\u1EEFng ng\u01B0\u1EDDi \u0111ang s\u1ED1ng trong th\u1EBF gi\u1EDBi hi\u1EC7n t\u1EA1i.",
-    "Trong th\u1EED th\xE1ch Conductor, La v\xE0 nh\u1EEFng ng\u01B0\u1EDDi c\xF2n l\u1EA1i c\u1EE7a The Scale nh\u1EDD Hero ng\u0103n ch\xEDnh ng\u01B0\u1EDDi b\u1EA1n c\u1EE7a h\u1ECD. C\xE1nh c\u1ED5ng \u0111\xE3 m\u1EDF, The World s\u1EAFp v\u01B0\u1EE3t qua. La y\xEAu c\u1EA7u h\u1EA1 Darkon tr\u01B0\u1EDBc l\xFAc \u1EA5y. Nh\u1EEFng ng\u01B0\u1EDDi \u0111\xE3 \u0111i c\xF9ng v\u1ECB ho\xE0ng t\u1EED nay \u0111\u1EE9ng v\u1EC1 ph\xEDa ng\u01B0\u1EDDi c\xF3 th\u1EC3 ng\u0103n h\u1EAFn. H\u1ECD v\u1EABn g\u1ECDi Darkon l\xE0 b\u1EA1n khi quy\u1EBFt \u0111\u1ECBnh gi\xFAp Hero \u0111\u1ED1i m\u1EB7t v\u1EDBi anh."
+    "Darkon t\u1EEBng l\xE0 ho\xE0ng t\u1EED c\u1EE7a Astravia, tr\u01B0\u1EDBc khi t\u1EF1 tay k\xEDch ho\u1EA1t Primordial Judgement l\xEAn ch\xEDnh kinh th\xE0nh \u1EA5y. \u0110\u1EBFn cu\u1ED1i Elegy of Madness, m\u1EE5c ti\xEAu c\u1EE7a anh \u0111\xE3 \u0111\u1EB7t g\u1ECDn tr\xEAn b\xE0n t\xEDnh: x\xF3a s\u1EA1ch Lore hi\u1EC7n t\u1EA1i \u0111\u1EC3 d\u1EF1ng m\u1ED9t th\u1EF1c t\u1EA1i ho\xE0n h\u1EA3o h\u01A1n. M\u1ECDi sinh m\u1EA1ng \u0111ang th\u1EDF \u0111\u1EC1u n\u1EB1m trong ph\u1EA7n ph\u1EA3i g\u1EA1ch b\u1ECF. C\xE1nh c\u1ED5ng \u0111\xE3 m\u1EDF, The World s\u1EAFp b\u01B0\u1EDBc qua. La c\xF9ng nh\u1EEFng ng\u01B0\u1EDDi c\xF2n l\u1EA1i c\u1EE7a The Scale \u0111\u1EE9ng sang ph\xEDa Hero v\xE0 y\xEAu c\u1EA7u h\u1EA1 Darkon tr\u01B0\u1EDBc l\xFAc \u0111\xF3, d\xF9 h\u1ECD v\u1EABn g\u1ECDi anh l\xE0 b\u1EA1n ngay khi r\xFAt v\u0169 kh\xED.",
+    "\u0110\u1EE9ng tr\u01B0\u1EDBc v\u1ECB nh\u1EA1c tr\u01B0\u1EDFng n\xE0y, c\u1EA3 t\u1ED5 \u0111\u1ED9i b\u1ECB \xE9p \u0111i \u0111\xFAng nh\u1ECBp c\u1EE7a t\u1EEBng ch\u01B0\u01A1ng nh\u1EA1c. M\u1ED7i m\u1ED1c HP \u0111\u1ED5i pha l\xE0 m\u1ED9t l\u1EA7n Darkon si\u1EBFt lu\u1EADt ch\u01A1i: s\xE1t th\u01B0\u01A1ng t\u0103ng v\u1ECDt, hi\u1EC7u \u1EE9ng ch\u1ED3ng l\u1EDBp v\xE0 c\u1EEDa s\u1ED5 h\u1ED3i ph\u1EE5c thu h\u1EB9p d\u1EA7n. Ch\u1EC7ch m\u1ED9t nh\u1ECBp taunt ho\u1EB7c \u0111\u1EA9y s\xE1t th\u01B0\u01A1ng sai th\u1EDDi \u0111i\u1EC3m, to\xE0n b\u1ED9 \u0111\u1ED9i h\xECnh s\u1EBD b\u1ECB cu\u1ED1n s\u1EA1ch tr\u01B0\u1EDBc khi ch\u01B0\u01A1ng cu\u1ED1i k\u1ECBp kh\xE9p l\u1EA1i."
   ],
   "gramiel-the-graceful": [
-    "Gramiel t\u1EEBng ch\u1ECDn m\u1ED9t th\xE2n th\u1EC3 ph\xE0m t\u1EE5c \u0111\u1EC3 s\u1ED1ng b\xEAn Veronika, theo \u0111i\u1EC1u Lae n\xF3i khi h\u1ECD \u0111\u1ED1i m\u1EB7t v\u1EDBi \xF4ng. Th\xE2n th\u1EC3 \u1EA5y gi\u1EEF nh\u1EEFng k\xFD \u1EE9c h\u1EA1nh ph\xFAc nh\u1EA5t c\u1EE7a Gramiel. Mu\u1ED1n tr\u1EDF th\xE0nh Celestial l\u1EA7n n\u1EEFa, \xF4ng ph\u1EA3i r\u1EDDi b\u1ECF \u0111\u1EDDi s\u1ED1ng \u0111\xE3 ch\u1ECDn. \u1EDE n\u01A1i Hero v\xE0 Lae c\xF9ng \u0111i, cu\u1ED9c tr\u1EDF v\u1EC1 \u1EA5y \u0111\xE3 l\xE0 m\u1ED9t l\u1EF1a ch\u1ECDn c\xF3 gi\xE1.",
-    "C\xE1nh c\u1EEDa \u1EDF UltraGramielHub d\u1EABn \u0111\u1EBFn m\u1ED9t Lore kh\xE1c. T\u1EA1i \u0111\xF3, Hero v\xE0 Lae ch\u01B0a t\u1EEBng g\u1EB7p nhau, Gramiel \u0111\xE3 t\xE1i th\u0103ng hoa v\xE0 b\u1ECB k\u1EBB t\u1EA1o ra m\xECnh n\u1EAFm to\xE0n quy\u1EC1n. Ph\u1EA7n l\u1EDBn s\u1EF1 s\u1ED1ng \u1EDF th\u1EBF gi\u1EDBi \u1EA5y \u0111\xE3 b\u1ECB x\xF3a s\u1ED5. Lae c\u1EE7a nh\xE1nh n\xE0y v\u1EABn mu\u1ED1n ch\u1ED1ng tr\u1EA3. Tr\u1EADn \u0111\u1EA5u \u0111\u1EB7t Hero tr\u01B0\u1EDBc m\u1ED9t th\u1EBF gi\u1EDBi m\xE0 s\u1EF1 tr\u1EDF v\u1EC1 c\u1EE7a Gramiel \u0111\xE3 l\u1EA5y \u0111i c\u1EA3 \u0111\u1EDDi s\u1ED1ng \xF4ng t\u1EEBng ch\u1ECDn l\u1EABn c\u01A1 h\u1ED9i s\u1ED1ng c\u1EE7a nhi\u1EC1u ng\u01B0\u1EDDi kh\xE1c."
+    "Gramiel t\u1EEBng ch\u1ECDn kho\xE1c l\xEAn m\u1ED9t th\xE2n th\u1EC3 ph\xE0m t\u1EE5c \u0111\u1EC3 s\u1ED1ng b\xEAn Veronika, gi\u1EEF trong \u0111\xF3 nh\u1EEFng k\xFD \u1EE9c b\xECnh y\xEAn nh\u1EA5t c\u1EE7a m\xECnh. Mu\u1ED1n tr\u1EDF l\u1EA1i l\xE0m Celestial, \xF4ng bu\u1ED9c ph\u1EA3i t\u1EEB b\u1ECF \u0111\u1EDDi s\u1ED1ng \u0111\xE3 ch\u1ECDn. C\xE1nh c\u1EEDa t\u1EA1i UltraGramielHub m\u1EDF sang m\u1ED9t nh\xE1nh Lore kh\xE1c, n\u01A1i Hero v\xE0 Lae ch\u01B0a t\u1EEBng g\u1EB7p nhau, c\xF2n Gramiel \u0111\xE3 t\xE1i th\u0103ng hoa d\u01B0\u1EDBi to\xE0n quy\u1EC1n ki\u1EC3m so\xE1t c\u1EE7a k\u1EBB t\u1EA1o ra m\xECnh.",
+    "Ph\u1EA7n l\u1EDBn s\u1EF1 s\u1ED1ng t\u1EA1i th\u1EBF gi\u1EDBi \u1EA5y \u0111\xE3 b\u1ECB x\xF3a s\u1ED5, ch\u1EC9 c\xF2n Lae c\u1EE7a nh\xE1nh n\xE0y ki\xEAn quy\u1EBFt ch\u1ED1ng tr\u1EA3. B\u01B0\u1EDBc v\xE0o tr\u1EADn \u0111\u1EA5u v\u1EDBi Gramiel, t\u1ED5 \u0111\u1ED9i ph\u1EA3i \u0111\u1ED1i m\u1EB7t \u0111\u1ED3ng th\u1EDDi v\u1EDBi s\u1EE9c \xE9p t\u1EEB v\u1ECB Celestial v\xE0 c\xE1c tinh th\u1EC3 c\u1ED9ng h\u01B0\u1EDFng quanh \u0111\u1EA5u tr\u01B0\u1EDDng. M\u1ECDi sai l\u1EC7ch trong th\u1EE9 t\u1EF1 ph\xE1 tinh th\u1EC3 hay xoay v\xF2ng taunt \u0111\u1EC1u bi\u1EBFn tr\u1EADn chi\u1EBFn th\xE0nh m\u1ED9t cu\u1ED9c thanh tr\u1EEBng kh\xF4ng l\u1ED1i tho\xE1t."
   ],
   kasuko: [
-    "Th\u1EED th\xE1ch \u1EDF Lavarock Shore b\u1EAFt \u0111\u1EA7u sau khi Kasuko \u0111\u1EA9y l\xF9i m\u1ED9t k\u1EBB x\xE2m nh\u1EADp. Theo Prinsesa Anina, con r\u1ED3ng mu\u1ED1n bi\u1EBFt \xFD ch\xED c\u1EE7a con ng\u01B0\u1EDDi c\xF3 suy y\u1EBFu hay kh\xF4ng. Ng\u01B0\u1EDDi t\u1EDBi \u0111\u1EA5u ph\u1EA3i t\u1EF1 ch\u1EE9ng minh \u0111i\u1EC1u \u0111\xF3 tr\u01B0\u1EDBc Kasuko. N\u1EBFu kh\xF4ng c\xF3 ng\u01B0\u1EDDi l\xE0m \u0111\u01B0\u1EE3c, c\xE1c l\xE0ng g\u1EA7n b\u1EDD n\xFAi l\u1EEDa c\xF3 th\u1EC3 b\u1ECB con r\u1ED3ng thi\xEAu r\u1EE5i.",
-    "D\xE2n c\u1EE7a Anina \u0111\xE3 nh\u1EADn ngh\u0129a v\u1EE5 b\u01B0\u1EDBc ra ngh\xEAnh \u0111\xF3n l\u1EDDi th\xE1ch c\u1EE7a r\u1ED3ng. Sau cu\u1ED9c \u0111\u1EA5u, c\xF4 n\xF3i Kasuko \u0111\xE3 b\u1ECF qua sai l\u1EA7m c\u1EE7a con ng\u01B0\u1EDDi. M\u1ED9t v\u1ECB kh\xE1ch c\xF3 th\u1EC3 r\u1EDDi b\u1EDD sau khi chi\u1EBFn th\u1EAFng. V\u1EDBi Anina, l\u1EDDi th\xE1ch v\u1EABn thu\u1ED9c v\u1EC1 qu\xEA h\u01B0\u01A1ng c\u1EE7a c\xF4, v\xE0 s\u1EBD c\xF3 l\xFAc ch\xEDnh c\xF4 mu\u1ED1n \u0111\u1EE7 s\u1EE9c \u0111\u1EE9ng ra \u0111\xE1p l\u1EA1i."
+    "Th\u1EED th\xE1ch t\u1EA1i Lavarock Shore b\u1EAFt \u0111\u1EA7u ngay sau khi Kasuko \u0111\u1EA9y l\xF9i m\u1ED9t k\u1EBB x\xE2m nh\u1EADp kh\u1ECFi b\u1EDD n\xFAi l\u1EEDa. Theo l\u1EDDi Prinsesa Anina, con r\u1ED3ng mu\u1ED1n tr\u1EF1c ti\u1EBFp ki\u1EC3m ch\u1EE9ng xem \xFD ch\xED c\u1EE7a con ng\u01B0\u1EDDi \u0111\xE3 suy y\u1EBFu hay ch\u01B0a. N\u1EBFu kh\xF4ng c\xF3 ai \u0111\u1EE7 b\u1EA3n l\u0129nh \u0111\u1EE9ng ra \u0111\xE1p tr\u1EA3, nh\u1EEFng ng\xF4i l\xE0ng d\u1ECDc b\u1EDD bi\u1EC3n c\xF3 th\u1EC3 b\u1ECB ng\u1ECDn l\u1EEDa c\u1EE7a n\xF3 thi\xEAu r\u1EE5i.",
+    "Ng\u01B0\u1EDDi d\xE2n c\u1EE7a Anina v\u1ED1n coi vi\u1EC7c \u0111\xF3n nh\u1EADn ph\xE9p th\u1EED c\u1EE7a con r\u1ED3ng l\xE0 b\u1ED5n ph\u1EADn gi\u1EEF qu\xEA h\u01B0\u01A1ng. Khi b\u01B0\u1EDBc v\xE0o cu\u1ED9c \u0111\u1EA5u v\u1EDBi Kasuko, t\u1ED5 \u0111\u1ED9i ph\u1EA3i ch\u1ECBu \u0111\u1EF1ng nh\u1EEFng \u0111\u1EE3t t\u1EA5n c\xF4ng n\u1EB7ng n\u1EC1 c\xF9ng nh\u1ECBp \xE1p l\u1EF1c kh\xF4ng ng\u1EEBng ngh\u1EC9. Th\u1EAFng \u0111\u01B0\u1EE3c con r\u1ED3ng m\u1EDBi \u0111\u1EE7 \u0111\u1EC3 n\xF3 b\u1ECF qua sai l\u1EA7m c\u1EE7a con ng\u01B0\u1EDDi v\xE0 gi\u1EEF cho b\u1EDD n\xFAi l\u1EEDa t\u1EA1m y\xEAn \u1ED5n."
   ],
   "batara-kala": [
-    "\u1EDE Nusantara, Ki Sama chu\u1EA9n b\u1ECB bu\u1ED5i di\u1EC5n r\u1ED1i v\xE0 m\u1ED9t l\u1EC5 v\u1EADt c\u1EA7n \u0111\u01B0\u1EE3c \u0111\u1EB7t c\u1EA1nh s\xE2n kh\u1EA5u. Trong nh\u1EEFng th\u1EE9 \xF4ng nh\u1EDD Hero t\xECm c\xF3 m\u1ED9t thanh keris, g\u1EA1o v\xE0 chi\u1EBFc g\u01B0\u01A1ng c\u1ED5. M\u1ED7i m\xF3n \u0111\u1ED3 c\xF3 ch\u1ED7 trong bu\u1ED5i l\u1EC5. Tr\u01B0\u1EDBc khi g\u1EB7p Batara Kala, ng\u01B0\u1EDDi kh\xE1ch c\u1EE7a Ki Sama \u0111\xE3 g\xF3p tay s\u1EEDa so\u1EA1n cho cu\u1ED9c \u0111\xF3n ti\u1EBFp \u1EA5y.",
-    "\u0110\u1EBFn Ultra Kala, Ki Sama b\xE1o r\u1EB1ng nh\u1EEFng con dricken \u0111\u1EC3 d\xE2ng v\u1EABn ch\u01B0a \u0111\u1EE7. \xD4ng nh\u1EDD Hero ng\u0103n Batara Kala tr\u01B0\u1EDBc khi ng\u01B0\u1EDDi t\u1EDBi sau ph\u1EA3i ch\u1ECBu s\u1ED1 ph\u1EADn c\u1EE7a nh\u1EEFng ng\u01B0\u1EDDi \u0111\xE3 b\u1ECF m\u1EA1ng. Sau tr\u1EADn, Ki Sama cho r\u1EB1ng Batara Kala \u0111\xE3 t\u1EA1m no. \u0110i\u1EC1u \xF4ng n\xF3i ch\u1EC9 \u0111\u1EE7 \u0111\u1EC3 nh\u1EEFng ng\u01B0\u1EDDi c\xF2n s\u1ED1ng ngh\u0129 v\u1EC1 m\u1ED9t b\u1EEFa \u0103n c\u1EE7a m\xECnh, \xEDt nh\u1EA5t trong l\xFAc n\xE0y."
+    "\u1EDE Nusantara, Ki Sama d\u1EF1ng s\xE2n kh\u1EA5u r\u1ED1i c\xF9ng \u0111\u1EE7 l\u1EC5 v\u1EADt g\u1ED3m thanh keris, g\u1EA1o v\xE0 chi\u1EBFc g\u01B0\u01A1ng c\u1ED5 \u0111\u1EC3 chu\u1EA9n b\u1ECB cho cu\u1ED9c \u0111\xF3n ti\u1EBFp Batara Kala. M\u1ED7i v\u1EADt ph\u1EA9m \u0111\u1EC1u c\xF3 v\u1ECB tr\xED ri\xEAng trong nghi l\u1EC5 nh\u1EB1m gi\u1EEF y\xEAn s\u1EF1 hi\u1EC7n di\u1EC7n c\u1EE7a th\u1EF1c th\u1EC3 c\u1ED5 x\u01B0a n\xE0y.",
+    "\u0110\u1EBFn Ultra Kala, Ki Sama b\xE1o r\u1EB1ng s\u1ED1 l\u1EC5 v\u1EADt d\xE2ng l\xEAn \u0111\xE3 kh\xF4ng c\xF2n \u0111\u1EE7. \xD4ng nh\u1EDD Hero ch\u1EB7n \u0111\u1EE9ng Batara Kala tr\u01B0\u1EDBc khi nh\u1EEFng ng\u01B0\u1EDDi \u0111\u1EBFn sau ch\u1ECBu chung s\u1ED1 ph\u1EADn v\u1EDBi c\xE1c n\u1EA1n nh\xE2n tr\u01B0\u1EDBc \u0111\xF3. Gi\u1EEFa s\xE2n kh\u1EA5u \u0111\u1EADm m\xF9i kh\xF3i l\u1EC5, t\u1ED5 \u0111\u1ED9i ph\u1EA3i gi\u1EEF nh\u1ECBp ch\u1ED1ng ch\u1ECBu v\xE0 d\u1EE9t \u0111i\u1EC3m g\u1ECDn g\xE0ng n\u1EBFu kh\xF4ng mu\u1ED1n tr\u1EDF th\xE0nh b\u1EEFa \u0103n k\u1EBF ti\u1EBFp c\u1EE7a n\xF3."
   ],
   "ultra-iara": [
-    "\u1EDE v\xF9ng Amazon c\u1EE7a Lore, con \u0111\u01B0\u1EDDng Batista ch\u1EC9 d\u1EABn \u0111\u1EBFn m\u1ED9t h\u1ED3 n\u01B0\u1EDBc. Nh\xE0 c\u1EE7a Iara n\u1EB1m d\u01B0\u1EDBi xo\xE1y n\u01B0\u1EDBc \u1EDF cu\u1ED1i \u0111\u01B0\u1EDDng. Sau khi Hero d\u1EB9p nh\u1EEFng sinh v\u1EADt l\xE0m n\xE1o \u0111\u1ED9ng quanh h\u1ED3, Batista chuy\u1EC3n l\u1EDDi m\u1EDDi c\u1EE7a Iara. \u0110\u1EBFn l\xFAc nghe Hero \u0111\xE3 v\u01B0\u1EE3t qua ph\xE9p th\u1EED d\u01B0\u1EDBi n\u01B0\u1EDBc, ch\xEDnh Batista c\u0169ng ng\u1EA1c nhi\xEAn.",
-    "Batista c\xF2n k\u1EC3 v\u1EC1 th\u1EDDi Iara m\u1EA1nh h\u01A1n nhi\u1EC1u, khi ch\u1EC9 ng\u01B0\u1EDDi c\xF3 \xFD ch\xED v\u1EEFng nh\u1EA5t m\u1EDBi ch\u1ECBu n\u1ED5i ph\xE9p th\u1EED c\u1EE7a n\xE0ng. \xD4ng k\u1EC3 l\u1EA1i truy\u1EC1n thuy\u1EBFt \u1EA5y r\u1ED3i ng\u1ECF l\u1EDDi m\u1EDDi Hero th\u1EED s\u1EE9c m\u1ED9t l\u1EA7n n\u1EEFa."
+    "S\xE2u trong v\xF9ng Amazon c\u1EE7a Lore, con \u0111\u01B0\u1EDDng Batista ch\u1EC9 d\u1EABn k\u1EBFt th\xFAc b\xEAn m\u1ED9t m\u1EB7t h\u1ED3 c\xF3 xo\xE1y n\u01B0\u1EDBc d\u1EABn th\u1EB3ng xu\u1ED1ng n\u01A1i \u1EDF c\u1EE7a Iara. Sau khi Hero d\u1EB9p y\xEAn l\u0169 sinh v\u1EADt quanh h\u1ED3 v\xE0 v\u01B0\u1EE3t qua ph\xE9p th\u1EED d\u01B0\u1EDBi n\u01B0\u1EDBc, ch\xEDnh Batista c\u0169ng b\u1EA5t ng\u1EDD tr\u01B0\u1EDBc k\u1EBFt qu\u1EA3 \u1EA5y.",
+    "\xD4ng k\u1EC3 l\u1EA1i truy\u1EC1n thuy\u1EBFt v\u1EC1 th\u1EDDi Iara c\xF2n m\u1EA1nh h\u01A1n nhi\u1EC1u, khi ch\u1EC9 nh\u1EEFng ng\u01B0\u1EDDi gi\u1EEF \u0111\u01B0\u1EE3c \xFD ch\xED v\u1EEFng v\xE0ng nh\u1EA5t m\u1EDBi \u0111\u1EE9ng n\u1ED5i tr\u01B0\u1EDBc ph\xE9p th\u1EED c\u1EE7a n\xE0ng, r\u1ED3i ng\u1ECF l\u1EDDi m\u1EDDi Hero t\xE1i \u0111\u1EA5u. Trong tr\u1EADn Ultra, m\u1EB7t n\u01B0\u1EDBc y\xEAn \u1EA3 \u1EA5y l\u1EADp t\u1EE9c chuy\u1EC3n th\xE0nh \xE1p l\u1EF1c d\xE0y \u0111\u1EB7c, bu\u1ED9c t\u1ED5 \u0111\u1ED9i ph\u1EA3i duy tr\xEC h\u1ED3i ph\u1EE5c v\xE0 ph\xE1 v\u1EE1 nh\u1ECBp kh\u1ED1ng ch\u1EBF c\u1EE7a Iara tr\u01B0\u1EDBc khi c\u1EA3 \u0111\u1ED9i b\u1ECB cu\u1ED1n ch\xECm."
   ]
 };
 
@@ -101567,7 +101477,7 @@ var aegir_humanity_default = {
         classId: "aegirs-unnamed-hunter",
         summary: "Ch\u1EC9 c\xF3 th\u1EC3 s\u1EED d\u1EE5ng khi Humanity d\u01B0\u1EDBi 5. H\u1ED3i 10 Humanity v\xE0 gi\u1EA3m 5 stack Corrupted Hunter c\u1EE7a b\u1EA3n th\xE2n. L\xE0m m\u1EDBi th\u1EDDi h\u1EA1n Corrupted Hunter th\xE0nh 6 gi\xE2y n\u1EBFu v\u1EABn c\xF2n stack. Th\u1EDDi gian h\u1ED3i: 30 gi\xE2y.",
         group: "consumable",
-        image: "/images/aqw/class-items/tidal-elegy.png",
+        image: "/images/aqw/class-items/tidal-elegy.webp",
         cooldownSeconds: 30,
         humanityCost: 0,
         humanityBelow: 5,
@@ -102188,7 +102098,7 @@ function Encounter({ phase, onChange, boss: boss2 }) {
 }
 function ThalunethV10Battle({ boss: boss2 }) {
   const [phase, setPhase] = useState18(0);
-  return /* @__PURE__ */ jsxs24("div", { className: "thaluneth-v9 thaluneth-v10", "data-thaluneth-v10": "true", "data-thaluneth-version": thaluneth_encounter_default.encounterVersion, "data-thaluneth-strategy-version": "12.1", children: [
+  return /* @__PURE__ */ jsxs24("div", { className: "thaluneth-battle", "data-thaluneth-v10": "true", "data-thaluneth-version": thaluneth_encounter_default.encounterVersion, "data-thaluneth-strategy-version": "12.1", children: [
     /* @__PURE__ */ jsx26(Encounter, { phase, onChange: setPhase, boss: boss2 }),
     /* @__PURE__ */ jsx26(ThalunethCombatStrategy, { phase, onPhase: setPhase })
   ] });
@@ -102620,7 +102530,7 @@ function ThalunethRedesign({ boss: boss2 }) {
     "main",
     {
       id: "main",
-      className: "ultra-codex ultra-detail thaluneth-v6 thaluneth-v7",
+      className: "ultra-codex ultra-detail thaluneth-page",
       style: {
         "--boss-accent-dark": theme?.dark,
         "--boss-accent-light": theme?.light,
@@ -102680,157 +102590,23 @@ function ThalunethRedesign({ boss: boss2 }) {
   ) }, boss2.slug);
 }
 
-// src/features/ultra/ThalunethPhases.tsx
-import { jsx as jsx33, jsxs as jsxs31 } from "react/jsx-runtime";
-function ThalunethPhases() {
-  const { design, boss: boss2, drops, rewardExchange } = thaluneth_encounter_default;
-  return /* @__PURE__ */ jsxs31("section", { className: "ultra-section thaluneth-encounter", "aria-labelledby": "thaluneth-phase-title", children: [
-    /* @__PURE__ */ jsx33("p", { className: "ultra-eyebrow", children: "WEEKLY BOSS \xB7 FIRSTBORN OF THE ABYSS" }),
-    /* @__PURE__ */ jsx33("h2", { id: "thaluneth-phase-title", children: "Ba pha giao tranh \u2014 Thalu\u2019neth the Firstborn" }),
-    /* @__PURE__ */ jsxs31("p", { children: [
-      "Boss: ",
-      Number(boss2.stats.find((s) => s.key === "hp")?.value ?? 0).toLocaleString("vi-VN"),
-      " HP \xB7 Map: ",
-      /* @__PURE__ */ jsx33("code", { children: boss2.location })
-    ] }),
-    design.debuffs.filter((debuff) => debuff.id === "ones" || debuff.id === "the-call").map((debuff) => /* @__PURE__ */ jsxs31("p", { children: [
-      /* @__PURE__ */ jsxs31("strong", { children: [
-        debuff.name,
-        " \u2014 ",
-        debuff.durationSeconds,
-        " gi\xE2y:"
-      ] }),
-      " ",
-      debuff.effect
-    ] }, debuff.id)),
-    /* @__PURE__ */ jsx33("p", { children: "Ones b\u1ECF qua Focus. The Call ch\u1ECBu Focus v\xE0 ch\u1EC9 chuy\u1EC3n tr\u1EA1ng th\xE1i h\u1EE3p l\u1EC7; kh\xF4ng chuy\u1EC3n phase flags hay passive b\u1EA5t bi\u1EBFn, kh\xF4ng t\u1EF1 g\xE2y Stun." }),
-    /* @__PURE__ */ jsx33("div", { className: "thaluneth-phase-grid", children: design.phases.map((phase) => /* @__PURE__ */ jsxs31("article", { className: "thaluneth-phase-card", children: [
-      /* @__PURE__ */ jsxs31("small", { children: [
-        "Pha ",
-        phase.order,
-        " \xB7 HP ",
-        phase.startHpPercent,
-        "% \u2192 ",
-        phase.endHpPercent,
-        "%"
-      ] }),
-      /* @__PURE__ */ jsx33("h3", { children: phase.title }),
-      /* @__PURE__ */ jsx33("p", { children: phase.telegraph }),
-      /* @__PURE__ */ jsxs31("p", { children: [
-        /* @__PURE__ */ jsx33("strong", { children: "Lo\u1EA1i s\xE1t th\u01B0\u01A1ng" }),
-        " \xB7 ",
-        phase.damageType
-      ] }),
-      /* @__PURE__ */ jsxs31("p", { children: [
-        /* @__PURE__ */ jsx33("strong", { children: "X\u1EED l\xFD:" }),
-        " ",
-        phase.tactics
-      ] })
-    ] }, phase.id)) }),
-    /* @__PURE__ */ jsx33("h3", { children: "Drowned Choir \u2014 ph\xE2n c\xF4ng Zone khi \u0111\u1EE7 \u0111\u1ED9i" }),
-    /* @__PURE__ */ jsxs31("p", { children: [
-      /* @__PURE__ */ jsx33("strong", { children: "Drowned Choir HP" }),
-      " \xB7 ",
-      design.choirZoneProtocol.choirHp.toLocaleString("vi-VN"),
-      " \xB7 ",
-      /* @__PURE__ */ jsx33("strong", { children: "Extinction of the Nameless" }),
-      " \xB7 l\u1EA7n \u0111\u1EA7u \u1EDF gi\xE2y ",
-      design.choirZoneProtocol.choirFirstNukeSeconds,
-      ", l\u1EB7p l\u1EA1i m\u1ED7i ",
-      design.choirZoneProtocol.choirNukeCooldownSeconds,
-      " gi\xE2y khi Choir c\xF2n s\u1ED1ng."
-    ] }),
-    /* @__PURE__ */ jsxs31("p", { children: [
-      design.exceptions[0],
-      " ",
-      design.choirZoneProtocol.success
-    ] }),
-    /* @__PURE__ */ jsx33("p", { children: design.rotationSummary }),
-    /* @__PURE__ */ jsx33("div", { className: "thaluneth-phase-grid", children: design.choirZoneProtocol.positions.map((assignment) => /* @__PURE__ */ jsxs31("article", { className: "thaluneth-phase-card", children: [
-      /* @__PURE__ */ jsxs31("h3", { children: [
-        assignment.count,
-        " ng\u01B0\u1EDDi \u2014 ",
-        assignment.position === "inside-zone" ? "Trong Zone" : "Ngo\xE0i Zone"
-      ] }),
-      /* @__PURE__ */ jsxs31("p", { children: [
-        /* @__PURE__ */ jsx33("strong", { children: "M\u1EE5c ti\xEAu:" }),
-        " ",
-        assignment.target
-      ] }),
-      /* @__PURE__ */ jsx33("p", { children: assignment.action })
-    ] }, assignment.role)) }),
-    /* @__PURE__ */ jsxs31("p", { children: [
-      /* @__PURE__ */ jsx33("strong", { children: "\u0110\u1ED5i tank:" }),
-      " ",
-      design.choirZoneProtocol.tauntSwap
-    ] }),
-    /* @__PURE__ */ jsx33("h3", { children: "\u0110\u1ED9i h\xECnh khuy\u1EBFn ngh\u1ECB" }),
-    /* @__PURE__ */ jsx33("div", { className: "thaluneth-phase-grid", children: boss2.recommendedTeams.map((team) => /* @__PURE__ */ jsxs31("article", { className: "thaluneth-phase-card", children: [
-      /* @__PURE__ */ jsx33("h3", { children: team.title }),
-      /* @__PURE__ */ jsx33("p", { children: team.description }),
-      /* @__PURE__ */ jsx33("ul", { children: team.classes.map((slot2) => /* @__PURE__ */ jsxs31("li", { children: [
-        /* @__PURE__ */ jsx33("strong", { children: slot2.className }),
-        " \u2014 ",
-        slot2.role,
-        ". ",
-        slot2.notes
-      ] }, slot2.className)) })
-    ] }, team.id)) }),
-    /* @__PURE__ */ jsx33("h3", { children: "Ph\u1EA7n th\u01B0\u1EDFng Weekly" }),
-    /* @__PURE__ */ jsxs31("p", { children: [
-      /* @__PURE__ */ jsx33("strong", { children: "Boss drop:" }),
-      " ",
-      drops[0].name,
-      " \xD7",
-      drops[0].quantity,
-      " (Misc)."
-    ] }),
-    /* @__PURE__ */ jsxs31("p", { children: [
-      /* @__PURE__ */ jsx33("strong", { children: "Quest Weekly:" }),
-      " ",
-      rewardExchange.questName,
-      " \xB7 d\xF9ng ",
-      rewardExchange.requiredItems[0].name,
-      " \xD7",
-      rewardExchange.requiredItems[0].quantity,
-      " \u2192 nh\u1EADn ",
-      /* @__PURE__ */ jsxs31("strong", { children: [
-        rewardExchange.rewards[0].name,
-        " \xD7",
-        rewardExchange.rewards[0].quantity
-      ] }),
-      "."
-    ] }),
-    /* @__PURE__ */ jsx33("p", { children: "Insigina nh\u1EADn t\u1EEB quest, kh\xF4ng r\u01A1i tr\u1EF1c ti\u1EBFp t\u1EEB boss. NPC nh\u1EADn quest v\xE0 th\u1EDDi \u0111i\u1EC3m reset ch\u01B0a \u0111\u01B0\u1EE3c quy \u0111\u1ECBnh." }),
-    /* @__PURE__ */ jsx33("h3", { children: "\u0110i\u1EC1u ki\u1EC7n th\u1EA5t b\u1EA1i" }),
-    /* @__PURE__ */ jsx33("ul", { className: "thaluneth-failures", children: design.failConditions.map((rule) => /* @__PURE__ */ jsxs31("li", { children: [
-      /* @__PURE__ */ jsxs31("strong", { children: [
-        rule.when,
-        ":"
-      ] }),
-      " ",
-      rule.result
-    ] }, rule.id)) })
-  ] });
-}
-
 // src/features/ultra/DarkonTauntSection.tsx
-import { jsx as jsx34, jsxs as jsxs32 } from "react/jsx-runtime";
+import { jsx as jsx33, jsxs as jsxs31 } from "react/jsx-runtime";
 function DarkonTauntSection() {
   const { phaseId } = useBossPhase();
   const system = phaseSystemFor("darkon-the-conductor");
   if (!system) return null;
   const phase = system.phases.find((p) => p.id === phaseId) || system.phases[0];
-  return /* @__PURE__ */ jsxs32("section", { className: "ultra-section ultra-reveal boss-taunt darkon-taunt-moved", "aria-labelledby": "darkon-taunt-moved-title", children: [
-    /* @__PURE__ */ jsx34("p", { className: "ultra-eyebrow", children: "TEAM COORDINATION / DARKON THE CONDUCTOR" }),
-    /* @__PURE__ */ jsx34("h2", { id: "darkon-taunt-moved-title", children: "Taunt" }),
-    /* @__PURE__ */ jsx34(DarkonTacticalInspection, { phase })
+  return /* @__PURE__ */ jsxs31("section", { className: "ultra-section ultra-reveal boss-taunt darkon-taunt-moved", "aria-labelledby": "darkon-taunt-moved-title", children: [
+    /* @__PURE__ */ jsx33("p", { className: "ultra-eyebrow", children: "TEAM COORDINATION / DARKON THE CONDUCTOR" }),
+    /* @__PURE__ */ jsx33("h2", { id: "darkon-taunt-moved-title", children: "Taunt" }),
+    /* @__PURE__ */ jsx33(DarkonTacticalInspection, { phase })
   ] });
 }
 
 // src/features/ultra/SourceSections.tsx
 import { useEffect as useEffect9, useState as useState22 } from "react";
-import { jsx as jsx35, jsxs as jsxs33 } from "react/jsx-runtime";
+import { jsx as jsx34, jsxs as jsxs32 } from "react/jsx-runtime";
 function initialContent(bossId) {
   const value = initialImportedBody();
   return isUltraGuideContent(value, bossId) ? value : null;
@@ -113077,22 +112853,22 @@ for (const guide of challengeGuides) {
 var challengeResources = catalog_default2.filter((e) => e.documentId === docId && ["Challenge Dungeon", "Other Challenge Boss"].includes(e.sourceGroup) && e.level === 2).map((e) => ({ id: e.id, title: e.title, category: e.sourceGroup, href: `/${e.category}/${e.slug}` }));
 
 // src/features/ultra/BossPanel.tsx
-import { jsx as jsx36, jsxs as jsxs34 } from "react/jsx-runtime";
+import { jsx as jsx35, jsxs as jsxs33 } from "react/jsx-runtime";
 function BossPanel({ boss: boss2 }) {
-  return /* @__PURE__ */ jsxs34("section", { className: "ultra-inspect ultra-reveal", "data-ui": "ultra-codex", "aria-labelledby": "inspect-title", children: [
-    /* @__PURE__ */ jsx36("div", { className: "ultra-panel-heading", children: /* @__PURE__ */ jsxs34("div", { children: [
-      /* @__PURE__ */ jsxs34("p", { className: "ultra-eyebrow", children: [
+  return /* @__PURE__ */ jsxs33("section", { className: "ultra-inspect ultra-reveal", "data-ui": "ultra-codex", "aria-labelledby": "inspect-title", children: [
+    /* @__PURE__ */ jsx35("div", { className: "ultra-panel-heading", children: /* @__PURE__ */ jsxs33("div", { children: [
+      /* @__PURE__ */ jsxs33("p", { className: "ultra-eyebrow", children: [
         "ENEMY INSPECTION \xB7 ",
         boss2.name
       ] }),
-      /* @__PURE__ */ jsx36("h2", { id: "inspect-title", children: "Th\xF4ng tin chi\u1EBFn \u0111\u1EA5u" })
+      /* @__PURE__ */ jsx35("h2", { id: "inspect-title", children: "Th\xF4ng tin chi\u1EBFn \u0111\u1EA5u" })
     ] }) }),
-    /* @__PURE__ */ jsx36(EnemyInspection, { slug: boss2.slug })
+    /* @__PURE__ */ jsx35(EnemyInspection, { slug: boss2.slug })
   ] });
 }
 
 // src/features/ultra/UltraBoss.tsx
-import { Fragment as Fragment14, jsx as jsx37, jsxs as jsxs35 } from "react/jsx-runtime";
+import { Fragment as Fragment14, jsx as jsx36, jsxs as jsxs34 } from "react/jsx-runtime";
 function useReveal(key2) {
   useEffect10(() => {
     const elements = document.querySelectorAll(".ultra-reveal");
@@ -113141,27 +112917,27 @@ function UltraDirectory() {
   const otherGuides = challengeGuides.filter(
     (g) => !ultraBosses.some((b) => b.slug === g.id) && (category === "all" || g.category === category) && (g.name + " " + g.summary).toLowerCase().includes(query.toLowerCase().trim())
   );
-  return /* @__PURE__ */ jsxs35("main", { id: "main", className: "ultra-codex ultra-directory", children: [
-    /* @__PURE__ */ jsxs35("header", { className: "ultra-directory-intro", children: [
-      /* @__PURE__ */ jsx37("p", { className: "ultra-eyebrow", children: "ADVENTURE QUEST WORLD / ULTRA BOSS CODEX" }),
-      /* @__PURE__ */ jsxs35("h1", { className: "codex-heading", children: [
+  return /* @__PURE__ */ jsxs34("main", { id: "main", className: "ultra-codex ultra-directory", children: [
+    /* @__PURE__ */ jsxs34("header", { className: "ultra-directory-intro", children: [
+      /* @__PURE__ */ jsx36("p", { className: "ultra-eyebrow", children: "ADVENTURE QUEST WORLD / ULTRA BOSS CODEX" }),
+      /* @__PURE__ */ jsxs34("h1", { className: "codex-heading", children: [
         "Ultra Boss ",
-        /* @__PURE__ */ jsx37("em", { className: "codex-display", children: "Codex" })
+        /* @__PURE__ */ jsx36("em", { className: "codex-display", children: "Codex" })
       ] }),
-      /* @__PURE__ */ jsxs35("p", { "data-aqwvn-ultra-quote": "v7", children: [
-        /* @__PURE__ */ jsx37("em", { className: "aqwvn-ultra-italic-v7", children: "Hero \u0111\xE3 \u0111\u1ED5i class th\xE0nh CSS" }),
-        /* @__PURE__ */ jsx37("br", {}),
+      /* @__PURE__ */ jsxs34("p", { "data-aqwvn-ultra-quote": "v7", children: [
+        /* @__PURE__ */ jsx36("em", { className: "aqwvn-ultra-italic-v7", children: "Hero \u0111\xE3 \u0111\u1ED5i class th\xE0nh CSS" }),
+        /* @__PURE__ */ jsx36("br", {}),
         "Sao l\u1EA1i mang C\xEA \xC9t \xC9t v\xE0o map n\xE0y?",
-        /* @__PURE__ */ jsx37("br", {}),
+        /* @__PURE__ */ jsx36("br", {}),
         "Anh em tin t\xF4i!!!",
-        /* @__PURE__ */ jsx37("br", {}),
-        /* @__PURE__ */ jsx37("em", { className: "aqwvn-ultra-italic-v7", children: "Death \u0111\xE3 hi\u1EC7n h\xECnh v\xE0 c\u1EA3 team \u0111\u1EBFm s\u1ED1" })
+        /* @__PURE__ */ jsx36("br", {}),
+        /* @__PURE__ */ jsx36("em", { className: "aqwvn-ultra-italic-v7", children: "Death \u0111\xE3 hi\u1EC7n h\xECnh v\xE0 c\u1EA3 team \u0111\u1EBFm s\u1ED1" })
       ] }),
-      /* @__PURE__ */ jsxs35("div", { className: "ultra-directory-tools", children: [
-        /* @__PURE__ */ jsxs35("label", { children: [
-          /* @__PURE__ */ jsx37(Search, { size: 18, "aria-hidden": "true" }),
-          /* @__PURE__ */ jsx37("span", { className: "sr-only", children: "T\xECm Ultra Boss" }),
-          /* @__PURE__ */ jsx37(
+      /* @__PURE__ */ jsxs34("div", { className: "ultra-directory-tools", children: [
+        /* @__PURE__ */ jsxs34("label", { children: [
+          /* @__PURE__ */ jsx36(Search, { size: 18, "aria-hidden": "true" }),
+          /* @__PURE__ */ jsx36("span", { className: "sr-only", children: "T\xECm Ultra Boss" }),
+          /* @__PURE__ */ jsx36(
             "input",
             {
               type: "search",
@@ -113173,13 +112949,13 @@ function UltraDirectory() {
             }
           )
         ] }),
-        /* @__PURE__ */ jsx37(
+        /* @__PURE__ */ jsx36(
           "div",
           {
             className: "challenge-filters",
             role: "group",
             "aria-label": "Chu k\u1EF3 Boss",
-            children: ["all", "daily", "weekly", "seasonal"].map((value) => /* @__PURE__ */ jsx37(
+            children: ["all", "daily", "weekly", "seasonal"].map((value) => /* @__PURE__ */ jsx36(
               "button",
               {
                 "aria-pressed": category === value,
@@ -113236,22 +113012,22 @@ function UltraDirectory() {
       ].filter((e) => e.category === group).sort(
         (a, b) => order[group].indexOf(a.id) - order[group].indexOf(b.id)
       );
-      return entries2.length ? /* @__PURE__ */ jsxs35(
+      return entries2.length ? /* @__PURE__ */ jsxs34(
         "section",
         {
           className: "ultra-directory-group",
           "aria-labelledby": group + "-title",
           children: [
-            /* @__PURE__ */ jsx37("h2", { className: "codex-display", id: group + "-title", children: challengeLabels[group] }),
-            /* @__PURE__ */ jsx37("div", { className: "ultra-gallery", children: entries2.map((e) => /* @__PURE__ */ jsx37(BossDirectoryCard, { entry: e }, e.id)) })
+            /* @__PURE__ */ jsx36("h2", { className: "codex-display", id: group + "-title", children: challengeLabels[group] }),
+            /* @__PURE__ */ jsx36("div", { className: "ultra-gallery", children: entries2.map((e) => /* @__PURE__ */ jsx36(BossDirectoryCard, { entry: e }, e.id)) })
           ]
         },
         group
       ) : null;
     }),
-    !filtered.length && !otherGuides.length && /* @__PURE__ */ jsxs35("div", { className: "ultra-empty", children: [
-      /* @__PURE__ */ jsx37("p", { children: "Kh\xF4ng t\xECm th\u1EA5y boss ph\xF9 h\u1EE3p." }),
-      /* @__PURE__ */ jsx37(
+    !filtered.length && !otherGuides.length && /* @__PURE__ */ jsxs34("div", { className: "ultra-empty", children: [
+      /* @__PURE__ */ jsx36("p", { children: "Kh\xF4ng t\xECm th\u1EA5y boss ph\xF9 h\u1EE3p." }),
+      /* @__PURE__ */ jsx36(
         "button",
         {
           onClick: () => {
@@ -113262,24 +113038,24 @@ function UltraDirectory() {
         }
       )
     ] }),
-    category === "all" && !query && /* @__PURE__ */ jsxs35("section", { className: "ultra-section challenge-resources", children: [
-      /* @__PURE__ */ jsx37("h2", { children: "Dungeon & th\u1EED th\xE1ch kh\xE1c" }),
-      /* @__PURE__ */ jsxs35("div", { children: [
-        /* @__PURE__ */ jsxs35("a", { href: "/challenge-dungeon", children: [
+    category === "all" && !query && /* @__PURE__ */ jsxs34("section", { className: "ultra-section challenge-resources", children: [
+      /* @__PURE__ */ jsx36("h2", { children: "Dungeon & th\u1EED th\xE1ch kh\xE1c" }),
+      /* @__PURE__ */ jsxs34("div", { children: [
+        /* @__PURE__ */ jsxs34("a", { href: "/challenge-dungeon", children: [
           "Challenge Dungeon ",
-          /* @__PURE__ */ jsx37(ArrowRight4, { size: 16 })
+          /* @__PURE__ */ jsx36(ArrowRight4, { size: 16 })
         ] }),
-        /* @__PURE__ */ jsxs35("a", { href: "/other-challenges", children: [
+        /* @__PURE__ */ jsxs34("a", { href: "/other-challenges", children: [
           "Other Challenges ",
-          /* @__PURE__ */ jsx37(ArrowRight4, { size: 16 })
+          /* @__PURE__ */ jsx36(ArrowRight4, { size: 16 })
         ] })
       ] }),
-      /* @__PURE__ */ jsx37("div", { children: challengeResources.map((g) => /* @__PURE__ */ jsxs35("a", { href: g.href, children: [
-        /* @__PURE__ */ jsxs35("span", { children: [
-          /* @__PURE__ */ jsx37("small", { children: g.category === "Challenge Dungeon" ? "Dungeon Guide" : "Other Challenge" }),
+      /* @__PURE__ */ jsx36("div", { children: challengeResources.map((g) => /* @__PURE__ */ jsxs34("a", { href: g.href, children: [
+        /* @__PURE__ */ jsxs34("span", { children: [
+          /* @__PURE__ */ jsx36("small", { children: g.category === "Challenge Dungeon" ? "Dungeon Guide" : "Other Challenge" }),
           g.title
         ] }),
-        /* @__PURE__ */ jsx37(ArrowRight4, { size: 16 })
+        /* @__PURE__ */ jsx36(ArrowRight4, { size: 16 })
       ] }, g.id)) })
     ] })
   ] });
@@ -113289,7 +113065,7 @@ function UltraDetail({ boss: sourceBoss }) {
     () => normalizeThalunethDisplay(sourceBoss, sourceBoss.slug),
     [sourceBoss]
   );
-  return boss2.slug === "ultra-thaluneth" ? /* @__PURE__ */ jsx37(ThalunethRedesign, { boss: boss2 }) : /* @__PURE__ */ jsx37(StandardUltraDetail, { boss: boss2 });
+  return boss2.slug === "ultra-thaluneth" ? /* @__PURE__ */ jsx36(ThalunethRedesign, { boss: boss2 }) : /* @__PURE__ */ jsx36(StandardUltraDetail, { boss: boss2 });
 }
 function StandardUltraDetail({ boss: boss2 }) {
   const presentation = bossPresentation(boss2.slug);
@@ -113300,7 +113076,7 @@ function StandardUltraDetail({ boss: boss2 }) {
   const accessRequirements = normalizeThalunethDisplay(boss2.accessRequirements, boss2.slug);
   useReveal(boss2.id);
   const { content, error, retry } = useUltraContent(boss2);
-  return /* @__PURE__ */ jsx37(BossPhaseProvider, { children: /* @__PURE__ */ jsxs35(
+  return /* @__PURE__ */ jsx36(BossPhaseProvider, { children: /* @__PURE__ */ jsxs34(
     "main",
     {
       id: "main",
@@ -113308,8 +113084,8 @@ function StandardUltraDetail({ boss: boss2 }) {
       "data-reading-pilot": ["darkon-the-conductor", "ultra-dage"].includes(boss2.slug) || void 0,
       style: { "--boss-accent-dark": presentation?.dark || boss2.accent, "--boss-accent-light": presentation?.light || boss2.accent },
       children: [
-        /* @__PURE__ */ jsxs35("div", { className: "ultra-back-row", children: [
-          /* @__PURE__ */ jsxs35(
+        /* @__PURE__ */ jsxs34("div", { className: "ultra-back-row", children: [
+          /* @__PURE__ */ jsxs34(
             "button",
             {
               className: "ultra-back",
@@ -113319,61 +113095,60 @@ function StandardUltraDetail({ boss: boss2 }) {
                 window.scrollTo(0, 0);
               },
               children: [
-                /* @__PURE__ */ jsx37(ArrowLeft2, { size: 18 }),
+                /* @__PURE__ */ jsx36(ArrowLeft2, { size: 18 }),
                 "Quay l\u1EA1i"
               ]
             }
           ),
-          /* @__PURE__ */ jsx37("span", { children: "Ultra Boss Codex" })
+          /* @__PURE__ */ jsx36("span", { children: "Ultra Boss Codex" })
         ] }),
-        /* @__PURE__ */ jsxs35("section", { className: "ultra-hero", "aria-labelledby": "boss-name", children: [
-          /* @__PURE__ */ jsx37(BossOfficialTitle, { name: heroName }),
-          /* @__PURE__ */ jsxs35("div", { className: "ultra-hero-copy", children: [
-            /* @__PURE__ */ jsx37("p", { className: "ultra-subtitle", children: presentation?.ultraName || boss2.name }),
-            /* @__PURE__ */ jsx37("div", { className: "ultra-boss-narrative", children: (canon_narratives_default[boss2.slug] ?? [detail.storyDescription]).map((paragraph) => /* @__PURE__ */ jsx37("p", { className: "ultra-description", "data-no-justify": true, children: paragraph }, paragraph)) }),
-            /* @__PURE__ */ jsxs35("dl", { className: "ultra-hero-meta", children: [
-              /* @__PURE__ */ jsxs35("div", { children: [
-                /* @__PURE__ */ jsx37("dt", { children: "Map" }),
-                /* @__PURE__ */ jsx37("dd", { children: boss2.location })
+        /* @__PURE__ */ jsxs34("section", { className: "ultra-hero", "aria-labelledby": "boss-name", children: [
+          /* @__PURE__ */ jsx36(BossOfficialTitle, { name: heroName }),
+          /* @__PURE__ */ jsxs34("div", { className: "ultra-hero-copy", children: [
+            /* @__PURE__ */ jsx36("p", { className: "ultra-subtitle", children: presentation?.ultraName || boss2.name }),
+            /* @__PURE__ */ jsx36("div", { className: "ultra-boss-narrative", children: (canon_narratives_default[boss2.slug] ?? [detail.storyDescription]).map((paragraph) => /* @__PURE__ */ jsx36("p", { className: "ultra-description", "data-no-justify": true, children: paragraph }, paragraph)) }),
+            /* @__PURE__ */ jsxs34("dl", { className: "ultra-hero-meta", children: [
+              /* @__PURE__ */ jsxs34("div", { children: [
+                /* @__PURE__ */ jsx36("dt", { children: "Map" }),
+                /* @__PURE__ */ jsx36("dd", { children: boss2.location })
               ] }),
-              /* @__PURE__ */ jsxs35("div", { children: [
-                /* @__PURE__ */ jsx37("dt", { children: "M\u1EDF kh\xF3a" }),
-                /* @__PURE__ */ jsx37("dd", { children: accessRequirements.length ? accessRequirements.join(" ") : "\u0110i\u1EC1u ki\u1EC7n v\xE0o map ch\u01B0a x\xE1c minh." })
+              /* @__PURE__ */ jsxs34("div", { children: [
+                /* @__PURE__ */ jsx36("dt", { children: "M\u1EDF kh\xF3a" }),
+                /* @__PURE__ */ jsx36("dd", { children: accessRequirements.length ? accessRequirements.join(" ") : "\u0110i\u1EC1u ki\u1EC7n v\xE0o map ch\u01B0a x\xE1c minh." })
               ] }),
-              /* @__PURE__ */ jsxs35("div", { children: [
-                /* @__PURE__ */ jsx37("dt", { children: "\u0110i\u1EC1u ki\u1EC7n quest" }),
-                /* @__PURE__ */ jsx37("dd", { children: questRequirements.length ? questRequirements.join(" ") : "\u0110i\u1EC1u ki\u1EC7n nh\u1EADn quest ch\u01B0a x\xE1c minh." })
+              /* @__PURE__ */ jsxs34("div", { children: [
+                /* @__PURE__ */ jsx36("dt", { children: "\u0110i\u1EC1u ki\u1EC7n quest" }),
+                /* @__PURE__ */ jsx36("dd", { children: questRequirements.length ? questRequirements.join(" ") : "\u0110i\u1EC1u ki\u1EC7n nh\u1EADn quest ch\u01B0a x\xE1c minh." })
               ] }),
-              /* @__PURE__ */ jsxs35("div", { children: [
-                /* @__PURE__ */ jsx37("dt", { children: "Reset" }),
-                /* @__PURE__ */ jsxs35("dd", { children: [
+              /* @__PURE__ */ jsxs34("div", { children: [
+                /* @__PURE__ */ jsx36("dt", { children: "Reset" }),
+                /* @__PURE__ */ jsxs34("dd", { children: [
                   detail.resetInfo.label,
                   " \xB7 ",
                   detail.resetInfo.text
                 ] })
               ] })
             ] }),
-            /* @__PURE__ */ jsx37(CopyCommand, { command: boss2.joinCommand })
+            /* @__PURE__ */ jsx36(CopyCommand, { command: boss2.joinCommand })
           ] }),
-          /* @__PURE__ */ jsxs35("div", { className: "ultra-hero-art", children: [
-            /* @__PURE__ */ jsx37("div", { className: "ultra-portrait-frame", children: /* @__PURE__ */ jsx37(Asset, { id: boss2.images.portrait, eager: true }) }),
-            /* @__PURE__ */ jsx37("span", { className: "ultra-art-caption", children: boss2.subtitle })
+          /* @__PURE__ */ jsxs34("div", { className: "ultra-hero-art", children: [
+            /* @__PURE__ */ jsx36("div", { className: "ultra-portrait-frame", children: /* @__PURE__ */ jsx36(Asset, { id: boss2.images.portrait, eager: true }) }),
+            /* @__PURE__ */ jsx36("span", { className: "ultra-art-caption", children: boss2.subtitle })
           ] })
         ] }),
-        boss2.sourceContentUrl && !content && /* @__PURE__ */ jsx37("div", { className: "ultra-content-status", role: "status", children: error ? /* @__PURE__ */ jsxs35(Fragment14, { children: [
-          /* @__PURE__ */ jsx37("p", { children: error }),
-          /* @__PURE__ */ jsx37("button", { onClick: retry, children: "Th\u1EED t\u1EA3i l\u1EA1i h\u01B0\u1EDBng d\u1EABn" })
+        boss2.sourceContentUrl && !content && /* @__PURE__ */ jsx36("div", { className: "ultra-content-status", role: "status", children: error ? /* @__PURE__ */ jsxs34(Fragment14, { children: [
+          /* @__PURE__ */ jsx36("p", { children: error }),
+          /* @__PURE__ */ jsx36("button", { onClick: retry, children: "Th\u1EED t\u1EA3i l\u1EA1i h\u01B0\u1EDBng d\u1EABn" })
         ] }) : "\u0110ang t\u1EA3i ph\u1EA7n h\u01B0\u1EDBng d\u1EABn chi ti\u1EBFt\u2026" }),
-        /* @__PURE__ */ jsx37(BossPanel, { boss: boss2 }),
-        boss2.slug === "darkon-the-conductor" && /* @__PURE__ */ jsx37(DarkonTauntSection, {}),
-        boss2.slug === "ultra-thaluneth" && /* @__PURE__ */ jsx37(ThalunethPhases, {}),
-        boss2.slug === "ultra-speaker" && /* @__PURE__ */ jsx37(TauntPanel, { detail }),
-        boss2.slug !== "darkon-the-conductor" && boss2.slug !== "ultra-speaker" && boss2.slug !== "ultra-thaluneth" && /* @__PURE__ */ jsxs35("section", { className: "ultra-section tactical-pair", "aria-label": "Ph\xE2n c\xF4ng chi\u1EBFn thu\u1EADt", children: [
-          detail.tauntGuide.length > 0 && /* @__PURE__ */ jsx37(TauntPanel, { detail }),
-          /* @__PURE__ */ jsx37(Teams, { boss: boss2, guide: content })
+        /* @__PURE__ */ jsx36(BossPanel, { boss: boss2 }),
+        boss2.slug === "darkon-the-conductor" && /* @__PURE__ */ jsx36(DarkonTauntSection, {}),
+        boss2.slug === "ultra-speaker" && /* @__PURE__ */ jsx36(TauntPanel, { detail }),
+        boss2.slug !== "darkon-the-conductor" && boss2.slug !== "ultra-speaker" && boss2.slug !== "ultra-thaluneth" && /* @__PURE__ */ jsxs34("section", { className: "ultra-section tactical-pair", "aria-label": "Ph\xE2n c\xF4ng chi\u1EBFn thu\u1EADt", children: [
+          detail.tauntGuide.length > 0 && /* @__PURE__ */ jsx36(TauntPanel, { detail }),
+          /* @__PURE__ */ jsx36(Teams, { boss: boss2, guide: content })
         ] }, `tactics-${boss2.slug}`),
-        /* @__PURE__ */ jsx37(Equipment, { boss: boss2, guide: content }, boss2.slug),
-        /* @__PURE__ */ jsx37(
+        /* @__PURE__ */ jsx36(Equipment, { boss: boss2, guide: content }, boss2.slug),
+        /* @__PURE__ */ jsx36(
           BossRecommendations,
           {
             currentSlug: boss2.slug
