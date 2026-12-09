@@ -53,11 +53,6 @@ html[data-theme] .header :is(.theme-toggle, .menu-button, .search-link) {
   text-decoration: underline;
   text-underline-offset: .25em;
 }
-main .hero .hero-copy > p,
-main.article-page .article-body :is(p, li):not(table *),
-main.fv2-root .aqwvn-page-quip {
-  text-align: start;
-}
 main.article-page .article-body :is(p, li):not(table *) {
   font-size: clamp(15.5px, 0.35vw + 14.8px, 17px);
   max-inline-size: 68ch;
@@ -189,7 +184,6 @@ main.fv2-root :is(.fv2-categories, .fv2-subtypes) button:focus-visible {
 }
 
 main.article-page .article-summary {
-  text-align: start;
   font-size: clamp(16px, 0.45vw + 15px, 18.5px);
   line-height: 1.64;
   max-inline-size: 66ch;

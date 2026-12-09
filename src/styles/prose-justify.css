@@ -1,13 +1,12 @@
-/* AQWVN: content prose only. Headings, navigation, UI labels, cards and left-aligned reading surfaces are excluded. */
-main :is(p,[data-prose-paragraph],.prose-paragraph):not(:where(
-  header *,footer *,nav *,button *,[role="button"] *,[role="tab"] *,
-  table *,figcaption *,form *,label *,[role="status"] *,[role="alert"] *,
+/* AQWVN: justify all prose paragraphs site-wide; exclude UI chrome, headings, nav, tables, labels and metadata chips. */
+main :is(p, [data-prose-paragraph], .prose-paragraph, .article-body li):not(:where(
+  header *, footer *, nav *, button *, [role="button"] *, [role="tab"] *,
+  table *, figcaption *, form *, label *, [role="status"] *, [role="alert"] *,
   [data-no-justify], .no-justify, .no-justify *, .caption, .eyebrow,
   .badge, .label, .chip, .tag, .status, .nav-label, .button, .button *,
   .lore-map-caption, .lore-showcase-credit,
-  .hero-copy > p, .article-body *, .article-summary, .aqwvn-page-quip,
-  .class-lore-intro *, .ultra-description, .thaluneth-lore,
-  .story-hub *, .saga-detail *, .chaos-reader *
+  .wn-featured-kicker, .wn-chapter-meta, .wn-placeholder-label,
+  .saga-hero-kicker, .saga-toc-meta, .saga-placeholder-label
 )) {
   text-align: justify;
   text-align-last: start;

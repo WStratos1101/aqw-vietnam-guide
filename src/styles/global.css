@@ -36,6 +36,10 @@
 * {
   box-sizing: border-box;
 }
+html,
+body {
+  overflow-x: clip;
+}
 body {
   margin: 0;
   font-size: clamp(15.5px, 0.35vw + 14.8px, 17px);

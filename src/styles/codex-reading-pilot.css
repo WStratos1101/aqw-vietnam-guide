@@ -5,12 +5,10 @@
   max-inline-size: 64ch;
   font-size: clamp(1rem, 1.4vw, 1.125rem);
   line-height: 1.65;
-  text-align: start !important;
   overflow-wrap: break-word;
 }
 .class-detail[data-reading-pilot] .class-lore-intro p {
   margin-block: 0 .75em;
-  text-align: start !important;
 }
 .class-detail[data-reading-pilot] .class-hero-copy,
 .ultra-detail[data-reading-pilot] .ultra-hero-copy,

@@ -23,7 +23,8 @@ export function SystemArchiveV4() {
       if (event.data?.type !== 'aqwvn:system-v4:height') return;
       const candidate = Number(event.data?.height);
       if (!Number.isFinite(candidate) || candidate < 200 || candidate > 50000) return;
-      setHeight(current => Math.abs(current - candidate) > 2 ? candidate : current);
+      const padded = Math.ceil(candidate) + 16;
+      setHeight(current => Math.abs(current - padded) > 2 ? padded : current);
     };
     const themeObserver = new MutationObserver(sendTheme);
     themeObserver.observe(document.documentElement, {
@@ -48,7 +49,8 @@ export function SystemArchiveV4() {
         title="Hệ thống AQW — Cơ chế chiến đấu, chỉ số, Enhancement, Scroll và Potion"
         src="/system-archive-v4/index.html"
         loading="eager"
-        style={{ display: 'block', width: '100%', height, border: 0, background: 'var(--paper)' }}
+        scrolling="no"
+        style={{ display: 'block', width: '100%', height, border: 0, overflow: 'hidden', background: 'var(--paper)' }}
       />
     </main>
   );
