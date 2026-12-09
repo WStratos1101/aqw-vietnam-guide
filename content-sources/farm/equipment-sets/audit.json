@@ -3,11 +3,11 @@
   "pendingSets": 41,
   "totalCandidates": 71,
   "seedMembers": 209,
-  "productionSets": 57,
-  "productionMemberships": 441,
+  "productionSets": 4,
+  "productionMemberships": 11,
   "statuses": {
-    "DONE": 57,
-    "PARTIAL": 8,
+    "DONE": 4,
+    "PARTIAL": 61,
     "PENDING": 0,
     "BLOCKED": 6
   },
@@ -17,7 +17,7 @@
       "id": "hollowborn-paladin",
       "name": "Hollowborn Paladin",
       "sourceChapter": "Hollowborn",
-      "status": "DONE",
+      "status": "PARTIAL",
       "evidence": {
         "source": "guide",
         "lines": [
@@ -45,7 +45,9 @@
               "sourceHash": "1aa1d592143fe71800fad15ee6377a7f777d835eb929e27c24ececddd3b49cc5"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Paladin Helmet",
@@ -65,7 +67,9 @@
               "sourceHash": "a16debd3d196c4850586100226dfde3e770bb109b4b19fec9317250ce4cc212d"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Shadow of Fate",
@@ -85,7 +89,9 @@
               "sourceHash": "cde8b61d9216e04b507a16f5a939b47eb4526c8024530488526bd46f0a68b8e8"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Classic Hollowborn Paladin Armor",
@@ -125,7 +131,9 @@
               "sourceHash": "7f04d962cf117d3627790fb85e284ede356dba79a0ce0605c8833d549425f4a0"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Paladin Hood",
@@ -145,7 +153,9 @@
               "sourceHash": "b5884dd27c1ae8d91e683f06a4d9cdb510a0eb0515f0da7b96fd8fc313253abe"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Templar Helm",
@@ -165,7 +175,9 @@
               "sourceHash": "6252168a89713b415adf40c38ff92e28f9673e44d05c85bb91df3038d91def6c"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Paladin Cape",
@@ -185,7 +197,9 @@
               "sourceHash": "0749c370c47f279b0555413806d73d5a8f5739dbff75994b64ef6e0df2dda808"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Paladin Cloak",
@@ -205,7 +219,9 @@
               "sourceHash": "6ca2318be5bba255411b6e2000175dc54300255fcc13d77beb558bb623eeecd8"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Dual Hollowborn Shadows of Fate",
@@ -245,7 +261,9 @@
               "sourceHash": "63aac81ce57aaf31c1bb080265c022021afc92f4c52496c839d64d438706067a"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Daimyo",
@@ -265,7 +283,9 @@
               "sourceHash": "3a4a4fe3b0caec983116589d6efcaf71edc504b17d7324ad8b82de5386e2a9d4"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "completionScope": "All declared seed members resolved, guide/Wiki identities and exact artwork; further reward enumeration remains a separate audit."
@@ -281,7 +301,7 @@
           7006
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "members": [
         {
           "name": "Hollowborn DoomKnight (Armor)",
@@ -317,7 +337,9 @@
               "reviewFile": "content-sources/farm/build-evidence/batch-001-plan.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Sepulchure's Helm (Helm)",
@@ -353,7 +375,9 @@
               "reviewFile": "content-sources/farm/build-evidence/batch-001-plan.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Doom Shade (Cape)",
@@ -389,7 +413,9 @@
               "reviewFile": "content-sources/farm/build-evidence/batch-001-plan.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Sword of Doom (Sword)",
@@ -425,7 +451,9 @@
               "reviewFile": "content-sources/farm/build-evidence/batch-001-plan.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "inventoryEvidence": {
@@ -450,7 +478,7 @@
       "id": "hollowborn-envoy-chaos",
       "name": "Hollowborn Envoy of Chaos",
       "sourceChapter": "Hollowborn",
-      "status": "DONE",
+      "status": "PARTIAL",
       "evidence": {
         "source": "guide",
         "lines": [
@@ -478,7 +506,9 @@
               "sourceHash": "611ff6559be034c4f7133e9746487b6b6119551c10020c5d8090c921c597bb51"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Chaos Morph",
@@ -498,7 +528,9 @@
               "sourceHash": "c61fc6e4b871eef9fe1b6f1b93699df8b4474a30524ceedb20404d071f5f869f"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Chaotic Wings",
@@ -518,7 +550,9 @@
               "sourceHash": "fcfb9e179761b451bfc9f7289f5b078d507ad3414e79c61b41dd8c7579fa55f0"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Omega Blades",
@@ -538,7 +572,9 @@
               "sourceHash": "db425b2f2b639387360e8323ee8ec3a393fe0a968053f1f4dcdfa2bf54a0a4f1"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Omega Sword",
@@ -558,7 +594,9 @@
               "sourceHash": "de24244813ca79deccb66398b65d397251c7f4210d1372dc3c069315c10a1110"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Chaos Unlocker",
@@ -578,7 +616,9 @@
               "sourceHash": "1c2172342a0500e818080359cb3a967503581dc8f4019bf226f19e6dbab5d79f"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Benevolent Locks",
@@ -598,7 +638,9 @@
               "sourceHash": "b2d81d382f198c6d59ac0d4322e3d04c81f9c8a0136e35e2b2c748eda2cca556"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Malignant Locks",
@@ -618,7 +660,9 @@
               "sourceHash": "61a40d36a1feecd1b23e2d91354fee0a8c7104a8a9f6e4a2c2bf682c2da70179"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Face of Chaos",
@@ -638,7 +682,9 @@
               "sourceHash": "d344c992a0c85c68bac47ebdd6c0216be3042ad9e0e48ba85c18a9dd6310bcf6"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Gaze of Chaos",
@@ -658,7 +704,9 @@
               "sourceHash": "08049e46a6605b5ded5b3c9b81f6c0bdcd18391c0d6686a04093cfbb46e38423"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Eye of Chaos",
@@ -678,7 +726,9 @@
               "sourceHash": "e585c36b0f32edac4d4f7ad113409929f5ba8ae2416d5842f0a9c40fba1cb1ef"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Wings of Chaos",
@@ -698,7 +748,9 @@
               "sourceHash": "e742877f75ea2a580269ac435546a315589d89b4b3c0e02da9f25d843805c5e2"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Chaotic Portal",
@@ -719,7 +771,9 @@
               "sourceHash": "fdca8a9433d8c61f04f1b2d56117236e2fe00c84741ab71f92c8a952129eaa88"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Envoy of Chaos",
@@ -739,7 +793,9 @@
               "sourceHash": "2ae19a8b55c33b45939d8f59309ddd5ab02e254253a4b14945d912d81ab1016e"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Alignment Aspects",
@@ -759,7 +815,9 @@
               "sourceHash": "5efe4a339f840822ce27c882a52c4b6ca812fe22083c443818505e2090948158"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Blade of Chaos Cape",
@@ -779,7 +837,9 @@
               "sourceHash": "58edb4d9d532ddabbb3feb91a9fce75903f2b5d7b6654daac4c3a8c2c4335ec2"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Blade of Chaos",
@@ -799,7 +859,9 @@
               "sourceHash": "4512b3515da31b5a45ed0c97e9e67c30d81fc26f3c824ba05f997585cee74b62"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Claw of Chaos",
@@ -819,7 +881,9 @@
               "sourceHash": "c4b54d8b91856265eae458466af63f0fa5a9e086bbf8817d58155a1aa86d2f78"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Benevolent",
@@ -839,7 +903,9 @@
               "sourceHash": "be6060c42ffad1f6646f9b60fe7c5b006b7341805798c4d8147cee7989c43f3e"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Benevolent Morph",
@@ -859,7 +925,9 @@
               "sourceHash": "60d3fb86e03b51f7005852289fa7f801454c7070f62676615d27efac11b1f39e"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Malignant",
@@ -879,7 +947,9 @@
               "sourceHash": "09a0b0b2935b6e614b6a7c76163d10b76b782a78655946ec3b98f941d65ee259"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Malignant Morph",
@@ -899,7 +969,9 @@
               "sourceHash": "c4159584768827dfa9e85946df07fa058ce23a949fe1b7bca0a79e289c79ca65"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Idle Hollowborn Envoy of Chaos",
@@ -919,7 +991,9 @@
               "sourceHash": "0fba2fbb6c401b61a5c1b84ef1090c1f4ebe259b0df94f1d5f0ebbd7ef0c76e3"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Blades of Chaos",
@@ -939,7 +1013,9 @@
               "sourceHash": "6ac52a176a699f9786437c169db3c910a03161c9b9dce8d8199ce0bf0ee7b546"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Omega Swords",
@@ -959,7 +1035,9 @@
               "sourceHash": "404b99efee68bae5a3e92106e0d0cbda1accbffc791fdc98c0a0b0c2cb788574"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Chaos Unlockers",
@@ -979,7 +1057,9 @@
               "sourceHash": "225c2c1813bec4cdaafa5d9812a73ae0de2943d82d2139065f31d73b86889b11"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 26,
@@ -1017,7 +1097,9 @@
               "sourceHash": "07895f3591efd96044d9f8fc8590ae64b0ecdc88c9fc42568a2707305745e354"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Soulreaper of Nulgath",
@@ -1039,7 +1121,9 @@
               "sourceHash": "28b7ec0700ae01395171fb8d8351a89ee973657ff900967954ae685bfb0c677b"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Void of Nulgath",
@@ -1059,7 +1143,9 @@
               "sourceHash": "d0b038f3445273801cd28a328a441d3d1372b54c7fa52c71082b66d31d184886"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Void Horns",
@@ -1079,7 +1165,9 @@
               "sourceHash": "9931778fb9741bca80edf1ea79f7bed1231bfd6d64ed8ba11a6db6debcdb2e0d"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Void Helm",
@@ -1099,7 +1187,9 @@
               "sourceHash": "75c83ef55ee0ccfe8bebe4711dd769c346fbb0ca9e90dbdc922c18f832903f6e"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Ungodly Reavers of Nulgath",
@@ -1119,7 +1209,9 @@
               "sourceHash": "131e984cfcc518fb14e66947e61cbf1e78e572a792b329c9e95db9293b6a8f88"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Phoenix Blade of Nulgath",
@@ -1139,7 +1231,9 @@
               "sourceHash": "2934877adde7f39640371602bfebb170c9b0a1a7df18a67f08cfc7cfb5fdd8af"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Overfiend Blade of Nulgath",
@@ -1159,7 +1253,9 @@
               "sourceHash": "2f0b9bb2f24c717d2c963b8b4597661a3ff7181503ead90d0309928d3774d468"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn DragonBlade of Nulgath",
@@ -1179,7 +1275,9 @@
               "sourceHash": "b4923741221631a0015dbd8bdbc64cfd973723249a4fa5ab99f260957bfb5768"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Makai Pet",
@@ -1199,7 +1297,9 @@
               "sourceHash": "38224abeb5f34e8371c6418cf5552d16753593df2a0d9f9a43663df1f579b039"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Makai Battle Pet",
@@ -1219,7 +1319,9 @@
               "sourceHash": "f1a50ab04d27c39ee02056ae64104e98de469c299591acf94d5f261533662fe9"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Hooded Makai Pet",
@@ -1241,7 +1343,9 @@
               "sourceHash": "bbcdf399c6159e64d44c66be8dee00719a4a85be59a14d7770b846c949bcf80c"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Legacy of Nulgath",
@@ -1261,7 +1365,9 @@
               "sourceHash": "387db714ea633f57bcb48c7f4b2f1bcf2fd4cc40a3c579f1cef33d65e1b800f2"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Legacy of Nulgath Hood",
@@ -1283,7 +1389,9 @@
               "sourceHash": "ca126f89e8767177a901c669f1c3c4d2b2685391e0cd4cac6eb25f1a6864a74c"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Cloak of Nulgath",
@@ -1303,7 +1411,9 @@
               "sourceHash": "322aac15146521e08ab6783ed1c873cc4a4f488a5901246a2cf2c44f4efee0d8"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Spear of Nulgath",
@@ -1325,7 +1435,9 @@
               "sourceHash": "26762a89a9d8bc75e151372668d8a6e7e6628244766667614c19807f0a452e18"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Fiend Cloak of Nulgath",
@@ -1347,7 +1459,9 @@
               "sourceHash": "1949484481778f074278ed9648c9a257020efb8399e80aeea1d28c81ded7e34e"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Oblivion Blade Battle Pet",
@@ -1367,7 +1481,9 @@
               "sourceHash": "4a391e76a5f6c9448f617a19d9c8a057e8c4cf3aecece422cce1d9282a7b1892"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Metamorphosis of Nulgath",
@@ -1387,7 +1503,9 @@
               "sourceHash": "f9cb6c1eebd65378a64dca89e990d798a51c4f7fc842f5711a4f0ff2fd6c0448"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Archfiend",
@@ -1407,7 +1525,9 @@
               "sourceHash": "9a062645aa9c474cb295234afc65ae98f69ff35b5a2950b486207de0fd4969dd"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Nulgath Morph",
@@ -1427,7 +1547,9 @@
               "sourceHash": "a87c7e7771b3fc427d35e7605ea4183bb68f1d2675898151e59d3c95986285f6"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Hand of Nulgath",
@@ -1447,7 +1569,9 @@
               "sourceHash": "6907434b0e5d1f6f6fa88e5f72dfa592d010797f6891709e41b9dd4ced178b47"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Battlefiend of Nulgath",
@@ -1467,7 +1591,9 @@
               "sourceHash": "ea14c73bf2af2f0eb0ad9eef383b3d2a22b5254881f8e88f0fe12d669a79b507"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Archfiend Runes",
@@ -1487,7 +1613,9 @@
               "sourceHash": "2f1b5c65fc83ebdbed171298edbffe6f317fafae5f08758c01bf71cafbbbbca2"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Shadows of the Oversoul",
@@ -1507,7 +1635,9 @@
               "sourceHash": "529220b6102607285640c096db5ef42646759cff1fc0eb5565f60091640f945a"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "blockers": [
@@ -1519,7 +1649,7 @@
       "id": "hollowborn-lich-king",
       "name": "Hollowborn Lich King",
       "sourceChapter": "Hollowborn",
-      "status": "DONE",
+      "status": "PARTIAL",
       "evidence": {
         "source": "guide",
         "lines": [
@@ -1568,7 +1698,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Underworld Legacy Horns",
@@ -1609,7 +1741,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Underworld Legacy Helm",
@@ -1650,7 +1784,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Legion Champion",
@@ -1691,7 +1827,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Undead Legacy Horns",
@@ -1732,7 +1870,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Undead Legacy Helm",
@@ -1773,7 +1913,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Legion Champion Crest",
@@ -1814,7 +1956,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Soul Eater Blade",
@@ -1855,7 +1999,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Lich King",
@@ -1896,7 +2042,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Lich King's Horns",
@@ -1937,7 +2085,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Lich King's Hood",
@@ -1978,7 +2128,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Lich King's Cloak",
@@ -2019,7 +2171,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Soul Eater Blades",
@@ -2060,7 +2214,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Lich King's Pride",
@@ -2101,7 +2257,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Lich King's Morph",
@@ -2142,7 +2300,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Lich King's Flaming Skull",
@@ -2183,7 +2343,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Apocalypse Flame",
@@ -2224,7 +2386,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Apocalypse Flames",
@@ -2265,7 +2429,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Shadow of the Legion",
@@ -2306,7 +2472,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Caladbolg",
@@ -2347,7 +2515,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Dual Hollowborn Caladbolgs",
@@ -2388,7 +2558,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Caladbolg Companion",
@@ -2429,7 +2601,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Caladbolg Battle Companion",
@@ -2470,7 +2644,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Lesser Hollowborn Caladbolg",
@@ -2511,7 +2687,9 @@
               "guideScope": "Explicit Guide set; all 24 scoped equipment rewards, house altar excluded."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 24,
@@ -2539,7 +2717,7 @@
       "id": "hollowborn-frost-king-queen",
       "name": "Hollowborn Frost King & Queen",
       "sourceChapter": "Hollowborn",
-      "status": "DONE",
+      "status": "PARTIAL",
       "evidence": {
         "source": "guide",
         "lines": [
@@ -2586,7 +2764,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Frost King's Mask (0 AC)",
@@ -2625,7 +2805,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Frost King's Skull (0 AC)",
@@ -2664,7 +2846,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Frost King's Stare (0 AC)",
@@ -2703,7 +2887,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Frozen Crest (0 AC)",
@@ -2742,7 +2928,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Icy Crest (0 AC)",
@@ -2781,7 +2969,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Frost Queen's Scythe (0 AC)",
@@ -2820,7 +3010,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Frost Queen's Tiara (0 AC)",
@@ -2859,7 +3051,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Frost Queen's Mask (0 AC)",
@@ -2898,7 +3092,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Frost Queen's Skull (0 AC)",
@@ -2937,7 +3133,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Frost Queen's Stare (0 AC)",
@@ -2976,7 +3174,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Frost King's Scepter (0 AC)",
@@ -3015,7 +3215,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Frost King (0 AC)",
@@ -3054,7 +3256,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Frost Queen (0 AC)",
@@ -3093,7 +3297,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Necryomancer's Minion (0 AC)",
@@ -3132,7 +3338,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Necryomancer's Servant (0 AC)",
@@ -3171,7 +3379,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 16,
@@ -3203,7 +3413,7 @@
       "id": "void-paladin",
       "name": "Void Paladin",
       "sourceChapter": "Nation",
-      "status": "DONE",
+      "status": "PARTIAL",
       "evidence": {
         "source": "guide",
         "lines": [
@@ -3271,7 +3481,9 @@
               "sourceHash": "54679995fba88df1a48fc8d8b18767e2fd1ebded1ab3006b9347bc8e70b8eea8"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Paladin Cape",
@@ -3477,7 +3689,7 @@
       "id": "void-shogun",
       "name": "Void Shogun",
       "sourceChapter": "Nation",
-      "status": "DONE",
+      "status": "PARTIAL",
       "evidence": {
         "source": "guide",
         "lines": [
@@ -3670,7 +3882,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Shogun Runes",
@@ -3707,7 +3921,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Shogun Katana",
@@ -3929,7 +4145,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 12,
@@ -3958,7 +4176,7 @@
       "id": "void-warlock",
       "name": "Void Warlock",
       "sourceChapter": "Nation",
-      "status": "DONE",
+      "status": "PARTIAL",
       "evidence": {
         "source": "guide",
         "lines": [
@@ -4006,7 +4224,9 @@
               "sourceHash": "31f4b2d7084f52951e2ce10f097f2a4b9fabde36e9354f047268e8d4076d0250"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Warlock Staff",
@@ -4026,7 +4246,9 @@
               "sourceHash": "62a5234f54288ff29f401d126665eec5054e829aee2fd1c941e9ddd23e7a23ed"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Warlock Overfiend Blade",
@@ -4046,7 +4268,9 @@
               "sourceHash": "d000add3b11f8573d85f6cc6415ca218cf642d225a4d132d9f4316cf67032892"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Warlock Overfiend Blade Pet",
@@ -4066,7 +4290,9 @@
               "sourceHash": "6fbd607daf02f27a9f52d8c4d0130e68a91ba64ffce556020b55280158e21104"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Warlock Crown",
@@ -4086,7 +4312,9 @@
               "sourceHash": "23b50115467f6fc6daeca7996a91f81aa9a0abcdbc22ddd64fc6084878679f04"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Warlock Helm",
@@ -4186,7 +4414,9 @@
               "sourceHash": "2d5309389ca82db3851aa66813e479b8726bed51d373a8f66c21f448d0bef247"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Warlock Horns",
@@ -4215,7 +4445,7 @@
       "id": "void-destroyer",
       "name": "Void Destroyer",
       "sourceChapter": "Nation",
-      "status": "DONE",
+      "status": "PARTIAL",
       "evidence": {
         "source": "guide",
         "lines": [
@@ -4343,7 +4573,9 @@
               "sourceHash": "359894fc00a4199cd2ec0a207d17b97e176bce741d748bb4215fdd0788954c14"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Tainted Destruction Blade",
@@ -4412,7 +4644,7 @@
       "id": "void-spartan",
       "name": "Void Spartan",
       "sourceChapter": "Nation",
-      "status": "DONE",
+      "status": "PARTIAL",
       "evidence": {
         "source": "guide",
         "lines": [
@@ -4460,7 +4692,9 @@
               "sourceHash": "510b6d65d70617c803f3d43e8689e6403f64dc8582adf92c5012f2950fb1bd6c"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Spartan Blade and Shield",
@@ -4540,7 +4774,9 @@
               "sourceHash": "a0fc38d1465768fc4fe4861ab0fc41d08ccef9bf262b4eef85beefdc01f2618d"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Spartan Cape",
@@ -4560,7 +4796,9 @@
               "sourceHash": "3cd03e835e6a34ea5f0433514b97386edb1e136fb59da41d67125eaed1b35eb5"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Spartan Shielded Cape",
@@ -4649,7 +4887,7 @@
       "id": "archfiend-doomlord",
       "name": "ArchFiend DoomLord",
       "sourceChapter": "Nation",
-      "status": "DONE",
+      "status": "PARTIAL",
       "evidence": {
         "source": "guide",
         "lines": [
@@ -4697,7 +4935,9 @@
               "sourceHash": "70491f346c9fc72756e7a57fbac70c55e68a36c1fbc21a53333771a3933c3ed9"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "DoomLord's War Mask",
@@ -4717,7 +4957,9 @@
               "sourceHash": "c121fd7c2a1220b24febcf3533fe1b4aed2547e4148a7a30cab168442047a6a1"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "ShadowFiend Cloak",
@@ -4737,7 +4979,9 @@
               "sourceHash": "0906459d6be33e7c0b9e8048cd6268aad26a97f547cec465da19d151572877ad"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Locks of the DoomLord",
@@ -4757,7 +5001,9 @@
               "sourceHash": "08007f8f0b902d13643cc618eda363124c59ef79e1cd13df2606c66a0e262057"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "completionScope": "All declared seed members resolved, guide/Wiki identities and exact artwork; further reward enumeration remains a separate audit."
@@ -4766,7 +5012,7 @@
       "id": "blood-ranger",
       "name": "Blood Ranger",
       "sourceChapter": "Nation",
-      "status": "DONE",
+      "status": "PARTIAL",
       "evidence": {
         "source": "guide",
         "lines": [
@@ -4834,7 +5080,9 @@
               "sourceHash": "fa5cd66045c1f466a52e6f29d37ca6931672acd93ec7e15975b3c2c3c9de5d5d"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Blood Ranger Morph",
@@ -4894,7 +5142,9 @@
               "sourceHash": "657e06473a7e077b898f4092442f81f846d080bf6ed930e4752183dc330ab120"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "completionScope": "All declared seed members resolved, guide/Wiki identities and exact artwork; further reward enumeration remains a separate audit."
@@ -4960,7 +5210,7 @@
       "id": "ancient-shogun",
       "name": "Ancient Shogun",
       "sourceChapter": "Nation",
-      "status": "DONE",
+      "status": "PARTIAL",
       "evidence": {
         "source": "guide",
         "lines": [
@@ -5003,7 +5253,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Ancient Shogun Sheathed Katana",
@@ -5038,7 +5290,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Ancient Shogun Katana And Sheath",
@@ -5073,7 +5327,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Ancient Shogun Katanas",
@@ -5143,7 +5399,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Ancient Shogun Helm",
@@ -5213,7 +5471,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 7,
@@ -5297,7 +5557,7 @@
       "id": "evolved-hex",
       "name": "Evolved Hex Orb Set",
       "sourceChapter": "Nation",
-      "status": "DONE",
+      "status": "PARTIAL",
       "evidence": {
         "source": "guide",
         "lines": [
@@ -5346,7 +5606,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Evolved Hex Helm",
@@ -5387,7 +5649,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Evolved Hex Staff",
@@ -5461,7 +5725,7 @@
       "id": "evolved-shadow",
       "name": "Evolved Shadow Orb Set",
       "sourceChapter": "Nation",
-      "status": "DONE",
+      "status": "PARTIAL",
       "evidence": {
         "source": "guide",
         "lines": [
@@ -5509,7 +5773,9 @@
               "sourceHash": "0b57d21bb27058e5c0e117cd76d664d5aff740f48fe854735dfd079fb3f57422"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Evolved Shadow Helm",
@@ -5538,7 +5804,7 @@
       "id": "evolved-fiend",
       "name": "Evolved Fiend",
       "sourceChapter": "Nation",
-      "status": "DONE",
+      "status": "PARTIAL",
       "evidence": {
         "source": "guide",
         "lines": [
@@ -5616,7 +5882,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Evolved Fiend Helm",
@@ -5713,7 +5981,7 @@
       "id": "evolved-void",
       "name": "Evolved Void",
       "sourceChapter": "Nation",
-      "status": "DONE",
+      "status": "PARTIAL",
       "evidence": {
         "source": "guide",
         "lines": [
@@ -5759,7 +6027,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Evolved Void Sword",
@@ -5797,7 +6067,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Evolved Void Helm",
@@ -5835,7 +6107,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Evolved Void Cape",
@@ -5873,7 +6147,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 4,
@@ -5946,7 +6222,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Fabled Doom Blade",
@@ -5981,7 +6259,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 2,
@@ -6066,7 +6346,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Legion Undead Visor",
@@ -6109,7 +6391,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Legion Forge Banisher",
@@ -6152,7 +6436,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Legion Spawn Bonker",
@@ -6195,7 +6481,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Legion Forge Spawn",
@@ -6281,7 +6569,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Legion Forge Visor",
@@ -6361,7 +6651,7 @@
       "id": "eclipse-emperor",
       "name": "Eclipse Emperor Personal Set",
       "sourceChapter": "Other Items",
-      "status": "DONE",
+      "status": "PARTIAL",
       "evidence": {
         "source": "guide",
         "lines": [
@@ -6389,7 +6679,9 @@
               "sourceHash": "472e9d1a05cb4ee59e200681cd7a33ea50624f82ba18846e4e5eab10d7472cd7"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Black Star Blade",
@@ -6464,7 +6756,7 @@
           2324
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "apprentice-of-awe",
       "members": [
         {
@@ -6492,7 +6784,9 @@
               "guideScope": "Guide explicitly distinguishes four tiers, each Weapon/Armor/Helm/Cape. Exact shop rows checked independently for each tier."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Apprentice of Awe",
@@ -6519,7 +6813,9 @@
               "guideScope": "Guide explicitly distinguishes four tiers, each Weapon/Armor/Helm/Cape. Exact shop rows checked independently for each tier."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Apprentice of Awe Hood",
@@ -6546,7 +6842,9 @@
               "guideScope": "Guide explicitly distinguishes four tiers, each Weapon/Armor/Helm/Cape. Exact shop rows checked independently for each tier."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Apprentice of Awe Scarf",
@@ -6573,7 +6871,9 @@
               "guideScope": "Guide explicitly distinguishes four tiers, each Weapon/Armor/Helm/Cape. Exact shop rows checked independently for each tier."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "inventoryEvidence": {
@@ -6596,7 +6896,7 @@
           2324
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "adept-of-awe",
       "members": [
         {
@@ -6624,7 +6924,9 @@
               "guideScope": "Guide explicitly distinguishes four tiers, each Weapon/Armor/Helm/Cape. Exact shop rows checked independently for each tier."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Adept of Awe",
@@ -6651,7 +6953,9 @@
               "guideScope": "Guide explicitly distinguishes four tiers, each Weapon/Armor/Helm/Cape. Exact shop rows checked independently for each tier."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Adept of Awe Hood",
@@ -6678,7 +6982,9 @@
               "guideScope": "Guide explicitly distinguishes four tiers, each Weapon/Armor/Helm/Cape. Exact shop rows checked independently for each tier."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Adept of Awe Battle Scarf",
@@ -6705,7 +7011,9 @@
               "guideScope": "Guide explicitly distinguishes four tiers, each Weapon/Armor/Helm/Cape. Exact shop rows checked independently for each tier."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "inventoryEvidence": {
@@ -6728,7 +7036,7 @@
           2324
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "archmaster-of-awe",
       "members": [
         {
@@ -6756,7 +7064,9 @@
               "guideScope": "Guide explicitly distinguishes four tiers, each Weapon/Armor/Helm/Cape. Exact shop rows checked independently for each tier."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Archmaster of Awe",
@@ -6783,7 +7093,9 @@
               "guideScope": "Guide explicitly distinguishes four tiers, each Weapon/Armor/Helm/Cape. Exact shop rows checked independently for each tier."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Archmaster of Awe Battle Cowl",
@@ -6810,7 +7122,9 @@
               "guideScope": "Guide explicitly distinguishes four tiers, each Weapon/Armor/Helm/Cape. Exact shop rows checked independently for each tier."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Archmaster of Awe Battle Wings",
@@ -6837,7 +7151,9 @@
               "guideScope": "Guide explicitly distinguishes four tiers, each Weapon/Armor/Helm/Cape. Exact shop rows checked independently for each tier."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "inventoryEvidence": {
@@ -6860,7 +7176,7 @@
           2324
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "awescended",
       "members": [
         {
@@ -6888,7 +7204,9 @@
               "guideScope": "Guide explicitly distinguishes four tiers, each Weapon/Armor/Helm/Cape. Exact shop rows checked independently for each tier."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Awescended",
@@ -6915,7 +7233,9 @@
               "guideScope": "Guide explicitly distinguishes four tiers, each Weapon/Armor/Helm/Cape. Exact shop rows checked independently for each tier."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Awescended Omni Cowl",
@@ -6942,7 +7262,9 @@
               "guideScope": "Guide explicitly distinguishes four tiers, each Weapon/Armor/Helm/Cape. Exact shop rows checked independently for each tier."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Awescended Omni Wings",
@@ -6969,7 +7291,9 @@
               "guideScope": "Guide explicitly distinguishes four tiers, each Weapon/Armor/Helm/Cape. Exact shop rows checked independently for each tier."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "inventoryEvidence": {
@@ -6992,7 +7316,7 @@
           1005
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "silver-exalted-paladin",
       "members": [
         {
@@ -7028,7 +7352,9 @@
               "guideScope": "Only Silver set reward quests from the declared guide range; excludes Ancient Alloy and One Holy Discovery."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Silver Exalted Visor",
@@ -7063,7 +7389,9 @@
               "guideScope": "Only Silver set reward quests from the declared guide range; excludes Ancient Alloy and One Holy Discovery."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Silver Exalted Winged Helm",
@@ -7098,7 +7426,9 @@
               "guideScope": "Only Silver set reward quests from the declared guide range; excludes Ancient Alloy and One Holy Discovery."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Silver Exalted Winged Visor",
@@ -7133,7 +7463,9 @@
               "guideScope": "Only Silver set reward quests from the declared guide range; excludes Ancient Alloy and One Holy Discovery."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Silver Exalted Haloed Wings",
@@ -7168,7 +7500,9 @@
               "guideScope": "Only Silver set reward quests from the declared guide range; excludes Ancient Alloy and One Holy Discovery."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Silver Exalted Paladin Spear",
@@ -7203,7 +7537,9 @@
               "guideScope": "Only Silver set reward quests from the declared guide range; excludes Ancient Alloy and One Holy Discovery."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Silver Exalted Paladin Poleaxe",
@@ -7238,7 +7574,9 @@
               "guideScope": "Only Silver set reward quests from the declared guide range; excludes Ancient Alloy and One Holy Discovery."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Silver Exalted Spears of Light",
@@ -7273,7 +7611,9 @@
               "guideScope": "Only Silver set reward quests from the declared guide range; excludes Ancient Alloy and One Holy Discovery."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Silver Exalted Paladin Blade",
@@ -7308,7 +7648,9 @@
               "guideScope": "Only Silver set reward quests from the declared guide range; excludes Ancient Alloy and One Holy Discovery."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Silver Exalted Paladin Axe",
@@ -7343,7 +7685,9 @@
               "guideScope": "Only Silver set reward quests from the declared guide range; excludes Ancient Alloy and One Holy Discovery."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Silver Exalted Paladin",
@@ -7409,7 +7753,7 @@
           4017
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "void-beetle-warlord",
       "members": [
         {
@@ -7470,7 +7814,9 @@
               "guideScope": "Guide explicitly states 12 equipment rewards from Still Hungry; all 12 exact reward links reviewed."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Beetle Warlord Guard",
@@ -7500,7 +7846,9 @@
               "guideScope": "Guide explicitly states 12 equipment rewards from Still Hungry; all 12 exact reward links reviewed."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Beetle Warlord Spiked Wings",
@@ -7530,7 +7878,9 @@
               "guideScope": "Guide explicitly states 12 equipment rewards from Still Hungry; all 12 exact reward links reviewed."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Beetle Warlord Wings",
@@ -7560,7 +7910,9 @@
               "guideScope": "Guide explicitly states 12 equipment rewards from Still Hungry; all 12 exact reward links reviewed."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Beetle Warlord Blade",
@@ -7590,7 +7942,9 @@
               "guideScope": "Guide explicitly states 12 equipment rewards from Still Hungry; all 12 exact reward links reviewed."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Beetle Warlord Blades",
@@ -7620,7 +7974,9 @@
               "guideScope": "Guide explicitly states 12 equipment rewards from Still Hungry; all 12 exact reward links reviewed."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Beetle Warlord Armblade",
@@ -7650,7 +8006,9 @@
               "guideScope": "Guide explicitly states 12 equipment rewards from Still Hungry; all 12 exact reward links reviewed."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Beetle Warlord Armblades",
@@ -7680,7 +8038,9 @@
               "guideScope": "Guide explicitly states 12 equipment rewards from Still Hungry; all 12 exact reward links reviewed."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Beetle Warlord Fist",
@@ -7710,7 +8070,9 @@
               "guideScope": "Guide explicitly states 12 equipment rewards from Still Hungry; all 12 exact reward links reviewed."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Beetle Warlord Fists",
@@ -7740,7 +8102,9 @@
               "guideScope": "Guide explicitly states 12 equipment rewards from Still Hungry; all 12 exact reward links reviewed."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Beetle Warlord Armaments",
@@ -7770,7 +8134,9 @@
               "guideScope": "Guide explicitly states 12 equipment rewards from Still Hungry; all 12 exact reward links reviewed."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "inventoryEvidence": {
@@ -7893,7 +8259,7 @@
           878
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "archangel-of-mysteries",
       "members": [
         {
@@ -7921,7 +8287,9 @@
               "guideScope": "Guide explicitly states this set has one armor, one helm and one cape; excludes the separately awarded Companion and other shop collections."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Archangel of Mysteries Helm",
@@ -7948,7 +8316,9 @@
               "guideScope": "Guide explicitly states this set has one armor, one helm and one cape; excludes the separately awarded Companion and other shop collections."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Archangel of Mysteries Wings",
@@ -7975,7 +8345,9 @@
               "guideScope": "Guide explicitly states this set has one armor, one helm and one cape; excludes the separately awarded Companion and other shop collections."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "inventoryEvidence": {
@@ -7998,7 +8370,7 @@
           878
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "celestial-of-mysteries",
       "members": [
         {
@@ -8029,7 +8401,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Archangel of Mysteries Companion",
@@ -8059,7 +8433,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "inventoryEvidence": {
@@ -8085,7 +8461,7 @@
           2022
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "drakath-the-eternal",
       "members": [
         {
@@ -8146,7 +8522,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Eternal Chaos Tassels",
@@ -8176,7 +8554,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Everlasting Blade of Chaos",
@@ -8206,7 +8586,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Dual Everlasting Blades of Chaos",
@@ -8236,7 +8618,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "inventoryEvidence": {
@@ -8262,7 +8646,7 @@
           1929
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "arch-doomknight",
       "members": [
         {
@@ -8296,7 +8680,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Arch DoomKnight Cape Sword",
@@ -8329,7 +8715,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Arch DoomKnight Polearm",
@@ -8362,7 +8750,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Arch DoomKnight Sword",
@@ -8395,7 +8785,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Arch DoomKnight's Edge",
@@ -8428,7 +8820,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Arch DoomKnight",
@@ -8494,7 +8888,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Arch DoomKnight Helm",
@@ -8527,7 +8923,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "inventoryEvidence": {
@@ -8556,7 +8954,7 @@
           6526
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "malgor-the-shadowlord",
       "members": [
         {
@@ -8731,7 +9129,9 @@
               ]
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Malgor's ShadowFlame Blade",
@@ -8847,7 +9247,9 @@
               ]
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Malgor's Half-Wing and Tail",
@@ -8905,7 +9307,9 @@
               ]
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "inventoryEvidence": {
@@ -8959,7 +9363,7 @@
           8250
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "celestial-pirate-commander",
       "members": [
         {
@@ -9020,7 +9424,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Celestial Commander's Locks",
@@ -9050,7 +9456,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Celestial Commander's Locks + Hat",
@@ -9080,7 +9488,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Celestial Commander's Wings",
@@ -9110,7 +9520,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Celestial Commander's Back Blade",
@@ -9140,7 +9552,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Celestial Commander's Wings+ Blade",
@@ -9170,7 +9584,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Celestial Commander's Sword",
@@ -9200,7 +9616,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Celestial Commander's Hat + Morph",
@@ -9230,7 +9648,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Celestial Commander's Morph + Locks",
@@ -9260,7 +9680,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Celestial Commander's Plank",
@@ -9290,7 +9712,9 @@
               "guideScope": "Named collection in the declared guide chapter; only its explicitly selected gear reward Quests, excluding prerequisite quests and materials."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Polly Roger",
@@ -9346,7 +9770,7 @@
           8223
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "astravian-corsair",
       "members": [
         {
@@ -9389,7 +9813,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Astravian Corsair Hat",
@@ -9431,7 +9857,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Bearded Astravian Corsair Hat",
@@ -9473,7 +9901,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Astravian Corsair Hat + Locks",
@@ -9515,7 +9945,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Astravian Corsair's Coat",
@@ -9557,7 +9989,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Astravian Corsair Coat and Blade",
@@ -9599,7 +10033,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 6,
@@ -9640,7 +10076,7 @@
           8906
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "golden-inquisitor-of-shadowfall",
       "members": [
         {
@@ -9683,7 +10119,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Gilded Inquisitor's Female Morph",
@@ -9725,7 +10163,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Gilded Inquisitor's Male Morph",
@@ -9767,7 +10207,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Golden Inquisitor's Locks",
@@ -9809,7 +10251,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Golden Inquisitor's Hair",
@@ -9851,7 +10295,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Golden Inquisitor's Helm",
@@ -9893,7 +10339,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Golden Inquisitor's Crested Helm",
@@ -9935,7 +10383,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Golden Inquisitor's Spear",
@@ -9977,7 +10427,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Golden Inquisitor's Blade",
@@ -10019,7 +10471,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Golden Inquisitor's Wrap",
@@ -10061,7 +10515,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Golden Inquisitor's Back Blade",
@@ -10103,7 +10559,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Golden Inquisitor's Back Blade + Wrap",
@@ -10145,7 +10603,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 12,
@@ -10186,7 +10646,7 @@
           9055
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "the-point",
       "members": [
         {
@@ -10271,7 +10731,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 2,
@@ -10312,7 +10774,7 @@
           3998
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "void-beetle-general",
       "members": [
         {
@@ -10397,7 +10859,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Beetle General Helm",
@@ -10439,7 +10903,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Beetle General Spikes",
@@ -10481,7 +10947,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Beetle General Machete",
@@ -10523,7 +10991,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Beetle General Machetes",
@@ -10565,7 +11035,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Beetle General Spear",
@@ -10607,7 +11079,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Beetle General Armaments",
@@ -10649,7 +11123,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Beetle General Wings",
@@ -10691,7 +11167,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 9,
@@ -10732,7 +11210,7 @@
           5049
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "elite-void",
       "members": [
         {
@@ -10823,7 +11301,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Elite Void Plume",
@@ -10868,7 +11348,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Elite Void Cape",
@@ -10913,7 +11395,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Elite Void Spiked Cape",
@@ -10958,7 +11442,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Elite Void Sword",
@@ -11003,7 +11489,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Elite Void Broadsword",
@@ -11048,7 +11536,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Elite Void Sword Pet",
@@ -11093,7 +11583,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 8,
@@ -11137,7 +11629,7 @@
           7289
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "hollowborn-legacy-of-nulgath",
       "members": [
         {
@@ -11180,7 +11672,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Legacy of Nulgath Hood (0 AC)",
@@ -11222,7 +11716,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Cloak of Nulgath",
@@ -11264,7 +11760,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Spear of Nulgath (0 AC)",
@@ -11306,7 +11804,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Fiend Cloak of Nulgath (0 AC)",
@@ -11348,7 +11848,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Oblivion Blade Battle Pet",
@@ -11390,7 +11892,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/quest-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 6,
@@ -11431,7 +11935,7 @@
           7335
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "hollowborn-metamorphosis-of-nulgath",
       "members": [
         {
@@ -11475,7 +11979,9 @@
               "excludedMembers": []
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Archfiend",
@@ -11518,7 +12024,9 @@
               "excludedMembers": []
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Nulgath Morph",
@@ -11561,7 +12069,9 @@
               "excludedMembers": []
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Hand of Nulgath",
@@ -11604,7 +12114,9 @@
               "excludedMembers": []
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Battlefiend of Nulgath",
@@ -11647,7 +12159,9 @@
               "excludedMembers": []
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Shadows of the Oversoul",
@@ -11690,7 +12204,9 @@
               "excludedMembers": []
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Archfiend Runes",
@@ -11733,7 +12249,9 @@
               "excludedMembers": []
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 7,
@@ -11817,7 +12335,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Gold Exalted Paladin Axe",
@@ -11858,7 +12378,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Gold Exalted Spears of Light",
@@ -11899,7 +12421,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Gold Exalted Paladin Poleaxe",
@@ -11940,7 +12464,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Gold Exalted Paladin Spear",
@@ -11981,7 +12507,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Gold Exalted Paladin",
@@ -12063,7 +12591,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Gold Exalted Visor",
@@ -12104,7 +12634,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Gold Exalted Winged Helm",
@@ -12145,7 +12677,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Gold Exalted Winged Visor",
@@ -12186,7 +12720,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Gold Exalted Haloed Wings",
@@ -12227,7 +12763,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 11,
@@ -12279,7 +12817,7 @@
           1771
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "vordred",
       "members": [
         {
@@ -12315,7 +12853,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Vordred's Armor",
@@ -12350,7 +12890,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Vordred's Chestpiece",
@@ -12385,7 +12927,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Vordred's Helm",
@@ -12420,7 +12964,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Vordred's Cape",
@@ -12455,7 +13001,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Rolling Vordred Head",
@@ -12490,7 +13038,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 6,
@@ -12524,7 +13074,7 @@
           1758
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "skullbreaker-knight",
       "members": [
         {
@@ -12560,7 +13110,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Skullbreaker's Axe",
@@ -12595,7 +13147,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Dual Skullbreaker's Reaver",
@@ -12630,7 +13184,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Skullbreaker's Blade + Axe",
@@ -12665,7 +13221,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Skullbreaker's Dagger",
@@ -12700,7 +13258,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Skullbreaker's Reaver",
@@ -12735,7 +13295,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Skullbreaker's Spear",
@@ -12770,7 +13332,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Skullbreaker Knight (Armor)",
@@ -12805,7 +13369,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Skullbreaker Knight's Hood",
@@ -12840,7 +13406,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Skullbreaker's Hooded Skull",
@@ -12875,7 +13443,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Skullbreaker's Shadow Hood",
@@ -12910,7 +13480,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Skullbreaker's Cloak",
@@ -12945,7 +13517,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Skullbreaker's Spiked Cloak",
@@ -12980,7 +13554,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Skullbreaker's Spikes",
@@ -13015,7 +13591,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 14,
@@ -13049,7 +13627,7 @@
           1771
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "awakened-vordred",
       "members": [
         {
@@ -13085,7 +13663,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Awakened Vordred Helm",
@@ -13120,7 +13700,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Awakened Vordred Plate",
@@ -13155,7 +13737,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Awakened Vordred Cape",
@@ -13190,7 +13774,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 4,
@@ -13224,7 +13810,7 @@
           2109
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "titan-drakath",
       "members": [
         {
@@ -13260,7 +13846,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Titan Drakath (Armor)",
@@ -13295,7 +13883,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Titan Drakath's Helm",
@@ -13330,7 +13920,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Titan Drakath's Tentacles",
@@ -13365,7 +13957,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 4,
@@ -13435,7 +14029,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Ouroboros Warlock",
@@ -13470,7 +14066,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 2,
@@ -13707,7 +14305,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Celestial Blade of Judgement",
@@ -13760,7 +14360,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Celestial ArchFiend",
@@ -13972,7 +14574,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Infernal Blade of Judgement",
@@ -14019,7 +14623,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Infernal ArchFiend",
@@ -14066,7 +14672,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 3,
@@ -14191,7 +14799,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Enchanted Yokai Dragonslayer",
@@ -14226,7 +14836,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 2,
@@ -14471,7 +15083,7 @@
           6548
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "mystical-devotee-of-mana",
       "members": [
         {
@@ -14507,7 +15119,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Mystical Chakrams Of Illusion",
@@ -14542,7 +15156,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Mystical Devotee's Scimitars",
@@ -14577,7 +15193,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Mystical Chakram Of Illusions",
@@ -14612,7 +15230,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Staff Of Miracles",
@@ -14647,7 +15267,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Wand Of Miracles",
@@ -14682,7 +15304,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Mystical Devotee of Mana",
@@ -14752,7 +15376,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Mystical Devotee's Locks",
@@ -14787,7 +15413,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Mythical Devotee's Helm",
@@ -14822,7 +15450,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Mythical Devotee's Veil + Locks",
@@ -14857,7 +15487,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Miraculous Orb Of Divination",
@@ -14892,7 +15524,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Radiant Orb Of Clarity",
@@ -14927,7 +15561,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Mystical Orb Of Illusions",
@@ -14962,7 +15598,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Manifestation of Mana",
@@ -14997,7 +15635,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 15,
@@ -15031,7 +15671,7 @@
           8853
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "headless-pumpkin",
       "members": [
         {
@@ -15067,7 +15707,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Headless Pumpkin Blades",
@@ -15102,7 +15744,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Headless Pumpkin",
@@ -15172,7 +15816,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Headless Pumpkin Cape",
@@ -15207,7 +15853,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/shop-inventory-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 5,
@@ -15241,7 +15889,7 @@
           3749
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "digital-archfiend-doomlord",
       "members": [
         {
@@ -15277,7 +15925,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Digital ArchFiend DoomLord (Armor)",
@@ -15312,7 +15962,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Digital DoomLord's Mask",
@@ -15347,7 +15999,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 3,
@@ -15381,7 +16035,7 @@
           4900
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "archfiend-deathlord",
       "members": [
         {
@@ -15420,7 +16074,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "ArchFiend Deathlord Horned Armet",
@@ -15458,7 +16114,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "ArchFiend Deathlord Helmet",
@@ -15496,7 +16154,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "ArchFiend Deathlord Mask",
@@ -15534,7 +16194,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "ArchFiend Deathlord Locks",
@@ -15572,7 +16234,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "ArchFiend Deathlord Shag",
@@ -15610,7 +16274,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "DeathLord Cloak of Nulgath",
@@ -15648,7 +16314,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Soul of Nulgath",
@@ -15686,7 +16354,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "DeathLord Spines of Nulgath",
@@ -15724,7 +16394,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Deathless Wings of Nulgath",
@@ -15762,7 +16434,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Archfiend DeathLord",
@@ -15800,7 +16474,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Champion Ender of Nulgath",
@@ -15838,7 +16514,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "FiendLord's Claymore",
@@ -15876,7 +16554,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Doomblade of Genocide",
@@ -15914,7 +16594,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Deathlord Blade of Nulgath",
@@ -15952,7 +16634,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Archfiend Annihilator of Death",
@@ -15990,7 +16674,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Corpse Hijacker of Nulgath",
@@ -16028,7 +16714,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Soul Jacker of Nulgath",
@@ -16066,7 +16754,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Archfiendish Spear of Death",
@@ -16104,7 +16794,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Undeathly SoulReaper of Nulgath",
@@ -16142,7 +16834,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Dual FiendLord's Claymores",
@@ -16180,7 +16874,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 21,
@@ -16217,7 +16913,7 @@
           5093
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "nulgath-tribute-gear",
       "members": [
         {
@@ -16362,7 +17058,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Fiend's Creed Blades",
@@ -16506,7 +17204,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Wretched Vertebrae",
@@ -16650,7 +17350,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Wrought Ironblood Armblade",
@@ -16794,7 +17496,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Wrought Ironblood Armblades",
@@ -16938,7 +17642,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Warmonger Gauntlet",
@@ -17082,7 +17788,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Warlord of Nulgath Blade",
@@ -17226,7 +17934,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Warlord of Nulgath Blades",
@@ -17370,7 +18080,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Sin of the Warlord Cleaver",
@@ -17514,7 +18226,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Sin of the Warlord Cleavers",
@@ -17658,7 +18372,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Void Warmonger Armaments",
@@ -17802,7 +18518,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Fiendish Zweihander of Bhamud",
@@ -17946,7 +18664,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Fiendish Zweihanders of Bhamud",
@@ -18090,7 +18810,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 13,
@@ -18233,7 +18955,7 @@
           6021
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "id": "underworld-tribute-gear",
       "members": [
         {
@@ -18354,7 +19076,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Reaper's Oath",
@@ -18474,7 +19198,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Lineage of Devastation",
@@ -18594,7 +19320,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hateful Goliath",
@@ -18714,7 +19442,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hateful Goliaths",
@@ -18834,7 +19564,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Fatal Keraunos",
@@ -18954,7 +19686,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Dual Fatal Keraunos",
@@ -19074,7 +19808,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Raven's Curse Scythe",
@@ -19194,7 +19930,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Crowned Axes of the Underworld",
@@ -19314,7 +20052,9 @@
               "reviewFile": "content-sources/farm/equipment-sets/seed-collection-research.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "expectedCount": 9,
@@ -19434,7 +20174,7 @@
           6983
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "members": [
         {
           "name": "Hollowborn Doom Visage",
@@ -19472,7 +20212,9 @@
               "reviewFile": "content-sources/farm/build-evidence/batch-001-plan.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn DoomKnight Helm (Helm)",
@@ -19510,7 +20252,9 @@
               "reviewFile": "content-sources/farm/build-evidence/batch-001-plan.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn DoomKnight Hood (Helm)",
@@ -19548,7 +20292,9 @@
               "reviewFile": "content-sources/farm/build-evidence/batch-001-plan.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Doom Cloak (Cape)",
@@ -19586,7 +20332,9 @@
               "reviewFile": "content-sources/farm/build-evidence/batch-001-plan.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn Doom Cape",
@@ -19624,7 +20372,9 @@
               "reviewFile": "content-sources/farm/build-evidence/batch-001-plan.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Classic Hollowborn DoomKnight (Armor)",
@@ -19700,7 +20450,9 @@
               "reviewFile": "content-sources/farm/build-evidence/batch-001-plan.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Hollowborn DoomBlade (Sword)",
@@ -19738,7 +20490,9 @@
               "reviewFile": "content-sources/farm/build-evidence/batch-001-plan.json"
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         }
       ],
       "inventoryEvidence": {
@@ -19772,7 +20526,7 @@
           223
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "members": [
         {
           "name": "Chaos Avenger's Greatsword",
@@ -19850,7 +20604,9 @@
               ]
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Chaos Avenger's Hook Blade",
@@ -19928,7 +20684,9 @@
               ]
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Chaos Avenger Armor",
@@ -20006,7 +20764,9 @@
               ]
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Chaos Avenger's Armet",
@@ -20084,7 +20844,9 @@
               ]
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Chaos Avenger's Helm",
@@ -20162,7 +20924,9 @@
               ]
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Chaos Avenger's Tentacled Armet",
@@ -20240,7 +21004,9 @@
               ]
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Chaos Avenger's Cloak",
@@ -20318,7 +21084,9 @@
               ]
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Empowered Chaos Avenger Armor",
@@ -20627,7 +21395,7 @@
           34
         ]
       },
-      "status": "DONE",
+      "status": "PARTIAL",
       "members": [
         {
           "name": "Goddess of War Gauntlet",
@@ -20665,7 +21433,9 @@
               "scopeAuthority": "Explicit user requirement unifies Goddess of War variants. Nine exact Goddess-named shop outputs plus Radiant Goddess of War; unrelated War Blades excluded. Docs line 34 identifies Radiant farm target, not the full member list."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Goddess of War Gauntlets",
@@ -20703,7 +21473,9 @@
               "scopeAuthority": "Explicit user requirement unifies Goddess of War variants. Nine exact Goddess-named shop outputs plus Radiant Goddess of War; unrelated War Blades excluded. Docs line 34 identifies Radiant farm target, not the full member list."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Goddess of War Spear",
@@ -20741,7 +21513,9 @@
               "scopeAuthority": "Explicit user requirement unifies Goddess of War variants. Nine exact Goddess-named shop outputs plus Radiant Goddess of War; unrelated War Blades excluded. Docs line 34 identifies Radiant farm target, not the full member list."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Goddess Of War",
@@ -20817,7 +21591,9 @@
               "scopeAuthority": "Explicit user requirement unifies Goddess of War variants. Nine exact Goddess-named shop outputs plus Radiant Goddess of War; unrelated War Blades excluded. Docs line 34 identifies Radiant farm target, not the full member list."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Goddess Of War Blades",
@@ -20969,7 +21745,9 @@
               "scopeAuthority": "Explicit user requirement unifies Goddess of War variants. Nine exact Goddess-named shop outputs plus Radiant Goddess of War; unrelated War Blades excluded. Docs line 34 identifies Radiant farm target, not the full member list."
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Radiant Goddess of War",
@@ -21094,7 +21872,9 @@
               ]
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Empowered Darkon's Debris 1",
@@ -21200,7 +21980,9 @@
               ]
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Darkon's Debris 2 (Reconstructed)",
@@ -21310,7 +22092,7 @@
         }
       ],
       "expectedCount": 5,
-      "status": "DONE",
+      "status": "PARTIAL",
       "notes": "Explicit V3.4 family membership and retained Farming Guide scope; exact item identity verified individually. Other shop rewards excluded.",
       "inventoryEvidence": {
         "kind": "reviewed-inventory",
@@ -21472,7 +22254,9 @@
               ]
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Drago's Royal Guard's Cloak",
@@ -21530,7 +22314,9 @@
               ]
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Dene's Axe",
@@ -21708,7 +22494,7 @@
         }
       ],
       "expectedCount": 6,
-      "status": "DONE",
+      "status": "PARTIAL",
       "notes": "Explicit V3.4 family membership and retained Farming Guide scope; exact item identity verified individually. Other shop rewards excluded.",
       "inventoryEvidence": {
         "kind": "reviewed-inventory",
@@ -21797,7 +22583,9 @@
               ]
             }
           },
-          "blockers": []
+          "blockers": [
+            "Exact artwork unavailable"
+          ]
         },
         {
           "name": "Empowered Higure",
@@ -21839,7 +22627,7 @@
         }
       ],
       "expectedCount": 2,
-      "status": "DONE",
+      "status": "PARTIAL",
       "notes": "Explicit V3.4 family membership and retained Farming Guide scope; exact item identity verified individually. Other shop rewards excluded.",
       "inventoryEvidence": {
         "kind": "reviewed-inventory",
@@ -25156,12 +25944,14 @@
   "standaloneItemIds": [
     "blade-of-awe",
     "aureate-shield-aegis",
+    "polly-roger",
     "sepulchure-s-doomknight-armor",
     "blinding-light-of-destiny",
     "necrotic-sword-of-doom",
     "sepulchure-s-original-helm",
     "original-drakath-armor",
     "chaorrupter-unlocked-free-player",
+    "archfiend-doomlord",
     "head-of-the-legion-beast",
     "exalted-apotheosis",
     "dual-exalted-apotheosis",
@@ -25171,8 +25961,13 @@
     "greatblade-of-the-entwined-eclipse",
     "greatblade-of-the-solstice-moon",
     "greatblade-of-the-midnight-sun",
+    "drago-s-royal-guard",
+    "malgor-s-shadowflame-blade",
     "adeptus-kathooli",
+    "ancient-shogun-helm",
+    "ancient-shogun-katanas",
     "arcane-blade-of-glory",
+    "arch-doomknight",
     "archfiend-enchanted-orbs",
     "archfiend-warlord",
     "armor-of-zular",
@@ -25184,11 +25979,16 @@
     "behemoth-blade-of-shadow",
     "binky-s-uni-horn",
     "black-oversoul-cape",
+    "black-star-blade",
     "blaze-of-awe",
     "blinding-blade-of-destiny",
     "blinding-bow-of-destiny",
     "blinding-mace-of-destiny",
     "blinding-scythe-of-destiny",
+    "blood-ranger-bow",
+    "blood-ranger-cape",
+    "blood-ranger-morph",
+    "blood-ranger-sword-and-sheath",
     "bounty-hunter-s-drone-pet",
     "bow-of-destiny",
     "bright-blade-of-destiny",
@@ -25202,10 +26002,14 @@
     "caladbolg",
     "candy-corn-crusher",
     "celestial-archfiend",
+    "celestial-pirate-commander",
     "chibi-vordred",
+    "classic-hollowborn-doomknight-armor",
+    "classic-hollowborn-paladin-armor",
     "combat-soulreaper-of-nulgath",
     "corrupted-dragon-slayer",
     "crag-bamboozle",
+    "crested-void-war-helm",
     "crimson-face-plate-of-nulgath",
     "crimson-orb-pet",
     "crimson-plate-of-nulgath",
@@ -25217,6 +26021,7 @@
     "dark-dragon-slayer",
     "dark-dragon-slayer-s-halberd",
     "dark-lord",
+    "darkon-s-debris-2-reconstructed",
     "divine-mantle",
     "divine-veil",
     "divine-veil-and-locks",
@@ -25228,17 +26033,29 @@
     "dragonlord-of-evil",
     "dragonoid-of-hours",
     "dragonsoul-shinobi-class",
+    "drakath-the-eternal",
     "drudgen-the-assistant",
     "dual-blinding-light-of-destiny",
     "dual-caladbolgs",
     "dual-champion-blade-of-nulgath",
+    "dual-hollowborn-shadows-of-fate",
     "dual-legion-soul-devourers",
     "dual-tainted-claymore-of-nulgath",
+    "dual-toxic-void-katanas",
     "ebony-dragonblade-of-nulgath",
+    "eclipse-emperor",
+    "eclipse-emperor-crown",
+    "elite-void",
     "empowered-vordred-s-armor",
     "eternity-blade",
     "evolved-blood-orb",
+    "evolved-fiend-cape",
+    "evolved-fiend-helm",
+    "evolved-fiend-of-nulgath",
+    "evolved-hex-staff",
     "evolved-primal-orb",
+    "evolved-shadow-helm",
+    "evolved-shadow-of-nulgath",
     "evolved-shadow-orb",
     "face-of-treachery",
     "faces-of-violence",
@@ -25254,8 +26071,11 @@
     "gold-exalted-paladin",
     "golden-blade-of-fate-sword",
     "golden-hanzo-void",
+    "golden-inquisitor-of-shadowfall",
+    "headless-pumpkin",
     "hollowborn-dragonslayer-s-blade",
     "hollowborn-oblivion-blade",
+    "horned-void-war-helm",
     "infernal-flame-pyromancer",
     "infinity-titan-class",
     "legendary-elemental-warrior",
@@ -25267,6 +26087,10 @@
     "legion-soul-devourer",
     "lightcaster-class",
     "mace-of-destiny",
+    "malgor-the-shadowlord",
+    "mini-void-shogun",
+    "mini-void-shogun-battlepet",
+    "mystical-devotee-of-mana",
     "naval-commander-class",
     "necrotic-blade-of-doom",
     "necrotic-blade-of-the-underworld",
@@ -25276,18 +26100,94 @@
     "necrotic-scythe-of-scourge",
     "necrotic-sword-of-the-abyss",
     "platinum-coin-of-nulgath-300",
+    "prince-darkon-s-poleaxe",
     "scythe-of-destiny",
     "scythe-of-scourge",
     "shadow-blade-of-despair",
     "shadow-broadsword-of-bane",
     "shadow-daggers-of-destruction",
+    "shadowlord-s-helm",
     "shadowscythe-of-scourge",
+    "silver-exalted-paladin",
     "stare-of-greed",
+    "tainted-destruction-blade",
+    "the-point",
+    "toxic-void-katana",
     "undead-spawn-minion",
     "unstable-betrayal-blade",
     "void-battlemage",
+    "void-beetle-general",
+    "void-beetle-warlord",
+    "void-destroyer",
+    "void-destruction-blade",
     "void-highlord-class",
+    "void-light-of-destiny",
+    "void-paladin",
+    "void-paladin-cape",
+    "void-paladin-helm",
+    "void-paladin-horns",
+    "void-paladin-katana",
+    "void-paladin-katanas",
+    "void-shogun-armor",
+    "void-shogun-helm",
+    "void-shogun-katana",
+    "void-shogun-katanas-on-your-hip",
+    "void-shogun-mask",
+    "void-shogun-masked-helm",
+    "void-shogun-naginata",
+    "void-spartan",
+    "void-spartan-blade",
+    "void-spartan-blade-and-shield",
+    "void-spartan-helm",
+    "void-spartan-helm-and-scarf",
+    "void-spartan-shielded-cape",
+    "void-spartan-spear",
+    "void-spartan-spear-and-shield",
+    "void-spear-of-war",
+    "void-warlock",
+    "void-warlock-cape",
+    "void-warlock-helm",
+    "void-warlock-hood",
+    "void-warlock-horns",
+    "void-warlock-tendrils-cape",
     "yami-no-ronin-class",
+    "hollowborn-paladin",
+    "hollowborn-paladin-helmet",
+    "hollowborn-shadow-of-fate",
+    "hollowborn-paladin-visor",
+    "hollowborn-paladin-hood",
+    "hollowborn-templar-helm",
+    "hollowborn-paladin-cape",
+    "hollowborn-paladin-cloak",
+    "hollowborn-daimyo-battlepet",
+    "hollowborn-daimyo",
+    "hollowborn-doom-visage",
+    "hollowborn-doom-cape",
+    "hollowborn-chaos-warrior",
+    "hollowborn-chaos-morph",
+    "hollowborn-chaotic-wings",
+    "hollowborn-omega-blades",
+    "hollowborn-omega-sword",
+    "hollowborn-chaos-unlocker",
+    "hollowborn-benevolent-locks",
+    "hollowborn-malignant-locks",
+    "hollowborn-face-of-chaos",
+    "hollowborn-gaze-of-chaos",
+    "hollowborn-eye-of-chaos",
+    "hollowborn-wings-of-chaos",
+    "hollowborn-envoy-of-chaos",
+    "hollowborn-alignment-aspects",
+    "hollowborn-blade-of-chaos-cape",
+    "hollowborn-blade-of-chaos",
+    "hollowborn-claw-of-chaos",
+    "hollowborn-benevolent",
+    "hollowborn-benevolent-morph",
+    "hollowborn-malignant",
+    "hollowborn-malignant-morph",
+    "idle-hollowborn-envoy-of-chaos",
+    "hollowborn-blades-of-chaos",
+    "hollowborn-omega-swords",
+    "hollowborn-chaos-unlockers",
     "hollowborn-void-sword",
     "hollowborn-void-of-nulgath",
     "hollowborn-void-horns",
@@ -25298,6 +26198,71 @@
     "hollowborn-dragonblade-of-nulgath",
     "hollowborn-makai-pet",
     "hollowborn-makai-battle-pet",
+    "hollowborn-legacy-of-nulgath",
+    "hollowborn-cloak-of-nulgath",
+    "hollowborn-oblivion-blade-battle-pet",
+    "hollowborn-metamorphosis-of-nulgath",
+    "hollowborn-archfiend",
+    "hollowborn-nulgath-morph",
+    "hollowborn-hand-of-nulgath",
+    "hollowborn-battlefiend-of-nulgath",
+    "hollowborn-shadows-of-the-oversoul",
+    "hollowborn-undead-warrior",
+    "hollowborn-underworld-legacy-horns",
+    "hollowborn-underworld-legacy-helm",
+    "hollowborn-legion-champion",
+    "hollowborn-undead-legacy-horns",
+    "hollowborn-undead-legacy-helm",
+    "hollowborn-legion-champion-crest",
+    "hollowborn-soul-eater-blade",
+    "hollowborn-lich-king",
+    "hollowborn-lich-king-s-horns",
+    "hollowborn-lich-king-s-hood",
+    "hollowborn-lich-king-s-cloak",
+    "hollowborn-soul-eater-blades",
+    "hollowborn-lich-king-s-pride",
+    "hollowborn-lich-king-s-morph",
+    "hollowborn-lich-king-s-flaming-skull",
+    "hollowborn-apocalypse-flame",
+    "hollowborn-apocalypse-flames",
+    "hollowborn-shadow-of-the-legion",
+    "lesser-hollowborn-caladbolg",
+    "hollowborn-caladbolg",
+    "dual-hollowborn-caladbolgs",
+    "hollowborn-caladbolg-companion",
+    "void-paladin-katana-cape",
+    "dual-void-shogun-katanas",
+    "void-shogun-banner",
+    "void-shogun-runes",
+    "void-warlock-scythe",
+    "void-warlock-staff",
+    "void-warlock-overfiend-blade",
+    "void-warlock-overfiend-blade-pet",
+    "void-warlock-crown",
+    "void-warlock-tendrils",
+    "wrap-of-the-void",
+    "void-spartan-daggers",
+    "void-spartan-banners",
+    "void-spartan-cape",
+    "doomblade-of-destruction",
+    "doomlord-s-war-mask",
+    "shadowfiend-cloak",
+    "locks-of-the-doomlord",
+    "blood-ranger",
+    "blood-ranger-quiver",
+    "ancient-shogun-katana",
+    "ancient-shogun-sheathed-katana",
+    "ancient-shogun-katana-and-sheath",
+    "ancient-shogun-armor",
+    "ancient-shogun-back-arms",
+    "evolved-hex-of-nulgath",
+    "evolved-hex-helm",
+    "evolved-shadow-spear-of-nulgath",
+    "evolved-fiend-talons",
+    "evolved-void-of-nulgath",
+    "evolved-void-sword",
+    "evolved-void-helm",
+    "evolved-void-cape",
     "fabled-doomknight",
     "fabled-doom-blade",
     "legion-bonfire-altar",
@@ -25305,10 +26270,110 @@
     "legion-undead-visor",
     "legion-forge-banisher",
     "legion-spawn-bonker",
+    "black-star-blades",
+    "apprentice-of-awe-armblades",
+    "apprentice-of-awe",
+    "apprentice-of-awe-hood",
+    "apprentice-of-awe-scarf",
+    "adept-of-awe-battle-armblades",
+    "adept-of-awe",
+    "adept-of-awe-hood",
+    "adept-of-awe-battle-scarf",
+    "archmaster-of-awe-battle-armblades",
+    "archmaster-of-awe",
+    "archmaster-of-awe-battle-cowl",
+    "archmaster-of-awe-battle-wings",
+    "awescended-omni-armblades",
+    "awescended",
+    "awescended-omni-cowl",
+    "awescended-omni-wings",
+    "silver-exalted-helmet",
+    "silver-exalted-visor",
+    "silver-exalted-winged-helm",
+    "silver-exalted-winged-visor",
+    "silver-exalted-haloed-wings",
+    "silver-exalted-paladin-spear",
+    "silver-exalted-paladin-poleaxe",
+    "silver-exalted-spears-of-light",
+    "silver-exalted-paladin-blade",
+    "silver-exalted-paladin-axe",
+    "void-beetle-warlord-hood",
+    "void-beetle-warlord-guard",
+    "void-beetle-warlord-spiked-wings",
+    "void-beetle-warlord-wings",
+    "void-beetle-warlord-blade",
+    "void-beetle-warlord-blades",
+    "void-beetle-warlord-armblade",
+    "void-beetle-warlord-armblades",
+    "void-beetle-warlord-fist",
+    "void-beetle-warlord-fists",
+    "void-beetle-warlord-armaments",
+    "archangel-of-mysteries",
+    "archangel-of-mysteries-helm",
+    "archangel-of-mysteries-wings",
+    "celestial-of-mysteries",
+    "archangel-of-mysteries-companion",
+    "drakath-the-eternal-s-visor",
+    "eternal-chaos-tassels",
+    "everlasting-blade-of-chaos",
+    "dual-everlasting-blades-of-chaos",
+    "arch-doomknight-cape",
+    "arch-doomknight-cape-sword",
+    "arch-doomknight-polearm",
+    "arch-doomknight-sword",
+    "arch-doomknight-s-edge",
+    "arch-doomknight-open-helm",
+    "arch-doomknight-helm",
+    "celestial-commander-s-hat",
+    "celestial-commander-s-locks-hat",
+    "celestial-commander-s-wings",
+    "celestial-commander-s-back-blade",
+    "celestial-commander-s-wings-blade",
+    "celestial-commander-s-morph-locks",
+    "celestial-commander-s-plank",
+    "astravian-corsair",
+    "astravian-corsair-hat",
+    "bearded-astravian-corsair-hat",
+    "golden-inquisitor-s-locks",
+    "golden-inquisitor-s-helm",
+    "golden-inquisitor-s-crested-helm",
+    "golden-inquisitor-s-spear",
+    "golden-inquisitor-s-blade",
+    "golden-inquisitor-s-wrap",
+    "golden-inquisitor-s-back-blade",
+    "golden-inquisitor-s-back-blade-wrap",
+    "the-point-sword",
+    "void-beetle-general-armaments",
+    "void-beetle-general-wings",
+    "elite-void-horns",
+    "elite-void-plume",
+    "elite-void-cape",
+    "elite-void-spiked-cape",
+    "elite-void-sword",
+    "elite-void-broadsword",
+    "elite-void-sword-pet",
     "gold-exalted-paladin-poleaxe",
     "gold-exalted-paladin-spear",
     "gold-exalted-winged-helm",
     "gold-exalted-haloed-wings",
+    "vordred-s-blade",
+    "vordred-s-armor",
+    "vordred-s-chestpiece",
+    "vordred-s-helm",
+    "vordred-s-cape",
+    "skullbreaker-s-axe",
+    "dual-skullbreaker-s-reaver",
+    "skullbreaker-s-blade-axe",
+    "skullbreaker-s-spear",
+    "skullbreaker-knight-armor",
+    "skullbreaker-s-shadow-hood",
+    "skullbreaker-s-cloak",
+    "skullbreaker-s-spiked-cloak",
+    "skullbreaker-s-spikes",
+    "awakened-vordred-plate",
+    "titan-drakath-armor",
+    "titan-drakath-s-helm",
+    "titan-drakath-s-tentacles",
     "umbral-metamorphosis-scythe-and-tome",
     "ouroboros-warlock",
     "celestial-blade-of-judgement",
@@ -25317,6 +26382,93 @@
     "infernal-archfiend",
     "enchanted-kisshoten-naginata",
     "enchanted-yokai-dragonslayer",
+    "staff-of-miracles",
+    "mythical-devotee-s-helm",
+    "mythical-devotee-s-veil-locks",
+    "miraculous-orb-of-divination",
+    "radiant-orb-of-clarity",
+    "mystical-orb-of-illusions",
+    "headless-pumpkin-blade",
+    "headless-pumpkin-blades",
+    "headless-pumpkin-s-head",
+    "headless-pumpkin-cape",
+    "digital-doomlord-s-blade-0-ac",
+    "digital-archfiend-doomlord-armor",
+    "digital-doomlord-s-mask",
+    "archfiend-deathlord-armet",
+    "archfiend-deathlord-horned-armet",
+    "deathlord-cloak-of-nulgath",
+    "void-soul-of-nulgath",
+    "archfiend-deathlord",
+    "champion-ender-of-nulgath",
+    "fiendlord-s-claymore",
+    "doomblade-of-genocide",
+    "deathlord-blade-of-nulgath",
+    "archfiend-annihilator-of-death",
+    "corpse-hijacker-of-nulgath",
+    "soul-jacker-of-nulgath",
+    "archfiendish-spear-of-death",
+    "undeathly-soulreaper-of-nulgath",
+    "dual-fiendlord-s-claymores",
+    "hollowborn-frost-king-s-cowl-0-ac",
+    "hollowborn-frost-king-s-mask-0-ac",
+    "hollowborn-frozen-crest-0-ac",
+    "hollowborn-frost-queen-s-mask-0-ac",
+    "hollowborn-frost-queen-s-stare-0-ac",
+    "hollowborn-necryomancer-s-minion-0-ac",
+    "fiend-s-creed-blade",
+    "fiend-s-creed-blades",
+    "wretched-vertebrae",
+    "wrought-ironblood-armblade",
+    "wrought-ironblood-armblades",
+    "void-warmonger-gauntlet",
+    "warlord-of-nulgath-blade",
+    "warlord-of-nulgath-blades",
+    "sin-of-the-warlord-cleaver",
+    "sin-of-the-warlord-cleavers",
+    "void-warmonger-armaments",
+    "fiendish-zweihander-of-bhamud",
+    "fiendish-zweihanders-of-bhamud",
+    "regius-underworld-candle",
+    "reaper-s-oath",
+    "hateful-goliath",
+    "hateful-goliaths",
+    "fatal-keraunos",
+    "dual-fatal-keraunos",
+    "raven-s-curse-scythe",
+    "crowned-axes-of-the-underworld",
+    "void-beetle-general-hood",
+    "void-beetle-general-helm",
+    "void-beetle-general-spikes",
+    "void-beetle-general-machete",
+    "void-beetle-general-machetes",
+    "void-beetle-general-spear",
+    "higure",
+    "empowered-higure",
+    "hollowborn-doomknight-helm-helm",
+    "hollowborn-doomknight-hood-helm",
+    "hollowborn-doom-cloak-cape",
+    "hollowborn-empress-blade-sword",
+    "hollowborn-doomblade-sword",
+    "hollowborn-doomknight-armor",
+    "hollowborn-sepulchure-s-helm-helm",
+    "hollowborn-doom-shade-cape",
+    "hollowborn-sword-of-doom-sword",
+    "hollowborn-caladbolg-battle-companion",
+    "hollowborn-legacy-of-nulgath-hood-0-ac",
+    "hollowborn-spear-of-nulgath-0-ac",
+    "hollowborn-fiend-cloak-of-nulgath-0-ac",
+    "darkon-s-debris-1",
+    "empowered-darkon-s-debris-1",
+    "darkon-s-debris-2-recovered",
+    "dual-darkon-s-debris-2",
+    "chaos-avenger-armor",
+    "chaos-avenger-s-greatsword",
+    "chaos-avenger-s-hook-blade",
+    "chaos-avenger-s-armet",
+    "chaos-avenger-s-helm",
+    "chaos-avenger-s-tentacled-armet",
+    "chaos-avenger-s-cloak",
     "archpaladin-0-ac",
     "king-s-echo",
     "lord-of-order-quest",
@@ -25329,10 +26481,38 @@
     "frostval-barbarian-0-ac",
     "hollowborn-vindicator",
     "arcana-invoker",
+    "chaos-avenger",
     "stonecrusher-merge",
     "martial-artist-class",
     "ultra-elemental-warrior",
     "mythic-elemental-warrior-class",
+    "goddess-of-war-gauntlet",
+    "goddess-of-war-gauntlets",
+    "goddess-of-war-spear",
+    "goddess-of-war-helm",
+    "goddess-of-war-battlefield",
+    "empowered-chaos-avenger-armor",
+    "hollowborn-archfiend-runes",
+    "hollowborn-chaotic-portal-cape",
+    "hollowborn-frost-king-s-skull-0-ac",
+    "hollowborn-frost-king-s-stare-0-ac",
+    "hollowborn-icy-crest-0-ac",
+    "hollowborn-frost-queen-s-scythe-0-ac",
+    "hollowborn-frost-queen-s-tiara-0-ac",
+    "hollowborn-frost-queen-s-skull-0-ac",
+    "hollowborn-frost-king-s-scepter-0-ac",
+    "hollowborn-frost-king-0-ac",
+    "hollowborn-frost-queen-0-ac",
+    "hollowborn-necryomancer-s-servant-0-ac",
+    "celestial-commander-s-locks",
+    "celestial-commander-s-sword",
+    "celestial-commander-s-hat-morph",
+    "astravian-corsair-hat-locks",
+    "astravian-corsair-s-coat",
+    "astravian-corsair-coat-and-blade",
+    "gilded-inquisitor-s-female-morph",
+    "gilded-inquisitor-s-male-morph",
+    "golden-inquisitor-s-hair",
     "shadowscythe-general-class-merge",
     "scarlet-sorceress-0-ac",
     "evolved-leprechaun-merge",
@@ -25343,6 +26523,14 @@
     "vampire-lord-class-merge",
     "shadow-dragon-shinobi-class-merge",
     "heroic-naval-commander",
+    "dragon-malgor-visage",
+    "malgor-s-half-wing",
+    "malgor-s-half-wing-and-tail",
+    "empowered-chaos-avenger-s-greatsword",
+    "drago-s-royal-guard-s-helmet",
+    "drago-s-royal-guard-s-cloak",
+    "dene-s-axe",
+    "algie-s-bow",
     "deathknight-lord-merge",
     "archfiend-0-ac",
     "gold-exalted-paladin-blade",
@@ -25351,7 +26539,32 @@
     "gold-exalted-helmet",
     "gold-exalted-visor",
     "gold-exalted-winged-visor",
+    "rolling-vordred-head",
+    "skullbreaker-s-blade",
+    "skullbreaker-s-dagger",
+    "skullbreaker-s-reaver",
+    "skullbreaker-knight-s-hood",
+    "skullbreaker-s-hooded-skull",
+    "awakened-vordred",
+    "awakened-vordred-helm",
+    "awakened-vordred-cape",
+    "titan-drakath-s-blades",
     "celestial-abyss-blade",
+    "mystical-devotee-s-scimitar",
+    "mystical-chakrams-of-illusion",
+    "mystical-devotee-s-scimitars",
+    "mystical-chakram-of-illusions",
+    "wand-of-miracles",
+    "mystical-devotee-s-hair",
+    "mystical-devotee-s-locks",
+    "manifestation-of-mana",
+    "archfiend-deathlord-helmet",
+    "archfiend-deathlord-mask",
+    "archfiend-deathlord-locks",
+    "archfiend-deathlord-shag",
+    "deathlord-spines-of-nulgath",
+    "deathless-wings-of-nulgath",
+    "lineage-of-devastation",
     "hollowborn-soulreaper-of-nulgath-0-ac",
     "hollowborn-hooded-makai-pet-0-ac",
     "infernal-flame-horns",
@@ -25366,6 +26579,11 @@
     "war-blades-of-speed",
     "war-blade-of-strength",
     "war-blade-of-wisdom",
+    "goddess-of-war-blades",
+    "goddess-of-war-cloak",
+    "goddess-of-war-prestige-cloak",
+    "goddess-of-war",
+    "radiant-goddess-of-war",
     "empowered-overfiend-blade",
     "empowered-ungodly-reavers",
     "empowered-shadow-spear",

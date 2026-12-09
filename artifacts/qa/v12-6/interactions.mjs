@@ -83686,7 +83686,7 @@ function RichContent({
         continue;
       }
       rendered.push(
-        /* @__PURE__ */ jsx14("p", { id: block.id, children: /* @__PURE__ */ jsx14(Runs, { runs: block.runs, canonSources }) }, block.id)
+        /* @__PURE__ */ jsx14("p", { id: block.id, children: /* @__PURE__ */ jsx14(Runs, { runs: block.runs, canonSources }) }, block.id || `p-${i}`)
       );
       const command = knownCommands.has(plain) ? plain : plain.split(/\s+/)[0];
       if (depth === 0 && knownCommands.has(command))
