@@ -13,7 +13,10 @@ export function NativeGuide({ entry }: { entry: Guide }) {
     const abort = new AbortController();
     fetch(entry.imported!.bodyUrl, { signal: abort.signal })
       .then((r) => {
-        if (!r.ok) throw Error("Không tải được nội dung bài viết.");
+        const ct = r.headers.get("content-type") || "";
+        if (!r.ok || !ct.includes("application/json")) {
+          throw Error("Không tải được nội dung bài viết.");
+        }
         return r.json();
       })
       .then((data) => {
@@ -21,7 +24,13 @@ export function NativeGuide({ entry }: { entry: Guide }) {
         setError("");
       })
       .catch((e) => {
-        if (e.name !== "AbortError") setError(e.message);
+        if (e.name !== "AbortError") {
+          setError(
+            e instanceof SyntaxError
+              ? "Không tải được nội dung bài viết."
+              : e.message || "Không tải được nội dung bài viết.",
+          );
+        }
       });
     return () => abort.abort();
   }, [entry, attempt, body]);

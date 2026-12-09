@@ -87,6 +87,13 @@ try {
         url: canonical,
         name: rendered.title,
         description: rendered.description,
+        copyrightYear: 2026,
+        copyrightNotice:
+          "© 2026 WStratos (Website, source code, cốt truyện tiếng Việt) · © 2020 Guild AQWVietnam Collector (Thông tin tiếng Việt) · © Artix Entertainment LLC (Hình ảnh và thông tin nguyên bản).",
+        copyrightHolder: [
+          { "@type": "Person", name: "WStratos" },
+          { "@type": "Organization", name: "Guild AQWVietnam Collector" },
+        ],
       }).replaceAll("<", "\\u003c");
       html = html.replace("</head>", [
         `<link rel="canonical" href="${escape(canonical)}">`,

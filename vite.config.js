@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { defineConfig } from "vite";
 import { farmBrowserPayload } from "./scripts/lib/farm-browser-payload.mjs";
 
@@ -18,6 +20,24 @@ export default defineConfig(({ command }) => {
 
   return {
   plugins: [
+    {
+      name: "copy-non-r2-public-assets",
+      apply: "build",
+      closeBundle() {
+        const publicDir = path.resolve("public");
+        const outDir = path.resolve("dist");
+        const skipTopLevel = new Set(["images", "art", ".DS_Store"]);
+        for (const ent of fs.readdirSync(publicDir, { withFileTypes: true })) {
+          if (ent.name.startsWith("._") || skipTopLevel.has(ent.name)) continue;
+          const src = path.join(publicDir, ent.name);
+          const dest = path.join(outDir, ent.name);
+          fs.cpSync(src, dest, {
+            recursive: true,
+            filter: (p) => !path.basename(p).startsWith("._") && path.basename(p) !== ".DS_Store",
+          });
+        }
+      },
+    },
     {
       name: "omit-internal-content-evidence-from-client",
       enforce: "pre",
@@ -58,7 +78,7 @@ export default defineConfig(({ command }) => {
       : []),
   ],
   build: {
-    copyPublicDir: process.env.VITE_SKIP_PUBLIC_COPY !== "1",
+    copyPublicDir: false,
     manifest: true,
     rollupOptions: {
       output: {

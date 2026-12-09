@@ -20,7 +20,10 @@ export function useUltraContent(boss: UltraBoss) {
     const controller = new AbortController();
     fetch(boss.sourceContentUrl, { signal: controller.signal })
       .then((r) => {
-        if (!r.ok) throw Error("Không tải được phần hướng dẫn chi tiết.");
+        const ct = r.headers.get("content-type") || "";
+        if (!r.ok || !ct.includes("application/json")) {
+          throw Error("Không tải được phần hướng dẫn chi tiết.");
+        }
         return r.json();
       })
       .then((value) => {
@@ -30,7 +33,13 @@ export function useUltraContent(boss: UltraBoss) {
         setError("");
       })
       .catch((e) => {
-        if (e.name !== "AbortError") setError(e.message);
+        if (e.name !== "AbortError") {
+          setError(
+            e instanceof SyntaxError
+              ? "Không tải được phần hướng dẫn chi tiết."
+              : e.message || "Không tải được phần hướng dẫn chi tiết.",
+          );
+        }
       });
     return () => controller.abort();
   }, [boss.sourceContentUrl, content, attempt]);

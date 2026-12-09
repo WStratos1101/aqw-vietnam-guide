@@ -14,7 +14,10 @@ export async function onRequestGet({ env }) {
     return Response.json({
       ok: result?.connected === 1,
       database: "connected",
-      service: "AQW Vietnam Guide"
+      service: "AQW Vietnam Guide",
+      rights_holder: "WStratos & Guild AQWVietnam Collector",
+      copyright: "© 2026 WStratos (Website, source code, Vietnamese storyline) · © 2020 Guild AQWVietnam Collector (Vietnamese guide info) · © Artix Entertainment LLC (Original game assets & info).",
+      copyright_vi: "Bản quyền Website, source code và cốt truyện tiếng Việt thuộc về WStratos. Bản quyền thông tin tiếng Việt thuộc về Guild AQWVietnam Collector (2020). Bản quyền hình ảnh và thông tin nguyên bản thuộc về Artix Entertainment."
     });
   } catch (error) {
     console.error("D1 health check failed", error);

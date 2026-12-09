@@ -171,8 +171,11 @@ const show = (v: unknown) =>
   v === null || v === undefined || v === "" || v === "unknown"
     ? "—"
     : String(v);
+const TRUSTED_R2_ORIGIN = "https://pub-1fd49aa5f7d843ceb954a760a8f9c379.r2.dev/";
 const localImage = (s?: string | null) =>
-  s?.startsWith("/") && !s.startsWith("//") ? s : null;
+  s && ((s.startsWith("/") && !s.startsWith("//")) || s.startsWith(TRUSTED_R2_ORIGIN))
+    ? s
+    : null;
 function CategoryIcon({ category }: { category: string }) {
   const Icon = icons[category as keyof typeof icons] || Shield;
   return <Icon size={20} aria-hidden="true" />;
