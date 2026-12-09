@@ -46,7 +46,14 @@ for (const family of families) {
     const art =
       shadowArt.find((a) => a.slug === variant.id) ||
       portraits.find((a) => a.id === profile.image);
-    if (!art || !fs.existsSync("public" + art.imagePath))
+    const resolvedImagePath =
+      art && fs.existsSync("public" + art.imagePath)
+        ? art.imagePath
+        : art?.imagePath?.endsWith(".png") &&
+            fs.existsSync("public" + art.imagePath.replace(/\.png$/i, ".webp"))
+          ? art.imagePath.replace(/\.png$/i, ".webp")
+          : null;
+    if (!art || !resolvedImagePath)
       throw Error("Missing variant art: " + variant.name);
     const body = read("public" + profile.bodyUrl);
     const record = body.acquisition;
@@ -66,7 +73,7 @@ for (const family of families) {
       skillNameOverrides,
       familyId:family.id,
       portrait: {
-        imagePath: art.imagePath,
+        imagePath: resolvedImagePath,
         width: art.width,
         height: art.height,
         source: art.source || art.sourceUrl,
