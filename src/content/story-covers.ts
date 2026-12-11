@@ -37,6 +37,13 @@ export const APPROVED_CHAOS_CHAPTER_IDS = new Set([
   "pilot-20-kitsune-odokuro",
   "pilot-21-kitsune-lair",
   "pilot-22-kitsune-finale",
+  "pilot-23-wolfwing-graveyard",
+  "pilot-24-wolfwing-forest",
+  "pilot-25-wolfwing-safiria",
+  "pilot-26-wolfwing-lycan",
+  "pilot-27-wolfwing-wargrounds",
+  "pilot-28-wolfwing-dracowerepyre",
+  "pilot-29-wolfwing-finale",
 ]);
 
 const DEFAULT_COVER: StoryCoverMeta = {
@@ -146,49 +153,44 @@ export function getStoryCover(storyId: string): StoryCoverMeta {
 
 export const RECENT_CHAPTER_UPDATES: RecentChapterUpdate[] = [
   {
-    id: "pilot-22-kitsune-finale",
-    chapterTitle: "Chương 22: Ánh Bình Minh Trên Đảo Yokai",
+    id: "pilot-29-wolfwing-finale",
+    chapterTitle: "Chương 29: Mũi Tên Cuối Cùng",
     sagaId: "the-13-lords-of-chaos-saga",
     sagaTitle: "Biên niên sử Chaos",
-    summary:
-      "Cuộc quyết chiến cuối cùng tại Đền Thờ Cửu Vĩ khép lại chiến tuyến Quần đảo Yokai và mở đường tiến về Darkovia.",
-    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-22-kitsune-finale",
+    summary: "Hero đối mặt Wolfwing trong sào huyệt dưới lòng núi.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-29-wolfwing-finale",
     badge: "Mới nhất",
   },
   {
-    id: "pilot-21-kitsune-lair",
-    chapterTitle: "Chương 21: Đền Thờ Cửu Vĩ",
+    id: "pilot-28-wolfwing-dracowerepyre",
+    chapterTitle: "Chương 28: Hang Hỗn Mang",
     sagaId: "the-13-lords-of-chaos-saga",
     sagaTitle: "Biên niên sử Chaos",
-    summary:
-      "Tiến sâu vào nội điện của Kitsune đối diện Chaos Beast và mặt thật của quyền năng Cửu Vĩ.",
-    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-21-kitsune-lair",
+    summary: "Hero tiến vào Hang Hỗn Mang và chạm trán Dracowerepyre.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-28-wolfwing-dracowerepyre",
   },
   {
-    id: "pilot-20-kitsune-odokuro",
-    chapterTitle: "Chương 20: Khe Nứt Thời Gian",
+    id: "pilot-27-wolfwing-wargrounds",
+    chapterTitle: "Chương 27: Thỏa Ước Thung Lũng",
     sagaId: "the-13-lords-of-chaos-saga",
     sagaTitle: "Biên niên sử Chaos",
-    summary:
-      "Đụng độ đại yêu O-Dokuro và vượt qua khe nứt thời gian cắt ngang hòn đảo sương mù.",
-    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-20-kitsune-odokuro",
+    summary: "Hai phe thương lượng tại Thung Lũng Tử Thần.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-27-wolfwing-wargrounds",
   },
   {
-    id: "pilot-19-kitsune-graveyard",
-    chapterTitle: "Chương 19: Nghĩa Địa Khúc Xương Cổ",
+    id: "pilot-26-wolfwing-lycan",
+    chapterTitle: "Chương 26: Ngôi Đầu Bầy",
     sagaId: "the-13-lords-of-chaos-saga",
     sagaTitle: "Biên niên sử Chaos",
-    summary:
-      "Lần theo dấu tích chiến binh xưa giữa nghĩa địa cổ để tìm đường tiến về hang ổ Kitsune.",
-    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-19-kitsune-graveyard",
+    summary: "Hero gặp những người sói ở Darkovia.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-26-wolfwing-lycan",
   },
   {
-    id: "pilot-18-kitsune-siege",
-    chapterTitle: "Chương 18: Đêm Akiba Rực Lửa",
+    id: "pilot-25-wolfwing-safiria",
+    chapterTitle: "Chương 25: Thuế Máu Thành Safiria",
     sagaId: "the-13-lords-of-chaos-saga",
     sagaTitle: "Biên niên sử Chaos",
-    summary:
-      "Bảo vệ thành phố Akiba trước cuộc vây hãm ban đêm của quân đoàn yêu quái dưới trướng Chaos Lord thứ tư.",
-    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-18-kitsune-siege",
+    summary: "Hero đến thành của Nữ hoàng Safiria.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-25-wolfwing-safiria",
   },
 ];
