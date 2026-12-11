@@ -21,3 +21,9 @@ Follow existing project rules; preserve verified and fan-made content; stage
 source evidence before production edits; report actual QA and blockers.
 No automatic installation of third-party code, git push or deployment.
 <!-- AQW-GUIDE-AGENT-SUITE:END -->
+
+## Graphify dùng chung — AQW Guide và DeepDark Narrative
+
+- Trong hai cuộc trò chuyện AQW Guide và Deepdark Narrative, mặc định tra cứu Graphify qua `/Users/wstratos/Documents/Codex/2026-12-11/ban/outputs/aqw-deepdark/graph.json` qua `graphify query ... --graph <đường dẫn>`. Kiểm tra tệp nguồn và số dòng trước khi kết luận.
+- Sau thay đổi mã nguồn, dữ liệu lore hoặc tham chiếu canon có ảnh hưởng đến dự án kia, chạy `python3 '/Users/wstratos/Documents/Codex/2026-12-11/ban/outputs/aqw-deepdark/update.py'`. Lệnh cập nhật cùng một bộ kết quả cho cả hai cuộc trò chuyện. Khi được yêu cầu cập nhật sơ đồ chung, dùng lệnh này.
+- `/Users/wstratos/Documents/Codex/2026-12-11/ban/outputs/aqw-deepdark/GRAPH_REPORT.md` ghi các tham chiếu DeepDark → AQW đã kiểm tra. Quy tắc đọc nguồn AQW của DeepDark vẫn áp dụng.
