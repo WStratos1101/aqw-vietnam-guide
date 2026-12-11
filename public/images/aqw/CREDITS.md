@@ -175,3 +175,31 @@ Unmodified gameplay screenshots, © Artix Entertainment LLC. AQWorlds Wiki contr
 - Sheathed Providence · https://aqwwiki.wikidot.com/sheathed-providence · https://i.imgur.com/6wM4NXY.png · Apus · `/images/aqw/equipment/farm-sheathed-providence.png` · SHA-256 `0b7621849bcd6dfcb3ae083f7943826bd16bf568b175e4a603d9365ded721880`.
 - Prismatic Sigil · https://aqwwiki.wikidot.com/prismatic-sigil · https://i.imgur.com/2z0eyJ7.png · Apus · `/images/aqw/equipment/farm-prismatic-sigil.png` · SHA-256 `1023a37508a4fdca62744716c7a43b3bae1a9358fd44f6d76f2fb419699c1a14`.
 - Providence · https://aqwwiki.wikidot.com/providence · https://i.imgur.com/NSyVXo9.png · Apus · `/images/aqw/equipment/farm-providence.png` · SHA-256 `ea0e04bfe9d91ecd9311f511e9c454bed80375d72e72b537ac6c5b5e41bec04f`.
+
+## Equipment Codex · 2026-12-11
+
+Game artwork and achievement badge icons © Artix Entertainment LLC. In-game captures and badge icons are linked from the corresponding AQWorlds Wiki entries.
+
+- `equipment-codex/arcangrove-invoker.webp` · https://aqwwiki.wikidot.com/arcangrove-invoker · Original https://i.imgur.com/8wjk6F7.png
+- `equipment-codex/enchanted-frozen-claymore.webp` · https://aqwwiki.wikidot.com/enchanted-frozen-claymore · Original https://i.imgur.com/Bhd4Epf.png
+- `equipment-codex/7-years-played-badge.webp` · https://aqwwiki.wikidot.com/bolbadge:137 · Original https://i.imgur.com/CmCh7gC.png
+- `equipment-codex/shadowscythe-general-sinister-helm.webp` · https://aqwwiki.wikidot.com/shadowscythe-general-sinister-helm-ac · Original https://i.imgur.com/oZQqELD.png
+- `equipment-codex/nightlocke-war-staff.webp` · https://aqwwiki.wikidot.com/nightlocke-war-staff · Original https://i.imgur.com/JG3YSA6.png
+- `equipment-codex/nightlocke-blade.webp` · https://aqwwiki.wikidot.com/nightlocke-blade-sword · Original https://i.imgur.com/dGvvq1T.png
+- `equipment-codex/nightlocke-war-axe.webp` · https://aqwwiki.wikidot.com/nightlocke-war-axe · Original https://i.imgur.com/ykrnBdc.png
+- `equipment-codex/11-years-played-badge.webp` · https://aqwwiki.wikidot.com/bolbadge:160 · Original https://i.imgur.com/2Xz7L5t.png
+- `equipment-codex/axe-axe-15.webp` · https://aqwwiki.wikidot.com/axe-axe-15 · Original https://i.imgur.com/ze6OAZY.png
+- `equipment-codex/dual-chainsaw-katanas.webp` · https://aqwwiki.wikidot.com/dual-chainsaw-katanas · Original https://i.imgur.com/FG1K8XP.png
+- `equipment-codex/celestial-khopesh.webp` · https://aqwwiki.wikidot.com/celestial-khopesh · Original https://i.imgur.com/3kwCouE.png
+- `farm-reviewed/chaorrupter-unlocked-free-player.webp` · https://aqwwiki.wikidot.com/chaorrupter-unlocked-free-player · Existing Farm Codex capture. The Free Player and Legend Wiki entries show the same artwork.
+- `equipment-codex/trickster-horns.webp` · https://aqwwiki.wikidot.com/trickster-horns · Original https://i.imgur.com/QBqMIEF.png
+- `equipment-codex/forest-fury-helm.webp` · https://aqwwiki.wikidot.com/forest-fury-helm · Original https://i.imgur.com/ucIhABS.png
+- `equipment-codex/fableforest-elements-cape.webp` · https://aqwwiki.wikidot.com/fableforest-elements-cape · Original https://i.imgur.com/eKMTKRm.png
+- `equipment-codex/heroic-titan-s-greatsword.webp` · https://aqwwiki.wikidot.com/heroic-titan-s-greatsword · Original https://i.imgur.com/7cpEZxe.png
+
+- Dark Sun Mage — [AQW Wiki](https://aqwwiki.wikidot.com/dark-sun-mage), ảnh nhân vật của Apus.
+- Blade of Adulation — [AQW Wiki](https://aqwwiki.wikidot.com/blade-of-adulation), ảnh vũ khí của Apus.
+
+### Ảnh trong bảng tra cứu boost
+
+Hình trang bị trong game © Artix Entertainment LLC. Các ảnh thu nhỏ trong thư mục `equipment-wiki` lấy từ trang vật phẩm tương ứng trên [AQW Wiki](https://aqwwiki.wikidot.com/boosted-items-sorted-by-boost). Dữ liệu đối chiếu trong `docs/equipment-wiki-index.json` lưu địa chỉ ảnh gốc (`imageSource`) và đường dẫn bản WebP (`image`) theo từng trang Wiki.

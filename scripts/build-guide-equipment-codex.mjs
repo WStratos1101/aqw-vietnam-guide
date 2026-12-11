@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from "node:fs";
 import path from "node:path";
+import { farmSetItemHref } from "../src/lib/farm-equipment-sets.mjs";
 
 const COPYRIGHT_META = {
   rights_holder: "WStratos & Guild AQWVietnam Collector",
@@ -511,6 +512,198 @@ function buildCatalogFromEquipment(starterGroups, bestSetSubs) {
   return Array.from(map.values());
 }
 
+const taggedTypes = ["Chaos", "Dragon", "Elemental", "Human", "Undead"];
+const pointTypes = ["XP", "Gold", "Rep", "CP"];
+
+function normalizeBoosts(boosts) {
+  const labels = {
+    "All Monsters": "All DMG", Chaoskind: "Chaos", Dragonkind: "Dragon",
+    Elementalkind: "Elemental", Humankind: "Human", Undeadkind: "Undead",
+    "Class Points Boost": "CP", "Gold Boost": "Gold",
+    "Reputation Boost": "Rep", "Experience Boost": "XP",
+  };
+  return {
+    ...Object.fromEntries(Object.entries(boosts).filter(([type]) => type !== "All 4")
+      .map(([type, percent]) => [labels[type] ?? type, percent])),
+    ...Object.fromEntries(pointTypes.filter(type => boosts["All 4"] &&
+      !Object.keys(boosts).some(key => labels[key] === type))
+      .map(type => [type, boosts["All 4"]])),
+  };
+}
+
+function damageBoosts(targets, percent) {
+  const unique = [...new Set(targets)];
+  const coversAll = taggedTypes.every(type => unique.includes(type));
+  return Object.fromEntries([
+    ...(coversAll ? ["All Tagged"] : []),
+    ...unique.filter(type => !coversAll || !taggedTypes.includes(type)),
+  ].map(type => [type, percent]));
+}
+
+function ultraDamageBoosts({ targetType, value }) {
+  if (targetType === "All Damage" || targetType === "monsters and 25% more Gold/XP/CP/Rep") {
+    return { "All DMG": value };
+  }
+  if (targetType === "Chaos Monsters and 120% more damage to Drakath Monsters") {
+    return { Chaos: value, Drakath: 120 };
+  }
+  const types = targetType.replace(/\bmonsters?\b/gi, "").split(/,|\band\b/i)
+    .map(type => type.trim().replace(/^humans$/i, "Human")).filter(Boolean)
+    .map(type => taggedTypes.find(tag => tag.toLowerCase() === type.toLowerCase()));
+  return types.length && types.every(Boolean) ? damageBoosts(types, value) : {};
+}
+
+function renderCatalogBoosts({ boosts, ...item }) {
+  if (!boosts) return item;
+  const categories = new Set(Object.keys(boosts));
+  if (boosts["All Tagged"]) taggedTypes.forEach(type => categories.add(type));
+  const points = pointTypes.filter(type => boosts[type]);
+  if (points.length) categories.add("Point Boosts");
+  const stats = Object.entries(boosts).filter(([type, percent]) =>
+    !pointTypes.includes(type) && !(taggedTypes.includes(type) && boosts["All Tagged"] === percent))
+    .map(([type, percent]) => `+${percent}% ${type}`);
+  for (const percent of new Set(points.map(type => boosts[type]))) {
+    stats.push(`+${percent}% ${points.filter(type => boosts[type] === percent).join(", ")}`);
+  }
+  return { ...item, categories: [...categories], boostText: stats.join(" · "),
+    allDamage: boosts["All DMG"], allTagged: boosts["All Tagged"] };
+}
+
+const wikiSlug = url => url?.match(/^https?:\/\/aqwwiki\.wikidot\.com\/([^/#?]+)\/?(?:[#?].*)?$/i)?.[1];
+// Both snapshots refer to the Lost Ruins War drop, whose item page has a variant suffix.
+const canonicalEquipmentSlug = slug => slug === "burning-blade" ? "burning-blade-2" : slug;
+const wikiItemUrl = slug => "https://aqwwiki.wikidot.com/" + canonicalEquipmentSlug(slug);
+
+function addWikiBoosts(curated) {
+  const wiki = JSON.parse(fs.readFileSync("docs/equipment-wiki-index.json", "utf8"));
+  const byPage = new Map(curated.map(item => [wikiSlug(item.wikiUrl), item]));
+  const byId = new Map(curated.map(item => [item.id, item]));
+  byPage.set("necrotic-sword-of-doom-sword", byId.get("necrotic-sword-of-doom"));
+  byPage.set("blinding-light-of-destiny-axe", byId.get("blinding-light-of-destiny"));
+  byPage.set("chaorrupter-unlocked-free-player", byId.get("chaorrupter-unlocked"));
+  for (const [slug, { name, boosts, slot, image }] of Object.entries(wiki)) {
+    const item = byPage.get(slug) ?? byId.get(slug);
+    const fields = { slot, image, wikiUrl: wikiItemUrl(slug), boosts: normalizeBoosts(boosts) };
+    if (item) Object.assign(item, fields);
+    else curated.push({ id: slug, name, ...fields, howToGetMarkdown: "" });
+  }
+  return curated;
+}
+
+function addCodexBoosts(catalog) {
+  const read = file => JSON.parse(fs.readFileSync(file, "utf8"));
+  const farm = read("src/content/farm/catalog-v2.generated.json").items;
+  const ultra = read("src/content/ultra/equipment.json");
+  const recovery = read("src/content/ultra/recovery.json");
+  const thaluneth = read("src/content/ultra/thaluneth-equipment.json");
+  const slots = {
+    Weapons: "weapon", Armors: "armor", Helms: "helm",
+    "Capes / Back Items": "cape", Pets: "pet",
+  };
+  const equipmentSlots = new Set(Object.values(slots));
+  const entries = new Map(catalog.map(item => [item.id, item]));
+  const wikiEntries = new Map(catalog.map(item => [wikiSlug(item.wikiUrl) ?? item.id, item]));
+  const farmItems = new Map(farm.map(item => [item.id, item]));
+  const bossesByItem = new Map();
+  for (const boss of [...read("src/content/ultra/bosses.json"), ...recovery.bosses]) {
+    for (const route of [...boss.equipmentRoutes, ...(recovery.routeOverrides[boss.slug] ?? [])]) {
+      if (route.itemName) bossesByItem.set(slugify(route.itemName), boss.slug);
+    }
+  }
+
+  function include({ id, name, wikiUrl, slot, boosts, image, bossHref }) {
+    if (!equipmentSlots.has(slot) || !Object.keys(boosts).length) return;
+    const slug = canonicalEquipmentSlug(wikiSlug(wikiUrl));
+    const existing = (slug && wikiEntries.get(slug)) || entries.get(id);
+    const item = existing ?? { id: slug ?? id, name, wikiUrl, slot, image, howToGetMarkdown: "" };
+    // Keep Wiki percentages when a Codex still records an older value.
+    item.boosts = { ...boosts, ...item.boosts };
+    if (image && !item.image) item.image = image;
+    if (bossHref) item.bossHref = bossHref;
+    if (existing) return;
+    catalog.push(item);
+    entries.set(item.id, item);
+    if (slug) wikiEntries.set(slug, item);
+  }
+
+  const farmTypes = {
+    damageToAll: "All DMG", experience: "XP", gold: "Gold",
+    reputation: "Rep", classPoints: "CP",
+  };
+  for (const item of farm) {
+    const equipped = item.boosts?.filter(boost => boost.scope === "equipped") ?? [];
+    const wikiUrl = item.wikiUrl ?? equipped[0]?.source;
+    const wikiItem = wikiEntries.get(canonicalEquipmentSlug(wikiSlug(wikiUrl)));
+    const verified = item.boostReviewStatus === "verified";
+    const boosts = {};
+    for (const boost of equipped) {
+      const type = farmTypes[boost.kind];
+      const facts = type ? { [type]: boost.percent }
+        : boost.kind === "damageToTagged" ? damageBoosts(boost.targets, boost.percent) : {};
+      for (const [key, percent] of Object.entries(facts)) {
+        if (verified || wikiItem?.boosts?.[key] === percent) boosts[key] = percent;
+      }
+    }
+    include({ ...item, wikiUrl, slot: slots[item.category], boosts,
+      image: item.imageEvidence?.usageStatus === "approved"
+        ? item.imageEvidence.path?.replace(/^\/images\/aqw\//, "") : undefined });
+  }
+
+  const ultraAssets = new Map(read("src/content/ultra/assets.json").map(asset => [asset.id, asset]));
+  for (const item of [...Object.values(ultra.entities), ...Object.values(recovery.equipment)]) {
+    if (item.boostStatus !== "verified" || !item.damageBoost) continue;
+    const boss = bossesByItem.get(slugify(item.name));
+    const asset = ultraAssets.get(item.image);
+    const image = asset?.usageStatus === "approved" ? asset.imagePath : undefined;
+    include({ ...item, wikiUrl: item.damageBoost.source, slot: item.equipmentType === "helmet" ? "helm" : item.equipmentType,
+      boosts: ultraDamageBoosts(item.damageBoost), image: image?.replace(/^\/images\/aqw\//, ""),
+      bossHref: boss ? "/ultra-boss/" + boss + "#equipment-title" : undefined });
+  }
+
+  for (const item of thaluneth.items) {
+    const farmItem = farmItems.get(item.farmId);
+    include({ id: item.farmId, name: item.name, wikiUrl: null, slot: slots[item.category],
+      boosts: ultraDamageBoosts(item.boost),
+      image: (item.artwork.imagePath ?? farmItem?.image)?.replace(/^\/images\/aqw\//, ""),
+      bossHref: "/ultra-boss/" + thaluneth.bossId + "#ish-v7-equipment-heading" });
+  }
+
+  return catalog;
+}
+
+function equipmentLinks(items) {
+  const catalog = JSON.parse(fs.readFileSync("src/content/farm/catalog-v2.generated.json", "utf8")).items;
+  const routeIds = new Set(JSON.parse(fs.readFileSync("src/content/farm/index.json", "utf8")).map(item => item.id));
+  const farmById = new Map(catalog.filter(item => routeIds.has(item.id)).map(item => [item.id, item]));
+  const farmByWiki = new Map();
+  for (const item of farmById.values()) {
+    // The Farm entry explicitly covers Burning Blade (2). Its Wiki URL points to disambiguation.
+    const slug = item.id === "burning-blade" ? "burning-blade-2" : wikiSlug(item.wikiUrl);
+    if (slug) farmByWiki.set(slug, item);
+  }
+
+  function hrefFor(item) {
+    const slug = wikiSlug(item.wikiUrl);
+    const farmItem = slug ? farmByWiki.get(slug) : farmById.get(item.id);
+    return farmItem ? farmSetItemHref(farmItem) : item.wikiUrl;
+  }
+
+  const byName = new Map(items.map(item => [slugify(item.name), item]));
+  function rewrite(markdown) {
+    return markdown.replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, (link, label, url) => {
+      const slug = wikiSlug(url);
+      const farmItem = farmByWiki.get(slug);
+      if (farmItem) return `[${label}](${farmSetItemHref(farmItem)})`;
+      if (!url.startsWith("https://docs.google.com/document/")) return link;
+      const item = byName.get(slugify(label));
+      const href = item && hrefFor(item);
+      return href ? `[${label}](${href})` : link;
+    });
+  }
+
+  return { hrefFor, rewrite };
+}
+
 function buildTrangBi() {
   const raw = stripCommentAndClean(
     fs.readFileSync("docs/source-trang-bi.md", "utf8"),
@@ -544,22 +737,34 @@ function buildTrangBi() {
     markdown: cleanMarkdownBlock(s.lines.join("\n")),
   }));
 
-  const boostedItems = buildCatalogFromEquipment(starterGroups, bestSetRawSubs);
+  const boostedItems = addCodexBoosts(addWikiBoosts(buildCatalogFromEquipment(starterGroups, bestSetRawSubs)))
+    .map(renderCatalogBoosts);
+  const { hrefFor, rewrite } = equipmentLinks(boostedItems);
+  const catalogByName = new Map(boostedItems.map(item => [item.name, item]));
 
   return {
     ...COPYRIGHT_META,
-    title: "Boosted Items & Trang bị",
-    mechanics: mechanicsSubs,
+    title: "Equipment Codex",
+    mechanics: mechanicsSubs.map(section => ({ ...section, markdown: rewrite(section.markdown) })),
     listSection: {
       sheetUrl: sheetMatch ? sheetMatch[0] : "",
-      markdown: listMd,
+      markdown: rewrite(listMd),
     },
     starterSection: {
-      introNote,
-      groups: starterGroups,
+      introNote: rewrite(introNote),
+      groups: starterGroups.map(group => ({
+        ...group,
+        items: group.items.map(item => ({
+          ...item,
+          href: hrefFor(catalogByName.get(item.name) ?? item),
+          howToGetMarkdown: rewrite(item.howToGetMarkdown),
+        })),
+      })),
     },
-    boostedItems,
-    bestSets,
+    boostedItems: boostedItems.map(item => ({
+      ...item, href: hrefFor(item), howToGetMarkdown: rewrite(item.howToGetMarkdown),
+    })),
+    bestSets: bestSets.map(section => ({ ...section, markdown: rewrite(section.markdown) })),
   };
 }
 

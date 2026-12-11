@@ -199,7 +199,7 @@ export function App() {
     path === "/huong-dan"
       ? "Hướng dẫn — Guide Codex"
       : path === "/trang-bi"
-        ? "Trang bị — Equipment Codex"
+        ? "Equipment Codex"
         : undefined;
   const ultraTitle =
     path === "/ultra-boss" ? "Ultra Boss Codex" : ultraBoss?.name||challenge?.name;

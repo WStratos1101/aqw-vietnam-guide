@@ -127,7 +127,8 @@ html body .equipment-codex .codex-heading {
 html body :is(
   .ultra-codex.ultra-directory .ultra-directory-intro h1.codex-heading,
   .class-directory .class-intro h1.codex-heading,
-  .fv2-root .fv2-top h1.codex-heading
+  .fv2-root .fv2-top h1.codex-heading,
+  .equipment-codex .equip-masthead h1.codex-heading
 ) {
   font-size: clamp(38px, 5.4vw, 99px);
   max-width: 100%;
@@ -136,7 +137,8 @@ html body :is(
 /* Codex directory eyebrows */
 html body .class-directory .class-intro .class-label,
 html body .ultra-codex.ultra-directory .ultra-directory-intro .ultra-eyebrow,
-html body .fv2-root .fv2-top .fv2-codex-eyebrow {
+html body .fv2-root .fv2-top .fv2-codex-eyebrow,
+html body .equipment-codex .equip-masthead .equip-eyebrow {
   color: var(--aqwvn-codex-label);
   font-family: var(--aqwvn-v4-body);
   font-size: clamp(11px, 1.13vw, 16px);

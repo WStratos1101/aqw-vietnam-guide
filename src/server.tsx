@@ -60,7 +60,7 @@ export function render(path: string) {
         : path === "/huong-dan"
           ? "Hướng dẫn — Guide Codex"
           : path === "/trang-bi"
-            ? "Trang bị — Equipment Codex"
+            ? "Equipment Codex"
             : (path === "/farm" ? "Farm Codex" : farmItem?.name) || challenge?.name || (path === "/challenge-dungeon" ? "Challenge Dungeon" : path === "/other-challenges" ? "Other Challenges" : undefined) || (path === "/class" ? "Class Codex" : (profile ? classIdentityLabel(profile.id) : undefined)) ||
           (path === "/ultra-boss"
             ? "Ultra Boss Codex"
