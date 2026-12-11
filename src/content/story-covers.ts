@@ -44,6 +44,12 @@ export const APPROVED_CHAOS_CHAPTER_IDS = new Set([
   "pilot-27-wolfwing-wargrounds",
   "pilot-28-wolfwing-dracowerepyre",
   "pilot-29-wolfwing-finale",
+  "pilot-30-mythsong-stairway",
+  "pilot-31-mythsong-beehive",
+  "pilot-32-mythsong-orkestra",
+  "pilot-33-mythsong-war",
+  "pilot-34-mythsong-discordia",
+  "pilot-35-mythsong-pony-gary-yellow",
 ]);
 
 const DEFAULT_COVER: StoryCoverMeta = {
@@ -153,44 +159,49 @@ export function getStoryCover(storyId: string): StoryCoverMeta {
 
 export const RECENT_CHAPTER_UPDATES: RecentChapterUpdate[] = [
   {
-    id: "pilot-29-wolfwing-finale",
-    chapterTitle: "Chương 29: Mũi Tên Cuối Cùng",
+    id: "pilot-35-mythsong-pony-gary-yellow",
+    chapterTitle: "Chương 35: Pony Gary Yellow",
     sagaId: "the-13-lords-of-chaos-saga",
     sagaTitle: "Biên niên sử Chaos",
-    summary: "Hero đối mặt Wolfwing trong sào huyệt dưới lòng núi.",
-    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-29-wolfwing-finale",
+    summary:
+      "Kimberly mở khe thời gian đẩy Hero chạm trán Pony Gary Yellow trước khi quay lại sân khấu đối đầu ban nhạc One-Eyed Doll.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-35-mythsong-pony-gary-yellow",
     badge: "Mới nhất",
   },
   {
-    id: "pilot-28-wolfwing-dracowerepyre",
-    chapterTitle: "Chương 28: Hang Hỗn Mang",
+    id: "pilot-34-mythsong-discordia",
+    chapterTitle: "Chương 34: Chiếc mặt nạ rơi",
     sagaId: "the-13-lords-of-chaos-saga",
     sagaTitle: "Biên niên sử Chaos",
-    summary: "Hero tiến vào Hang Hỗn Mang và chạm trán Dracowerepyre.",
-    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-28-wolfwing-dracowerepyre",
+    summary:
+      "Hero chặn đứng Discordia tại lễ hội Lorestockapalooza và phát hiện Kimberly của One-Eyed Doll mới là Chaos Lord thật sự.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-34-mythsong-discordia",
   },
   {
-    id: "pilot-27-wolfwing-wargrounds",
-    chapterTitle: "Chương 27: Thỏa Ước Thung Lũng",
+    id: "pilot-33-mythsong-war",
+    chapterTitle: "Chương 33: Qua boong Lead Zeppelin",
     sagaId: "the-13-lords-of-chaos-saga",
     sagaTitle: "Biên niên sử Chaos",
-    summary: "Hai phe thương lượng tại Thung Lũng Tử Thần.",
-    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-27-wolfwing-wargrounds",
+    summary:
+      "Hero cùng Mozzy giành lại quyền điều khiển tàu Lead Zeppelin từ tay Captain Livefire và đám Music Pirates để bay tới lễ hội.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-33-mythsong-war",
   },
   {
-    id: "pilot-26-wolfwing-lycan",
-    chapterTitle: "Chương 26: Ngôi Đầu Bầy",
+    id: "pilot-32-mythsong-orkestra",
+    chapterTitle: "Chương 32: Tờ khế ước trước trăng lên",
     sagaId: "the-13-lords-of-chaos-saga",
     sagaTitle: "Biên niên sử Chaos",
-    summary: "Hero gặp những người sói ở Darkovia.",
-    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-26-wolfwing-lycan",
+    summary:
+      "Hero xuống gian ngầm giành lại tờ khế ước từ Faust giúp Don Giovanni tiêu hủy trước khi trăng lên và lần ra dấu vết của Discordia.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-32-mythsong-orkestra",
   },
   {
-    id: "pilot-25-wolfwing-safiria",
-    chapterTitle: "Chương 25: Thuế Máu Thành Safiria",
+    id: "pilot-31-mythsong-beehive",
+    chapterTitle: "Chương 31: Đôi giày ở Beehive",
     sagaId: "the-13-lords-of-chaos-saga",
     sagaTitle: "Biên niên sử Chaos",
-    summary: "Hero đến thành của Nữ hoàng Safiria.",
-    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-25-wolfwing-safiria",
+    summary:
+      "Hero lấy Royal Honey ở tổ ong, kiểm chứng đôi giày của Lord Ovthedance và thi nhảy thay hắn trên sàn gỗ Beehive.",
+    href: "/cot-truyen/the-13-lords-of-chaos-saga?read=pilot-31-mythsong-beehive",
   },
 ];
